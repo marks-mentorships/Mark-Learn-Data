@@ -16,7 +16,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 10. Course hygiene: Stage 0 creates `LEARN_SNOWFLAKE` (schema `WORK`), warehouse `LEARN_WH` (XSMALL, 60 s auto-suspend), role `LEARN_ROLE` and resource monitor `LEARN_MONITOR` (10 credits). All exercises work inside them. `reset` drops the database and the course warehouses.
 11. Catch-up scripts: `snowflake/setup/catch_up/stageN.sql` rebuilds everything the course expects by the end of stage N, for a learner whose trial expired.
 12. Data: the dbt course's `raw_customers`, `raw_orders`, `raw_payments` CSVs, loaded by the learner in Stage 3. `SNOWFLAKE_SAMPLE_DATA.TPCH_SF1` for performance work.
-13. Sign-up: Enterprise edition on AWS. Add a card before Stage 13 (trials only allow AI features with a card). Openflow and hybrid tables are skipped. Items that need a card carry a `needs card` tag on the site.
+13. Sign-up: Enterprise edition on AWS. Add a card before Stage 13 (trials only allow AI features with a card). Openflow and hybrid tables are skipped. Items that need a card carry a `needs card` tag on the site. Amended 2026-12-07: the user chose that anything needing a card is taught as an introduction only, with lessons and no hands-on exercises or checks. That covers Snowflake Stage 13 (Cortex AI) and AI agents Stage 6 (Cortex Agents, Snowflake Intelligence), and the learner never has to add a card.
 14. The course workspace `LEARN_SNOWFLAKE.WORK.COURSE_WS` is created in Stage 0 and reused in Stages 7, 10 and 11. Learners may edit locally and push with `PUT`, or edit in Snowsight; the checker reads only the workspace. Reset restores only the local copy.
 15. Dashboards: Stage 11 teaches Snowflake Dashboards (`.dash` files, public preview) and Streamlit in Snowflake on the same dbt marts. The `.dash` scaffold follows Snowflake-Labs `revenue_pulse.dash` (`spec_version: 2`, `spec_revision: 5`). Publishing and sharing the artifact is a manual, ungraded step.
 16. Snowflake's own AI split: Cortex AI SQL functions, Cortex Search and semantic views with Cortex Analyst in Snowflake Stage 13; Cortex Agents and Snowflake Intelligence in a new AI agents stage; Cortex Code in AI agents Stage 0 lessons.
@@ -44,7 +44,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 | 10 | Python in Snowflake | Snowpark, UDFs, stored procedures, Notebooks in Workspaces |
 | 11 | Dashboards | Snowflake Dashboards (`.dash`), Streamlit in Snowflake, when to use which |
 | 12 | Sharing and open formats | secure sharing, Marketplace, Iceberg tables (lessons plus one exercise) |
-| 13 | Cortex AI | `AI_COMPLETE`, `AI_CLASSIFY`, `AI_EXTRACT`, Cortex Search, semantic views, Cortex Analyst (needs card) |
+| 13 | Cortex AI | `AI_COMPLETE`, `AI_CLASSIFY`, `AI_EXTRACT`, Cortex Search, semantic views, Cortex Analyst (needs card, so lessons only) |
 | 14 | Snowflake as code | Git-synced workspaces, `snow` deploys, DCM Projects (lessons only) |
 
 ## AI agents course outline (about 24 exercises)
@@ -57,7 +57,7 @@ Agreed in a grilling session on 2026-12-05. Vocabulary is in `GLOSSARY.md`; the 
 | 3 | The agent loop | multi-step runs, stop conditions, turn limit, error recovery |
 | 4 | Guardrails | read-only role, SQL allowlist, cost limits, human approval |
 | 5 | MCP | the Snowflake tools as an MCP server, called from a client |
-| 6 | Cortex Agents | calling Snowflake's managed agents, compared with the hand-built one; Snowflake Intelligence lesson (after Snowflake Stage 13) |
+| 6 | Cortex Agents | calling Snowflake's managed agents, compared with the hand-built one; Snowflake Intelligence lesson (after Snowflake Stage 13; needs card, so lessons only) |
 | 7 | Evals | a question set graded against answers computed with SQL |
 | 8 | Capstone | a data analyst agent end to end |
 
