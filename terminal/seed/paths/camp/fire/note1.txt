@@ -1,4 +1,0 @@
-Word 1 of the secret code: maple
-Next note: river/bridge/note2.txt
-It lives two folders up from here (../..), then river, then bridge.
-Use a RELATIVE path that starts with ../..

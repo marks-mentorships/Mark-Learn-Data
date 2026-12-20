@@ -1,7 +1,0 @@
-.venv/
-__pycache__/
-progress.txt
-*.egg-info/
-.env
-!.env.example
-drawings/node_modules/

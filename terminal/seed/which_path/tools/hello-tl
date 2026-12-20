@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# A tiny program that lives in a folder the shell does not search yet.
-a="TOOL"
-b=$(echo "7351" | rev)
-echo "Found me! Your code is: ${a}-${b}"

@@ -1,3 +1,0 @@
-You are in the tent. Well done.
-Next, read the note in the fire folder next door.
-It is one folder up (..), then into fire, so the path is ../fire/note1.txt

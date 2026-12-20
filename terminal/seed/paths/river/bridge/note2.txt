@@ -1,4 +1,0 @@
-Word 2 of the secret code: river
-Next note: cabin/note3.txt
-This time use an ABSOLUTE path (one that starts with /).
-Tip: run pwd here, copy what it prints, and change the end of it.

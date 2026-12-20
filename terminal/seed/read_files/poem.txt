@@ -1,4 +1,0 @@
-Roses are red,
-Terminals are black,
-Type a few commands,
-And never look back.
