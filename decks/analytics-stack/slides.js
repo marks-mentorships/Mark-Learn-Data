@@ -124,7 +124,7 @@ window.SLIDES = [
     img: "images/21-model-just-in-time.png",
     title: "model just in time",
     alt: "Three tables left to right: raw events (130+ columns, slow to query), a pageviews model, and a sessions model with example sessions s1 (1 page view, 6 secs, bounced true) and s2 (3 page views, 140 secs, bounced false). A violet-highlighted box states the bounce rule, defined once, with a blue arrow pointing up at the bounced row.",
-    notes: "Raw website events have over a hundred columns, so nobody wants to query them directly. When people kept asking about page views, we built a pageviews model with one row per page view. When they kept asking about sessions, we built a sessions model on top, and the bounce rule lives there once. So a layer only gets added when people actually need it: let usage drive modeling.",
+    notes: "Raw website events have over a hundred columns, so nobody wants to query them directly. In the book's case study, people kept asking about page views, so the team built a pageviews model with one row per page view. When they kept asking about sessions, the team built a sessions model on top, and the bounce rule lives there once. So a layer only gets added when people actually need it: let usage drive modeling.",
   },
   {
     img: "images/22-three-waves.png",
