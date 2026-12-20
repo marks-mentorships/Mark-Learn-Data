@@ -23,8 +23,8 @@ slides, `N` shows the notes, and the URL hash (`#7`) links to a slide.
 Needs Node 22 (see `.nvmrc`). Details in [drawings/README.md](drawings/README.md).
 
 ```sh
-cd drawings && npm install
-cd ..
+cd drawings && npm install && cd ..
+npx --prefix drawings playwright install chromium-headless-shell   # once
 node drawings/render.mjs
 ```
 
@@ -42,8 +42,9 @@ The five hands-on courses (terminal, dbt, Airflow, Snowflake, AI agents) live at
 
 ## Licence
 
-Code (renderer, deck page) is MIT, see [LICENSE](LICENSE). Drawings and text are
-CC BY 4.0, see [docs/CONTENT-LICENSE.md](docs/CONTENT-LICENSE.md).
+Code (the renderer, the deck pages, the home page) is MIT, see [LICENSE](LICENSE).
+Drawings, their scene scripts, slide text and README prose are CC BY 4.0, see
+[docs/CONTENT-LICENSE.md](docs/CONTENT-LICENSE.md).
 
 ## Credit
 

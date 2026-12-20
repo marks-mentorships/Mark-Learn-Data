@@ -4,8 +4,8 @@ Copyright (c) 2026 Mark Pham
 
 The content in this repository is licensed under CC BY 4.0. That covers:
 
-- everything under `decks/`: the drawings (images and the scene scripts that
-  produce them), slide titles, alt text and notes
+- the drawings under `decks/`: the images, the scene scripts in `decks/*/src/`
+  that produce them, and each deck's `slides.js` (titles, alt text, notes)
 - the prose in `README.md`
 
 You may share and adapt it for any purpose, including commercially, as long as
@@ -16,9 +16,9 @@ https://github.com/marks-mentorships/learn-data, CC BY 4.0"
 
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-All code (the renderer in `drawings/`, the deck page and the home page
-scripts, and anything else not listed above) is licensed under the MIT License
-in ../LICENSE.
+All code is licensed under the MIT License in ../LICENSE: the renderer in
+`drawings/`, the deck pages (`decks/*/index.html`), the home page
+(`index.html`), and anything else not listed above.
 
 ## The analytics stack deck
 
