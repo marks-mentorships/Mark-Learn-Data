@@ -39,6 +39,10 @@ node drawings/render.mjs
 
 The five hands-on courses (terminal, dbt, Airflow, Snowflake, AI agents) live at the
 [`courses-archive`](https://github.com/marks-mentorships/learn-data/tree/courses-archive) tag.
+Three of them moved to their own repos, which get every new stage:
+[learn_snowflake](https://github.com/marks-mentorships/learn_snowflake),
+[learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents) and
+[learn_terminal](https://github.com/marks-mentorships/learn_terminal).
 
 ## Licence
 
