@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The analytics stack, drawn | Learn Data</title>
+<meta name="description" content="25 hand-drawn slides on the core ideas of the analytics stack: sources, loading, warehouses, transforms, modeling and BI.">
+<meta property="og:title" content="The analytics stack, drawn | Learn Data">
+<meta property="og:description" content="25 hand-drawn slides on the core ideas of the analytics stack: sources, loading, warehouses, transforms, modeling and BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/images/01-cover.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1125">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28); --blue:#2f6fdb;
+  --hand:'Architects Daughter',cursive; --sketch:255px 15px 225px 15px/15px 225px 15px 255px; color-scheme:light; }
+* { box-sizing:border-box; }
+html, body { height:100%; margin:0; }
+body { display:flex; flex-direction:column; background:var(--bg); color:var(--ink); font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+.bar { display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .home { white-space:nowrap; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar .count { color:var(--grey); font-variant-numeric:tabular-nums; white-space:nowrap; }
+button { font-family:var(--hand); font-size:1.1rem; background:var(--bg); color:var(--ink); border:2px solid var(--ink); border-radius:var(--sketch); padding:2px 14px; cursor:pointer; }
+button:hover { background:var(--hi); }
+button[aria-pressed="true"] { background:var(--hi); }
+button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; background:var(--bg); }
+.stage { position:relative; flex:1; min-height:0; display:flex; touch-action:pan-y; }
+.stage img { flex:1; min-width:0; width:100%; height:100%; object-fit:contain; background:var(--bg); user-select:none; -webkit-user-drag:none; }
+.notes { border-top:2px dashed var(--ink); padding:10px 16px; max-height:30vh; overflow:auto; font-size:1rem; }
+.notes[hidden] { display:none; }
+.notes p { margin:0; max-width:80ch; margin-inline:auto; white-space:pre-wrap; }
+.notes .none { color:var(--grey); }
+#print { display:none; }
+@media print {
+  @page { size:landscape; margin:0; }
+  body { display:block; height:auto; overflow:visible; }
+  .bar, .stage, .notes { display:none !important; }
+  #print { display:block; }
+  #print img { display:block; width:100vw; height:100vh; object-fit:contain; break-after:page; page-break-after:always; }
+  #print img:last-child { break-after:auto; page-break-after:auto; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="home" href="../../">&larr; Learn Data</a>
+  <span class="title" id="title" aria-live="polite"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
+  <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+  <button type="button" id="notesBtn" aria-pressed="false" aria-controls="notes" aria-label="Toggle notes (N)">Notes</button>
+</div>
+<div class="stage" id="stage"><img id="slide" alt="" draggable="false"></div>
+<div class="notes" id="notes" hidden></div>
+<div id="print" aria-hidden="true"></div>
+<script src="slides.js"></script>
+<script>
+(function () {
+  var S = window.SLIDES || [], N = S.length;
+  var $ = function (id) { return document.getElementById(id); };
+  var img = $("slide"), cur = 0;
+
+  // Hash is 1-based and the source of truth. Junk -> 1, too big -> N, too small -> 1.
+  function fromHash() {
+    var n = parseInt(location.hash.slice(1), 10);
+    return isNaN(n) ? 0 : Math.min(Math.max(n, 1), N) - 1;
+  }
+  function go(i) {
+    i = Math.min(Math.max(i, 0), N - 1);
+    if (location.hash !== "#" + (i + 1)) location.hash = "#" + (i + 1); // fires hashchange -> show()
+    else show();
+  }
+  function show() {
+    cur = fromHash();
+    if (location.hash !== "#" + (cur + 1)) history.replaceState(null, "", "#" + (cur + 1)); // normalise junk / out of range
+    var s = S[cur];
+    img.src = s.img;
+    img.alt = s.alt || s.title;
+    $("title").textContent = s.title;
+    $("count").textContent = (cur + 1) + " / " + N;
+    $("prev").disabled = cur === 0;
+    $("next").disabled = cur === N - 1;
+    document.title = s.title + " (" + (cur + 1) + "/" + N + ") | The analytics stack, drawn | Learn Data";
+    var n = $("notes");
+    n.innerHTML = "";
+    var p = document.createElement("p");
+    p.textContent = s.notes || "no notes yet";
+    if (!s.notes) p.className = "none";
+    n.appendChild(p);
+    if (cur + 1 < N) new Image().src = S[cur + 1].img; // preload next
+  }
+  function toggleNotes() {
+    var n = $("notes");
+    n.hidden = !n.hidden;
+    $("notesBtn").setAttribute("aria-pressed", String(!n.hidden));
+  }
+
+  $("prev").onclick = function () { go(cur - 1); };
+  $("next").onclick = function () { go(cur + 1); };
+  $("notesBtn").onclick = toggleNotes;
+  window.addEventListener("hashchange", show);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    // Space/Enter on a focused button must keep its normal click behaviour.
+    if ((k === " " || k === "Enter") && e.target.closest && e.target.closest("button, a")) return;
+    var d = { ArrowRight: 1, PageDown: 1, " ": 1, ArrowLeft: -1, PageUp: -1 }[k];
+    if (d) { go(cur + d); e.preventDefault(); }
+    else if (k === "Home") { go(0); e.preventDefault(); }
+    else if (k === "End") { go(N - 1); e.preventDefault(); }
+    else if (k === "n" || k === "N") toggleNotes();
+  });
+
+  // Swipe (pointer events) and click on left/right half.
+  var x0 = null;
+  var stage = $("stage");
+  stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+  stage.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) >= 50) go(cur + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 10) {
+      var r = stage.getBoundingClientRect();
+      go(cur + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("pointercancel", function () { x0 = null; });
+
+  // Print: build one eager <img> per slide only when printing.
+  function buildPrint() {
+    var p = $("print");
+    if (p.children.length) return;
+    S.forEach(function (s) {
+      var i = new Image();
+      i.loading = "eager"; i.src = s.img; i.alt = s.alt || s.title;
+      p.appendChild(i);
+    });
+  }
+  window.addEventListener("beforeprint", buildPrint);
+  if (window.matchMedia) window.matchMedia("print").addEventListener("change", function (m) { if (m.matches) buildPrint(); });
+
+  if (N) { if (!location.hash) history.replaceState(null, "", "#1"); show(); }
+})();
+</script>
+</body>
+</html>
