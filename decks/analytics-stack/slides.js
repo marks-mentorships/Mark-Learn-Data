@@ -51,8 +51,8 @@ window.SLIDES = [
   {
     img: "images/09-two-workloads.png",
     title: "two kinds of questions",
-    alt: "A divider splits the slide in two. On the left, the app runs select * from products where id = 123, with one row of a products table circled. On the right, the warehouse runs select category, count(*) from products group by 1 (violet), with the whole category column boxed. Short lines under each side compare rows, speed and number of queries.",
-    notes: "The app asks tiny questions about one record, such as the product with id 123. It wants every column back, in milliseconds, thousands of times. Analytics asks the reverse: it scans millions of rows but needs only a column or two, and it takes seconds to minutes. Those are different jobs, so they get different databases.",
+    alt: "A divider splits the slide in two: transactional (OLTP) on the left, analytical (OLAP) on the right. On the left, the app runs select * from products where id = 123, with one row of a products table circled. On the right, the warehouse runs select category, count(*) from products group by 1 (violet), with the whole category column boxed. Short lines under each side compare rows, speed and number of queries.",
+    notes: "The app asks tiny questions about one record, such as the product with id 123. It wants every column back, in milliseconds, thousands of times. Analytics asks the reverse: it scans millions of rows but needs only a column or two, and it takes seconds to minutes. Those are different jobs, so they get different databases. The names for them: OLTP, online transaction processing, and OLAP, online analytical processing.",
   },
   {
     img: "images/10-row-vs-column.png",
