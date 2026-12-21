@@ -1,13 +1,13 @@
 // size: 2000x1125
 // out: decks/analytics-stack/images/04-start-here.png
-// Reader gets: the book is for SQL-literate analysts, engineers and data people new to the cloud era, not for non-technical leaders or large-scale engineers, and its goal is just enough to stop feeling lost.
-text('start here: who this book is for',1000,115,80);
+// Reader gets: this talk is for people who want to get into data; they leave with the map from app to dashboard, not a tool pick or code syntax.
+text('start here: who this talk is for',1000,115,80);
 person(170,1030,{s:0.68,pose:'think',mood:'unsure',look:1});
 const cols=[
-  [380,'for',[ 'analyst who knows SQL','engineer starting fresh','data pro, cloud era'],INK],
-  [900,'not for',['non-technical leaders','CEO with no tech help','large-scale engineers'],GREY],
-  [1420,'not covered',['hiring a data team','which metrics to track','SQL and Python details'],GREY]];
-highlight(520,240,180,95);
+  [380,'for you',['you want a data job','switching careers','new analyst or dev'],INK],
+  [900,'you\'ll learn',['app to dashboard','the jargon, decoded','how the pieces fit'],INK],
+  [1420,'not today',['which tool to buy','SQL or Python syntax','stats and ML'],GREY]];
+highlight(480,240,260,95);
 cols.forEach(([x,h,items,c])=>{
   rect(x-20,220,500,560,{strokeWidth:2.8});
   text(h,x+230,305,68);
