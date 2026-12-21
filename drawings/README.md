@@ -19,6 +19,10 @@ node drawings/render.mjs decks/analytics-stack/src/0*.js  # render a subset
 ...drawing code...
 ```
 
+An optional `// kit: <repo-relative .js>` line loads shared helpers before the drawing; the comic
+pages use `// kit: comic/kit.js`. `node drawings/pdf.mjs <png folder> <out.pdf>` binds a folder of
+PNGs into one PDF, one image per page.
+
 Helpers in scope (see `render.mjs`): `rect ell line curve arrow highlight text signature person`
 from the skill, plus `lines(arr,x,y,size,lh,anchor,color)` for multi-line code/output,
 `cyl(x,y,w,h)` for a storage cylinder, and `frame(x,y,w,h,'browser'|'terminal'|'editor',title)`

@@ -9,6 +9,12 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 | --- | --- | --- |
 | [The analytics stack, drawn](decks/analytics-stack/) | 46 | A talk for people getting into data. Follows the book's table of contents: 1 high-level overview, 2 centralizing data, 3 data modeling for analytics, 4 using data, 5 conclusion. |
 
+## Comics
+
+| Comic | Pages | About |
+| --- | --- | --- |
+| [The analytics stack, the comic](comic/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](comic/the-analytics-stack-comic.pdf). |
+
 ## View locally
 
 ```sh
@@ -26,6 +32,13 @@ Needs Node 22 (see `.nvmrc`). Details in [drawings/README.md](drawings/README.md
 cd drawings && npm install && cd ..
 npx --prefix drawings playwright install chromium-headless-shell   # once
 node drawings/render.mjs
+```
+
+The comic's pages and PDF (rules in [comic/BRIEF.md](comic/BRIEF.md)):
+
+```sh
+node drawings/render.mjs comic/src/*.js
+node drawings/pdf.mjs comic/images comic/the-analytics-stack-comic.pdf
 ```
 
 ## Add a deck
