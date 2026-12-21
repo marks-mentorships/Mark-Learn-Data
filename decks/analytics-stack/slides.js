@@ -18,7 +18,7 @@ window.SLIDES = [
     title: "what’s inside: chapters 1 and 2",
     source: {"label": "table of contents", "page": 5},
     alt: "A hand-drawn contents list: chapter 1, high-level overview of an analytics setup, with sections 1.1 to 1.4, and chapter 2, centralizing data, with sections 2.1 to 2.4. Slide numbers sit in grey on the right, and chapter 1 has a violet swipe.",
-    notes: "The talk follows the book's own table of contents. This slide covers chapter 1, the high-level overview, and chapter 2, centralizing data, with the slides for each section. Each chapter ends with a key concepts recap: slides 12, 24, 37 and 44. Press T at any time to open the same contents as a menu.",
+    notes: "The talk follows the book's own table of contents. This slide covers chapter 1, the high-level overview, and chapter 2, centralizing data, with the slides for each section. Each chapter ends with a key concepts recap: slides 13, 25, 38 and 45. Press T at any time to open the same contents as a menu.",
   },
   {
     chapter: null,
@@ -27,7 +27,7 @@ window.SLIDES = [
     title: "what’s inside: chapters 3 to 5",
     source: {"label": "table of contents", "page": 5},
     alt: "A hand-drawn contents list: chapter 3, data modeling for analytics, with sections 3.1 to 3.3, chapter 4, using data, with sections 4.1 to 4.3, and chapter 5, conclusion, with the end. Slide numbers sit in grey on the right, and chapter 3 has a violet swipe.",
-    notes: "Chapter 3, data modeling for analytics, is the heart of the book. Chapter 4 is about using data, and slide 45 closes the talk. The slide numbers on the right let you jump straight to a section with #number in the address bar.",
+    notes: "Chapter 3, data modeling for analytics, is the heart of the book. Chapter 4 is about using data, and slide 46 closes the talk. The slide numbers on the right let you jump straight to a section with #number in the address bar.",
   },
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
@@ -36,7 +36,7 @@ window.SLIDES = [
     title: "chapter 1: high-level overview of an analytics setup",
     source: {"label": "chapter 1", "page": 8},
     alt: "Chapter 1 divider: a large \"chapter 1\", the highlighted title \"high-level overview of an analytics setup\", and four numbered sections with slide numbers. A small doodle shows an app, a warehouse and a chart joined by arrows.",
-    notes: "Chapter 1 of the Analytics Setup Guidebook is the high-level overview of an analytics setup, slides 4 to 12. It has four sections: 1.1 start here (who this talk is for), 1.2 a simple setup for people just starting out, 1.3 a modern analytics stack, and 1.4 our biases of a good analytics stack. It sets up the whole deck before we go deeper.",
+    notes: "Chapter 1 of the Analytics Setup Guidebook is the high-level overview of an analytics setup, slides 4 to 13. It has four sections: 1.1 start here (who this talk is for), 1.2 a simple setup for people just starting out, 1.3 a modern analytics stack, and 1.4 our biases of a good analytics stack. It sets up the whole deck before we go deeper.",
   },
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
@@ -76,8 +76,17 @@ window.SLIDES = [
   },
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
+    section: "1.2 a simple setup for people just starting out",
+    img: "images/09-sql-vs-nosql.png",
+    title: "sql vs nosql: what if the app isn’t sql?",
+    source: {"label": "1.2 a simple setup for people just starting out", "page": 17},
+    alt: "Top half: the same booking in two shapes. Left, a SQL database (Postgres, MySQL) stores it as a table row with fixed columns: id 44, user_id 5, listing_id 2, created_at 2020-01-04. Right, a NoSQL database (MongoDB, Cassandra) stores it as a nested document: _id 44, listing 2, user with id 5 and name an, created 2020-01-04. Bottom half: a grey route from a BI tool straight to the NoSQL app db is crossed out, labelled 'BI tools speak sql'. Instead a blue copy arrow loads the app db into a violet-highlighted SQL warehouse, and the BI tool reads the warehouse with SQL.",
+    notes: "A SQL database such as Postgres or MySQL keeps data as rows in tables, and every row has the same columns. A NoSQL database such as MongoDB or Cassandra keeps documents instead: they can nest, like the user inside this booking, and two documents can have different fields. The read replica from the last slide does not work for a NoSQL app, for two reasons. Most BI tools speak SQL, so few of them can connect. And NoSQL databases are weak at analytics: a group by over a big collection is hard to write and slow to run. The fix is to copy the data into a SQL data warehouse. Around 2010 NoSQL was the hype; today analytics has settled on SQL.",
+  },
+  {
+    chapter: "chapter 1: high-level overview of an analytics setup",
     section: "1.3 a modern analytics stack",
-    img: "images/09-three-jobs.png",
+    img: "images/10-three-jobs.png",
     title: "every stack does three jobs",
     source: {"label": "1.3 a modern analytics stack", "page": 19},
     alt: "Three boxes left to right: collect (sources feeding one table), process (a clean table, with the process box in violet) and present (a bar chart in a browser). Under each is a grey subtitle and a chapter label: chapter 2, chapter 3, chapter 4.",
@@ -86,7 +95,7 @@ window.SLIDES = [
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
     section: "1.3 a modern analytics stack",
-    img: "images/10-modern-stack.png",
+    img: "images/11-modern-stack.png",
     title: "the modern analytics stack",
     source: {"label": "1.3 a modern analytics stack", "page": 19},
     alt: "Four sources (app db, CRM, ads, sheets) send arrows labelled 'extract & load' into a large violet-highlighted warehouse holding raw_orders and raw_users. A blue arrow labelled 'transform' leads to clean orders and customers tables inside the warehouse, and an arrow labelled 'present' leads to a dashboard.",
@@ -95,7 +104,7 @@ window.SLIDES = [
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
     section: "1.4 our biases of a good analytics stack",
-    img: "images/11-our-biases.png",
+    img: "images/12-our-biases.png",
     title: "our biases of a good analytics stack",
     source: {"label": "1.4 our biases of a good analytics stack", "page": 28},
     alt: "A 2 by 3 grid of six hand-drawn cards, each naming one preference: ELT over ETL, cloud warehouse over on-premise, MPP databases over Hadoop-like, data modeling is essential, SQL-based over non-SQL, analytics workflow over pretty charts. ELT is highlighted in violet.",
@@ -104,25 +113,25 @@ window.SLIDES = [
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
     section: null,
-    img: "images/12-ch1-key-concepts.png",
+    img: "images/13-ch1-key-concepts.png",
     title: "key concepts: high-level overview",
     source: {"label": "chapter 1", "page": 8},
-    alt: "A hand-drawn glossary headed 'chapter 1' with five terms in two columns (3 left, 2 right), each with a one-line grey definition. 'analytics stack' has a violet swipe behind it.",
-    notes: "These are the five words that frame the whole book. The stack collects, processes and presents data, and the data starts in sources. A read replica protects the app, the warehouse is the one place for analysis, and the BI tool shows the results.",
+    alt: "A hand-drawn glossary headed 'chapter 1' with six terms in two columns, three in each, each with a one-line grey definition. 'analytics stack' has a violet swipe behind it.",
+    notes: "These are the six words that frame the whole book. The stack collects, processes and presents data, and the data starts in sources. A read replica protects the app. A NoSQL database stores documents instead of tables, so its data gets copied into SQL first. The warehouse is the one place for analysis, and the BI tool shows the results.",
   },
   {
     chapter: "chapter 2: centralizing data",
     section: null,
-    img: "images/13-ch2.png",
+    img: "images/14-ch2.png",
     title: "chapter 2: centralizing data",
     source: {"label": "chapter 2", "page": 30},
     alt: "Chapter 2 divider: \"chapter 2\", the highlighted title \"centralizing data\", and four numbered sections with slide numbers. A doodle shows arrows pointing into a warehouse cylinder.",
-    notes: "Chapter 2 is centralizing data, slides 13 to 24. The four sections are 2.1 consolidating data from source systems, 2.2 understanding the data warehouse, 2.3 ETL vs. ELT (what's the big deal?) and 2.4 transforming data in the ELT paradigm. The arrows into one warehouse are the picture to keep in mind.",
+    notes: "Chapter 2 is centralizing data, slides 14 to 25. The four sections are 2.1 consolidating data from source systems, 2.2 understanding the data warehouse, 2.3 ETL vs. ELT (what's the big deal?) and 2.4 transforming data in the ELT paradigm. The arrows into one warehouse are the picture to keep in mind.",
   },
   {
     chapter: "chapter 2: centralizing data",
     section: "2.1 consolidating data from source systems",
-    img: "images/14-three-sources.png",
+    img: "images/15-three-sources.png",
     title: "three kinds of sources",
     source: {"label": "2.1 consolidating data from source systems", "page": 31},
     alt: "Three columns. 1: an app database with an orders table (id, user, total). 2: CRM, ads and web stats boxes with an API arrow. 3: a violet-highlighted sheet with Hanoi 12.5, then a row with the typo Hanio and 12,5 in a blue circle, then Hanoi 12.5.",
@@ -131,7 +140,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.1 consolidating data from source systems",
-    img: "images/15-extract-load.png",
+    img: "images/16-extract-load.png",
     title: "incremental load: copy only what's new",
     source: {"label": "2.1 consolidating data from source systems", "page": 31},
     alt: "Two tables side by side, bookings in the app's MySQL and dw.bookings in the warehouse. A blue arrow copies only the two newest rows (2020-01-04, ids 43 and 44, highlighted in violet) across, under the filter where created_at > max(created_at). A note says 100M rows in total, about 10,000 new a day.",
@@ -140,7 +149,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.2 understanding the data warehouse",
-    img: "images/16-two-workloads.png",
+    img: "images/17-two-workloads.png",
     title: "OLTP vs OLAP: two kinds of questions",
     source: {"label": "2.2 understanding the data warehouse", "page": 44},
     alt: "A divider splits the slide in two: transactional (OLTP) on the left, analytical (OLAP) on the right. On the left, the app runs select * from products where id = 123, with one row of a products table circled. On the right, the warehouse runs select category, count(*) from products group by 1 (violet), with the whole category column boxed. Short lines under each side compare rows, speed and number of queries.",
@@ -149,7 +158,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.2 understanding the data warehouse",
-    img: "images/17-row-vs-column.png",
+    img: "images/18-row-vs-column.png",
     title: "row storage vs column storage",
     source: {"label": "2.2 understanding the data warehouse", "page": 44},
     alt: "A small orders table (hanoi 20, hcmc 35, hanoi 15, danang 30) with its amount column in violet. An arrow leads to a row-store strip laid out row by row. A second arrow leads to a column-store strip split into id, city and amount. The query select sum(amount) = 100 points at the amount strip only, with side notes 'compresses well' and 'split across machines'.",
@@ -158,7 +167,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.2 understanding the data warehouse",
-    img: "images/18-data-warehouse.png",
+    img: "images/19-data-warehouse.png",
     title: "the data warehouse: why have one",
     source: {"label": "2.2 understanding the data warehouse", "page": 44},
     alt: "Two small tables, pos_sales and staff_shifts, feed into a warehouse cylinder. That joins them into sales_per_staff (14, 32, 14), where the 12:00 row is violet and a blue arrow says '12:00 is short-staffed'. Below it, a separate 'app db: untouched' cylinder sits under 'reason 2: keep the app fast'.",
@@ -167,7 +176,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.3 ETL vs. ELT",
-    img: "images/19-etl-vs-elt.png",
+    img: "images/20-etl-vs-elt.png",
     title: "ETL vs ELT",
     source: {"label": "2.3 ETL vs. ELT", "page": 56},
     alt: "Two lanes. In ETL, sources go to a staging server that transforms, then into a warehouse that holds clean data only. In ELT, sources go straight into one big warehouse, where raw tables pass through a violet T into clean tables. A list says why ELT won: cloud warehouses got cheap, dump first and transform later, analysts write the T in SQL.",
@@ -176,7 +185,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.3 ETL vs. ELT",
-    img: "images/20-data-lake.png",
+    img: "images/21-data-lake.png",
     title: "the data lake: a raw dump",
     source: {"label": "2.3 ETL vs. ELT", "page": 56},
     alt: "Three sources (app db, website, ads) send arrows 'as-is, any format' into an open bucket holding orders_2020-01-04.csv, events.json and ads_export.csv. A long arrow, with 'optional in ELT' highlighted in violet, leads 'later, when needed' to a warehouse of tables. A note at the bottom reads 'an old idea with a new name: the staging area'.",
@@ -185,7 +194,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.4 transforming data in the ELT paradigm",
-    img: "images/21-transform-is-select.png",
+    img: "images/22-transform-is-select.png",
     title: "transformation: a saved SELECT",
     source: {"label": "2.4 transforming data in the ELT paradigm", "page": 64},
     alt: "A raw bookings table of five rows and a countries table feed a create table bookings_daily as select ... left join ... group by 1, 2, 3 statement. A blue arrow leads to the violet output bookings_daily: Vietnam ios 2, Vietnam web 1, Singapore ios 2.",
@@ -194,7 +203,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.4 transforming data in the ELT paradigm",
-    img: "images/22-table-view-mv.png",
+    img: "images/23-table-view-mv.png",
     title: "table, view, materialized view",
     source: {"label": "2.4 transforming data in the ELT paradigm", "page": 64},
     alt: "Three columns. A table holds rows of id and state on disk. A view holds only a select query and runs it on every read to produce a grey, unsaved result. A materialized view holds the same query plus a saved copy of the result, highlighted in violet and refreshed every night.",
@@ -203,7 +212,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: "2.4 transforming data in the ELT paradigm",
-    img: "images/23-dag.png",
+    img: "images/24-dag.png",
     title: "the DAG: transforms run in order",
     source: {"label": "2.4 transforming data in the ELT paradigm", "page": 64},
     alt: "A left-to-right graph. Three raw tables each feed a clean stg_ table. The three stg_ tables feed revenue, and a blue arrow leads from revenue to a violet-highlighted commissions box marked waiting. A clock labelled every night and numbered steps 1, 2, 3 sit underneath.",
@@ -212,7 +221,7 @@ window.SLIDES = [
   {
     chapter: "chapter 2: centralizing data",
     section: null,
-    img: "images/24-ch2-key-concepts.png",
+    img: "images/25-ch2-key-concepts.png",
     title: "key concepts: centralizing data",
     source: {"label": "chapter 2", "page": 30},
     alt: "A hand-drawn glossary headed 'chapter 2' with ten terms in two columns of five, each with a one-line grey definition. 'ELT' has a violet swipe behind it.",
@@ -221,16 +230,16 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: null,
-    img: "images/25-ch3.png",
+    img: "images/26-ch3.png",
     title: "chapter 3: data modeling for analytics",
     source: {"label": "chapter 3", "page": 78},
     alt: "Chapter 3 divider: \"chapter 3\", the highlighted title \"data modeling for analytics\", and three numbered sections with slide numbers. A doodle shows a central table linked to four boxes.",
-    notes: "Chapter 3 is data modeling for analytics, slides 25 to 37, the heart of the book. It has three sections: 3.1 the data modeling layer and its concepts, 3.2 Kimball's dimensional data modeling, and 3.3 a real-world modeling example. The doodle of one central table with four around it hints at a star schema.",
+    notes: "Chapter 3 is data modeling for analytics, slides 26 to 38, the heart of the book. It has three sections: 3.1 the data modeling layer and its concepts, 3.2 Kimball's dimensional data modeling, and 3.3 a real-world modeling example. The doodle of one central table with four around it hints at a star schema.",
   },
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.1 data modeling layer & concepts",
-    img: "images/26-analyst-bottleneck.png",
+    img: "images/27-analyst-bottleneck.png",
     title: "the analyst bottleneck",
     source: {"label": "3.1 data modeling layer & concepts", "page": 79},
     alt: "A CEO stick figure asks for sales commission for bookings in a region. An unsure analyst stick figure has a thought bubble mapping 'commission = 5% of closed deals' to the table closed_deals(amount, months, payment_received), highlighted in violet. A stack of three requests labelled 'waits days' queues beside them, and a note says the mapping leaves if the analyst leaves.",
@@ -239,7 +248,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.1 data modeling layer & concepts",
-    img: "images/27-modeling-layer.png",
+    img: "images/28-modeling-layer.png",
     title: "the modeling layer",
     source: {"label": "3.1 data modeling layer & concepts", "page": 79},
     alt: "Two browser dashboards both show revenue 840, with the business words commission, revenue, total guests and active users between them. Arrows lead into a wide violet-highlighted layer that defines each term once in code. Further arrows lead from the layer to three warehouse tables: closed_deals, bookings and listings.",
@@ -248,7 +257,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.1 data modeling layer & concepts",
-    img: "images/28-model-vs-table.png",
+    img: "images/29-model-vs-table.png",
     title: "a model is not a table",
     source: {"label": "3.1 data modeling layer & concepts", "page": 79},
     alt: "On the left is the physical table homestay.bookings with columns id, listing_id, adults, children, babies, nights and state, and two rows: a checked_out booking with 3 nights and a cancelled booking with 2 nights. An arrow labelled 'via the model' leads to a result table with total_guests (3 and 1) and nights_stayed (3 and 0). On the right, the model homestay_bookings shows a select over that table, a description, a relationship to homestay_listings, and a violet-highlighted custom fields block defining total_guests and nights_stayed.",
@@ -257,7 +266,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.1 data modeling layer & concepts",
-    img: "images/29-models-on-models.png",
+    img: "images/30-models-on-models.png",
     title: "lineage: models built on models",
     source: {"label": "3.1 data modeling layer & concepts", "page": 79},
     alt: "Two source tables, homestay_bookings and homestay_listings, feed a bookings_revenue model with the fields gmv and host_revenue. That model feeds bookings_profit and is also saved as a real table refreshed daily at 7am; a grey arrow loops back to the sources, labelled 'rebuilt first'.",
@@ -266,7 +275,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/30-kimball-steps.png",
+    img: "images/31-kimball-steps.png",
     title: "kimball’s four steps",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "Four numbered rows, each with a step, an arrow and its retail answer: business process to retail sales at the till; grain to one row per line item; dimensions to date, product, store, promotion; facts to quantity, sales amount, cost, gross profit. Row 2 is violet, with a small receipt doodle beside it (toothpaste 5, apples 10, milk 15, total 30).",
@@ -275,7 +284,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/31-star-schema.png",
+    img: "images/32-star-schema.png",
     title: "facts, dimensions and the star schema",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "A star schema: the violet retail_sales fact table sits in the middle, with the product, date, store and promotion dimension tables around it. Labels read 'facts: numbers, grow fast' and 'dimensions: descriptions, stay small, who, what, where, when'.",
@@ -284,7 +293,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/32-grain.png",
+    img: "images/33-grain.png",
     title: "grain: one row means what?",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "An order-grain table with one row (1001, 2020-01-04, total 30) has a note saying you can't tell which product sold. Below it, a line-item table shows three rows for order 1001: toothpaste 1 = 5, apples 2 = 10, milk 3 = 15, with 5 + 10 + 15 = 30 under the amount column. A blue arrow connects 'best-selling product per day?' to the line items.",
@@ -293,7 +302,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/33-date-dimension.png",
+    img: "images/34-date-dimension.png",
     title: "the date dimension",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "A dim_date table with three rows (2020-01-01 wednesday, holiday 'new year'; 2020-01-03 friday; 2020-01-04 saturday, weekend). The is_weekend and is_holiday columns are violet. A blue arrow joins a fact_orders row (order 1001, date_key 20200104, amount 30) to the 20200104 row. Beside it is the SQL for 'weekend vs weekday sales?' and a note that a raw timestamp cannot say 'holiday'.",
@@ -302,7 +311,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/34-scd-types.png",
+    img: "images/35-scd-types.png",
     title: "slowly changing dimensions",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "Three stacked tables show product 12345, IntelliKidz 1.0, changing department from Education to Strategy. Type 1 overwrites it, with Strategy circled and a note that old Education reports silently change. Type 2 adds a second row, 25984 Strategy, with the same sku. Type 3 adds a prior_department column holding Education.",
@@ -311,7 +320,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.2 Kimball's dimensional data modeling",
-    img: "images/35-snapshots.png",
+    img: "images/36-snapshots.png",
     title: "snapshots: the modern way",
     source: {"label": "3.2 Kimball's dimensional data modeling", "page": 102},
     alt: "Two copies of the product table, ds=2020-01-03 (Education) and ds=2020-01-04 (Strategy), sit beside an orders table. Order 2001 on 2020-01-03 points to the first copy, and order 2002 on 2020-01-04 points to the second. Below are notes: join the latest partition for current values, and it works now because storage is cheap and the idea is simple.",
@@ -320,7 +329,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: "3.3 modeling example: a real-world use case",
-    img: "images/36-model-just-in-time.png",
+    img: "images/37-model-just-in-time.png",
     title: "a real-world case: model just in time",
     source: {"label": "3.3 modeling example: a real-world use case", "page": 123},
     alt: "Three tables left to right: raw events (130+ columns, slow to query), a pageviews model, and a sessions model with example sessions s1 (1 page view, 6 secs, bounced true) and s2 (3 page views, 140 secs, bounced false). A violet-highlighted box states the bounce rule, defined once, with a blue arrow pointing up at the bounced row.",
@@ -329,7 +338,7 @@ window.SLIDES = [
   {
     chapter: "chapter 3: data modeling for analytics",
     section: null,
-    img: "images/37-ch3-key-concepts.png",
+    img: "images/38-ch3-key-concepts.png",
     title: "key concepts: data modeling for analytics",
     source: {"label": "chapter 3", "page": 78},
     alt: "A hand-drawn glossary headed 'chapter 3' with ten terms in two columns of five, each with a one-line grey definition. 'grain' has a violet swipe behind it.",
@@ -338,16 +347,16 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: null,
-    img: "images/38-ch4.png",
+    img: "images/39-ch4.png",
     title: "chapter 4: using data",
     source: {"label": "chapter 4", "page": 142},
     alt: "Chapter 4 divider: \"chapter 4\", the highlighted title \"using data\", and three numbered sections with slide numbers. A doodle shows a browser window with a bar chart.",
-    notes: "Chapter 4 is using data, slides 38 to 44. The three sections are 4.1 data servicing (a tale of three jobs), 4.2 navigating the BI tool space and 4.3 the arc of adoption. This is where the modeled data reaches the people who use it. Slide 44 is the key concepts recap.",
+    notes: "Chapter 4 is using data, slides 39 to 45. The three sections are 4.1 data servicing (a tale of three jobs), 4.2 navigating the BI tool space and 4.3 the arc of adoption. This is where the modeled data reaches the people who use it. Slide 44 is the key concepts recap.",
   },
   {
     chapter: "chapter 4: using data",
     section: "4.1 data servicing: a tale of three jobs",
-    img: "images/39-three-waves.png",
+    img: "images/40-three-waves.png",
     title: "a tale of three jobs: three waves of BI",
     source: {"label": "4.1 data servicing: a tale of three jobs", "page": 143},
     alt: "A timeline with three stops. 1996: a data cube, with a request waiting about 3 weeks and a cube build of about 4 hours. 2006: a desktop chart, fast but numbers disagree. 2016 (highlighted in violet): a cloud warehouse with a shared model, columnar storage on many machines, and metrics defined once. A blue arrow runs from the wave 2 pain to the wave 3 fix.",
@@ -356,7 +365,7 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: "4.1 data servicing: a tale of three jobs",
-    img: "images/40-metrics-drift.png",
+    img: "images/41-metrics-drift.png",
     title: "metrics drift",
     source: {"label": "4.1 data servicing: a tale of three jobs", "page": 143},
     alt: "Two browser dashboards both titled revenue, march: marketing shows 1.20M (sum of amount where status = 'paid') and sales shows 1.35M (status in 'paid', 'pending'), with both numbers highlighted in violet. A confused stick figure stands between them. A blue circle marks pending = 0.15M and 1.20 + 0.15 = 1.35. At the bottom, one shared definition feeds both dashboards, which then show 1.20M each.",
@@ -365,7 +374,7 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: "4.2 navigating the BI tool space",
-    img: "images/41-bi-tool-questions.png",
+    img: "images/42-bi-tool-questions.png",
     title: "five questions for any BI tool",
     source: {"label": "4.2 navigating the BI tool space", "page": 159},
     alt: "A blank browser card marked '?' and labelled 'any BI tool' sits at the left, with an arrow to 'hold the list up to it'. Five numbered questions run down the middle, each with two answer boxes on the right. Question 4, 'does it have a modeling layer?', has a violet swipe behind it.",
@@ -374,7 +383,7 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: "4.3 the arc of adoption",
-    img: "images/42-arc-of-adoption.png",
+    img: "images/43-arc-of-adoption.png",
     title: "the arc of adoption",
     source: {"label": "4.3 the arc of adoption", "page": 171},
     alt: "Three steps across the top: ad-hoc queries, dashboards, self-service. Self-service has a violet swipe. Below them, three boxes read 'more data', 'more questions' and 'more requests', joined by arrows. A blue arrow loops from the last box back to the first, labelled 'the loop feeds itself'.",
@@ -383,7 +392,7 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: "4.3 the arc of adoption",
-    img: "images/43-maturity.png",
+    img: "images/44-maturity.png",
     title: "reporting, insights, predictions",
     source: {"label": "4.3 the arc of adoption", "page": 171},
     alt: "Three rising steps. Reporting shows the question 'how many new users last week?' and the number 1,240. Insights shows churn data plus CRM data leading to 'sales are chasing the wrong segment'. Predictions, highlighted in violet, shows ten day boxes and 'users with 7+ friends in their first 10 days tend to stay'. A stick figure on the first step points up the stairs.",
@@ -392,7 +401,7 @@ window.SLIDES = [
   {
     chapter: "chapter 4: using data",
     section: null,
-    img: "images/44-ch4-key-concepts.png",
+    img: "images/45-ch4-key-concepts.png",
     title: "key concepts: using data",
     source: {"label": "chapter 4", "page": 142},
     alt: "A hand-drawn glossary headed 'chapter 4' with seven terms in two columns (4 left, 3 right), each with a one-line grey definition. 'one definition per metric' has a violet swipe behind it.",
@@ -401,7 +410,7 @@ window.SLIDES = [
   {
     chapter: "chapter 5: conclusion",
     section: "5.1 the end",
-    img: "images/45-the-end.png",
+    img: "images/46-the-end.png",
     title: "ideas outlast tools",
     source: {"label": "5.1 the end", "page": 183},
     alt: "A small recap row of collect, process, present. Left, faded and crossed out: cubes, desktop charts, cloud warehouses, under 'tools change'. Right, ticked, under 'ideas stay': warehouse in the middle, ELT, model once, define metrics once. The word 'ideas' in the title is highlighted in violet, and a stick figure waves goodbye. A credit line reads 'concepts from the analytics setup guidebook'.",

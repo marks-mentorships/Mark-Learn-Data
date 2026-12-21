@@ -3,7 +3,7 @@
 // Reader gets: the talk follows the book: chapter 1 is the high-level overview, chapter 2 is centralizing data; each section shows its slides.
 text('what\u2019s inside: chapters 1 and 2',1000,115,80);
 // [chapter, slides, [[section, slides], ...]]: numbers generated from slides.js when the deck was renumbered
-const B=[['1 · high-level overview of an analytics setup', '4-12', [['1.1 start here: who this talk is for', '5'], ['1.2 a simple setup for people just starting out', '6-8'], ['1.3 a modern analytics stack', '9-10'], ['1.4 our biases of a good analytics stack', '11']]], ['2 · centralizing data', '13-24', [['2.1 consolidating data from source systems', '14-15'], ['2.2 understanding the data warehouse', '16-18'], ['2.3 ETL vs. ELT: what’s the big deal?', '19-20'], ['2.4 transforming data in the ELT paradigm', '21-23']]]];
+const B=[['1 · high-level overview of an analytics setup', '4-13', [['1.1 start here: who this talk is for', '5'], ['1.2 a simple setup for people just starting out', '6-9'], ['1.3 a modern analytics stack', '10-11'], ['1.4 our biases of a good analytics stack', '12']]], ['2 · centralizing data', '14-25', [['2.1 consolidating data from source systems', '15-16'], ['2.2 understanding the data warehouse', '17-19'], ['2.3 ETL vs. ELT: what’s the big deal?', '20-21'], ['2.4 transforming data in the ELT paradigm', '22-24']]]];
 const X0=230,X1=1770,LH=74,GAP=30;
 text('slides',X1,200,38,'end',GREY);
 let y=275;
