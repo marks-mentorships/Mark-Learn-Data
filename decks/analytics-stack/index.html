@@ -30,6 +30,9 @@ a:hover { color:var(--violet); }
 .bar .home { white-space:nowrap; }
 .bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .bar .sec { color:var(--grey); }
+.bar .src { color:var(--grey); white-space:nowrap; }
+.bar .src[hidden] { display:none; }
+.notes .src { color:var(--grey); margin-top:6px; }
 .bar .count { color:var(--grey); font-variant-numeric:tabular-nums; white-space:nowrap; }
 button { font-family:var(--hand); font-size:1.1rem; background:var(--bg); color:var(--ink); border:2px solid var(--ink); border-radius:var(--sketch); padding:2px 14px; cursor:pointer; }
 button:hover { background:var(--hi); }
@@ -47,7 +50,7 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 .toc a:hover, .toc a[aria-current="true"] { background:var(--hi); }
 @media (prefers-reduced-motion:no-preference) { .toc:not([hidden]) { animation:tocin .15s ease-out; } }
 @keyframes tocin { from { opacity:0; } }
-@media (max-width:700px) { .bar .sec { display:none; } }
+@media (max-width:700px) { .bar .sec, .bar .src { display:none; } }
 .stage { position:relative; flex:1; min-height:0; display:flex; touch-action:pan-y; }
 .stage img { flex:1; min-width:0; width:100%; height:100%; object-fit:contain; background:var(--bg); user-select:none; -webkit-user-drag:none; }
 .notes { border-top:2px dashed var(--ink); padding:10px 16px; max-height:30vh; overflow:auto; font-size:1rem; }
@@ -69,6 +72,7 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 <div class="bar">
   <a class="home" href="../../">&larr; Learn Data</a>
   <span class="title" id="title" aria-live="polite"><span class="sec" id="sec"></span><span id="titleText"></span></span>
+  <a class="src" id="src" target="_blank" rel="noopener"></a>
   <span class="count" id="count" aria-live="polite"></span>
   <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
   <button type="button" id="next" aria-label="Next slide">&rarr;</button>
@@ -85,6 +89,7 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 <script>
 (function () {
   var S = window.SLIDES || [], N = S.length;
+  var BOOK = "https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf";
   var $ = function (id) { return document.getElementById(id); };
   var img = $("slide"), cur = 0, links = [];
 
@@ -139,6 +144,21 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
     p.textContent = s.notes || "no notes yet";
     if (!s.notes) p.className = "none";
     n.appendChild(p);
+    var a = $("src"), src = s.source;
+    a.hidden = !src;
+    if (src) {
+      a.href = BOOK + "#page=" + src.page;
+      a.textContent = "book p. " + src.page;
+      a.title = "Source: The Analytics Setup Guidebook (Holistics), " + src.label + ", page " + src.page;
+      var q = document.createElement("p");
+      q.className = "src";
+      q.append("Source: ");
+      var l = document.createElement("a");
+      l.href = a.href; l.target = "_blank"; l.rel = "noopener";
+      l.textContent = "The Analytics Setup Guidebook";
+      q.append(l, " by Holistics, " + src.label + ", page " + src.page + ".");
+      n.appendChild(q);
+    }
     if (cur + 1 < N) new Image().src = S[cur + 1].img; // preload next
   }
   function toggleNotes() {

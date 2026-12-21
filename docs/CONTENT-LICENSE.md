@@ -23,7 +23,7 @@ All code is licensed under the MIT License in ../LICENSE: the renderer in
 ## The analytics stack deck
 
 "The analytics stack, drawn" explains concepts from The Analytics Setup
-Guidebook (https://www.holistics.io/books/setup-analytics/), a free book by
+Guidebook (https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf), a free book by
 Holistics. The text and drawings are original. No text or figures from the book
 are reproduced, and this project is not affiliated with Holistics.
 

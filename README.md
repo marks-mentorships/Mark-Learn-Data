@@ -16,7 +16,7 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/decks/analytics-stack/>. Arrow keys move between
-slides, `N` shows the notes, `T` opens the contents, and the URL hash (`#7`) links to a slide.
+slides, `N` shows the notes (with the book section and page each slide draws on), `T` opens the contents, and the URL hash (`#7`) links to a slide.
 
 ## Render the drawings
 
@@ -53,7 +53,7 @@ Drawings, their scene scripts, slide text and README prose are CC BY 4.0, see
 ## Credit
 
 "The analytics stack, drawn" explains concepts from
-[The Analytics Setup Guidebook](https://www.holistics.io/books/setup-analytics/), a free
+[The Analytics Setup Guidebook](https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf), a free
 book by Holistics. The words and drawings are our own. No book text or figures are
 reproduced, and this project is not affiliated with Holistics.
 

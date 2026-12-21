@@ -13,7 +13,7 @@ arrow([[1700,300],[1680,270],[1650,262]],{strokeWidth:2.4,stroke:GREY});
 text('typo',1745,330,38,'middle',GREY);
 // title
 text('the analytics stack, drawn',1000,545,96);
-text('core ideas, one sketch at a time',1000,625,46,'middle',GREY);
+text('core ideas of the analytics setup guidebook, by holistics',1000,625,46,'middle',GREY);
 // bottom doodle: the tidy pipeline
 highlight(770,715,340,300);
 ['db','crm','csv'].forEach((n,i)=>{const y=745+i*100;rect(330,y,220,70);text(n,440,y+50,42);

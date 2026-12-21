@@ -37,5 +37,5 @@ ideas.forEach((t,i)=>{const y=500+i*110;
 person(1810,990,{s:0.5,pose:'wave',mood:'happy',look:-1});
 text('bye!',1765,590,54);
 
-text('concepts from the analytics setup guidebook',60,1040,40,'start',GREY);
+text('concepts from the analytics setup guidebook, by holistics',60,1040,40,'start',GREY);
 signature();
