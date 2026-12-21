@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The analytics stack, drawn | Learn Data</title>
-<meta name="description" content="42 hand-drawn slides in four chapters on the analytics stack: the big picture, centralizing data, data modeling, using data.">
+<meta name="description" content="44 hand-drawn slides on the analytics stack, following the five chapters of The Analytics Setup Guidebook: high-level overview, centralizing data, data modeling for analytics, using data, conclusion.">
 <meta property="og:title" content="The analytics stack, drawn | Learn Data">
-<meta property="og:description" content="42 hand-drawn slides in four chapters on the analytics stack: the big picture, centralizing data, data modeling, using data.">
+<meta property="og:description" content="44 hand-drawn slides on the analytics stack, following the five chapters of The Analytics Setup Guidebook: high-level overview, centralizing data, data modeling for analytics, using data, conclusion.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/">
 <meta property="og:image" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/images/01-cover.png">
@@ -42,7 +42,9 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 .toc[hidden] { display:none; }
 .toc .panel { background:var(--bg); border:2px solid var(--ink); border-radius:var(--sketch); width:min(560px,100%); max-height:100%; overflow:auto; padding:14px 22px 18px; font-family:var(--hand); }
 .toc h2 { font-size:1.4rem; margin:0 0 6px; }
-.toc h3 { font-size:1rem; font-weight:normal; color:var(--grey); margin:14px 0 2px; }
+.toc h3 { font-size:1.05rem; margin:16px 0 2px; }
+.toc h4 { font-size:.95rem; font-weight:normal; color:var(--grey); margin:6px 0 0 1.4em; }
+.toc h4 + ol { margin-left:1.4em; }
 .toc ol { list-style:none; margin:0; padding:0; }
 .toc li { margin:0; }
 .toc a { display:flex; gap:10px; padding:1px 8px; text-decoration:none; border-radius:var(--sketch); }
@@ -93,12 +95,14 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
   var $ = function (id) { return document.getElementById(id); };
   var img = $("slide"), cur = 0, links = [];
 
-  // Contents: built from SLIDES, grouped by consecutive section.
-  var list = $("tocList"), ol = null, last = null;
+  // Contents: built from SLIDES, the book's chapters (h3) then its sections (h4, indented).
+  var list = $("tocList"), ol = null, ch, sec;
+  function head(tag, text) { var h = document.createElement(tag); h.textContent = text; list.appendChild(h); }
   S.forEach(function (s, i) {
-    if (!ol || s.section !== last) {
-      last = s.section;
-      if (last) { var h = document.createElement("h3"); h.textContent = last; list.appendChild(h); }
+    if (!ol || s.chapter !== ch || s.section !== sec) {
+      if (s.chapter !== ch) { ch = s.chapter; if (ch) head("h3", ch); }
+      sec = s.section;
+      if (sec) head("h4", sec);
       ol = document.createElement("ol"); list.appendChild(ol);
     }
     var a = document.createElement("a"), li = document.createElement("li");
@@ -131,7 +135,8 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
     var s = S[cur];
     img.src = s.img;
     img.alt = s.alt || s.title;
-    $("sec").textContent = s.section ? s.section + " / " : "";
+    var where = s.section || s.chapter; // chapter openers and recaps have no section
+    $("sec").textContent = where && where !== s.title ? where + " / " : "";
     $("titleText").textContent = s.title;
     links.forEach(function (a, j) { if (j === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     $("count").textContent = (cur + 1) + " / " + N;

@@ -7,7 +7,7 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Deck | Slides | About |
 | --- | --- | --- |
-| [The analytics stack, drawn](decks/analytics-stack/) | 42 | Four chapters: the big picture, centralizing data, data modeling, using data. |
+| [The analytics stack, drawn](decks/analytics-stack/) | 44 | Follows the book's table of contents: 1 high-level overview, 2 centralizing data, 3 data modeling for analytics, 4 using data, 5 conclusion. |
 
 ## View locally
 
