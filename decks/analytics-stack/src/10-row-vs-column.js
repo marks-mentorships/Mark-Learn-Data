@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/08-row-vs-column.png
+// out: decks/analytics-stack/images/10-row-vs-column.png
 // Reader gets: a column store keeps each column together, so sum(amount) reads only the amount strip.
 const tbl=(x,y,cw,rh,rows)=>{const w=cw.reduce((a,b)=>a+b,0);
   rect(x,y,w,rh*rows.length,{strokeWidth:3}); line(x,y+rh,x+w,y+rh,{strokeWidth:2.4});

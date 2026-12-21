@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/10-transform-is-select.png
+// out: decks/analytics-stack/images/12-transform-is-select.png
 // Reader gets: a transform is just a saved select that turns raw tables into a tidy output table.
 const tbl=(x,y,cw,rh,rows)=>{const w=cw.reduce((a,b)=>a+b,0);
   rect(x,y,w,rh*rows.length,{strokeWidth:3}); line(x,y+rh,x+w,y+rh,{strokeWidth:2.4});

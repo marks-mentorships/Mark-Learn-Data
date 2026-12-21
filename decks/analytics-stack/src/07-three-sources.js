@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/05-three-sources.png
+// out: decks/analytics-stack/images/07-three-sources.png
 // Reader gets: data comes from app databases, third-party tools via API, and hand-typed sheets, and the sheets are the most error-prone.
 const table=(x,y,cw,rh,rows,size=38)=>{const w=cw.reduce((a,b)=>a+b,0);rect(x,y,w,rh*rows.length,{strokeWidth:2.8});
   for(let r=1;r<rows.length;r++)line(x,y+r*rh,x+w,y+r*rh,{strokeWidth:r===1?3.2:2});

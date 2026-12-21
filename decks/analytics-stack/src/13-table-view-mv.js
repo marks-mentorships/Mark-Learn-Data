@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/11-table-view-mv.png
+// out: decks/analytics-stack/images/13-table-view-mv.png
 // Reader gets: a table stores rows, a view stores only a query it re-runs on every read, a materialized view stores the query's result and refreshes it on a schedule.
 const grid=(x,y,cw,rh,head,rows,o={})=>{const w=cw.reduce((a,b)=>a+b,0),n=rows.length+1,c=o.color||INK,sz=o.size||38;
   rect(x,y,w,rh*n,{stroke:c});line(x,y+rh,x+w,y+rh,{stroke:c,strokeWidth:2.6});

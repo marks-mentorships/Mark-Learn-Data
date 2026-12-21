@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/21-model-just-in-time.png
+// out: decks/analytics-stack/images/23-model-just-in-time.png
 // Reader gets: raw events are turned into small models layer by layer, only when people need them, and the bounce rule lives once in the sessions model.
 const grid=(x,y,cw,rh,rows,hdr=true)=>{const w=cw.reduce((a,b)=>a+b,0),h=rh*rows.length;
   rect(x,y,w,h); if(hdr)line(x,y+rh,x+w,y+rh,{strokeWidth:2.8});

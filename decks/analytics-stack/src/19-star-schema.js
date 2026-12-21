@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/17-star-schema.png
+// out: decks/analytics-stack/images/19-star-schema.png
 // Reader gets: a star schema is one fact table of numbers in the middle, with small dimension tables of descriptions around it.
 text('the star schema',1000,115,80);
 const box=(x,y,w,name,cols,step=50)=>{const h=70+cols.length*step+40;rect(x,y,w,h);text(name,x+w/2,y+55,46);line(x+10,y+78,x+w-10,y+78,{strokeWidth:2.4});

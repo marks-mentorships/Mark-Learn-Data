@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/20-snapshots.png
+// out: decks/analytics-stack/images/22-snapshots.png
 // Reader gets: copy the whole product table into a dated partition every day, then join each order to the partition with its own date.
 text('snapshots: the modern way',1000,115,80);
 const tbl=(x,y,cw,head,rows,rh=66)=>{const w=cw.reduce((a,b)=>a+b,0);rect(x,y,w,rh*(rows.length+1));line(x+8,y+rh,x+w-8,y+rh,{strokeWidth:2.4});

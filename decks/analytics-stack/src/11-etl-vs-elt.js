@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/09-etl-vs-elt.png
+// out: decks/analytics-stack/images/11-etl-vs-elt.png
 // Reader gets: ETL transforms before loading; ELT loads raw data first and transforms inside the warehouse.
 text('ETL vs ELT',1000,115,80);
 const srcs=(y)=>['app db','ads','csv files'].forEach((s,i)=>{rect(290,y+i*64,230,56);text(s,405,y+i*64+40,38);});

@@ -7,7 +7,7 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Deck | Slides | About |
 | --- | --- | --- |
-| [The analytics stack, drawn](decks/analytics-stack/) | 25 | Sources, loading, the warehouse, transforms, modeling and BI. |
+| [The analytics stack, drawn](decks/analytics-stack/) | 27 | Sources, loading, the warehouse, transforms, modeling and BI. |
 
 ## View locally
 

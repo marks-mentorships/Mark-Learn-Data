@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/16-models-on-models.png
+// out: decks/analytics-stack/images/18-models-on-models.png
 // Reader gets: models can be built on other models, and the one you save as a real table is rebuilt from its upstream models every morning.
 text('models built on models',1000,115,80);
 // violet swipe under bookings_revenue
