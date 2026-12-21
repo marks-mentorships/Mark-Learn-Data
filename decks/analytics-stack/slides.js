@@ -170,8 +170,8 @@ window.SLIDES = [
     img: "images/19-data-warehouse.png",
     title: "the data warehouse: why have one",
     source: {"label": "2.2 understanding the data warehouse", "page": 44},
-    alt: "Two small tables, pos_sales and staff_shifts, feed into a warehouse cylinder. That joins them into sales_per_staff (14, 32, 14), where the 12:00 row is violet and a blue arrow says '12:00 is short-staffed'. Below it, a separate 'app db: untouched' cylinder sits under 'reason 2: keep the app fast'.",
-    notes: "Sales sit in one system and staffing in another, so neither one alone tells you anything. The warehouse joins them on the hour and shows that 12:00 has 32 sales per person, against 14 at the other hours, so lunch is short-staffed. The second reason is that heavy analysis runs on the warehouse, so the app's production database is never slowed down.",
+    alt: "Two small tables, pos_sales (from the POS system) and staff_shifts (from the HR system), feed into a warehouse cylinder. That joins them into sales_per_staff (14, 32, 14), where the 12:00 row is violet and a blue arrow says '12:00 is short-staffed'. Below it, a separate 'app db: untouched' cylinder sits under 'reason 2: keep the app fast'.",
+    notes: "Picture a restaurant, the book's example. Sales come from the POS system, the till at the counter, and staffing comes from the HR system that holds the rota. Neither one alone tells you anything. The warehouse joins them on the hour and shows that 12:00 has 32 sales per person, against 14 at the other hours, so lunch is short-staffed. The second reason is that heavy analysis runs on the warehouse, so the app's production database is never slowed down.",
   },
   {
     chapter: "chapter 2: centralizing data",
