@@ -13,7 +13,17 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Comic | Pages | About |
 | --- | --- | --- |
-| [The analytics stack, the comic](comic/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](comic/the-analytics-stack-comic.pdf). |
+| [The analytics stack, the comic](comics/analytics-stack/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](comics/analytics-stack/the-analytics-stack-comic.pdf). |
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `index.html` | The home page. |
+| `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
+| `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, the PDF, `BRIEF.md`. |
+| `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions). |
+| `docs/` | The content licence. |
 
 ## View locally
 
@@ -26,19 +36,19 @@ slides, `N` shows the notes (with the book section and page each slide draws on)
 
 ## Render the drawings
 
-Needs Node 22 (see `.nvmrc`). Details in [drawings/README.md](drawings/README.md).
+Needs Node 22 (see `.nvmrc`). Details in [tools/README.md](tools/README.md).
 
 ```sh
-cd drawings && npm install && cd ..
-npx --prefix drawings playwright install chromium-headless-shell   # once
-node drawings/render.mjs
+cd tools && npm install && cd ..
+npx --prefix tools playwright install chromium-headless-shell   # once
+node tools/render.mjs                    # every deck and comic
 ```
 
-The comic's pages and PDF (rules in [comic/BRIEF.md](comic/BRIEF.md)):
+The comic's pages and PDF (rules in [comics/analytics-stack/BRIEF.md](comics/analytics-stack/BRIEF.md)):
 
 ```sh
-node drawings/render.mjs comic/src/*.js
-node drawings/pdf.mjs comic/images comic/the-analytics-stack-comic.pdf
+node tools/render.mjs comics/analytics-stack/src/*.js
+node tools/pdf.mjs comics/analytics-stack/images comics/analytics-stack/the-analytics-stack-comic.pdf
 ```
 
 ## Add a deck

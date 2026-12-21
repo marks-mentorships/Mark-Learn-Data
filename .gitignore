@@ -4,4 +4,4 @@
 .netlify
 node_modules/
 *.pdf
-!comic/the-analytics-stack-comic.pdf
+!comics/analytics-stack/the-analytics-stack-comic.pdf

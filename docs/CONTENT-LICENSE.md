@@ -6,6 +6,8 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 
 - the drawings under `decks/`: the images, the scene scripts in `decks/*/src/`
   that produce them, and each deck's `slides.js` (titles, alt text, notes)
+- the comics under `comics/`: the page images, the scene scripts in
+  `comics/*/src/`, the PDFs and each comic's `BRIEF.md`
 - the prose in `README.md`
 
 You may share and adapt it for any purpose, including commercially, as long as
@@ -16,13 +18,14 @@ https://github.com/marks-mentorships/learn-data, CC BY 4.0"
 
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-All code is licensed under the MIT License in ../LICENSE: the renderer in
-`drawings/`, the deck pages (`decks/*/index.html`), the home page
+All code is licensed under the MIT License in ../LICENSE: the tools in
+`tools/` (including `comic-kit.js`), the deck and comic pages (`decks/*/index.html`,
+`comics/*/index.html`), the home page
 (`index.html`), and anything else not listed above.
 
-## The analytics stack deck
+## The analytics stack deck and comic
 
-"The analytics stack, drawn" explains concepts from The Analytics Setup
+"The analytics stack, drawn" and its comic explain concepts from The Analytics Setup
 Guidebook (https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf), a free book by
 Holistics. The text and drawings are original. No text or figures from the book
 are reproduced, and this project is not affiliated with Holistics.
