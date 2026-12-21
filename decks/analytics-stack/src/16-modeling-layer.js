@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/14-modeling-layer.png
+// out: decks/analytics-stack/images/16-modeling-layer.png
 // Reader gets: one shared layer defines each business term once, in code, so every dashboard reading through it gets the same answer.
 text('the modeling layer',1000,115,80);
 // top: two dashboards and the words people use

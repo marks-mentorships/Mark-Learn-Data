@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/18-grain.png
+// out: decks/analytics-stack/images/20-grain.png
 // Reader gets: grain is what one row means, and only the most detailed grain (line items) can answer a product-per-day question.
 text('grain: one row means what?',1000,115,80);
 const tbl=(x,y,cw,head,rows,rh=70)=>{const w=cw.reduce((a,b)=>a+b,0);rect(x,y,w,rh*(rows.length+1));line(x+8,y+rh,x+w-8,y+rh,{strokeWidth:2.4});

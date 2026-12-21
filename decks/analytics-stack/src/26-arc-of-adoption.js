@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/24-arc-of-adoption.png
+// out: decks/analytics-stack/images/26-arc-of-adoption.png
 // Reader gets: data use grows from ad-hoc queries to dashboards to self-service (which needs shared definitions), the loop feeds itself, and the questions mature from reporting to insights to predictions.
 text('the arc of adoption',1000,115,80);
 

@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/22-three-waves.png
+// out: decks/analytics-stack/images/24-three-waves.png
 // Reader gets: BI came in three waves (IT cubes, desktop charts, a shared model on a cloud warehouse) and each wave fixed the pain of the one before.
 text('three waves of BI',1000,115,80);
 

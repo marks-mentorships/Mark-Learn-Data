@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/25-the-end.png
+// out: decks/analytics-stack/images/27-the-end.png
 // Reader gets: tools change every few years but the ideas (warehouse in the middle, ELT, model once, define metrics once) stay.
 // violet behind the word "ideas" in the title, drawn first
 highlight(655,52,200,100);

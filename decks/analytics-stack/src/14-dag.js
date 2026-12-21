@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/12-dag.png
+// out: decks/analytics-stack/images/14-dag.png
 // Reader gets: transforms form a dependency graph and run in order, so commissions can only start after revenue has finished.
 text('transforms run in order',1000,115,80);
 const cy=[340,540,740], bh=130;

@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/19-scd-types.png
+// out: decks/analytics-stack/images/21-scd-types.png
 // Reader gets: when a product's department changes there are three fixes, and adding a new row (type 2) keeps old reports unchanged.
 text('slowly changing dimensions',1000,115,80);
 const tbl=(x,y,cw,head,rows,rh=66)=>{const w=cw.reduce((a,b)=>a+b,0);rect(x,y,w,rh*(rows.length+1));line(x+8,y+rh,x+w-8,y+rh,{strokeWidth:2.4});

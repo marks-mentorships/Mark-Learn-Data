@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/13-analyst-bottleneck.png
+// out: decks/analytics-stack/images/15-analyst-bottleneck.png
 // Reader gets: every business question waits on one analyst who holds the mapping from a business term to a table in their head.
 text('the analyst bottleneck',1000,115,80);
 // people first, bubbles on top

@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/04-modern-stack.png
+// out: decks/analytics-stack/images/06-modern-stack.png
 // Reader gets: sources are loaded raw into a warehouse, transformed into clean tables there, and then shown in a dashboard.
 text('the modern analytics stack',1000,115,80);
 highlight(610,200,780,780);

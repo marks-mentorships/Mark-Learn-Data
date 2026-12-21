@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/23-metrics-drift.png
+// out: decks/analytics-stack/images/25-metrics-drift.png
 // Reader gets: two dashboards show different numbers for the same metric because each defines it differently, and one shared definition fixes it.
 text('metrics drift',1000,115,80);
 

@@ -1,5 +1,5 @@
 // size: 2000x1125
-// out: decks/analytics-stack/images/15-model-vs-table.png
+// out: decks/analytics-stack/images/17-model-vs-table.png
 // Reader gets: a model is a query over a physical table plus extra meaning (description, relationship, custom fields), so the model can say more than the table does.
 const grid=(x,y,cw,rh,head,rows,o={})=>{const w=cw.reduce((a,b)=>a+b,0),n=rows.length+1,c=o.color||INK,sz=o.size||38;
   rect(x,y,w,rh*n,{stroke:c});line(x,y+rh,x+w,y+rh,{stroke:c,strokeWidth:2.6});
