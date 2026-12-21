@@ -90,10 +90,12 @@ for (const file of files) {
   const outs = [...src.matchAll(/^\/\/ out: (\S+)/gm)].map(m => m[1]);
   if (!size || !outs.length) { console.log('SKIP (no size/out header):', file); failed++; continue; }
   const [W, H] = [+size[1], +size[2]];
+  // optional "// kit: <repo-relative .js>" headers: shared helpers run before the drawing (e.g. comic/kit.js)
+  const kits = [...src.matchAll(/^\/\/ kit: (\S+)/gm)].map(m => readFileSync(join(ROOT, m[1]), 'utf8')).join('\n');
   const html = `<style>@font-face{font-family:hand;src:url(data:font/woff2;base64,${font})}
 body{margin:0} svg{display:block;background:#fff} text{font-family:hand}</style>
 <svg id=s width=${W} height=${H} viewBox="0 0 ${W} ${H}"></svg>
-<script>${rough}</script><script>const W=${W},H=${H};${helpers}${person}${src}</script>`;
+<script>${rough}</script><script>const W=${W},H=${H};${helpers}${person}${kits}${src}</script>`;
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   let err = null;
   page.on('pageerror', e => { err = e; });

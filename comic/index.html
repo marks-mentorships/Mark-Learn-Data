@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The analytics stack, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people getting into data: an, the first analyst at a small homestay app in Hanoi, learns how data gets from the app to a dashboard. The same four chapters as the talk The analytics stack, drawn.">
+<meta property="og:title" content="The analytics stack, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people getting into data: an, the first analyst at a small homestay app in Hanoi, learns how data gets from the app to a dashboard. The same four chapters as the talk The analytics stack, drawn.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comic/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comic/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic The analytics stack, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">&larr; Learn Data</a>
+  <span class="title">The analytics stack, the comic</span>
+  <a href="the-analytics-stack-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">The analytics stack, the comic</span></h1>
+  <p class="lede">The talk's four chapters, told as a story. an, the first data analyst at a small homestay app in Hanoi, learns how data gets from the app to a dashboard. 48 pages: scroll to read, or <a href="the-analytics-stack-comic.pdf" download>download the PDF</a> (11 MB). The slides are in <a href="../decks/analytics-stack/">the deck</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 overview</a> · <a href="#ch2">2 centralizing data</a> · <a href="#ch3">3 data modeling</a> · <a href="#ch4">4 using data</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about the analytics stack: messy data on top, one tidy path from sources to a chart at the bottom.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who the three main people are, and that the story happens at a small homestay booking app.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is the big picture of how data gets from an app to an answer.">
+  <img src="images/1-02-first-question.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. The founder asks the new analyst a question that sounds simple: bookings last month, by city.">
+  <img src="images/1-03-inside-the-app.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. An app has a front end, a back end and an app database, and the data analysts need lives in the app db.">
+  <img src="images/1-04-one-booking.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. One click on book travels front end, back end, app db and becomes row 44 in bookings.">
+  <img src="images/1-05-heavy-query.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A heavy report run straight on the app db competes with real users and slows the app down.">
+  <img src="images/1-06-read-replica.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A read replica is a read-only copy of the app db, so reports stop slowing the app down.">
+  <img src="images/1-07-sql-vs-nosql.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A nosql app stores nested documents, BI tools speak sql, so that data must be copied into sql first.">
+  <img src="images/1-08-three-jobs.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Every analytics stack does three jobs: collect, process, present (chapters 2, 3 and 4).">
+  <img src="images/1-09-modern-stack.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. The modern stack loads every source as it is into a warehouse, transforms it there, and the dashboard reads the clean tables.">
+  <img src="images/1-10-biases.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. The six opinions this story follows about a good stack, and an's conclusion that step one is a warehouse.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about an bringing data from many places into one warehouse.">
+  <img src="images/2-02-three-sources.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Data lives in three kinds of places (the app db, tools reached by API, hand-typed sheets), and the sheets have the most mistakes.">
+  <img src="images/2-03-incremental-load.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. An copies only the bookings newer than the warehouse's latest created_at, about 10,000 a day instead of all 100M.">
+  <img src="images/2-04-oltp-vs-olap.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. The app asks tiny one-row questions (OLTP) while analysis scans one column over many rows (OLAP), so they need different databases.">
+  <img src="images/2-05-row-vs-column.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A row store keeps each order whole, a column store keeps each column together, so sum(amount) reads only one strip.">
+  <img src="images/2-06-why-a-warehouse.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. A warehouse joins data from different systems that mean nothing alone, and it keeps heavy queries off the app db.">
+  <img src="images/2-07-elt-and-the-lake.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. ETL cleans data on a server before the warehouse; ELT loads it raw (maybe via a cheap data lake) and transforms it inside the warehouse, and ELT won.">
+  <img src="images/2-08-transform-is-select.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A transformation is a SELECT saved as a table: five raw bookings become three tidy rows per day, country and platform.">
+  <img src="images/2-09-table-view-mv.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. A table stores rows, a view stores only the query and re-runs it on every read, a materialized view stores the result and refreshes it on a schedule.">
+  <img src="images/2-10-dag.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Transforms depend on each other, so a scheduler runs them every night in order (the DAG): raw, then clean, then revenue, then commissions.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The chapter's ideas in five lines: incremental load, OLTP vs OLAP and column storage, ELT, transforms as saved SELECTs, and the DAG.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about data modeling, and its picture is one table of numbers with descriptions around it.">
+  <img src="images/3-02-bottleneck.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. With the data in one warehouse, every question goes through an, who alone knows which table answers it, so requests wait for days.">
+  <img src="images/3-03-modeling-layer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. A modeling layer sits between people and raw tables and defines each business word once, in code, so every dashboard shows the same number.">
+  <img src="images/3-04-model-vs-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. A model is a query over a stored table plus meaning (a description, a join, custom fields), so a cancelled booking shows 0 nights even though the table says 2.">
+  <img src="images/3-05-lineage.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. Models can be built on other models (lineage), and a model saved as a table rebuilds everything upstream of it first, so numbers line up.">
+  <img src="images/3-06-kimball-star.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. Kimball's method is four choices in order (process, grain, dimensions, facts), and they produce a star schema: a fact table of numbers with dimension tables around it.">
+  <img src="images/3-07-grain.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. Grain is what one row means; at order grain you cannot tell which product sold, at line-item grain you can, and the rows still add up to the same 30.">
+  <img src="images/3-08-date-dimension.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. A date dimension has one row per day with weekend and holiday flags worked out, so &quot;weekends vs weekdays&quot; is one join and a group by.">
+  <img src="images/3-09-snapshots.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. When a dimension changes, the old fixes are overwrite, add a row or add a column; the modern way is a daily snapshot, and each order joins the copy from its own date.">
+  <img src="images/3-10-just-in-time.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. Models get added only when people keep asking (events, then pageviews, then sessions), and once a rule lives in a model, others answer their own questions without waiting for an.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The chapter's ideas in five lines: models defined once, lineage, kimball's four choices, grain, snapshots and modeling just in time.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about people using the modeled data, the warehouse now feeds a dashboard.">
+  <img src="images/4-02-everyone-wants-numbers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. The warehouse and models are done, the company has grown, and two new team leads want dashboards from an.">
+  <img src="images/4-03-three-waves.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. Serving data went through three waves (IT cubes, desktop charts, a shared model on a cloud warehouse), each fixing the last one's pain.">
+  <img src="images/4-04-two-numbers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. Marketing and sales show the founder two different revenue numbers for the same month.">
+  <img src="images/4-05-nobody-is-wrong.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. Both numbers are right; sales also counts pending orders (0.15M), so 1.20M + 0.15M = 1.35M.">
+  <img src="images/4-06-define-once.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. An defines revenue once in a shared place, and both dashboards read it, so they show the same 1.20M.">
+  <img src="images/4-07-five-questions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. Five questions to hold up to any BI tool, and the modeling layer (define logic once) matters most.">
+  <img src="images/4-08-arc-of-adoption.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. Data use grows from ad-hoc queries to dashboards to self-service, and each step feeds a loop of more data, questions and requests.">
+  <img src="images/4-09-maturity.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. Questions mature from reporting (what happened) to insights (joined sources) to predictions (what will happen), each step built on the one below.">
+  <img src="images/4-10-linh-answers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. With trusted, shared definitions, the founder now answers her own question herself (self-service).">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The chapter's key ideas: metrics drift, one definition per metric, the modeling-layer question, the arc to self-service, and maturity.">
+  <img id="epilogue" src="images/5-01-ideas-outlast-tools.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The tools change every few years, but the ideas (warehouse in the middle, ELT, model once, define metrics once) stay.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and where its ideas come from.">
+  </div>
+  <footer>
+    <p>Concepts from <a href="https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf">The Analytics Setup Guidebook</a> by Holistics. The words and drawings are our own; no book text or figures are reproduced. Not affiliated with Holistics.</p>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
