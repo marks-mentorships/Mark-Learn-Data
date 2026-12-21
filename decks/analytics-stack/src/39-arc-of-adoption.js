@@ -1,6 +1,6 @@
 // size: 2000x1125
 // out: decks/analytics-stack/images/39-arc-of-adoption.png
-// Reader gets: data use grows from ad-hoc queries to dashboards to self-service (which needs shared definitions), the loop feeds itself, and the questions mature from reporting to insights to predictions.
+// Reader gets: data use grows from ad-hoc queries to dashboards to self-service (which needs shared definitions), the loop feeds itself.
 text('the arc of adoption',1000,115,80);
 
 // violet behind self-service, drawn first
@@ -34,18 +34,11 @@ text('only on shared definitions',1660,628,40,'middle',GREY);
 arrow([[590,420],[655,405],[722,420]],{strokeWidth:3});
 arrow([[1280,420],[1335,405],[1382,420]],{strokeWidth:3});
 
-// the loop
-text('more data',330,725,44); text('more questions',1000,725,44); text('more requests',1660,725,44);
-arrow([[470,715],[520,705],[570,715]],{strokeWidth:2.6});
-arrow([[1190,715],[1240,705],[1290,715]],{strokeWidth:2.6});
-arrow([[1660,755],[1500,800],[1000,810],[500,800],[340,762]],{stroke:BLUE,strokeWidth:3});
-
-// maturity ladder
-text('maturity ladder',60,860,40,'start',GREY);
-['reporting','insights','predictions'].forEach((t,i)=>text(t,cx[i],915,50));
-lines(['how many new users','last week?'],cx[0],962,38,46,'middle',GREY);
-lines(['churn + CRM data: sales','chases the wrong segment'],cx[1],962,38,46,'middle',GREY);
-lines(['7+ friends in 10 days','tend to stay'],cx[2],962,38,46,'middle',GREY);
-arrow([[520,905],[590,895],[680,905]],{strokeWidth:2.6});
-arrow([[1330,905],[1400,895],[1470,905]],{strokeWidth:2.6});
+// the loop: three boxes, each one feeds the next, then back to the start
+[340,1000,1660].forEach((x,k)=>rect(x-200,715,400,96,{strokeWidth:3}));
+text('more data',340,780,48); text('more questions',1000,780,48); text('more requests',1660,780,48);
+arrow([[550,763],[600,755],[780,763]],{strokeWidth:3});
+arrow([[1210,763],[1260,755],[1440,763]],{strokeWidth:3});
+arrow([[1660,830],[1560,930],[1000,975],[440,930],[340,838]],{stroke:BLUE,strokeWidth:3.4});
+text('the loop feeds itself',1000,1045,46);
 signature();

@@ -25,12 +25,10 @@ curve([[1340,380],[1410,300],[1480,300]],{strokeWidth:2.6});
 curve([[1340,480],[1410,540],[1480,570]],{strokeWidth:2.6});
 curve([[1340,530],[1410,680],[1480,840]],{strokeWidth:2.6});
 // small labels
-text('facts',1000,960,46);
-text('numbers, grow fast',1000,1012,40,'middle',GREY);
-text('dimensions',290,675,46);
-text('descriptions, stay small',290,728,40,'middle',GREY);
+text('facts',1000,960,50);
+text('numbers, grow fast',1000,1012,42,'middle',GREY);
+text('dimensions',290,690,50);
+text('descriptions, stay small',290,745,42,'middle',GREY);
+text('who, what, where, when',290,800,40,'middle',GREY);
 arrow([[1210,985],[1260,945],[1250,900]],{strokeWidth:2.8,stroke:BLUE});
-// kimball's 4 steps
-text("kimball's 4 steps",60,820,42,'start',GREY);
-lines(['1 pick the process','2 pick the grain','3 pick the dimensions','4 pick the facts'],60,880,40,52);
 signature();

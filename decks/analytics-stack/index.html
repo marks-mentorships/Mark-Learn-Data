@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The analytics stack, drawn | Learn Data</title>
-<meta name="description" content="27 hand-drawn slides on the core ideas of the analytics stack: sources, loading, warehouses, transforms, modeling and BI.">
+<meta name="description" content="42 hand-drawn slides in four chapters on the analytics stack: the big picture, centralizing data, data modeling, using data.">
 <meta property="og:title" content="The analytics stack, drawn | Learn Data">
-<meta property="og:description" content="27 hand-drawn slides on the core ideas of the analytics stack: sources, loading, warehouses, transforms, modeling and BI.">
+<meta property="og:description" content="42 hand-drawn slides in four chapters on the analytics stack: the big picture, centralizing data, data modeling, using data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/">
 <meta property="og:image" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/images/01-cover.png">
@@ -29,11 +29,25 @@ a:hover { color:var(--violet); }
 .bar { display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
 .bar .home { white-space:nowrap; }
 .bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar .sec { color:var(--grey); }
 .bar .count { color:var(--grey); font-variant-numeric:tabular-nums; white-space:nowrap; }
 button { font-family:var(--hand); font-size:1.1rem; background:var(--bg); color:var(--ink); border:2px solid var(--ink); border-radius:var(--sketch); padding:2px 14px; cursor:pointer; }
 button:hover { background:var(--hi); }
 button[aria-pressed="true"] { background:var(--hi); }
 button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; background:var(--bg); }
+.toc { position:fixed; inset:0; z-index:10; background:rgba(255,255,255,.8); display:flex; align-items:flex-start; justify-content:center; padding:56px 12px 12px; }
+.toc[hidden] { display:none; }
+.toc .panel { background:var(--bg); border:2px solid var(--ink); border-radius:var(--sketch); width:min(560px,100%); max-height:100%; overflow:auto; padding:14px 22px 18px; font-family:var(--hand); }
+.toc h2 { font-size:1.4rem; margin:0 0 6px; }
+.toc h3 { font-size:1rem; font-weight:normal; color:var(--grey); margin:14px 0 2px; }
+.toc ol { list-style:none; margin:0; padding:0; }
+.toc li { margin:0; }
+.toc a { display:flex; gap:10px; padding:1px 8px; text-decoration:none; border-radius:var(--sketch); }
+.toc a .n { color:var(--grey); min-width:2ch; text-align:right; font-variant-numeric:tabular-nums; }
+.toc a:hover, .toc a[aria-current="true"] { background:var(--hi); }
+@media (prefers-reduced-motion:no-preference) { .toc:not([hidden]) { animation:tocin .15s ease-out; } }
+@keyframes tocin { from { opacity:0; } }
+@media (max-width:700px) { .bar .sec { display:none; } }
 .stage { position:relative; flex:1; min-height:0; display:flex; touch-action:pan-y; }
 .stage img { flex:1; min-width:0; width:100%; height:100%; object-fit:contain; background:var(--bg); user-select:none; -webkit-user-drag:none; }
 .notes { border-top:2px dashed var(--ink); padding:10px 16px; max-height:30vh; overflow:auto; font-size:1rem; }
@@ -44,7 +58,7 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 @media print {
   @page { size:landscape; margin:0; }
   body { display:block; height:auto; overflow:visible; }
-  .bar, .stage, .notes { display:none !important; }
+  .bar, .stage, .notes, .toc { display:none !important; }
   #print { display:block; }
   #print img { display:block; width:100vw; height:100vh; object-fit:contain; break-after:page; page-break-after:always; }
   #print img:last-child { break-after:auto; page-break-after:auto; }
@@ -54,21 +68,47 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 <body>
 <div class="bar">
   <a class="home" href="../../">&larr; Learn Data</a>
-  <span class="title" id="title" aria-live="polite"></span>
+  <span class="title" id="title" aria-live="polite"><span class="sec" id="sec"></span><span id="titleText"></span></span>
   <span class="count" id="count" aria-live="polite"></span>
   <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
   <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+  <button type="button" id="tocBtn" aria-haspopup="dialog" aria-controls="toc" aria-label="Contents (T)">Contents</button>
   <button type="button" id="notesBtn" aria-pressed="false" aria-controls="notes" aria-label="Toggle notes (N)">Notes</button>
 </div>
 <div class="stage" id="stage"><img id="slide" alt="" draggable="false"></div>
 <div class="notes" id="notes" hidden></div>
+<div class="toc" id="toc" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tocH"><h2 id="tocH">Contents</h2><div id="tocList"></div></div>
+</div>
 <div id="print" aria-hidden="true"></div>
 <script src="slides.js"></script>
 <script>
 (function () {
   var S = window.SLIDES || [], N = S.length;
   var $ = function (id) { return document.getElementById(id); };
-  var img = $("slide"), cur = 0;
+  var img = $("slide"), cur = 0, links = [];
+
+  // Contents: built from SLIDES, grouped by consecutive section.
+  var list = $("tocList"), ol = null, last = null;
+  S.forEach(function (s, i) {
+    if (!ol || s.section !== last) {
+      last = s.section;
+      if (last) { var h = document.createElement("h3"); h.textContent = last; list.appendChild(h); }
+      ol = document.createElement("ol"); list.appendChild(ol);
+    }
+    var a = document.createElement("a"), li = document.createElement("li");
+    a.href = "#" + (i + 1);
+    a.innerHTML = '<span class="n"></span><span></span>';
+    a.firstChild.textContent = i + 1; a.lastChild.textContent = s.title;
+    li.appendChild(a); ol.appendChild(li); links.push(a);
+  });
+  function tocOpen() { return !$("toc").hidden; }
+  function toggleToc(open) {
+    $("toc").hidden = !open;
+    if (open) links[cur].focus(); else $("tocBtn").focus();
+  }
+  $("tocBtn").onclick = function () { toggleToc(true); };
+  $("toc").addEventListener("click", function (e) { if (e.target === this || e.target.closest("a")) toggleToc(false); });
 
   // Hash is 1-based and the source of truth. Junk -> 1, too big -> N, too small -> 1.
   function fromHash() {
@@ -86,7 +126,9 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
     var s = S[cur];
     img.src = s.img;
     img.alt = s.alt || s.title;
-    $("title").textContent = s.title;
+    $("sec").textContent = s.section ? s.section + " / " : "";
+    $("titleText").textContent = s.title;
+    links.forEach(function (a, j) { if (j === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     $("count").textContent = (cur + 1) + " / " + N;
     $("prev").disabled = cur === 0;
     $("next").disabled = cur === N - 1;
@@ -113,6 +155,16 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
+    if (tocOpen()) { // panel owns the keyboard: no slide keys behind it
+      if (k === "Escape" || k === "t" || k === "T") { toggleToc(false); e.preventDefault(); }
+      else if (k === "Tab") { // keep focus inside the panel
+        var f = links, first = f[0], lastL = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { lastL.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === lastL) { first.focus(); e.preventDefault(); }
+      }
+      return;
+    }
+    if (k === "t" || k === "T") { toggleToc(true); return; }
     // Space/Enter on a focused button must keep its normal click behaviour.
     if ((k === " " || k === "Enter") && e.target.closest && e.target.closest("button, a")) return;
     var d = { ArrowRight: 1, PageDown: 1, " ": 1, ArrowLeft: -1, PageUp: -1 }[k];

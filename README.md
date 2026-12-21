@@ -7,7 +7,7 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Deck | Slides | About |
 | --- | --- | --- |
-| [The analytics stack, drawn](decks/analytics-stack/) | 27 | Sources, loading, the warehouse, transforms, modeling and BI. |
+| [The analytics stack, drawn](decks/analytics-stack/) | 42 | Four chapters: the big picture, centralizing data, data modeling, using data. |
 
 ## View locally
 
@@ -16,7 +16,7 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/decks/analytics-stack/>. Arrow keys move between
-slides, `N` shows the notes, and the URL hash (`#7`) links to a slide.
+slides, `N` shows the notes, `T` opens the contents, and the URL hash (`#7`) links to a slide.
 
 ## Render the drawings
 
