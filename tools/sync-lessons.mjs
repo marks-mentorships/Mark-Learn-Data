@@ -60,11 +60,13 @@ const BANNED = bannedWords(process.env.BANNED_WORDS, join(ROOT, 'tools/.banned-w
 
 // Actions logs are public, and a line that starts with :: is a command there. Error messages quote
 // course text, so print them on one line and without the banned words.
+const logLine = (message, banned = BANNED) => `sync-lessons: ${String(message).replace(/[\s\p{Cc}]+/gu, ' ').slice(0, 500)}`.replace(new RegExp(banned, 'gi'), '[banned]');
 process.on('uncaughtException', e => {
-  const where = String(e?.stack).split('\n').filter(l => /^ +at .*sync-lessons\.mjs/.test(l)).join('\n');
-  console.error(`sync-lessons: ${String(e?.message).replace(/[\s\p{Cc}]+/gu, ' ').slice(0, 500)}\n${where}`.replace(new RegExp(BANNED, 'gi'), '[banned]'));
+  const where = String(e?.stack).split('\n').filter(l => /^ +at .*sync-lessons\.mjs:\d/.test(l)).join('\n');
+  console.error(logLine(e?.message) + '\n' + where);
   process.exit(1);
 });
+assert.equal(logLine('a zyxco\n::error::b\r\x1b[1m', /zyxco/i), 'sync-lessons: a [banned] ::error::b [1m');
 
 // Course text that has a banned word is reworded, and a drawing whose alt text has one is left out.
 // A private repo address written out in the text is replaced too. A real link to one fails the scan.
@@ -74,14 +76,14 @@ function scan(text, where, banned = BANNED) {
   for (const t of [text, plain(text)]) { // never print what was found: Actions logs are public
     assert.ok(!banned.test(t), `${where}: banned word`);
     for (const [re, what] of FORBIDDEN) assert.ok(!re.test(t), `${where}: ${what}`);
-    for (const [, name] of t.matchAll(/(?:\/Users\/+|\/home\/+|\b[A-Za-z]:[\\/]+[Uu]sers[\\/]+)([^/\\\s<>&"']*)/g)) {
+    for (const [, name] of t.matchAll(/(?:\/Users\/+|(?<!\w)\/users\/+|\/home\/+|\b[A-Za-z]:[\\/]+[Uu]sers[\\/]+)([^/\\\s<>&"']*)/g)) {
       assert.ok(EXAMPLE_USERS.has(name.replace(/[.,:;)]+$/, '')), `${where}: local path`);
     }
   }
 }
 
 // Scan a page as written, and as read: tags can split a word, and a browser tidies up an address.
-const INLINE = new Set('#text a code strong em sup sub span'.split(' '));
+const INLINE = new Set('#text a code strong em del sup sub'.split(' '));
 function scanPage(html, where, banned = BANNED) {
   const values = [];
   const read = node => {
@@ -89,6 +91,7 @@ function scanPage(html, where, banned = BANNED) {
       values.push(value);
       if (name === 'href' && URL.canParse(value)) values.push(new URL(value).href);
     }
+    if (/^h\d$/.test(node.nodeName)) values.push(textOf(node)); // build-search joins a heading like this
     const inner = node.value ?? (node.childNodes ?? []).map(read).join('');
     return INLINE.has(node.nodeName) ? inner : ` ${inner} `;
   };
@@ -101,12 +104,12 @@ function scanPage(html, where, banned = BANNED) {
 for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github.com:x/learn_spark.git', '/home/alice/x', 'sk-ant-' + 'a1'.repeat(20),
   'gh repo clone marks-mentorships/learn_dbt', 'https://api.github.com/repos/x/learn_spark', 'https://raw.githubusercontent.com/x/learn_airflow/main/a',
   'https://marks-mentorships.github.io/learn_dbt/', 'https://github.com/x/learn%5Fdbt', 'https://github.com/x/learn%255Fdbt', 'https://github.com//x//learn_dbt',
-  '/Users//alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
+  '/Users//alice', '/users/alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
   'sk-proj-' + 'a1'.repeat(20), 'ASIA' + 'A1'.repeat(8), 'AIza' + 'a1b2c'.repeat(7), 'glpat-' + 'a1'.repeat(10), 'npm_' + 'a1'.repeat(18),
   'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:hunter2@db.test/']) {
   assert.throws(() => scan(bad, 'self-check'), undefined, 'scan missed ' + bad);
 }
-scan('/home/sam/x /Users/you PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
+scan('/home/sam/x /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
 
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const titleHtml = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -244,6 +247,7 @@ function cleanPng(path, bytes) {
   fails('<p "onclick=x>a</p>', /malformed HTML/);
   fails('<a href="b.md" href="javascript:x">a</a>', /malformed HTML/);
   fails('<img src="x', /malformed HTML/);
+  fails('<pre>\n\nx</pre>', /read this page differently/); // the first line break is lost on a second read
   for (const url of ['javascript:x', ' JaVaScript:x', 'java&#10;script:x', '&#106;avascript:x', 'data:text/html,x', 'vbscript:x', '../../exercises/x.sql']) {
     fails(`<a href="${url}">a</a>`, /not a lesson/);
   }
@@ -272,7 +276,7 @@ function cleanPng(path, bytes) {
   assert.throws(() => cleanPng('a.png', png([], deflateSync(Buffer.alloc(9)))), /pixel data/);
 
   const two = bannedWords('Zyxco\nBlue Fin\nA&B', '', false);
-  for (const bad of ['Zy<em>xco</em>', '<code>zy</code><code>xco</code>', 'Zy\u200bxco', 'Zy\u3164xco', 'Zy&shy;xco', '\uff3a\uff59\uff58\uff43\uff4f', 'Zyxc\u00f3', 'Blue\nFin', 'Blue&nbsp;Fin', 'A&amp;B',
+  for (const bad of ['Zy<em>xco</em>', 'Zy<del></del>xco', '/Users/<del></del>alice', '</p><h2>Zy<br>xco</h2><p>', '</p><h2>/Users/<img alt="" src="a.png">alice</h2><p>', '<code>zy</code><code>xco</code>', 'Zy\u200bxco', 'Zy\u3164xco', 'Zy&shy;xco', '\uff3a\uff59\uff58\uff43\uff4f', 'Zyxc\u00f3', 'Blue\nFin', 'Blue&nbsp;Fin', 'A&amp;B',
     '<a href="https://e.test" title="A&amp;B">x</a>', '<a href="https://%5Ayxco.test/">x</a>', '/Users/<em>alice</em>', 'sk-ant-<em>' + 'a1'.repeat(20) + '</em>',
     'https://github.com/x/learn_<em>dbt</em>', '<a href="https://github.com/x/y/../learn_dbt">x</a>', '<a href="https:\\\\github.com\\x\\learn_dbt">x</a>', '<a href="https://github.com/x/learn&#9;_dbt">x</a>']) {
     assert.throws(() => scanPage(`<p>${bad}</p>`, 'self-check', two), /self-check: (banned word|link to a private|local path|secret)/, 'scan missed ' + bad);
@@ -391,6 +395,30 @@ ${sections.join('\n')}`));
     if (typeof content === 'string') scanPage(content, `${repo}/${path}`);
   }
   return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1 };
+}
+
+// self-check of a whole course
+{
+  const tmp = mkdtempSync(join(tmpdir(), 'sync-lessons-'));
+  try {
+    const repo = 'learn_terminal', curriculum = join(tmp, repo, 'curriculum.yaml');
+    const config = [{ repo, public: true, title: 'T', command: 'x', description: 'D' }];
+    const item = extra => `stages: [{title: S, items: [{type: lesson, title: L, file: lessons/a.html${extra}}]}]`;
+    mkdirSync(join(tmp, repo, 'lessons'), { recursive: true });
+    writeFileSync(join(tmp, repo, 'lessons/a.html'), '<!doctype html><html><head><title>x</title></head><body><h1>A</h1></body></html>');
+    for (const platform of ['constructor', '__proto__', 'mac']) {
+      writeFileSync(curriculum, item(', platform: ' + platform));
+      const { files } = build(tmp, repo, config);
+      assert.deepEqual([...files.keys()], ['lessons/a.html', 'index.html']);
+      assert.equal(files.get('index.html').includes('class="tag"'), platform === 'mac', platform);
+    }
+    symlinkSync(join(tmp, repo), join(tmp, 'learn_snowflake'));
+    assert.throws(() => build(tmp, 'learn_snowflake', [{ ...config[0], repo: 'learn_snowflake' }]), /is a symlink/);
+    writeFileSync(curriculum, 'stages: []');
+    assert.throws(() => build(tmp, repo, config), /no lessons/);
+  } finally {
+    rmSync(tmp, { recursive: true });
+  }
 }
 
 const [from, ...names] = args;
