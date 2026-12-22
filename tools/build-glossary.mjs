@@ -138,13 +138,10 @@ ${body}
   };
   box.hidden = false;
   input.addEventListener('input', filter);
-  // a letter or term link must work while a filter hides its target
-  addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (!input.value || !target) return;
-    input.value = '';
-    filter();
-    target.scrollIntoView();
+  // a letter or term link must work while a filter hides its target; runs before the browser jumps
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && document.getElementById(a.hash.slice(1))?.closest('[hidden]')) { input.value = ''; filter(); }
   });
   filter();
 })();
