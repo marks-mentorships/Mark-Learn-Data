@@ -27,7 +27,7 @@ window.SLIDES = [
     title: "what’s inside: chapters 3 to 5",
     source: {"label": "table of contents", "page": 5},
     alt: "A hand-drawn contents list: chapter 3, data modeling for analytics, with sections 3.1 to 3.3, chapter 4, using data, with sections 4.1 to 4.3, and chapter 5, conclusion, with the end. Slide numbers sit in grey on the right, and chapter 3 has a violet swipe.",
-    notes: "Chapter 3, data modeling for analytics, is the heart of the book. Chapter 4 is about using data, and slide 46 closes the talk. The slide numbers on the right let you jump straight to a section with #number in the address bar.",
+    notes: "Chapter 3, data modeling for analytics, is the heart of the book. Chapter 4 is about using data, slide 46 puts the whole stack together in one real example, and slide 47 closes the talk. The slide numbers on the right let you jump straight to a section with #number in the address bar.",
   },
   {
     chapter: "chapter 1: high-level overview of an analytics setup",
@@ -410,7 +410,16 @@ window.SLIDES = [
   {
     chapter: "chapter 5: conclusion",
     section: "5.1 the end",
-    img: "images/46-the-end.png",
+    img: "images/46-end-to-end.png",
+    title: "end to end: one real stack",
+    source: null,
+    alt: "One real data stack drawn left to right under the headings sources, ingest, lake, load, warehouse and use. Six sources: marketing APIs, ops APIs, partner files, partner email, web events and RDS tables. An apis processor and an email processor feed a cylinder labelled S3, data lake, highlighted in violet, holding folders dt=2026-12-19 to dt=2026-12-21. Airbyte and COPY load from S3 into a redshift box, where raw schemas flow through stg, int and marts, bracketed as dbt, with CI/CD on every PR. Dashed arrows labelled skip S3 run from marketing APIs to airbyte and from web events and RDS tables straight into redshift. Redshift feeds a bidding model, Mode BI and Hex notebooks. A blue arrow runs from redshift through a hightouch, reverse ETL box back to marketing APIs. A long arrow along the bottom reads airflow on MWAA: runs every step on a schedule.",
+    notes: "Here is every idea from this talk in one real setup. There are six sources: the ad platforms' marketing APIs, the company's own APIs for leads, quotes and policies, files that partners drop off, partner emails with files attached, website events tracked with Snowplow, and the app's Postgres and MySQL tables on RDS. Two small Python jobs pull the APIs and read the inbox. Most data lands first in S3, the data lake: raw files in one folder per day, an archive you can always rebuild from. Airbyte and Redshift's COPY command then load those files into Redshift, the warehouse. Some data skips the lake: marketing APIs go straight through Airbyte, and web events and database tables go straight into Redshift. Inside Redshift, dbt turns raw schemas into staging, intermediate and mart models, and every change is tested on a pull request before it ships. The marts feed a real-time bidding model, Mode dashboards and Hex notebooks. Two new words: reverse ETL means copying results from the warehouse back into the tools people work in, here Hightouch sending audiences to the ad platforms. Orchestration means one tool starts every step in the right order on a schedule: here that is Airflow, run by AWS as MWAA.",
+  },
+  {
+    chapter: "chapter 5: conclusion",
+    section: "5.1 the end",
+    img: "images/47-the-end.png",
     title: "ideas outlast tools",
     source: {"label": "5.1 the end", "page": 183},
     alt: "A small recap row of collect, process, present. Left, faded and crossed out: cubes, desktop charts, cloud warehouses, under 'tools change'. Right, ticked, under 'ideas stay': warehouse in the middle, ELT, model once, define metrics once. The word 'ideas' in the title is highlighted in violet, and a stick figure waves goodbye. A credit line reads 'concepts from the analytics setup guidebook'.",

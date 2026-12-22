@@ -7,7 +7,7 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Deck | Slides | About |
 | --- | --- | --- |
-| [The analytics stack, drawn](decks/analytics-stack/) | 46 | A talk for people getting into data. Follows the book's table of contents: 1 high-level overview, 2 centralizing data, 3 data modeling for analytics, 4 using data, 5 conclusion. Also as a [PDF](pdfs/the-analytics-stack-drawn.pdf). |
+| [The analytics stack, drawn](decks/analytics-stack/) | 47 | A talk for people getting into data. Follows the book's table of contents: 1 high-level overview, 2 centralizing data, 3 data modeling for analytics, 4 using data, 5 conclusion. Also as a [PDF](pdfs/the-analytics-stack-drawn.pdf). |
 
 ## Comics
 

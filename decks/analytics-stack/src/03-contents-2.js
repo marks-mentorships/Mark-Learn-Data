@@ -3,7 +3,7 @@
 // Reader gets: chapter 3 (data modeling) is the heart of it, then chapter 4 (using data) and the end; each section shows its slides.
 text('what\u2019s inside: chapters 3 to 5',1000,115,80);
 // [chapter, slides, [[section, slides], ...]]: numbers generated from slides.js when the deck was renumbered
-const B=[['3 · data modeling for analytics', '26-38', [['3.1 data modeling layer & concepts', '27-30'], ['3.2 Kimball’s dimensional data modeling', '31-36'], ['3.3 modeling example: a real-world use case', '37']]], ['4 · using data', '39-45', [['4.1 data servicing: a tale of three jobs', '40-41'], ['4.2 navigating the BI tool space', '42'], ['4.3 the arc of adoption', '43-44']]], ['5 · conclusion', '46', [['the end', '46']]]];
+const B=[['3 · data modeling for analytics', '26-38', [['3.1 data modeling layer & concepts', '27-30'], ['3.2 Kimball’s dimensional data modeling', '31-36'], ['3.3 modeling example: a real-world use case', '37']]], ['4 · using data', '39-45', [['4.1 data servicing: a tale of three jobs', '40-41'], ['4.2 navigating the BI tool space', '42'], ['4.3 the arc of adoption', '43-44']]], ['5 · conclusion', '46-47', [['the end', '46-47']]]];
 const X0=230,X1=1770,LH=74,GAP=30;
 text('slides',X1,200,38,'end',GREY);
 let y=275;
