@@ -1,6 +1,6 @@
 // Bind every PNG in a folder, in file-name order, into one PDF: one image per page, page size = the first image's size.
-// Usage: node tools/pdf.mjs comics/analytics-stack/images comics/analytics-stack/the-analytics-stack-comic.pdf
-//        node tools/pdf.mjs decks/analytics-stack/images the-analytics-stack-drawn.pdf
+// Usage: node tools/pdf.mjs comics/analytics-stack/images pdfs/the-analytics-stack-comic.pdf
+//        node tools/pdf.mjs decks/analytics-stack/images pdfs/the-analytics-stack-drawn.pdf
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';

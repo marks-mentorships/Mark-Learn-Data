@@ -13,7 +13,7 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 
 | Comic | Pages | About |
 | --- | --- | --- |
-| [The analytics stack, the comic](comics/analytics-stack/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](comics/analytics-stack/the-analytics-stack-comic.pdf). |
+| [The analytics stack, the comic](comics/analytics-stack/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](pdfs/the-analytics-stack-comic.pdf). |
 
 ## Layout
 
@@ -21,8 +21,9 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 | --- | --- |
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
-| `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, the PDF, `BRIEF.md`. |
+| `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
 | `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions). |
+| `pdfs/` | Every generated PDF (one per deck or comic). |
 | `docs/` | The content licence. |
 
 ## View locally
@@ -48,7 +49,8 @@ The comic's pages and PDF (rules in [comics/analytics-stack/BRIEF.md](comics/ana
 
 ```sh
 node tools/render.mjs comics/analytics-stack/src/*.js
-node tools/pdf.mjs comics/analytics-stack/images comics/analytics-stack/the-analytics-stack-comic.pdf
+node tools/pdf.mjs comics/analytics-stack/images pdfs/the-analytics-stack-comic.pdf
+node tools/pdf.mjs decks/analytics-stack/images pdfs/the-analytics-stack-drawn.pdf
 ```
 
 ## Add a deck

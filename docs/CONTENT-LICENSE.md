@@ -7,7 +7,8 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 - the drawings under `decks/`: the images, the scene scripts in `decks/*/src/`
   that produce them, and each deck's `slides.js` (titles, alt text, notes)
 - the comics under `comics/`: the page images, the scene scripts in
-  `comics/*/src/`, the PDFs and each comic's `BRIEF.md`
+  `comics/*/src/` and each comic's `BRIEF.md`
+- the PDFs in `pdfs/`, which bind those images
 - the prose in `README.md`
 
 You may share and adapt it for any purpose, including commercially, as long as
