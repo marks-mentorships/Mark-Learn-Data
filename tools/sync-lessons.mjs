@@ -16,6 +16,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSy
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { defaultTreeAdapter as tree, parse as parseHtml, serialize } from 'parse5';
 import { parse } from 'yaml';
 import { css, nav } from './nav.mjs';
@@ -34,35 +35,75 @@ const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.0 learn install `;
 // home folders the lessons use as examples; any other name looks like somebody's real machine
 const EXAMPLE_USERS = new Set(['', 'sam', 'you', 'YOUR_NAME']);
 const FORBIDDEN = [
-  [/[\w.-]+\/learn_(dbt|airflow|spark)\b(?=[^<\s]*)(?<=github\.com[/:][\w.-]+\/learn_\w+)/i, 'link to a private repo'],
+  [/(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)learn_(dbt|airflow|spark)\b/i, 'link to a private repo'],
   [/\/var\/folders\/|\/private\/(tmp|var)\//, 'local temp path'],
-  [/sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|xox[abp]-\d[\w-]{20,}|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/, 'secret-looking string'],
+  [/sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/, 'secret-looking string'],
 ];
+
+// Undo what hides a word from a search but not from a reader: percent-encoding, accents, full-width
+// letters, invisible characters. shortcut: look-alike letters of other alphabets still pass.
+const unescape = s => {
+  const once = s.replace(/(?:%[\da-f]{2})+/gi, m => Buffer.from(m.replaceAll('%', ''), 'hex').toString());
+  return once === s ? s : unescape(once);
+};
+const plain = s => unescape(s).normalize('NFKD').replace(/[\p{Cf}\p{DI}\p{M}]|(?!\s)\p{Cc}/gu, '').replace(/\s+/g, ' ');
 
 // A RegExp for the words that must never be published.
 function bannedWords(env, file, skip) {
   if (skip) return /(?!)/; // matches nothing
   const words = (env?.trim() || (existsSync(file) ? readFileSync(file, 'utf8') : '')).split(/[\n,]/).map(w => w.trim()).filter(Boolean);
   assert.ok(words.length, 'no banned words: set BANNED_WORDS (in GitHub Actions: the repository secret of that name) or create tools/.banned-words');
-  return new RegExp(words.map(w => w.replace(/[^\w\s]/g, '\\$&')).join('|'), 'i');
+  return new RegExp(words.flatMap(w => [w, plain(w)]).map(w => w.replace(/[^\w\s]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|'), 'i');
 }
 const args = process.argv.slice(2).filter(a => a !== '--no-banned-check');
 const BANNED = bannedWords(process.env.BANNED_WORDS, join(ROOT, 'tools/.banned-words'), args.length < process.argv.length - 2);
+
+// Actions logs are public, and a line that starts with :: is a command there. Error messages quote
+// course text, so print them on one line and without the banned words.
+process.on('uncaughtException', e => {
+  const where = String(e?.stack).split('\n').filter(l => /^ +at .*sync-lessons\.mjs/.test(l)).join('\n');
+  console.error(`sync-lessons: ${String(e?.message).replace(/[\s\p{Cc}]+/gu, ' ').slice(0, 500)}\n${where}`.replace(new RegExp(BANNED, 'gi'), '[banned]'));
+  process.exit(1);
+});
 
 // Course text that has a banned word is reworded, and a drawing whose alt text has one is left out.
 // A private repo address written out in the text is replaced too. A real link to one fails the scan.
 const PRIVATE_URL = /:?\s*https:\/\/github\.com\/marks-mentorships\/learn_(?:dbt|airflow|spark)(?:\.git)?\b/g;
 
 function scan(text, where, banned = BANNED) {
-  assert.ok(!banned.test(text), `${where}: banned word`); // never print the word: Actions logs are public
-  for (const [re, what] of FORBIDDEN) assert.ok(!re.test(text), `${where}: ${what}: ${text.match(re)?.[0]}`);
-  for (const [path, name] of text.matchAll(/(?:\/Users\/|\/home\/|\b[A-Z]:\\Users\\)([^/\\\s<&"']*)/g)) {
-    assert.ok(EXAMPLE_USERS.has(name.replace(/[.,:;)]+$/, '')), `${where}: local path: ${path}`);
+  for (const t of [text, plain(text)]) { // never print what was found: Actions logs are public
+    assert.ok(!banned.test(t), `${where}: banned word`);
+    for (const [re, what] of FORBIDDEN) assert.ok(!re.test(t), `${where}: ${what}`);
+    for (const [, name] of t.matchAll(/(?:\/Users\/+|\/home\/+|\b[A-Za-z]:[\\/]+[Uu]sers[\\/]+)([^/\\\s<>&"']*)/g)) {
+      assert.ok(EXAMPLE_USERS.has(name.replace(/[.,:;)]+$/, '')), `${where}: local path`);
+    }
   }
 }
 
+// Scan a page as written, and as read: tags can split a word, and a browser tidies up an address.
+const INLINE = new Set('#text a code strong em sup sub span'.split(' '));
+function scanPage(html, where, banned = BANNED) {
+  const values = [];
+  const read = node => {
+    for (const { name, value } of node.attrs ?? []) {
+      values.push(value);
+      if (name === 'href' && URL.canParse(value)) values.push(new URL(value).href);
+    }
+    const inner = node.value ?? (node.childNodes ?? []).map(read).join('');
+    return INLINE.has(node.nodeName) ? inner : ` ${inner} `;
+  };
+  scan(html, where, banned);
+  scan(read(parseHtml(html)), where, banned);
+  for (const value of values) scan(value, where, banned);
+}
+
 // self-check: the nightly job publishes without review, so prove the scan still bites
-for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github.com:x/learn_spark.git', '/home/alice/x', 'sk-ant-' + 'a1'.repeat(20)]) {
+for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github.com:x/learn_spark.git', '/home/alice/x', 'sk-ant-' + 'a1'.repeat(20),
+  'gh repo clone marks-mentorships/learn_dbt', 'https://api.github.com/repos/x/learn_spark', 'https://raw.githubusercontent.com/x/learn_airflow/main/a',
+  'https://marks-mentorships.github.io/learn_dbt/', 'https://github.com/x/learn%5Fdbt', 'https://github.com/x/learn%255Fdbt', 'https://github.com//x//learn_dbt',
+  '/Users//alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
+  'sk-proj-' + 'a1'.repeat(20), 'ASIA' + 'A1'.repeat(8), 'AIza' + 'a1b2c'.repeat(7), 'glpat-' + 'a1'.repeat(10), 'npm_' + 'a1'.repeat(18),
+  'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:hunter2@db.test/']) {
   assert.throws(() => scan(bad, 'self-check'), undefined, 'scan missed ' + bad);
 }
 scan('/home/sam/x /Users/you PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
@@ -126,9 +167,11 @@ function rewrite(page, source, pages, readImage, banned = BANNED) {
     }
   };
   for (const child of [...body.childNodes]) visit(child);
+  const html = serialize(body).trim();
+  assert.ok(serialize(find(parseHtml(html), 'body')) === html, `${source}: a browser would read this page differently`);
   const h1 = find(body, 'h1');
   assert.ok(h1, `${source}: no <h1>`);
-  return { html: serialize(body).trim(), title: esc(textOf(h1)) };
+  return { html, title: esc(textOf(h1)) };
 }
 
 // Read files of one course repo. Symlinks are refused at every level, so nothing outside it is read.
@@ -142,13 +185,36 @@ function reader(dir) {
   };
 }
 
-// No svg: it can hold scripts. The first bytes must match the extension, so text cannot pass as an image.
-const IMAGES = { png: /^\x89PNG\r\n\x1a\n/, jpg: /^\xff\xd8\xff/, jpeg: /^\xff\xd8\xff/, gif: /^GIF8[79]a/, webp: /^RIFF[^]{4}WEBP/ };
-function checkImage(path, bytes) {
-  const magic = IMAGES[posix.extname(path).slice(1).toLowerCase()];
-  assert.ok(magic, `${path}: image type not allowed`);
-  assert.match(bytes.toString('latin1', 0, 12), magic, `${path}: not really an image of that type`);
-  return bytes;
+// PNG only. Metadata and data hidden between or after the parts of the file could leak a name or a
+// path, so keep only the chunks that draw the picture, and refuse a file whose pixel data has extras.
+const CHUNKS = { __proto__: null, IHDR: 13, PLTE: 768, tRNS: 256, sRGB: 1, IDAT: Infinity, IEND: 0 }; // name: most bytes
+function cleanPng(path, bytes) {
+  const need = (ok, why) => assert.ok(ok, `${path}: not a clean PNG: ${why}`);
+  need(/\.png$/i.test(path), 'file name');
+  need(bytes.toString('latin1', 0, 8) === '\x89PNG\r\n\x1a\n', 'first bytes');
+  const kept = [bytes.subarray(0, 8)], data = [];
+  let header;
+  for (let at = 8, name; name !== 'IEND';) {
+    need(at + 12 <= bytes.length, 'cut off');
+    const size = bytes.readUInt32BE(at), end = at + 12 + size;
+    need(end <= bytes.length, 'cut off');
+    name = bytes.toString('latin1', at + 4, at + 8);
+    need(crc32(bytes.subarray(at + 4, end - 4)) === bytes.readUInt32BE(end - 4), 'checksum');
+    need((name === 'IHDR') === (at === 8), 'header');
+    if (name in CHUNKS) {
+      need(size <= CHUNKS[name], name + ' too long');
+      kept.push(bytes.subarray(at, end));
+      if (name === 'IHDR') header = bytes.subarray(at + 8, end - 4);
+      if (name === 'IDAT') data.push(bytes.subarray(at + 8, end - 4));
+    }
+    at = end;
+  }
+  need(header.length === 13 && header[12] === 0, 'interlaced');
+  const bits = header[8] * { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[header[9]];
+  const packed = Buffer.concat(data);
+  const { buffer, engine } = inflateSync(packed, { info: true, maxOutputLength: 2 ** 28 });
+  need(engine.bytesWritten === packed.length && buffer.length === header.readUInt32BE(4) * (1 + Math.ceil(header.readUInt32BE(0) * bits / 8)), 'pixel data');
+  return Buffer.concat(kept);
 }
 
 // self-check: the nightly job publishes without review, so prove that every check still bites
@@ -185,12 +251,33 @@ function checkImage(path, bytes) {
     fails(`<img src="${url}">`, /image outside/);
   }
 
-  const png = Buffer.from('\x89PNG\r\n\x1a\n0000', 'latin1');
+  const chunk = (name, data = '') => {
+    const body = Buffer.concat([Buffer.from(name), Buffer.from(data)]), size = Buffer.alloc(4), sum = Buffer.alloc(4);
+    size.writeUInt32BE(body.length - 4);
+    sum.writeUInt32BE(crc32(body));
+    return Buffer.concat([size, body, sum]);
+  };
+  const png = (extra = [], pixels = deflateSync(Buffer.alloc(2))) => Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
+    chunk('IHDR', [0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]), ...extra, chunk('IDAT', pixels), chunk('IEND')]);
   for (const name of ['a.png', 'a.PNG']) {
-    checkImage(name, png);
-    assert.throws(() => checkImage(name, Buffer.from('<script>x</script>')), /not really an image/);
+    assert.deepEqual(cleanPng(name, png()), png());
+    assert.throws(() => cleanPng(name, Buffer.from('<script>x</script>')), /first bytes/);
   }
-  for (const name of ['a.svg', 'a.SVG', 'a.html', 'a']) assert.throws(() => checkImage(name, png), /type not allowed/);
+  for (const name of ['a.svg', 'a.SVG', 'a.jpg', 'a.gif', 'a.webp', 'a.html', 'a']) assert.throws(() => cleanPng(name, png()), /file name/);
+  for (const name of ['tEXt', 'zTXt', 'iTXt', 'eXIf', 'iCCP', 'tIME', 'quIz']) assert.deepEqual(cleanPng('a.png', png([chunk(name, '/Users/alice')])), png());
+  assert.deepEqual(cleanPng('a.png', Buffer.concat([png(), Buffer.from('<script>x</script>')])), png());
+  assert.throws(() => cleanPng('a.png', png().subarray(0, 40)), /cut off/);
+  assert.throws(() => cleanPng('a.png', png([chunk('sRGB', 'alice')])), /too long/);
+  assert.throws(() => cleanPng('a.png', png([], Buffer.concat([deflateSync(Buffer.alloc(2)), Buffer.from('alice')]))), /pixel data/);
+  assert.throws(() => cleanPng('a.png', png([], deflateSync(Buffer.alloc(9)))), /pixel data/);
+
+  const two = bannedWords('Zyxco\nBlue Fin\nA&B', '', false);
+  for (const bad of ['Zy<em>xco</em>', '<code>zy</code><code>xco</code>', 'Zy\u200bxco', 'Zy\u3164xco', 'Zy&shy;xco', '\uff3a\uff59\uff58\uff43\uff4f', 'Zyxc\u00f3', 'Blue\nFin', 'Blue&nbsp;Fin', 'A&amp;B',
+    '<a href="https://e.test" title="A&amp;B">x</a>', '<a href="https://%5Ayxco.test/">x</a>', '/Users/<em>alice</em>', 'sk-ant-<em>' + 'a1'.repeat(20) + '</em>',
+    'https://github.com/x/learn_<em>dbt</em>', '<a href="https://github.com/x/y/../learn_dbt">x</a>', '<a href="https:\\\\github.com\\x\\learn_dbt">x</a>', '<a href="https://github.com/x/learn&#9;_dbt">x</a>']) {
+    assert.throws(() => scanPage(`<p>${bad}</p>`, 'self-check', two), /self-check: (banned word|link to a private|local path|secret)/, 'scan missed ' + bad);
+  }
+  scanPage('<ul><li>zy</li><li>xco</li></ul><p><a href="https://github.com/x/learn_terminal">learn_dbt</a> /Users/&lt;you&gt;</p>', 'self-check', two);
 
   assert.throws(() => scan('at ZYXCO.', 'self-check', words), /banned word/);
   scan('axb', 'self-check', words); // "a.b" is a word, not a pattern
@@ -241,16 +328,18 @@ function build(sources, repo, config) {
   const slug = ALLOWED.get(repo);
   const course = config.find(c => c.repo === repo);
   assert.ok(course?.public === true, `${repo}: courses.config.json does not mark it public`);
+  assert.ok(!lstatSync(join(sources, repo)).isSymbolicLink(), `${repo}: is a symlink, so it may be another repo`);
   const read = reader(join(sources, repo));
   const { stages } = parse(read('curriculum.yaml').toString());
 
   // lesson items name their page `file`, exercises `lesson`; several items may share one page
   const pageOf = item => item.type === 'lesson' ? item.file : item.lesson;
   const pages = new Set(stages.flatMap(s => s.items ?? []).map(pageOf).filter(Boolean));
+  assert.ok(pages.size, `${repo}: no lessons, refusing to empty the course`);
   for (const p of pages) assert.match(p, /^lessons\/[\w/-]+\.html$/, `${repo}: unexpected lesson path ${p}`);
 
   const files = new Map();
-  const readImage = path => files.set(path, files.get(path) ?? checkImage(`${repo}/${path}`, read(path)));
+  const readImage = path => files.set(path, files.get(path) ?? cleanPng(`${repo}/${path}`, read(path)));
   const lessons = [...pages].map(path => {
     return { path, ...rewrite(read(path).toString(), path, pages, readImage) }; // title is escaped HTML text
   });
@@ -285,7 +374,7 @@ ${install}`));
       const name = linked ? `<a href="${path}">${title}</a>` : title;
       if (path) listed.add(path);
       const tags = [
-        item.platform && { mac: 'Mac', wsl: 'Windows (WSL)' }[item.platform],
+        item.platform && { __proto__: null, mac: 'Mac', wsl: 'Windows (WSL)' }[item.platform],
         item.type !== 'lesson' && (linked ? 'lesson, then exercise in the terminal' : 'exercise: in the terminal'),
       ].filter(Boolean);
       return `      <li>${name}${tags.map(t => ` <span class="tag">${t}</span>`).join('')}</li>`;
@@ -297,7 +386,10 @@ ${install}`));
 ${install}
 ${sections.join('\n')}`));
 
-  for (const [path, content] of files) scan(typeof content === 'string' ? content : path, `${repo}/${path}`);
+  for (const [path, content] of files) {
+    scan(path, repo);
+    if (typeof content === 'string') scanPage(content, `${repo}/${path}`);
+  }
   return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1 };
 }
 

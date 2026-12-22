@@ -106,7 +106,8 @@ that is missing there silently gives no glossary terms.
 `.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs` and `build-search.mjs` every night and
 commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
 synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret, a
-local path, HTML that is not plain lesson markup, or an image that is not a real PNG, JPEG, GIF or WebP.
+local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
+also strips image metadata).
 
 It also needs the words that must never be published, one per line, and stops without them:
 

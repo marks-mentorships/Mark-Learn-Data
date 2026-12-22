@@ -16,35 +16,37 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: learn-data
+          persist-credentials: false # only the last step gets the write token
       # public courses only: never add learn_dbt, learn_airflow or learn_spark
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: marks-mentorships/learn_terminal
           path: learn_terminal
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: marks-mentorships/learn_git_github
           path: learn_git_github
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: marks-mentorships/learn_snowflake
           path: learn_snowflake
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: marks-mentorships/learn_ai_agents
           path: learn_ai_agents
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         working-directory: learn-data/tools
       - run: node learn-data/tools/sync-lessons.mjs .
         env:
@@ -57,6 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents search/index.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
