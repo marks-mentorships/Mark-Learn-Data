@@ -1,0 +1,63 @@
+name: Sync lessons
+
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-lessons
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: learn-data
+      # public courses only: never add learn_dbt, learn_airflow or learn_spark
+      - uses: actions/checkout@v4
+        with:
+          repository: marks-mentorships/learn_terminal
+          path: learn_terminal
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marks-mentorships/learn_git_github
+          path: learn_git_github
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marks-mentorships/learn_snowflake
+          path: learn_snowflake
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: marks-mentorships/learn_ai_agents
+          path: learn_ai_agents
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: learn-data/tools
+      - run: node learn-data/tools/sync-lessons.mjs .
+      - name: Commit and publish if changed
+        working-directory: learn-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync course lessons'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          # a push made with GITHUB_TOKEN does not trigger a Pages build, so ask for one
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
