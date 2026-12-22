@@ -63,7 +63,7 @@
       "title": "SQL",
       "repo": "learn_sql",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "sql-learn",
       "description": "From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.",
       "prerequisites": [
@@ -74,6 +74,7 @@
         "git and uv",
         "Python 3.11 or newer (uv can install it)"
       ],
+      "url": "https://github.com/marks-mentorships/learn_sql",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -82,7 +83,7 @@
         "exercises": [
           36
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -90,7 +91,7 @@
       "title": "Python for data",
       "repo": "learn_python",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "python-learn",
       "description": "Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.",
       "prerequisites": [
@@ -104,6 +105,7 @@
         "a text editor",
         "Python 3.13 (uv can install it)"
       ],
+      "url": "https://github.com/marks-mentorships/learn_python",
       "counts": {
         "stages": 9,
         "lessons": [
@@ -112,7 +114,7 @@
         "exercises": [
           37
         ],
-        "questions": null
+        "questions": 72
       }
     },
     {
@@ -120,7 +122,7 @@
       "title": "Docker",
       "repo": "learn_docker",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "docker-learn",
       "description": "Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.",
       "prerequisites": [
@@ -135,6 +137,7 @@
         "Docker Engine 24 or newer with Compose 2.20 or newer",
         "about 3 GB of free disk; ports 15432, 18088 and 18089 free"
       ],
+      "url": "https://github.com/marks-mentorships/learn_docker",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -143,7 +146,7 @@
         "exercises": [
           38
         ],
-        "questions": null
+        "questions": 79
       }
     },
     {
@@ -216,7 +219,7 @@
       "title": "Ingestion",
       "repo": "learn_ingestion",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "ingestion-learn",
       "description": "Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.",
       "prerequisites": [
@@ -229,6 +232,7 @@
         "git, curl and uv",
         "Python 3.11 to 3.14 (uv can install it)"
       ],
+      "url": "https://github.com/marks-mentorships/learn_ingestion",
       "counts": {
         "stages": 9,
         "lessons": [
@@ -237,7 +241,7 @@
         "exercises": [
           37
         ],
-        "questions": null
+        "questions": 72
       }
     },
     {
@@ -245,7 +249,7 @@
       "title": "Data modeling",
       "repo": "learn_data_modeling",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "modeling-learn",
       "description": "Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.",
       "prerequisites": [
@@ -258,6 +262,7 @@
         "git and uv",
         "Python 3.11 or newer"
       ],
+      "url": "https://github.com/marks-mentorships/learn_data_modeling",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -266,7 +271,7 @@
         "exercises": [
           36
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -274,7 +279,7 @@
       "title": "Dashboards and metrics",
       "repo": "learn_dashboards",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "dashboards-learn",
       "description": "Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.",
       "prerequisites": [
@@ -288,6 +293,7 @@
         "Python 3.11 or newer",
         "a web browser; port 8501 free"
       ],
+      "url": "https://github.com/marks-mentorships/learn_dashboards",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -296,7 +302,7 @@
         "exercises": [
           34
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -364,7 +370,7 @@
         "exercises": [
           35
         ],
-        "questions": 43
+        "questions": 47
       }
     },
     {
@@ -394,7 +400,7 @@
         "exercises": [
           36
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -425,7 +431,7 @@
         "exercises": [
           37
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -433,7 +439,7 @@
       "title": "CI/CD",
       "repo": "learn_cicd",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "cicd-learn",
       "description": "Linting, pre-commit hooks, tests, GitHub Actions, dbt in CI, releases and safe deploys.",
       "prerequisites": [
@@ -449,6 +455,7 @@
         "Python 3.12 or newer (uv can install it)",
         "Docker and act, only for Stage 6"
       ],
+      "url": "https://github.com/marks-mentorships/learn_cicd",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -457,7 +464,7 @@
         "exercises": [
           37
         ],
-        "questions": null
+        "questions": 80
       }
     },
     {
@@ -521,7 +528,7 @@
         "exercises": [
           40
         ],
-        "questions": null
+        "questions": 80
       }
     }
   ]
