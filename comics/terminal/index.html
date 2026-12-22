@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The terminal, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to the terminal: an, the analyst at a small homestay app in Hanoi, goes from a first command to a first pull request. The same topics as the free course Learn the terminal.">
+<meta property="og:title" content="The terminal, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to the terminal: an, the analyst at a small homestay app in Hanoi, goes from a first command to a first pull request. The same topics as the free course Learn the terminal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comics/terminal/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comics/terminal/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic The terminal, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">The terminal, the comic</span>
+  <a href="../../pdfs/terminal-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">The terminal, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, opens a terminal for the first time and learns to find files, answer a question, write a command and share the work on GitHub. 48 pages: scroll to read, or <a href="../../pdfs/terminal-comic.pdf" download>download the PDF</a> (11 MB). To type the commands yourself, take <a href="https://github.com/marks-mentorships/learn_terminal">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 find your way around</a> · <a href="#ch2">2 files and answers</a> · <a href="#ch3">3 make the shell yours</a> · <a href="#ch4">4 tools and keys</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about the terminal: a person, a text window and a blinking prompt.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about opening a terminal and moving around your computer by typing.">
+  <img src="images/1-02-terminal-and-shell.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. The terminal is the window, and the shell is the program inside it that reads and runs what you type.">
+  <img src="images/1-03-mac-or-windows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A Mac already has a terminal with zsh, and Windows gets a real Linux terminal with bash by installing WSL.">
+  <img src="images/1-04-first-command.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. You type a command after the prompt, press enter, and the shell prints the answer; no answer usually means it worked.">
+  <img src="images/1-05-pwd-and-ls.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. The terminal always stands in one folder; pwd says which one, and ls says what is in it.">
+  <img src="images/1-06-cd.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. cd moves you into a folder, cd .. moves one folder up, and cd alone takes you home.">
+  <img src="images/1-07-two-kinds-of-paths.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. An absolute path starts at / and works from anywhere, while a relative path starts from the folder you are in.">
+  <img src="images/1-08-hidden-files.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A name that starts with a dot is hidden from ls, and ls -la shows it along with the details of every file.">
+  <img src="images/1-09-keys-that-save-typing.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. A few keys do most of the typing for you: tab completes names, up arrow repeats, ctrl + r searches your old commands.">
+  <img src="images/1-10-found-it.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. When you are lost, always run the same loop: where am i, what is here, what does it say, go deeper.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about working with files and turning a file into an answer.">
+  <img src="images/2-02-mkdir-and-touch.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. mkdir makes folders, -p makes the missing ones on the way, and touch makes an empty file.">
+  <img src="images/2-03-cp-and-mv.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. cp leaves the original and makes a second file, while mv moves or renames the one file you have.">
+  <img src="images/2-04-rm-has-no-undo.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. rm deletes for good with no trash can, so look with ls before you delete with a wildcard.">
+  <img src="images/2-05-four-ways-to-read.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. cat prints a whole file, less scrolls a long one, head shows the start and tail shows the end.">
+  <img src="images/2-06-one-arrow-or-two.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. &gt; writes output into a file and erases what was there, &gt;&gt; adds to the end.">
+  <img src="images/2-07-grep.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. grep prints only the lines of a file that contain a word, so three errors stand out of a whole log.">
+  <img src="images/2-08-find.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. find looks for files by name in a folder and everything under it, while grep looks inside files.">
+  <img src="images/2-09-the-pipe.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. A pipe feeds the output of one command into the next, so small commands add up.">
+  <img src="images/2-10-linh-gets-her-answer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. cut, tail, sort and uniq joined by pipes turn ten bookings into a ranked count per city.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about turning a long line into a command of your own, and keeping your settings.">
+  <img src="images/3-02-a-script.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A script is a text file full of commands, and a new one is not allowed to run yet.">
+  <img src="images/3-03-who-may-do-what.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. Each file says who may read, write and run it, and here nobody has the x that means run.">
+  <img src="images/3-04-chmod.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. chmod +x switches on the right to run a file, and ./ means the file in this folder.">
+  <img src="images/3-05-path.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. The shell finds a program by looking through the folders listed in PATH, in order; command not found means it is in none of them.">
+  <img src="images/3-06-stop-that.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. ctrl + c stops the command in front of you, and kill with a PID stops one from another window.">
+  <img src="images/3-07-the-settings-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. The shell reads one settings file every time a window opens, and you back it up before you touch it.">
+  <img src="images/3-08-alias.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. An alias is a short nickname for a longer command, and it stays only if you save it in the settings file.">
+  <img src="images/3-09-export.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. A plain variable stays inside your shell, and export shares it with the programs you start.">
+  <img src="images/3-10-a-command-of-my-own.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. Adding a folder to PATH in the settings file makes your own command work, and source makes an open window read the file again.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about installing tools and connecting your computer safely to GitHub.">
+  <img src="images/4-02-package-managers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A package manager is an app store for the terminal: Homebrew on a Mac, apt on Ubuntu.">
+  <img src="images/4-03-the-optional-shelf.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. Nicer tools exist for later, and all of them are optional.">
+  <img src="images/4-04-code-dot.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. code . opens the folder you are standing in inside VS Code.">
+  <img src="images/4-05-two-file-systems.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. With WSL there are two sets of files, and projects belong in the Ubuntu home folder because it is much faster there.">
+  <img src="images/4-06-uv.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. uv installs Python and gives each project its own private set of libraries.">
+  <img src="images/4-07-git-config.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. git stamps each saved snapshot with your name and email, and you set them once.">
+  <img src="images/4-08-a-pair-of-keys.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. An SSH key is two files: a public half you may share, and a private half that never leaves your computer.">
+  <img src="images/4-09-github-knows-me.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. You paste the public key into GitHub once, test it with ssh -T, and git stops asking who you are.">
+  <img src="images/4-10-first-pull-request.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. gh does GitHub jobs from the terminal, so a branch, a push and one command open a pull request.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-open-a-terminal.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. an is now the one who helps: the same four steps work for the next person.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you type these commands yourself.">
+  </div>
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
