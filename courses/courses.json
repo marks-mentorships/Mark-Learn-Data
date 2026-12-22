@@ -378,7 +378,7 @@
       "title": "Streaming",
       "repo": "learn_streaming",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "streaming-learn",
       "description": "Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.",
       "prerequisites": [
@@ -392,6 +392,7 @@
         "Python 3.11 or newer",
         "Docker; port 19092 free"
       ],
+      "url": "https://github.com/marks-mentorships/learn_streaming",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -408,7 +409,7 @@
       "title": "Terraform",
       "repo": "learn_terraform",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "terraform-learn",
       "description": "Infrastructure as code: plans, state, variables and modules, up to a small data lake on LocalStack. No cloud bill.",
       "prerequisites": [
@@ -423,6 +424,7 @@
         "Docker, for Stage 4 and Stages 6 to 9",
         "ports 8088, 5544 and 4566 free; about 3.5 GB of free disk"
       ],
+      "url": "https://github.com/marks-mentorships/learn_terraform",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -506,7 +508,7 @@
       "title": "Capstone",
       "repo": "learn_capstone",
       "public": true,
-      "status": "coming soon",
+      "status": "live",
       "command": "capstone-learn",
       "description": "Build one stack from a booking API to a dashboard, and finish with a repo you can show.",
       "prerequisites": [
@@ -520,6 +522,7 @@
         "git and uv (uv installs Python 3.12)",
         "about 1 GB of free disk; ports 8765 and 8501 free"
       ],
+      "url": "https://github.com/marks-mentorships/learn_capstone",
       "counts": {
         "stages": 10,
         "lessons": [
