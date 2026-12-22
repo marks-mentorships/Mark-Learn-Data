@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Snowflake, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people who know basic SQL: an, the analyst at a small homestay app in Hanoi, learns to run Snowflake, from a trial account to a dashboard. It follows the free course Learn Snowflake.">
+<meta property="og:title" content="Learn Snowflake, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people who know basic SQL: an, the analyst at a small homestay app in Hanoi, learns to run Snowflake, from a trial account to a dashboard. It follows the free course Learn Snowflake.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comics/snowflake/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comics/snowflake/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic Learn Snowflake, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Learn Snowflake, the comic</span>
+  <a href="../../pdfs/snowflake-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Learn Snowflake, the comic</span></h1>
+  <p class="lede">The free course <a href="https://github.com/marks-mentorships/learn_snowflake">Learn Snowflake</a>, told as a story. an, the data analyst at a small homestay app in Hanoi, opens a trial account and learns to load, query, protect and share data without a surprise bill. 48 pages: scroll to read, or <a href="../../pdfs/snowflake-comic.pdf" download>download the PDF</a> (11 MB).</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 a warehouse you rent</a> · <a href="#ch2">2 data that keeps changing</a> · <a href="#ch3">3 safe, fast, visible</a> · <a href="#ch4">4 beyond the table</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about learning Snowflake: one copy of the data in the middle, and separate compute you switch on when you need it.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who the five people are, and what the four chapters cover.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about opening a Snowflake account, keeping the bill small and loading the first files.">
+  <img src="images/1-02-storage-and-compute.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Snowflake keeps one copy of the tables, and separate warehouses read it, so they do not slow each other down.">
+  <img src="images/1-03-three-layers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Snowflake has three layers: cloud services plans the query, compute runs it, storage holds the data.">
+  <img src="images/1-04-connect.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Programs on your laptop find Snowflake through one private file, connections.toml, which stays in your home folder.">
+  <img src="images/1-05-credits.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Each warehouse size doubles the credits per hour, and every start is billed for at least 60 seconds.">
+  <img src="images/1-06-guardrails.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Three settings stop a surprise bill: auto-suspend, a statement timeout and a resource monitor.">
+  <img src="images/1-07-roles.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Access goes to roles, not people, and a reader needs a privilege at every level: database, schema, table and warehouse.">
+  <img src="images/1-08-key-pair.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A program signs in as its own service user with a key pair: the private key stays on the machine and Snowflake holds only the public key.">
+  <img src="images/1-09-put-files.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Files go to a stage first: PUT uploads them from the laptop and compresses them, and they are not a table yet.">
+  <img src="images/1-10-copy-into.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. COPY INTO loads staged files into a table and remembers them, so running it twice does not double the rows.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The chapter’s ideas in five lines: storage and compute are separate, compute bills per second, limits first, roles hold access, stage then copy.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about querying messy data, undoing mistakes and keeping tables fresh.">
+  <img src="images/2-02-variant.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. A VARIANT column stores JSON as it arrives, a colon reads a key and a double colon turns the value into a normal type.">
+  <img src="images/2-03-flatten.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. FLATTEN turns a list inside one row into one row per item.">
+  <img src="images/2-04-qualify.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. QUALIFY filters on a window function, so one short query keeps only the newest event of each order.">
+  <img src="images/2-05-time-travel.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. Snowflake keeps old versions of a table, so a wrong DELETE can be undone by reading the table just before it.">
+  <img src="images/2-06-zero-copy-clone.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. A clone is a full copy that shares the same storage until one side changes, so testing on it is quick and safe.">
+  <img src="images/2-07-stream-and-task.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. A stream lists only the rows that changed, and a task runs the SQL that applies them, only when there is something to do.">
+  <img src="images/2-08-dynamic-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A dynamic table is a SELECT with a freshness goal, and Snowflake does the refreshing.">
+  <img src="images/2-09-dbt-builds.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. dbt builds each model as a SELECT in the right order, and signs in as its own user that can read the raw data but not change it.">
+  <img src="images/2-10-dbt-inside-snowflake.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. The dbt project can also live inside Snowflake, where a task runs it on a schedule with no laptop involved.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The chapter&#x27;s ideas in five lines: JSON fits in a column, QUALIFY keeps the latest, mistakes can be undone, clones are cheap, only changes need work.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about letting other people in: what they may see, how fast it is and how they look at it.">
+  <img src="images/3-02-masking.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A masking policy shows the real value to one role and stars to another, from the same table and the same query.">
+  <img src="images/3-03-row-access.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. A row access policy decides which rows a role gets back, using a small table that says who may see what.">
+  <img src="images/3-04-tags.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. Put the masking policy on a tag, and every text column that carries the tag is protected.">
+  <img src="images/3-05-query-profile.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. The query profile splits a query into steps with row counts, so you can see which step is slow before you change anything.">
+  <img src="images/3-06-caches.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. The same query can be answered from a saved result, or run faster because the warehouse still holds the data.">
+  <img src="images/3-07-pruning.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. Snowflake has no indexes on normal tables; it skips files whose min and max cannot match, which works when similar values sit together.">
+  <img src="images/3-08-python-udf.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. A Python function can live in Snowflake and be called from SQL like a built-in one, once per row, next to the data.">
+  <img src="images/3-09-snowpark.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. With Snowpark you write Python steps, nothing runs until the last one, and then it goes to the warehouse as SQL.">
+  <img src="images/3-10-dashboard-or-app.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A dashboard reads data with the viewer&#x27;s role, while a Streamlit app reads with its owner&#x27;s role, so choose with care.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The chapter&#x27;s ideas in five lines: mask columns, filter rows, read the profile, let files be skipped, know whose role runs.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about what else an account can do: share, use open files, ask in words, watch itself and forecast.">
+  <img src="images/4-02-sharing.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A share lets another Snowflake account query your live data without a copy, and a secure view controls which columns it sees.">
+  <img src="images/4-03-iceberg.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. An Iceberg table keeps its rows in open parquet files, so other engines can read the same table without an export.">
+  <img src="images/4-04-ai-functions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. An AI function reads text inside a SELECT, runs once per row and costs tokens, so use it only where a rule cannot do the job.">
+  <img src="images/4-05-semantic-view.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. A semantic view writes down what the columns and metrics mean, so a question in plain words becomes one agreed SQL query.">
+  <img src="images/4-06-as-code.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. With a DCM project you write what should exist, look at a plan of the changes, and only then deploy.">
+  <img src="images/4-07-alerts.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. An alert checks a condition on a schedule and acts only when the condition returns a row.">
+  <img src="images/4-08-event-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. Python code in Snowflake can write log lines to an event table you read with SQL, but only after you switch logging on.">
+  <img src="images/4-09-forecast.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. Snowflake can train a forecast from SQL on a date column and a number column, and it answers with a range, not one sure value.">
+  <img src="images/4-10-python-jobs.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. Whole Python programs run on Snowflake too: a code bundle packs the files, and one SQL statement runs them on a warehouse.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The chapter&#x27;s ideas in five lines: share without copying, open files, AI costs per row, plan before deploy, let the account watch itself.">
+  <img id="epilogue" src="images/5-01-the-bookings-move-in.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The whole path in one picture: files or app data go to a stage, into raw tables, through dbt and out to a dashboard, with roles and limits around it.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the reader can do every step in the free course on their own trial account.">
+  </div>
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
