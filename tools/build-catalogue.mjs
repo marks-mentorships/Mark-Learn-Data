@@ -68,21 +68,20 @@ const counts = ({ counts: n, status: s }) => !n ? '' : `    <p class="meta">${s 
 function start(c) {
   if (c.status !== 'live') return '    <p>Not published yet.</p>\n';
   const note = c.startNote ? `    <p>${esc(c.startNote)}</p>\n` : '';
+  const run = (c.start ?? ['uv sync', 'uv run ' + c.command]).map(esc).join('\n');
   if (!c.public) return `    <h3>Start</h3>
     <p><strong>Ask Mark for access.</strong> Then clone the repo, and in its folder run:</p>
-    <pre><code>uv sync
-uv run ${esc(c.command)}</code></pre>
-${note}`;
+${note}    <pre><code>${run}</code></pre>
+`;
   return `    <h3>Start</h3>
-    <pre><code>${esc(INSTALL + c.repo)}
+${note}    <pre><code>${esc(INSTALL + c.repo)}
 cd ${esc(c.repo)}
 uv run ${esc(c.command)}</code></pre>
     <p>Or clone it yourself:</p>
     <pre><code>git clone ${esc(c.url)}.git
 cd ${esc(c.repo)}
-uv sync
-uv run ${esc(c.command)}</code></pre>
-${note}`;
+${run}</code></pre>
+`;
 }
 
 const steps = data.map(c => `    <li${c.status === 'live' ? '' : ' class="soon"'}><a href="#${c.slug}">${esc(c.title)}</a> <span>${status(c)}</span></li>`).join('\n');
@@ -141,6 +140,8 @@ h3 { font-size:1.35rem; font-weight:400; margin:16px 0 4px; }
 .path li::before { content:counter(step) '. '; }
 .path li:not(:last-child)::after { content:'↓' / ''; position:absolute; left:28px; top:100%; line-height:24px; }
 .path span { display:block; font-size:.95rem; color:var(--grey); }
+.setup { margin:0 0 40px; }
+.setup p { margin:8px 0 0; }
 .soon { border-style:dashed !important; }
 .card { scroll-margin-top:16px; }
 .card:target { border-color:var(--violet); }
@@ -157,6 +158,18 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
   <p class="meta"><a href="../">&larr; Learn Data</a></p>
   <h1><span class="hi">Courses</span></h1>
   <p class="lede">${description} Follow them in this order, or jump to the one you need. New to data? Read <a href="../comics/analytics-stack/">the analytics stack comic</a> first.</p>
+
+  <section class="setup">
+    <h2>Before your first course</h2>
+    <p><strong>Mac:</strong> open Terminal and install git:</p>
+    <pre><code>xcode-select --install</code></pre>
+    <p><strong>Windows:</strong> open PowerShell as administrator, run the line below and restart. Then do everything else in Ubuntu.</p>
+    <pre><code>wsl --install</code></pre>
+    <p>In Ubuntu, install git and curl:</p>
+    <pre><code>sudo apt update &amp;&amp; sudo apt install -y git curl</code></pre>
+    <p><strong>Both:</strong> install uv, then close the window and open it again.</p>
+    <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+  </section>
 
   <ol class="path">
 ${steps}

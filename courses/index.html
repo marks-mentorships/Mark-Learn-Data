@@ -52,6 +52,8 @@ h3 { font-size:1.35rem; font-weight:400; margin:16px 0 4px; }
 .path li::before { content:counter(step) '. '; }
 .path li:not(:last-child)::after { content:'↓' / ''; position:absolute; left:28px; top:100%; line-height:24px; }
 .path span { display:block; font-size:.95rem; color:var(--grey); }
+.setup { margin:0 0 40px; }
+.setup p { margin:8px 0 0; }
 .soon { border-style:dashed !important; }
 .card { scroll-margin-top:16px; }
 .card:target { border-color:var(--violet); }
@@ -68,6 +70,18 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
   <p class="meta"><a href="../">&larr; Learn Data</a></p>
   <h1><span class="hi">Courses</span></h1>
   <p class="lede">The learning path for data work: 17 hands-on courses that run in your terminal, 7 of them ready now. Follow them in this order, or jump to the one you need. New to data? Read <a href="../comics/analytics-stack/">the analytics stack comic</a> first.</p>
+
+  <section class="setup">
+    <h2>Before your first course</h2>
+    <p><strong>Mac:</strong> open Terminal and install git:</p>
+    <pre><code>xcode-select --install</code></pre>
+    <p><strong>Windows:</strong> open PowerShell as administrator, run the line below and restart. Then do everything else in Ubuntu.</p>
+    <pre><code>wsl --install</code></pre>
+    <p>In Ubuntu, install git and curl:</p>
+    <pre><code>sudo apt update &amp;&amp; sudo apt install -y git curl</code></pre>
+    <p><strong>Both:</strong> install uv, then close the window and open it again.</p>
+    <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+  </section>
 
   <ol class="path">
     <li><a href="#terminal">Terminal</a> <span>live</span></li>
@@ -198,7 +212,7 @@ uv run git-learn</code></pre>
     </ul>
     <h3>Start</h3>
     <p><strong>Ask Mark for access.</strong> Then clone the repo, and in its folder run:</p>
-    <pre><code>uv sync
+    <pre><code>uv sync --python 3.12
 uv run dbt-learn</code></pre>
     <p class="links"><a href="../comics/dbt/">read the comic<span class="sr">: dbt</span></a></p>
   </article>
@@ -289,9 +303,9 @@ uv run snowflake-learn</code></pre>
     </ul>
     <h3>Start</h3>
     <p><strong>Ask Mark for access.</strong> Then clone the repo, and in its folder run:</p>
+    <p>Stages 0 to 2 need ./start.sh running in a second terminal.</p>
     <pre><code>uv sync
 uv run airflow-learn</code></pre>
-    <p>Stages 0 to 2 need ./start.sh running in a second terminal.</p>
     <p class="links"><a href="../comics/airflow/">read the comic<span class="sr">: Airflow</span></a></p>
   </article>
 
@@ -310,8 +324,8 @@ uv run airflow-learn</code></pre>
     <h3>Start</h3>
     <p><strong>Ask Mark for access.</strong> Then clone the repo, and in its folder run:</p>
     <pre><code>uv sync
+docker compose up -d
 uv run spark-learn</code></pre>
-    <p>Start the cluster first with docker compose up -d.</p>
     <p class="links"><a href="../comics/spark/">read the comic<span class="sr">: Spark</span></a></p>
   </article>
 
