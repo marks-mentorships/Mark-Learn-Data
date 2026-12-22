@@ -60,14 +60,44 @@ node tools/pdf.mjs decks/analytics-stack/images pdfs/the-analytics-stack-drawn.p
 3. Render the images.
 4. Add a card to the root `index.html`.
 
-## The old courses
+## Add a comic
 
-The five hands-on courses (terminal, dbt, Airflow, Snowflake, AI agents) live at the
-[`courses-archive`](https://github.com/marks-mentorships/learn-data/tree/courses-archive) tag.
-Three of them moved to their own repos, which get every new stage:
-[learn_snowflake](https://github.com/marks-mentorships/learn_snowflake),
-[learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents) and
-[learn_terminal](https://github.com/marks-mentorships/learn_terminal).
+1. Make `comics/<slug>/` with:
+   - `BRIEF.md`: the cast, the story arc, the file names and the page rules. Start from
+     [the analytics stack brief](comics/analytics-stack/BRIEF.md).
+   - `src/<chapter>-<NN>-<slug>.js`: one scene script per page, with `// size: 1500x2000`,
+     `// out: comics/<slug>/images/<same name>.png` and `// kit: tools/comic-kit.js` headers.
+   - `images/`: the rendered pages, and nothing else.
+   - `index.html`: the reader. Copy it from an existing comic, then update the title, description,
+     og tags, text, links and the `<img>` list (one per page, in file-name order, with alt text from
+     the page's "Reader gets" line).
+2. Render the pages and build the PDF, with Node 22 (see `.nvmrc`):
+
+   ```sh
+   nvm use
+   node tools/render.mjs comics/<slug>/src/*.js
+   node tools/pdf.mjs comics/<slug>/images pdfs/<name>-comic.pdf
+   ```
+
+3. Add a card to the root `index.html` and a row to the Comics table above.
+
+Rules:
+
+- Do not edit anything in `tools/` for one comic.
+- Never run `render.mjs` with no arguments: it renders every deck and comic.
+- Open and look at every PNG you render. Fix cut-off text, overlaps and wrong data.
+
+## The courses
+
+The hands-on courses live in their own repos:
+
+- [learn_terminal](https://github.com/marks-mentorships/learn_terminal)
+- [learn_git_github](https://github.com/marks-mentorships/learn_git_github)
+- [learn_snowflake](https://github.com/marks-mentorships/learn_snowflake)
+- [learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents)
+- learn_dbt
+- learn_airflow
+- learn_spark
 
 ## Licence
 

@@ -109,4 +109,4 @@ Re-render until clean (usually two passes).
 ~/.nvm/versions/node/v22.23.2/bin/node tools/pdf.mjs comics/analytics-stack/images pdfs/the-analytics-stack-comic.pdf
 ```
 
-It binds every PNG in `comics/analytics-stack/images/` in file-name order. Every generated PDF lives in `pdfs/` and is committed (a `.gitignore` exception) so the site can offer it. After adding or removing a page, also update the `<img>` list in `comic/index.html`.
+It binds every PNG in `comics/analytics-stack/images/` in file-name order. Every generated PDF lives in `pdfs/` and is committed (a `.gitignore` exception) so the site can offer it. After adding or removing a page, also update the `<img>` list in `comics/analytics-stack/index.html`.

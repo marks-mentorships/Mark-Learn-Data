@@ -35,7 +35,7 @@ for window chrome (returns the y where content starts). Colours: `INK`, `GREY`, 
 - Slides are 2000x1125 (16:9). The deck shows them at about 1000px wide, so keep text at 38px or
   bigger (code 38-46px). The slide title is handwritten at the top, about 80px.
 - Real data, internally consistent: rows, values, table and column names.
-- One violet `highlight()` swipe (two at most) behind the thing the reader should see first,
+- One violet `highlight()` per image at most, behind the thing the reader should see first,
   drawn before the ink. At most one `BLUE` accent arrow or circle. Everything else black/grey.
 - No logos: write the tool name by hand in a rough box instead.
 - People only via `person()`.
