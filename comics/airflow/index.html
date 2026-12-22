@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Airflow, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for beginners: an, the analyst at a small homestay app in Hanoi, turns three loose cron scripts into Airflow 3 pipelines that run in order, wait for late data, retry and raise the alarm.">
+<meta property="og:title" content="Learn Airflow, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for beginners: an, the analyst at a small homestay app in Hanoi, turns three loose cron scripts into Airflow 3 pipelines that run in order, wait for late data, retry and raise the alarm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comics/airflow/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comics/airflow/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic Learn Airflow, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Learn Airflow, the comic</span>
+  <a href="../../pdfs/airflow-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Learn Airflow, the comic</span></h1>
+  <p class="lede">Apache Airflow 3, told as a story in four chapters. an, the analyst at a small homestay app in Hanoi, turns three loose cron scripts into pipelines that run in order, wait for late data and recover from failures. 48 pages: scroll to read, or <a href="../../pdfs/airflow-comic.pdf" download>download the PDF</a> (11 MB).</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 the first dag</a> · <a href="#ch2">2 real systems, right dates</a> · <a href="#ch3">3 wait, choose, fail well</a> · <a href="#ch4">4 production</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about Airflow: loose scripts on top, one tidy dag that runs them in order at the bottom.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who the five people are, and what each chapter is about.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about turning loose scripts into one pipeline that Airflow runs.">
+  <img src="images/1-02-the-empty-morning.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Cron starts each script at a fixed time and does not know whether the script before it has finished.">
+  <img src="images/1-03-orchestrator.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. An orchestrator runs tasks in dependency order, and the picture of tasks and arrows is called a DAG.">
+  <img src="images/1-04-the-parts.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Airflow is a few programs around one database: one reads the files, one decides what is due, workers do the work, one shows the UI.">
+  <img src="images/1-05-executors.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. The executor decides where tasks run: on the same machine, on a fleet of workers, or in one pod per task.">
+  <img src="images/1-06-first-dag.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A DAG is a Python function with @dag on top, and the call on the last line is what registers it.">
+  <img src="images/1-07-first-run.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A new dag starts paused: switch it on, trigger it, and read the task’s log in the UI.">
+  <img src="images/1-08-taskflow.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Calling one task with another task’s result sets the order and passes the value.">
+  <img src="images/1-09-fan-out-fan-in.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. &gt;&gt; sets order without passing data, and a list lets tasks run side by side.">
+  <img src="images/1-10-top-level-code.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Code outside a task runs every time Airflow reads the file, so slow calls belong inside tasks.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 connects the dag to outside systems and gives each run the right date.">
+  <img src="images/2-02-variables-connections.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Settings live in Variables, logins live in Connections, and the dag file holds only their names.">
+  <img src="images/2-03-operators.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. An operator is a ready-made task, and there are three kinds: do something, move data, wait.">
+  <img src="images/2-04-hooks.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. A hook reads the connection and talks to the outside system, so the task never handles the URL or the password.">
+  <img src="images/2-05-custom-operator.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. When nothing fits, write your own: the hook knows how to connect, the operator decides what to do.">
+  <img src="images/2-06-xcom.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. XCom passes small values between tasks through the metadata db, so pass a file path, not the file.">
+  <img src="images/2-07-cron-schedule.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. A cron string has five fields and Airflow reads it in UTC unless you set a timezone.">
+  <img src="images/2-08-data-interval.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A run can own a window of time, start included and end not, so every row belongs to exactly one run.">
+  <img src="images/2-09-catchup.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. With catchup on, Airflow creates one run for every window missed since the start date.">
+  <img src="images/2-10-backfill.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. A backfill re-runs a chosen range of past days, and it is safe only if a re-run replaces its day instead of adding to it.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about pipelines that wait, choose a path and handle failure.">
+  <img src="images/3-02-params.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A dag can be run by hand, and params turn its inputs into a form with types and defaults.">
+  <img src="images/3-03-sensor.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. A sensor is a task that waits for something, checking again and again until it is there or time runs out.">
+  <img src="images/3-04-assets.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. One dag says which data it updates, and another dag runs whenever that data is updated, with no clock.">
+  <img src="images/3-05-trigger-another-dag.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. One dag can start another directly and wait for it to finish.">
+  <img src="images/3-06-dynamic-mapping.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. expand() makes one task per item in a list, and the list is only read when the dag runs.">
+  <img src="images/3-07-branch-or-stop.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. A branch chooses one path and skips the other, and a short circuit goes on or skips everything after it.">
+  <img src="images/3-08-trigger-rules.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. By default a task needs all tasks before it to succeed, and all_done lets a cleanup run whatever happened.">
+  <img src="images/3-09-retries.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. Retries handle short outages, waiting longer each time, and a timeout stops a task that hangs.">
+  <img src="images/3-10-failure-callback.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A failure callback is a function that Airflow calls once a task has used up all its tries.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about running many dags safely when the company depends on them.">
+  <img src="images/4-02-celery.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. With the CeleryExecutor the scheduler puts tasks in a queue and any number of worker machines take them.">
+  <img src="images/4-03-isolation.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. Tasks that need different library versions can each get their own environment, or a whole pod.">
+  <img src="images/4-04-pools.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. A pool has a fixed number of slots, so only that many tasks can use a shared system at the same time.">
+  <img src="images/4-05-slots-and-priority.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. A heavy task can take more than one slot, and priority decides who goes first when tasks wait.">
+  <img src="images/4-06-limits.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. A dag can limit how many of its runs are active, and how many tasks run at once inside each run.">
+  <img src="images/4-07-deferrable.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. A deferrable sensor hands its waiting to the triggerer, so it does not hold a worker slot while it waits.">
+  <img src="images/4-08-secrets-backend.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. Airflow can fetch logins from a central vault, and the dag code stays the same.">
+  <img src="images/4-09-unit-tests.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. Logic in a plain function can be tested in a moment, with no scheduler and no database running.">
+  <img src="images/4-10-observability.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. The UI answers the morning questions: what ran, what failed, how long it took, and why.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-the-same-morning.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The same three steps as page 4 now run in order, wait for late data, retry and report, so nobody has to watch them.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the reader can build these dags in the Airflow course by asking Mark for access.">
+  </div>
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
