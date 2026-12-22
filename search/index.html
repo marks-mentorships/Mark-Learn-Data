@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search | Learn Data</title>
+<meta name="description" content="Search the Learn Data comics, slides, glossary and courses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../courses/lessons.css">
+<style>
+.crumbs, label, #results a { font-family:var(--hand); }
+input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0; border:2px solid var(--ink); border-radius:var(--sketch); }
+#results { list-style:none; padding:0; }
+#results li { margin:0 0 18px; }
+#results a { font-size:1.25rem; }
+#results p { margin:2px 0; color:var(--grey); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Learn Data</a> / <a href="../glossary/">Glossary</a></nav>
+  <h1><span class="hi">Search</span></h1>
+  <noscript><style>form { display:none; }</style><p>Search needs JavaScript. Browse the <a href="../comics/">comics</a>, <a href="../courses/">courses</a> or <a href="../glossary/">glossary</a> instead.</p></noscript>
+  <form role="search">
+    <label for="q">Comics, slides, lessons, courses and terms</label>
+    <input id="q" name="q" type="search" autocomplete="off" autofocus>
+  </form>
+  <p id="status" role="status"></p>
+  <ul id="results"></ul>
+</main>
+<script src="search.js"></script>
+</body>
+</html>
