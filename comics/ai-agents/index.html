@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people who work with data: an, the analyst at a small homestay app in Hanoi, uses a coding agent, builds a small one in Python, puts guards around it, then tests how often it is right.">
+<meta property="og:title" content="AI agents, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people who work with data: an, the analyst at a small homestay app in Hanoi, uses a coding agent, builds a small one in Python, puts guards around it, then tests how often it is right.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comics/ai-agents/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comics/ai-agents/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic AI agents, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">AI agents, the comic</span>
+  <a href="../../pdfs/ai-agents-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">AI agents, the comic</span></h1>
+  <p class="lede">an, the data analyst at a small homestay app in Hanoi, gets more questions than one person can answer. So an learns to work with AI agents, builds one, and finds out how far to trust it. 48 pages: scroll to read, or <a href="../../pdfs/ai-agents-comic.pdf" download>download the PDF</a> (11 MB). To build the same agent yourself, take the free course <a href="https://github.com/marks-mentorships/learn_ai_agents">Learn AI Agents</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 working with agents</a> · <a href="#ch2">2 build one yourself</a> · <a href="#ch3">3 guardrails</a> · <a href="#ch4">4 is it any good?</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about AI agents: a question goes in, the agent works in a loop with tools, and a checked answer comes out.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who the five people are, that the story continues at the homestay booking app, and what the four chapters cover.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about using a ready-made agent, because one analyst can't keep up with the questions.">
+  <img src="images/1-02-model-in-a-loop.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A chat model answers once; an agent is a model in a loop that uses tools until the task is done.">
+  <img src="images/1-03-good-and-bad.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Agents are good at first drafts and boring code, and bad at knowing your business rules or spotting a wrong number.">
+  <img src="images/1-04-clear-prompt.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A good prompt names the model, the problem, the test and what must not change.">
+  <img src="images/1-05-rules-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Rules that never change go in one file, AGENTS.md, which the agent reads every time.">
+  <img src="images/1-06-tools-and-mcp.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Agents act through tools, and MCP is one standard plug that lets any agent use a tool server.">
+  <img src="images/1-07-four-small-steps.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Ask for explore, plan, build and check as four small steps, so a mistake costs one step.">
+  <img src="images/1-08-verify.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. The agent sounds sure even when it is wrong; a count against a distinct count shows the bad join.">
+  <img src="images/1-09-blast-radius.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. The agent can run any command you can, so limit what it can reach before you start.">
+  <img src="images/1-10-coco.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Snowflake has its own coding agent, CoCo (Cortex Code); it runs as your role and needs the same habits.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The chapter's five ideas: a model in a loop, context, tools through MCP, small steps, and checking plus limits.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. An builds a small agent on a practice shop with known answers, not on the company's data.">
+  <img src="images/2-02-first-call.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Everything is built on one call: send a list of messages, get one reply with content, a stop reason and usage.">
+  <img src="images/2-03-system-prompt.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. A system prompt sets the rules for the whole conversation, and code still cleans the reply.">
+  <img src="images/2-04-forced-tool.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. When code needs data back, force a tool: the reply is then a dict with the keys you chose.">
+  <img src="images/2-05-two-halves.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A tool has two halves: a function in your code, and a description that is all Claude sees.">
+  <img src="images/2-06-description-steers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. Claude picks a tool by reading its description, so say when to use it.">
+  <img src="images/2-07-round-trip.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. Claude asks for a query, your code runs it and sends the result back, and Claude answers: two calls.">
+  <img src="images/2-08-the-loop.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. The agent is that round trip repeated: each turn is one call, until Claude stops asking for tools.">
+  <img src="images/2-09-why-it-stopped.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. The stop reason says why each reply ended; only tool_use keeps the loop going, and max_turns caps it.">
+  <img src="images/2-10-errors-are-results.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Send a failed query back to Claude as a result marked as an error, and it can fix itself.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The chapter's five ideas: one call, tools have two halves, the round trip, the loop with stop reasons, errors as results.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. The agent works, but it runs whatever SQL it writes, so chapter 3 puts guards around it.">
+  <img src="images/3-02-a-prompt-is-a-request.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. &quot;only write SELECT&quot; in the prompt is a request; text inside the data can push the other way, so use real guards.">
+  <img src="images/3-03-read-only-role.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. The strongest guard is a database role that can only read, with secondary roles switched off.">
+  <img src="images/3-04-time-and-cost.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. A small warehouse, a 30-second timeout and a query tag limit each query and make it easy to find later.">
+  <img src="images/3-05-check-sql.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. A check in your own code removes comments and strings first, then allows only one read-only statement.">
+  <img src="images/3-06-token-budget.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. Each call resends the whole conversation, so count tokens, not calls, and stop at a budget.">
+  <img src="images/3-07-ask-a-person.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. For queries that matter, a person sees the SQL and says yes or no; a no goes back to Claude as a result.">
+  <img src="images/3-08-mcp-parts.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. In MCP the host holds the model and the conversation, the client is one connection, and the server only runs tools.">
+  <img src="images/3-09-guard-in-the-server.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. An app you don't control may skip its checks, so the guards belong inside the server.">
+  <img src="images/3-10-one-server-many-apps.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A short config file plugs the same server into different AI apps, and it holds a connection name, never a password.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The chapter's five ideas: prompts are requests, stack guards, the role is the wall, budget and approval, guards live in the server.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 looks at the ready-made agents, then measures how often the home-made one is right.">
+  <img src="images/4-02-cortex-agents.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A Cortex Agent is the same loop, but Snowflake runs it; you give it instructions, tools and a budget.">
+  <img src="images/4-03-cowork.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. Snowflake CoWork is the chat page in front of those agents, and it runs as the person who asks.">
+  <img src="images/4-04-two-directions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. MCP works in two directions with Snowflake: apps can come in to your data, and your agents can go out to other tools.">
+  <img src="images/4-05-one-run-proves-little.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. The same question can come out differently each time, so one good answer is not proof; an eval asks many questions.">
+  <img src="images/4-06-truth-from-sql.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. Let a query compute the right answer; a number typed by hand goes stale when the data changes.">
+  <img src="images/4-07-the-grader.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. Exact match fails good answers; check the fact instead: find the number and allow a small tolerance.">
+  <img src="images/4-08-run-the-evals.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. The runner asks every question and gives a pass rate; a crash counts as a failed case, and the reason says what to fix.">
+  <img src="images/4-09-map-and-units.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. Give the finished agent a map of the tables, and the one fact the columns don't say: amounts are in cents.">
+  <img src="images/4-10-the-join-case.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. A good test set needs a join: counting rows after a join counts payments, not orders (39 vs 37).">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The chapter's five ideas: ready-made or home-made is a trade-off, one run proves little, truth from SQL, grade the fact, read the failures.">
+  <img id="epilogue" src="images/5-01-show-your-work.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The finished agent answers in a sentence and shows its SQL, so a person can still check it.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course lets the reader build the same agent.">
+  </div>
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
