@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { css, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
@@ -152,10 +153,11 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (max-width:560px) { h1 { font-size:2.4rem; } h2 { font-size:1.6rem; } .card { padding:12px 14px; } }
 </style>
+${css('../')}
 </head>
 <body>
+${nav('../', 'courses/')}
 <main>
-  <p class="meta"><a href="../">&larr; Learn Data</a></p>
   <h1><span class="hi">Courses</span></h1>
   <p class="lede">${description} Follow them in this order, or jump to the one you need. New to data? Read <a href="../comics/analytics-stack/">the analytics stack comic</a> first.</p>
 

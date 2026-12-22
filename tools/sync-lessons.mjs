@@ -13,6 +13,7 @@ import { lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { css, nav } from './nav.mjs';
 
 const ALLOWED = new Map([
   ['learn_terminal', 'terminal'],
@@ -118,8 +119,10 @@ const shell = (file, title, crumbs, main) => { // title is escaped HTML text
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}../lessons.css">
+${css(up + '../../')}
 </head>
 <body>
+${nav(up + '../../', 'courses/')}
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}../index.html">&larr; Courses</a>${crumbs}</nav>
 ${main}

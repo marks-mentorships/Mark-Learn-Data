@@ -1,0 +1,5 @@
+/* Site navigation, shared by every page except the deck viewer. Markup: tools/nav.mjs. */
+.site { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px; margin:0; padding:10px 16px; border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; line-height:1.6; }
+.site a { color:var(--ink); text-decoration:none; padding:2px 4px; border-radius:6px 14px 8px 12px; }
+.site a:hover { text-decoration:underline; }
+.site a[aria-current] { background:var(--hi); }

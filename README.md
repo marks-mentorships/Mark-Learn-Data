@@ -1,7 +1,20 @@
 # Learn Data
 
-Core data ideas, one hand-drawn sketch at a time. Each deck is a set of slides
-drawn in black ink with a violet highlighter, shown as a plain static web page.
+Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses
+you run in your own terminal. A plain static site: <https://marks-mentorships.github.io/learn-data/>.
+
+## Site map
+
+| Page | What it is | How it is made |
+| --- | --- | --- |
+| `index.html` | The home page | by hand |
+| `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
+| `courses/<slug>/` | Lessons of the public courses as web pages | `tools/sync-lessons.mjs`, also run every night |
+| `comics/` | The comics library | `tools/build-comics-index.mjs` |
+| `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
+| `decks/analytics-stack/` | The slide deck | by hand |
+| `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
+| `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
 
 ## Decks
 
@@ -14,6 +27,13 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 | Comic | Pages | About |
 | --- | --- | --- |
 | [The analytics stack, the comic](comics/analytics-stack/) | 48 | The deck's four chapters as a story about the first data analyst at a small homestay app. Read it in the browser or as a [PDF](pdfs/the-analytics-stack-comic.pdf). |
+| [The terminal](comics/terminal/) | 48 | A first terminal, up to a first pull request. [PDF](pdfs/terminal-comic.pdf). |
+| [Git and GitHub](comics/git-github/) | 48 | Save, undo, branch and review. [PDF](pdfs/git-github-comic.pdf). |
+| [Learn Snowflake](comics/snowflake/) | 48 | Run Snowflake without a surprise bill. [PDF](pdfs/snowflake-comic.pdf). |
+| [AI agents](comics/ai-agents/) | 48 | Use an agent, build one, fence it in, measure it. [PDF](pdfs/ai-agents-comic.pdf). |
+| [dbt](comics/dbt/) | 48 | Loose SQL scripts become a tested dbt project. [PDF](pdfs/dbt-comic.pdf). |
+| [Learn Airflow](comics/airflow/) | 48 | Cron scripts become Airflow pipelines. [PDF](pdfs/airflow-comic.pdf). |
+| [Learn Spark](comics/spark/) | 48 | A log too big for one laptop. [PDF](pdfs/spark-comic.pdf). |
 
 ## Layout
 
@@ -22,7 +42,10 @@ drawn in black ink with a violet highlighter, shown as a plain static web page.
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions). |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
+| `site.css` | The site navigation, on every page except the deck viewer. |
+| `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
+| `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (site navigation) and the page builders. `courses.config.json` holds the course list. |
 | `pdfs/` | Every generated PDF (one per deck or comic). |
 | `docs/` | The content licence. |
 
@@ -53,12 +76,44 @@ node tools/pdf.mjs comics/analytics-stack/images pdfs/the-analytics-stack-comic.
 node tools/pdf.mjs decks/analytics-stack/images pdfs/the-analytics-stack-drawn.pdf
 ```
 
+## Rebuild the generated pages
+
+Never edit a generated page by hand: change its builder or its source, then run the builder.
+Needs Node 22 and `npm install` in `tools/`. Run them in this order, because later ones read what
+earlier ones wrote:
+
+```sh
+SRC=..                                    # the folder that holds up-to-date course checkouts
+node tools/nav.mjs                        # the navigation in the pages made by hand
+node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
+node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
+node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
+node tools/build-glossary.mjs "$SRC"      # glossary/index.html
+node tools/build-search.mjs               # search/index.json
+```
+
+| You changed | Run |
+| --- | --- |
+| A course's status, text or order (`tools/courses.config.json`) | everything from `build-catalogue.mjs` on |
+| A link in the navigation (`tools/nav.mjs`) | everything |
+| The first `<style>` block of the home page (two builders copy it) | `build-catalogue.mjs`, `build-comics-index.mjs` |
+| A comic page or a slide | `build-search.mjs`, after the image and PDF |
+| A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
+
+Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull them first. A course
+that is missing there silently gives no glossary terms.
+
+`.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs` and `build-search.mjs` every night and
+commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
+synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret or a
+local path.
+
 ## Add a deck
 
 1. Make `decks/<slug>/` with `src/NN-*.js` (one scene script per slide), `images/` and `slides.js`.
 2. Copy `index.html` from an existing deck and update the title, description and og tags.
 3. Render the images.
-4. Add a card to the root `index.html`.
+4. Add a card to the root `index.html`, then run `build-search.mjs`.
 
 ## Add a comic
 
@@ -79,11 +134,13 @@ node tools/pdf.mjs decks/analytics-stack/images pdfs/the-analytics-stack-drawn.p
    node tools/pdf.mjs comics/<slug>/images pdfs/<name>-comic.pdf
    ```
 
-3. Add a card to the root `index.html` and a row to the Comics table above.
+3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
+4. Add its cover to the root `index.html` and a row to the Comics table above.
+5. Run `nav.mjs`, `build-comics-index.mjs` and `build-search.mjs`.
 
 Rules:
 
-- Do not edit anything in `tools/` for one comic.
+- Do not change the drawing tools (`render.mjs`, `pdf.mjs`, `comic-kit.js`) for one comic.
 - Never run `render.mjs` with no arguments: it renders every deck and comic.
 - Open and look at every PNG you render. Fix cut-off text, overlaps and wrong data.
 
@@ -95,15 +152,14 @@ The hands-on courses live in their own repos:
 - [learn_git_github](https://github.com/marks-mentorships/learn_git_github)
 - [learn_snowflake](https://github.com/marks-mentorships/learn_snowflake)
 - [learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents)
-- learn_dbt
-- learn_airflow
-- learn_spark
+- learn_dbt, learn_airflow and learn_spark: private, ask Mark for access. Never link to them here.
 
 ## Licence
 
 Code (the renderer, the deck pages, the home page) is MIT, see [LICENSE](LICENSE).
 Drawings, their scene scripts, slide text and README prose are CC BY 4.0, see
-[docs/CONTENT-LICENSE.md](docs/CONTENT-LICENSE.md).
+[docs/CONTENT-LICENSE.md](docs/CONTENT-LICENSE.md). The lessons under `courses/` keep the licence of
+the course they come from.
 
 ## Credit
 

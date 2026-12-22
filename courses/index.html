@@ -35,9 +35,6 @@ a:hover { color:var(--violet); }
 .lede { color:var(--grey); font-size:1.1rem; margin:0 0 32px; max-width:62ch; }
 .card { border:2px solid var(--ink); border-radius:var(--sketch); padding:16px 20px 20px; margin:0 0 24px; }
 .card .cover { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; margin:0 0 12px; }
-/* portrait pages: two side by side fill the card like the deck's 16:9 cover */
-.card .pair { display:flex; gap:12px; margin:0 0 12px; }
-.card .pair .cover { flex:1 1 0; min-width:0; margin:0; }
 .card h2 a { text-decoration:none; }
 .card h2 a:hover { color:var(--violet); }
 .meta { color:var(--grey); margin:0 0 8px; }
@@ -64,10 +61,11 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (max-width:560px) { h1 { font-size:2.4rem; } h2 { font-size:1.6rem; } .card { padding:12px 14px; } }
 </style>
+<link rel="stylesheet" href="../site.css">
 </head>
 <body>
+<nav class="site" aria-label="Site"><a href="../">Home</a><a href="../courses/" aria-current="true">Courses</a><a href="../comics/">Comics</a><a href="../decks/analytics-stack/">Deck</a><a href="../glossary/">Glossary</a><a href="../search/">Search</a></nav>
 <main>
-  <p class="meta"><a href="../">&larr; Learn Data</a></p>
   <h1><span class="hi">Courses</span></h1>
   <p class="lede">The learning path for data work: 17 hands-on courses that run in your terminal, 7 of them ready now. Follow them in this order, or jump to the one you need. New to data? Read <a href="../comics/analytics-stack/">the analytics stack comic</a> first.</p>
 

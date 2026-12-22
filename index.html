@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Data</title>
-<meta name="description" content="Core data ideas, one hand-drawn sketch at a time. Free slide decks and comics you can read in the browser.">
+<meta name="description" content="Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses you run in your own terminal.">
 <meta property="og:title" content="Learn Data">
-<meta property="og:description" content="Core data ideas, one hand-drawn sketch at a time. Free slide decks and comics you can read in the browser.">
+<meta property="og:description" content="Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses you run in your own terminal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marks-mentorships.github.io/learn-data/">
 <meta property="og:image" content="https://marks-mentorships.github.io/learn-data/decks/analytics-stack/images/01-cover.png">
@@ -34,9 +34,6 @@ a:hover { color:var(--violet); }
 .lede { color:var(--grey); font-size:1.1rem; margin:0 0 32px; max-width:62ch; }
 .card { border:2px solid var(--ink); border-radius:var(--sketch); padding:16px 20px 20px; margin:0 0 24px; }
 .card .cover { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; margin:0 0 12px; }
-/* portrait pages: two side by side fill the card like the deck's 16:9 cover */
-.card .pair { display:flex; gap:12px; margin:0 0 12px; }
-.card .pair .cover { flex:1 1 0; min-width:0; margin:0; }
 .card h2 a { text-decoration:none; }
 .card h2 a:hover { color:var(--violet); }
 .meta { color:var(--grey); margin:0 0 8px; }
@@ -45,25 +42,58 @@ a:hover { color:var(--violet); }
 footer { margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
 footer p { margin:4px 0; }
 </style>
+<style>
+/* home page only: the comics and courses pages copy the block above */
+.doors, .covers { list-style:none; padding:0; display:grid; gap:16px; margin:0 0 48px; }
+.doors { grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.doors li { border:2px solid var(--ink); border-radius:var(--sketch); padding:10px 18px 12px; }
+.doors a { font-family:var(--hand); font-size:1.5rem; }
+.doors span { display:block; color:var(--grey); }
+.covers { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); margin:12px 0; }
+.covers img { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; margin:0 0 4px; }
+.covers li { font-family:var(--hand); line-height:1.35; }
+.covers .title { display:block; }
+.covers .pdf { color:var(--grey); }
+.comics { margin:0 0 48px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+</style>
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
+<nav class="site" aria-label="Site"><a href="./" aria-current="true">Home</a><a href="./courses/">Courses</a><a href="./comics/">Comics</a><a href="./decks/analytics-stack/">Deck</a><a href="./glossary/">Glossary</a><a href="./search/">Search</a></nav>
 <main>
   <h1><span class="hi">Learn Data</span></h1>
-  <p class="lede">Core data ideas, one hand-drawn sketch at a time.</p>
+  <p class="lede">Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses you run in your own terminal.</p>
+
+  <ul class="doors">
+    <li><a href="courses/">Courses</a><span>The learning path: what to take, in what order, and how to start.</span></li>
+    <li><a href="comics/">Comics</a><span>One story per tool, about a new data analyst called an.</span></li>
+    <li><a href="decks/analytics-stack/">Deck</a><span>The whole analytics stack in one set of slides.</span></li>
+    <li><a href="glossary/">Glossary</a><span>Data and tooling words in plain English.</span></li>
+    <li><a href="search/">Search</a><span>Find a word in every comic, slide, lesson and term.</span></li>
+  </ul>
+
+  <section class="comics">
+    <h2>Read a comic</h2>
+    <p class="meta">New to data? Start with the first one. <a href="comics/">What each one is about</a></p>
+    <ul class="covers">
+      <li><a href="comics/analytics-stack/" tabindex="-1" aria-hidden="true"><img src="comics/analytics-stack/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/analytics-stack/">The analytics stack</a> <a class="pdf" href="pdfs/the-analytics-stack-comic.pdf" download>PDF<span class="sr"> of The analytics stack</span></a></li>
+      <li><a href="comics/terminal/" tabindex="-1" aria-hidden="true"><img src="comics/terminal/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/terminal/">The terminal</a> <a class="pdf" href="pdfs/terminal-comic.pdf" download>PDF<span class="sr"> of The terminal</span></a></li>
+      <li><a href="comics/git-github/" tabindex="-1" aria-hidden="true"><img src="comics/git-github/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/git-github/">Git and GitHub</a> <a class="pdf" href="pdfs/git-github-comic.pdf" download>PDF<span class="sr"> of Git and GitHub</span></a></li>
+      <li><a href="comics/snowflake/" tabindex="-1" aria-hidden="true"><img src="comics/snowflake/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/snowflake/">Learn Snowflake</a> <a class="pdf" href="pdfs/snowflake-comic.pdf" download>PDF<span class="sr"> of Learn Snowflake</span></a></li>
+      <li><a href="comics/ai-agents/" tabindex="-1" aria-hidden="true"><img src="comics/ai-agents/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/ai-agents/">AI agents</a> <a class="pdf" href="pdfs/ai-agents-comic.pdf" download>PDF<span class="sr"> of AI agents</span></a></li>
+      <li><a href="comics/dbt/" tabindex="-1" aria-hidden="true"><img src="comics/dbt/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/dbt/">dbt</a> <a class="pdf" href="pdfs/dbt-comic.pdf" download>PDF<span class="sr"> of dbt</span></a></li>
+      <li><a href="comics/airflow/" tabindex="-1" aria-hidden="true"><img src="comics/airflow/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/airflow/">Learn Airflow</a> <a class="pdf" href="pdfs/airflow-comic.pdf" download>PDF<span class="sr"> of Learn Airflow</span></a></li>
+      <li><a href="comics/spark/" tabindex="-1" aria-hidden="true"><img src="comics/spark/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a><a class="title" href="comics/spark/">Learn Spark</a> <a class="pdf" href="pdfs/spark-comic.pdf" download>PDF<span class="sr"> of Learn Spark</span></a></li>
+    </ul>
+  </section>
 
   <article class="card">
-    <a href="decks/analytics-stack/"><img class="cover" src="decks/analytics-stack/images/01-cover.png" width="2000" height="1125" alt="Cover slide of the deck The analytics stack, drawn."></a>
+    <a href="decks/analytics-stack/"><img class="cover" src="decks/analytics-stack/images/01-cover.png" width="2000" height="1125" loading="lazy" alt="Cover slide of the deck The analytics stack, drawn."></a>
     <h2><a href="decks/analytics-stack/">The analytics stack, drawn</a></h2>
     <p class="meta">47 slides · <a href="pdfs/the-analytics-stack-drawn.pdf" download>PDF</a></p>
     <p>A talk for people getting into data: how data gets from your apps to a dashboard, following the book's five chapters: a high-level overview, centralizing data, data modeling for analytics, using data, and the end.</p>
     <p class="credit">Based on the ideas in <a href="https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf">The Analytics Setup Guidebook</a> by Holistics.</p>
-  </article>
-
-  <article class="card">
-    <a class="pair" href="comics/analytics-stack/"><img class="cover" src="comics/analytics-stack/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt="Cover of the comic The analytics stack, drawn."><img class="cover" src="comics/analytics-stack/images/0-02-cast.png" width="1500" height="2000" loading="lazy" alt="Page 2 of the comic: meet the team. linh the founder, tuan the engineer and an the analyst."></a>
-    <h2><a href="comics/analytics-stack/">The analytics stack, the comic</a></h2>
-    <p class="meta">48 pages · <a href="pdfs/the-analytics-stack-comic.pdf" download>PDF</a></p>
-    <p>The same four chapters as a story: an, the first data analyst at a small homestay app in Hanoi, learns how data gets from the app to a dashboard, one problem at a time.</p>
   </article>
 
   <footer>

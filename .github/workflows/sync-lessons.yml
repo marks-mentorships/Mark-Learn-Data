@@ -47,12 +47,14 @@ jobs:
       - run: npm ci
         working-directory: learn-data/tools
       - run: node learn-data/tools/sync-lessons.mjs .
+      # the search index lists every lesson, so it has to change with them
+      - run: node learn-data/tools/build-search.mjs
       - name: Commit and publish if changed
         working-directory: learn-data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents
+          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents search/index.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

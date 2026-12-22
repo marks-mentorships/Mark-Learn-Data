@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { css, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
@@ -94,7 +95,7 @@ writeFileSync(join(ROOT, 'glossary/index.html'), `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
-.crumbs, .jump, label, dt { font-family:var(--hand); }
+.jump, label, dt { font-family:var(--hand); }
 .jump { font-size:1.25rem; line-height:2; }
 .jump a, .jump span { display:inline-block; min-width:1.4em; text-align:center; }
 .jump span { color:#bbb; }
@@ -107,10 +108,11 @@ dt a { text-decoration:none; }
 dd { margin:2px 0 6px; }
 .from { display:block; font-size:.9rem; color:var(--grey); }
 </style>
+${css('../')}
 </head>
 <body>
+${nav('../', 'glossary/')}
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Learn Data</a> / <a href="../search/">Search</a></nav>
   <h1><span class="hi">Glossary</span></h1>
   <p class="lede">${description}</p>
   <div id="filter" hidden>

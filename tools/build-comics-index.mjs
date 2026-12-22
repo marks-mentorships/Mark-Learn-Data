@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { css, nav } from './nav.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -80,12 +81,13 @@ ${style}.card { display:flex; gap:20px; padding:16px; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } h2 { font-size:1.6rem; } }
 </style>
+${css('../')}
 </head>
 <body>
+${nav('../', 'comics/')}
 <main>
-  <p class="meta"><a href="../">&larr; Learn Data</a></p>
   <h1><span class="hi">Comics</span></h1>
-  <p class="lede">${description} New here? Start with the first one.</p>
+  <p class="lede">${description} The main character is a data analyst called an. New here? Start with the first one.</p>
 
 ${cards}
 
