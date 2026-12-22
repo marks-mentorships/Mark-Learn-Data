@@ -22,11 +22,11 @@
 <h2>The package stays out of the course environment</h2>
 <p><code>snowflake-ml-python</code> needs a version of <code>snowflake-connector-python</code> older than 5, and the course environment pins version 5. So the package is not in <code>pyproject.toml</code>. The exercise is a script with its own dependencies, written at the top of the file as inline metadata:</p>
 <pre><code class="language-python"># /// script
-# requires-python = &quot;&gt;=3.11,&lt;3.13&quot;
+# requires-python = "&gt;=3.11,&lt;3.13"
 # dependencies = [
-#     &quot;snowflake-ml-python&gt;=2.12&quot;,
-#     &quot;scikit-learn&gt;=1.6,&lt;1.10&quot;,
-#     &quot;pandas&quot;,
+#     "snowflake-ml-python&gt;=2.12",
+#     "scikit-learn&gt;=1.6,&lt;1.10",
+#     "pandas",
 # ]
 # ///
 </code></pre>
@@ -34,13 +34,13 @@
 <h2>Log a model in the Registry</h2>
 <pre><code class="language-python">from snowflake.ml.registry import Registry
 
-registry = Registry(session=session, database_name=&quot;LEARN_SNOWFLAKE&quot;, schema_name=&quot;WORK&quot;)
+registry = Registry(session=session, database_name="LEARN_SNOWFLAKE", schema_name="WORK")
 registry.log_model(
     model,
-    model_name=&quot;ORDER_MODEL&quot;,
-    version_name=&quot;V20261210_101500&quot;,
+    model_name="ORDER_MODEL",
+    version_name="V20261210_101500",
     sample_input_data=X_train.head(10),
-    target_platforms=[&quot;WAREHOUSE&quot;],
+    target_platforms=["WAREHOUSE"],
 )
 </code></pre>
 <table>
@@ -75,19 +75,19 @@ registry.log_model(
 <pre><code class="language-sql">SHOW MODELS LIKE 'ORDER_MODEL' IN SCHEMA LEARN_SNOWFLAKE.WORK;
 </code></pre>
 <p>The columns are <code>created_on</code>, <code>name</code>, <code>model_type</code>, <code>database_name</code>, <code>schema_name</code>, <code>owner</code>, <code>comment</code>, <code>versions</code>, <code>default_version_name</code> and <code>aliases</code>. To create one, a role needs <code>CREATE MODEL</code> on the schema, or owns the schema.</p>
-<p>The docs say model methods run on the session&rsquo;s warehouse. The exercise does not call the model: logging is the lesson.</p>
+<p>The docs say model methods run on the session’s warehouse. The exercise does not call the model: logging is the lesson.</p>
 <h2>Experiments</h2>
 <p>An experiment groups <strong>runs</strong>. A run is one attempt: the parameters you set, the metrics you measured, and optionally the model you made.</p>
 <pre><code class="language-python">from snowflake.ml.experiment import ExperimentTracking
 
 exp = ExperimentTracking(session=session)
-exp.set_experiment(&quot;ORDER_EXPERIMENT&quot;)
-with exp.start_run(&quot;run_20261210_101500&quot;):
-    exp.log_param(&quot;model&quot;, &quot;LinearRegression&quot;)
-    exp.log_metric(&quot;r2&quot;, 0.97)
+exp.set_experiment("ORDER_EXPERIMENT")
+with exp.start_run("run_20261210_101500"):
+    exp.log_param("model", "LinearRegression")
+    exp.log_metric("r2", 0.97)
 </code></pre>
 <ul>
-<li><code>set_experiment</code> opens the experiment, and creates it if it is missing. It works in the session&rsquo;s current database and schema, which is why the script runs <code>USE DATABASE</code> and <code>USE SCHEMA</code> first.</li>
+<li><code>set_experiment</code> opens the experiment, and creates it if it is missing. It works in the session’s current database and schema, which is why the script runs <code>USE DATABASE</code> and <code>USE SCHEMA</code> first.</li>
 <li><code>ExperimentTracking</code> is a singleton and has one active run at a time.</li>
 <li>The <code>with</code> block ends the run as <code>FINISHED</code>, or as <code>FAILED</code> if the code inside raises. The docs say a run in a final state cannot be changed or resumed, so every attempt gets a new run name.</li>
 <li><code>log_param</code> and <code>log_metric</code> take a name and a value. A metric can also take a <code>step</code>.</li>
@@ -97,7 +97,7 @@ with exp.start_run(&quot;run_20261210_101500&quot;):
 </code></pre>
 <p>The columns are <code>created_on</code>, <code>name</code>, <code>database_name</code>, <code>schema_name</code>, <code>owner</code> and <code>runs</code>. <code>runs</code> lists the run names as a JSON array. The exercise reads it to find its run. You can also create one in SQL with <code>CREATE EXPERIMENT IF NOT EXISTS &lt;name&gt;</code>. A role needs <code>CREATE EXPERIMENT</code> on the schema. In Snowsight, <strong>Machine learning &gt; Experiments</strong> compares runs side by side.</p>
 <p>To clean up, <code>exp.delete_run("&lt;name&gt;")</code> and <code>exp.delete_experiment("&lt;name&gt;")</code> remove one run or the whole experiment.</p>
-<p><img alt="register_model.py runs in its own uv environment, fits a scikit-learn model on the daily totals, stores it as ORDER_MODEL in the Registry with a new version each run, and records one run with its parameter and metrics in ORDER_EXPERIMENT." src="../../images/stage16/model_registry_and_experiments/script_to_registry.png" loading="lazy" /></p>
+<p><img alt="register_model.py runs in its own uv environment, fits a scikit-learn model on the daily totals, stores it as ORDER_MODEL in the Registry with a new version each run, and records one run with its parameter and metrics in ORDER_EXPERIMENT." src="../../images/stage16/model_registry_and_experiments/script_to_registry.png" loading="lazy"></p>
 <h2>Privileges</h2>
 <p>The course runs as <code>ACCOUNTADMIN</code>. A role of your own needs, from the docs:</p>
 <pre><code class="language-sql">GRANT USAGE ON DATABASE LEARN_SNOWFLAKE TO ROLE &lt;role&gt;;
@@ -110,7 +110,7 @@ GRANT CREATE EXPERIMENT ON SCHEMA LEARN_SNOWFLAKE.WORK TO ROLE &lt;role&gt;;
 <p><code>catch-up 16</code> rebuilds the SQL half of this stage. It cannot run Python, so it does not recreate <code>ORDER_MODEL</code> or <code>ORDER_EXPERIMENT</code>. If you used <code>catch-up</code> on a new account, run <code>register_model.py</code> again.</p>
 <h2>Common mistakes</h2>
 <ul>
-<li><strong>Running the script with <code>python</code>.</strong> The package lives only in the script&rsquo;s own environment. Use <code>uv run --script</code>.</li>
+<li><strong>Running the script with <code>python</code>.</strong> The package lives only in the script’s own environment. Use <code>uv run --script</code>.</li>
 <li><strong>Logging the same version name twice.</strong> The name must be unique. Use a new one.</li>
 <li><strong>Not setting a database and schema before <code>set_experiment</code>.</strong> It needs them to know where to create the experiment.</li>
 <li><strong>Expecting <code>log_param</code> to record the model.</strong> A run records parameters and metrics. The model goes into the Registry with <code>log_model</code>.</li>

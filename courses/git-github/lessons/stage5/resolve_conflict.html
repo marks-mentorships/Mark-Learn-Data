@@ -31,17 +31,17 @@ Automatic merge failed; fix conflicts and then commit the result.
 </code></pre>
 <pre><code class="language-text">UU menu.txt
 </code></pre>
-<p><code>UU</code> means &ldquo;unmerged, modified on both sides&rdquo;.</p>
+<p><code>UU</code> means “unmerged, modified on both sides”.</p>
 <h2>Step 2: Decide what the file should say</h2>
 <p>A conflict is a question for people, not for Git. Ask the owners if you are not sure. In this case the answer is:</p>
 <ul>
-<li>keep the branch&rsquo;s new price, <code>Coffee 3.50</code></li>
+<li>keep the branch’s new price, <code>Coffee 3.50</code></li>
 <li>keep the new item that <code>main</code> added, <code>Muffin 3.00</code></li>
 </ul>
 <h2>Step 3: Edit the file</h2>
 <p>You can use any editor. Pick one.</p>
 <p><strong>VS Code</strong> (Mac and WSL): run <code>code menu.txt</code>. Click <strong>Accept Incoming Change</strong> above the conflict. VS Code removes the markers and <code>Coffee 3.20</code>, and keeps <code>Coffee 3.50</code>. Save with <strong>Cmd + S</strong> (Mac) or <strong>Ctrl + S</strong> (WSL).</p>
-<p><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.png" loading="lazy" /></p>
+<p><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.png" loading="lazy"></p>
 <p><strong>nano:</strong> run <code>nano menu.txt</code>. Move to a line you want to delete and press <strong>Ctrl + K</strong> to cut it. Do that for the three marker lines and the line you do not want. Save with <strong>Ctrl + O</strong>, <strong>Enter</strong>, then exit with <strong>Ctrl + X</strong>.</p>
 <p>By hand, the file goes from this:</p>
 <pre><code class="language-text">Cafe menu
@@ -61,7 +61,7 @@ Tea 2.50
 Bagel 4.00
 Muffin 3.00
 </code></pre>
-<p><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.png" loading="lazy" /></p>
+<p><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.png" loading="lazy"></p>
 <p>Check that no marker is left:</p>
 <pre><code class="language-bash">grep -n -E '^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)' menu.txt
 </code></pre>
@@ -72,12 +72,12 @@ git status
 </code></pre>
 <pre><code class="language-text">On branch main
 All conflicts fixed but you are still merging.
-  (use &quot;git commit&quot; to conclude merge)
+  (use "git commit" to conclude merge)
 
 Changes to be committed:
     modified:   menu.txt
 </code></pre>
-<p>&ldquo;All conflicts fixed&rdquo; is the message you want.</p>
+<p>“All conflicts fixed” is the message you want.</p>
 <h2>Step 5: Commit the merge</h2>
 <pre><code class="language-bash">git commit --no-edit
 </code></pre>
@@ -95,7 +95,7 @@ Changes to be committed:
 * c43b34f Add menu
 </code></pre>
 <p>The merge commit has <strong>two parents</strong>: the old tip of <code>main</code> and the tip of <code>price-update</code>.</p>
-<p><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.png" loading="lazy" /></p>
+<p><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>git commit</code> before <code>git add</code>.</strong> Git refuses: <code>Committing is not possible because you have unmerged files.</code> Run <code>git add</code> first.</li>
@@ -105,7 +105,7 @@ Changes to be committed:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="why_conflicts.html"><span>&larr; Previous</span> Why merge conflicts happen</a><a rel="next" href="ours_theirs.html"><span>Next &rarr;</span> Ours, theirs and &ndash;abort</a></nav>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="why_conflicts.html"><span>&larr; Previous</span> Why merge conflicts happen</a><a rel="next" href="ours_theirs.html"><span>Next &rarr;</span> Ours, theirs and –abort</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>

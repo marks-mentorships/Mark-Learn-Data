@@ -22,17 +22,17 @@
 </blockquote>
 <p>In Stage 2 you made one round trip: Claude asked for a tool, you ran it, Claude answered. If Claude wanted a second tool, you stopped anyway. An agent does not stop there. It keeps going round until Claude says it is done. That loop is the whole difference between a chatbot with tools and an agent.</p>
 <h2>The loop in five lines</h2>
-<pre><code class="language-python">messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}]
+<pre><code class="language-python">messages = [{"role": "user", "content": question}]
 for turn in range(1, max_turns + 1):
     reply = client.messages.create(model=model, max_tokens=1024, system=SYSTEM, tools=TOOLS, messages=messages)
-    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply.content})
-    if reply.stop_reason != &quot;tool_use&quot;:
-        return {&quot;answer&quot;: text_of(reply), &quot;turns&quot;: turn, &quot;stop&quot;: reply.stop_reason}
-    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: run_every_tool(reply)})
-return {&quot;answer&quot;: ..., &quot;turns&quot;: max_turns, &quot;stop&quot;: &quot;max_turns&quot;}
+    messages.append({"role": "assistant", "content": reply.content})
+    if reply.stop_reason != "tool_use":
+        return {"answer": text_of(reply), "turns": turn, "stop": reply.stop_reason}
+    messages.append({"role": "user", "content": run_every_tool(reply)})
+return {"answer": ..., "turns": max_turns, "stop": "max_turns"}
 </code></pre>
-<p>Each turn is one call to Claude. The conversation grows by two messages per turn: Claude&rsquo;s reply, then your tool results. Every call sends the whole conversation again, because the API keeps no memory between calls.</p>
-<p>For &ldquo;Which payment method has the highest total amount in RAW_PAYMENTS?&rdquo; a run often looks like this:</p>
+<p>Each turn is one call to Claude. The conversation grows by two messages per turn: Claude’s reply, then your tool results. Every call sends the whole conversation again, because the API keeps no memory between calls.</p>
+<p>For “Which payment method has the highest total amount in RAW_PAYMENTS?” a run often looks like this:</p>
 <table>
 <thead>
 <tr>
@@ -72,7 +72,7 @@ return {&quot;answer&quot;: ..., &quot;turns&quot;: max_turns, &quot;stop&quot;:
 <li><strong>Same settings every turn.</strong> <code>model</code>, <code>max_tokens=1024</code>, <code>system=SYSTEM</code>, <code>tools=TOOLS</code>. Leave <code>tool_choice</code> out: with a forced tool, Claude could never answer in text and the loop would only end at <code>max_turns</code>.</li>
 </ul>
 <h2>Thinking blocks go back too</h2>
-<p><code>claude-haiku-5-5</code> thinks by default, so <code>reply.content</code> can start with a <code>thinking</code> block before the text and <code>tool_use</code> blocks. When you return tool results, Claude carries on the same answer it started, and it needs its earlier reasoning to do that. The docs are firm: pass every <code>thinking</code> block back &ldquo;complete and unmodified, alongside the <code>tool_use</code> block it accompanied&rdquo; (<a href="https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks">preserving thinking blocks</a>, and the worked example in <a href="https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows">thinking in tool workflows</a>).</p>
+<p><code>claude-haiku-5-5</code> thinks by default, so <code>reply.content</code> can start with a <code>thinking</code> block before the text and <code>tool_use</code> blocks. When you return tool results, Claude carries on the same answer it started, and it needs its earlier reasoning to do that. The docs are firm: pass every <code>thinking</code> block back “complete and unmodified, alongside the <code>tool_use</code> block it accompanied” (<a href="https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks">preserving thinking blocks</a>, and the worked example in <a href="https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows">thinking in tool workflows</a>).</p>
 <p>Appending <code>reply.content</code> as it is does this for free. The mistake is to rebuild the assistant message from only the <code>tool_use</code> blocks. That drops the thinking, and the next call can fail.</p>
 <p>Thinking tokens also count toward <code>max_tokens</code>, which is why this stage uses 1024, as the Stage 2 round trip did.</p>
 <h2>Why it stopped</h2>
@@ -113,12 +113,12 @@ return {&quot;answer&quot;: ..., &quot;turns&quot;: max_turns, &quot;stop&quot;:
 </tr>
 </tbody>
 </table>
-<p><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.png" loading="lazy" /></p>
+<p><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.png" loading="lazy"></p>
 <p>Only <code>tool_use</code> keeps going. That one rule handles every other case: whatever the reason, the loop returns it, and the caller decides what to do with an answer that ended early.</p>
 <p>Two of these need care:</p>
 <ul>
 <li><strong><code>max_tokens</code> with a <code>tool_use</code> block.</strong> A reply cut off mid-tool-call can end in a <code>tool_use</code> block whose input is half written. Never run it. Check <code>stop_reason</code> first, then look for <code>tool_use</code> blocks.</li>
-<li><strong><code>max_turns</code>.</strong> The last reply asked for a tool, so it may have no text at all. In <code>stop_conditions</code> you keep the last text Claude wrote in any reply (&ldquo;I will look at the columns first.&rdquo;) and return that, or <code>""</code> if there was none.</li>
+<li><strong><code>max_turns</code>.</strong> The last reply asked for a tool, so it may have no text at all. In <code>stop_conditions</code> you keep the last text Claude wrote in any reply (“I will look at the columns first.”) and return that, or <code>""</code> if there was none.</li>
 </ul>
 <p>You will also see <code>pause_turn</code> in the docs. It only happens with server tools, the ones Anthropic runs for you, such as web search. Your tools are all client tools, so this loop never gets it.</p>
 <h2>Count the turns</h2>
@@ -136,7 +136,7 @@ return {&quot;answer&quot;: ..., &quot;turns&quot;: max_turns, &quot;stop&quot;:
 <h2>Walkthrough</h2>
 <ol>
 <li>Open <code>exercises/stage3/agent_loop.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code> and <code>describe_table</code> are ready-made. Write <code>run_agent</code>. Press <code>v</code>.</li>
-<li>The live check asks which payment method has the highest total in <code>RAW_PAYMENTS</code>. It expects <code>credit_card</code> in the answer and <code>stop</code> equal to <code>end_turn</code>. If the answer says &ldquo;credit card&rdquo; without the underscore, Claude reworded the value: press <code>v</code> again.</li>
+<li>The live check asks which payment method has the highest total in <code>RAW_PAYMENTS</code>. It expects <code>credit_card</code> in the answer and <code>stop</code> equal to <code>end_turn</code>. If the answer says “credit card” without the underscore, Claude reworded the value: press <code>v</code> again.</li>
 <li>Open <code>exercises/stage3/stop_conditions.py</code>. The same loop, but now <code>stop</code> must say exactly why it ended, and <code>max_turns</code> returns the last text seen. Fixed tests only.</li>
 </ol>
   </article>

@@ -105,8 +105,17 @@ that is missing there silently gives no glossary terms.
 
 `.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs` and `build-search.mjs` every night and
 commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
-synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret or a
-local path.
+synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret, a
+local path, HTML that is not plain lesson markup, or an image that is not a real PNG, JPEG, GIF or WebP.
+
+It also needs the words that must never be published, one per line, and stops without them:
+
+- **In GitHub Actions**: the repository owner must create a secret named `BANNED_WORDS` (Settings,
+  Secrets and variables, Actions). Until it exists the nightly sync fails.
+- **On your machine**: the untracked file `tools/.banned-words`, or the `BANNED_WORDS` environment
+  variable. For a trial run without the words, add `--no-banned-check` and do not publish the result.
+
+Never commit these words, not even hashed.
 
 ## Add a deck
 

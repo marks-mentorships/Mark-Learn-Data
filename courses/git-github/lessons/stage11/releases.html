@@ -18,14 +18,14 @@
   <article>
 <h1>Tags and releases on GitHub</h1>
 <p>In Stage 9 you made a <strong>tag</strong>: a name stuck on one commit, such as <code>v1.0.0</code>. It lived on your laptop. Now you will send it to GitHub and turn it into a <strong>release</strong>.</p>
-<p><img alt="Three commits in a row, with a tag box v1.0.0 pointing at the newest one. A blue arrow labelled built on leads to a highlighted Release v1.0.0 card with a What's Changed list and source code downloads." src="../../images/stage11/releases/01_tag_vs_release.png" loading="lazy" /></p>
+<p><img alt="Three commits in a row, with a tag box v1.0.0 pointing at the newest one. A blue arrow labelled built on leads to a highlighted Release v1.0.0 card with a What's Changed list and source code downloads." src="../../images/stage11/releases/01_tag_vs_release.png" loading="lazy"></p>
 <ul>
 <li>A <strong>tag</strong> is a name on one commit. It is part of the Git history.</li>
 <li>A <strong>release</strong> is a page on github.com built on a tag. It has a title, notes about what changed, and files to download.</li>
 </ul>
-<p>A release needs a tag, but a tag does not need a release. People use releases to say &ldquo;this version is ready to use&rdquo;.</p>
+<p>A release needs a tag, but a tag does not need a release. People use releases to say “this version is ready to use”.</p>
 <h2>Make an annotated tag</h2>
-<pre><code class="language-bash">git tag -a v1.0.0 -m &quot;First release&quot;
+<pre><code class="language-bash">git tag -a v1.0.0 -m "First release"
 </code></pre>
 <ul>
 <li><code>-a</code> makes an <strong>annotated</strong> tag. It stores who tagged, when, and your message.</li>
@@ -45,7 +45,7 @@
 </code></pre>
 <p><code>git push origin --tags</code> sends every tag you have. It is faster to type, and it also sends tags you forgot about. Prefer the name.</p>
 <h2>Create the release</h2>
-<pre><code class="language-bash">gh release create v1.0.0 --title &quot;v1.0.0&quot; --generate-notes --verify-tag
+<pre><code class="language-bash">gh release create v1.0.0 --title "v1.0.0" --generate-notes --verify-tag
 </code></pre>
 <ul>
 <li><code>v1.0.0</code> is the tag the release is built on.</li>
@@ -57,10 +57,10 @@
 <pre><code>https://github.com/your-name/git-learn-practice/releases/tag/v1.0.0
 </code></pre>
 <p>Open it with <code>gh release view v1.0.0 --web</code>. Every release also gets <strong>Source code</strong> downloads (zip and tar.gz). GitHub builds them from the tag.</p>
-<p><img alt="Three boxes left to right. Step 1, tag: git tag -a v1.0.0 -m &quot;First release&quot;, on your laptop. Step 2, push the tag: git push origin v1.0.0, now GitHub has it. Step 3, release: gh release create v1.0.0 with title and generate-notes, the page on github.com, highlighted." src="../../images/stage11/releases/03_three_steps.png" loading="lazy" /></p>
+<p><img alt="Three boxes left to right. Step 1, tag: git tag -a v1.0.0 -m &quot;First release&quot;, on your laptop. Step 2, push the tag: git push origin v1.0.0, now GitHub has it. Step 3, release: gh release create v1.0.0 with title and generate-notes, the page on github.com, highlighted." src="../../images/stage11/releases/03_three_steps.png" loading="lazy"></p>
 <h2>Version numbers</h2>
 <p>Most projects number versions as <strong>MAJOR.MINOR.PATCH</strong>. This is called <strong>semantic versioning</strong>.</p>
-<p><img alt="The version 1.4.2 split into three parts, with the first digit highlighted. Under it: MAJOR breaks old users, example 1.4.2 to 2.0.0. MINOR is a new feature where the old still works, example 1.4.2 to 1.5.0. PATCH is a bug fix only, example 1.4.2 to 1.4.3." src="../../images/stage11/releases/02_semver.png" loading="lazy" /></p>
+<p><img alt="The version 1.4.2 split into three parts, with the first digit highlighted. Under it: MAJOR breaks old users, example 1.4.2 to 2.0.0. MINOR is a new feature where the old still works, example 1.4.2 to 1.5.0. PATCH is a bug fix only, example 1.4.2 to 1.4.3." src="../../images/stage11/releases/02_semver.png" loading="lazy"></p>
 <ul>
 <li><strong>PATCH</strong> goes up for a bug fix. <code>1.4.2</code> becomes <code>1.4.3</code>.</li>
 <li><strong>MINOR</strong> goes up for a new feature that does not break anything. <code>1.4.2</code> becomes <code>1.5.0</code>. PATCH goes back to 0.</li>

@@ -33,13 +33,13 @@ client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
 <pre><code class="language-python">import os
 
 reply = client.messages.create(
-    model=os.environ.get(&quot;AGENT_MODEL&quot;, &quot;claude-haiku-5-5&quot;),
+    model=os.environ.get("AGENT_MODEL", "claude-haiku-5-5"),
     max_tokens=512,
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Name one Snowflake warehouse size.&quot;}],
+    messages=[{"role": "user", "content": "Name one Snowflake warehouse size."}],
 )
 print(reply.content[0].text)
 </code></pre>
-<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" loading="lazy" /></p>
+<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" loading="lazy"></p>
 <p>Three arguments are required:</p>
 <ul>
 <li><code>model</code> is the model to use. The course reads it from <code>AGENT_MODEL</code> so you can change it in one place. The default is <code>claude-haiku-5-5</code>, which is fast and cheap.</li>
@@ -74,13 +74,13 @@ print(reply.content[0].text)
 <p><code>content</code> is a list because a reply can hold more than one block. In Stage 2 a reply holds a <code>tool_use</code> block next to the text.</p>
 <h2>System prompts</h2>
 <p>A system prompt sets the rules for the whole conversation. It goes in its own <code>system</code> argument, not in <code>messages</code>:</p>
-<pre><code class="language-python">SYSTEM = &quot;You are a Snowflake analyst. Reply with Snowflake SQL only.&quot;
+<pre><code class="language-python">SYSTEM = "You are a Snowflake analyst. Reply with Snowflake SQL only."
 
 reply = client.messages.create(
-    model=os.environ.get(&quot;AGENT_MODEL&quot;, &quot;claude-haiku-5-5&quot;),
+    model=os.environ.get("AGENT_MODEL", "claude-haiku-5-5"),
     max_tokens=512,
     system=SYSTEM,
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Count the rows in RAW_ORDERS.&quot;}],
+    messages=[{"role": "user", "content": "Count the rows in RAW_ORDERS."}],
 )
 </code></pre>
 <p>Write the system prompt like a rules file. Say what to do and what not to do. If you want SQL you can run, say so: no markdown fences, no explanation. Models still slip now and then, so clean the reply in code too. The exercise gives you a <code>strip_fences</code> helper for that.</p>

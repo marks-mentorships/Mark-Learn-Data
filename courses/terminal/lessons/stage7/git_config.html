@@ -20,7 +20,7 @@
 <h2>What is Git?</h2>
 <p><strong>Git</strong> records the history of your project. Every time you save a snapshot (a <strong>commit</strong>), Git stamps it with a name and an email, so a team knows who changed what.</p>
 <p>Git does not guess your name. You set it once, and it stays.</p>
-<p><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.png" loading="lazy" /></p>
+<p><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.png" loading="lazy"></p>
 <h2>Is Git installed?</h2>
 <pre><code class="language-bash">git --version
 </code></pre>
@@ -29,23 +29,23 @@
 <li><strong>WSL:</strong> Ubuntu usually has it. If not: <code>sudo apt update &amp;&amp; sudo apt install -y git</code>.</li>
 </ul>
 <h2>Set your name and email</h2>
-<pre><code class="language-bash">git config --global user.name &quot;Sam Lee&quot;
-git config --global user.email &quot;sam@example.com&quot;
+<pre><code class="language-bash">git config --global user.name "Sam Lee"
+git config --global user.email "sam@example.com"
 </code></pre>
 <ul>
 <li><code>git config</code> changes a Git setting.</li>
-<li><code>--global</code> means &ldquo;for every project on this computer&rdquo;. It saves to the file <code>~/.gitconfig</code> in your home folder.</li>
+<li><code>--global</code> means “for every project on this computer”. It saves to the file <code>~/.gitconfig</code> in your home folder.</li>
 <li>Use quotes around the name because it has a space.</li>
 </ul>
-<p><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.png" loading="lazy" /></p>
+<p><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.png" loading="lazy"></p>
 <p><strong>Which email?</strong> Use the one on your GitHub account. If you want to keep it private, GitHub gives you a no-reply address. Find it at github.com/settings/emails, it looks like <code>12345+yourname@users.noreply.github.com</code>.</p>
-<p><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.png" loading="lazy" /></p>
+<p><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.png" loading="lazy"></p>
 <h2>Read a setting back</h2>
 <pre><code class="language-bash">git config --global user.name
 git config --global user.email
 git config --global --list
 </code></pre>
-<p><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.png" loading="lazy" /></p>
+<p><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.png" loading="lazy"></p>
 <h2>One more setting worth having</h2>
 <p>New repos should start on a branch named <code>main</code>, which is what GitHub uses:</p>
 <pre><code class="language-bash">git config --global init.defaultBranch main
@@ -56,7 +56,7 @@ git config --global --list
 <li><strong>Typos in the email.</strong> Fix by running the same command again. It overwrites.</li>
 <li><strong>Left out <code>--global</code>.</strong> The setting then only applies inside one project, and only if you run it inside one. Run it with <code>--global</code>.</li>
 </ul>
-<p><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" loading="lazy" /></p>
+<p><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/uv_python.html"><span>&larr; Previous</span> uv: Python without the pain</a><a rel="next" href="ssh_keygen.html"><span>Next &rarr;</span> SSH keys: a lock and a key for GitHub</a></nav>

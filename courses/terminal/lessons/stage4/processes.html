@@ -28,18 +28,18 @@
 </code></pre>
 <p><code>sleep 300</code> just waits for 300 seconds. The prompt disappears. Press <strong>Ctrl + C</strong>. The prompt returns.</p>
 <p>On a Mac this is the <strong>Control</strong> key, not <strong>Cmd</strong>. (Cmd + C copies text, as normal.)</p>
-<p><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.png" loading="lazy" /></p>
+<p><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.png" loading="lazy"></p>
 <h2>See processes: <code>ps</code></h2>
 <pre><code class="language-bash">$ ps
   PID TTY           TIME CMD
  4210 ttys001    0:00.05 -zsh
  4488 ttys001    0:00.00 ps
 </code></pre>
-<p><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.png" loading="lazy" /></p>
+<p><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.png" loading="lazy"></p>
 <p>By itself <code>ps</code> only shows the processes in your current window. To see everything running on the computer:</p>
 <pre><code class="language-bash">$ ps aux
 </code></pre>
-<p>The same command works on Mac and WSL. <code>a</code> = everyone&rsquo;s, <code>u</code> = show the user, <code>x</code> = include background ones. The output is long. Combine it with <code>grep</code> and a pipe (stage 3):</p>
+<p>The same command works on Mac and WSL. <code>a</code> = everyone’s, <code>u</code> = show the user, <code>x</code> = include background ones. The output is long. Combine it with <code>grep</code> and a pipe (stage 3):</p>
 <pre><code class="language-bash">$ ps aux | grep sleep
 sam  5120  0.0  0.0  ... sleep 300
 sam  5133  0.0  0.0  ... grep sleep
@@ -49,7 +49,7 @@ sam  5133  0.0  0.0  ... grep sleep
 <pre><code class="language-bash">$ pgrep sleep
 5120
 </code></pre>
-<p><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.png" loading="lazy" /></p>
+<p><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.png" loading="lazy"></p>
 <h2>Stop a process by PID: <code>kill</code></h2>
 <p>Open a <strong>second</strong> terminal window. In the first one run <code>sleep 300</code> again. In the second:</p>
 <pre><code class="language-bash">$ pgrep sleep
@@ -57,8 +57,8 @@ sam  5133  0.0  0.0  ... grep sleep
 $ kill 5120
 </code></pre>
 <p>Back in the first window: it prints <code>Terminated</code> and the prompt returns.</p>
-<p><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.png" loading="lazy" /></p>
-<p><code>kill</code> sends a polite &ldquo;please stop&rdquo; (signal <strong>TERM</strong>). A stuck program may ignore it. The forceful version cannot be ignored:</p>
+<p><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.png" loading="lazy"></p>
+<p><code>kill</code> sends a polite “please stop” (signal <strong>TERM</strong>). A stuck program may ignore it. The forceful version cannot be ignored:</p>
 <pre><code class="language-bash">$ kill -9 5120
 </code></pre>
 <p>Use <code>-9</code> only when a plain <code>kill</code> fails. It gives the program no chance to save its work. A shortcut by name:</p>
@@ -71,7 +71,7 @@ $ kill 5120
 [1] 5201
 </code></pre>
 <p><code>5201</code> is the PID. You can now keep typing. <code>jobs</code> lists background jobs in this window. <code>kill %1</code> stops job number 1.</p>
-<p><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.png" loading="lazy" /></p>
+<p><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.png" loading="lazy"></p>
 <h2>Watch live: <code>top</code></h2>
 <pre><code class="language-bash">$ top
 </code></pre>
@@ -107,13 +107,13 @@ $ kill 5120
 </tr>
 </tbody>
 </table>
-<p><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.png" loading="lazy" /></p>
+<p><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.png" loading="lazy"></p>
 <p>On WSL, <code>top</code> only shows Linux processes. Windows programs are not in the list. Use Task Manager (Ctrl + Shift + Esc) for those.</p>
 <h2>Cheat sheet</h2>
 <table>
 <thead>
 <tr>
-<th>I want to&hellip;</th>
+<th>I want to…</th>
 <th>Type</th>
 </tr>
 </thead>
@@ -154,7 +154,7 @@ $ kill 5120
 </ul>
 <p>This lesson has no exercise. Press <code>n</code> to continue.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="which_path.html"><span>&larr; Previous</span> which, $PATH and &ldquo;command not found&rdquo;</a><a rel="next" href="../stage5/rc_file.html"><span>Next &rarr;</span> Your shell&rsquo;s settings file</a></nav>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="which_path.html"><span>&larr; Previous</span> which, $PATH and “command not found”</a><a rel="next" href="../stage5/rc_file.html"><span>Next &rarr;</span> Your shell’s settings file</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>

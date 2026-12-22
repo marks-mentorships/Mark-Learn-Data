@@ -19,7 +19,7 @@
 <h1>Service users and key pairs</h1>
 <p>Programs connect to Snowflake too: a scheduled load, a dbt job, the AI agent you build later. They should not borrow your login. Each one gets its own user, with its own role, that signs in without a person.</p>
 <h2>Service users</h2>
-<p>A user&rsquo;s <code>TYPE</code> says whether it is a person or a program. The main types are:</p>
+<p>A user’s <code>TYPE</code> says whether it is a person or a program. The main types are:</p>
 <table>
 <thead>
 <tr>
@@ -53,7 +53,7 @@
 <li>The <strong>public key</strong> is stored on the Snowflake user. It is safe to share.</li>
 </ul>
 <p>To log in, the client signs a short token, a JSON Web Token (JWT), with the private key. Snowflake checks the signature with the public key. A stolen copy of the public key lets no one in.</p>
-<p><img alt="The private key learn_svc.p8 stays in ~/.snowflake/keys/ and signs a JWT, and Snowflake checks that signature with the public key stored on the service user LEARN_SVC." src="../../images/stage2/key_pair_auth/key_pair.png" loading="lazy" /></p>
+<p><img alt="The private key learn_svc.p8 stays in ~/.snowflake/keys/ and signs a JWT, and Snowflake checks that signature with the public key stored on the service user LEARN_SVC." src="../../images/stage2/key_pair_auth/key_pair.png" loading="lazy"></p>
 <h2>Make the key pair</h2>
 <p>Make the keys in <code>~/.snowflake/keys/</code>, outside the course folder:</p>
 <pre><code class="language-bash">mkdir -p ~/.snowflake/keys &amp;&amp; chmod 700 ~/.snowflake/keys
@@ -76,17 +76,17 @@ openssl rsa -in ~/.snowflake/keys/learn_svc.p8 -pubout
 GRANT ROLE LEARN_READER TO USER LEARN_SVC;
 </code></pre>
 <p><code>DEFAULT_ROLE</code> only names the role a session starts in. It does not grant the role, so the <code>GRANT</code> is still needed.</p>
-<p><code>DESC USER LEARN_SVC</code> shows the result. <code>RSA_PUBLIC_KEY_FP</code> holds the key&rsquo;s fingerprint, which starts with <code>SHA256:</code>. <code>SHOW GRANTS TO USER LEARN_SVC</code> lists the user&rsquo;s roles in its <code>role</code> column.</p>
+<p><code>DESC USER LEARN_SVC</code> shows the result. <code>RSA_PUBLIC_KEY_FP</code> holds the key’s fingerprint, which starts with <code>SHA256:</code>. <code>SHOW GRANTS TO USER LEARN_SVC</code> lists the user’s roles in its <code>role</code> column.</p>
 <p>Snowflake also has named key pairs (<code>ALTER USER ... ADD KEY PAIR</code>), which add role limits and expiry. The exercise uses <code>RSA_PUBLIC_KEY</code>, which the checker reads through <code>RSA_PUBLIC_KEY_FP</code>.</p>
 <h2>Connect as the service user</h2>
 <p>Add a second block to <code>~/.snowflake/connections.toml</code>, under your <code>[learn]</code> block:</p>
 <pre><code class="language-toml">[learn_svc]
-account = &quot;myorg-myaccount&quot;
-user = &quot;LEARN_SVC&quot;
-authenticator = &quot;SNOWFLAKE_JWT&quot;
-private_key_file = &quot;/Users/YOUR_NAME/.snowflake/keys/learn_svc.p8&quot;
-role = &quot;LEARN_READER&quot;
-warehouse = &quot;LEARN_WH&quot;
+account = "myorg-myaccount"
+user = "LEARN_SVC"
+authenticator = "SNOWFLAKE_JWT"
+private_key_file = "/Users/YOUR_NAME/.snowflake/keys/learn_svc.p8"
+role = "LEARN_READER"
+warehouse = "LEARN_WH"
 </code></pre>
 <p>Use the same <code>account</code> as <code>[learn]</code> and the full path to your key. Test it after the exercise passes:</p>
 <pre><code class="language-bash">snow connection test -c learn_svc
@@ -98,7 +98,7 @@ warehouse = &quot;LEARN_WH&quot;
 <li><strong>Pasting the private key.</strong> Only the public key goes into Snowflake or into any file in the course folder.</li>
 <li><strong>Setting DEFAULT_ROLE without a GRANT.</strong> The user cannot use a role it does not hold.</li>
 <li><strong>Keeping the key in the course folder.</strong> Keep it in <code>~/.snowflake/keys/</code> with <code>chmod 600</code>.</li>
-<li><strong>Using a person&rsquo;s user for a program.</strong> It breaks when that person turns on MFA or leaves.</li>
+<li><strong>Using a person’s user for a program.</strong> It breaks when that person turns on MFA or leaves.</li>
 </ul>
 <h2>Walkthrough</h2>
 <ol>

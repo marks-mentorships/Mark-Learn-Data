@@ -20,7 +20,7 @@
 <p>Apache Iceberg is an open table format. A table in this format is files in object storage that any engine can read: <strong>Parquet data files</strong> that hold the rows, and <strong>metadata files</strong> that describe the schema, the snapshots and which data files belong to each snapshot. Because the format is public, Snowflake, Spark, Trino and DuckDB can read the same table without exporting it. Sharing, in this lesson, means that: the same files, many engines.</p>
 <p>An Iceberg table in Snowflake keeps the performance and query behavior of a Snowflake table while its files stay in open Parquet format.</p>
 <h2>The catalog</h2>
-<p>An Iceberg table needs a <strong>catalog</strong>: the service that knows where the table&rsquo;s current metadata file is. Two kinds matter here:</p>
+<p>An Iceberg table needs a <strong>catalog</strong>: the service that knows where the table’s current metadata file is. Two kinds matter here:</p>
 <ul>
 <li><strong>Snowflake as the catalog</strong> (<code>CATALOG = 'SNOWFLAKE'</code>). Snowflake manages the pointer to the current metadata file and gives full platform support: reads and writes, and lifecycle work such as compaction, which you can turn off. These are Snowflake-managed Iceberg tables, and the exercise builds one.</li>
 <li><strong>An external catalog</strong>, such as AWS Glue or Snowflake Open Catalog, through a catalog integration. Snowflake reads the table, platform support is limited, and Snowflake does not manage its lifecycle.</li>
@@ -58,10 +58,10 @@
 </tr>
 </tbody>
 </table>
-<p><code>SNOWFLAKE_MANAGED</code> is a reserved value. The docs: it &ldquo;is not a user-created external volume object; you don&rsquo;t run <code>CREATE EXTERNAL VOLUME</code> for it.&rdquo; When the catalog is Snowflake, it is also the default external volume, unless a different default is set at the schema, database or account level. Transient Iceberg tables work only on Snowflake storage. The trial page&rsquo;s list of features not available on trial accounts does not name Iceberg tables or Snowflake storage, which is why this stage can create one.</p>
-<p><img alt="EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED' keeps the Iceberg files in storage Snowflake provides, with no volume to create, fail-safe for permanent tables and the storage billed by Snowflake, while your own volume on S3, GCS or Azure needs setup, has no fail-safe and is billed by your cloud." src="../../images/stage12/iceberg_tables/files_live.png" loading="lazy" /></p>
+<p><code>SNOWFLAKE_MANAGED</code> is a reserved value. The docs: it “is not a user-created external volume object; you don’t run <code>CREATE EXTERNAL VOLUME</code> for it.” When the catalog is Snowflake, it is also the default external volume, unless a different default is set at the schema, database or account level. Transient Iceberg tables work only on Snowflake storage. The trial page’s list of features not available on trial accounts does not name Iceberg tables or Snowflake storage, which is why this stage can create one.</p>
+<p><img alt="EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED' keeps the Iceberg files in storage Snowflake provides, with no volume to create, fail-safe for permanent tables and the storage billed by Snowflake, while your own volume on S3, GCS or Azure needs setup, has no fail-safe and is billed by your cloud." src="../../images/stage12/iceberg_tables/files_live.png" loading="lazy"></p>
 <h2>Create one</h2>
-<p>The docs&rsquo; own example:</p>
+<p>The docs’ own example:</p>
 <pre><code class="language-sql">CREATE ICEBERG TABLE my_iceberg_table (col1 int)
   CATALOG = 'SNOWFLAKE'
   EXTERNAL_VOLUME = 'SNOWFLAKE_MANAGED';
@@ -77,7 +77,7 @@
 <p>To see what you built:</p>
 <pre><code class="language-sql">SHOW ICEBERG TABLES LIKE 'ORDERS_ICEBERG' IN SCHEMA LEARN_SNOWFLAKE.WORK;
 </code></pre>
-<p>The output has the column <code>external_volume_name</code>, which names the volume that holds the table&rsquo;s data and metadata, and <code>catalog_name</code>, which is <code>SNOWFLAKE</code> for a table Snowflake manages. The check reads <code>catalog_name</code>. <code>base_location</code> is the path, relative to the volume, of the table&rsquo;s files, and it cannot be changed after creation.</p>
+<p>The output has the column <code>external_volume_name</code>, which names the volume that holds the table’s data and metadata, and <code>catalog_name</code>, which is <code>SNOWFLAKE</code> for a table Snowflake manages. The check reads <code>catalog_name</code>. <code>base_location</code> is the path, relative to the volume, of the table’s files, and it cannot be changed after creation.</p>
 <h2>Reading it from another engine (lesson only)</h2>
 <p>Snowflake-managed Iceberg tables can be read by external engines through <strong>Horizon Catalog</strong>, which serves the Iceberg REST catalog API. The course runs no outside engine and grades none of this, but the shape is worth knowing:</p>
 <ul>
@@ -86,16 +86,16 @@
 <li>With the header <code>X-Iceberg-Access-Delegation: vended-credentials</code>, Snowflake hands the engine short-lived credentials for the storage.</li>
 <li>In Spark, the catalog setting <code>warehouse</code> is your Snowflake database name, not a virtual warehouse.</li>
 </ul>
-<p><img alt="ORDERS_ICEBERG uses Snowflake as its catalog, which points to a metadata file, which lists the Parquet data files holding the 99 copied orders in Snowflake storage, and another engine such as Spark, Trino or DuckDB reads the same files by signing in through Horizon Catalog." src="../../images/stage12/iceberg_tables/iceberg_orders.png" loading="lazy" /></p>
+<p><img alt="ORDERS_ICEBERG uses Snowflake as its catalog, which points to a metadata file, which lists the Parquet data files holding the 99 copied orders in Snowflake storage, and another engine such as Spark, Trino or DuckDB reads the same files by signing in through Horizon Catalog." src="../../images/stage12/iceberg_tables/iceberg_orders.png" loading="lazy"></p>
 <p>The docs list limits. Only Snowflake-managed Iceberg tables work. From an external engine you cannot run <code>CREATE TABLE AS SELECT</code>, use equality deletes, roll back to an earlier snapshot or register a table.</p>
 <h2>What it costs</h2>
 <p>The docs, by item:</p>
 <ul>
 <li><strong>Storage.</strong> With Snowflake storage, Snowflake bills you for the storage. With an external volume, your cloud provider bills it, and Snowflake does not bill for the storage or the active bytes.</li>
 <li><strong>Fail-safe.</strong> Permanent tables on Snowflake storage are protected. Customer-managed external volumes get none.</li>
-<li><strong>Cloud API requests.</strong> On Snowflake storage: &ldquo;No charges when you use the Snowflake engine. Billed when you use an external engine.&rdquo;</li>
-<li><strong>Compaction.</strong> On Snowflake storage: &ldquo;Handled automatically and free when Snowflake writes to the table.&rdquo;</li>
-<li><strong>Orphan files.</strong> On Snowflake storage: &ldquo;You don&rsquo;t pay for orphan files.&rdquo;</li>
+<li><strong>Cloud API requests.</strong> On Snowflake storage: “No charges when you use the Snowflake engine. Billed when you use an external engine.”</li>
+<li><strong>Compaction.</strong> On Snowflake storage: “Handled automatically and free when Snowflake writes to the table.”</li>
+<li><strong>Orphan files.</strong> On Snowflake storage: “You don’t pay for orphan files.”</li>
 <li><strong>Compute.</strong> Snowflake bills virtual warehouse compute and cloud services, plus automated refresh and external engine access through Horizon.</li>
 <li><strong>Egress.</strong> With Snowflake storage, Snowflake bills all cross-cloud and cross-region egress, including reads by external engines.</li>
 <li><strong>Horizon API calls.</strong> The docs give a rate of 0.5 credit per million API calls, scheduled to start in the second half of 2026. Check the page for the current state.</li>

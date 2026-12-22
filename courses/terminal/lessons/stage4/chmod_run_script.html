@@ -18,8 +18,8 @@
   <article>
 <h1>Permissions: <code>chmod</code> and running scripts</h1>
 <h2>What is a script?</h2>
-<p>A <strong>script</strong> is a text file full of terminal commands. Instead of typing five commands every day, you save them in one file and run the file. Script files usually end in <code>.sh</code> (&ldquo;shell&rdquo;).</p>
-<h2>Why &ldquo;permission denied&rdquo;?</h2>
+<p>A <strong>script</strong> is a text file full of terminal commands. Instead of typing five commands every day, you save them in one file and run the file. Script files usually end in <code>.sh</code> (“shell”).</p>
+<h2>Why “permission denied”?</h2>
 <p>Every file has <strong>permissions</strong>: rules about who may do what with it. There are three things you can do:</p>
 <table>
 <thead>
@@ -59,16 +59,16 @@
   |   group: read only
   owner (you): read and write
 </code></pre>
-<p>A dash <code>-</code> means &ldquo;not allowed&rdquo;. Here nobody has an <code>x</code>, so nobody can run the file.</p>
-<p><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.png" loading="lazy" /></p>
+<p>A dash <code>-</code> means “not allowed”. Here nobody has an <code>x</code>, so nobody can run the file.</p>
+<p><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.png" loading="lazy"></p>
 <h2>Turn on <code>x</code>: <code>chmod</code></h2>
-<p><code>chmod</code> means &ldquo;change mode&rdquo;.</p>
+<p><code>chmod</code> means “change mode”.</p>
 <pre><code class="language-bash">$ chmod +x script.sh
 $ ls -l script.sh
 -rwxr-xr-x  1 sam  staff  170 Dec  1 10:00 script.sh
 </code></pre>
 <p>Now there are <code>x</code> letters. The file can run.</p>
-<p><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.png" loading="lazy" /></p>
+<p><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.png" loading="lazy"></p>
 <h3>The number version</h3>
 <p>You will also see <code>chmod 755 script.sh</code>. Each digit is one group (owner, group, others). Add up: read = 4, write = 2, execute = 1.</p>
 <table>
@@ -103,12 +103,12 @@ $ ls -l script.sh
 </tbody>
 </table>
 <p>So <code>755</code> means: owner can do everything, everyone else can read and run. <code>644</code> is a normal text file. For this course, <code>chmod +x</code> and <code>chmod 755</code> give the same result.</p>
-<p><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.png" loading="lazy" /></p>
+<p><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.png" loading="lazy"></p>
 <h2>Run a script: <code>./</code></h2>
 <pre><code class="language-bash">$ ./script.sh
 </code></pre>
-<p>Why the <code>./</code>? The <code>.</code> means &ldquo;this folder&rdquo;. Typing just <code>script.sh</code> would make the terminal search its list of known programs (you will learn about it in the next lesson) and it will not find your file. <code>./script.sh</code> says &ldquo;the file called script.sh, in this exact folder&rdquo;.</p>
-<p><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.png" loading="lazy" /></p>
+<p>Why the <code>./</code>? The <code>.</code> means “this folder”. Typing just <code>script.sh</code> would make the terminal search its list of known programs (you will learn about it in the next lesson) and it will not find your file. <code>./script.sh</code> says “the file called script.sh, in this exact folder”.</p>
+<p><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.png" loading="lazy"></p>
 <h2>Error messages: Mac vs Windows (WSL)</h2>
 <p>If you forget <code>chmod</code>, the error differs on each system. Both mean the same thing:</p>
 <table>
@@ -148,15 +148,15 @@ $ ls -l script.sh
 </tr>
 </tbody>
 </table>
-<p><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.png" loading="lazy" /></p>
+<p><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.png" loading="lazy"></p>
 <h2>Check the mode with a number</h2>
 <p>The number form is handy for checking. The command differs:</p>
 <pre><code class="language-bash"># Mac
-$ stat -f &quot;%Lp&quot; script.sh
+$ stat -f "%Lp" script.sh
 755
 
 # WSL / Linux
-$ stat -c &quot;%a&quot; script.sh
+$ stat -c "%a" script.sh
 755
 </code></pre>
 <h2>The first line: <code>#!</code></h2>
@@ -170,7 +170,7 @@ $ stat -c &quot;%a&quot; script.sh
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/pipes.html"><span>&larr; Previous</span> Pipes: chain commands with |</a><a rel="next" href="which_path.html"><span>Next &rarr;</span> which, $PATH and &ldquo;command not found&rdquo;</a></nav>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/pipes.html"><span>&larr; Previous</span> Pipes: chain commands with |</a><a rel="next" href="which_path.html"><span>Next &rarr;</span> which, $PATH and “command not found”</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>

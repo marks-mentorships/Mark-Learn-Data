@@ -23,7 +23,7 @@
 <ul>
 <li>The new query text matches the earlier one exactly. <code>SELECT DISTINCT(severity) FROM weather_events</code> and <code>select distinct(severity) from weather_events</code> are different queries, and so is the same query with a table alias.</li>
 <li>The query has no functions that return something new each time, such as <code>RANDOM</code>, <code>UUID_STRING</code> or <code>RANDSTR</code>, and no external functions, and it does not read hybrid tables.</li>
-<li>The data behind the result has not changed, and the table&rsquo;s micro-partitions have not been rewritten, for example by reclustering.</li>
+<li>The data behind the result has not changed, and the table’s micro-partitions have not been rewritten, for example by reclustering.</li>
 <li>The role running it has the privileges the query needs: <code>SELECT</code> on every table for a <code>SELECT</code>; for a <code>SHOW</code>, the same role that ran it first.</li>
 <li>The stored result is still there. A result is kept for 24 hours. Each reuse starts the 24 hours again, up to 31 days after the query first ran.</li>
 </ul>
@@ -38,7 +38,7 @@ ALTER SESSION UNSET USE_CACHED_RESULT;         -- back to the default, TRUE
 FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.QUERY_HISTORY_BY_SESSION())
 WHERE QUERY_ID = $second_qid;
 </code></pre>
-<p>The Information Schema table functions need the database in front of <code>INFORMATION_SCHEMA</code> unless the session uses that database. The query history has no column that says &ldquo;reused&rdquo;; a scan of 0 bytes for a query that reads a table is the sign. A query answered from metadata also scans 0 bytes, so test the cache with a query that needs real work, such as a <code>GROUP BY</code>.</p>
+<p>The Information Schema table functions need the database in front of <code>INFORMATION_SCHEMA</code> unless the session uses that database. The query history has no column that says “reused”; a scan of 0 bytes for a query that reads a table is the sign. A query answered from metadata also scans 0 bytes, so test the cache with a query that needs real work, such as a <code>GROUP BY</code>.</p>
 <h3>The result cache and RESULT_SCAN</h3>
 <p>The stored result is also what <code>RESULT_SCAN</code> reads. The clustering and search optimization exercises use <code>SELECT ... FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))</code> to read the output of a <code>SHOW</code> like a table. That works for the same 24 hours.</p>
 <h2>The warehouse cache</h2>
@@ -46,7 +46,7 @@ WHERE QUERY_ID = $second_qid;
 <ul>
 <li>The cache belongs to the warehouse. Another warehouse does not see it.</li>
 <li>It is dropped when the warehouse suspends. <code>LEARN_WH</code> suspends after 60 seconds idle, so a query run five minutes later starts cold.</li>
-<li><code>percentage_scanned_from_cache</code> in a <code>TableScan</code>&rsquo;s <code>io</code> statistics, and in the Account Usage query history, shows how much came from it.</li>
+<li><code>percentage_scanned_from_cache</code> in a <code>TableScan</code>’s <code>io</code> statistics, and in the Account Usage query history, shows how much came from it.</li>
 </ul>
 <p>That is the trade-off behind auto-suspend from Stage 1. Snowflake suggests suspending task warehouses at once, about 5 minutes for ad hoc and data science work, and at least 10 minutes for BI warehouses that serve the same dashboards all day. A warehouse that waits burns credits while idle, so a longer suspend only pays when queries actually reuse the cache.</p>
 <h2>Metadata</h2>
@@ -78,7 +78,7 @@ WHERE QUERY_ID = $second_qid;
 </tr>
 </tbody>
 </table>
-<p><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" loading="lazy" /></p>
+<p><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" loading="lazy"></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Benchmarking with the cache on.</strong> The second run looks instant, and you learn nothing. Turn <code>USE_CACHED_RESULT</code> off while you measure.</li>
@@ -90,7 +90,7 @@ WHERE QUERY_ID = $second_qid;
 <ol>
 <li>Open <code>exercises/stage9/result_cache.sql</code>. Turn reuse on, run the <code>GROUP BY</code> query twice with a <code>SET</code> after each, and select the second run from <code>QUERY_HISTORY_BY_SESSION</code>.</li>
 <li>Run the file. The second run scanned 0 bytes.</li>
-<li>Run the comparison query in the file&rsquo;s comments to see both runs side by side, then open the second query&rsquo;s profile in Snowsight.</li>
+<li>Run the comparison query in the file’s comments to see both runs side by side, then open the second query’s profile in Snowsight.</li>
 <li>Press <code>v</code>.</li>
 </ol>
 <h2>Further reading</h2>

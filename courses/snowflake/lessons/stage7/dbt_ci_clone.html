@@ -17,7 +17,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
   <article>
 <h1>CI on a zero-copy clone</h1>
-<p>Before a change to a dbt model reaches <code>DBT_PROD</code>, you want to see it build and pass its tests on real data. That is continuous integration (CI): every pull request builds the changed models somewhere safe. Building the whole project from scratch for each pull request is slow and costs warehouse time. Snowflake&rsquo;s zero-copy clone, from Stage 5, gives a faster start: a full copy of the existing models in seconds, with no data copied.</p>
+<p>Before a change to a dbt model reaches <code>DBT_PROD</code>, you want to see it build and pass its tests on real data. That is continuous integration (CI): every pull request builds the changed models somewhere safe. Building the whole project from scratch for each pull request is slow and costs warehouse time. Snowflake’s zero-copy clone, from Stage 5, gives a faster start: a full copy of the existing models in seconds, with no data copied.</p>
 <h2>The pattern</h2>
 <ol>
 <li>Clone the schema the models already live in into a CI schema.</li>
@@ -29,7 +29,7 @@
 <pre><code class="language-sql">CREATE OR REPLACE SCHEMA LEARN_SNOWFLAKE.DBT_CI
   CLONE LEARN_SNOWFLAKE.DBT_DEV;
 </code></pre>
-<p>A schema clone copies the schema&rsquo;s tables, views and dynamic tables together. The tables share storage with <code>DBT_DEV</code> until one side changes, so the clone is nearly free. <code>CREATE OR REPLACE</code> is the right choice here, unlike in the catch-up files: <code>DBT_CI</code> is a throwaway copy, and each CI run should start from a fresh one.</p>
+<p>A schema clone copies the schema’s tables, views and dynamic tables together. The tables share storage with <code>DBT_DEV</code> until one side changes, so the clone is nearly free. <code>CREATE OR REPLACE</code> is the right choice here, unlike in the catch-up files: <code>DBT_CI</code> is a throwaway copy, and each CI run should start from a fresh one.</p>
 <p>Things to know about what the clone holds:</p>
 <ul>
 <li><strong>Dynamic tables start suspended.</strong> Snowflake suspends every cloned dynamic table, so the copy of <code>CUSTOMER_ORDER_COUNTS_DT</code> costs no refreshes. <code>ALTER DYNAMIC TABLE ... RESUME</code> would start it.</li>
@@ -49,7 +49,7 @@
 <pre><code class="language-bash">dbt build --select orders --target ci --project-dir exercises/stage7/learn_dbt --profiles-dir exercises/stage7/learn_dbt
 </code></pre>
 <p><code>ORDERS</code> already exists in <code>DBT_CI</code>, cloned from <code>DBT_DEV</code>, so the incremental model takes its merge path: it selects orders from the latest date on and merges them in. The table keeps its 99 rows, and query history shows <code>merge into ... dbt_ci.orders</code> by <code>LEARN_DBT</code>. Without the clone, the first CI build would create every table from scratch.</p>
-<p><img alt="CREATE OR REPLACE SCHEMA DBT_CI CLONE DBT_DEV copies all six models without copying data, and dbt build --select orders --target ci merges into the cloned orders, which keeps 99 rows." src="../../images/stage7/ci_clone/ci_clone.png" loading="lazy" /></p>
+<p><img alt="CREATE OR REPLACE SCHEMA DBT_CI CLONE DBT_DEV copies all six models without copying data, and dbt build --select orders --target ci merges into the cloned orders, which keeps 99 rows." src="../../images/stage7/ci_clone/ci_clone.png" loading="lazy"></p>
 <h2>Building only what changed: state and defer</h2>
 <p>The exercise builds one model by name. A real CI job picks the models from the change itself, with two dbt features that both read a <strong>manifest</strong>, the <code>target/manifest.json</code> that every dbt run writes:</p>
 <ul>
@@ -58,7 +58,7 @@
 </ul>
 <pre><code class="language-bash">dbt build --select state:modified+ --defer --state prod-artifacts/ --target ci
 </code></pre>
-<p><img alt="When stg_orders changes, state:modified+ selects it and the three marts that read it, and --defer points the unselected stg_customers at DBT_PROD." src="../../images/stage7/dbt_ci_clone/state_defer.png" loading="lazy" /></p>
+<p><img alt="When stg_orders changes, state:modified+ selects it and the three marts that read it, and --defer points the unselected stg_customers at DBT_PROD." src="../../images/stage7/dbt_ci_clone/state_defer.png" loading="lazy"></p>
 <p>Clone and defer solve the same problem in two ways. Defer reads unchanged models from production in place. A clone copies them next to the changed ones, which also suits incremental models: an incremental model needs its own existing table to merge into, and the clone gives it one with real history. Many teams use both: clone production into the CI schema, then build <code>state:modified+</code>.</p>
 <h2>Common pitfalls</h2>
 <ul>

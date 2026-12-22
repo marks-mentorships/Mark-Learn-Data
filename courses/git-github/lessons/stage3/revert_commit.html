@@ -27,7 +27,7 @@ b3a398b Change button color to red
 9977ef5 Add order page
 </code></pre>
 <p>You want the red change gone. You want the footer and the contact link to stay. <code>git reset</code> cannot do that: it would drop every commit after the target.</p>
-<p><img alt="Two rows. git reset --hard 9977ef5 leaves only Add order page: the footer and the contact link are lost too. git revert b3a398b keeps all four commits and adds a fifth that undoes the red change." src="../../images/stage3/revert_commit/03_reset_vs_revert.png" loading="lazy" /></p>
+<p><img alt="Two rows. git reset --hard 9977ef5 leaves only Add order page: the footer and the contact link are lost too. git revert b3a398b keeps all four commits and adds a fifth that undoes the red change." src="../../images/stage3/revert_commit/03_reset_vs_revert.png" loading="lazy"></p>
 <h2>Undo one commit: <code>git revert &lt;hash&gt;</code></h2>
 <pre><code class="language-bash">git revert b3a398b
 </code></pre>
@@ -39,21 +39,21 @@ b3a398b Change button color to red
 <p>To skip the editor, add <code>--no-edit</code>:</p>
 <pre><code class="language-bash">git revert --no-edit b3a398b
 </code></pre>
-<pre><code>[main c999a3a] Revert &quot;Change button color to red&quot;
+<pre><code>[main c999a3a] Revert "Change button color to red"
  1 file changed, 1 insertion(+), 1 deletion(-)
 </code></pre>
 <p>Your hash will differ. Now the history is:</p>
-<pre><code>c999a3a Revert &quot;Change button color to red&quot;
+<pre><code>c999a3a Revert "Change button color to red"
 67a65f1 Add contact link
 9cc8b77 Add footer
 b3a398b Change button color to red
 9977ef5 Add order page
 </code></pre>
-<p><img alt="Five commits in a row. The last one, c999a3a Revert &quot;Change button color to red&quot;, is highlighted and main points to it. A curved blue arrow labelled undoes goes back to b3a398b. The bad commit stays in the history." src="../../images/stage3/revert_commit/01_revert_adds.png" loading="lazy" /></p>
+<p><img alt="Five commits in a row. The last one, c999a3a Revert &quot;Change button color to red&quot;, is highlighted and main points to it. A curved blue arrow labelled undoes goes back to b3a398b. The bad commit stays in the history." src="../../images/stage3/revert_commit/01_revert_adds.png" loading="lazy"></p>
 <p>The old commit stays. The new one cancels its change.</p>
-<p><img alt="Three cards of button.css. After 9977ef5: color blue. After b3a398b: color red. After the revert c999a3a: color blue again." src="../../images/stage3/revert_commit/02_file_content.png" loading="lazy" /></p>
+<p><img alt="Three cards of button.css. After 9977ef5: color blue. After b3a398b: color red. After the revert c999a3a: color blue again." src="../../images/stage3/revert_commit/02_file_content.png" loading="lazy"></p>
 <h2>Why revert is safe on shared history</h2>
-<p><code>revert</code> only adds a commit. It never changes or removes an old one. So you can push it, and teammates get it with a normal <code>git pull</code>. <code>reset</code> and <code>--amend</code> rewrite history and break other people&rsquo;s copies.</p>
+<p><code>revert</code> only adds a commit. It never changes or removes an old one. So you can push it, and teammates get it with a normal <code>git pull</code>. <code>reset</code> and <code>--amend</code> rewrite history and break other people’s copies.</p>
 <p>Rule of thumb: <strong>if the commit is already pushed, revert it.</strong></p>
 <h2>If Git reports a conflict</h2>
 <p>If a later commit changed the same lines, Git stops and marks the file. Stage 5 teaches how to resolve conflicts. After you fix the file, run <code>git add &lt;file&gt;</code> and <code>git revert --continue</code>. To give up, run <code>git revert --abort</code>.</p>

@@ -96,10 +96,10 @@ openssl rsa -in ~/.snowflake/keys/learn_dbt.p8 -pubout | grep -v -- '-----' | tr
   outputs:
     dev:
       type: snowflake
-      account: &quot;{{ env_var('SNOWFLAKE_ACCOUNT') }}&quot;
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
       user: LEARN_DBT
       authenticator: snowflake_jwt
-      private_key_path: &quot;{{ env_var('LEARN_DBT_KEY', env_var('HOME', '') ~ '/.snowflake/keys/learn_dbt.p8') }}&quot;
+      private_key_path: "{{ env_var('LEARN_DBT_KEY', env_var('HOME', '') ~ '/.snowflake/keys/learn_dbt.p8') }}"
       role: LEARN_TRANSFORMER
       warehouse: LEARN_WH
       database: LEARN_SNOWFLAKE
@@ -115,7 +115,7 @@ openssl rsa -in ~/.snowflake/keys/learn_dbt.p8 -pubout | grep -v -- '-----' | tr
 <li><code>threads: 4</code> lets dbt build up to four independent models at once on the same warehouse.</li>
 <li>The three targets differ only in <code>schema</code>. <code>--target ci</code> builds the same models into <code>DBT_CI</code>.</li>
 </ul>
-<p><img alt="Local dbt reads profiles.yml, signs a JWT with learn_dbt.p8 as the service user LEARN_DBT and works as LEARN_TRANSFORMER, which reads RAW and owns DBT_DEV, DBT_CI and DBT_PROD." src="../../images/stage7/dbt_snowflake_setup/dbt_signin.png" loading="lazy" /></p>
+<p><img alt="Local dbt reads profiles.yml, signs a JWT with learn_dbt.p8 as the service user LEARN_DBT and works as LEARN_TRANSFORMER, which reads RAW and owns DBT_DEV, DBT_CI and DBT_PROD." src="../../images/stage7/dbt_snowflake_setup/dbt_signin.png" loading="lazy"></p>
 <h3>Finding the account identifier</h3>
 <p>Use the same value as <code>account</code> under <code>[learn]</code> in <code>~/.snowflake/connections.toml</code>. If you need to look it up, in Snowsight open the account menu at the bottom left and choose <strong>Account details</strong>, or run:</p>
 <pre><code class="language-sql">SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME();
@@ -138,7 +138,7 @@ sources:
       - name: raw_payments
 </code></pre>
 <p>A staging model then reads <code>{{ source('raw', 'raw_orders') }}</code>, which dbt turns into <code>LEARN_SNOWFLAKE.RAW.raw_orders</code>. Snowflake folds unquoted names to upper case, so that is <code>RAW_ORDERS</code>. The staging models are views (set in <code>dbt_project.yml</code>): cheap to build, always current, no storage.</p>
-<p><code>dbt build</code> runs models and their tests in dependency order. <code>--select staging</code> picks every model in the <code>staging</code> folder, because dbt matches the folder name in each model&rsquo;s path.</p>
+<p><code>dbt build</code> runs models and their tests in dependency order. <code>--select staging</code> picks every model in the <code>staging</code> folder, because dbt matches the folder name in each model’s path.</p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Signing dbt in as yourself.</strong> It works until a model replaces something it should not. Use the service user.</li>

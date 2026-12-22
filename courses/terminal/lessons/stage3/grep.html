@@ -19,7 +19,7 @@
 <h1>Search inside files: <code>grep</code></h1>
 <h2>Why you need it</h2>
 <p>Real programs write <strong>logs</strong>: long text files that record what happened, one line per event. A log can have thousands of lines. You cannot read them all, so you search.</p>
-<p><code>grep</code> (say &ldquo;grep&rdquo;) reads a file and prints <strong>only the lines that contain the word you are looking for</strong>. Think of Ctrl+F in a browser, but for files, and it prints every match at once.</p>
+<p><code>grep</code> (say “grep”) reads a file and prints <strong>only the lines that contain the word you are looking for</strong>. Think of Ctrl+F in a browser, but for files, and it prints every match at once.</p>
 <h2>The basic shape</h2>
 <pre><code class="language-bash">grep WORD FILE
 </code></pre>
@@ -28,14 +28,14 @@
 2024-03-14 08:19:40 ERROR timeout calling shipping-api
 </code></pre>
 <p>Only lines containing <code>ERROR</code> are printed. Nothing in the file changes. <code>grep</code> only reads.</p>
-<p><img alt="Seven lines of server.log on the left. grep ERROR server.log prints only the two lines that contain ERROR, on the right." src="../../images/stage3/grep/01_filter.png" loading="lazy" /></p>
+<p><img alt="Seven lines of server.log on the left. grep ERROR server.log prints only the two lines that contain ERROR, on the right." src="../../images/stage3/grep/01_filter.png" loading="lazy"></p>
 <p>If nothing matches, <code>grep</code> prints nothing at all. That is normal, it is not an error.</p>
 <h2>Letter case matters</h2>
-<p><code>ERROR</code> and <code>error</code> are different words to the terminal. Add <code>-i</code> (&ldquo;ignore case&rdquo;) to match both:</p>
+<p><code>ERROR</code> and <code>error</code> are different words to the terminal. Add <code>-i</code> (“ignore case”) to match both:</p>
 <pre><code class="language-bash">$ grep -i error server.log
 </code></pre>
 <p>This one catches <code>ERROR</code>, <code>error</code> and <code>Error</code>. It often finds more lines than you want, so think about which one you need.</p>
-<p><img alt="Three log lines under grep ERROR and grep -i error. With -i the health check line that says no error found also matches." src="../../images/stage3/grep/02_case.png" loading="lazy" /></p>
+<p><img alt="Three log lines under grep ERROR and grep -i error. With -i the health check line that says no error found also matches." src="../../images/stage3/grep/02_case.png" loading="lazy"></p>
 <h2>Four flags worth knowing</h2>
 <p>A <strong>flag</strong> is an extra word that starts with <code>-</code> and changes how a command behaves.</p>
 <table>
@@ -65,15 +65,15 @@
 </tbody>
 </table>
 <p>You can combine them: <code>grep -in error server.log</code>.</p>
-<p><img alt="The first four lines of server.log on the left. grep -n shows line numbers 2 and 3, grep -c prints the count 2, and grep -v shows the two lines without ERROR." src="../../images/stage3/grep/03_flags.png" loading="lazy" /></p>
+<p><img alt="The first four lines of server.log on the left. grep -n shows line numbers 2 and 3, grep -c prints the count 2, and grep -v shows the two lines without ERROR." src="../../images/stage3/grep/03_flags.png" loading="lazy"></p>
 <h2>Search many files at once</h2>
-<p><code>-r</code> means &ldquo;recursive&rdquo;: look inside every file in a folder, and in every folder inside it.</p>
-<pre><code class="language-bash">$ grep -r &quot;TODO&quot; .
+<p><code>-r</code> means “recursive”: look inside every file in a folder, and in every folder inside it.</p>
+<pre><code class="language-bash">$ grep -r "TODO" .
 </code></pre>
-<p>The <code>.</code> means &ldquo;the current folder&rdquo; (you met it in stage 1). Each match is printed with the file name in front.</p>
-<p><img alt="Left: a folder tree with notes.txt and a src folder holding main.py and utils.py. Right: grep -r TODO . prints each match with its file name first, such as ./notes.txt:TODO buy milk." src="../../images/stage3/grep/04_recursive.png" loading="lazy" /></p>
+<p>The <code>.</code> means “the current folder” (you met it in stage 1). Each match is printed with the file name in front.</p>
+<p><img alt="Left: a folder tree with notes.txt and a src folder holding main.py and utils.py. Right: grep -r TODO . prints each match with its file name first, such as ./notes.txt:TODO buy milk." src="../../images/stage3/grep/04_recursive.png" loading="lazy"></p>
 <h2>Words with spaces need quotes</h2>
-<pre><code class="language-bash">$ grep &quot;payment failed&quot; server.log
+<pre><code class="language-bash">$ grep "payment failed" server.log
 </code></pre>
 <p>Without the quotes the terminal would think <code>failed</code> is a second file name.</p>
 <h2>Save the result: <code>&gt;</code></h2>
@@ -81,12 +81,12 @@
 <pre><code class="language-bash">$ grep ERROR server.log &gt; errors.txt
 </code></pre>
 <p>The screen stays empty because everything went into <code>errors.txt</code>.</p>
-<p><img alt="Left: without quotes grep treats failed as a file name and reports No such file. Right: with quotes the search for payment failed works, and &gt; errors.txt saves the result in a file." src="../../images/stage3/grep/05_quotes_save.png" loading="lazy" /></p>
+<p><img alt="Left: without quotes grep treats failed as a file name and reports No such file. Right: with quotes the search for payment failed works, and &gt; errors.txt saves the result in a file." src="../../images/stage3/grep/05_quotes_save.png" loading="lazy"></p>
 <h2>Mac vs Windows (WSL)</h2>
 <p><code>grep</code> works the same on both for everything on this page. Two small differences:</p>
 <ul>
 <li><strong>Colors.</strong> On Ubuntu (WSL), matches are highlighted in color. On Mac they are not, unless you add <code>--color</code>. The text is the same.</li>
-<li><strong>Fancy patterns.</strong> Linux&rsquo;s <code>grep</code> has a <code>-P</code> flag that Mac&rsquo;s <code>grep</code> does not have. This course never needs it. If a tutorial uses <code>grep -P</code> on your Mac and it fails, try <code>grep -E</code> instead.</li>
+<li><strong>Fancy patterns.</strong> Linux’s <code>grep</code> has a <code>-P</code> flag that Mac’s <code>grep</code> does not have. This course never needs it. If a tutorial uses <code>grep -P</code> on your Mac and it fails, try <code>grep -E</code> instead.</li>
 </ul>
 <h2>Common mistakes</h2>
 <ul>

@@ -26,7 +26,7 @@
 <li><code>gh pr create</code> to ask for your change to be merged.</li>
 <li><code>gh pr list</code> and <code>gh issue list</code> to see what is waiting.</li>
 </ol>
-<p><img alt="The daily loop as five boxes joined by arrows: gh repo clone, git switch -c and edit, git push, gh pr create, then gh pr list." src="../../images/stage7/gh_daily/01_daily_loop.png" loading="lazy" /></p>
+<p><img alt="The daily loop as five boxes joined by arrows: gh repo clone, git switch -c and edit, git push, gh pr create, then gh pr list." src="../../images/stage7/gh_daily/01_daily_loop.png" loading="lazy"></p>
 <p>In every example below, <code>your-name</code> is your GitHub account and <code>my-notes</code> is a repo. Use your own names.</p>
 <h2>1. Get a repo: <code>gh repo clone</code></h2>
 <pre><code class="language-bash">gh repo clone your-name/my-notes
@@ -39,7 +39,7 @@
 <p>How is it different from <code>git clone</code>? You do not need the long URL. And <code>gh</code> uses the protocol you picked in <code>gh auth login</code>. If you chose SSH, it clones over SSH. See what it uses with:</p>
 <pre><code class="language-bash">gh config get git_protocol
 </code></pre>
-<p><img alt="Two ways to clone: git clone needs the full address git@github.com:your-name/my-notes.git, while gh repo clone only needs your-name/my-notes and fills in the rest using SSH." src="../../images/stage7/gh_daily/02_clone_compare.png" loading="lazy" /></p>
+<p><img alt="Two ways to clone: git clone needs the full address git@github.com:your-name/my-notes.git, while gh repo clone only needs your-name/my-notes and fills in the rest using SSH." src="../../images/stage7/gh_daily/02_clone_compare.png" loading="lazy"></p>
 <h2>2. Share a folder: <code>gh repo create</code></h2>
 <p>You have a local folder with a Git history, and you want it on GitHub. Go into the folder and run:</p>
 <pre><code class="language-bash">cd ~/my-notes
@@ -48,7 +48,7 @@ gh repo create my-notes --private --source=. --push
 <ul>
 <li><code>my-notes</code> is the name of the new repo.</li>
 <li><code>--private</code> means only you can see it. Use <code>--public</code> for everyone.</li>
-<li><code>--source=.</code> means &ldquo;use the folder I am in&rdquo;. The dot is the current folder.</li>
+<li><code>--source=.</code> means “use the folder I am in”. The dot is the current folder.</li>
 <li><code>--push</code> sends your commits up right away.</li>
 </ul>
 <p>It prints:</p>
@@ -58,20 +58,20 @@ gh repo create my-notes --private --source=. --push
 ✓ Pushed commits to git@github.com:your-name/my-notes.git
 </code></pre>
 <p>The folder must already be a Git repo with at least one commit. If not, run <code>git init</code>, <code>git add .</code> and <code>git commit -m "first commit"</code> first.</p>
-<p><img alt="A local folder my-notes with two commits, an arrow labelled gh repo create --private --source=. --push, and the same two commits now on GitHub as your-name/my-notes." src="../../images/stage7/gh_daily/03_repo_create.png" loading="lazy" /></p>
+<p><img alt="A local folder my-notes with two commits, an arrow labelled gh repo create --private --source=. --push, and the same two commits now on GitHub as your-name/my-notes." src="../../images/stage7/gh_daily/03_repo_create.png" loading="lazy"></p>
 <p>Not sure about the flags? Run it with nothing after it:</p>
 <pre><code class="language-bash">gh repo create
 </code></pre>
 <p><code>gh</code> then asks questions: create a new repo, push an existing folder, or start from a template. Use the arrow keys and Enter.</p>
 <h2>3. Open a pull request: <code>gh pr create</code></h2>
-<p>A <strong>pull request</strong> (PR) says: &ldquo;I made changes on a branch. Please look and merge them.&rdquo; First push your branch:</p>
+<p>A <strong>pull request</strong> (PR) says: “I made changes on a branch. Please look and merge them.” First push your branch:</p>
 <pre><code class="language-bash">git switch -c add-list
 git add .
-git commit -m &quot;Add shopping list&quot;
+git commit -m "Add shopping list"
 git push -u origin add-list
 </code></pre>
 <p>Then, from the same branch:</p>
-<pre><code class="language-bash">gh pr create --title &quot;Add shopping list&quot; --body &quot;A new list.md with my first items.&quot;
+<pre><code class="language-bash">gh pr create --title "Add shopping list" --body "A new list.md with my first items."
 </code></pre>
 <p>It opens a PR <strong>from the branch you are on</strong>. It prints the address of your new PR:</p>
 <pre><code>Creating pull request for add-list into main in your-name/my-notes
@@ -85,7 +85,7 @@ https://github.com/your-name/my-notes/pull/12
 <li><code>gh pr create --draft</code> opens it as a draft, so people know it is not ready.</li>
 <li><code>gh pr create --web</code> opens the browser to write the PR there.</li>
 </ul>
-<p><img alt="The branch add-list branching off main with two commits; gh pr create turns that branch into pull request number 12 asking to merge into main." src="../../images/stage7/gh_daily/04_branch_to_pr.png" loading="lazy" /></p>
+<p><img alt="The branch add-list branching off main with two commits; gh pr create turns that branch into pull request number 12 asking to merge into main." src="../../images/stage7/gh_daily/04_branch_to_pr.png" loading="lazy"></p>
 <h2>4. Look at pull requests: <code>gh pr list</code></h2>
 <pre><code class="language-bash">gh pr list
 </code></pre>
@@ -102,11 +102,11 @@ gh pr checkout 12
 </code></pre>
 <ul>
 <li><code>gh pr view 12</code> prints the title, the author, and the description in your terminal. Add <code>--web</code> to open it in the browser instead.</li>
-<li><code>gh pr checkout 12</code> switches your local folder to that PR&rsquo;s branch, so you can run the code and test it.</li>
+<li><code>gh pr checkout 12</code> switches your local folder to that PR’s branch, so you can run the code and test it.</li>
 <li><code>gh pr view</code> with no number shows the PR for the branch you are on.</li>
 </ul>
 <p>Want older ones? <code>gh pr list --state all</code> shows open, closed and merged. Use <code>--limit 5</code> to show fewer.</p>
-<p><img alt="gh pr list output as two rows of real data, with the PR number #12 circled and arrows showing gh pr view 12 and gh pr checkout 12 using that number." src="../../images/stage7/gh_daily/05_pr_list.png" loading="lazy" /></p>
+<p><img alt="gh pr list output as two rows of real data, with the PR number #12 circled and arrows showing gh pr view 12 and gh pr checkout 12 using that number." src="../../images/stage7/gh_daily/05_pr_list.png" loading="lazy"></p>
 <h2>5. Look at issues: <code>gh issue list</code></h2>
 <p>An <strong>issue</strong> is a note on GitHub: a bug, a question, or a to-do. It works like pull requests.</p>
 <pre><code class="language-bash">gh issue list
@@ -121,7 +121,7 @@ ID  TITLE                 LABELS       UPDATED
 <pre><code class="language-bash">gh issue view 7
 </code></pre>
 <p>Open a new one:</p>
-<pre><code class="language-bash">gh issue create --title &quot;Add a recipes page&quot; --body &quot;Put recipes in their own file.&quot;
+<pre><code class="language-bash">gh issue create --title "Add a recipes page" --body "Put recipes in their own file."
 </code></pre>
 <p>It prints the address of the new issue, like <code>https://github.com/your-name/my-notes/issues/8</code>. Without <code>--title</code> and <code>--body</code>, <code>gh</code> asks you for them.</p>
 <p>Add <code>--label bug</code> to <code>gh issue list</code> to see only bugs.</p>
@@ -140,12 +140,12 @@ gh pr view 12 --web     # PR 12, in the browser
 </code></pre>
 <pre><code>https://github.com/your-name/my-notes
 </code></pre>
-<p><img alt="A terminal window with gh browse typed in it, an arrow to a browser window showing github.com/your-name/my-notes, and a note that gh browse -n prints the address instead." src="../../images/stage7/gh_daily/06_browse.png" loading="lazy" /></p>
+<p><img alt="A terminal window with gh browse typed in it, an arrow to a browser window showing github.com/your-name/my-notes, and a note that gh browse -n prints the address instead." src="../../images/stage7/gh_daily/06_browse.png" loading="lazy"></p>
 <h2>Cheat sheet</h2>
 <table>
 <thead>
 <tr>
-<th>I want to&hellip;</th>
+<th>I want to…</th>
 <th>Command</th>
 </tr>
 </thead>

@@ -24,7 +24,7 @@
 <li><strong>Both branches changed the same lines</strong> of a file, in different ways.</li>
 <li><strong>One branch edited a file and the other deleted it.</strong></li>
 </ul>
-<p><img alt="Three commit cards: Add menu on the left, then main with Coffee 3.20 and price-update with Coffee 3.50 on the same line, both pointing at a question mark labelled &quot;same line, two answers&quot;." src="../../images/stage5/why_conflicts/01_same_line.png" loading="lazy" /></p>
+<p><img alt="Three commit cards: Add menu on the left, then main with Coffee 3.20 and price-update with Coffee 3.50 on the same line, both pointing at a question mark labelled &quot;same line, two answers&quot;." src="../../images/stage5/why_conflicts/01_same_line.png" loading="lazy"></p>
 <p>Here Diego changed the coffee price on <code>main</code> and Priya changed the same line on <code>price-update</code>. Git has no way to know which price is right. A conflict is not an error. It is Git asking you to choose.</p>
 <h2>Git stops in the middle of the merge</h2>
 <pre><code class="language-bash">git merge price-update
@@ -33,19 +33,19 @@
 CONFLICT (content): Merge conflict in menu.txt
 Automatic merge failed; fix conflicts and then commit the result.
 </code></pre>
-<p>Git merged everything it could, left the conflicted file for you, and <strong>paused</strong>. The merge is now &ldquo;in progress&rdquo;. Run <code>git status</code> to see where you are:</p>
+<p>Git merged everything it could, left the conflicted file for you, and <strong>paused</strong>. The merge is now “in progress”. Run <code>git status</code> to see where you are:</p>
 <pre><code class="language-text">On branch main
 You have unmerged paths.
-  (fix conflicts and run &quot;git commit&quot;)
-  (use &quot;git merge --abort&quot; to abort the merge)
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
 
 Unmerged paths:
-  (use &quot;git add &lt;file&gt;...&quot; to mark resolution)
+  (use "git add &lt;file&gt;..." to mark resolution)
     both modified:   menu.txt
 
-no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+no changes added to commit (use "git add" and/or "git commit -a")
 </code></pre>
-<p><img alt="A terminal showing git merge price-update ending in CONFLICT, then git status listing &quot;both modified: menu.txt&quot; under unmerged paths, with a worried stick figure beside it." src="../../images/stage5/why_conflicts/02_status.png" loading="lazy" /></p>
+<p><img alt="A terminal showing git merge price-update ending in CONFLICT, then git status listing &quot;both modified: menu.txt&quot; under unmerged paths, with a worried stick figure beside it." src="../../images/stage5/why_conflicts/02_status.png" loading="lazy"></p>
 <ul>
 <li><strong>Unmerged paths</strong> are the files with a conflict.</li>
 <li><strong>both modified</strong> means both branches changed the file.</li>
@@ -70,28 +70,28 @@ Muffin 3.00
 <li><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; price-update</code> ends the conflict. Above it is <strong>their side</strong>: the branch you merge in.</li>
 </ul>
 <p>Lines outside the markers (<code>Cafe menu</code>, <code>Tea 2.50</code>) merged cleanly. Git added <code>Muffin 3.00</code> without asking.</p>
-<p><img alt="The file menu.txt with the markers in blue: HEAD and Coffee 3.20 on top, the divider, then Coffee 3.50 and price-update, each part labelled." src="../../images/stage5/why_conflicts/03_markers.png" loading="lazy" /></p>
+<p><img alt="The file menu.txt with the markers in blue: HEAD and Coffee 3.20 on top, the divider, then Coffee 3.50 and price-update, each part labelled." src="../../images/stage5/why_conflicts/03_markers.png" loading="lazy"></p>
 <p>The markers are plain text in your file. If you commit them, they go into the project. Always remove them.</p>
 <h2>The way out</h2>
 <ol>
 <li><strong>Edit the file.</strong> Keep the lines you want and delete all three marker lines, plus the side you do not want.</li>
-<li><strong>Stage it:</strong> <code>git add menu.txt</code>. This tells Git &ldquo;this file is resolved&rdquo;.</li>
+<li><strong>Stage it:</strong> <code>git add menu.txt</code>. This tells Git “this file is resolved”.</li>
 <li><strong>Finish the merge:</strong> <code>git commit</code>. Git fills in the message <code>Merge branch 'price-update'</code>. <code>git merge --continue</code> does the same thing.</li>
 </ol>
 <pre><code class="language-bash">git add menu.txt
 git commit --no-edit
 </code></pre>
-<p><code>--no-edit</code> accepts Git&rsquo;s message without opening your editor.</p>
+<p><code>--no-edit</code> accepts Git’s message without opening your editor.</p>
 <p><strong>The escape hatch:</strong> if you are lost or change your mind, run</p>
 <pre><code class="language-bash">git merge --abort
 </code></pre>
 <p>Git puts everything back as it was before you started the merge. It is safe to use any time before the final commit.</p>
-<p><img alt="Three boxes in a row: 1 edit the file, 2 git add menu.txt, 3 git commit. Below them a blue arrow from git merge --abort curls back to the start." src="../../images/stage5/why_conflicts/04_way_out.png" loading="lazy" /></p>
+<p><img alt="Three boxes in a row: 1 edit the file, 2 git add menu.txt, 3 git commit. Below them a blue arrow from git merge --abort curls back to the start." src="../../images/stage5/why_conflicts/04_way_out.png" loading="lazy"></p>
 <h2>VS Code can do step 1 for you</h2>
-<p>Open the conflicted file in VS Code. Git&rsquo;s markers are shown with colours and four small buttons above each conflict:</p>
+<p>Open the conflicted file in VS Code. Git’s markers are shown with colours and four small buttons above each conflict:</p>
 <ul>
 <li><strong>Accept Current Change</strong> keeps your side (<code>HEAD</code>).</li>
-<li><strong>Accept Incoming Change</strong> keeps the other branch&rsquo;s side.</li>
+<li><strong>Accept Incoming Change</strong> keeps the other branch’s side.</li>
 <li><strong>Accept Both Changes</strong> keeps both, one after the other.</li>
 <li><strong>Compare Changes</strong> shows the two sides next to each other.</li>
 </ul>

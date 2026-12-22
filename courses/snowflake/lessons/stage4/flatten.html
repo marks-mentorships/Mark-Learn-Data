@@ -18,7 +18,7 @@
   <article>
 <h1>FLATTEN</h1>
 <p>A <code>placed</code> event holds its items as an array. Order 3 bought two items:</p>
-<pre><code class="language-json">{&quot;order_id&quot;: 3, &quot;event&quot;: &quot;placed&quot;, &quot;at&quot;: &quot;2018-08-05T12:23:17+00:00&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;SKU-105&quot;, &quot;qty&quot;: 1, &quot;price&quot;: 46.83}, {&quot;sku&quot;: &quot;SKU-368&quot;, &quot;qty&quot;: 3, &quot;price&quot;: 73.24}]}
+<pre><code class="language-json">{"order_id": 3, "event": "placed", "at": "2018-08-05T12:23:17+00:00", "items": [{"sku": "SKU-105", "qty": 1, "price": 46.83}, {"sku": "SKU-368", "qty": 3, "price": 73.24}]}
 </code></pre>
 <p>A report on items needs one row per item, not one row per event: two rows for order 3. <code>FLATTEN</code> does that: it turns an array into rows.</p>
 <h2>The FLATTEN function</h2>
@@ -102,7 +102,7 @@
        LATERAL FLATTEN(input =&gt; e.v:items) f;
 </code></pre>
 <p><code>f.value</code> is one item object, so <code>f.value:sku</code> reads its <code>sku</code>. The 40 <code>placed</code> events hold 82 items, so the result has 82 rows.</p>
-<p><img alt="LATERAL FLATTEN turns order 3's items array into two rows, SKU-105 with quantity 1 at 46.83 and SKU-368 with quantity 3 at 73.24, and the 40 placed events give 82 item rows." src="../../images/stage4/flatten/one_row_per_item.png" loading="lazy" /></p>
+<p><img alt="LATERAL FLATTEN turns order 3's items array into two rows, SKU-105 with quantity 1 at 46.83 and SKU-368 with quantity 3 at 73.24, and the 40 placed events give 82 item rows." src="../../images/stage4/flatten/one_row_per_item.png" loading="lazy"></p>
 <h2>OUTER =&gt; TRUE</h2>
 <p>The 77 <code>shipped</code>, <code>completed</code> and <code>returned</code> events have an empty <code>items</code> list. By default <code>FLATTEN</code> returns nothing for them, so they drop out of the result, the way an inner join drops rows with no match.</p>
 <p><code>OUTER =&gt; TRUE</code> keeps them. Each one gets a single row with <code>NULL</code> in <code>KEY</code>, <code>INDEX</code> and <code>VALUE</code>, like a left join:</p>
@@ -111,7 +111,7 @@
 </code></pre>
 <p>That query returns 82 + 77 = 159 rows. Use <code>OUTER =&gt; TRUE</code> when every input row must appear, for example to count events with no items. The exercise wants items only, so it leaves <code>OUTER</code> at <code>FALSE</code>.</p>
 <h2>Nested arrays</h2>
-<p>When an element holds another array, chain a second <code>LATERAL FLATTEN</code> that reads the first one&rsquo;s <code>VALUE</code>:</p>
+<p>When an element holds another array, chain a second <code>LATERAL FLATTEN</code> that reads the first one’s <code>VALUE</code>:</p>
 <pre><code class="language-sql">  FROM t,
        LATERAL FLATTEN(input =&gt; t.v:orders) o,
        LATERAL FLATTEN(input =&gt; o.value:items) i

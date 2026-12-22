@@ -25,7 +25,7 @@
 <li>Choose <strong>Enterprise</strong> edition. Masking policies, row access policies and multi-cluster warehouses need it.</li>
 <li>Choose <strong>AWS</strong> as the cloud. The course is written and tested on AWS. Pick the region closest to you.</li>
 </ul>
-<p><img alt="A trial lasts 30 days or $400 on Enterprise and AWS, and snowflake-learn reads the learn block in connections.toml." src="../../images/stage0/sign_up/trial_connection.png" loading="lazy" /></p>
+<p><img alt="A trial lasts 30 days or $400 on Enterprise and AWS, and snowflake-learn reads the learn block in connections.toml." src="../../images/stage0/sign_up/trial_connection.png" loading="lazy"></p>
 <h2>What needs a credit card</h2>
 <p>Most of the course works without a card. Three limits matter:</p>
 <ul>
@@ -47,11 +47,11 @@
 <h3>Step 2: write the connection file</h3>
 <p>Create <code>~/.snowflake/connections.toml</code> with a block named <code>learn</code>:</p>
 <pre><code class="language-toml">[learn]
-account = &quot;myorg-myaccount&quot;
-user = &quot;YOUR_USER_NAME&quot;
-password = &quot;YOUR_PASSWORD&quot;
-authenticator = &quot;username_password_mfa&quot;
-warehouse = &quot;COMPUTE_WH&quot;
+account = "myorg-myaccount"
+user = "YOUR_USER_NAME"
+password = "YOUR_PASSWORD"
+authenticator = "username_password_mfa"
+warehouse = "COMPUTE_WH"
 </code></pre>
 <p>Then make the file private:</p>
 <pre><code class="language-bash">chmod 600 ~/.snowflake/connections.toml
@@ -73,7 +73,7 @@ warehouse = &quot;COMPUTE_WH&quot;
 <p>The first connection needs your second factor. Use the route that matches the MFA method you set up in Snowsight.</p>
 <p><strong>Duo push.</strong> Approve the push on your phone when it arrives. This is the default, and it needs no extra setting. It only works if Duo Mobile is your MFA method.</p>
 <p><strong>Authenticator app code (TOTP).</strong> Add the current six-digit code to the <code>[learn]</code> block for the first connection only:</p>
-<pre><code class="language-toml">passcode = &quot;123456&quot;
+<pre><code class="language-toml">passcode = "123456"
 </code></pre>
 <p>Use the code that your app shows right now. It changes every 30 seconds, so type it just before you run the test. Once the test passes, delete the <code>passcode</code> line. The cached token covers the next four hours, and after that you add a fresh code the same way.</p>
 <p><strong>Passkey.</strong> The connector cannot use a passkey. If a passkey is your only MFA method, add an authenticator app as a second method in Snowsight first, then use the code route above.</p>
@@ -82,8 +82,8 @@ warehouse = &quot;COMPUTE_WH&quot;
 <p>From Python the same block works like this:</p>
 <pre><code class="language-python">import snowflake.connector
 
-with snowflake.connector.connect(connection_name=&quot;learn&quot;) as conn:
-    print(conn.cursor().execute(&quot;SELECT CURRENT_USER()&quot;).fetchone())
+with snowflake.connector.connect(connection_name="learn") as conn:
+    print(conn.cursor().execute("SELECT CURRENT_USER()").fetchone())
 </code></pre>
 <p>To use a different connection name, set <code>SNOWFLAKE_CONNECTION=othername</code> before you run <code>snowflake-learn</code>. The default is <code>learn</code>.</p>
 <h3>Why not a programmatic access token?</h3>

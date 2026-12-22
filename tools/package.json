@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@fontsource/architects-daughter": "^5.0.13",
+    "parse5": "^8.1.1",
     "playwright": "^1.61.1",
     "roughjs": "^4.6.6",
     "yaml": "^2.9.1"

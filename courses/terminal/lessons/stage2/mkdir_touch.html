@@ -18,12 +18,12 @@
   <article>
 <h1>Make things: <code>mkdir</code> and <code>touch</code></h1>
 <h2>Create folders with <code>mkdir</code></h2>
-<p><code>mkdir</code> means &ldquo;make directory&rdquo; (a directory is a folder). Give it a name:</p>
+<p><code>mkdir</code> means “make directory” (a directory is a folder). Give it a name:</p>
 <pre><code class="language-bash">$ mkdir projects
 $ ls
 projects
 </code></pre>
-<p><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.png" loading="lazy" /></p>
+<p><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.png" loading="lazy"></p>
 <p>You can make several at once:</p>
 <pre><code class="language-bash">$ mkdir src docs tests
 </code></pre>
@@ -32,13 +32,13 @@ projects
 <pre><code class="language-bash">$ mkdir app/src
 mkdir: app: No such file or directory
 </code></pre>
-<p>Add <code>-p</code> (&ldquo;parents&rdquo;). It creates every missing folder along the way:</p>
+<p>Add <code>-p</code> (“parents”). It creates every missing folder along the way:</p>
 <pre><code class="language-bash">$ mkdir -p app/src
 </code></pre>
 <p><code>-p</code> is also safe to run twice. If the folder is already there, nothing happens and there is no error.</p>
-<p><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.png" loading="lazy" /></p>
+<p><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.png" loading="lazy"></p>
 <h2>Create empty files with <code>touch</code></h2>
-<p><code>touch</code> makes an empty file. If the file already exists, it only updates the &ldquo;last changed&rdquo; time.</p>
+<p><code>touch</code> makes an empty file. If the file already exists, it only updates the “last changed” time.</p>
 <pre><code class="language-bash">$ touch notes.txt
 $ ls
 notes.txt
@@ -50,14 +50,14 @@ notes.txt
 <pre><code class="language-bash">$ touch app/src/main.py
 </code></pre>
 <p>The folder in the path must already exist. <code>touch</code> makes files, never folders.</p>
-<p><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.png" loading="lazy" /></p>
+<p><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.png" loading="lazy"></p>
 <h2>Spaces in names</h2>
 <p>The shell uses spaces to separate things. <code>mkdir my project</code> makes <strong>two</strong> folders called <code>my</code> and <code>project</code>. Two fixes:</p>
 <ul>
 <li>Use quotes: <code>mkdir "my project"</code>.</li>
 <li>Better: avoid spaces. Use <code>my_project</code> or <code>my-project</code>. Programmers do this everywhere.</li>
 </ul>
-<p><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.png" loading="lazy" /></p>
+<p><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.png" loading="lazy"></p>
 <h2>Check your work</h2>
 <p><code>ls</code> shows what you made. <code>ls -R</code> shows folders and everything inside them, going down all the levels:</p>
 <pre><code class="language-bash">$ ls -R app
@@ -65,7 +65,7 @@ src
 app/src:
 main.py
 </code></pre>
-<p><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.png" loading="lazy" /></p>
+<p><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.png" loading="lazy"></p>
 <h2>Mac vs WSL</h2>
 <p>These commands work the same in zsh and bash. To see the result in a window, run <code>open .</code> on a Mac or <code>explorer.exe .</code> on WSL.</p>
 <h2>Common mistakes</h2>

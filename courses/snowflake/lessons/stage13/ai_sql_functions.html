@@ -18,7 +18,7 @@
   <article>
 <h1>AI SQL functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT</h1>
 <blockquote>
-<p><strong>Read along. Do not run this on a trial without a card.</strong> The docs say: &ldquo;AI features are disabled by default on self-service trial accounts.&rdquo; They turn on when you add a credit card, and adding a card &ldquo;doesn&rsquo;t upgrade the trial to a paid account or end the trial period.&rdquo; The trial page does not list which AI features it means, so this stage treats every Cortex feature as card-gated. Stage 13 has no exercises and no checks. The SQL below uses course tables, and you read it.</p>
+<p><strong>Read along. Do not run this on a trial without a card.</strong> The docs say: “AI features are disabled by default on self-service trial accounts.” They turn on when you add a credit card, and adding a card “doesn’t upgrade the trial to a paid account or end the trial period.” The trial page does not list which AI features it means, so this stage treats every Cortex feature as card-gated. Stage 13 has no exercises and no checks. The SQL below uses course tables, and you read it.</p>
 </blockquote>
 <p>A Cortex AI function is a SQL function that calls a large language model (LLM) that Snowflake hosts. You call it in a <code>SELECT</code> like any other function, and it runs once per row. Three of them cover most work:</p>
 <table>
@@ -62,9 +62,9 @@
 FROM LEARN_SNOWFLAKE.DBT_PROD.CUSTOMER_ORDERS
 LIMIT 5;
 </code></pre>
-<p>The model name comes from the docs&rsquo; own example. Which models you can use depends on your region, and the docs note that &ldquo;Supported models might have different costs&rdquo;, so check the supported-model list for your account. <code>model_parameters</code> can set <code>temperature</code> (default 0), <code>top_p</code>, <code>max_tokens</code> (default 4096, and &ldquo;small values can result in truncated responses&rdquo;) and <code>guardrails</code>. With <code>show_details =&gt; TRUE</code> the result is a JSON object that includes a <code>usage</code> field with the token counts. <code>AI_COMPLETE</code> is the newer version of the older <code>COMPLETE</code> function.</p>
+<p>The model name comes from the docs’ own example. Which models you can use depends on your region, and the docs note that “Supported models might have different costs”, so check the supported-model list for your account. <code>model_parameters</code> can set <code>temperature</code> (default 0), <code>top_p</code>, <code>max_tokens</code> (default 4096, and “small values can result in truncated responses”) and <code>guardrails</code>. With <code>show_details =&gt; TRUE</code> the result is a JSON object that includes a <code>usage</code> field with the token counts. <code>AI_COMPLETE</code> is the newer version of the older <code>COMPLETE</code> function.</p>
 <p>The <code>LIMIT 5</code> is the most important line. The function runs for every row the query returns, and every call costs money.</p>
-<p><img alt="an AI function runs once per row the query returns and bills the tokens it reads and writes, so LIMIT 5 on CUSTOMER_ORDERS makes 5 model calls where no LIMIT would make 100; on a trial the AI features need a card on file." src="../../images/stage13/ai_sql_functions/ai_per_row.png" loading="lazy" /></p>
+<p><img alt="an AI function runs once per row the query returns and bills the tokens it reads and writes, so LIMIT 5 on CUSTOMER_ORDERS makes 5 model calls where no LIMIT would make 100; on a trial the AI features need a card on file." src="../../images/stage13/ai_sql_functions/ai_per_row.png" loading="lazy"></p>
 <h2>AI_CLASSIFY</h2>
 <pre><code class="language-sql">AI_CLASSIFY( &lt;input&gt;, &lt;list_of_categories&gt; [, &lt;config_object&gt; ] [, &lt;return_error_details&gt; ] )
 </code></pre>
@@ -91,11 +91,11 @@ AI_EXTRACT( file =&gt; &lt;file&gt;,  responseFormat =&gt; &lt;responseFormat&gt
 </code></pre>
 <p>The result has a <code>response</code> field with the answers, an <code>error</code> field, and, with <code>scores =&gt; TRUE</code>, a <code>scoring</code> field with a score from 0 to 1 for each answer. A file input can be a PDF, a Word file, an image and other formats, under 100 MB, read from a stage with <code>TO_FILE</code>.</p>
 <h2>What it costs</h2>
-<p>Cortex AI functions are billed by the amount of text they process, in <strong>tokens</strong>. A token is roughly four characters, and the exact size varies by model. The docs give the rate as credits per million tokens, in Snowflake&rsquo;s Service Consumption Table, and the rate differs by model. This lesson states no price, because the table changes.</p>
+<p>Cortex AI functions are billed by the amount of text they process, in <strong>tokens</strong>. A token is roughly four characters, and the exact size varies by model. The docs give the rate as credits per million tokens, in Snowflake’s Service Consumption Table, and the rate differs by model. This lesson states no price, because the table changes.</p>
 <ul>
-<li><strong>Input and output.</strong> For functions that generate text, such as <code>AI_COMPLETE</code>, &ldquo;both input and output tokens are billable.&rdquo; A longer prompt and a longer answer both cost more.</li>
-<li><strong><code>AI_CLASSIFY</code>.</strong> The labels, descriptions and examples &ldquo;are counted as input tokens for each record processed.&rdquo; They are charged on every row, not once per query.</li>
-<li><strong><code>AI_EXTRACT</code>.</strong> Both input and output tokens are counted, the <code>responseFormat</code> counts as input, and &ldquo;each page in a document is counted as 970 tokens.&rdquo;</li>
+<li><strong>Input and output.</strong> For functions that generate text, such as <code>AI_COMPLETE</code>, “both input and output tokens are billable.” A longer prompt and a longer answer both cost more.</li>
+<li><strong><code>AI_CLASSIFY</code>.</strong> The labels, descriptions and examples “are counted as input tokens for each record processed.” They are charged on every row, not once per query.</li>
+<li><strong><code>AI_EXTRACT</code>.</strong> Both input and output tokens are counted, the <code>responseFormat</code> counts as input, and “each page in a document is counted as 970 tokens.”</li>
 <li><strong>Hidden prompt text.</strong> Several functions add their own prompt around your text, so the billed tokens exceed the text you wrote.</li>
 <li><strong>The warehouse.</strong> A warehouse that is running to call the function is billed as always. The docs recommend a size no larger than <code>MEDIUM</code>, because a larger one does not speed it up.</li>
 </ul>

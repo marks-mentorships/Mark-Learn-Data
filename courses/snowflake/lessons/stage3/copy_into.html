@@ -17,7 +17,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
   <article>
 <h1>COPY INTO</h1>
-<p><code>COPY INTO</code> reads staged files and loads their rows into a table. It is Snowflake&rsquo;s bulk loader: you run it on a warehouse, when you choose, for a set of files.</p>
+<p><code>COPY INTO</code> reads staged files and loads their rows into a table. It is Snowflake’s bulk loader: you run it on a warehouse, when you choose, for a set of files.</p>
 <p>The course loads on <code>LEARN_WH_LOAD</code>, the loading warehouse from Stage 1. Every loading exercise starts with <code>USE WAREHOUSE LEARN_WH_LOAD;</code>, so loads do not compete with queries on <code>LEARN_WH</code>.</p>
 <h2>The raw tables</h2>
 <p>The three tables match the dbt course seeds, column for column:</p>
@@ -56,12 +56,12 @@
 <ul>
 <li><code>FROM</code> names a stage and a path. The path is a prefix, so <code>raw_orders.csv</code> also matches the staged <code>raw_orders.csv.gz</code>. A <code>FROM</code> with only the stage name would read every file in it.</li>
 <li><code>FILE_FORMAT</code> points at the named format from the last lesson.</li>
-<li>Columns are matched by position: the first field goes into the first column. Keep the table&rsquo;s columns in the same order as the file.</li>
+<li>Columns are matched by position: the first field goes into the first column. Keep the table’s columns in the same order as the file.</li>
 </ul>
 <p>The result has one row per file, with <code>status</code> <code>LOADED</code>, <code>rows_parsed</code> and <code>rows_loaded</code>.</p>
 <h2>Load metadata</h2>
 <p>Each table keeps load metadata: a record of which files were loaded into it, kept for 64 days. A second <code>COPY</code> of an unchanged file into the same table skips it and loads 0 rows. This is what stops a re-run from doubling the data.</p>
-<p><img alt="The first COPY of raw_orders.csv.gz loads 99 rows into RAW_ORDERS, and the second COPY skips the file and loads 0 rows because the load metadata already lists it." src="../../images/stage3/copy_into/load_metadata.png" loading="lazy" /></p>
+<p><img alt="The first COPY of raw_orders.csv.gz loads 99 rows into RAW_ORDERS, and the second COPY skips the file and loads 0 rows because the load metadata already lists it." src="../../images/stage3/copy_into/load_metadata.png" loading="lazy"></p>
 <p>To load the same file again on purpose:</p>
 <table>
 <thead>
@@ -108,7 +108,7 @@
 <pre><code class="language-sql">CREATE OR REPLACE FILE FORMAT LEARN_SNOWFLAKE.RAW.CSV_HEADER_FMT
   TYPE = CSV
   PARSE_HEADER = TRUE
-  FIELD_OPTIONALLY_ENCLOSED_BY = '&quot;';
+  FIELD_OPTIONALLY_ENCLOSED_BY = '"';
 
 SELECT *
   FROM TABLE(INFER_SCHEMA(

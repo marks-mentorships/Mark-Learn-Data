@@ -47,6 +47,9 @@ jobs:
       - run: npm ci
         working-directory: learn-data/tools
       - run: node learn-data/tools/sync-lessons.mjs .
+        env:
+          # created by the owner, see README.md: without it the script stops
+          BANNED_WORDS: ${{ secrets.BANNED_WORDS }}
       # the search index lists every lesson, so it has to change with them
       - run: node learn-data/tools/build-search.mjs
       - name: Commit and publish if changed

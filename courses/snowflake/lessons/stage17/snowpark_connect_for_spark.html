@@ -47,17 +47,17 @@
 </tr>
 </tbody>
 </table>
-<p>The docs give no cost line for Snowpark Connect and no trial limit. The compute is your warehouse, so the cost is the warehouse&rsquo;s credits while the queries run.</p>
-<p><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" loading="lazy" /></p>
+<p>The docs give no cost line for Snowpark Connect and no trial limit. The compute is your warehouse, so the cost is the warehouse’s credits while the queries run.</p>
+<p><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" loading="lazy"></p>
 <h2>Run it from your laptop</h2>
 <p>The package is <code>snowpark-connect</code>. The docs install it with <code>pip install 'snowpark-connect[jdk]'</code> and <code>pip install pyspark==3.5.6</code>.</p>
 <pre><code class="language-python">from snowflake import snowpark_connect  # import this before pyspark
 
 spark = snowpark_connect.init_spark_session(
-    connection_parameters={&quot;connection_name&quot;: &quot;learn&quot;}
+    connection_parameters={"connection_name": "learn"}
 )
-orders = spark.table(&quot;LEARN_SNOWFLAKE.RAW.RAW_ORDERS&quot;)
-orders.groupBy(&quot;STATUS&quot;).count().show()
+orders = spark.table("LEARN_SNOWFLAKE.RAW.RAW_ORDERS")
+orders.groupBy("STATUS").count().show()
 spark.stop()
 </code></pre>
 <ul>
@@ -71,10 +71,10 @@ spark.stop()
 <h3>Why the exercise is a separate script</h3>
 <p><code>snowpark-connect</code> needs a version of <code>snowflake-connector-python</code> older than 5, and the course environment pins version 5. So the package is not in <code>pyproject.toml</code>. The exercise is a script with its own dependencies in inline metadata at the top of the file:</p>
 <pre><code class="language-python"># /// script
-# requires-python = &quot;&gt;=3.11,&lt;3.13&quot;
+# requires-python = "&gt;=3.11,&lt;3.13"
 # dependencies = [
-#     &quot;snowpark-connect[jdk]&quot;,
-#     &quot;pyspark==3.5.6&quot;,
+#     "snowpark-connect[jdk]",
+#     "pyspark==3.5.6",
 # ]
 # ///
 </code></pre>
@@ -82,7 +82,7 @@ spark.stop()
 <p><strong>The first run is slow.</strong> uv downloads about 80 packages and a JDK. Pressing <code>v</code> runs the script with a 5 minute limit, and the first run may not fit in it. So run the script by hand once, then press <code>v</code>:</p>
 <pre><code class="language-bash">uv run --script exercises/stage17/spark_on_snowflake.py
 </code></pre>
-<p>Later runs use uv&rsquo;s cache. The script signs in with your <code>[learn]</code> block. Expect one extra MFA approval, as in Stage 10.</p>
+<p>Later runs use uv’s cache. The script signs in with your <code>[learn]</code> block. Expect one extra MFA approval, as in Stage 10.</p>
 <h2>Watch it: Monitoring &gt; Spark</h2>
 <p>In Snowsight, go to <strong>Monitoring &gt; Spark</strong>. The page has two tabs:</p>
 <table>
@@ -95,7 +95,7 @@ spark.stop()
 <tbody>
 <tr>
 <td>Batch Jobs</td>
-<td>Runs of <code>snowpark-submit</code> and runs of <code>EXECUTE CODE BUNDLE</code> (next lesson). Each shows duration, submitter and status. A run&rsquo;s details show the command, its queries, logs and a trace.</td>
+<td>Runs of <code>snowpark-submit</code> and runs of <code>EXECUTE CODE BUNDLE</code> (next lesson). Each shows duration, submitter and status. A run’s details show the command, its queries, logs and a trace.</td>
 </tr>
 <tr>
 <td>Spark Sessions</td>
@@ -104,16 +104,16 @@ spark.stop()
 </tbody>
 </table>
 <p>The docs call this the Spark Monitoring UI. It lists queries and their SQL. It is not the open-source Spark UI with jobs and stages. Logs appear only when <code>LOG_LEVEL</code> is not <code>OFF</code> for the account or database that matches your event table (Stage 15). The page reads the table function <code>GET_SPARK_APPLICATION_HISTORY</code>, which you can also query. The docs do not say if the page is in preview.</p>
-<p>After the exercise, open <strong>Spark Sessions</strong> and find your laptop&rsquo;s session. Each <code>spark.table</code>, <code>groupBy</code> and <code>saveAsTable</code> step shows up as a query you can open in Query Profile.</p>
+<p>After the exercise, open <strong>Spark Sessions</strong> and find your laptop’s session. Each <code>spark.table</code>, <code>groupBy</code> and <code>saveAsTable</code> step shows up as a query you can open in Query Profile.</p>
 <h2>The exercise</h2>
 <p>Open <code>exercises/stage17/spark_on_snowflake.py</code>. Read <code>RAW_ORDERS</code>, count the orders per status, and save the result as <code>LEARN_SNOWFLAKE.WORK.ORDERS_BY_STATUS</code> with the columns <code>STATUS</code> and <code>ORDERS</code>. <code>RAW</code> is only read. Run the script by hand, then press <code>v</code>: 5 rows that add up to 99 orders.</p>
 <p><code>catch-up 17</code> rebuilds <code>ORDERS_BY_STATUS</code> with SQL. It cannot run Spark. To run the script again, use <code>uv run --script</code>.</p>
 <h2>Common mistakes</h2>
 <ul>
-<li><strong>Running the script with <code>python</code>.</strong> The package lives only in the script&rsquo;s own environment. Use <code>uv run --script</code>.</li>
+<li><strong>Running the script with <code>python</code>.</strong> The package lives only in the script’s own environment. Use <code>uv run --script</code>.</li>
 <li><strong>Python 3.13 or later.</strong> The package does not support it. Keep the <code>requires-python</code> line as it is.</li>
 <li><strong>Importing <code>pyspark</code> first.</strong> Import <code>snowpark_connect</code> before any <code>pyspark</code> import.</li>
-<li><strong>Using a short table name.</strong> Your connection&rsquo;s schema may not be <code>LEARN_SNOWFLAKE.WORK</code>. Write all three parts.</li>
+<li><strong>Using a short table name.</strong> Your connection’s schema may not be <code>LEARN_SNOWFLAKE.WORK</code>. Write all three parts.</li>
 <li><strong>Pressing <code>v</code> before the first run.</strong> The download may take longer than the check allows. Run the script by hand once first.</li>
 <li><strong>Expecting a Spark cluster.</strong> There is none. Your warehouse runs the SQL, and you pay its credits.</li>
 </ul>

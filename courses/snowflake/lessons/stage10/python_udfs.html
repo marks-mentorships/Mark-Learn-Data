@@ -45,10 +45,10 @@ SELECT AMOUNT, LEARN_SNOWFLAKE.WORK.ORDER_SIZE(AMOUNT) FROM LEARN_SNOWFLAKE.RAW.
 <li>A UDF is a schema object, like a table. Calling it needs <code>USAGE</code> on it; creating it needs <code>CREATE FUNCTION</code> on the schema.</li>
 </ul>
 <p><code>RAW_PAYMENTS.AMOUNT</code> holds cents, so 1000 is $10.00: under $10 is small, under $30 medium, the rest large. Of the 113 payments, 39 are small, 71 medium and 3 large, and the three large ones are exactly 3000. A rule written <code>amount &lt;= 3000</code> for medium would find no large payment at all: check the boundary against the data.</p>
-<p><img alt="ORDER_SIZE runs the Python handler for each AMOUNT in cents: 39 small payments under 1000, 71 medium under 3000, and 3 large, all exactly 3000." src="../../images/stage10/python_udfs/order_size.png" loading="lazy" /></p>
+<p><img alt="ORDER_SIZE runs the Python handler for each AMOUNT in cents: 39 small payments under 1000, 71 medium under 3000, and 3 large, all exactly 3000." src="../../images/stage10/python_udfs/order_size.png" loading="lazy"></p>
 <h3>What a UDF cannot do</h3>
 <p>A UDF computes a value inside a query. It cannot run SQL, create a table or change data; that is the job of a stored procedure, in the next lesson. Its code runs in a restricted sandbox inside the warehouse, with no access to the network unless an administrator attaches an external access integration.</p>
-<p>The first call after the warehouse resumes is slower, by up to about half a minute: Snowflake installs the handler&rsquo;s packages on the warehouse on first use and keeps them until the warehouse suspends.</p>
+<p>The first call after the warehouse resumes is slower, by up to about half a minute: Snowflake installs the handler’s packages on the warehouse on first use and keeps them until the warehouse suspends.</p>
 <h2>Vectorized UDFs</h2>
 <p>A scalar handler is called once per row. A <strong>vectorized</strong> UDF gets a batch of rows as a pandas <code>DataFrame</code> and returns a pandas <code>Series</code> or array, one value per row in the batch. The SQL that calls it does not change.</p>
 <pre><code class="language-sql">CREATE OR REPLACE FUNCTION LEARN_SNOWFLAKE.WORK.CENTS_TO_DOLLARS(amount NUMBER)
@@ -94,7 +94,7 @@ FROM LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS p,
      TABLE(LEARN_SNOWFLAKE.WORK.RUNNING_TOTALS(p.PAYMENT_METHOD, p.AMOUNT)
            OVER (PARTITION BY p.PAYMENT_METHOD ORDER BY p.ID)) t;
 </code></pre>
-<p><code>OVER (PARTITION BY ...)</code> sends each payment method to its own handler instance, so <code>self._total</code> adds up one method&rsquo;s payments, in the order <code>ORDER BY</code> gives. <code>process</code> must <code>yield</code> (or return an iterable of tuples): a <code>process</code> that returns <code>None</code> stops the processing. This one only repeats <code>SUM(AMOUNT) OVER (...)</code>; UDTFs earn their place when one row turns into many, such as splitting a text into tokens, or when the logic needs Python state across the rows of a partition. The exercise does not use these two kinds; they are here so you recognize them.</p>
+<p><code>OVER (PARTITION BY ...)</code> sends each payment method to its own handler instance, so <code>self._total</code> adds up one method’s payments, in the order <code>ORDER BY</code> gives. <code>process</code> must <code>yield</code> (or return an iterable of tuples): a <code>process</code> that returns <code>None</code> stops the processing. This one only repeats <code>SUM(AMOUNT) OVER (...)</code>; UDTFs earn their place when one row turns into many, such as splitting a text into tokens, or when the logic needs Python state across the rows of a partition. The exercise does not use these two kinds; they are here so you recognize them.</p>
 <h2>Packages</h2>
 <p><code>PACKAGES = ('pandas', 'numpy==1.26.4')</code> asks Snowflake to install packages for the handler. Packages come from one of two sources:</p>
 <ul>

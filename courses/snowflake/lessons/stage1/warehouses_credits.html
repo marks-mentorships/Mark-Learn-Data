@@ -63,7 +63,7 @@
 <li>A suspended warehouse bills nothing.</li>
 </ul>
 <p>An X-Small warehouse that runs for 10 minutes uses about 0.17 credits. A Small warehouse for the same 10 minutes uses about 0.33.</p>
-<p><img alt="X-Small uses 1 credit per hour, Small 2, Medium 4 and Large 8, and a 10 second query is billed for 60 seconds." src="../../images/stage1/warehouses_credits/size_credits.png" loading="lazy" /></p>
+<p><img alt="X-Small uses 1 credit per hour, Small 2, Medium 4 and Large 8, and a 10 second query is billed for 60 seconds." src="../../images/stage1/warehouses_credits/size_credits.png" loading="lazy"></p>
 <h2>Auto-suspend and auto-resume</h2>
 <p>Two properties keep an idle warehouse from billing:</p>
 <ul>
@@ -92,7 +92,7 @@ ALTER WAREHOUSE LEARN_WH_LOAD SET WAREHOUSE_SIZE = SMALL;
 <p><strong>Statement timeout.</strong> <code>STATEMENT_TIMEOUT_IN_SECONDS</code> stops any single statement that runs longer than the limit. The default is 172800 seconds, which is two days. A runaway query on a large warehouse can burn a lot of credits in that time. Set a lower limit on the warehouse:</p>
 <pre><code class="language-sql">ALTER WAREHOUSE LEARN_WH_LOAD SET STATEMENT_TIMEOUT_IN_SECONDS = 600;
 </code></pre>
-<p>The timeout counts all of the statement&rsquo;s time, including queueing.</p>
+<p>The timeout counts all of the statement’s time, including queueing.</p>
 <p>Read it back with:</p>
 <pre><code class="language-sql">SHOW PARAMETERS LIKE 'STATEMENT_TIMEOUT_IN_SECONDS' IN WAREHOUSE LEARN_WH_LOAD;
 </code></pre>

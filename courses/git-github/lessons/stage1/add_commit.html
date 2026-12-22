@@ -21,7 +21,7 @@
 <p>Every save in Git is the same three steps:</p>
 <pre><code class="language-bash">git status          # what changed?
 git add &lt;file&gt;      # pick what goes in
-git commit -m &quot;...&quot; # save it
+git commit -m "..." # save it
 </code></pre>
 <p>Look at the starting state. The folder is a repo with no commits and three files:</p>
 <pre><code class="language-bash">git status
@@ -31,12 +31,12 @@ git commit -m &quot;...&quot; # save it
 No commits yet
 
 Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+  (use "git add &lt;file&gt;..." to include in what will be committed)
     index.html
     notes-to-self.txt
     style.css
 
-nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+nothing added to commit but untracked files present (use "git add" to track)
 </code></pre>
 <h2>Stage one file</h2>
 <pre><code class="language-bash">git add index.html
@@ -47,17 +47,17 @@ git status
 No commits yet
 
 Changes to be committed:
-  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+  (use "git rm --cached &lt;file&gt;..." to unstage)
     new file:   index.html
 
 Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+  (use "git add &lt;file&gt;..." to include in what will be committed)
     notes-to-self.txt
     style.css
 </code></pre>
 <p><code>index.html</code> moved from <strong>Untracked</strong> to <strong>Changes to be committed</strong>. It is staged. The other two are still untracked.</p>
 <h2>Commit</h2>
-<pre><code class="language-bash">git commit -m &quot;Add homepage&quot;
+<pre><code class="language-bash">git commit -m "Add homepage"
 </code></pre>
 <pre><code>[main (root-commit) a3f9c1e] Add homepage
  1 file changed, 8 insertions(+)
@@ -67,7 +67,7 @@ Untracked files:
 <li><code>git commit</code> saves the staged changes as a commit.</li>
 <li><code>-m</code> gives the message on the command line. Put it in quotes.</li>
 <li><code>root-commit</code> appears only for the very first commit of a repo.</li>
-<li><code>a3f9c1e</code> is the commit&rsquo;s short <strong>hash</strong>, its unique name. Yours will differ.</li>
+<li><code>a3f9c1e</code> is the commit’s short <strong>hash</strong>, its unique name. Yours will differ.</li>
 </ul>
 <h2>Look at the history</h2>
 <pre><code class="language-bash">git log --oneline
@@ -75,20 +75,20 @@ Untracked files:
 <pre><code>a3f9c1e (HEAD -&gt; main) Add homepage
 </code></pre>
 <p><code>git log --oneline</code> prints one line per commit, newest first: the short hash, then the subject. <code>HEAD -&gt; main</code> marks the commit you are on.</p>
-<p><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.png" loading="lazy" /></p>
-<p><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.png" loading="lazy" /></p>
+<p><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.png" loading="lazy"></p>
+<p><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.png" loading="lazy"></p>
 <h2>git add . and why to check first</h2>
 <pre><code class="language-bash">git add .
 </code></pre>
-<p>The dot means &ldquo;this folder and everything in it&rdquo;. It stages every new and changed file. That is fast, and it is how private notes, logs and secrets get committed by accident.</p>
-<p><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.png" loading="lazy" /></p>
+<p>The dot means “this folder and everything in it”. It stages every new and changed file. That is fast, and it is how private notes, logs and secrets get committed by accident.</p>
+<p><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.png" loading="lazy"></p>
 <p>The safe habit:</p>
 <ol>
 <li>Run <code>git status</code> and read the list.</li>
 <li>Add files by name, or use <code>git add .</code> only when everything listed belongs in the commit.</li>
 <li>Run <code>git status</code> again before you commit.</li>
 </ol>
-<p>Changed your mind about a staged file? Unstage it, the file itself stays. Before your first commit, use the command Git&rsquo;s own status hint shows:</p>
+<p>Changed your mind about a staged file? Unstage it, the file itself stays. Before your first commit, use the command Git’s own status hint shows:</p>
 <pre><code class="language-bash">git rm --cached notes-to-self.txt
 </code></pre>
 <p><code>git restore --staged &lt;file&gt;</code> does the same job once the repo has a commit. Before that it fails with <code>fatal: could not resolve 'HEAD'</code>.</p>

@@ -17,53 +17,53 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
   <article>
 <h1>Structured output with a forced tool</h1>
-<p>Code cannot read a friendly paragraph. An agent often needs a reply as data: a dict with known keys that the next step can use. Asking for &ldquo;JSON please&rdquo; in the prompt works most of the time. Most of the time is not good enough for a program.</p>
-<p>The reliable way is a <strong>forced tool</strong>. You describe a tool with a JSON schema, then tell Claude it must call that tool. Claude&rsquo;s reply is then a <code>tool_use</code> block whose <code>input</code> matches your schema. You never run the tool. You only want its input.</p>
+<p>Code cannot read a friendly paragraph. An agent often needs a reply as data: a dict with known keys that the next step can use. Asking for “JSON please” in the prompt works most of the time. Most of the time is not good enough for a program.</p>
+<p>The reliable way is a <strong>forced tool</strong>. You describe a tool with a JSON schema, then tell Claude it must call that tool. Claude’s reply is then a <code>tool_use</code> block whose <code>input</code> matches your schema. You never run the tool. You only want its input.</p>
 <h2>Describe the tool</h2>
 <p>A tool has a name, a description and an <code>input_schema</code>. The schema is JSON Schema:</p>
 <pre><code class="language-python">RECORD_QUESTION = {
-    &quot;name&quot;: &quot;record_question&quot;,
-    &quot;description&quot;: &quot;Record the parts of a data question about a Snowflake table.&quot;,
-    &quot;input_schema&quot;: {
-        &quot;type&quot;: &quot;object&quot;,
-        &quot;properties&quot;: {
-            &quot;metric&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;What to measure, such as count of orders.&quot;},
-            &quot;table&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;The Snowflake table name in upper case, such as RAW_ORDERS.&quot;},
-            &quot;filters&quot;: {
-                &quot;type&quot;: &quot;array&quot;,
-                &quot;items&quot;: {&quot;type&quot;: &quot;string&quot;},
-                &quot;description&quot;: &quot;Conditions on rows, such as status = 'completed'. Empty if none.&quot;,
+    "name": "record_question",
+    "description": "Record the parts of a data question about a Snowflake table.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "metric": {"type": "string", "description": "What to measure, such as count of orders."},
+            "table": {"type": "string", "description": "The Snowflake table name in upper case, such as RAW_ORDERS."},
+            "filters": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Conditions on rows, such as status = 'completed'. Empty if none.",
             },
         },
-        &quot;required&quot;: [&quot;metric&quot;, &quot;table&quot;, &quot;filters&quot;],
+        "required": ["metric", "table", "filters"],
     },
 }
 </code></pre>
-<p>The descriptions matter. Claude reads them to decide what goes in each field. &ldquo;Upper case, such as RAW_ORDERS&rdquo; gets you <code>RAW_ORDERS</code> instead of <code>raw_orders</code>.</p>
+<p>The descriptions matter. Claude reads them to decide what goes in each field. “Upper case, such as RAW_ORDERS” gets you <code>RAW_ORDERS</code> instead of <code>raw_orders</code>.</p>
 <p><code>required</code> lists the keys that must always be there.</p>
 <h2>Force the call</h2>
 <p>Pass the tool in <code>tools</code>, and name it in <code>tool_choice</code>:</p>
 <pre><code class="language-python">reply = client.messages.create(
-    model=os.environ.get(&quot;AGENT_MODEL&quot;, &quot;claude-haiku-5-5&quot;),
+    model=os.environ.get("AGENT_MODEL", "claude-haiku-5-5"),
     max_tokens=512,
     tools=[RECORD_QUESTION],
-    tool_choice={&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;record_question&quot;},
-    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;How many completed orders are in raw_orders?&quot;}],
+    tool_choice={"type": "tool", "name": "record_question"},
+    messages=[{"role": "user", "content": "How many completed orders are in raw_orders?"}],
 )
 </code></pre>
 <p>Without <code>tool_choice</code>, Claude decides for itself whether to call a tool. It might answer in text instead. With <code>{"type": "tool", "name": ...}</code> it must call that tool.</p>
 <h2>Read the result</h2>
 <p>The reply holds a <code>tool_use</code> block. Its <code>input</code> is already a Python dict:</p>
-<pre><code class="language-python">block = next(b for b in reply.content if b.type == &quot;tool_use&quot;)
+<pre><code class="language-python">block = next(b for b in reply.content if b.type == "tool_use")
 block.input
-# {&quot;metric&quot;: &quot;count of orders&quot;, &quot;table&quot;: &quot;RAW_ORDERS&quot;, &quot;filters&quot;: [&quot;status = 'completed'&quot;]}
+# {"metric": "count of orders", "table": "RAW_ORDERS", "filters": ["status = 'completed'"]}
 </code></pre>
-<p><img alt="With tool_choice forcing record_question, the reply is a tool_use block whose input holds metric, table RAW_ORDERS and filters." src="../../images/stage1/forced_tool/forced_tool_output.png" loading="lazy" /></p>
+<p><img alt="With tool_choice forcing record_question, the reply is a tool_use block whose input holds metric, table RAW_ORDERS and filters." src="../../images/stage1/forced_tool/forced_tool_output.png" loading="lazy"></p>
 <p>Find the block by its type instead of assuming it is first. That keeps working if the reply ever holds a text block too.</p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Forgetting <code>tool_choice</code>.</strong> The call still works, but some replies come back as text and your code breaks on them.</li>
-<li><strong>A name mismatch.</strong> The name in <code>tool_choice</code> must match the tool&rsquo;s <code>name</code> exactly.</li>
+<li><strong>A name mismatch.</strong> The name in <code>tool_choice</code> must match the tool’s <code>name</code> exactly.</li>
 <li><strong>Parsing text as JSON.</strong> You do not need <code>json.loads</code>. <code>block.input</code> is a dict.</li>
 <li><strong>Trusting the values blindly.</strong> The schema fixes the shape, not the meaning. Check that the table exists before you query it. Stage 4 adds guardrails for that.</li>
 </ul>
@@ -71,7 +71,7 @@ block.input
 <ol>
 <li>Open <code>exercises/stage1/structured_output.py</code>.</li>
 <li>Fill in the three properties and <code>required</code> in <code>RECORD_QUESTION</code>.</li>
-<li>Write <code>parse_question</code>: send the tool, force it, return the tool block&rsquo;s <code>input</code>. Press <code>v</code>.</li>
+<li>Write <code>parse_question</code>: send the tool, force it, return the tool block’s <code>input</code>. Press <code>v</code>.</li>
 </ol>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="messages_api.html"><span>&larr; Previous</span> The Messages API</a><a rel="next" href="../stage2/tool_schemas.html"><span>Next &rarr;</span> Tools Claude can call</a></nav>

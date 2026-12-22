@@ -18,15 +18,15 @@
   <article>
 <h1>Snowflake CoWork (formerly Snowflake Intelligence)</h1>
 <blockquote>
-<p><strong>Before you start.</strong> This lesson is read-along. There is no exercise and no check. On a trial account, Snowflake&rsquo;s AI features stay off until you add a credit card, and Snowflake CoWork is one of them. Adding a card does not end the trial. Read the Cortex Agents lesson first.</p>
+<p><strong>Before you start.</strong> This lesson is read-along. There is no exercise and no check. On a trial account, Snowflake’s AI features stay off until you add a credit card, and Snowflake CoWork is one of them. Adding a card does not end the trial. Read the Cortex Agents lesson first.</p>
 </blockquote>
 <p>A Cortex Agent is an object with a REST API. That is enough for a program, but not for a person who wants to type a question. <strong>Snowflake CoWork</strong> is the chat front end. It used to be called Snowflake Intelligence. A person opens it, picks an agent and asks questions in plain English. Behind the page, the agent is the same Cortex Agent you read about in the last lesson.</p>
 <h2>The name</h2>
 <p>Snowflake renamed Snowflake Intelligence to <strong>Snowflake CoWork</strong>. The SQL did not change. The object, the privileges and the default name still say <code>SNOWFLAKE_INTELLIGENCE</code>. You will see both names in the docs and in blog posts. This lesson says CoWork in the text and keeps <code>SNOWFLAKE_INTELLIGENCE</code> in the SQL. In the Snowsight AI menu, the entry is called <strong>Snowflake CoWork</strong>.</p>
 <h2>What you see</h2>
-<p>Users sign in at <code>https://ai.snowflake.com</code>, choose an agent and chat. The agent plans, calls its tools and answers, in the same loop as before. There is no code to write. The page is the &ldquo;host&rdquo; that your <code>mcp_agent.py</code> played in Stage 5.</p>
+<p>Users sign in at <code>https://ai.snowflake.com</code>, choose an agent and chat. The agent plans, calls its tools and answers, in the same loop as before. There is no code to write. The page is the “host” that your <code>mcp_agent.py</code> played in Stage 5.</p>
 <h2>Which agents appear</h2>
-<p>An administrator decides. The docs describe a CoWork object, named <code>SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT</code>. Without one, users see every agent they can access. Once the object exists, &ldquo;the agent must be added to that object to be visible&rdquo;:</p>
+<p>An administrator decides. The docs describe a CoWork object, named <code>SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT</code>. Without one, users see every agent they can access. Once the object exists, “the agent must be added to that object to be visible”:</p>
 <pre><code class="language-sql">CREATE SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT;
 
 ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT
@@ -64,9 +64,9 @@ ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT
 </tr>
 </tbody>
 </table>
-<p>The tool privileges matter most. CoWork runs as the person who asks. The docs say it &ldquo;automatically inherits and respects all existing Snowflake data governance controls&rdquo;, such as row access policies and column-level security. Two people who ask the same agent the same question can get different answers if their roles see different rows.</p>
+<p>The tool privileges matter most. CoWork runs as the person who asks. The docs say it “automatically inherits and respects all existing Snowflake data governance controls”, such as row access policies and column-level security. Two people who ask the same agent the same question can get different answers if their roles see different rows.</p>
 <p>Compare this with your hand-built agent. There, you made the safety yourself: <code>LEARN_READER</code>, secondary roles <code>NONE</code> and <code>check_sql</code>. Here, the roles and policies you already set up do that job.</p>
-<p><img alt="A person opens ai.snowflake.com, chooses PAYMENTS_AGENT from the list and asks a question in plain English. The list comes from the object SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT, where an agent shows only after ADD AGENT. The question goes to the same Cortex Agent, whose tools (semantic view, search service, tables) run as the person who asks, so their roles and row access policies apply and two people with the same question can see different rows." src="../../images/stage6/snowflake_intelligence/chat_front_end.png" loading="lazy" /></p>
+<p><img alt="A person opens ai.snowflake.com, chooses PAYMENTS_AGENT from the list and asks a question in plain English. The list comes from the object SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT, where an agent shows only after ADD AGENT. The question goes to the same Cortex Agent, whose tools (semantic view, search service, tables) run as the person who asks, so their roles and row access policies apply and two people with the same question can see different rows." src="../../images/stage6/snowflake_intelligence/chat_front_end.png" loading="lazy"></p>
 <h2>Hand-built or CoWork</h2>
 <table>
 <thead>

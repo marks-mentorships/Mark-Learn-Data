@@ -46,14 +46,14 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Package flow: apt update downloads the package list from the Ubuntu servers, apt install and apt upgrade move packages from the list to your tools, and apt remove deletes one." src="../../images/stage6/apt/03_command_cycle.png" loading="lazy" /></p>
+<p><img alt="Package flow: apt update downloads the package list from the Ubuntu servers, apt install and apt upgrade move packages from the list to your tools, and apt remove deletes one." src="../../images/stage6/apt/03_command_cycle.png" loading="lazy"></p>
 <h2>What is <code>sudo</code>?</h2>
-<p><code>sudo</code> means &ldquo;run this one command as the administrator&rdquo;. Installing software changes the whole system, so Linux asks for your password first. Type your Ubuntu password. <strong>You will not see any characters while you type.</strong> That is normal. Press Enter.</p>
+<p><code>sudo</code> means “run this one command as the administrator”. Installing software changes the whole system, so Linux asks for your password first. Type your Ubuntu password. <strong>You will not see any characters while you type.</strong> That is normal. Press Enter.</p>
 <p>Use <code>sudo</code> only when a guide tells you to, and only with commands you understand.</p>
-<p><img alt="A person points at a terminal that shows sudo apt install tree and the prompt [sudo] password for sam. Nothing appears while you type the password, and that is normal." src="../../images/stage6/apt/02_sudo_password.png" loading="lazy" /></p>
+<p><img alt="A person points at a terminal that shows sudo apt install tree and the prompt [sudo] password for sam. Nothing appears while you type the password, and that is normal." src="../../images/stage6/apt/02_sudo_password.png" loading="lazy"></p>
 <h2><code>update</code> first, then <code>install</code></h2>
 <p><code>apt update</code> does <strong>not</strong> install anything. It only downloads the latest list of what exists. Always run it before you install, or apt may say <code>Unable to locate package</code>.</p>
-<p><img alt="Step 1, sudo apt update, downloads the list from the Ubuntu servers. Step 2, sudo apt install tree, uses that list. Skipping step 1 gives E: Unable to locate package tree." src="../../images/stage6/apt/01_update_then_install.png" loading="lazy" /></p>
+<p><img alt="Step 1, sudo apt update, downloads the list from the Ubuntu servers. Step 2, sudo apt install tree, uses that list. Skipping step 1 gives E: Unable to locate package tree." src="../../images/stage6/apt/01_update_then_install.png" loading="lazy"></p>
 <h2>Two tools you will use a lot</h2>
 <ul>
 <li><strong><code>tree</code></strong> draws a folder as a tree, so you see everything inside it at once.</li>
@@ -62,8 +62,8 @@
 <pre><code class="language-bash">sudo apt update
 sudo apt install tree jq
 </code></pre>
-<p>Add <code>-y</code> (<code>sudo apt install -y tree jq</code>) to skip the &ldquo;Do you want to continue? [Y/n]&rdquo; question.</p>
-<p><img alt="After sudo apt install tree jq: tree project prints a folder tree with data, notes.txt and run.sh, and jq .temp city.json prints just the number 4." src="../../images/stage6/apt/04_tree_jq.png" loading="lazy" /></p>
+<p>Add <code>-y</code> (<code>sudo apt install -y tree jq</code>) to skip the “Do you want to continue? [Y/n]” question.</p>
+<p><img alt="After sudo apt install tree jq: tree project prints a folder tree with data, notes.txt and run.sh, and jq .temp city.json prints just the number 4." src="../../images/stage6/apt/04_tree_jq.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>Unable to locate package</code></strong>: you forgot <code>sudo apt update</code>.</li>
@@ -71,7 +71,7 @@ sudo apt install tree jq
 <li><strong><code>Could not get lock</code></strong>: another apt is still running. Wait a minute and try again.</li>
 <li><strong>Password does not seem to type</strong>: it does. Terminals hide passwords on purpose.</li>
 </ul>
-<p><img alt="Three apt errors paired with their fixes: Unable to locate package means run sudo apt update, Permission denied means add sudo, and Could not get lock means wait a minute and retry." src="../../images/stage6/apt/05_common_errors.png" loading="lazy" /></p>
+<p><img alt="Three apt errors paired with their fixes: Unable to locate package means run sudo apt update, Permission denied means add sudo, and Could not get lock means wait a minute and retry." src="../../images/stage6/apt/05_common_errors.png" loading="lazy"></p>
 <p>Next, press <code>n</code> and do the exercise.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="homebrew.html"><span>&larr; Previous</span> Homebrew: an app store for the terminal (Mac)</a><a rel="next" href="oh_my_zsh.html"><span>Next &rarr;</span> Oh My Zsh: themes and plugins (Mac, optional)</a></nav>

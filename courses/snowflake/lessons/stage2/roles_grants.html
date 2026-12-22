@@ -17,7 +17,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
   <article>
 <h1>Roles and grants</h1>
-<p>Snowflake&rsquo;s model gives privileges to roles, and roles to users. This is role-based access control, and every <code>GRANT</code> in this stage follows it.</p>
+<p>Snowflake’s model gives privileges to roles, and roles to users. This is role-based access control, and every <code>GRANT</code> in this stage follows it.</p>
 <h2>Privileges, roles and users</h2>
 <ul>
 <li>A <strong>privilege</strong> is one allowed action on one object, like <code>USAGE</code> on a warehouse or <code>SELECT</code> on a table.</li>
@@ -32,7 +32,7 @@
 <p>The role after <code>TO ROLE</code> is the parent. It inherits every privilege of the role it received, and of every role below that. Here, <code>LEARN_ROLE</code> can do everything <code>LEARN_READER</code> can. <code>LEARN_READER</code> gains nothing from <code>LEARN_ROLE</code>.</p>
 <p>Owning a role is not the same as inheriting from it. The role that created <code>LEARN_READER</code> owns it but does not get its privileges unless it is above it in the hierarchy.</p>
 <p><code>SHOW GRANTS TO ROLE LEARN_ROLE</code> lists a granted role as a row with <code>privilege</code> <code>USAGE</code>, <code>granted_on</code> <code>ROLE</code> and the child role in <code>name</code>.</p>
-<p><img alt="LEARN_READER is granted to LEARN_ROLE and LEARN_ROLE to SYSADMIN, so privileges flow up the tree and LEARN_READER gains nothing from the roles above it." src="../../images/stage2/roles_grants/role_tree.png" loading="lazy" /></p>
+<p><img alt="LEARN_READER is granted to LEARN_ROLE and LEARN_ROLE to SYSADMIN, so privileges flow up the tree and LEARN_READER gains nothing from the roles above it." src="../../images/stage2/roles_grants/role_tree.png" loading="lazy"></p>
 <h2>System roles</h2>
 <p>Every account comes with these roles:</p>
 <table>
@@ -75,7 +75,7 @@
 <p><code>CREATE ROLE IF NOT EXISTS</code> makes the role only when it is missing. A <code>GRANT</code> that already exists changes nothing, so the file has the same end state every time you run it. Avoid <code>CREATE OR REPLACE ROLE</code>. It drops the role and every grant on it.</p>
 <h2>Common pitfalls</h2>
 <ul>
-<li><strong>Granting the wrong way round.</strong> <code>GRANT ROLE LEARN_ROLE TO ROLE LEARN_READER</code> puts the course role under the read-only role. Read it as &ldquo;give the child to the parent&rdquo;.</li>
+<li><strong>Granting the wrong way round.</strong> <code>GRANT ROLE LEARN_ROLE TO ROLE LEARN_READER</code> puts the course role under the read-only role. Read it as “give the child to the parent”.</li>
 <li><strong>Creating a role and never granting it.</strong> A role that is not granted to a user or to a parent role is useless. A custom role that is not under <code>SYSADMIN</code> is also out of reach of system administrators.</li>
 <li><strong>Doing daily work as ACCOUNTADMIN.</strong> It can do anything, including mistakes. Use it for setup only.</li>
 <li><strong>Replacing a role.</strong> <code>CREATE OR REPLACE ROLE</code> loses its grants.</li>

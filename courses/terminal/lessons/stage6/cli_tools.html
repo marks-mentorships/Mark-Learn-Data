@@ -31,8 +31,8 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 $ sudo apt install -y zoxide      # WSL
 </code></pre>
 <p><strong>Turn it on.</strong> Add one line to the <strong>bottom</strong> of your rc file:</p>
-<pre><code class="language-bash">eval &quot;$(zoxide init zsh --cmd cd)&quot;     # Mac, in ~/.zshrc
-eval &quot;$(zoxide init bash --cmd cd)&quot;    # WSL, in ~/.bashrc
+<pre><code class="language-bash">eval "$(zoxide init zsh --cmd cd)"     # Mac, in ~/.zshrc
+eval "$(zoxide init bash --cmd cd)"    # WSL, in ~/.bashrc
 </code></pre>
 <p><code>--cmd cd</code> makes zoxide take over <code>cd</code>. You keep typing <code>cd</code> like before. Then run <code>source ~/.zshrc</code> (Mac) or <code>source ~/.bashrc</code> (WSL).</p>
 <p><strong>Use it:</strong></p>
@@ -45,16 +45,16 @@ eval &quot;$(zoxide init bash --cmd cd)&quot;    # WSL, in ~/.bashrc
 <p>zoxide only knows folders you have visited <strong>since you installed it</strong>. Use <code>cd</code> normally for a day and it learns your favorites.</p>
 <h2>eza: a nicer <code>ls</code></h2>
 <p><strong>eza</strong> is a modern <code>ls</code>. It has clearer colors, and it can list folders before files, so you see the structure of a project at a glance.</p>
-<p><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.png" loading="lazy" /></p>
+<p><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.png" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install eza              # Mac
 $ sudo apt install -y eza       # WSL (Ubuntu 24.04 or newer)
 </code></pre>
-<p>On older Ubuntu, apt does not have eza. Follow the install steps on eza&rsquo;s GitHub page instead, or skip it.</p>
+<p>On older Ubuntu, apt does not have eza. Follow the install steps on eza’s GitHub page instead, or skip it.</p>
 <p><strong>Turn it on.</strong> Add three aliases to the bottom of your rc file, like in the alias lesson:</p>
-<pre><code class="language-bash">alias ls=&quot;eza --group-directories-first&quot;
-alias ll=&quot;eza -l --group-directories-first&quot;
-alias la=&quot;eza -la --group-directories-first&quot;
+<pre><code class="language-bash">alias ls="eza --group-directories-first"
+alias ll="eza -l --group-directories-first"
+alias la="eza -la --group-directories-first"
 </code></pre>
 <p>Run <code>source</code> on your rc file. Now:</p>
 <table>
@@ -82,12 +82,12 @@ alias la=&quot;eza -la --group-directories-first&quot;
 <p>These aliases hide the real <code>ls</code>. When you need the original, for example to follow a guide exactly, type <code>command ls -la</code>.</p>
 <h2>lazygit: git with a screen</h2>
 <p><strong>lazygit</strong> is a terminal app for git. It shows your changed files, branches, commits and the diff in one window. The steps you do with four <code>git</code> commands become one key each.</p>
-<p><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.png" loading="lazy" /></p>
+<p><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.png" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lazygit              # Mac
 $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
 </code></pre>
-<p>On older Ubuntu, follow the install steps on lazygit&rsquo;s GitHub page.</p>
+<p>On older Ubuntu, follow the install steps on lazygit’s GitHub page.</p>
 <p><strong>Use it.</strong> <code>cd</code> into any git project and run <code>lazygit</code>.</p>
 <table>
 <thead>
@@ -130,7 +130,7 @@ $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
 <p>Learn the real <code>git</code> commands first (stage 7). lazygit is easier once you know what each key does behind the scenes.</p>
 <h2>lzop: fast compression</h2>
 <p><strong>lzop</strong> shrinks files, like <code>gzip</code> or a zip file. It is built for speed: it compresses much faster than gzip, and the file comes out a bit bigger. Pick it when speed matters more than size, for example a large CSV export you want to move or back up now.</p>
-<p><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.png" loading="lazy" /></p>
+<p><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.png" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lzop              # Mac
 $ sudo apt install -y lzop       # WSL
@@ -140,7 +140,7 @@ $ sudo apt install -y lzop       # WSL
 $ lzop -d export.csv.lzo             # gives back export.csv
 $ lzop -dc export.csv.lzo | head     # read it without unpacking
 </code></pre>
-<p>Unlike <code>gzip</code>, lzop <strong>keeps the original file</strong>. Delete it yourself with <code>rm</code> once you have the <code>.lzo</code> file. <code>-dc</code> means &ldquo;decompress to the screen&rdquo;, so you can pipe it into <code>head</code>, <code>grep</code> or <code>wc</code> from stage 3.</p>
+<p>Unlike <code>gzip</code>, lzop <strong>keeps the original file</strong>. Delete it yourself with <code>rm</code> once you have the <code>.lzo</code> file. <code>-dc</code> means “decompress to the screen”, so you can pipe it into <code>head</code>, <code>grep</code> or <code>wc</code> from stage 3.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>command not found</code> right after the install.</strong> Open a new tab, or run <code>source</code> on your rc file.</li>

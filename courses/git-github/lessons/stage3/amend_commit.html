@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>git commit &ndash;amend: fix the last commit | Learn Data</title>
+<title>git commit –amend: fix the last commit | Learn Data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
   <article>
-<h1>git commit &ndash;amend: fix the last commit</h1>
+<h1>git commit –amend: fix the last commit</h1>
 <h2>The problem</h2>
 <p>You just committed. Then you see a typo in the message, or you remember a file you forgot to add. You do not need a second commit for that. You can fix the last one.</p>
 <pre><code class="language-bash">git log --oneline
@@ -25,10 +25,10 @@
 2229895 Add readme
 </code></pre>
 <h2>Fix the message</h2>
-<pre><code class="language-bash">git commit --amend -m &quot;Add contact page&quot;
+<pre><code class="language-bash">git commit --amend -m "Add contact page"
 </code></pre>
 <ul>
-<li><code>--amend</code> means &ldquo;redo the last commit&rdquo;.</li>
+<li><code>--amend</code> means “redo the last commit”.</li>
 <li><code>-m "..."</code> gives the new message. Without <code>-m</code>, Git opens your editor with the old message.</li>
 </ul>
 <pre><code>[main 4602840] Add contact page
@@ -51,14 +51,14 @@ git commit --amend --no-edit
 <li>The new commit holds everything the old one had, plus <code>hours.md</code>.</li>
 </ul>
 <p>You can change both at once: <code>git add hours.md</code> and <code>git commit --amend -m "Add contact page"</code>.</p>
-<p><img alt="Two panels. Fix the message: git commit --amend -m &quot;Add contact page&quot; changes the subject from Add contcat page to Add contact page. Add the forgotten file: git add hours.md then git commit --amend --no-edit adds hours.md to the last commit." src="../../images/stage3/amend_commit/02_two_fixes.png" loading="lazy" /></p>
+<p><img alt="Two panels. Fix the message: git commit --amend -m &quot;Add contact page&quot; changes the subject from Add contcat page to Add contact page. Add the forgotten file: git add hours.md then git commit --amend --no-edit adds hours.md to the last commit." src="../../images/stage3/amend_commit/02_two_fixes.png" loading="lazy"></p>
 <h2>What amend really does</h2>
 <p>A commit cannot be edited. Amend makes a <strong>new commit</strong> with the fixed content and moves <code>main</code> to it. The old commit still exists for a while, but nothing points to it.</p>
-<p><img alt="Before: main points to ed259b9, Add contcat page. After git commit --amend: main points to a new commit 4602840, Add contact page, with contact.md and hours.md. The old ed259b9 sits to the side with a dashed outline, and nothing points to it." src="../../images/stage3/amend_commit/01_amend_replaces.png" loading="lazy" /></p>
+<p><img alt="Before: main points to ed259b9, Add contcat page. After git commit --amend: main points to a new commit 4602840, Add contact page, with contact.md and hours.md. The old ed259b9 sits to the side with a dashed outline, and nothing points to it." src="../../images/stage3/amend_commit/01_amend_replaces.png" loading="lazy"></p>
 <p>That is why the hash changed from <code>ed259b9</code> to <code>4602840</code>.</p>
 <h2>Do not amend what you already pushed</h2>
 <p>Once you push a commit, other people can have it. If you amend it, your copy and the shared copy are two different commits. Git then refuses your next push.</p>
-<p><img alt="The first commit 2229895 splits into two. On GitHub the commit is ed259b9 Add contcat page, and Priya has it. On your laptop it is 4602840 Add contact page. The two are different commits, so git push is rejected." src="../../images/stage3/amend_commit/03_dont_amend_pushed.png" loading="lazy" /></p>
+<p><img alt="The first commit 2229895 splits into two. On GitHub the commit is ed259b9 Add contcat page, and Priya has it. On your laptop it is 4602840 Add contact page. The two are different commits, so git push is rejected." src="../../images/stage3/amend_commit/03_dont_amend_pushed.png" loading="lazy"></p>
 <p>Amend only commits that are still local. Stage 8 shows what to do when a push is rejected. If the commit is already shared, use <code>git revert</code> later in this stage.</p>
 <h2>Common mistakes</h2>
 <ul>

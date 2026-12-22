@@ -21,7 +21,7 @@
 <p>Your team keeps a <code>release-1.0</code> branch with three commits: a version bump, a bug fix, and release notes. <code>main</code> has the same bug. It needs the fix, but not the version bump and not the release notes.</p>
 <p><code>git merge release-1.0</code> would bring all three. You want one.</p>
 <p><strong><code>git cherry-pick</code></strong> copies a single commit onto the branch you are on.</p>
-<p><img alt="A commit graph. main has Add totals, Add search page, and a new highlighted commit 634b440 Fix rounding. release-1.0 branches from Add totals with ec3f7d4 Bump version, 47d4dd8 Fix rounding and e35aa87 Add release notes. A blue arrow copies 47d4dd8 up to main." src="../../images/stage8/cherry_pick/01_copy_one.png" loading="lazy" /></p>
+<p><img alt="A commit graph. main has Add totals, Add search page, and a new highlighted commit 634b440 Fix rounding. release-1.0 branches from Add totals with ec3f7d4 Bump version, 47d4dd8 Fix rounding and e35aa87 Add release notes. A blue arrow copies 47d4dd8 up to main." src="../../images/stage8/cherry_pick/01_copy_one.png" loading="lazy"></p>
 <h2>Find the commit, then pick it</h2>
 <p>List what <code>release-1.0</code> has that <code>main</code> does not:</p>
 <pre><code class="language-bash">git log --oneline main..release-1.0
@@ -41,10 +41,10 @@ git cherry-pick 47d4dd8
 </code></pre>
 <ul>
 <li><code>git switch main</code> selects the branch that gets the copy.</li>
-<li><code>git cherry-pick 47d4dd8</code> replays that commit&rsquo;s change here as a new commit.</li>
+<li><code>git cherry-pick 47d4dd8</code> replays that commit’s change here as a new commit.</li>
 </ul>
 <p>The copy has a <strong>new hash</strong> (<code>634b440</code>). It has the same message and the same change, but a different parent. The original stays on <code>release-1.0</code>. The author stays Priya. You are the committer.</p>
-<p><img alt="Two panels. git cherry-pick 47d4dd8: the Fix rounding commit is copied to main, the others stay on release-1.0, and main gets one commit with no merge commit. git merge release-1.0: all three commits come over plus a merge commit." src="../../images/stage8/cherry_pick/02_what_comes.png" loading="lazy" /></p>
+<p><img alt="Two panels. git cherry-pick 47d4dd8: the Fix rounding commit is copied to main, the others stay on release-1.0, and main gets one commit with no merge commit. git merge release-1.0: all three commits come over plus a merge commit." src="../../images/stage8/cherry_pick/02_what_comes.png" loading="lazy"></p>
 <h2>Keep a trail with -x</h2>
 <pre><code class="language-bash">git cherry-pick -x 47d4dd8
 </code></pre>
@@ -54,7 +54,7 @@ git cherry-pick 47d4dd8
 (cherry picked from commit 47d4dd8c5b00fc48b8cc3471c65b6189516115be)
 </code></pre>
 <p>Later, anyone can see where the commit came from. Use <code>-x</code> when you copy between long-lived branches such as <code>release-1.0</code> and <code>main</code>.</p>
-<p><img alt="A commit on release-1.0, 47d4dd8, and its copy on main with a highlighted line that reads cherry picked from commit 47d4dd8. A note says the author stays Priya Shah." src="../../images/stage8/cherry_pick/03_x_trailer.png" loading="lazy" /></p>
+<p><img alt="A commit on release-1.0, 47d4dd8, and its copy on main with a highlighted line that reads cherry picked from commit 47d4dd8. A note says the author stays Priya Shah." src="../../images/stage8/cherry_pick/03_x_trailer.png" loading="lazy"></p>
 <h2>More than one commit</h2>
 <ul>
 <li>Several commits: <code>git cherry-pick 47d4dd8 e35aa87</code>.</li>

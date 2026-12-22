@@ -28,7 +28,7 @@
 <pre><code class="language-sql">-- quick fan-out check
 select count(*), count(distinct order_id) from {{ ref('fct_orders') }};
 </code></pre>
-<p><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" loading="lazy" /></p>
+<p><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" loading="lazy"></p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="agent_dbt_snowflake.html"><span>&larr; Previous</span> Build a dbt model with an agent</a><a rel="next" href="safety.html"><span>Next &rarr;</span> Safety and good habits</a></nav>
   <aside class="run">

@@ -20,7 +20,7 @@
 <blockquote>
 <p><strong>Read along.</strong> This lesson has no exercise and no check. Nothing here is run by the course. For each tool, the lesson says what it is, when you would use it, and why you cannot try it on the trial account you use here.</p>
 </blockquote>
-<p>In Stage 3 you loaded files with <code>PUT</code> and <code>COPY INTO</code>, and you saw the <strong>Ingestion &gt; Add data</strong> and <strong>Ingestion &gt; Copy history</strong> pages. That covers files. Most company data is not in files: it sits in SaaS tools, in databases, on private networks, or in another vendor&rsquo;s platform. The <strong>Ingestion</strong> menu has four more pages for those cases.</p>
+<p>In Stage 3 you loaded files with <code>PUT</code> and <code>COPY INTO</code>, and you saw the <strong>Ingestion &gt; Add data</strong> and <strong>Ingestion &gt; Copy history</strong> pages. That covers files. Most company data is not in files: it sits in SaaS tools, in databases, on private networks, or in another vendor’s platform. The <strong>Ingestion</strong> menu has four more pages for those cases.</p>
 <table>
 <thead>
 <tr>
@@ -39,7 +39,7 @@
 </tr>
 <tr>
 <td>Ingestion &gt; Zero-Copy</td>
-<td>Query another platform&rsquo;s data in place, with no copy</td>
+<td>Query another platform’s data in place, with no copy</td>
 </tr>
 <tr>
 <td>Ingestion &gt; Migrations</td>
@@ -66,7 +66,7 @@
 <li><strong>Why not on your trial.</strong> Routing needs an external access integration (EAI). The trial page lists external network access as not available on trial accounts, so a trial cannot create one. The proxy also exists for Openflow, which a trial lacks, and it needs a Linux host with a private data source behind it, which this course does not have.</li>
 </ul>
 <h2>Zero-Copy connectors</h2>
-<p>A zero-copy connector lets you query another platform&rsquo;s data from Snowflake without copying it. The data stays where it is. There is no pipeline to build and no second copy to pay for or to keep in step. The docs say Snowflake contacts the source on each <code>SELECT</code> for the Workday connector, so queries return fresh data. Access is governed in Snowflake like other data.</p>
+<p>A zero-copy connector lets you query another platform’s data from Snowflake without copying it. The data stays where it is. There is no pipeline to build and no second copy to pay for or to keep in step. The docs say Snowflake contacts the source on each <code>SELECT</code> for the Workday connector, so queries return fresh data. Access is governed in Snowflake like other data.</p>
 <table>
 <thead>
 <tr>
@@ -91,7 +91,7 @@
 </table>
 <ul>
 <li><strong>When to use it.</strong> The data belongs to a system you license, and a copy would be stale, large or hard to govern.</li>
-<li><strong>Why not on your trial.</strong> SAP BDC Connect for Snowflake is not available for trial accounts (SAP setup page). For Salesforce and Workday the pages checked state no trial limit, but each needs the partner system: a Salesforce Data Cloud org or a Workday tenant, with that vendor&rsquo;s license and an admin on that side. The course has none of them.</li>
+<li><strong>Why not on your trial.</strong> SAP BDC Connect for Snowflake is not available for trial accounts (SAP setup page). For Salesforce and Workday the pages checked state no trial limit, but each needs the partner system: a Salesforce Data Cloud org or a Workday tenant, with that vendor’s license and an admin on that side. The course has none of them.</li>
 </ul>
 <h2>Migrations and SnowConvert AI</h2>
 <p><strong>SnowConvert AI</strong> helps you move code from another data platform to Snowflake. It analyzes your existing SQL code and converts it to Snowflake SQL. The docs list as sources: Teradata, Oracle, SQL Server, Sybase IQ, Redshift, Azure Synapse, Spark SQL, Databricks SQL, BigQuery, PostgreSQL, Vertica, Hive and IBM DB2. The Snowsight page is <strong>Ingestion &gt; Migrations</strong>.</p>
@@ -99,7 +99,7 @@
 <li><strong>When to use it.</strong> You have a warehouse full of stored procedures and views written in another dialect, and you do not want to rewrite them by hand.</li>
 <li><strong>Why not on your trial.</strong> The course has no source warehouse to convert. The overview page does not say how to obtain the tool or what it costs, so this lesson does not say either. It does say that Snowflake recommends the Snowflake AIM Agent for Data Warehouses for migration projects.</li>
 </ul>
-<p><img alt="files use COPY INTO and run on a trial, while SaaS and database sources, private networks, SAP, Salesforce or Workday, and other warehouses' SQL each have their own tool that a trial account cannot run." src="../../images/stage17/ingestion_beyond_copy/which_tool.png" loading="lazy" /></p>
+<p><img alt="files use COPY INTO and run on a trial, while SaaS and database sources, private networks, SAP, Salesforce or Workday, and other warehouses' SQL each have their own tool that a trial account cannot run." src="../../images/stage17/ingestion_beyond_copy/which_tool.png" loading="lazy"></p>
 <h2>Choosing</h2>
 <table>
 <thead>

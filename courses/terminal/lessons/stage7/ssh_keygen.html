@@ -44,26 +44,26 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Your computer holds the private key id_ed25519 and the public key id_ed25519.pub. A copy of the public key goes to GitHub, while the private key must never leave the computer." src="../../images/stage7/ssh_keygen/01_key_pair.png" loading="lazy" /></p>
+<p><img alt="Your computer holds the private key id_ed25519 and the public key id_ed25519.pub. A copy of the public key goes to GitHub, while the private key must never leave the computer." src="../../images/stage7/ssh_keygen/01_key_pair.png" loading="lazy"></p>
 <blockquote>
 <p><strong>Security: never share the private key.</strong> Not in chat, not in an email, not in a GitHub repo, not in a screenshot. Anyone who has it can act as you on GitHub. The file that ends in <code>.pub</code> is the safe one. If you ever leak the private one, delete the key on GitHub (Settings, SSH and GPG keys) and make a new pair.</p>
 </blockquote>
 <p>(<strong>SSH</strong> stands for <em>Secure Shell</em>. It is a safe way for two computers to talk. <strong>ed25519</strong> is the name of a modern, short, strong kind of key.)</p>
 <h2>Make a key pair</h2>
-<pre><code class="language-bash">ssh-keygen -t ed25519 -C &quot;you@example.com&quot;
+<pre><code class="language-bash">ssh-keygen -t ed25519 -C "you@example.com"
 </code></pre>
 <ul>
 <li><code>-t ed25519</code> picks the key type.</li>
 <li><code>-C "..."</code> adds a comment (a label) inside the public key. Use your email.</li>
 </ul>
-<p><img alt="The command ssh-keygen -t ed25519 -C &quot;you@example.com&quot; split into parts: the program, the key type, and the comment, producing id_ed25519 and id_ed25519.pub." src="../../images/stage7/ssh_keygen/02_keygen_command.png" loading="lazy" /></p>
+<p><img alt="The command ssh-keygen -t ed25519 -C &quot;you@example.com&quot; split into parts: the program, the key type, and the comment, producing id_ed25519 and id_ed25519.pub." src="../../images/stage7/ssh_keygen/02_keygen_command.png" loading="lazy"></p>
 <p>It asks three questions:</p>
 <ol>
 <li><strong><code>Enter file in which to save the key</code>.</strong> Press <strong>Enter</strong> to accept the default <code>~/.ssh/id_ed25519</code>.</li>
-<li><strong><code>Enter passphrase</code>.</strong> A passphrase locks the private key, like a password on the key itself. It is safer, but you type it (or let your Mac&rsquo;s keychain remember it). Press Enter twice to leave it empty.</li>
+<li><strong><code>Enter passphrase</code>.</strong> A passphrase locks the private key, like a password on the key itself. It is safer, but you type it (or let your Mac’s keychain remember it). Press Enter twice to leave it empty.</li>
 <li>The key is made, and a small drawing (the <em>randomart</em>) is printed.</li>
 </ol>
-<p><img alt="Three boxes for the three steps of ssh-keygen: press Enter for the default file, type a passphrase or leave it empty, then the key is saved and randomart is printed." src="../../images/stage7/ssh_keygen/03_prompts.png" loading="lazy" /></p>
+<p><img alt="Three boxes for the three steps of ssh-keygen: press Enter for the default file, type a passphrase or leave it empty, then the key is saved and randomart is printed." src="../../images/stage7/ssh_keygen/03_prompts.png" loading="lazy"></p>
 <blockquote>
 <p><strong>Careful:</strong> if it says <code>/home/you/.ssh/id_ed25519 already exists. Overwrite (y/n)?</code>, answer <strong><code>n</code></strong>. You already have a key, and overwriting destroys it. Use the one you have.</p>
 </blockquote>
@@ -72,10 +72,10 @@
 cat ~/.ssh/id_ed25519.pub
 </code></pre>
 <p>The <code>.pub</code> file is one long line that starts with <code>ssh-ed25519</code>. This is safe to show. <strong>Do not <code>cat</code> the file without <code>.pub</code>.</strong></p>
-<p><img alt="A terminal showing ls ~/.ssh and cat of the .pub file (one safe line), next to the private key file id_ed25519 crossed out with the note never cat this one." src="../../images/stage7/ssh_keygen/04_ls_ssh.png" loading="lazy" /></p>
+<p><img alt="A terminal showing ls ~/.ssh and cat of the .pub file (one safe line), next to the private key file id_ed25519 crossed out with the note never cat this one." src="../../images/stage7/ssh_keygen/04_ls_ssh.png" loading="lazy"></p>
 <h2>Let the system remember the key (agent)</h2>
 <p>The <strong>ssh-agent</strong> is a small helper that holds your unlocked key so you do not retype the passphrase. It matters only if you set a passphrase.</p>
-<p><img alt="A person types the passphrase once into ssh-agent, which holds the unlocked key id_ed25519 and uses it for every git push and pull to GitHub." src="../../images/stage7/ssh_keygen/05_agent_flow.png" loading="lazy" /></p>
+<p><img alt="A person types the passphrase once into ssh-agent, which holds the unlocked key id_ed25519 and uses it for every git push and pull to GitHub." src="../../images/stage7/ssh_keygen/05_agent_flow.png" loading="lazy"></p>
 <p><strong>Mac</strong> (keeps the passphrase in your Keychain):</p>
 <pre><code class="language-bash">ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 </code></pre>
@@ -86,10 +86,10 @@ cat ~/.ssh/id_ed25519.pub
   IdentityFile ~/.ssh/id_ed25519
 </code></pre>
 <p><strong>WSL / Ubuntu:</strong></p>
-<pre><code class="language-bash">eval &quot;$(ssh-agent -s)&quot;
+<pre><code class="language-bash">eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 </code></pre>
-<p><img alt="Side by side: on Mac, ssh-add with the keychain flag plus a ~/.ssh/config block; on WSL, eval ssh-agent then ssh-add." src="../../images/stage7/ssh_keygen/06_mac_vs_wsl.png" loading="lazy" /></p>
+<p><img alt="Side by side: on Mac, ssh-add with the keychain flag plus a ~/.ssh/config block; on WSL, eval ssh-agent then ssh-add." src="../../images/stage7/ssh_keygen/06_mac_vs_wsl.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Sharing the wrong file.</strong> Only <code>id_ed25519.pub</code> is ever copied or pasted.</li>

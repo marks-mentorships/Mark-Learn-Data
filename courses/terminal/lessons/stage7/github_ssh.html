@@ -22,9 +22,9 @@
 <blockquote>
 <p>Only the file ending in <code>.pub</code> goes to GitHub. Never copy the private key.</p>
 </blockquote>
-<p><img alt="Your computer proves it holds the private key; GitHub checks its list of saved public keys (MacBook, Windows WSL) and finds a match, so no password is asked." src="../../images/stage7/github_ssh/01_key_match.png" loading="lazy" /></p>
+<p><img alt="Your computer proves it holds the private key; GitHub checks its list of saved public keys (MacBook, Windows WSL) and finds a match, so no password is asked." src="../../images/stage7/github_ssh/01_key_match.png" loading="lazy"></p>
 <h2>Step 1: copy the public key</h2>
-<p><strong>Mac.</strong> <code>pbcopy</code> puts a file&rsquo;s content on your clipboard. The <code>&lt;</code> feeds the file into it:</p>
+<p><strong>Mac.</strong> <code>pbcopy</code> puts a file’s content on your clipboard. The <code>&lt;</code> feeds the file into it:</p>
 <pre><code class="language-bash">pbcopy &lt; ~/.ssh/id_ed25519.pub
 </code></pre>
 <p><strong>WSL.</strong> Either print it, then select the line with your mouse and copy it:</p>
@@ -34,9 +34,9 @@
 <pre><code class="language-bash">clip.exe &lt; ~/.ssh/id_ed25519.pub
 </code></pre>
 <p>Copy the whole line, from <code>ssh-ed25519</code> to your email, with no extra spaces or line breaks.</p>
-<p><img alt="Three ways to get the public key into the clipboard: pbcopy on Mac, clip.exe on WSL, or cat the file and select the line with the mouse." src="../../images/stage7/github_ssh/02_copy_key.png" loading="lazy" /></p>
+<p><img alt="Three ways to get the public key into the clipboard: pbcopy on Mac, clip.exe on WSL, or cat the file and select the line with the mouse." src="../../images/stage7/github_ssh/02_copy_key.png" loading="lazy"></p>
 <h2>Step 2: add it on GitHub</h2>
-<p><img alt="Four boxes joined by arrows: your profile picture, Settings, SSH and GPG keys, New SSH key." src="../../images/stage7/github_ssh/03_settings_path.png" loading="lazy" /></p>
+<p><img alt="Four boxes joined by arrows: your profile picture, Settings, SSH and GPG keys, New SSH key." src="../../images/stage7/github_ssh/03_settings_path.png" loading="lazy"></p>
 <ol>
 <li>Sign in at github.com. Click your <strong>profile picture</strong>, then <strong>Settings</strong>.</li>
 <li>In the sidebar, click <strong>SSH and GPG keys</strong>.</li>
@@ -46,27 +46,27 @@
 <li><strong>Key:</strong> paste (Cmd + V on Mac, Ctrl + V or right-click on Windows).</li>
 <li>Click <strong>Add SSH key</strong>. GitHub may ask for your password.</li>
 </ol>
-<p><img alt="The GitHub Add new SSH key form: a title such as MacBook, key type Authentication Key, the pasted ssh-ed25519 public key, and the Add SSH key button." src="../../images/stage7/github_ssh/04_form.png" loading="lazy" /></p>
+<p><img alt="The GitHub Add new SSH key form: a title such as MacBook, key type Authentication Key, the pasted ssh-ed25519 public key, and the Add SSH key button." src="../../images/stage7/github_ssh/04_form.png" loading="lazy"></p>
 <h2>Step 3: test the connection</h2>
 <pre><code class="language-bash">ssh -T git@github.com
 </code></pre>
 <ul>
-<li><code>ssh</code> connects to another computer. <code>-T</code> means &ldquo;do not open a shell, just test&rdquo;.</li>
+<li><code>ssh</code> connects to another computer. <code>-T</code> means “do not open a shell, just test”.</li>
 <li><code>git@github.com</code> is the standard address for Git over SSH. The user is always <code>git</code>, not your name.</li>
 </ul>
-<p><img alt="The command ssh -T git@github.com taken apart: ssh connects, -T tests without a shell, git is always the user, github.com is the host. Below it, the success message." src="../../images/stage7/github_ssh/05_ssh_test.png" loading="lazy" /></p>
+<p><img alt="The command ssh -T git@github.com taken apart: ssh connects, -T tests without a shell, git is always the user, github.com is the host. Below it, the success message." src="../../images/stage7/github_ssh/05_ssh_test.png" loading="lazy"></p>
 <p><strong>The first time</strong>, SSH does not know GitHub yet and asks:</p>
 <pre><code>The authenticity of host 'github.com' can't be established.
 ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 </code></pre>
-<p>Check the fingerprint matches the one in GitHub&rsquo;s docs, then type <code>yes</code> and press Enter.</p>
-<p><img alt="The first-connection prompt asking to continue connecting: compare the fingerprint with GitHub docs, then type yes and press Enter." src="../../images/stage7/github_ssh/06_first_time.png" loading="lazy" /></p>
+<p>Check the fingerprint matches the one in GitHub’s docs, then type <code>yes</code> and press Enter.</p>
+<p><img alt="The first-connection prompt asking to continue connecting: compare the fingerprint with GitHub docs, then type yes and press Enter." src="../../images/stage7/github_ssh/06_first_time.png" loading="lazy"></p>
 <p><strong>Success looks like:</strong></p>
 <pre><code>Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.
 </code></pre>
 <blockquote>
-<p><strong>Exit code 1 is normal.</strong> After that message, the command reports &ldquo;failed&rdquo; (exit code 1) because GitHub does not give you a shell. If you see &ldquo;successfully authenticated&rdquo;, it worked. Do not worry about the exit code.</p>
+<p><strong>Exit code 1 is normal.</strong> After that message, the command reports “failed” (exit code 1) because GitHub does not give you a shell. If you see “successfully authenticated”, it worked. Do not worry about the exit code.</p>
 </blockquote>
 <h2>Common mistakes</h2>
 <ul>
@@ -75,7 +75,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 <li><strong>Key has a passphrase but is not in the agent.</strong> SSH cannot ask in some situations. Run <code>ssh-add ~/.ssh/id_ed25519</code> (Mac: add <code>--apple-use-keychain</code>).</li>
 <li><strong>Corporate network or school Wi-Fi blocks port 22.</strong> Ask your admin, or ask in class.</li>
 </ul>
-<p><img alt="A puzzled person facing the message Permission denied (publickey), with a checklist of four things to check." src="../../images/stage7/github_ssh/07_denied.png" loading="lazy" /></p>
+<p><img alt="A puzzled person facing the message Permission denied (publickey), with a checklist of four things to check." src="../../images/stage7/github_ssh/07_denied.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="ssh_keygen.html"><span>&larr; Previous</span> SSH keys: a lock and a key for GitHub</a><a rel="next" href="gh_auth.html"><span>Next &rarr;</span> The GitHub CLI: gh</a></nav>

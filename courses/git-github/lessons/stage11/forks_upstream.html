@@ -24,7 +24,7 @@
 <li>A <strong>fork</strong> is a copy on GitHub, in your own account. You own it, so you can push to it.</li>
 </ul>
 <p>You usually do both: fork the project, then clone your fork.</p>
-<p><img alt="The original marks-mentorships/learn_terminal on GitHub, an arrow labelled fork to your fork you/learn_terminal (highlighted), and across a vertical line an arrow labelled clone to ~/learn_terminal on your laptop. The caption says you cannot push to the original, so you push to your fork." src="../../images/stage11/forks_upstream/01_fork_vs_clone.png" loading="lazy" /></p>
+<p><img alt="The original marks-mentorships/learn_terminal on GitHub, an arrow labelled fork to your fork you/learn_terminal (highlighted), and across a vertical line an arrow labelled clone to ~/learn_terminal on your laptop. The caption says you cannot push to the original, so you push to your fork." src="../../images/stage11/forks_upstream/01_fork_vs_clone.png" loading="lazy"></p>
 <h2>Fork and clone in one command</h2>
 <pre><code class="language-bash">gh repo fork marks-mentorships/learn_terminal --clone
 </code></pre>
@@ -44,7 +44,7 @@ upstream    git@github.com:marks-mentorships/learn_terminal.git (fetch)
 upstream    git@github.com:marks-mentorships/learn_terminal.git (push)
 </code></pre>
 <p>(<code>you</code> is your GitHub name. The URLs start with <code>https://github.com/</code> if your <code>gh</code> uses HTTPS.)</p>
-<p><img alt="The output of git remote -v. Two origin lines point to git@github.com:you/learn_terminal.git and two upstream lines, highlighted, point to the marks-mentorships repo. A black arrow labelled push goes from origin to your fork. A blue arrow labelled fetch goes from upstream to the original." src="../../images/stage11/forks_upstream/02_two_remotes.png" loading="lazy" /></p>
+<p><img alt="The output of git remote -v. Two origin lines point to git@github.com:you/learn_terminal.git and two upstream lines, highlighted, point to the marks-mentorships repo. A black arrow labelled push goes from origin to your fork. A blue arrow labelled fetch goes from upstream to the original." src="../../images/stage11/forks_upstream/02_two_remotes.png" loading="lazy"></p>
 <ul>
 <li><strong><code>origin</code></strong> is your fork. You push here.</li>
 <li><strong><code>upstream</code></strong> is the original project. You fetch from here to stay current.</li>
@@ -68,8 +68,8 @@ git push origin main
 <li><code>git merge upstream/main</code> brings them into your <code>main</code>. When you have no commits of your own on <code>main</code>, this is a fast-forward: your <code>main</code> slides forward.</li>
 <li><code>git push origin main</code> updates your fork on GitHub.</li>
 </ul>
-<p><img alt="Before: a row of four commits, 3f1a9c2 Add lesson 1, 8d20b7e Fix typo, c41e5a9 Add lesson 2, 0b7f6d3 Add lesson 3. The label main (your fork) sits on 8d20b7e and upstream/main on 0b7f6d3. The three commands are listed, with gh repo sync in blue. After: main equals upstream/main equals 0b7f6d3." src="../../images/stage11/forks_upstream/03_sync_fork.png" loading="lazy" /></p>
-<p>One command does the same on GitHub&rsquo;s side:</p>
+<p><img alt="Before: a row of four commits, 3f1a9c2 Add lesson 1, 8d20b7e Fix typo, c41e5a9 Add lesson 2, 0b7f6d3 Add lesson 3. The label main (your fork) sits on 8d20b7e and upstream/main on 0b7f6d3. The three commands are listed, with gh repo sync in blue. After: main equals upstream/main equals 0b7f6d3." src="../../images/stage11/forks_upstream/03_sync_fork.png" loading="lazy"></p>
+<p>One command does the same on GitHub’s side:</p>
 <pre><code class="language-bash">gh repo sync you/learn_terminal
 git pull
 </code></pre>
@@ -77,7 +77,7 @@ git pull
 <li><code>gh repo sync you/learn_terminal</code> brings your fork on GitHub up to date with the original.</li>
 <li><code>git pull</code> then brings it down to your laptop.</li>
 </ul>
-<p>Both ways need a clean <code>main</code>. Do your own work on branches, never on your fork&rsquo;s <code>main</code>, and syncing stays simple.</p>
+<p>Both ways need a clean <code>main</code>. Do your own work on branches, never on your fork’s <code>main</code>, and syncing stays simple.</p>
 <h2>Open a pull request from a fork</h2>
 <p>Work on a branch, as you did in Stages 4 and 7:</p>
 <pre><code class="language-bash">git switch -c fix-typo
@@ -87,7 +87,7 @@ git pull
 gh pr create --fill
 </code></pre>
 <p><code>gh pr create</code> sees that the repo is a fork, so it opens the pull request <strong>against the original</strong>. <code>--fill</code> takes the title and body from your commit. The pull request goes from <code>you:fix-typo</code> to <code>marks-mentorships:main</code>.</p>
-<p><img alt="A stick figure pointing at your fork, which holds a branch fix-typo and main. A blue arrow labelled pull request goes from fix-typo to main in the original repo marks-mentorships/learn_terminal, where main is highlighted. The commands git push -u origin fix-typo and gh pr create --fill are written under it." src="../../images/stage11/forks_upstream/04_pr_from_fork.png" loading="lazy" /></p>
+<p><img alt="A stick figure pointing at your fork, which holds a branch fix-typo and main. A blue arrow labelled pull request goes from fix-typo to main in the original repo marks-mentorships/learn_terminal, where main is highlighted. The commands git push -u origin fix-typo and gh pr create --fill are written under it." src="../../images/stage11/forks_upstream/04_pr_from_fork.png" loading="lazy"></p>
 <p>The owners can then comment, ask for changes, or merge. When you push more commits to <code>fix-typo</code>, the pull request updates by itself.</p>
 <h2>Open-source manners</h2>
 <ul>
@@ -101,7 +101,7 @@ gh pr create --fill
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Pushing to <code>upstream</code>.</strong> You have no rights there and the push is refused. Push to <code>origin</code>.</li>
-<li><strong>Committing on your fork&rsquo;s <code>main</code>.</strong> Then <code>git merge upstream/main</code> makes a merge commit, and your pull requests carry unrelated commits. Make a branch for each change.</li>
+<li><strong>Committing on your fork’s <code>main</code>.</strong> Then <code>git merge upstream/main</code> makes a merge commit, and your pull requests carry unrelated commits. Make a branch for each change.</li>
 <li><strong>Branching from an old <code>main</code>.</strong> Sync your fork first, then run <code>git switch -c &lt;branch&gt;</code>.</li>
 <li><strong>A pull request that fixes three things.</strong> Split it into three pull requests.</li>
 <li><strong>No <code>upstream</code> remote.</strong> <code>git fetch upstream</code> says <code>fatal: 'upstream' does not appear to be a git repository</code>. Add it with <code>git remote add upstream &lt;url&gt;</code>.</li>
@@ -114,7 +114,7 @@ gh pr create --fill
 <li>Add a small <code>ci.yml</code> to a project you care about. Start with one check, as you did here.</li>
 <li>Look for a first contribution. Search for issues that maintainers tagged for beginners:</li>
 </ul>
-<pre><code class="language-bash">gh search issues --label &quot;good first issue&quot; --state open --language python --limit 5
+<pre><code class="language-bash">gh search issues --label "good first issue" --state open --language python --limit 5
 </code></pre>
 <ul>
 <li>Fix a typo in the docs of a project you use. It is a fine first pull request.</li>

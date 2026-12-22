@@ -26,7 +26,7 @@
 <li><strong>Fail-safe.</strong> 7 days after Time Travel ends. Only Snowflake can recover from it.</li>
 </ol>
 <p>After Fail-safe the data is gone for good.</p>
-<p><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" loading="lazy" /></p>
+<p><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" loading="lazy"></p>
 <h2>Retention by edition</h2>
 <p><code>DATA_RETENTION_TIME_IN_DAYS</code> sets the Time Travel period. The limits depend on the edition and the table type:</p>
 <table>
@@ -55,7 +55,7 @@
 <pre><code class="language-sql">ALTER TABLE LEARN_SNOWFLAKE.WORK.ORDERS_RESTORED SET DATA_RETENTION_TIME_IN_DAYS = 7;
 </code></pre>
 <p><code>SHOW TABLES</code> shows the result in the <code>retention_time</code> column. An account admin can also set <code>MIN_DATA_RETENTION_TIME_IN_DAYS</code> on the account. The effective retention is then the larger of the two, so a table set to 0 might still keep a day.</p>
-<p>Setting retention to 0 turns Time Travel off for that table. A dropped table with retention 0 cannot be undropped. Changing retention later only affects data still in Time Travel: raising it from 1 to 7 days keeps today&rsquo;s old rows longer, but rows already past the old limit do not come back.</p>
+<p>Setting retention to 0 turns Time Travel off for that table. A dropped table with retention 0 cannot be undropped. Changing retention later only affects data still in Time Travel: raising it from 1 to 7 days keeps today’s old rows longer, but rows already past the old limit do not come back.</p>
 <h2>Fail-safe</h2>
 <p>Fail-safe is a fixed 7-day period that starts when Time Travel ends. It is:</p>
 <ul>
@@ -114,7 +114,7 @@
 <ul>
 <li><strong>Retention above 1 day on Standard edition.</strong> The <code>ALTER</code> fails. The course trial is Enterprise.</li>
 <li><strong>Transient with retention 7.</strong> Transient and temporary tables accept only 0 or 1.</li>
-<li><strong>Recreating a table resets retention.</strong> <code>CREATE OR REPLACE</code> makes a new table with the default. That is why re-running &ldquo;Restore deleted rows&rdquo; means running this exercise again.</li>
+<li><strong>Recreating a table resets retention.</strong> <code>CREATE OR REPLACE</code> makes a new table with the default. That is why re-running “Restore deleted rows” means running this exercise again.</li>
 <li><strong>IF NOT EXISTS keeps a wrong table.</strong> If <code>SCRATCH</code> was first created without <code>TRANSIENT</code>, <code>CREATE TRANSIENT TABLE IF NOT EXISTS</code> leaves it as it is. Drop it and run the file again.</li>
 </ul>
 <h2>Walkthrough</h2>

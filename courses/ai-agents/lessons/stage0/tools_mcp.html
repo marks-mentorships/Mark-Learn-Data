@@ -18,7 +18,7 @@
   <article>
 <h1>Tools and MCP</h1>
 <p>Agents act through <strong>tools</strong>. The <strong>Model Context Protocol (MCP)</strong> is a standard way to plug tools into any agent.</p>
-<p><img alt="The agent asks the dbt MCP server for a tool call, the server runs it against the dbt project, and the result comes back into the agent's context." src="../../images/stage0/tools_mcp/tool_round_trip.png" loading="lazy" /></p>
+<p><img alt="The agent asks the dbt MCP server for a tool call, the server runs it against the dbt project, and the result comes back into the agent's context." src="../../images/stage0/tools_mcp/tool_round_trip.png" loading="lazy"></p>
 <h2>Useful MCP servers for data work</h2>
 <table>
 <thead>
@@ -44,11 +44,11 @@
 </table>
 <h2>Example config</h2>
 <pre><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;dbt&quot;: {
-      &quot;command&quot;: &quot;uvx&quot;,
-      &quot;args&quot;: [&quot;dbt-mcp&quot;],
-      &quot;env&quot;: { &quot;DBT_PROJECT_DIR&quot;: &quot;/path/to/project&quot; }
+  "mcpServers": {
+    "dbt": {
+      "command": "uvx",
+      "args": ["dbt-mcp"],
+      "env": { "DBT_PROJECT_DIR": "/path/to/project" }
     }
   }
 }

@@ -36,7 +36,7 @@
 </tr>
 <tr>
 <td>Runs on</td>
-<td>the app&rsquo;s query warehouse</td>
+<td>the app’s query warehouse</td>
 <td>a compute pool (Snowpark Container Services)</td>
 </tr>
 <tr>
@@ -56,24 +56,24 @@
 </tr>
 </tbody>
 </table>
-<p>The release 2026_06 behavior change bundle changed the default. Before it, a <code>CREATE STREAMLIT</code> without <code>RUNTIME_NAME</code> made a warehouse-runtime app. With the bundle enabled, the same statement makes a container-runtime app, which needs a compute pool. Both runtimes stay supported, existing apps are not touched, and Snowflake&rsquo;s own advice for keeping the old behavior is to set <code>RUNTIME_NAME</code> yourself. The <code>CREATE STREAMLIT</code> reference page still says the runtime defaults to the warehouse runtime, so read the bundle page for what your account does. The course never relies on the default: every <code>CREATE STREAMLIT</code> in it sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>.</p>
+<p>The release 2026_06 behavior change bundle changed the default. Before it, a <code>CREATE STREAMLIT</code> without <code>RUNTIME_NAME</code> made a warehouse-runtime app. With the bundle enabled, the same statement makes a container-runtime app, which needs a compute pool. Both runtimes stay supported, existing apps are not touched, and Snowflake’s own advice for keeping the old behavior is to set <code>RUNTIME_NAME</code> yourself. The <code>CREATE STREAMLIT</code> reference page still says the runtime defaults to the warehouse runtime, so read the bundle page for what your account does. The course never relies on the default: every <code>CREATE STREAMLIT</code> in it sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>.</p>
 <p>Why the warehouse runtime: a container-runtime app needs a compute pool, and Snowpark Container Services, which runs compute pools, does not support trial accounts. The Stage 10 notebook has the same limit. The warehouse runtime needs only a warehouse, and <code>LEARN_WH</code> exists.</p>
-<p><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.png" loading="lazy" /></p>
+<p><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.png" loading="lazy"></p>
 <h2>The app folder</h2>
 <p><code>exercises/stage11/orders_app/</code> holds two finished files.</p>
 <p><code>streamlit_app.py</code> is the main file:</p>
 <pre><code class="language-python">import streamlit as st
 from snowflake.snowpark.context import get_active_session
 
-st.title(&quot;Orders&quot;)
+st.title("Orders")
 
 session = get_active_session()
-orders = session.table(&quot;LEARN_SNOWFLAKE.DBT_PROD.ORDERS&quot;)
+orders = session.table("LEARN_SNOWFLAKE.DBT_PROD.ORDERS")
 
-st.metric(&quot;Orders&quot;, orders.count())
+st.metric("Orders", orders.count())
 
-by_status = orders.group_by(&quot;STATUS&quot;).count().to_pandas()
-st.bar_chart(by_status, x=&quot;STATUS&quot;, y=&quot;COUNT&quot;)
+by_status = orders.group_by("STATUS").count().to_pandas()
+st.bar_chart(by_status, x="STATUS", y="COUNT")
 </code></pre>
 <p><code>get_active_session()</code> is the same call as in the Stage 10 notebook: inside Snowflake there is already a session, so there is nothing to sign in to. The metric shows 99 and the bars are the five statuses, <code>completed</code> at 67.</p>
 <p><code>environment.yml</code> lists the packages:</p>
@@ -101,7 +101,7 @@ CREATE STREAMLIT IF NOT EXISTS LEARN_SNOWFLAKE.WORK.ORDERS_APP
 </code></pre>
 <ul>
 <li><code>FROM</code> copies the staged folder into the app <strong>once</strong>, when <code>CREATE STREAMLIT</code> runs. A later <code>PUT</code> changes the stage and does not change the app. For a warehouse runtime, <code>MAIN_FILE</code> is a file name, never a path.</li>
-<li><code>QUERY_WAREHOUSE</code> is the warehouse the app&rsquo;s queries use. The app does not run without one.</li>
+<li><code>QUERY_WAREHOUSE</code> is the warehouse the app’s queries use. The app does not run without one.</li>
 <li><code>COMPUTE_POOL</code> is for the container runtime only, and a warehouse-runtime app ignores it.</li>
 <li>The reference page lists <code>IF NOT EXISTS</code> and <code>FROM</code> in one statement and does not say more about combining them. The course uses them together so the file runs twice.</li>
 <li>You could also create the app from Snowsight: in <strong>Workspaces</strong>, add a Streamlit app, choose its runtime, and edit the files there. The exercise uses a stage so the files are the ones in your course folder.</li>
@@ -118,7 +118,7 @@ BEGIN
   DESCRIBE STREAMLIT LEARN_SNOWFLAKE.WORK.ORDERS_APP;
   SELECT COUNT(*) INTO :live
     FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
-    WHERE &quot;live_version_location_uri&quot; IS NOT NULL AND &quot;live_version_location_uri&quot; &lt;&gt; '';
+    WHERE "live_version_location_uri" IS NOT NULL AND "live_version_location_uri" &lt;&gt; '';
   IF (live = 0) THEN
     ALTER STREAMLIT LEARN_SNOWFLAKE.WORK.ORDERS_APP ADD LIVE VERSION FROM LAST;
   END IF;
@@ -126,11 +126,11 @@ END;
 $$;
 </code></pre>
 <p><code>ALTER STREAMLIT ... ABORT</code> removes the live version with its uncommitted edits, and <code>COMMIT</code> saves edits made in Snowsight into a new last version. To ship new code from the stage, drop the app with <code>DROP STREAMLIT</code>, and run the file again.</p>
-<h2>Owner&rsquo;s rights</h2>
-<p>By default a Streamlit app runs with <strong>owner&rsquo;s rights</strong>: every session runs with the privileges of the app owner&rsquo;s role, on the owner&rsquo;s query warehouse, not the viewer&rsquo;s. A viewer needs only <code>USAGE</code> on the app. This is the opposite of a dashboard, which uses the viewer&rsquo;s rights. <code>ORDERS_APP</code> is owned by <code>ACCOUNTADMIN</code>, so anyone who can open it would read <code>DBT_PROD.ORDERS</code> through that role. In a real account, create apps with a dedicated role that can read only what the app shows, and treat granting write access on an app as handing over its code.</p>
+<h2>Owner’s rights</h2>
+<p>By default a Streamlit app runs with <strong>owner’s rights</strong>: every session runs with the privileges of the app owner’s role, on the owner’s query warehouse, not the viewer’s. A viewer needs only <code>USAGE</code> on the app. This is the opposite of a dashboard, which uses the viewer’s rights. <code>ORDERS_APP</code> is owned by <code>ACCOUNTADMIN</code>, so anyone who can open it would read <code>DBT_PROD.ORDERS</code> through that role. In a real account, create apps with a dedicated role that can read only what the app shows, and treat granting write access on an app as handing over its code.</p>
 <h2>Credits</h2>
-<p>A warehouse-runtime app bills for its <strong>code warehouse</strong>, the warehouse that runs the app&rsquo;s Python. For this runtime it is the app&rsquo;s <code>QUERY_WAREHOUSE</code>, so for <code>ORDERS_APP</code> the code warehouse is <code>LEARN_WH</code>. Snowflake resumes it when someone visits the app, and a WebSocket connection keeps it active. The connection expires approximately 15 minutes after the viewer&rsquo;s last activity, which browser settings can change; mouse movement over the app counts as activity. The code warehouse is billed for the time it is active, so a tab left open and untouched keeps billing for about 15 minutes. Close the tab when you finish.</p>
-<p>The SQL the app&rsquo;s code runs, such as the count of <code>LEARN_SNOWFLAKE.DBT_PROD.ORDERS</code>, runs on the same warehouse unless the app code activates a different one. The open connection keeps <code>LEARN_WH</code> running, so its <code>AUTO_SUSPEND = 60</code> does not apply until the connection expires, about 15 minutes after the last activity. The resource monitor <code>LEARN_MONITOR</code> from Stage 0 caps <code>LEARN_WH</code>, so it caps the app too. A container-runtime app is billed for the compute pool it runs on instead.</p>
+<p>A warehouse-runtime app bills for its <strong>code warehouse</strong>, the warehouse that runs the app’s Python. For this runtime it is the app’s <code>QUERY_WAREHOUSE</code>, so for <code>ORDERS_APP</code> the code warehouse is <code>LEARN_WH</code>. Snowflake resumes it when someone visits the app, and a WebSocket connection keeps it active. The connection expires approximately 15 minutes after the viewer’s last activity, which browser settings can change; mouse movement over the app counts as activity. The code warehouse is billed for the time it is active, so a tab left open and untouched keeps billing for about 15 minutes. Close the tab when you finish.</p>
+<p>The SQL the app’s code runs, such as the count of <code>LEARN_SNOWFLAKE.DBT_PROD.ORDERS</code>, runs on the same warehouse unless the app code activates a different one. The open connection keeps <code>LEARN_WH</code> running, so its <code>AUTO_SUSPEND = 60</code> does not apply until the connection expires, about 15 minutes after the last activity. The resource monitor <code>LEARN_MONITOR</code> from Stage 0 caps <code>LEARN_WH</code>, so it caps the app too. A container-runtime app is billed for the compute pool it runs on instead.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>No <code>RUNTIME_NAME</code>.</strong> On an account with the 2026_06 bundle, you get a container-runtime app and an error about a compute pool.</li>
@@ -154,7 +154,7 @@ $$;
 <li>Create your Streamlit app: https://docs.snowflake.com/en/developer-guide/streamlit/app-development/creating-your-app</li>
 <li>New Streamlits default to container runtime (2026_06): https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_06/bcr-2342</li>
 <li>Billing considerations for Streamlit in Snowflake: https://docs.snowflake.com/en/developer-guide/streamlit/object-management/billing</li>
-<li>Owner&rsquo;s rights in Streamlit in Snowflake: https://docs.snowflake.com/en/developer-guide/streamlit/owners-rights</li>
+<li>Owner’s rights in Streamlit in Snowflake: https://docs.snowflake.com/en/developer-guide/streamlit/owners-rights</li>
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowflake_dashboards.html"><span>&larr; Previous</span> Snowflake Dashboards</a><a rel="next" href="choosing_a_dashboard.html"><span>Next &rarr;</span> Dashboard, Streamlit app or BI tool</a></nav>

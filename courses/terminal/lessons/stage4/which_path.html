@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>which, $PATH and &ldquo;command not found&rdquo; | Learn Data</title>
+<title>which, $PATH and “command not found” | Learn Data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
   <article>
-<h1><code>which</code>, <code>$PATH</code> and &ldquo;command not found&rdquo;</h1>
+<h1><code>which</code>, <code>$PATH</code> and “command not found”</h1>
 <h2>How does the terminal find <code>ls</code>?</h2>
 <p>When you type <code>ls</code>, there is no folder called <code>ls</code> in front of you. The terminal looks for a program called <code>ls</code> somewhere on your computer. It needs a list of places to look.</p>
 <p>That list is a <strong>variable</strong> (a named piece of text) called <strong><code>PATH</code></strong>.</p>
@@ -26,7 +26,7 @@
 </code></pre>
 <ul>
 <li><code>echo</code> prints text.</li>
-<li><code>$PATH</code> means &ldquo;the value of the variable PATH&rdquo;. The <code>$</code> in front says &ldquo;give me the contents&rdquo;.</li>
+<li><code>$PATH</code> means “the value of the variable PATH”. The <code>$</code> in front says “give me the contents”.</li>
 </ul>
 <p>The value is a list of folders separated by <code>:</code>. To read it one per line:</p>
 <pre><code class="language-bash">$ echo $PATH | tr ':' '\n'
@@ -36,7 +36,7 @@
 /usr/sbin
 /sbin
 </code></pre>
-<p><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.png" loading="lazy" /></p>
+<p><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.png" loading="lazy"></p>
 <p>Your list will look longer and a bit different. The two systems differ:</p>
 <table>
 <thead>
@@ -58,7 +58,7 @@
 </table>
 <h2>How the search works</h2>
 <p>You type <code>ls</code>. The terminal checks the folders <strong>in order</strong>, from left to right. In each one, it looks for a file named <code>ls</code>. The <strong>first one found wins</strong>, and the search stops.</p>
-<p><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.png" loading="lazy" /></p>
+<p><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.png" loading="lazy"></p>
 <h2>Where is a program? <code>which</code></h2>
 <pre><code class="language-bash">$ which ls
 /bin/ls
@@ -106,24 +106,24 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.png" loading="lazy" /></p>
-<h2>&ldquo;command not found&rdquo;</h2>
+<p><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.png" loading="lazy"></p>
+<h2>“command not found”</h2>
 <pre><code>zsh: command not found: hello-tl         (Mac)
 hello-tl: command not found             (WSL)
 </code></pre>
-<p>It does <strong>not</strong> mean the program does not exist. It means &ldquo;<strong>I looked in every folder in PATH and did not find it</strong>&rdquo;. There are two usual reasons:</p>
+<p>It does <strong>not</strong> mean the program does not exist. It means “<strong>I looked in every folder in PATH and did not find it</strong>”. There are two usual reasons:</p>
 <ol>
-<li><strong>The program is not installed.</strong> You typo&rsquo;d the name or still need to install it.</li>
+<li><strong>The program is not installed.</strong> You typo’d the name or still need to install it.</li>
 <li><strong>It is installed, but in a folder that is not on your PATH.</strong> The terminal cannot see it.</li>
 </ol>
-<p><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.png" loading="lazy" /></p>
+<p><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.png" loading="lazy"></p>
 <p>You can run a program that is not on PATH by typing its full path: <code>/home/sam/tools/hello-tl</code>. Or from inside its folder: <code>./hello-tl</code>.</p>
 <h2>Add a folder to PATH, for now</h2>
 <p>You can add a folder to PATH <strong>for the current terminal window only</strong>:</p>
-<pre><code class="language-bash">$ export PATH=&quot;/home/sam/tools:$PATH&quot;
+<pre><code class="language-bash">$ export PATH="/home/sam/tools:$PATH"
 </code></pre>
-<p>Read it as: &ldquo;set PATH to the tools folder, then a colon, then whatever PATH was before&rdquo;. Putting the new folder first means it is searched first. If you forget to add <code>:$PATH</code> at the end, you wipe the old list and even <code>ls</code> stops working. If that happens, close the window and open a new one: it comes back.</p>
-<p><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.png" loading="lazy" /></p>
+<p>Read it as: “set PATH to the tools folder, then a colon, then whatever PATH was before”. Putting the new folder first means it is searched first. If you forget to add <code>:$PATH</code> at the end, you wipe the old list and even <code>ls</code> stops working. If that happens, close the window and open a new one: it comes back.</p>
+<p><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.png" loading="lazy"></p>
 <p>Close the window and the change is gone. Making it permanent is stage 5.</p>
 <h2>Common mistakes</h2>
 <ul>

@@ -51,13 +51,13 @@ ALTER TAG LEARN_SNOWFLAKE.WORK.PII
 <p>Every column that carries <code>PII</code> and is a <code>STRING</code> is now masked. A new table that gets the tag is protected the moment the tag is set; nobody has to remember the policy.</p>
 <ul>
 <li>A tag holds one masking policy per data type: one for <code>STRING</code>, one for <code>NUMBER</code>, and so on. Set several in one statement with <code>SET MASKING POLICY a, MASKING POLICY b</code>.</li>
-<li><code>FORCE</code> replaces the tag&rsquo;s policy of the same data type. It makes the statement safe to run twice. Without a policy on the tag, <code>FORCE</code> has no effect.</li>
-<li>A policy set directly on a column wins over a tag&rsquo;s policy. If <code>PII</code> were set on <code>EMAIL</code>, <code>EMAIL_MASK</code> would still decide, which is why the exercise tags only <code>LAST_NAME</code>.</li>
+<li><code>FORCE</code> replaces the tag’s policy of the same data type. It makes the statement safe to run twice. Without a policy on the tag, <code>FORCE</code> has no effect.</li>
+<li>A policy set directly on a column wins over a tag’s policy. If <code>PII</code> were set on <code>EMAIL</code>, <code>EMAIL_MASK</code> would still decide, which is why the exercise tags only <code>LAST_NAME</code>.</li>
 <li>Set the tag on a schema or a database instead of a column, and every matching column below it is protected, including columns in tables created later.</li>
 <li>Setting a policy on a tag needs the global <code>APPLY MASKING POLICY</code> privilege; <code>ACCOUNTADMIN</code> has it. Tag-based masking needs Enterprise edition.</li>
 </ul>
 <p><code>POLICY_REFERENCES</code> lists tag-based policies with the column they protect and the tag in <code>TAG_NAME</code>. Their kind is <code>MASKING_POLICY</code>, the same as a policy set on the column directly.</p>
-<p>A policy body can read the column&rsquo;s tag with <code>SYSTEM$GET_TAG_ON_CURRENT_COLUMN('LEARN_SNOWFLAKE.WORK.PII')</code>. One policy can then mask <code>email</code> columns one way and <code>name</code> columns another.</p>
+<p>A policy body can read the column’s tag with <code>SYSTEM$GET_TAG_ON_CURRENT_COLUMN('LEARN_SNOWFLAKE.WORK.PII')</code>. One policy can then mask <code>email</code> columns one way and <code>name</code> columns another.</p>
 <h2>Classification</h2>
 <p>Sensitive data classification samples the values of each column and recommends two categories:</p>
 <ul>
@@ -72,15 +72,15 @@ ALTER TAG LEARN_SNOWFLAKE.WORK.PII
 <li>With <code>NULL</code> or <code>{}</code> as the second argument it only reports. <code>'auto_tag': true</code> also sets the system tags, and needs a role that owns the schema.</li>
 <li><code>'sample_count'</code> sets how many rows it samples, from 1 to 10,000.</li>
 <li>It returns one JSON value: under <code>classification_result</code>, each column with its recommendation, confidence and the tags it set.</li>
-<li>It runs with the caller&rsquo;s rights, so it reads the values as your role sees them.</li>
+<li>It runs with the caller’s rights, so it reads the values as your role sees them.</li>
 </ul>
 <p>For a whole account, the current approach is a <strong>classification profile</strong>: <code>CREATE SNOWFLAKE.DATA_PRIVACY.CLASSIFICATION_PROFILE</code>, then <code>ALTER DATABASE ... SET CLASSIFICATION_PROFILE = '...'</code>. Snowflake then classifies new and changed tables in the background, on serverless compute, and can map semantic categories to your own tags, for example set <code>PII = 'email'</code> wherever it finds <code>EMAIL</code>. The Trust Center in Snowsight sets the same thing up without SQL. The course uses the one-off <code>SYSTEM$CLASSIFY</code>, so nothing keeps running and costing credits after the exercise.</p>
 <p>Classification needs Enterprise edition and uses compute, which you pay for.</p>
-<p><img alt="PII = 'name' on LAST_NAME brings in PII_TAG_MASK through the tag, EMAIL keeps EMAIL_MASK because a column policy wins, and SYSTEM$CLASSIFY with auto_tag sets SEMANTIC_CATEGORY = 'EMAIL' on EMAIL." src="../../images/stage8/tags_classification/tag_masking.png" loading="lazy" /></p>
+<p><img alt="PII = 'name' on LAST_NAME brings in PII_TAG_MASK through the tag, EMAIL keeps EMAIL_MASK because a column policy wins, and SYSTEM$CLASSIFY with auto_tag sets SEMANTIC_CATEGORY = 'EMAIL' on EMAIL." src="../../images/stage8/tags_classification/tag_masking.png" loading="lazy"></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>A policy type that does not match the column.</strong> A <code>STRING</code> policy on a tag does nothing for a <code>NUMBER</code> column with the tag. Add a <code>NUMBER</code> policy to the tag.</li>
-<li><strong>Expecting the tag&rsquo;s policy to win.</strong> A policy set on the column directly takes precedence.</li>
+<li><strong>Expecting the tag’s policy to win.</strong> A policy set on the column directly takes precedence.</li>
 <li><strong>A value outside <code>ALLOWED_VALUES</code>.</strong> The <code>SET TAG</code> fails. Check with <code>SYSTEM$GET_TAG_ALLOWED_VALUES('LEARN_SNOWFLAKE.WORK.PII')</code>.</li>
 <li><strong>Trusting classification blindly.</strong> It samples and guesses, with a confidence for each guess. Review the result before you put masking on it.</li>
 <li><strong>Classifying as a role that sees masked values.</strong> Classification of <code>'***MASKED***'</code> finds nothing.</li>

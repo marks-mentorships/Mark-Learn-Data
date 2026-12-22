@@ -69,7 +69,7 @@ LIMIT 10;
 <tbody>
 <tr>
 <td><code>QUERY_ID</code></td>
-<td>The statement&rsquo;s unique id</td>
+<td>The statement’s unique id</td>
 </tr>
 <tr>
 <td><code>QUERY_TEXT</code></td>
@@ -97,13 +97,13 @@ LIMIT 10;
 </tr>
 </tbody>
 </table>
-<p><img alt="Sorted by elapsed time, the slowest query comes first at 48210 milliseconds, which is 48.2 seconds." src="../../images/stage1/query_history/slowest_queries.png" loading="lazy" /></p>
+<p><img alt="Sorted by elapsed time, the slowest query comes first at 48210 milliseconds, which is 48.2 seconds." src="../../images/stage1/query_history/slowest_queries.png" loading="lazy"></p>
 <p><code>TOTAL_ELAPSED_TIME</code> is in milliseconds. Divide by 1000 for seconds.</p>
 <h2>Reading the result</h2>
 <ul>
 <li>A query with a high <code>TOTAL_ELAPSED_TIME</code> and a high <code>BYTES_SCANNED</code> probably scans too much. Add a filter.</li>
 <li>A high elapsed time with a low scan can mean queueing, or a slow resume of a suspended warehouse.</li>
-<li>Statements that ran with no warehouse, like <code>CREATE</code> and <code>ALTER</code>, have a NULL <code>WAREHOUSE_SIZE</code>. Their <code>WAREHOUSE_NAME</code> can still show the session&rsquo;s warehouse, so filter on <code>WAREHOUSE_SIZE IS NOT NULL</code> when you look for slow queries.</li>
+<li>Statements that ran with no warehouse, like <code>CREATE</code> and <code>ALTER</code>, have a NULL <code>WAREHOUSE_SIZE</code>. Their <code>WAREHOUSE_NAME</code> can still show the session’s warehouse, so filter on <code>WAREHOUSE_SIZE IS NOT NULL</code> when you look for slow queries.</li>
 </ul>
 <h2>Common pitfalls</h2>
 <ul>

@@ -17,7 +17,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
   <article>
 <h1>Search optimization and query acceleration</h1>
-<p>Clustering helps queries that filter on a range of the key, such as a month of orders. Two more services cover other shapes of slow query. <strong>Search optimization</strong> finds a few rows in a large table, such as the orders of one customer. <strong>Query acceleration</strong> lends a warehouse extra compute for the large scan inside a query. Both need Enterprise Edition or higher; the course&rsquo;s trial is Enterprise. Both bill serverless credits, apart from the warehouse.</p>
+<p>Clustering helps queries that filter on a range of the key, such as a month of orders. Two more services cover other shapes of slow query. <strong>Search optimization</strong> finds a few rows in a large table, such as the orders of one customer. <strong>Query acceleration</strong> lends a warehouse extra compute for the large scan inside a query. Both need Enterprise Edition or higher; the course’s trial is Enterprise. Both bill serverless credits, apart from the warehouse.</p>
 <h2>Search optimization</h2>
 <p>A point lookup returns one or a few rows: <code>WHERE O_CUSTKEY = 60001</code>. Pruning by value ranges helps little here, because customer keys are spread over every micro-partition. Search optimization builds a <strong>search access path</strong>, a structure that records which values may be in which micro-partition, so the lookup can skip the rest.</p>
 <p>It helps:</p>
@@ -34,7 +34,7 @@
 <ul>
 <li><code>ON EQUALITY(O_CUSTKEY)</code> limits it to one column and one method. Without <code>ON</code>, Snowflake adds <code>EQUALITY</code> for every supported column, and builds paths for columns nobody searches. Naming the columns is the recommended practice.</li>
 <li>You need <code>OWNERSHIP</code> of the table and the <code>ADD SEARCH OPTIMIZATION</code> privilege on its schema. Querying the table needs only <code>SELECT</code>; the optimizer decides when to use the path.</li>
-<li>Each further <code>ADD SEARCH OPTIMIZATION ON ...</code> adds to the table&rsquo;s configuration. Running <code>ON EQUALITY(c1, c2)</code> and then <code>ON EQUALITY(c3, c4)</code> is the same as one statement with all four columns.</li>
+<li>Each further <code>ADD SEARCH OPTIMIZATION ON ...</code> adds to the table’s configuration. Running <code>ON EQUALITY(c1, c2)</code> and then <code>ON EQUALITY(c3, c4)</code> is the same as one statement with all four columns.</li>
 </ul>
 <p>That last rule is why the exercise looks before it adds. <code>SHOW TABLES</code> has a <code>search_optimization</code> column, <code>ON</code> or <code>OFF</code>, and the block adds the path only when it reads <code>OFF</code>:</p>
 <pre><code class="language-sql">EXECUTE IMMEDIATE $$
@@ -44,7 +44,7 @@ BEGIN
   SHOW TABLES LIKE 'ORDERS_SAMPLE' IN SCHEMA LEARN_SNOWFLAKE.WORK;
   SELECT COUNT(*) INTO :optimized
     FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
-    WHERE &quot;search_optimization&quot; = 'ON';
+    WHERE "search_optimization" = 'ON';
   IF (optimized = 0) THEN
     ALTER TABLE LEARN_SNOWFLAKE.WORK.ORDERS_SAMPLE ADD SEARCH OPTIMIZATION ON EQUALITY(O_CUSTKEY);
   END IF;
@@ -59,13 +59,13 @@ SHOW TABLES LIKE 'ORDERS_SAMPLE' IN SCHEMA LEARN_SNOWFLAKE.WORK;
 <li><code>DESCRIBE</code> lists one row per method and target: <code>expression_id</code>, <code>method</code>, <code>target</code>, <code>target_data_type</code>, and <code>active</code>, which turns <code>true</code> when the first build of that path is done.</li>
 <li><code>SHOW TABLES</code> shows <code>search_optimization</code> = <code>ON</code> at once, <code>search_optimization_progress</code> from 0 to 100 as the build runs, and <code>search_optimization_bytes</code>, the extra storage.</li>
 </ul>
-<p>The build runs in the background and blocks nothing. Queries are not faster until it is complete; wait for 100 before you measure. Then run a lookup and open its profile: a <strong>Search Optimization Access</strong> node means the path was used, and the <code>TableScan</code>&rsquo;s <code>search_optimization</code> statistics count the partitions it pruned.</p>
+<p>The build runs in the background and blocks nothing. Queries are not faster until it is complete; wait for 100 before you measure. Then run a lookup and open its profile: a <strong>Search Optimization Access</strong> node means the path was used, and the <code>TableScan</code>’s <code>search_optimization</code> statistics count the partitions it pruned.</p>
 <pre><code class="language-sql">SELECT * FROM LEARN_SNOWFLAKE.WORK.ORDERS_SAMPLE WHERE O_CUSTKEY = 60001;
 </code></pre>
 <h3>What it costs</h3>
 <ul>
 <li><strong>Build</strong>: serverless compute when you add it, billed per second. On a multi-terabyte table the build can spend many credits in a short time.</li>
-<li><strong>Storage</strong>: the search access path, typically about a quarter of the table&rsquo;s size, and up to its full size when every value is unique.</li>
+<li><strong>Storage</strong>: the search access path, typically about a quarter of the table’s size, and up to its full size when every value is unique.</li>
 <li><strong>Maintenance</strong>: serverless compute each time rows are added, changed or deleted, roughly in proportion to the data that changes. Reclustering adds to it.</li>
 </ul>
 <p><code>ORDERS_SAMPLE</code> never changes after the copy, so after the first build it costs only the storage of the path. Search optimization cannot be suspended. To stop paying, remove it:</p>
@@ -116,7 +116,7 @@ FROM (SELECT PARSE_JSON(SYSTEM$ESTIMATE_QUERY_ACCELERATION($qid)) AS est);
 </table>
 <p>The estimate assumes the service gets all the compute the scale factor allows, and it ignores concurrency, so treat it as a guide. A 6-million-row <code>LINEITEM</code> on an X-Small warehouse is often <code>ineligible</code>; Snowflake marks a query eligible only when it is confident acceleration would help. To find candidates across the account, query <code>SNOWFLAKE.ACCOUNT_USAGE.QUERY_ACCELERATION_ELIGIBLE</code>.</p>
 <h3>The scale factor</h3>
-<p><code>QUERY_ACCELERATION_MAX_SCALE_FACTOR</code> caps the compute the service may lease, as a multiple of the warehouse&rsquo;s size. A Medium warehouse costs 4 credits an hour; with a scale factor of 5 the service may add up to 20 credits an hour on top. The default is 8, and 0 removes the cap. The cap applies to the whole warehouse, however many queries use the service at once.</p>
+<p><code>QUERY_ACCELERATION_MAX_SCALE_FACTOR</code> caps the compute the service may lease, as a multiple of the warehouse’s size. A Medium warehouse costs 4 credits an hour; with a scale factor of 5 the service may add up to 20 credits an hour on top. The default is 8, and 0 removes the cap. The cap applies to the whole warehouse, however many queries use the service at once.</p>
 <p>This course only estimates. Turning it on would look like this, and it is not part of any exercise:</p>
 <pre><code class="language-sql">ALTER WAREHOUSE &lt;name&gt; SET ENABLE_QUERY_ACCELERATION = TRUE QUERY_ACCELERATION_MAX_SCALE_FACTOR = 2;
 </code></pre>
@@ -148,7 +148,7 @@ FROM (SELECT PARSE_JSON(SYSTEM$ESTIMATE_QUERY_ACCELERATION($qid)) AS est);
 </tbody>
 </table>
 <p>Search optimization and query acceleration work together: search optimization prunes the partitions first, and acceleration takes on part of the rest.</p>
-<p><img alt="Search optimization on O_CUSTKEY lets WHERE O_CUSTKEY = 60001 skip most micro-partitions and, on a table that never changes, costs only storage after the build; query acceleration is only estimated on a LINEITEM scan, often ineligible, and never enabled." src="../../images/stage9/search_and_acceleration/search_vs_acceleration.png" loading="lazy" /></p>
+<p><img alt="Search optimization on O_CUSTKEY lets WHERE O_CUSTKEY = 60001 skip most micro-partitions and, on a table that never changes, costs only storage after the build; query acceleration is only estimated on a LINEITEM scan, often ineligible, and never enabled." src="../../images/stage9/search_and_acceleration/search_vs_acceleration.png" loading="lazy"></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Adding search optimization without <code>ON</code>.</strong> It builds paths for every column.</li>

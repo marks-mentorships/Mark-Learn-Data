@@ -28,7 +28,7 @@
 3cc81fc Add budget file
 </code></pre>
 <p>The last two commits are a broken experiment. The good work ends at <code>8d76f21</code>.</p>
-<p><img alt="Five commits in a row. main points at f7dafb4. After git reset HEAD~2, main points at 8d76f21, Add tax column. The two Experiment commits have dashed outlines: they are no longer on main." src="../../images/stage3/reset_commits/01_branch_moves.png" loading="lazy" /></p>
+<p><img alt="Five commits in a row. main points at f7dafb4. After git reset HEAD~2, main points at 8d76f21, Add tax column. The two Experiment commits have dashed outlines: they are no longer on main." src="../../images/stage3/reset_commits/01_branch_moves.png" loading="lazy"></p>
 <h2>Say where to go back to</h2>
 <p>Two ways to name the target commit:</p>
 <pre><code class="language-bash">git reset --hard HEAD~2
@@ -36,10 +36,10 @@ git reset --hard 8d76f21
 </code></pre>
 <ul>
 <li><code>HEAD</code> is the commit you are on now.</li>
-<li><code>HEAD~2</code> means &ldquo;two commits before HEAD&rdquo;. <code>HEAD~1</code> is the parent. <code>HEAD~3</code> is three back.</li>
+<li><code>HEAD~2</code> means “two commits before HEAD”. <code>HEAD~1</code> is the parent. <code>HEAD~3</code> is three back.</li>
 <li>A hash works too. Copy it from <code>git log --oneline</code>.</li>
 </ul>
-<p><img alt="The same five commits labelled HEAD~4, HEAD~3, HEAD~2, HEAD~1 and HEAD from left to right. The commit 8d76f21, Add tax column, is HEAD~2 and is highlighted as the place to go back to." src="../../images/stage3/reset_commits/04_head_tilde.png" loading="lazy" /></p>
+<p><img alt="The same five commits labelled HEAD~4, HEAD~3, HEAD~2, HEAD~1 and HEAD from left to right. The commit 8d76f21, Add tax column, is HEAD~2 and is highlighted as the place to go back to." src="../../images/stage3/reset_commits/04_head_tilde.png" loading="lazy"></p>
 <h2>Three kinds of reset</h2>
 <p>Every kind moves the branch. They differ in what happens to the <strong>changes</strong> from the commits you removed.</p>
 <table>
@@ -76,11 +76,11 @@ git reset --hard 8d76f21
 --hard:   (nothing, the folder is clean)
 </code></pre>
 <ul>
-<li><code>--soft</code> is &ldquo;undo the commit, keep everything ready to commit again&rdquo;. It is how you merge the last few commits into one.</li>
-<li><code>--mixed</code> is &ldquo;undo the commit and the <code>git add</code>, keep my edits&rdquo;. Use it to commit the same work in smaller pieces.</li>
-<li><code>--hard</code> is &ldquo;forget this work completely&rdquo;. Use it for an experiment you want gone.</li>
+<li><code>--soft</code> is “undo the commit, keep everything ready to commit again”. It is how you merge the last few commits into one.</li>
+<li><code>--mixed</code> is “undo the commit and the <code>git add</code>, keep my edits”. Use it to commit the same work in smaller pieces.</li>
+<li><code>--hard</code> is “forget this work completely”. Use it for an experiment you want gone.</li>
 </ul>
-<p><img alt="Three panels, one per kind. git reset --soft HEAD~2: porcelain shows M budget.csv and A layout.md, changes kept and staged. --mixed: shows M in the second column and ?? layout.md, changes kept but not staged. --hard: nothing, changes thrown away." src="../../images/stage3/reset_commits/02_three_kinds.png" loading="lazy" /></p>
+<p><img alt="Three panels, one per kind. git reset --soft HEAD~2: porcelain shows M budget.csv and A layout.md, changes kept and staged. --mixed: shows M in the second column and ?? layout.md, changes kept but not staged. --hard: nothing, changes thrown away." src="../../images/stage3/reset_commits/02_three_kinds.png" loading="lazy"></p>
 <h2>Warning: <code>--hard</code> throws work away</h2>
 <p><code>--hard</code> also overwrites the files in your folder. Edits that you never committed are gone, and Git cannot bring them back.</p>
 <p>Commits are safer. Git keeps a private diary of where <code>HEAD</code> has been, called the <strong>reflog</strong>:</p>
@@ -92,7 +92,7 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
 8d76f21 HEAD@{3}: commit: Add tax column
 </code></pre>
 <p>The commits you reset away are still listed there, so you can get them back. Stage 9 shows how.</p>
-<p><img alt="Left: a budget.csv with an uncommitted line gas,50,5. After git reset --hard it is gone, no way back. Right: the git reflog output still lists the Experiment commits, so git remembers committed work." src="../../images/stage3/reset_commits/03_hard_danger.png" loading="lazy" /></p>
+<p><img alt="Left: a budget.csv with an uncommitted line gas,50,5. After git reset --hard it is gone, no way back. Right: the git reflog output still lists the Experiment commits, so git remembers committed work." src="../../images/stage3/reset_commits/03_hard_danger.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Using <code>--hard</code> with edits you still want.</strong> Run <code>git status</code> first. Commit or stash anything you care about.</li>
@@ -102,7 +102,7 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="amend_commit.html"><span>&larr; Previous</span> git commit &ndash;amend: fix the last commit</a><a rel="next" href="revert_commit.html"><span>Next &rarr;</span> git revert: undo a commit safely</a></nav>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="amend_commit.html"><span>&larr; Previous</span> git commit –amend: fix the last commit</a><a rel="next" href="revert_commit.html"><span>Next &rarr;</span> git revert: undo a commit safely</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>

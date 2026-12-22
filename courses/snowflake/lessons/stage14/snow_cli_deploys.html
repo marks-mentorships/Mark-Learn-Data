@@ -20,12 +20,12 @@
 <p>Everything so far ran from Snowsight or from <code>snowflake-learn</code>. The <strong>Snowflake CLI</strong>, the <code>snow</code> command, does the same work from a terminal or a CI job, so a deploy becomes one line you can put in a script. Stage 14 has no exercises and no checks, and this course never calls <code>snow</code>. The commands below are read-along, and every example comes from the CLI docs.</p>
 <h2>Run a SQL file: <code>snow sql -f</code></h2>
 <pre><code class="language-bash">snow sql -f setup/catch_up/stage12.sql
-snow sql -q &quot;SELECT 1&quot;
+snow sql -q "SELECT 1"
 </code></pre>
 <p><code>-f</code> runs the file at that path, and <code>-q</code> runs the query you give it. <code>snowflake-learn catch-up 12</code> does the same job in Python, for a whole range: it sends <code>stage0.sql</code> to <code>stage12.sql</code> to Snowflake, one file after the other.</p>
 <p>A file can hold variables that the CLI fills in on your machine, before it sends the SQL. The default syntax is <code>&lt;% name %&gt;</code>, and <code>-D</code> sets the value:</p>
-<pre><code class="language-bash">snow sql -q &quot;GRANT USAGE ON DATABASE &lt;% database %&gt; TO ROLE &lt;% role %&gt;&quot; \
-  -D &quot;database=dev&quot; -D &quot;role=eng_rl&quot;
+<pre><code class="language-bash">snow sql -q "GRANT USAGE ON DATABASE &lt;% database %&gt; TO ROLE &lt;% role %&gt;" \
+  -D "database=dev" -D "role=eng_rl"
 </code></pre>
 <p>The older SnowSQL form <code>&amp;name</code> also works by default. The Jinja form <code>{{ name }}</code> is off unless you turn it on with <code>--enable-templating JINJA</code>.</p>
 <h2>Deploy a Streamlit app: <code>snow streamlit deploy</code></h2>
@@ -47,14 +47,14 @@ entities:
 </code></pre>
 <p>The command uploads the files and creates the app in the database and schema of your connection. <code>--replace</code> is how you update an app that already exists: the docs say to re-run with it. <code>--prune</code> also removes files from the stage that are gone locally.</p>
 <p>The <code>runtime_name</code> line matters. The course rule is that every <code>CREATE STREAMLIT</code> sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>, as the Stage 11 exercise does, because an app without it can land on the container runtime, which needs a compute pool that a trial lacks. The Snowflake CLI release notes say that since version 3.27.0, <code>snow streamlit deploy</code> copies <code>runtime_name</code> from <code>snowflake.yml</code> into the <code>CREATE STREAMLIT</code> it generates, and that the supported values are <code>SYSTEM$ST_CONTAINER_RUNTIME_PY3_11</code> and <code>SYSTEM$WAREHOUSE_RUNTIME</code>. Use CLI 3.27.0 or later. The <code>snowflake.yml</code> reference page does not list the key yet, so the release notes are the source. After a deploy, run <code>DESCRIBE STREAMLIT</code> to check the runtime.</p>
-<p><img alt="the snow CLI runs a SQL file, deploys the Streamlit app ORDERS_APP and deploys the dbt project LEARN_DBT in one command each, and snowflake.yml must carry runtime_name SYSTEM$WAREHOUSE_RUNTIME, which needs CLI 3.27.0 or later." src="../../images/stage14/snow_cli_deploys/snow_deploys.png" loading="lazy" /></p>
+<p><img alt="the snow CLI runs a SQL file, deploys the Streamlit app ORDERS_APP and deploys the dbt project LEARN_DBT in one command each, and snowflake.yml must carry runtime_name SYSTEM$WAREHOUSE_RUNTIME, which needs CLI 3.27.0 or later." src="../../images/stage14/snow_cli_deploys/snow_deploys.png" loading="lazy"></p>
 <h2>Deploy a dbt project: <code>snow dbt deploy</code></h2>
 <p>Stage 7 made the dbt project object <code>LEARN_SNOWFLAKE.WORK.LEARN_DBT</code> with <code>PUT</code> and <code>CREATE DBT PROJECT</code>. The CLI does it in one command:</p>
 <pre><code class="language-bash">snow dbt deploy LEARN_DBT --source exercises/stage7/learn_dbt \
   --database LEARN_SNOWFLAKE --schema WORK
 </code></pre>
-<p>The docs: it &ldquo;uploads local files to a temporary stage and either creates a new object or replaces the existing object&rsquo;s live version in a single operation.&rdquo; The folder must hold <code>dbt_project.yml</code> and a profile file, <code>dbt_projects_profiles.yml</code> or <code>profiles.yml</code>. If both are there, Snowflake uses <code>dbt_projects_profiles.yml</code>. The course project has both files: <code>dbt_projects_profiles.yml</code>, with a <code>prod</code> target, which Snowflake uses, and <code>profiles.yml</code>, with <code>dev</code> as its default target, which it ignores.</p>
-<p>Be careful with <code>--force</code>. The docs warn: &ldquo;Don&rsquo;t use <code>--force</code> unless you intentionally want to recreate the dbt project object. In <code>snow dbt deploy</code>, <code>--force</code> runs <code>CREATE OR REPLACE DBT PROJECT</code>, which may remove run history.&rdquo; When the deploy runs in GitHub Actions the CLI records the commit and branch on its own. On other CI runners, pass <code>--git-commit</code> and <code>--git-branch</code>.</p>
+<p>The docs: it “uploads local files to a temporary stage and either creates a new object or replaces the existing object’s live version in a single operation.” The folder must hold <code>dbt_project.yml</code> and a profile file, <code>dbt_projects_profiles.yml</code> or <code>profiles.yml</code>. If both are there, Snowflake uses <code>dbt_projects_profiles.yml</code>. The course project has both files: <code>dbt_projects_profiles.yml</code>, with a <code>prod</code> target, which Snowflake uses, and <code>profiles.yml</code>, with <code>dev</code> as its default target, which it ignores.</p>
+<p>Be careful with <code>--force</code>. The docs warn: “Don’t use <code>--force</code> unless you intentionally want to recreate the dbt project object. In <code>snow dbt deploy</code>, <code>--force</code> runs <code>CREATE OR REPLACE DBT PROJECT</code>, which may remove run history.” When the deploy runs in GitHub Actions the CLI records the commit and branch on its own. On other CI runners, pass <code>--git-commit</code> and <code>--git-branch</code>.</p>
 <h2>Why a CLI at all</h2>
 <table>
 <thead>
@@ -75,7 +75,7 @@ entities:
 <tr>
 <td>Repeatable</td>
 <td>by hand</td>
-<td>yes, for the course&rsquo;s files</td>
+<td>yes, for the course’s files</td>
 <td>yes, for any file or project</td>
 </tr>
 <tr>
@@ -90,7 +90,7 @@ entities:
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Re-running <code>snow streamlit deploy</code> without <code>--replace</code>.</strong> The docs say an existing app is updated with <code>--replace</code>.</li>
-<li><strong>Using <code>--force</code> to &ldquo;fix&rdquo; a deploy.</strong> It recreates the dbt project object and may lose its run history.</li>
+<li><strong>Using <code>--force</code> to “fix” a deploy.</strong> It recreates the dbt project object and may lose its run history.</li>
 <li><strong>Putting a secret in a <code>-D</code> value.</strong> It shows up in the shell history. The docs point to <code>snowflake.yml</code> for values you do not want on the command line.</li>
 <li><strong>Leaving <code>runtime_name</code> out of <code>snowflake.yml</code>.</strong> The app can then land on the container runtime. Check <code>DESCRIBE STREAMLIT</code>.</li>
 </ul>

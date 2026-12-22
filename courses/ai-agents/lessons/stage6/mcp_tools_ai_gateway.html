@@ -18,7 +18,7 @@
   <article>
 <h1>MCP &amp; tools and AI Gateway</h1>
 <blockquote>
-<p><strong>Before you start.</strong> This lesson is read-along. There is no exercise and no check, and the course never connects to these features for you. On a trial account, Snowflake&rsquo;s AI features stay off until you add a credit card. Adding a card does not end the trial. Read the Tools and MCP lesson from Stage 0 and the Cortex Agents lesson first.</p>
+<p><strong>Before you start.</strong> This lesson is read-along. There is no exercise and no check, and the course never connects to these features for you. On a trial account, Snowflake’s AI features stay off until you add a credit card. Adding a card does not end the trial. Read the Tools and MCP lesson from Stage 0 and the Cortex Agents lesson first.</p>
 </blockquote>
 <p>In Stage 0 you learned that MCP lets an agent call tools on a server. Snowflake uses MCP in two directions, and the names are easy to mix up. This lesson separates them, then covers the AI Gateway that governs Cortex AI access.</p>
 <h2>Two directions</h2>
@@ -54,18 +54,18 @@
 </tbody>
 </table>
 <p>The docs say it plainly: to put the data in your account in front of an AI client, use the Snowflake-managed MCP server. The MCP &amp; tools page connects your clients outward.</p>
-<p><img alt="Two arrows through Snowflake. On the left, an outside client such as Claude or Cursor calls a Snowflake-managed MCP server, created with CREATE MCP SERVER, which exposes a Cortex Agent over LEARN_SNOWFLAKE tables; the role needs GRANT USAGE ON MCP SERVER and privileges on each tool. On the right, CoCo and Cortex Agents go out through the MCP &amp; tools page to third-party servers such as GitHub and Slack. The AI Gateway named SNOWFLAKE sits underneath: USAGE lets a role send requests, MONITOR lets it read usage and all traces." src="../../images/stage6/mcp_tools_ai_gateway/two_directions.png" loading="lazy" /></p>
+<p><img alt="Two arrows through Snowflake. On the left, an outside client such as Claude or Cursor calls a Snowflake-managed MCP server, created with CREATE MCP SERVER, which exposes a Cortex Agent over LEARN_SNOWFLAKE tables; the role needs GRANT USAGE ON MCP SERVER and privileges on each tool. On the right, CoCo and Cortex Agents go out through the MCP &amp; tools page to third-party servers such as GitHub and Slack. The AI Gateway named SNOWFLAKE sits underneath: USAGE lets a role send requests, MONITOR lets it read usage and all traces." src="../../images/stage6/mcp_tools_ai_gateway/two_directions.png" loading="lazy"></p>
 <h2>The Snowflake-managed MCP server</h2>
 <p>The server is an object in a schema. You write a specification that lists its tools. The names below are made up. The course does not create an agent, so you cannot run this as it is:</p>
 <pre><code class="language-sql">CREATE MCP SERVER LEARN_SNOWFLAKE.WORK.PAYMENTS_MCP
   FROM SPECIFICATION
   $$
   tools:
-    - title: &quot;Payments agent&quot;
-      name: &quot;payments_agent&quot;
-      type: &quot;CORTEX_AGENT_RUN&quot;
-      identifier: &quot;LEARN_SNOWFLAKE.RAW.PAYMENTS_AGENT&quot;
-      description: &quot;Use this agent for questions about orders and payments.&quot;
+    - title: "Payments agent"
+      name: "payments_agent"
+      type: "CORTEX_AGENT_RUN"
+      identifier: "LEARN_SNOWFLAKE.RAW.PAYMENTS_AGENT"
+      description: "Use this agent for questions about orders and payments."
   $$;
 
 GRANT USAGE ON MCP SERVER LEARN_SNOWFLAKE.WORK.PAYMENTS_MCP TO ROLE mcp_access_role;
@@ -107,12 +107,12 @@ GRANT USAGE ON MCP SERVER LEARN_SNOWFLAKE.WORK.PAYMENTS_MCP TO ROLE mcp_access_r
 </table>
 <p>Two rules to remember:</p>
 <ul>
-<li><strong>Access to the server is not access to its tools.</strong> The docs say &ldquo;Access to the MCP Server does not give access to the tools.&rdquo; You grant privileges on each tool as well.</li>
+<li><strong>Access to the server is not access to its tools.</strong> The docs say “Access to the MCP Server does not give access to the tools.” You grant privileges on each tool as well.</li>
 <li><strong>Do not expose <code>SYSTEM_EXECUTE_SQL</code> next to an agent.</strong> A client could then skip the agent and its governance, and run SQL itself. For business data, the docs recommend exposing one Cortex Agent as the only tool.</li>
 </ul>
 <p>A client reaches the server at <code>https://&lt;account_url&gt;/api/v2/databases/{database}/schemas/{schema}/mcp-servers/{name}</code>. Use hyphens, not underscores, in the account host name, because MCP clients have trouble with underscores. Snowflake OAuth is the default sign-in. For a script that cannot use OAuth, the docs describe a programmatic access token sent as a bearer token. Give a token the least privileged role that works, the same habit as in Stage 0.</p>
 <h2>The MCP &amp; tools page</h2>
-<p>In Snowsight, select <strong>AI</strong>, then <strong>MCP &amp; tools</strong>. The docs and the release note call this part of the AI Gateway &ldquo;Tools&rdquo; and give the path as AI Gateway, then MCP &amp; Tools. An administrator uses it to:</p>
+<p>In Snowsight, select <strong>AI</strong>, then <strong>MCP &amp; tools</strong>. The docs and the release note call this part of the AI Gateway “Tools” and give the path as AI Gateway, then MCP &amp; Tools. An administrator uses it to:</p>
 <ul>
 <li>Enable servers from a catalog of third-party MCP servers. The release note names Atlassian, GitHub, Google Workspace, Salesforce, Slack and Snowflake.</li>
 <li>Add a custom server by its URL.</li>
@@ -141,11 +141,11 @@ DESCRIBE AI GATEWAY SNOWFLAKE;
 </tr>
 <tr>
 <td><strong>Review</strong></td>
-<td><code>MONITOR</code> lets a role query usage data and read every user&rsquo;s traces. Without it, a role sees only its own traces</td>
+<td><code>MONITOR</code> lets a role query usage data and read every user’s traces. Without it, a role sees only its own traces</td>
 </tr>
 <tr>
 <td><strong>Spend</strong></td>
-<td>Cost management attributes spend to teams and users. You can add budgets and per-user quotas. Inference is billed in AI Credits per token, at each model&rsquo;s rate</td>
+<td>Cost management attributes spend to teams and users. You can add budgets and per-user quotas. Inference is billed in AI Credits per token, at each model’s rate</td>
 </tr>
 <tr>
 <td><strong>Traces</strong></td>

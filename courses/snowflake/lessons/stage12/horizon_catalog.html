@@ -20,7 +20,7 @@
 <blockquote>
 <p><strong>Read along.</strong> This lesson has no exercise and no check. The SQL here only reads. Most of what the lesson describes needs an organization, an external catalog or a preview feature that a trial account may not have. Nothing here changes your account.</p>
 </blockquote>
-<p><strong>Horizon Catalog</strong> is Snowflake&rsquo;s name for the catalog and governance layer. In Snowsight it is a group in the left menu. Its <strong>Catalog</strong> page has four tabs, and this lesson takes them in turn. The other pages of the group are taught elsewhere: <strong>Data sharing</strong> in the lessons before this one, <strong>Governance &amp; security</strong> in Stage 8, and <strong>AI Gateway</strong> in the AI agents course.</p>
+<p><strong>Horizon Catalog</strong> is Snowflake’s name for the catalog and governance layer. In Snowsight it is a group in the left menu. Its <strong>Catalog</strong> page has four tabs, and this lesson takes them in turn. The other pages of the group are taught elsewhere: <strong>Data sharing</strong> in the lessons before this one, <strong>Governance &amp; security</strong> in Stage 8, and <strong>AI Gateway</strong> in the AI agents course.</p>
 <table>
 <thead>
 <tr>
@@ -47,7 +47,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="the Catalog page of Horizon Catalog has four tabs, only Explorer is something you can use on a trial with read-only SQL, and the other three need an external catalog, a preview feature or an ORGADMIN." src="../../images/stage12/horizon_catalog/catalog_tabs.png" loading="lazy" /></p>
+<p><img alt="the Catalog page of Horizon Catalog has four tabs, only Explorer is something you can use on a trial with read-only SQL, and the other three need an external catalog, a preview feature or an ORGADMIN." src="../../images/stage12/horizon_catalog/catalog_tabs.png" loading="lazy"></p>
 <h2>Explorer</h2>
 <p><strong>Catalog &gt; Explorer</strong> is where you browse objects: databases, schemas, tables, views and the rest. The docs call it the Horizon Catalog Explorer. It is in public preview and, since 2026-09-15, it replaces Database Explorer as the default way to browse. If you open a table in it you get the columns, descriptions, tags and contacts in one layout, and you can preview data, review access and check copy history without leaving the page.</p>
 <p>Two rules are the same as in the old explorer:</p>
@@ -61,7 +61,7 @@
 SHOW SCHEMAS IN DATABASE LEARN_SNOWFLAKE;
 </code></pre>
 <h2>Connections</h2>
-<p>The docs describe two different things that a &ldquo;connection&rdquo; to the outside can mean. Keep them apart.</p>
+<p>The docs describe two different things that a “connection” to the outside can mean. Keep them apart.</p>
 <p><strong>Metadata connectors.</strong> The docs page on metadata access control says you configure, sync and remove a connector in <strong>Catalog &gt; Connections</strong>. A connector brings external objects, such as a Power BI dashboard or a Tableau workbook, into Horizon Catalog with their lineage. A connector is a schema-level object. The external objects it brings have no grants of their own and take access from the connector. To create one, a role needs the account privilege <code>MANAGE METADATA CONNECTORS</code>, <code>CREATE METADATA CONNECTOR</code> on the schema and <code>USAGE</code> on the database and a warehouse. The docs mark the page as a preview feature. You can list the connectors in your account:</p>
 <pre><code class="language-sql">SHOW METADATA CONNECTORS;
 </code></pre>
@@ -76,7 +76,7 @@ SELECT SYSTEM$CATALOG_LINK_STATUS('my_linked_db');
 </code></pre>
 <p>The second statement needs a catalog-linked database that exists. It tells you whether the link to the remote catalog worked and lists the tables that failed to sync. A catalog-linked database shows a link icon in Snowsight. A Snowflake engineering blog says Snowsight has a guided setup for the catalog integration, the volume and the database. The reference docs checked for this lesson document the SQL path, not that page, so treat the guided setup as unconfirmed.</p>
 <h2>Business Ontology</h2>
-<p>Business Ontology is a layer of agreed business terms, such as &ldquo;net revenue&rdquo;, for the catalog and for agents. It is in private preview: you need Snowflake to enable it for your account. The course does not use it.</p>
+<p>Business Ontology is a layer of agreed business terms, such as “net revenue”, for the catalog and for agents. It is in private preview: you need Snowflake to enable it for your account. The course does not use it.</p>
 <h2>Internal Marketplace</h2>
 <p>The Snowflake Marketplace is public. The <strong>Internal Marketplace</strong> is the same idea inside one organization: a curated place where teams find data products that other teams in the organization published. A product is an <strong>organizational listing</strong>. Its provider chooses which accounts and roles can find and use it.</p>
 <table>
@@ -119,14 +119,14 @@ SELECT SYSTEM$CATALOG_LINK_STATUS('my_linked_db');
 <p>A ULL takes the place of a database name in a query. In Snowsight, open the listing in <strong>Catalog &gt; Internal Marketplace</strong> and select <strong>Copy ULL</strong>. Copy it. Do not type it by hand.</p>
 <pre><code class="language-sql">SELECT * FROM ORGDATACLOUD$INTERNAL$MY_LISTING.my_schema.my_table;
 </code></pre>
-<p>The <code>INTERNAL</code> and <code>MY_LISTING</code> names above are the docs&rsquo; placeholders.</p>
+<p>The <code>INTERNAL</code> and <code>MY_LISTING</code> names above are the docs’ placeholders.</p>
 <h3>Find organizational listings with SQL</h3>
 <p><code>SHOW LISTINGS</code> lists the listings your role has <code>USAGE</code>, <code>MODIFY</code> or <code>OWNERSHIP</code> on. It has no filter for organizational listings. The <code>distribution</code> column says <code>EXTERNAL</code> or <code>ORGANIZATION</code>, so filter the result:</p>
 <pre><code class="language-sql">SHOW LISTINGS;
 
-SELECT &quot;name&quot;, &quot;distribution&quot;, &quot;uniform_listing_locator&quot;
+SELECT "name", "distribution", "uniform_listing_locator"
 FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
-WHERE &quot;distribution&quot; = 'ORGANIZATION';
+WHERE "distribution" = 'ORGANIZATION';
 </code></pre>
 <p>On a trial account the result is probably empty. That is fine.</p>
 <h2>Which page do I open?</h2>
@@ -139,7 +139,7 @@ WHERE &quot;distribution&quot; = 'ORGANIZATION';
 </thead>
 <tbody>
 <tr>
-<td>Look at a table&rsquo;s columns and tags</td>
+<td>Look at a table’s columns and tags</td>
 <td>Catalog &gt; Explorer</td>
 </tr>
 <tr>
@@ -167,7 +167,7 @@ WHERE &quot;distribution&quot; = 'ORGANIZATION';
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Looking for Database Explorer.</strong> In the preview it is <strong>Catalog &gt; Explorer</strong>. The old explorer is behind the <strong>Show new catalog UI</strong> switch.</li>
-<li><strong>Reading an empty Explorer as &ldquo;no data&rdquo;.</strong> The explorer shows only what your active role can see.</li>
+<li><strong>Reading an empty Explorer as “no data”.</strong> The explorer shows only what your active role can see.</li>
 <li><strong>Looking for organizational listings in Provider Studio.</strong> Since January 2026 they are under <strong>Data sharing &gt; Internal sharing</strong>.</li>
 <li><strong>Typing a ULL by hand.</strong> Copy it from the listing.</li>
 <li><strong>Expecting to try it with one account.</strong> An organizational listing needs a provider and a consumer account in the same organization, and an <code>ORGADMIN</code>.</li>

@@ -19,12 +19,12 @@
 <h1>Build a dbt model with an agent</h1>
 <p>A worked flow for adding a new mart on Snowflake with an agent.</p>
 <ol>
-<li><strong>Explore.</strong> &ldquo;Using the dbt MCP, list the staging models for Stripe and show their columns.&rdquo;</li>
-<li><strong>Plan.</strong> &ldquo;Propose <code>fct_daily_revenue</code>: grain, sources, tests. Do not write code yet.&rdquo;</li>
-<li><strong>Build.</strong> &ldquo;Write the model and its YAML with tests. Run <code>dbt build --select fct_daily_revenue</code> on dev.&rdquo;</li>
-<li><strong>Check.</strong> &ldquo;Query the result in Snowflake and compare the total for last month with <code>stg_stripe__charges</code>.&rdquo;</li>
+<li><strong>Explore.</strong> “Using the dbt MCP, list the staging models for Stripe and show their columns.”</li>
+<li><strong>Plan.</strong> “Propose <code>fct_daily_revenue</code>: grain, sources, tests. Do not write code yet.”</li>
+<li><strong>Build.</strong> “Write the model and its YAML with tests. Run <code>dbt build --select fct_daily_revenue</code> on dev.”</li>
+<li><strong>Check.</strong> “Query the result in Snowflake and compare the total for last month with <code>stg_stripe__charges</code>.”</li>
 </ol>
-<p><img alt="The agent builds fct_daily_revenue on a Snowflake dev target in four steps, explore, plan, build and check, and a wrong step is fixed on its own." src="../../images/stage0/agent_dbt_snowflake/four_steps.png" loading="lazy" /></p>
+<p><img alt="The agent builds fct_daily_revenue on a Snowflake dev target in four steps, explore, plan, build and check, and a wrong step is fixed on its own." src="../../images/stage0/agent_dbt_snowflake/four_steps.png" loading="lazy"></p>
 <p>Each step is small and has an output you can read. If a step goes wrong, you fix one step, not the whole thing.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="tools_mcp.html"><span>&larr; Previous</span> Tools and MCP</a><a rel="next" href="verify_output.html"><span>Next &rarr;</span> Verify what the agent made</a></nav>

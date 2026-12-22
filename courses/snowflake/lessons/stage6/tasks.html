@@ -42,8 +42,8 @@ WHEN NOT MATCHED AND s.METADATA$ACTION = 'INSERT' THEN
 <li><code>WHEN</code> is checked before each run. If it is false, the run is skipped and the warehouse stays asleep.</li>
 <li>The body is the <code>MERGE</code>. It reads the stream inside DML, so a successful run consumes the stream.</li>
 </ul>
-<p>The <code>WHERE</code> in the <code>USING</code> subquery drops the <code>DELETE</code> half of each update. Without it, order 1 appears twice in the source, once as <code>DELETE</code> and once as <code>INSERT</code>, and the <code>MERGE</code> fails with &ldquo;Duplicate row detected during DML action&rdquo;.</p>
-<p><img alt="EXECUTE TASK runs the suspended task APPLY_ORDERS once; it checks SYSTEM$STREAM_HAS_DATA, and its MERGE reads ORDERS_STREAM and writes orders 1001 to 1003 and order 1 into ORDERS_CURRENT, which empties the stream." src="../../images/stage6/task_merge/stream_task_merge.png" loading="lazy" /></p>
+<p>The <code>WHERE</code> in the <code>USING</code> subquery drops the <code>DELETE</code> half of each update. Without it, order 1 appears twice in the source, once as <code>DELETE</code> and once as <code>INSERT</code>, and the <code>MERGE</code> fails with “Duplicate row detected during DML action”.</p>
+<p><img alt="EXECUTE TASK runs the suspended task APPLY_ORDERS once; it checks SYSTEM$STREAM_HAS_DATA, and its MERGE reads ORDERS_STREAM and writes orders 1001 to 1003 and order 1 into ORDERS_CURRENT, which empties the stream." src="../../images/stage6/task_merge/stream_task_merge.png" loading="lazy"></p>
 <h2>WHEN SYSTEM$STREAM_HAS_DATA</h2>
 <p><code>SYSTEM$STREAM_HAS_DATA</code> returns <code>TRUE</code> when the stream has rows. Snowflake evaluates <code>WHEN</code> in the cloud services layer, not on the warehouse, so a skipped run never resumes <code>LEARN_WH</code>. It is not quite free: each skipped check adds a small cloud services charge. Still, a task that checks every 5 minutes and runs twice a day costs two warehouse runs, not 288. Match the schedule to how often data arrives.</p>
 <p>Checking an empty stream with <code>SYSTEM$STREAM_HAS_DATA</code> also keeps it from going stale.</p>
@@ -60,7 +60,7 @@ WHEN NOT MATCHED AND s.METADATA$ACTION = 'INSERT' THEN
  ORDER BY SCHEDULED_TIME DESC;
 </code></pre>
 <p><code>STATE</code> goes from <code>SCHEDULED</code> to <code>EXECUTING</code> to <code>SUCCEEDED</code>, <code>FAILED</code>, <code>SKIPPED</code> or <code>CANCELLED</code>. The checker polls this until the run ends. <code>EXECUTE TASK ... AWAIT</code> waits for the run inside the statement instead.</p>
-<p>Every exercise in this course leaves its tasks suspended and runs them with <code>EXECUTE TASK</code>. A resumed task with a 60-minute schedule wakes the warehouse up to 24 times a day, and a trial account&rsquo;s credits go on runs nobody looks at. When you build a real pipeline, test it the same way: run it by hand while it is suspended, then resume it.</p>
+<p>Every exercise in this course leaves its tasks suspended and runs them with <code>EXECUTE TASK</code>. A resumed task with a 60-minute schedule wakes the warehouse up to 24 times a day, and a trial account’s credits go on runs nobody looks at. When you build a real pipeline, test it the same way: run it by hand while it is suspended, then resume it.</p>
 <p><code>SHOW TASKS</code> has a <code>state</code> column with <code>started</code> or <code>suspended</code>, a <code>schedule</code> column, a <code>condition</code> column with the <code>WHEN</code> text and a <code>definition</code> column with the body.</p>
 <h2>Warehouse or serverless</h2>
 <p>A task with <code>WAREHOUSE = ...</code> runs on that warehouse, and you pay for the warehouse while it runs, with the 60-second minimum each time it resumes. Leave out <code>WAREHOUSE</code> and the task is <strong>serverless</strong>: Snowflake picks and sizes the compute and bills for what the run uses.</p>
@@ -94,9 +94,9 @@ EXECUTE TASK LEARN_SNOWFLAKE.WORK.GRAPH_ROOT;
 <li><code>EXECUTE TASK</code> works only on the root. It runs a suspended root without resuming it, but it <strong>skips child tasks that are suspended</strong>. So the child is resumed and the root is not.</li>
 <li>The root must be suspended before you recreate any task in the graph or add or remove a child.</li>
 <li>A child with several predecessors waits for all of them.</li>
-<li><code>SHOW TASKS</code> lists each child&rsquo;s <code>predecessors</code> as a JSON array of fully qualified names.</li>
+<li><code>SHOW TASKS</code> lists each child’s <code>predecessors</code> as a JSON array of fully qualified names.</li>
 </ul>
-<p><img alt="EXECUTE TASK starts the suspended root GRAPH_ROOT once, and GRAPH_CHILD runs after it and inserts a row into GRAPH_RUNS only because it was resumed." src="../../images/stage6/tasks/task_graph.png" loading="lazy" /></p>
+<p><img alt="EXECUTE TASK starts the suspended root GRAPH_ROOT once, and GRAPH_CHILD runs after it and inserts a row into GRAPH_RUNS only because it was resumed." src="../../images/stage6/tasks/task_graph.png" loading="lazy"></p>
 <p>A graph can also have one <strong>finalizer</strong> task, created with <code>FINALIZE = &lt;root&gt;</code>. It runs after every other task in the graph has run to completion. Use it to release resources, clean up and send notifications.</p>
 <p>In the exercise, the child is resumed and the root is suspended with no schedule. The child costs nothing between runs, because nothing starts the root except you.</p>
 <h2>Common pitfalls</h2>
@@ -105,7 +105,7 @@ EXECUTE TASK LEARN_SNOWFLAKE.WORK.GRAPH_ROOT;
 <li><strong>A suspended child.</strong> <code>EXECUTE TASK</code> on the root skips it, and task history shows no run for it.</li>
 <li><strong>Running a child directly.</strong> <code>EXECUTE TASK</code> on a child is an error. Start the root.</li>
 <li><strong>Reading the result too early.</strong> <code>EXECUTE TASK</code> returns before the run ends. Check task history, or use <code>AWAIT</code>.</li>
-<li><strong>An empty stream.</strong> With <code>WHEN SYSTEM$STREAM_HAS_DATA</code>, a run with nothing to do is <code>SKIPPED</code>. That is why &ldquo;Apply the stream with a task&rdquo; changes order 1 before it runs the task.</li>
+<li><strong>An empty stream.</strong> With <code>WHEN SYSTEM$STREAM_HAS_DATA</code>, a run with nothing to do is <code>SKIPPED</code>. That is why “Apply the stream with a task” changes order 1 before it runs the task.</li>
 </ul>
 <h2>Walkthrough</h2>
 <ol>

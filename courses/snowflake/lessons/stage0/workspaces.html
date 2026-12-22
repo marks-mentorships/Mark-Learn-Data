@@ -46,7 +46,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Private and Git-synced workspaces are only for you, and a shared workspace is a schema object that the course uses." src="../../images/stage0/workspaces/workspace_kinds.png" loading="lazy" /></p>
+<p><img alt="Private and Git-synced workspaces are only for you, and a shared workspace is a schema object that the course uses." src="../../images/stage0/workspaces/workspace_kinds.png" loading="lazy"></p>
 <p>A shared workspace is a real Snowflake object. You create it and list it with SQL:</p>
 <pre><code class="language-sql">CREATE WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS;
 
@@ -76,7 +76,7 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 
 LIST 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/head/';
 </code></pre>
-<p><img alt="PUT copies hello.sql from your machine into COURSE_WS, where the checker lists it." src="../../images/stage0/course_workspace/put_into_workspace.png" loading="lazy" /></p>
+<p><img alt="PUT copies hello.sql from your machine into COURSE_WS, where the checker lists it." src="../../images/stage0/course_workspace/put_into_workspace.png" loading="lazy"></p>
 <p><code>AUTO_COMPRESS = FALSE</code> keeps the file as plain <code>.sql</code>. <code>OVERWRITE = TRUE</code> lets you upload the same file again after an edit. Because the commit ends the live version, every new upload starts with <code>ADD LIVE VERSION</code> again.</p>
 <h2>Local files or Snowsight</h2>
 <p>You can edit in either place:</p>
@@ -93,7 +93,7 @@ LIST 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/head/';
 <li><strong>Running <code>PUT</code> from another folder.</strong> <code>file://exercises/...</code> is relative to where you run it. The checker runs from the course folder. Do the same.</li>
 <li><strong><code>PUT</code> with no live version.</strong> The upload fails until you run <code>ADD LIVE VERSION FROM LAST</code>. Run it again after every commit.</li>
 <li><strong>Forgetting to commit.</strong> Until you commit, an upload in a shared workspace is visible only to you. Other users see it after the commit.</li>
-<li><strong>&ldquo;Already has a live version&rdquo;.</strong> An earlier run stopped between <code>ADD LIVE VERSION</code> and <code>COMMIT</code>. Run <code>ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;</code> to keep that upload, or <code>... ABORT;</code> to drop it, then run the file again.</li>
+<li><strong>“Already has a live version”.</strong> An earlier run stopped between <code>ADD LIVE VERSION</code> and <code>COMMIT</code>. Run <code>ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;</code> to keep that upload, or <code>... ABORT;</code> to drop it, then run the file again.</li>
 <li><strong>Looking for Legacy Worksheets.</strong> They are gone. Use Workspaces.</li>
 <li><strong>Granting a Git workspace.</strong> You cannot. Use a shared workspace for anything others must read.</li>
 </ul>

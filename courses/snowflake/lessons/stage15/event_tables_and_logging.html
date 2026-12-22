@@ -85,11 +85,11 @@ ALTER FUNCTION LEARN_SNOWFLAKE.WORK.LOG_ORDER_SIZE(NUMBER) SET TRACE_LEVEL = ON_
 <pre><code class="language-python">import logging
 from snowflake import telemetry
 
-logger = logging.getLogger(&quot;order_logger&quot;)
+logger = logging.getLogger("order_logger")
 
 def size(amount):
-    telemetry.add_event(&quot;sized_order&quot;, {&quot;amount&quot;: str(amount)})
-    logger.info(f&quot;sizing amount {amount}&quot;)
+    telemetry.add_event("sized_order", {"amount": str(amount)})
+    logger.info(f"sizing amount {amount}")
     return 'large' if amount &gt;= 3000 else 'small'
 </code></pre>
 <ul>
@@ -98,7 +98,7 @@ def size(amount):
 <li><code>add_event(name, attributes)</code> adds a point to the current span. <code>set_span_attribute(key, value)</code> adds a key to the span itself. Attributes are text.</li>
 <li>A scalar function runs its handler once per row, so a call on 1,000 rows writes 1,000 log lines and 1,000 trace events.</li>
 </ul>
-<p><img alt="the Python function LOG_ORDER_SIZE writes a log line and a trace event only because LOG_LEVEL and TRACE_LEVEL are set, the rows land in SNOWFLAKE.TELEMETRY.EVENTS after a short delay, and you filter them by SCOPE name and a UTC time." src="../../images/stage15/event_tables_and_logging/udf_to_events.png" loading="lazy" /></p>
+<p><img alt="the Python function LOG_ORDER_SIZE writes a log line and a trace event only because LOG_LEVEL and TRACE_LEVEL are set, the rows land in SNOWFLAKE.TELEMETRY.EVENTS after a short delay, and you filter them by SCOPE name and a UTC time." src="../../images/stage15/event_tables_and_logging/udf_to_events.png" loading="lazy"></p>
 <h2>Reading the rows</h2>
 <pre><code class="language-sql">SELECT TIMESTAMP, VALUE AS MESSAGE, RECORD['severity_text'] AS SEVERITY
 FROM SNOWFLAKE.TELEMETRY.EVENTS
@@ -145,10 +145,10 @@ ORDER BY TIMESTAMP DESC;
 <ul>
 <li><strong>The function name is upper case and carries the signature</strong>, such as <code>LOG_ORDER_SIZE(NUMBER):VARCHAR(16777216)</code>. Match it with <code>LIKE 'LOG_ORDER_SIZE%'</code>, not with <code>=</code>.</li>
 <li><strong><code>TIMESTAMP</code> is <code>TIMESTAMP_NTZ</code> holding UTC.</strong> <code>CURRENT_TIMESTAMP()</code> uses your session time zone, so a filter on it can be hours off. Use <code>SYSDATE()</code>, which is UTC and has no time zone.</li>
-<li><strong>One call can write several spans</strong>, so do not count rows and expect your row count. Ask for &ldquo;at least one&rdquo;.</li>
+<li><strong>One call can write several spans</strong>, so do not count rows and expect your row count. Ask for “at least one”.</li>
 </ul>
 <h2>It takes a moment</h2>
-<p>Rows do not appear the instant the function returns. The Snowflake tutorial says it &ldquo;can take several seconds&rdquo; for log or trace data from handler code to be recorded in the event table, and tells you to retry. The troubleshooting page gives a limit of up to 5 minutes for metrics only. The docs give no figure for logs.</p>
+<p>Rows do not appear the instant the function returns. The Snowflake tutorial says it “can take several seconds” for log or trace data from handler code to be recorded in the event table, and tells you to retry. The troubleshooting page gives a limit of up to 5 minutes for metrics only. The docs give no figure for logs.</p>
 <p>So a query run right after the call often finds no rows, and that is not an error. In the exercise, the check waits and asks again every 5 seconds, up to 90 seconds. If it still fails, wait a minute and press v again.</p>
 <h2>In Snowsight</h2>
 <p>Go to <strong>Monitoring &gt; Traces &amp; logs</strong>. It shows the traces and log lines from the event table for your account without SQL, and lets you filter them. It reads the same table, so the same levels apply and the same lag.</p>

@@ -17,21 +17,21 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
   <article>
 <h1>Notebooks in Workspaces</h1>
-<p>A notebook mixes code, results and charts in one file you run a cell at a time. Snowflake&rsquo;s notebooks live in <strong>Workspaces</strong>, the same place as the <code>COURSE_WS</code> workspace you made in Stage 0. They are standard Jupyter <code>.ipynb</code> files, so a notebook you write on your laptop opens there unchanged.</p>
+<p>A notebook mixes code, results and charts in one file you run a cell at a time. Snowflake’s notebooks live in <strong>Workspaces</strong>, the same place as the <code>COURSE_WS</code> workspace you made in Stage 0. They are standard Jupyter <code>.ipynb</code> files, so a notebook you write on your laptop opens there unchanged.</p>
 <h2>How a notebook runs</h2>
 <p>Notebooks in Workspaces run on the <strong>container runtime</strong>, never on a warehouse alone:</p>
 <ul>
 <li>Running a notebook starts a <strong>notebook service</strong>, a Snowflake-managed container that holds the Python kernel. Each service belongs to one user and takes one node of a <strong>compute pool</strong>. Several of your notebooks can share one service.</li>
 <li>Snowflake provisions two compute pools for notebooks in each account, <code>SYSTEM_COMPUTE_POOL_CPU</code> and <code>SYSTEM_COMPUTE_POOL_GPU</code>. Your role needs <code>USAGE</code> on the pool.</li>
-<li>SQL cells and Snowpark DataFrame actions still run in the notebook&rsquo;s <strong>query warehouse</strong>, chosen with the role and warehouse picker or <code>USE WAREHOUSE</code>.</li>
+<li>SQL cells and Snowpark DataFrame actions still run in the notebook’s <strong>query warehouse</strong>, chosen with the role and warehouse picker or <code>USE WAREHOUSE</code>.</li>
 <li>The runtime image comes with Snowpark and common data science packages; <code>!pip freeze</code> in a cell lists them. Installing more with <code>pip</code> from the internet needs an external access integration on the service.</li>
 </ul>
-<p>Two meters run: the compute pool bills credits while the service is running, until you suspend it or it reaches its idle timeout, 24 hours by default; the warehouse bills only while queries run. Suspend the service when you finish: open <strong>Connected</strong>, hover over the service and select <strong>Suspend</strong>. Suspending clears the kernel&rsquo;s variables and installed packages.</p>
+<p>Two meters run: the compute pool bills credits while the service is running, until you suspend it or it reaches its idle timeout, 24 hours by default; the warehouse bills only while queries run. Suspend the service when you finish: open <strong>Connected</strong>, hover over the service and select <strong>Suspend</strong>. Suspending clears the kernel’s variables and installed packages.</p>
 <p>Legacy Snowflake Notebooks let you choose between a warehouse runtime and the container runtime. Notebooks in Workspaces replaced them, and accounts created after April 2026 cannot create legacy notebooks. For other accounts, Snowflake stops creation of Legacy Notebooks on 2027-04-30 and stops running them on 2027-05-31.</p>
 <h3>On a trial account</h3>
 <p>The graded part of this lesson is putting the file in the workspace, which works on any account. Running the notebook is a separate, ungraded step, and it may not work on a trial:</p>
 <ul>
-<li>Notebook services are Snowpark Container Services, and Snowflake&rsquo;s Snowpark Container Services tutorials state that trial accounts are not supported.</li>
+<li>Notebook services are Snowpark Container Services, and Snowflake’s Snowpark Container Services tutorials state that trial accounts are not supported.</li>
 <li>External access, which <code>pip install</code> from the internet needs, is off by default on trial accounts. The course notebook needs no extra package.</li>
 </ul>
 <p>If the service cannot start on your trial, open the file anyway and read its cells. That is enough to follow the rest of the course.</p>
@@ -41,21 +41,21 @@
 <pre><code class="language-python">from snowflake.snowpark.context import get_active_session
 
 session = get_active_session()
-session.use_warehouse(&quot;LEARN_WH&quot;)
+session.use_warehouse("LEARN_WH")
 print(session.get_current_role(), session.get_current_warehouse())
 </code></pre>
 <p>A DataFrame over <code>RAW_ORDERS</code>, counted per status:</p>
 <pre><code class="language-python">from snowflake.snowpark.functions import col
 
-orders = session.table(&quot;LEARN_SNOWFLAKE.RAW.RAW_ORDERS&quot;)
-by_status = orders.group_by(&quot;STATUS&quot;).count().sort(col(&quot;COUNT&quot;).desc())
+orders = session.table("LEARN_SNOWFLAKE.RAW.RAW_ORDERS")
+by_status = orders.group_by("STATUS").count().sort(col("COUNT").desc())
 by_status.show()
 </code></pre>
 <p>A chart. <code>to_pandas()</code> brings the five rows to the kernel, and pandas draws them with matplotlib:</p>
 <pre><code class="language-python">counts = by_status.to_pandas()
-ax = counts.plot.bar(x=&quot;STATUS&quot;, y=&quot;COUNT&quot;, legend=False, rot=0)
-ax.set_title(&quot;Orders per status&quot;)
-ax.set_ylabel(&quot;orders&quot;)
+ax = counts.plot.bar(x="STATUS", y="COUNT", legend=False, rot=0)
+ax.set_title("Orders per status")
+ax.set_ylabel("orders")
 </code></pre>
 <p>The bars: <code>completed</code> 67, <code>shipped</code> 13, <code>placed</code> 13, <code>returned</code> 4, <code>return_pending</code> 2. The cells use fully qualified names, because a notebook in Workspaces sets no database or schema by itself.</p>
 <p>Compare the first cell with the script from the previous lesson. Same DataFrames, different session: <code>get_active_session()</code> inside Snowflake, <code>Session.builder.config("connection_name", ...)</code> on your laptop.</p>
@@ -68,7 +68,7 @@ PUT file://exercises/stage10/explore_orders.ipynb 'snow://workspace/LEARN_SNOWFL
 ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 </code></pre>
 <p>The same three steps as Stage 0: a live version to take the upload, the <code>PUT</code>, and the <code>COMMIT</code> that publishes the file and ends the live version. The file lands at <code>notebooks/explore_orders.ipynb</code>. <code>AUTO_COMPRESS = FALSE</code> keeps it a plain <code>.ipynb</code>, and <code>OVERWRITE = TRUE</code> lets you push it again after an edit. The Stage 7 dbt project used the same form for its folders.</p>
-<p><img alt="The graded step puts explore_orders.ipynb into COURSE_WS under notebooks/ with ADD LIVE VERSION, PUT and COMMIT; running it is optional, needs a notebook service on the container runtime that may not start on a trial, and charts 67 completed, 13 shipped, 13 placed, 4 returned and 2 return_pending orders." src="../../images/stage10/notebooks/notebook_flow.png" loading="lazy" /></p>
+<p><img alt="The graded step puts explore_orders.ipynb into COURSE_WS under notebooks/ with ADD LIVE VERSION, PUT and COMMIT; running it is optional, needs a notebook service on the container runtime that may not start on a trial, and charts 67 completed, 13 shipped, 13 placed, 4 returned and 2 return_pending orders." src="../../images/stage10/notebooks/notebook_flow.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>No live version.</strong> A <code>PUT</code> into a workspace without <code>ADD LIVE VERSION</code> fails.</li>

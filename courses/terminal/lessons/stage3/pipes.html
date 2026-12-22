@@ -25,10 +25,10 @@
 26
 </code></pre>
 <p><code>grep</code> finds the lines that say WARN. Instead of printing them, the pipe hands them to <code>wc -l</code>, which counts them.</p>
-<p><img alt="Three boxes joined by pipe bars. The first box is orders.csv, the second is its country column from cut, the third is only the first three lines from head. The output of one becomes the input of the next." src="../../images/stage3/pipes/01_pipe_flow.png" loading="lazy" /></p>
+<p><img alt="Three boxes joined by pipe bars. The first box is orders.csv, the second is its country column from cut, the third is only the first three lines from head. The output of one becomes the input of the next." src="../../images/stage3/pipes/01_pipe_flow.png" loading="lazy"></p>
 <p><strong>Where is the <code>|</code> key?</strong> On most keyboards it is <strong>Shift + backslash</strong> (<code>\</code>). On a Mac keyboard it is above the Return key. On some layouts you need <strong>Alt Gr</strong> or <strong>Option</strong>.</p>
 <h2>Four helper commands</h2>
-<p>Our example file is <code>orders.csv</code>. <strong>CSV</strong> means &ldquo;comma separated values&rdquo;: a text file where each line is a row and commas split the columns.</p>
+<p>Our example file is <code>orders.csv</code>. <strong>CSV</strong> means “comma separated values”: a text file where each line is a row and commas split the columns.</p>
 <pre><code>order_id,customer,country,product,amount
 1001,cust_11,Canada,webcam,70
 1002,cust_07,Canada,monitor,138
@@ -63,7 +63,7 @@
 <pre><code class="language-bash">$ wc -l orders.csv
      161 orders.csv
 </code></pre>
-<p>That includes the header line, so there are 160 orders. To skip the first line use <code>tail -n +2</code> (&ldquo;start from line 2&rdquo;). It works on both Mac and WSL:</p>
+<p>That includes the header line, so there are 160 orders. To skip the first line use <code>tail -n +2</code> (“start from line 2”). It works on both Mac and WSL:</p>
 <pre><code class="language-bash">$ tail -n +2 orders.csv | wc -l
 160
 </code></pre>
@@ -73,7 +73,7 @@ country
 Canada
 Canada
 </code></pre>
-<p><img alt="A table of orders.csv with the country column highlighted. cut -d, -f3 prints only that column: country, Canada, Canada, Vietnam, Japan, Vietnam." src="../../images/stage3/pipes/02_cut_column.png" loading="lazy" /></p>
+<p><img alt="A table of orders.csv with the country column highlighted. cut -d, -f3 prints only that column: country, Canada, Canada, Vietnam, Japan, Vietnam." src="../../images/stage3/pipes/02_cut_column.png" loading="lazy"></p>
 <h2><code>sort</code> before <code>uniq</code>: the golden rule</h2>
 <p><code>uniq</code> only removes duplicates that sit <strong>next to each other</strong>. So you nearly always sort first:</p>
 <pre><code class="language-bash">$ cut -d, -f3 orders.csv | sort | uniq
@@ -84,15 +84,15 @@ Canada
   15 Germany
   12 Japan
 </code></pre>
-<p><img alt="Left: uniq alone on an unsorted list of countries leaves duplicates. Right: sorting first puts equal names together, so uniq -c gives 3 Canada, 2 Japan, 3 Vietnam." src="../../images/stage3/pipes/03_sort_uniq.png" loading="lazy" /></p>
+<p><img alt="Left: uniq alone on an unsorted list of countries leaves duplicates. Right: sorting first puts equal names together, so uniq -c gives 3 Canada, 2 Japan, 3 Vietnam." src="../../images/stage3/pipes/03_sort_uniq.png" loading="lazy"></p>
 <h2>Rank the results</h2>
 <p>To see the biggest count first, sort again with <code>-rn</code> (<strong>r</strong>everse, <strong>n</strong>umeric) and take the first line with <code>head</code>:</p>
 <pre><code class="language-bash">$ cut -d, -f3 orders.csv | tail -n +2 | sort | uniq -c | sort -rn | head -1
 </code></pre>
 <p>Read it left to right, one step at a time: pick the country column, drop the header, sort, count the groups, put the biggest first, keep one line.</p>
-<p><img alt="Six boxes for the six steps of a pipeline on the product column, each with a sample of its output. The last one prints 39 webcam, the most ordered product." src="../../images/stage3/pipes/04_full_pipeline.png" loading="lazy" /></p>
+<p><img alt="Six boxes for the six steps of a pipeline on the product column, each with a sample of its output. The last one prints 39 webcam, the most ordered product." src="../../images/stage3/pipes/04_full_pipeline.png" loading="lazy"></p>
 <p><strong>Tip:</strong> build pipes one piece at a time. Run the first command, look at the output, then add <code>| next</code> and run again.</p>
-<p><img alt="A stick figure beside three numbered commands. Each step adds one pipe and shows its output: first the country names, then sorted, then counted with uniq -c." src="../../images/stage3/pipes/05_build_up.png" loading="lazy" /></p>
+<p><img alt="A stick figure beside three numbered commands. Each step adds one pipe and shows its output: first the country names, then sorted, then counted with uniq -c." src="../../images/stage3/pipes/05_build_up.png" loading="lazy"></p>
 <h2>Save the result</h2>
 <p>You can combine pipes with <code>&gt;</code>:</p>
 <pre><code class="language-bash">$ tail -n +2 orders.csv | wc -l &gt; total.txt

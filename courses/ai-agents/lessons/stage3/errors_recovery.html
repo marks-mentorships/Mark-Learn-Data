@@ -25,34 +25,34 @@
 <h2>An error is a result</h2>
 <p>When a tool fails, send a <code>tool_result</code> anyway, with <code>is_error</code> set (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is_error">handling errors with is_error</a>):</p>
 <pre><code class="language-python">{
-    &quot;type&quot;: &quot;tool_result&quot;,
-    &quot;tool_use_id&quot;: &quot;toolu_01A&quot;,
-    &quot;content&quot;: &quot;ProgrammingError: 002003 (42S02): SQL compilation error:\nObject 'LEARN_SNOWFLAKE.RAW.RAW_ORDER' does not exist or not authorized.&quot;,
-    &quot;is_error&quot;: True,
+    "type": "tool_result",
+    "tool_use_id": "toolu_01A",
+    "content": "ProgrammingError: 002003 (42S02): SQL compilation error:\nObject 'LEARN_SNOWFLAKE.RAW.RAW_ORDER' does not exist or not authorized.",
+    "is_error": True,
 }
 </code></pre>
 <p>Three things make this work:</p>
 <ul>
 <li><strong>Same shape as a success.</strong> The API still needs one <code>tool_result</code> per <code>tool_use</code>. An error result fills that slot, so the next call does not fail.</li>
-<li><strong>The type and the message.</strong> <code>f"{type(e).__name__}: {e}"</code> gives Claude <code>ProgrammingError</code> and the Snowflake text. The docs ask for instructive messages: say what went wrong, not just &ldquo;failed&rdquo;.</li>
+<li><strong>The type and the message.</strong> <code>f"{type(e).__name__}: {e}"</code> gives Claude <code>ProgrammingError</code> and the Snowflake text. The docs ask for instructive messages: say what went wrong, not just “failed”.</li>
 <li><strong><code>is_error: True</code>.</strong> Claude knows the content is an error, not data.</li>
 </ul>
 <h2>One function for every tool</h2>
 <p>Put the dispatch and the error handling in one place:</p>
 <pre><code class="language-python">def run_tool(conn, name, tool_input, tool_use_id):
     try:
-        if name == &quot;run_sql&quot;:
-            content = json.dumps(run_sql(conn, tool_input[&quot;sql&quot;]))
-        elif name == &quot;describe_table&quot;:
-            content = json.dumps(describe_table(conn, tool_input[&quot;table&quot;]))
+        if name == "run_sql":
+            content = json.dumps(run_sql(conn, tool_input["sql"]))
+        elif name == "describe_table":
+            content = json.dumps(describe_table(conn, tool_input["table"]))
         else:
-            available = &quot;, &quot;.join(tool[&quot;name&quot;] for tool in TOOLS)
-            return {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: tool_use_id,
-                    &quot;content&quot;: f&quot;Unknown tool {name!r}. Available tools: {available}.&quot;, &quot;is_error&quot;: True}
+            available = ", ".join(tool["name"] for tool in TOOLS)
+            return {"type": "tool_result", "tool_use_id": tool_use_id,
+                    "content": f"Unknown tool {name!r}. Available tools: {available}.", "is_error": True}
     except Exception as e:
-        return {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: tool_use_id,
-                &quot;content&quot;: f&quot;{type(e).__name__}: {e}&quot;, &quot;is_error&quot;: True}
-    return {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: tool_use_id, &quot;content&quot;: content}
+        return {"type": "tool_result", "tool_use_id": tool_use_id,
+                "content": f"{type(e).__name__}: {e}", "is_error": True}
+    return {"type": "tool_result", "tool_use_id": tool_use_id, "content": content}
 </code></pre>
 <ul>
 <li><code>tool_input["sql"]</code> is inside the <code>try</code>. If Claude sends <code>{"query": ...}</code> instead, the <code>KeyError: 'sql'</code> goes back as an error result too.</li>
@@ -65,7 +65,7 @@
 <blockquote>
 <p>A tool result marked as an error says what went wrong. Read it and try another approach: if a table does not exist, list the tables with SHOW TABLES IN SCHEMA LEARN_SNOWFLAKE.RAW, or check a name with describe_table.</p>
 </blockquote>
-<p><code>run_sql</code>&rsquo;s description now allows <code>SHOW</code> too, so Claude has a way to look around. With both in place, the live question &ldquo;How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDER?&rdquo; often goes like this:</p>
+<p><code>run_sql</code>’s description now allows <code>SHOW</code> too, so Claude has a way to look around. With both in place, the live question “How many rows are in LEARN_SNOWFLAKE.RAW.RAW_ORDER?” often goes like this:</p>
 <table>
 <thead>
 <tr>
@@ -92,12 +92,12 @@
 </tr>
 <tr>
 <td>4</td>
-<td>&ldquo;RAW_ORDER does not exist; RAW_ORDERS has 99 rows.&rdquo;</td>
+<td>“RAW_ORDER does not exist; RAW_ORDERS has 99 rows.”</td>
 <td>(<code>end_turn</code>)</td>
 </tr>
 </tbody>
 </table>
-<p><img alt="In turn 1 Claude queries RAW_ORDER and gets back a tool_result with is_error true, reads the error, lists the tables with SHOW TABLES in turn 2, counts RAW_ORDERS in turn 3 and gets 99, and answers in turn 4 with stop_reason end_turn." src="../../images/stage3/errors_recovery/retry_turns.png" loading="lazy" /></p>
+<p><img alt="In turn 1 Claude queries RAW_ORDER and gets back a tool_result with is_error true, reads the error, lists the tables with SHOW TABLES in turn 2, counts RAW_ORDERS in turn 3 and gets 99, and answers in turn 4 with stop_reason end_turn." src="../../images/stage3/errors_recovery/retry_turns.png" loading="lazy"></p>
 <p>Claude may also guess <code>RAW_ORDERS</code> straight away after the error and finish in three turns. Either way the loop ends on <code>end_turn</code> with 99 in the answer.</p>
 <h2>Retries cost turns</h2>
 <p>Claude may call a failing tool again with a new <code>tool_use</code> block, and again. The docs say to limit how many retries your loop allows. You already do: <code>max_turns</code> caps every call, retries included. If a run ends with <code>stop: "max_turns"</code> after a string of errors, the answer is not finished and the caller should know.</p>
@@ -111,7 +111,7 @@
 <li><strong>Hiding the error from yourself.</strong> The error goes to Claude, and it stays in <code>messages</code>. When a run goes wrong, print the conversation and read the error results.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="run_tool turns three tool_use blocks into tool_result blocks: a working run_sql call returns the rows as JSON, a wrong input key returns KeyError 'sql' with is_error true, and the unknown tool list_tables returns a message listing run_sql and describe_table with is_error true." src="../../images/stage3/tool_errors/run_tool_paths.png" loading="lazy" /></p>
+<p><img alt="run_tool turns three tool_use blocks into tool_result blocks: a working run_sql call returns the rows as JSON, a wrong input key returns KeyError 'sql' with is_error true, and the unknown tool list_tables returns a message listing run_sql and describe_table with is_error true." src="../../images/stage3/tool_errors/run_tool_paths.png" loading="lazy"></p>
 <ol>
 <li>Open <code>exercises/stage3/tool_errors.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code> and <code>describe_table</code> are ready-made.</li>
 <li>Write <code>run_tool</code>, then <code>run_agent</code> using it. Press <code>v</code>.</li>

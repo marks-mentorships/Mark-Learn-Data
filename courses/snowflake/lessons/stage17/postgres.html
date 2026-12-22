@@ -24,8 +24,8 @@
 <p><strong>Snowflake Postgres</strong> lets you create and run Postgres instances from Snowflake. The docs say each instance runs a Postgres server on a dedicated, Snowflake-managed virtual machine, and you connect with any standard Postgres client. The docs position it as a transactional database for operational applications with high-concurrency reads and writes and low latency. Pooling is built in with PgBouncer. Existing Postgres tools, ORMs and SQL clients should work without code changes. Major versions 16, 17 and 18 are available, on AWS and Microsoft Azure in many regions (not Google Cloud).</p>
 <p>In Snowsight the page is <strong>Manage &gt; Postgres</strong>.</p>
 <h2>What you gain</h2>
-<p>Your application&rsquo;s database and your analytics sit in one platform: one account, one set of roles and one bill. The Postgres tables stay Postgres tables. They are not Snowflake tables, so you still load their data into Snowflake to analyze it with the tools from the earlier stages.</p>
-<p><img alt="an application that reads and writes single rows all day uses a Snowflake Postgres instance, analytics over many rows uses a Snowflake table and a warehouse, the Postgres data must be loaded into Snowflake to analyze it, and an instance bills per hour even when idle, so the course has no exercise for it." src="../../images/stage17/postgres/oltp_vs_analytics.png" loading="lazy" /></p>
+<p>Your application’s database and your analytics sit in one platform: one account, one set of roles and one bill. The Postgres tables stay Postgres tables. They are not Snowflake tables, so you still load their data into Snowflake to analyze it with the tools from the earlier stages.</p>
+<p><img alt="an application that reads and writes single rows all day uses a Snowflake Postgres instance, analytics over many rows uses a Snowflake table and a warehouse, the Postgres data must be loaded into Snowflake to analyze it, and an instance bills per hour even when idle, so the course has no exercise for it." src="../../images/stage17/postgres/oltp_vs_analytics.png" loading="lazy"></p>
 <h2>What it costs</h2>
 <p>An instance is billed per instance, in credits per hour of compute plus allocated storage, not per query. That is the reason this stage has no Postgres exercise. A trial account has a fixed credit balance, and an always-on instance spends it while you read.</p>
 <table>
@@ -61,7 +61,7 @@
 </code></pre>
 <ul>
 <li>A role needs the account privilege <code>CREATE POSTGRES INSTANCE</code>. By default only <code>ACCOUNTADMIN</code> has it.</li>
-<li>The statement returns credentials for the instance&rsquo;s access roles. They cannot be fetched again, so you save them when you get them.</li>
+<li>The statement returns credentials for the instance’s access roles. They cannot be fetched again, so you save them when you get them.</li>
 <li>A new instance accepts no connections until you attach a network policy with <code>ALTER POSTGRES INSTANCE</code>.</li>
 <li>Then you connect with <code>psql</code> or any Postgres client, as you would to any Postgres server.</li>
 </ul>

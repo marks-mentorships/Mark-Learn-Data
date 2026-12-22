@@ -39,13 +39,13 @@ nothing to commit, working tree clean
 <li><code>-c</code> creates the branch.</li>
 <li>The new label sits on the same commit as <code>main</code> for now.</li>
 </ul>
-<p><img alt="Before: HEAD -&gt; main on commit 14f373a. After git switch -c add-footer: main stays on 14f373a and a second label HEAD -&gt; add-footer sits on the same commit." src="../../images/stage4/branch_switch/01_switch_c.png" loading="lazy" /></p>
+<p><img alt="Before: HEAD -&gt; main on commit 14f373a. After git switch -c add-footer: main stays on 14f373a and a second label HEAD -&gt; add-footer sits on the same commit." src="../../images/stage4/branch_switch/01_switch_c.png" loading="lazy"></p>
 <p>Two commands do the same in two steps: <code>git branch add-footer</code> makes the label, <code>git switch add-footer</code> moves onto it. The one-liner is shorter.</p>
 <h2>Commit on the branch</h2>
 <p>Make a file, add it, commit it, as you did in Stage 1:</p>
 <pre><code class="language-bash">printf '&lt;footer&gt;Open 7 to 5&lt;/footer&gt;\n' &gt; footer.html
 git add footer.html
-git commit -m &quot;Add footer&quot;
+git commit -m "Add footer"
 </code></pre>
 <pre><code>[add-footer 71d2ea4] Add footer
  1 file changed, 1 insertion(+)
@@ -69,8 +69,8 @@ ls
 <p>To hop back to the branch you were on before, use a dash:</p>
 <pre><code class="language-bash">git switch -
 </code></pre>
-<p><img alt="Two boxes, HEAD -&gt; main and HEAD -&gt; add-footer. One arrow labelled git switch add-footer goes right, another labelled git switch - goes back left." src="../../images/stage4/branch_switch/02_switch_dash.png" loading="lazy" /></p>
-<p><code>-</code> means &ldquo;the branch I was on before&rdquo;. Run it twice and you are back where you started.</p>
+<p><img alt="Two boxes, HEAD -&gt; main and HEAD -&gt; add-footer. One arrow labelled git switch add-footer goes right, another labelled git switch - goes back left." src="../../images/stage4/branch_switch/02_switch_dash.png" loading="lazy"></p>
+<p><code>-</code> means “the branch I was on before”. Run it twice and you are back where you started.</p>
 <h2>Switching with unsaved edits</h2>
 <p>Say you edit a file and do not commit. Then you switch.</p>
 <ul>
@@ -83,7 +83,7 @@ Please commit your changes or stash them before you switch branches.
 Aborting
 </code></pre>
 <p>Fix it by committing your edit first, then switch.</p>
-<p><img alt="Two cards. Left: style.css is the same on both branches, so an uncommitted edit travels with you. Right: about.html differs between branches, so git switch is refused until you commit." src="../../images/stage4/branch_switch/03_dirty_switch.png" loading="lazy" /></p>
+<p><img alt="Two cards. Left: style.css is the same on both branches, so an uncommitted edit travels with you. Right: about.html differs between branches, so git switch is refused until you commit." src="../../images/stage4/branch_switch/03_dirty_switch.png" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Committing on <code>main</code> by accident.</strong> Check <code>git status</code> before you commit. The first line names the branch.</li>
