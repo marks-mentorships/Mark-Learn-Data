@@ -16,6 +16,5 @@ lines(['in chapter 1: one source, called raw','now source homestay_app: raw_user
 const gy=1890,s=0.55,head=gy-790*s;
 person(280,gy,{s,pose:'rest',mood:'happy',look:1});
 cLabel('an',280-70*s,gy-380*s,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('cents become dollars once, here. nobody has to remember it again.',900,1500,{to:[320,head],size:46,maxW:620});
 signature();

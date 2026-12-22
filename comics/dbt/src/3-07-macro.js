@@ -14,7 +14,6 @@ text('round( 1.0 * amount / 100, 2 ) as amount',750,1130,46);
 text('this is jinja. {{ }} prints something, {% %} does something.',750,1240,40,'middle',GREY);
 const gy=1890,s=0.55,head=gy-790*s;
 person(320,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('if the rounding rule changes, i fix one file.',900,1470,{to:[345,head],size:50,maxW:540});
 cLabel('an',320+70*s,gy-280*s);
 signature();

@@ -11,7 +11,6 @@ rect(90,340,1320,900);
   curve([[1300,y-20],[1318,y],[1355,y-50]],{strokeWidth:5});});
 const gy=1880,s=0.6,head=gy-790*s;
 person(380,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('it works on six rows. now for the real log.',920,1480,{to:[470,head+30],size:48,maxW:480});
 cLabel('an',330,gy-220,{side:'left'});
 signature();

@@ -28,7 +28,6 @@ person(1160,gy,{s,pose:'rest',mood:'happy',look:-1});
 const hx=1160+44*s,hy=gy-318*s;
 rect(hx-4,hy-28,48,54,{fill:'#fff',fillStyle:'solid',strokeWidth:2.4});curve([[hx+44,hy-18],[hx+66,hy-6],[hx+44,hy+12]],{strokeWidth:2.4});
 curve([[hx+10,hy-42],[hx+18,hy-58],[hx+10,hy-74]],{strokeWidth:2});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('the number is new, and it\u2019s right.',420,1240,{to:[210,head],size:46,maxW:440});
 cBubble('and i was asleep when it ran.',1040,1240,{to:[1155,head],size:46,maxW:440});
 text('linh',200,gy+65,48);text('tuan',680,gy+65,48);text('an',1160,gy+65,48);

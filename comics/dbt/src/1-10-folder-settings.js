@@ -13,7 +13,6 @@ lines(['$ dbt run','1 of 2 OK created sql view model main.stg__users','2 of 2 OK
 arrow([[345,a+308],[760,a+300],[1100,790],[1180,990],[1048,b+174]],{stroke:BLUE,strokeWidth:3.6});
 const gy=1890,s=0.55,head=gy-790*s;
 person(1200,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('stg__users first, then dim_users. i didn\u2019t say the order anywhere.',600,1400,{to:[1185,head],size:46,maxW:540});
 cLabel('an',1200+70*s,gy-380*s);
 signature();

@@ -17,7 +17,6 @@ text('the tool finds, orders and runs an\u2019s sql',750,1110,40,'middle',GREY);
 const gy=1890,s=0.48,head=gy-790*s;
 person(250,gy,{s,pose:'rest',mood:'happy',look:1});
 person(1250,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('i bring the raw data in. dbt never does that part.',390,1290,{to:[255,head],size:44,maxW:500});
 cBubble('and i turn it into tables people can use. in sql.',1110,1290,{to:[1245,head],size:44,maxW:500});
 cLabel('tuan',250-70*s,gy-380*s,{side:'left'});

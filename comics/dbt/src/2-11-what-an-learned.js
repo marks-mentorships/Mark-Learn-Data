@@ -13,6 +13,5 @@ const gy=1880,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'think',mood:'happy',look:1});
 person(1150,gy,{s,pose:'wave',mood:'happy',look:-1});
 cLabel('linh',330-70*s,gy-380*s,{side:'left'}); cLabel('an',1150+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('i trust the number now. can it be faster?',620,1250,{to:[350,head],size:48,maxW:480});
 signature();

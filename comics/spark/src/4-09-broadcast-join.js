@@ -22,6 +22,5 @@ const gy=1900,s=0.5,head=gy-790*s;
 person(260,gy,{s,pose:'think',look:1}); person(1230,gy,{s,mood:'happy',look:-1});
 cLabel('tuan',310,gy-160); cLabel('an',1180,gy-160,{side:'left'});
 cBubble('no shuffle at all?',310,1345,{to:[265,head],size:44,maxW:260});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('none for this join. move the small table, not the big one.',830,1455,{to:[1205,head-2],size:44,maxW:500});
 signature();

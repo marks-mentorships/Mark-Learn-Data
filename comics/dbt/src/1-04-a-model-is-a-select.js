@@ -16,7 +16,6 @@ arrow([[975,575],[1140,600],[1215,815]],{stroke:BLUE,strokeWidth:3.6});
 lines(['dbt holds no data.','the warehouse does the work.'],1440,1240,40,52,'end',GREY);
 const gy=1890,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'think',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('so i write the question, and never write create table again?',870,1540,{to:[370,head],size:46,maxW:620});
 cLabel('an',330-70*s,gy-380*s,{side:'left'});
 signature();

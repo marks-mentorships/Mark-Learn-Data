@@ -14,7 +14,6 @@ text('without the fact: 87100',370,1200,44);xx(700,1185);
 text('with the fact: 871',1085,1200,44);tk(1350,1185);
 const gy=1890,s=0.52;
 person(150,gy,{s,mood:'happy',look:1});person(1280,gy,{s,mood:'neutral',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('87,100 dollars? we are rich!',600,1420,{to:[220,1530],size:46,maxW:420});
 cBubble('cents, linh. it is 871.',810,1750,{to:[1220,1610],size:46,maxW:340});
 cLabel('linh',200,gy-170);cLabel('an',1322,gy-170);

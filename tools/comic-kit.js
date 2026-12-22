@@ -18,13 +18,15 @@ const cCaption=(s,y=170,o={})=>{const size=o.size||64,lh=size*1.3,ls=cWrap(s,o.m
 // with a tail to `to`: point it just above the speaker's hair, [x, groundY-790*s]. think:true draws a trail of small circles instead.
 // Draw bubbles after the people, so they sit on top. Returns {w,h} of the oval.
 const cBubble=(s,cx,cy,o={})=>{const size=o.size||52,lh=size*1.25,ls=cWrap(s,o.maxW||560,size);
-  const tw=Math.max(...ls.map(l=>cWidth(l,size))),th=ls.length*lh,w=tw*1.22+110,h=th*1.2+100,rx=w/2,ry=h/2;
-  ell(cx,cy,w,h,{fill:'#fff',fillStyle:'solid',strokeWidth:3});
+  const tw=Math.max(...ls.map(l=>cWidth(l,size))),th=ls.length*lh,w=tw*1.22+110,h=th*1.2+100;let rx=w/2,ry=h/2;
+  const oval=ell(cx,cy,w,h,{fill:'#fff',fillStyle:'solid',strokeWidth:3});
   if(o.to){const [tx,ty]=o.to,a=Math.atan2((ty-cy)/ry,(tx-cx)/rx),d=0.2,at=(t,k)=>[cx+Math.cos(t)*rx*k,cy+Math.sin(t)*ry*k];
     if(o.think){const [ex,ey]=at(a,1);[[0.22,34],[0.5,24],[0.78,15]].forEach(([f,r])=>ell(ex+(tx-ex)*f,ey+(ty-ey)*f,r,r*0.85,{strokeWidth:2.4}));}
-    else{const p1=at(a-d,1),p2=at(a+d,1);
-      // white wedge hides the oval's outline where the tail joins it, then the two tail edges are inked
-      add(rc.polygon([at(a-d,0.85),at(a+d,0.85),p2,[tx,ty],p1],{stroke:'none',fill:'#fff',fillStyle:'solid',roughness:0}));
+    else{// rough.js draws the oval up to 8% off w,h, so join the tail to the outline it really drew
+      const b=oval.lastChild.getBBox();rx=b.width/2;ry=b.height/2;
+      const p1=at(a-d,1),p2=at(a+d,1),c=d-0.015;
+      // white wedge hides the oval's outline where the tail joins it (a hair narrower, so the ink overlaps), then the two tail edges are inked
+      add(rc.polygon([at(a-c,0.85),at(a+c,0.85),at(a+c,1),[tx,ty],at(a-c,1)],{stroke:'none',fill:'#fff',fillStyle:'solid',roughness:0}));
       curve([p1,[(p1[0]*0.45+tx*0.55),(p1[1]*0.45+ty*0.55)-6],[tx,ty]],{strokeWidth:3,roughness:1});
       curve([p2,[(p2[0]*0.45+tx*0.55),(p2[1]*0.45+ty*0.55)+6],[tx,ty]],{strokeWidth:3,roughness:1});}}
   const y0=cy-th/2+size*0.82;ls.forEach((l,i)=>text(l,cx,y0+i*lh,size));return {w,h};};

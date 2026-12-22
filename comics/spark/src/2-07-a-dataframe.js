@@ -16,7 +16,6 @@ arrow([[1235,873],[1192,873],[1150,873]],{strokeWidth:2.8});
 text('underneath, spark still runs RDDs',W/2,1210,42,'middle',GREY);
 const gy=1880,s=0.62,head=gy-790*s;
 person(380,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('these look like our bookings. finally, columns!',940,1420,{to:[470,head+30],size:48,maxW:500});
 cLabel('an',330,gy-220,{side:'left'});
 signature();

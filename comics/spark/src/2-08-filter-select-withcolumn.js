@@ -14,7 +14,6 @@ rect(x,y,tw,rh*3); line(x,y+rh,x+tw,y+rh,{strokeWidth:2.4});
 [['id','user_id','source'],['44','5','app'],['45','7','app']].forEach((r,i)=>{let c=x;r.forEach((v,j)=>{text(v,c+cw[j]/2,y+i*rh+55,46);c+=cw[j];});});
 const gy=1880,s=0.65,head=gy-790*s;
 person(400,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('still lazy. only show() makes it run.',940,1360,{to:[480,head+20],size:50,maxW:480});
 cLabel('an',350,gy-240,{side:'left'});
 signature();

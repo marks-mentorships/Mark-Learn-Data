@@ -16,7 +16,6 @@ text('this map is called the DAG. arrows never loop back.',750,1065,40,'middle',
 const gy=1890,s=0.48,head=gy-790*s;
 person(250,gy,{s,pose:'think',mood:'happy',look:1});
 person(1250,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('so dbt reads my files and finds the order?',390,1270,{to:[280,head],size:46,maxW:420});
 cBubble('yes. no more order in your head.',1100,1270,{to:[1240,head],size:46,maxW:400});
 cLabel('an',250-70*s,gy-380*s,{side:'left'});

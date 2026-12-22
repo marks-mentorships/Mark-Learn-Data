@@ -20,7 +20,6 @@ text("check_cols=['status']: add a row when status changes",750,1055,40,'middle'
 const gy=1890,s=0.55,head=gy-790*s;
 person(290,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1190,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('was khoa\u2019s booking completed on the 8th?',420,1270,{to:[295,head],size:46,maxW:440});
 cBubble('no, still paid then. completed came on the 9th.',1070,1270,{to:[1185,head],size:46,maxW:440});
 cLabel('linh',290-70*s,gy-380*s,{side:'left'});

@@ -19,7 +19,6 @@ arrow([[1110,575],[1135,700],[1190,815]]);arrow([[1355,575],[1335,700],[1290,815
 text('fewer only.',1125,1210,44);text('pieces are merged.',1125,1275,44);
 const gy=1900,s=0.58,head=gy-790*s;
 person(1150,gy,{s,look:-1,mood:'happy'});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('going down? coalesce. moving rows costs time.',570,1500,{to:[1105,head],size:46,maxW:600});
 cLabel('an',1195,gy-220);
 signature();

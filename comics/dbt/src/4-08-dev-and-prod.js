@@ -17,7 +17,6 @@ lines(['a scheduler starts','the prod build','each night.','dbt has no clock','o
 const gy=1835,s=0.45,head=gy-790*s;
 person(140,gy,{s,pose:'rest',mood:'happy',look:1});
 person(1360,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('if i forget the flag, i only touch dev. that\u2019s the default.',800,1445,{to:[1330,head+30],size:42,maxW:580});
 cBubble('good. i\u2019ll schedule the prod one for 2 am.',700,1745,{to:[180,head+30],size:42,maxW:700});
 text('tuan',140,gy+60,48);text('an',1360,gy+60,48);

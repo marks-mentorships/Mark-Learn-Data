@@ -10,6 +10,5 @@ highlight(215,576,905,64);
   const y=470+i*150;curve([[150,y-18],[170,y],[210,y-50]],{strokeWidth:4});text(t,240,y,48,'start');});
 const gy=1880,s=0.62,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});cLabel('an',280,gy-200,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('it runs on the big log. now, can it run faster?',820,1280,{to:[345,head-6],size:48,maxW:710});
 signature();

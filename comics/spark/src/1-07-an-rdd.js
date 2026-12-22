@@ -16,7 +16,6 @@ curve([[350,1140],[352,1090],[380,1070],[408,1090],[410,1140]]);
 text('never changes: each step makes a new one',480,1190,44,'start');
 const gy=1880,s=0.6,head=gy-790*s;
 person(300,gy,{s,mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('six rows today. 480 million tomorrow. same idea.',900,1420,{to:[340,head],size:48,maxW:620});
 cLabel('an',255,gy-230,{side:'left'});
 signature();

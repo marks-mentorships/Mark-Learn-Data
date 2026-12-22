@@ -19,7 +19,6 @@ text('4000: cents by mistake',1200,ny+130,42);
 const gy=1890,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1170,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('4000? someone forgot to divide by 100.',385,1215,{to:[325,head],size:46,maxW:520});
 cBubble('the package already has this test. i only set the limits.',1110,1218,{to:[1170,head],size:46,maxW:540});
 cLabel('tuan',330-70*s,gy-380*s,{side:'left'});cLabel('an',1170+80*s,gy-380*s);

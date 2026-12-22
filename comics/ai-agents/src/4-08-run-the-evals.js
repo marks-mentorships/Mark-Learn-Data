@@ -13,7 +13,6 @@ rect(100,930,1300,400);text('why did it fail?',750,1000,48);
 lines(['the agent is wrong: fix the prompt or the tools','the case is wrong: fix the case','the grader is too strict: fix the grader','error: the run broke, not the agent'],150,1080,42,68);
 const gy=1890,s=0.5;
 person(150,gy,{s,mood:'neutral',look:1});person(1280,gy,{s,mood:'unsure',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('just delete that case.\nthen it is 100%.',610,1490,{to:[215,1555],size:44,maxW:600});
 cBubble('then the score tells us\nnothing. i run it again.',790,1780,{to:[1225,1630],size:44,maxW:600});
 cLabel('tuan',200,gy-170);cLabel('an',1322,gy-170);

@@ -16,6 +16,5 @@ text('only 2 columns are read',540,1205,40);
 lines(['the filter goes','to the reader'],900,440,40,50,'start',GREY);
 const gy=1890,s=0.56,head=gy-790*s;
 person(350,gy,{s,mood:'happy',look:1});cLabel('an',300,gy-200,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('the cheapest data is the data you never read.',800,1352,{to:[370,head-6],size:48,maxW:640});
 signature();

@@ -16,7 +16,6 @@ const gy=1900,s=0.42,head=gy-790*s;
 person(300,gy,{s,pose:'rest',mood:'neutral',look:1});
 person(1180,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('tuan',300-70*s,gy-380*s,{side:'left'}); cLabel('an',1180+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('five bookings in the app. how many rows here?',370,1340,{to:[300,head],size:44,maxW:450});
 cBubble('five. i check that first, every time.',1100,1340,{to:[1175,head],size:44,maxW:420});
 signature();

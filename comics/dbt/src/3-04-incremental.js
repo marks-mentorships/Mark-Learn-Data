@@ -21,7 +21,6 @@ text('{{ this }} = this table',1110,1080,40,'middle',GREY);
 const gy=1890,s=0.5,head=gy-790*s;
 person(760,gy,{s,pose:'rest',mood:'unsure',look:1});
 person(1270,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('so the warehouse doesn\u2019t start from zero each night?',360,1560,{to:[715,head+20],size:44,maxW:420});
 cBubble('no. it asks: what is newer than my last row?',1110,1270,{to:[1265,head],size:44,maxW:400});
 cLabel('tuan',760+70*s,gy-300*s);

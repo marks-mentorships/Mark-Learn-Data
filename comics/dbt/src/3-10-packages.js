@@ -17,7 +17,6 @@ rect(330,1175,840,140,{strokeWidth:2.8});line(330,1245,1170,1245,{strokeWidth:2.
 text('one key made from two columns',750,1375,40,'middle',GREY);
 const gy=1890,s=0.5,head=gy-790*s;
 person(1180,gy,{s,pose:'wave',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('one line in a file, one command, and i can use their macros.',600,1600,{to:[1140,head+20],size:46,maxW:560});
 cLabel('an',1180+70*s,gy-300*s);
 signature();

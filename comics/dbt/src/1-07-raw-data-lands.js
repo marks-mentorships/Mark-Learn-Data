@@ -16,7 +16,6 @@ tx.slice(1,5).forEach(x=>line(x,ty,x,ty+rh*6,{strokeWidth:2}));
 const gy=1890,s=0.48,head=gy-790*s;
 person(250,gy,{s,pose:'rest',mood:'happy',look:1});
 person(1270,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('five bookings to practise on. i copy them as they are.',400,1290,{to:[255,head],size:42,maxW:500});
 cBubble('perfect. cleaning is my part.',1110,1290,{to:[1265,head],size:42,maxW:400});
 cLabel('tuan',250-70*s,gy-380*s,{side:'left'});

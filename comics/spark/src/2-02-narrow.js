@@ -15,7 +15,6 @@ highlight(466,1164,375,62); text('narrow: no rows move between pieces',W/2,1210,
 text('also narrow: map, coalesce',W/2,1285,42,'middle',GREY);
 const gy=1880,s=0.6,head=gy-790*s;
 person(400,gy,{s,mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('nobody has to wait for anybody.',920,1460,{to:[470,head+20],size:48,maxW:460});
 cLabel('an',350,gy-220,{side:'left'});
 signature();

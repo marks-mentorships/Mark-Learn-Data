@@ -18,6 +18,5 @@ text('4 rows in, 3 rows out',750,1140,44,'middle',GREY);
 const gy=1880,s=0.62,head=gy-790*s;
 person(1150,gy,{s,pose:'think',mood:'happy',look:-1});
 cLabel('an',1150+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('15 + 30 = 45. now each booking appears only once.',620,1340,{to:[1120,head],size:48,maxW:680});
 signature();

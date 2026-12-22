@@ -17,6 +17,5 @@ cLabel('an',330-70*s,gy-380*s,{side:'left'});
 const t=0.5;
 person(1100,gy,{s:t,pose:'rest',mood:'happy',look:-1});
 cLabel('tuan',1100+70*t,gy-380*t);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('nice. but what happens when your laptop is closed?',800,1310,{to:[1090,gy-790*t],size:44,maxW:600});
 signature();

@@ -19,7 +19,6 @@ rect(790,990,620,290);text('COUNT(DISTINCT O.ID)',1100,1060,46);text('37',1095,1
 text('67 completed orders, 55 card payments. only a join gives 37.',750,1345,38,'middle',GREY);
 const gy=1890,s=0.52;
 person(150,gy,{s,pose:'think',mood:'unsure',look:1});person(1280,gy,{s,mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('39 or 37?',520,1500,{to:[220,1540],size:48,maxW:300});
 cBubble('37. two orders paid with\ntwo card payments each.',770,1750,{to:[1220,1610],size:46,maxW:600});
 cLabel('bao',200,gy-170);cLabel('an',1322,gy-170);

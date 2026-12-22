@@ -18,7 +18,6 @@ text('$ dbt retry',140,1270,46,'start');
 text('reads run_results.json, runs what',500,1250,40,'start',GREY);text('failed or was skipped',500,1300,40,'start',GREY);
 const gy=1890,s=0.56,head=gy-790*s;
 person(1150,gy,{s,pose:'think',mood:'neutral',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('i never edit this folder. but i read it when i\u2019m stuck.',600,1520,{to:[1125,head+10],size:46,maxW:560});
 cLabel('an',1150+80*s,gy-380*s);
 signature();

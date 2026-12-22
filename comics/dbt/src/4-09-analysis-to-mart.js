@@ -21,7 +21,6 @@ text('$ dbt build --select tag:revenue',250,1345,42,'start');
 const gy=1840,s=0.45,head=gy-790*s;
 person(130,gy,{s,pose:'wave',mood:'happy',look:1});
 person(1370,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('khoa, 105. i\u2019ll send him a thank-you note.',650,1500,{to:[170,head+30],size:44,maxW:540});
 cBubble('it\u2019s a tested table now. you don\u2019t need to ask me.',800,1750,{to:[1335,head+30],size:44,maxW:660});
 text('bao',130,gy+60,48);text('an',1370,gy+60,48);

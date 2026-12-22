@@ -5,7 +5,6 @@
 const dot=(x,y,h,o={})=>{const c=o.grey?GREY:INK;ell(x,y,50,50,{stroke:c,strokeWidth:o.grey?1.8:3});text(h,x,y+68,38,'middle',c);};
 const link=(x1,y1,x2,y2,o={})=>{const d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;line(x1+ux*28,y1+uy*28,x2-ux*28,y2-uy*28,{stroke:o.grey?GREY:INK,strokeWidth:o.grey?1.8:3,roughness:1});};
 const tag=(n,x,y,cy)=>{const w=n.length*20+50;rect(x-w/2,y-35,w,70,{strokeWidth:2.6});text(n,x,y+13,38);line(x,y<cy?y+37:y-37,x,y<cy?cy-28:cy+78,{strokeWidth:2.4,roughness:1});};
-rc.getDefaultOptions().curveFitting=1;
 cCaption('while an worked, main moved. she moves her two commits on top of it.',140,{size:60,maxW:1250});
 text('before',80,340,48,'start',GREY);
 link(250,500,560,430);link(250,500,560,590);link(560,590,880,590);

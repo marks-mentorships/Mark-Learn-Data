@@ -10,7 +10,6 @@ highlight(230,425,715,76);
   curve([[145,y-18],[163,y],[198,y-45]],{strokeWidth:4});text((i+1)+'  '+t,250,y,50,'start');});
 const gy=1820,s=0.62,head=gy-790*s;
 person(600,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('now i can answer linh.',1030,1300,{to:[630,head],size:50,maxW:420});
 text('an',600,gy+100,56);
 signature();

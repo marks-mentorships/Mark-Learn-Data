@@ -22,7 +22,6 @@ text('one model can differ from its folder',750,1115,40,'middle',GREY);
 const gy=1890,s=0.47,head=gy-790*s;
 person(290,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1190,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('the bookings page takes so long to load.',390,1300,{to:[295,head],size:44,maxW:500});
 cBubble('it asks the same question every time. i\u2019ll save the answer.',1090,1300,{to:[1185,head],size:44,maxW:560});
 cLabel('hoa',290-70*s,gy-380*s,{side:'left'});

@@ -17,7 +17,6 @@ const gy=1890,s=0.5,head=gy-790*s;
 person(280,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1200,gy,{s,pose:'rest',mood:'neutral',look:-1});
 cLabel('bao',280-70*s,gy-380*s,{side:'left'}); cLabel('an',1200+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('one typo! does linh see a wrong number now?',390,1250,{to:[285,head],size:46,maxW:460});
 cBubble('no. dbt stopped before it touched her table.',1090,1250,{to:[1195,head],size:46,maxW:460});
 signature();

@@ -18,7 +18,6 @@ const gy=1900,s=0.4,head=gy-790*s;
 person(280,gy,{s,pose:'wave',mood:'happy',look:1});
 person(1200,gy,{s,pose:'think',mood:'neutral',look:-1});
 cLabel('an',280-70*s,gy-380*s,{side:'left'}); cLabel('tuan',1200+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('so finding nothing is good news?',1110,1300,{to:[1200,head],size:46,maxW:450});
 cBubble('exactly. any rule i can write in sql, i can test.',400,1385,{to:[285,head],size:41,maxW:600});
 signature();

@@ -14,7 +14,6 @@ lines(['$ dbt debug','Connection test: [OK connection ok]','All checks passed!']
 const gy=1890,s=0.48,head=gy-790*s;
 person(250,gy,{s,pose:'rest',mood:'neutral',look:1});
 person(1250,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('never put real passwords in git. here it\u2019s just a file path.',390,1280,{to:[255,head],size:42,maxW:500});
 cBubble('when something breaks, dbt debug comes first.',1110,1280,{to:[1245,head],size:42,maxW:460});
 cLabel('tuan',250-70*s,gy-380*s,{side:'left'});

@@ -20,7 +20,6 @@ frame(150,830,1200,440,'editor');
 lines(['{{ config(',"    materialized='incremental',","    unique_key='booking_id',","    incremental_strategy='merge'",') }}'],200,965,44,64);
 const gy=1890,s=0.55,head=gy-790*s;
 person(1180,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('same booking_id? update it. new booking_id? add it.',640,1480,{to:[1165,head],size:48,maxW:560});
 cLabel('an',1180+70*s,gy-380*s);
 signature();

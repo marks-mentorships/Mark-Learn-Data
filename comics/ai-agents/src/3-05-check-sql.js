@@ -17,6 +17,5 @@ card(920,['/* hi */ DELETE FROM t'],false,'first word DELETE is not allowed');
 card(1120,['SHOW STAGES ->> REMOVE @s'],false,'only one statement is allowed');
 const gy=1890,s=0.5,head=gy-790*s;
 person(260,gy,{s,mood:'neutral',look:1});cLabel('an',305,gy-190);
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('not sure? block it. a blocked query costs one turn.',890,1500,{to:[330,head+20],size:46,maxW:700});
 signature();

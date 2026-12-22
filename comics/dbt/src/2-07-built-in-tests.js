@@ -14,6 +14,5 @@ text('PASS unique_fct_bookings_booking_id',250,1305,42,'start');
 const gy=1890,s=0.55,head=gy-790*s;
 person(1150,gy,{s,pose:'think',mood:'happy',look:-1});
 cLabel('an',1150+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('two short lines, and booking 43 can never sneak in twice.',600,1540,{to:[1100,head+20],size:46,maxW:560});
 signature();

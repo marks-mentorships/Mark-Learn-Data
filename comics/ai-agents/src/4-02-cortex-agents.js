@@ -20,7 +20,6 @@ text('data and roles already in snowflake: cortex agent',W/2,1380,44);
 text('on a trial account it needs a credit card.',W/2,1440,38,'middle',GREY);
 const gy=1890,s=0.5;
 person(150,gy,{s,mood:'neutral',look:1});person(1280,gy,{s,mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('so why did you build one?',570,1585,{to:[215,1555],size:44,maxW:360});
 cBubble('now i know what this one does inside.',880,1830,{to:[1210,1640],size:44,maxW:480});
 cLabel('tuan',200,gy-170);cLabel('an',1322,gy-170);

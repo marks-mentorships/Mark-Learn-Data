@@ -14,7 +14,6 @@ rect(820,ty,580,rh*5,{strokeWidth:2.8});line(1090,ty,1090,ty+rh*5,{strokeWidth:2
 [['user_id','first_name'],['3','Lan'],['5','Mai'],['7','Duc'],['12','Khoa']].forEach((r,j)=>{text(r[0],955,ty+rh*j+46,40);text(r[1],1245,ty+rh*j+46,40);});
 const gy=1890,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('the file name became the view name. and it\u2019s green!',440,1240,{to:[345,head],size:46,maxW:480});
 cLabel('an',330+70*s,gy-380*s);
 signature();

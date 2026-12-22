@@ -23,7 +23,6 @@ const gy=1900,s=0.4,head=gy-790*s;
 person(270,gy,{s,pose:'think',mood:'neutral',look:1});
 person(1200,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('linh',270-70*s,gy-380*s,{side:'left'}); cLabel('an',1200+70*s,gy-380*s);
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('so this box is my bookings number?',370,1360,{to:[275,head],size:44,maxW:430});
 cBubble('yes. and you can see everything it comes from.',1085,1360,{to:[1195,head],size:44,maxW:450});
 signature();

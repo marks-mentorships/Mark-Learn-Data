@@ -19,7 +19,6 @@ arrow([[380,1035],[420,1085],[500,1125]]); arrow([[1120,1035],[1080,1085],[1000,
 rect(350,1140,800,110,{strokeWidth:3}); text('Hanoi 3, Da Nang 2, Hoi An 1',750,1210,46);
 const gy=1900,s=0.58,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('same answer, less traffic. on 480 million rows, that matters.',920,1475,{to:[420,head+40],size:46,maxW:520});
 cLabel('an',280,gy-200,{side:'left'});
 signature();

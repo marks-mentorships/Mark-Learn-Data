@@ -9,6 +9,5 @@ const who=[[200,'linh','founder'],[475,'tuan','engineer'],[750,'an','analyst'],[
 who.forEach(([x],i)=>person(x,gy,{s,pose:i===0?'wave':i===2?'think':'rest',mood:i===2?'unsure':'happy'}));
 highlight(715,gy+55,70,58);
 who.forEach(([x,n,r])=>{text(n,x,gy+100,56);text(r,x,gy+160,40,'middle',GREY);});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('my sql works. i just have too many files of it.',750,990,{to:[750,head],size:48,maxW:660});
 signature();

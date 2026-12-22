@@ -20,6 +20,5 @@ person(250,gy,{s,mood:'happy',look:1}); person(1230,gy,{s,pose:'think',mood:'uns
 cLabel('an',300,gy-160); cLabel('tuan',1180,gy-160,{side:'left'});
 cBubble('no sorting, only lookups.',330,1290,{to:[252,head],size:44,maxW:380});
 cBubble('and if that table doesn\u2019t fit?',1140,1290,{to:[1230,head],size:44,maxW:420});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('the job can fail. so i check the sizes first.',730,1570,{to:[300,1560],size:44,maxW:420});
 signature();

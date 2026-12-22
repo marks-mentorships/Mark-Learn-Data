@@ -18,6 +18,5 @@ rect(990,970,280,150); text('claude',1130,1063,56);
 const gy=1880,s=0.55,head=gy-790*s;
 person(750,gy,{s,pose:'rest',mood:'neutral'});
 cLabel('an',795,gy-170);
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('at most 50 rows back. every row costs tokens.',1120,1330,{to:[780,head],size:44,maxW:440});
 signature();

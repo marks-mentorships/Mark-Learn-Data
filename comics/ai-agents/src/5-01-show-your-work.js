@@ -13,7 +13,6 @@ text('37 completed orders were paid by credit card.',90,640,44,'start');
 text('next: the real bookings, with the same guards and a new test set.',750,1435,38,'middle',GREY);
 const gy=1890,s=0.5;
 person(150,gy,{s,mood:'happy',look:1});person(1280,gy,{s,mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('how do you know\nit is right?',545,1585,{to:[215,1555],size:46,maxW:500});
 cBubble('read its SQL. and it\npassed the test.',880,1825,{to:[1225,1630],size:46,maxW:500});
 cLabel('linh',200,gy-170);cLabel('an',1322,gy-170);

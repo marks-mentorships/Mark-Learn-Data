@@ -19,7 +19,6 @@ highlight(398,1308,212,62);rect(340,1290,800,150);
 text('AI gateway: who may send requests,',740,1352,40);text('and what it costs',740,1410,40);
 const gy=1900,s=0.55;
 person(1320,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('in: apps reach our data.\nout: our agents reach other tools.',640,1690,{to:[1255,1590],size:44,maxW:700});
 cLabel('an',1362,gy-180);
 signature();

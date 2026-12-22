@@ -14,7 +14,6 @@ text('yesterday\u2019s number',1090,945,48);
 const gy=1890,s=0.48,head=gy-790*s;
 person(250,gy,{s,pose:'rest',mood:'unsure',look:1});
 person(1250,gy,{s,pose:'think',mood:'unsure',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('this is the same number as yesterday. are you sure?',390,1220,{to:[260,head],size:46,maxW:430});
 cBubble('revenue ran too early. the order lives only in my head.',1090,1240,{to:[1240,head],size:46,maxW:430});
 cLabel('linh',250-70*s,gy-380*s,{side:'left'});

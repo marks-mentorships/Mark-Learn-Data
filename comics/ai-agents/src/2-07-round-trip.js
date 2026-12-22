@@ -32,6 +32,5 @@ arrow([[X.c,1440],[500,1450],[X.m-5,1445]]);
 const gy=1880,s=0.5,head=gy-790*s;
 person(1300,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('an',1255,gy-150,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('same id on both cards. that is how it matches them.',760,1650,{to:[1240,head+30],size:44,maxW:520});
 signature();

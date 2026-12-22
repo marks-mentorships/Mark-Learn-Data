@@ -19,7 +19,6 @@ const gy=1890,s=0.48,head=gy-790*s;
 person(170,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1320,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('linh',215,gy-150);cLabel('an',1275,gy-150,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('who told it to look at the columns first?',450,1365,{to:[190,head],size:44,maxW:520});
 cBubble('nobody. it chose the path.',1090,1365,{to:[1300,head],size:44,maxW:420});
 signature();

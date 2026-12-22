@@ -2,7 +2,6 @@
 // out: comics/git-github/images/3-05-pull-request.png
 // kit: tools/comic-kit.js
 // Reader gets: a pull request asks to merge your branch into main and gives the team one page to look at it first.
-rc.getDefaultOptions().curveFitting=1;
 cCaption('they agree on a rule: nobody pushes to main. every change starts as a request.',140,{size:60,maxW:1250});
 const t=frame(80,290,1340,610,'terminal');
 [['$ git switch main',INK],['$ git pull',INK],['$ git switch -c add-new-guests',INK],['(write new_guests.sql, add, commit)',GREY],['$ git push -u origin add-new-guests',INK],

@@ -18,7 +18,6 @@ const gy=1900,s=0.48,head=gy-790*s;
 person(200,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1300,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('tuan',245,gy-170);cLabel('an',1255,gy-170,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('and if it never stops asking?',350,1340,{to:[200,head],size:44,maxW:380});
 cBubble('max_turns. no endless loop, no endless bill.',1060,1340,{to:[1310,head],size:44,maxW:440});
 signature();

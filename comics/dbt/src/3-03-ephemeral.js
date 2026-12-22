@@ -13,7 +13,6 @@ text('nothing new in the warehouse.',750,1185,40,'middle',GREY);
 text('good for small steps, hard to look inside.',750,1237,40,'middle',GREY);
 const gy=1800,s=0.52,head=gy-790*s;
 person(300,gy,{s,pose:'think',mood:'neutral',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('same result, one object less. but i can\u2019t query this step alone.',900,1440,{to:[335,head],size:46,maxW:600});
 cLabel('an',300-70*s,gy-380*s,{side:'left'});
 text('an tries it, then removes the line: a view again.',750,1885,40,'middle',GREY);

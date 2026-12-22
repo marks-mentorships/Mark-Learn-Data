@@ -14,7 +14,6 @@ rect(200,990,1100,310);text('eval',750,1050,48);
 highlight(645,1210,210,68);text('5 of 6',750,1265,60);
 const gy=1890,s=0.52;
 person(150,gy,{s,mood:'happy',look:1});person(1280,gy,{s,mood:'unsure',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('it worked. ship it!',540,1530,{to:[220,1540],size:46,maxW:260});
 cBubble('that is one question, on one day.',800,1795,{to:[1220,1610],size:46,maxW:530});
 cLabel('linh',200,gy-170);cLabel('an',1322,gy-170);

@@ -18,7 +18,6 @@ cyl(110,830,260,260);text('prod',240,1000,50);
 const gy=1920,s=0.5,head=gy-790*s;
 person(330,gy,{s,pose:'rest',mood:'happy',look:1});
 person(1170,gy,{s,pose:'think',mood:'neutral',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('all tests are green on my copy. can you look?',385,1270,{to:[325,head],size:46,maxW:500});
 cBubble('i read it. one question about the join, then we merge.',1095,1270,{to:[1170,head],size:46,maxW:520});
 cLabel('an',330-70*s,gy-380*s,{side:'left'});cLabel('tuan',1170+80*s,gy-380*s);

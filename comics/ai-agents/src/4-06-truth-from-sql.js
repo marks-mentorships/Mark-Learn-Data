@@ -20,7 +20,6 @@ text('expected 99',1150,1418,56);
 text('the agent sees only the question.',1100,1510,38,'middle',GREY);
 const gy=1900,s=0.55;
 person(180,gy,{s,pose:'rest',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('i know SQL. so i can write\nthe answer key.',840,1720,{to:[250,1570],size:46,maxW:700});
 cLabel('an',235,gy-180);
 signature();

@@ -18,6 +18,5 @@ turn(4,1190); rect(230,1130,1220,100); text('RAW_ORDER does not exist; RAW_ORDER
 const gy=1880,s=0.55,head=gy-790*s;
 person(1250,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('an',1205,gy-170,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('don\'t hide the error. show it to claude.',620,1470,{to:[1200,head+20],size:48,maxW:480});
 signature();

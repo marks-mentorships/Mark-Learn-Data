@@ -16,6 +16,5 @@ text('+ in front: everything it needs, too',px,1235,42,'middle',GREY);
 const gy=1890,s=0.55,head=gy-790*s;
 person(300,gy,{s,pose:'wave',mood:'happy',look:1});
 cLabel('an',300-70*s,gy-380*s,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('that was my whole morning routine. in one line.',900,1500,{to:[340,head],size:48,maxW:560});
 signature();

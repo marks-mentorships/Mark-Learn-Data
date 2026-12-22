@@ -17,7 +17,6 @@ text('example roles',60,1200,38,'start',GREY);
 lines(['cowork used to be called','snowflake intelligence.'],60,1300,38,52,'start',GREY);
 const gy=1890,s=0.5;
 person(150,gy,{s,mood:'neutral',look:1});person(1280,gy,{s,mood:'unsure',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('i got 67.',520,1590,{to:[215,1555],size:48,maxW:300});
 cBubble('i got 99. same agent?',870,1760,{to:[1215,1600],size:46,maxW:340});
 cLabel('hoa',200,gy-170);cLabel('bao',1322,gy-170);

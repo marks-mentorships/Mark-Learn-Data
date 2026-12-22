@@ -17,7 +17,6 @@ rect(120,1080,1260,150,{stroke:GREY,strokeWidth:2});
 text('for summaries: a second model can be the judge.',750,1140,38,'middle',GREY);text('it costs one more call.',750,1195,38,'middle',GREY);
 const gy=1890,s=0.52;
 person(150,gy,{s,pose:'think',mood:'unsure',look:1});person(1280,gy,{s,mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('why did exact match fail that one?',630,1450,{to:[220,1530],size:46,maxW:500});
 cBubble('it compared the words.\ni compare the number.',770,1750,{to:[1220,1610],size:46,maxW:600});
 cLabel('hoa',200,gy-170);cLabel('an',1322,gy-170);

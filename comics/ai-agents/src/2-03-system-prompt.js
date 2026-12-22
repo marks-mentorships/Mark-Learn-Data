@@ -15,6 +15,5 @@ cWrap('it still slips now and then, so strip the fences in code too.',560,40).fo
 const gy=1850,s=0.6,head=gy-790*s;
 person(1180,gy,{s,pose:'rest',mood:'happy',look:-1});
 cLabel('an',1225,gy-190);
-rc.getDefaultOptions().curveFitting=1; // full-size ovals, so the side tails join them
 cBubble('it goes in system=, not in the messages.',620,1430,{to:[1135,head+20],size:46,maxW:500});
 signature();

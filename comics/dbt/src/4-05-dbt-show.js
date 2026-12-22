@@ -20,7 +20,6 @@ text('dbt parse: check the files, build nothing',W/2,1340,42,'middle',GREY);
 const gy=1885,s=0.48,head=gy-790*s;
 person(140,gy,{s,pose:'think',mood:'neutral',look:1});
 person(1360,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('how many bookings are paid right now?',680,1510,{to:[180,head+20],size:44,maxW:520});
 cBubble('three. it took one line.',780,1750,{to:[1320,head+40],size:44,maxW:640});
 text('linh',140,gy+65,48);text('an',1250,gy-60,48);

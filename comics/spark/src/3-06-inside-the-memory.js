@@ -18,6 +18,5 @@ lines(['each can','borrow','free space'],930,830,42,56);
 lines(['(4096 - 300) x 0.6','= about 2278'],930,500,44,62);
 const gy=1870,s=0.6,head=gy-790*s;
 person(330,gy,{s,mood:'neutral',look:1});cLabel('an',280,gy-210,{side:'left'});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('if space runs short, execution can push cached data out.',820,1275,{to:[345,head-6],size:46,maxW:740});
 signature();

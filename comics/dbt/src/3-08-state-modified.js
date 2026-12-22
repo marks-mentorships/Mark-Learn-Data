@@ -23,7 +23,6 @@ text('state_initial = a copy of the last target/ folder',750,1205,40,'middle',GR
 const gy=1890,s=0.42,head=gy-790*s;
 person(290,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1200,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('how does dbt know what changed?',375,1370,{to:[295,head],size:44,maxW:400});
 cBubble('it compares my files with last time. three models, not all of them.',1065,1370,{to:[1195,head],size:40,maxW:560});
 cLabel('tuan',290-70*s,gy-380*s,{side:'left'});

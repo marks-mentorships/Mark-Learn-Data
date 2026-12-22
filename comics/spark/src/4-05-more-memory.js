@@ -17,6 +17,5 @@ text('same pieces, same number of tasks, more room',W/2,1410,48);
 const gy=1870,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});
 cLabel('an',380,gy-170);
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('in the history server i look at spill, before and after.',920,1620,{to:[370,head+10],size:48,maxW:620});
 signature();

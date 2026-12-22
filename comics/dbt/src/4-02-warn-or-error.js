@@ -15,7 +15,6 @@ lines(['WARN 1 accepted_values_stg__bookings_status','OK created sql table model
 const gy=1910,s=0.45,head=gy-790*s;
 person(230,gy,{s,pose:'think',mood:'unsure',look:1});
 person(1270,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('we needed "on hold". did i break it again?',390,1335,{to:[240,head],size:42,maxW:480});
 cBubble('no. dbt told me, and carried on. let\u2019s talk about it.',1110,1335,{to:[1260,head],size:42,maxW:520});
 cLabel('bao',230+80*s,gy-300*s);cLabel('an',1270-80*s,gy-300*s,{side:'left'});

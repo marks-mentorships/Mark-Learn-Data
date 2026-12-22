@@ -19,6 +19,5 @@ lines(['0000.parquet to 0007.parquet,','about 20 GB'],720,1140,38,48);
 line(475,1080,500,965,{strokeWidth:2.4});line(670,1110,850,965,{strokeWidth:2.4});
 const gy=1900,s=0.55,head=gy-790*s;
 person(300,gy,{s,pose:'wave',mood:'happy',look:1});cLabel('an',350,gy-200);
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('it\u2019s still my laptop. but it behaves like a real cluster.',800,1360,{to:[320,head-4],size:46,maxW:690});
 signature();

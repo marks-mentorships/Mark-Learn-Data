@@ -16,7 +16,6 @@ text('bookings_dashboard',1155,883,40);
 const gy=1890,s=0.55,head=gy-790*s;
 person(290,gy,{s,pose:'rest',mood:'unsure',look:1});
 person(1200,gy,{s,pose:'rest',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('last week a column vanished and my chart broke.',420,1210,{to:[295,head],size:46,maxW:460});
 cBubble('now i look here first, and warn you before i change it.',1060,1210,{to:[1195,head],size:46,maxW:480});
 cLabel('hoa',290-70*s,gy-380*s,{side:'left'});

@@ -14,7 +14,6 @@ frame(100,1340,1300,170,'terminal');
 text('PASS non_negative_int_booking_payments_total_amount',150,1472,40,'start');
 const gy=1900,s=0.45,head=gy-790*s;
 person(330,gy,{s,pose:'rest',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('written once, used on two columns. it still looks for bad rows.',900,1700,{to:[385,head+30],size:46,maxW:600});
 cLabel('an',330-70*s,gy-380*s,{side:'left'});
 signature();

@@ -12,7 +12,6 @@ items.forEach((s,i)=>{const ls=cWrap(s,1250,50);
   ls.forEach((l,j)=>text(l,160,y+j*62,50,'start'));y+=ls.length*62+80;});
 const gy=1880,s=0.55,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('next: all three raw tables, and a real revenue table.',900,1370,{to:[360,head],size:48,maxW:500,think:true});
 cLabel('an',330-70*s,gy-380*s,{side:'left'});
 signature();

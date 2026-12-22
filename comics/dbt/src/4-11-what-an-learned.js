@@ -9,7 +9,6 @@ let y=440;
 items.forEach((t,i)=>{if(i===3)highlight(115,y-48,900,76);ell(85,y-16,18,18,{fill:INK,fillStyle:'solid',strokeWidth:1.5});t.split('\n').forEach((l,k)=>text(l,125,y+k*62,50,'start'));y+=t.split('\n').length*62+68;});
 const gy=1800,s=0.65,head=gy-790*s;
 person(330,gy,{s,pose:'wave',mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('tonight it runs without me.',950,1250,{to:[370,head],size:50,maxW:480,think:true});
 text('an',330,gy+90,56);
 signature();

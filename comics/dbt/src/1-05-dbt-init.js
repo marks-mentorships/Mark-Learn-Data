@@ -12,7 +12,6 @@ text('dbt_project/',100,640,44,'start');
 line(120,655,120,1176,{strokeWidth:2.4});
 const gy=1890,s=0.55,head=gy-790*s;
 person(1200,gy,{s,pose:'think',mood:'happy',look:-1});
-rc.getDefaultOptions().curveFitting=1; // draw ovals at full size, so the bubble tail joins the outline
 cBubble('every dbt project has the same folders. good, i can\u2019t get lost.',500,1420,{to:[1145,head+5],size:44,maxW:560});
 cBubble('i will live in models/.',1150,1000,{to:[1200,head],size:46,maxW:300,think:true});
 cLabel('an',1200+70*s,gy-380*s);

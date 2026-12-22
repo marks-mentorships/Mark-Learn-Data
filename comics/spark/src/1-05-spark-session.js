@@ -11,7 +11,6 @@ lines(['from pyspark.sql import SparkSession','','spark = (','    SparkSession.b
 [['local','1 thread'],['local[4]','4 threads'],['local[*]','1 thread per core']].forEach(([a,b],i)=>{text(a,330,990+i*62,46,'start');text(b,680,990+i*62,46,'start',GREY);});
 const gy=1880,s=0.6,head=gy-790*s;
 person(300,gy,{s,mood:'happy',look:1});
-rc.getDefaultOptions().curveFitting=1; // full-size oval, so the sideways tail meets it
 cBubble('no cluster yet. my laptop is enough to learn on.',860,1300,{to:[340,head],size:48,maxW:620});
 cLabel('an',255,gy-230,{side:'left'});
 signature();
