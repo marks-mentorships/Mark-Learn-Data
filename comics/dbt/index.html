@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dbt, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people getting into data: an, the analyst at a small homestay app in Hanoi, turns a folder of loose SQL scripts into a tested dbt project that runs every night.">
+<meta property="og:title" content="dbt, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people getting into data: an, the analyst at a small homestay app in Hanoi, turns a folder of loose SQL scripts into a tested dbt project that runs every night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marks-mentorships.github.io/learn-data/comics/dbt/">
+<meta property="og:image" content="https://marks-mentorships.github.io/learn-data/comics/dbt/images/0-01-cover.png">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="2000">
+<meta property="og:image:alt" content="Cover of the comic dbt, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
+:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { color:var(--violet); }
+:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1, nav, footer { font-family:var(--hand); }
+h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
+.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
+nav { margin:0 0 28px; font-size:1.1rem; }
+.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
+footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+footer p { margin:4px 0; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">dbt, the comic</span>
+  <a href="../../pdfs/dbt-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">dbt, the comic</span></h1>
+  <p class="lede">an, the analyst at a small homestay app in Hanoi, runs loose SQL scripts by hand until the order goes wrong. Four chapters turn them into a dbt project with layers, tests and a nightly build. 48 pages: scroll to read, or <a href="../../pdfs/dbt-comic.pdf" download>download the PDF</a> (11 MB). New to the bigger picture? Start with <a href="../analytics-stack/">the analytics stack, the comic</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 from scripts to a project</a> · <a href="#ch2">2 layers and tests</a> · <a href="#ch3">3 big tables, shared logic</a> · <a href="#ch4">4 into production</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about dbt: a pile of loose SQL scripts on top, one ordered project at the bottom.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who the five people are, and what each of the four chapters covers.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 turns a folder of hand-run SQL scripts into one dbt project.">
+  <img src="images/1-02-wrong-order.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. SQL scripts that depend on each other give wrong numbers when someone runs them in the wrong order.">
+  <img src="images/1-03-the-t-in-elt.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. In extract, load, transform, dbt does only the transform step, with SQL inside the warehouse, and that step is an&#x27;s job.">
+  <img src="images/1-04-a-model-is-a-select.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A dbt model is one SELECT in one .sql file; dbt wraps it in the create statement and the warehouse runs it.">
+  <img src="images/1-05-dbt-init.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. dbt init makes the project folder once, with a fixed place for each kind of file.">
+  <img src="images/1-06-profiles-yml.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. profiles.yml tells dbt which warehouse to connect to, and dbt debug checks that the connection works.">
+  <img src="images/1-07-raw-data-lands.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Raw tables arrive in the warehouse before dbt starts, loaded by something else, and nobody cleans them on the way.">
+  <img src="images/1-08-first-model.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. dbt run builds a model: the raw id column becomes user_id in a new view called stg__users.">
+  <img src="images/1-09-source-and-ref.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. source() points to a raw table and ref() points to another model, and from those calls dbt works out the build order by itself.">
+  <img src="images/1-10-folder-settings.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. One setting per folder in dbt_project.yml decides whether its models become views or tables.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 builds models in layers and adds tests, so that bad data stops before it reaches people.">
+  <img src="images/2-02-staging.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Each raw table gets one staging model that only renames and converts columns, for example cents into dollars.">
+  <img src="images/2-03-intermediate.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. An intermediate model changes what one row means: from one row per payment to one row per booking.">
+  <img src="images/2-04-fact-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. fct_bookings keeps one row per booking by joining only to tables that have one row per booking; joining raw payments would double booking 43.">
+  <img src="images/2-05-dbt-build.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. dbt build builds everything in dependency order, and +fct_bookings means that model and everything before it.">
+  <img src="images/2-06-docs-and-names.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. dbt draws the map of the project for you, and the name prefixes stg, int, fct and dim say what each model is.">
+  <img src="images/2-07-built-in-tests.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. dbt has four built-in tests that you switch on in a yaml file next to the model: unique, not_null, accepted_values and relationships.">
+  <img src="images/2-08-a-test-stops-it.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. When a test fails during dbt build, dbt skips every model after it, so the bad row never reaches the dashboard.">
+  <img src="images/2-09-write-your-own-test.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. A dbt test is a query that looks for bad rows: zero rows back means pass, one or more means fail.">
+  <img src="images/2-10-seeds-and-analyses.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. A seed is a small csv file that dbt loads as a table, and an analysis is a saved query that dbt fills in but does not build.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about doing less work: building only what is new or changed, and writing shared logic once.">
+  <img src="images/3-02-view-or-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A view is cheap to build but does its work at each read; a table does the work once and is quick to read.">
+  <img src="images/3-03-ephemeral.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. An ephemeral model is never built in the warehouse; dbt pastes its SQL into the models that use it.">
+  <img src="images/3-04-incremental.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. An incremental model builds everything the first time and after that adds only the rows that are newer than what it already has.">
+  <img src="images/3-05-merge.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. With a unique key and the merge strategy, a changed booking updates its row instead of being added as a second row.">
+  <img src="images/3-06-snapshot.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. A snapshot keeps the old version of a row and the new one, each with the dates when it was true.">
+  <img src="images/3-07-macro.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. A macro is a piece of SQL with a name; dbt pastes it in wherever it is called, so a rule lives in one place.">
+  <img src="images/3-08-state-modified.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. dbt can compare the project with a saved earlier version and build only the models that changed and those after them.">
+  <img src="images/3-09-exposure.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. An exposure tells dbt which dashboard uses which models, so you see who is affected before you change something.">
+  <img src="images/3-10-packages.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A package is a set of macros other people wrote; you list it in packages.yml, run dbt deps, and call it.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 moves the project from an&#x27;s laptop to a place where it runs every night for everyone.">
+  <img src="images/4-02-warn-or-error.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A test can be set to warn: the problem is reported but the build goes on, while key checks stay as errors.">
+  <img src="images/4-03-custom-generic-test.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. You can write your own named test once and then use it on any column, just like the built-in ones.">
+  <img src="images/4-04-package-tests.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. The dbt_expectations package adds ready-made tests, such as a check that every amount is between 0 and 100.">
+  <img src="images/4-05-dbt-show.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. dbt show prints a few rows of a model, or of a quick query, right in the terminal.">
+  <img src="images/4-06-target-folder.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. The target/ folder shows what dbt did: the SQL it filled in, the SQL it ran, the project map and the last results.">
+  <img src="images/4-07-pull-request.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. A change goes through a pull request, where a separate build tests it and a person reviews it before it reaches production.">
+  <img src="images/4-08-dev-and-prod.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. The same project can build into a dev or a prod warehouse; --target prod picks the second one.">
+  <img src="images/4-09-analysis-to-mart.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. When people keep asking for the same query, it becomes a real model with a description, an owner and tests.">
+  <img src="images/4-10-what-else-exists.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. dbt has a wider set of tools around it, and the project an built is the base for all of them.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-next-morning.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The build now runs at night in the right order, tests included, so everyone starts the day with the right number.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the reader can build this same kind of project in the dbt course.">
+  </div>
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
