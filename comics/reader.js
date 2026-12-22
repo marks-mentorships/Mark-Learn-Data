@@ -51,6 +51,7 @@
   let current = 0;
   let target = null; // page a key press is scrolling to, so fast presses do not read a stale position
   let timer;
+  let saveTimer;
   const above = y => { let n = 0; while (n < total && pages[n].getBoundingClientRect().top <= y) n++; return n; };
   const update = () => {
     const mid = innerHeight / 2;
@@ -58,11 +59,13 @@
     indicator.hidden = !n || pages[total - 1].getBoundingClientRect().bottom < mid;
     if (n === current) return;
     current = n;
+    clearTimeout(saveTimer);
     if (!n) return;
     const chapter = chapters.filter(c => c.from >= 0 && c.from < n).pop();
     indicator.textContent = 'page ' + n + ' of ' + total + (chapter ? ' · ' + chapter.name : '');
     // page 1 is never saved: opening a comic must not wipe the place kept from last time
-    if (n > 1) try { localStorage.setItem(key, n); } catch { /* storage blocked */ }
+    // and only once scrolling settles, so passing pages on the way to the top does not lose it either
+    if (n > 1) saveTimer = setTimeout(() => { try { localStorage.setItem(key, n); } catch { /* storage blocked */ } }, 500);
   };
   let queued = false;
   const queue = () => {
@@ -79,7 +82,9 @@
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
     // keys count from the last page whose top has reached the bar, so j from the header goes to page 1
-    const from = target ?? above(80);
+    // in a tall window the last page never reaches the bar
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const from = target ?? (atEnd ? total : above(80));
     // up and down stay native: a page is often taller than the window
     const to = { j: from + 1, ArrowRight: from + 1, k: from - 1, ArrowLeft: from - 1, Home: 1, End: total }[e.key];
     if (to === undefined) return;
