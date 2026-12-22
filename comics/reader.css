@@ -1,0 +1,17 @@
+/* Shared reader additions; each comic page keeps its own base style. */
+.page { margin:0 0 24px; scroll-margin-top:60px; }
+.pages .page img { margin:0; }
+.page figcaption { text-align:right; font-family:var(--hand); font-size:.95rem; }
+.page figcaption a { color:var(--grey); display:inline-block; padding:2px 4px; }
+.page figcaption a:hover { color:var(--violet); }
+.page:target img { border-color:var(--violet); }
+.resume { font-family:var(--hand); font-size:1.2rem; margin:0 0 20px; }
+.resume a { display:inline-block; border:2px solid var(--ink); border-radius:255px 15px 225px 15px/15px 225px 15px 255px; padding:4px 16px; }
+.indicator { position:fixed; left:50%; bottom:10px; transform:translateX(-50%); z-index:2; max-width:calc(100% - 24px);
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis; pointer-events:none; background:var(--bg); border:2px solid var(--ink);
+  border-radius:6px 14px 8px 12px; padding:2px 12px; font-family:var(--hand); font-size:.95rem; }
+.indicator[hidden] { display:none; }
+.series { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin:16px 0 0; }
+.series a:last-child { justify-self:end; text-align:right; }
+.series a:nth-child(2) { justify-self:center; }
+@media (max-width:560px) { .series { grid-template-columns:1fr; } .series a:last-child, .series a:nth-child(2) { justify-self:start; text-align:left; } }
