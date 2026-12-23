@@ -118,6 +118,27 @@
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage8/conformed_dimensions.html</loc></url>
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage9/design_process.html</loc></url>
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage9/one_big_table.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage0/install_docker.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage0/welcome.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage1/container_lifecycle.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage1/images_and_containers.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage2/inspect_format.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage2/logs_and_exec.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage3/ports_and_env.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage3/volumes_and_mounts.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage4/cmd_and_entrypoint.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage4/dockerfile_basics.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage5/layers_and_cache.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage5/smaller_images.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage6/compose_basics.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage6/env_files.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage6/networks.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage7/healthchecks.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage7/operate_a_stack.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage8/debug_method.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage9/disk_and_prune.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/docker/lessons/stage9/read_a_big_compose.html</loc></url>
   <url><loc>https://marklearndata.com/courses/git-github/</loc></url>
   <url><loc>https://marklearndata.com/courses/git-github/lessons/stage0/git_on_mac.html</loc></url>
   <url><loc>https://marklearndata.com/courses/git-github/lessons/stage0/git_on_wsl.html</loc></url>
@@ -172,6 +193,48 @@
   <url><loc>https://marklearndata.com/courses/git-github/lessons/stage9/detached_head.html</loc></url>
   <url><loc>https://marklearndata.com/courses/git-github/lessons/stage9/reflog_rescue.html</loc></url>
   <url><loc>https://marklearndata.com/courses/git-github/lessons/stage9/tag_versions.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage0/the_booking_source.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage0/what_is_ingestion.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage1/files_as_text.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage1/json_files.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage2/http_requests.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage2/pagination.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage3/polite_clients.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage3/when_requests_fail.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage4/cursors_and_state.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage4/full_or_incremental.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage5/idempotent_loads.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage5/late_and_deleted_rows.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage6/contracts_and_quarantine.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage6/schema_drift.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_basics.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_cursors.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_sources_and_contracts.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage8/choosing_a_tool.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/ingestion/lessons/stage8/running_in_production.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage0/python_and_uv.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage0/welcome.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage1/names_and_numbers.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage1/strings.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage2/if_and_for.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage2/lists_and_dicts.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage3/comprehensions_and_sorting.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage3/functions.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage3/modules_and_main.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage4/errors.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage4/files_csv_json.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage5/cleaning.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage5/dataframes.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage5/joins_and_groups.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage6/database_files.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage6/duckdb_in_python.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage7/http_requests.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage7/pages_and_retries.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage8/command_line_scripts.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage8/testing.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/python/lessons/stage8/uv_projects.html</loc></url>
   <url><loc>https://marklearndata.com/courses/snowflake/</loc></url>
   <url><loc>https://marklearndata.com/courses/snowflake/lessons/stage0/architecture.html</loc></url>
   <url><loc>https://marklearndata.com/courses/snowflake/lessons/stage0/sign_up.html</loc></url>
