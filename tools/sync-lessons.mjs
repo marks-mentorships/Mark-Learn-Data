@@ -120,7 +120,7 @@ for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github
   'https://marks-mentorships.github.io/learn_dbt/', 'https://github.com/x/learn%5Fdbt', 'https://github.com/x/learn%255Fdbt', 'https://github.com//x//learn_dbt',
   '/Users/jsmith/learn_python', '/home/jsmith/x', '/Users/andy/x', '/Users//alice', '/users/alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
   'sk-proj-' + 'a1'.repeat(20), 'ASIA' + 'A1'.repeat(8), 'AIza' + 'a1b2c'.repeat(7), 'glpat-' + 'a1'.repeat(10), 'npm_' + 'a1'.repeat(18),
-  'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:hunter2@db.test/']) {
+  'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:' + 'hunter2@db.test/']) {
   assert.throws(() => scan(bad, 'self-check'), undefined, 'scan missed ' + bad);
 }
 scan('/home/sam/x /Users/an/learn_python /home/an. /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');

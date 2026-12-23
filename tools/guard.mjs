@@ -5,17 +5,18 @@
 // Node standard library only, so it runs without npm install. The checks:
 //   1. an old course folder (dbt, airflow, spark, snowflake, ai-agents) is back at the repo root
 //   2. a file links a private course repo: a course with "public": false in courses.config.json.
-//      tools/ and .github/ are left out of this check, because they hold the patterns themselves.
+//      Only the files in LINK_FIXTURES are left out of this check, because they hold its test links.
 //   3. a file holds something that looks like a secret
 //   4. a file, or a file name, has a banned word
 //   5. no banned words were given, so check 4 could not run (--no-banned-check turns 4 and 5 off)
+// A tracked file that cannot be read is a hit too.
 //
 // The banned words come from the BANNED_WORDS environment variable or from the untracked file
 // tools/.banned-words, one per line, the same as in sync-lessons.mjs. Never commit them.
 // A hit prints the check, the path and the line, never the text that was found: Actions logs are public.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,17 +24,25 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OLD_FOLDERS = ['dbt', 'airflow', 'spark', 'snowflake', 'ai-agents'];
 const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|pdf|woff2?|ttf|otf|eot|zip|gz|mp[34]|webm|mov|wav)$/i;
-// private key header, GitHub, Slack, AWS, then Anthropic and OpenAI (sk-ant-, sk-proj- and plain sk-)
-const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bgh[pos]_[A-Za-z0-9]{30,}|\bgithub_pat_\w{30,}|\bxox[abp]-\d[\w-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bsk-[\w-]{20,}/g;
+// the only files that may hold a link to a private course repo: the two with the test links of this check
+const LINK_FIXTURES = new Set(['tools/guard.mjs', 'tools/sync-lessons.mjs']);
+// A browser also decodes HTML entities. shortcut: every numeric one, but of the named ones only the
+// punctuation of a link; take a full table when a word can hide behind another named entity.
+const NAMED = { amp: '&', sol: '/', colon: ':', period: '.', lowbar: '_', UnderBar: '_', commat: '@' };
+const entities = s => s.replace(/&#(?:x0*([\da-f]{1,5})|0*(\d{1,6}));?|&(\w+);/gi, (m, hex, dec, name) => name ? NAMED[name] ?? m : String.fromCodePoint(hex ? parseInt(hex, 16) : +dec));
 
-// The next three are copied from sync-lessons.mjs, which cannot be imported without npm install.
+// The next five are copied from sync-lessons.mjs, which cannot be imported without npm install.
+// Three changes: both patterns have the g flag, a private link may not go on into a longer repo name,
+// and plain() also decodes HTML entities.
+const privateLink = repos => new RegExp(String.raw`(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)(?:${repos.join('|')})(?![\w-])`, 'gi');
+const SECRET = /sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/g;
 // Undo what hides a word from a search but not from a reader: percent-encoding, accents, full-width
 // letters, invisible characters. shortcut: look-alike letters of other alphabets still pass.
 const unescape = s => {
   const once = s.replace(/(?:%[\da-f]{2})+/gi, m => Buffer.from(m.replaceAll('%', ''), 'hex').toString());
   return once === s ? s : unescape(once);
 };
-const plain = s => unescape(s).normalize('NFKD').replace(/[\p{Cf}\p{DI}\p{M}]|(?!\s)\p{Cc}/gu, '').replace(/\s+/g, ' ');
+const plain = s => unescape(entities(s)).normalize('NFKD').replace(/[\p{Cf}\p{DI}\p{M}]|(?!\s)\p{Cc}/gu, '').replace(/\s+/g, ' ');
 
 // A RegExp for the words that must never be published, or null when there are none.
 function bannedWords(env, file) {
@@ -51,7 +60,7 @@ const lines = (re, text, flat) => {
 function guard(root, files, env, skip) {
   const banned = skip ? null : bannedWords(env, join(root, 'tools/.banned-words'));
   const repos = JSON.parse(readFileSync(join(root, 'tools/courses.config.json'), 'utf8')).courses.filter(c => !c.public).map(c => c.repo.replace(/\W/g, '\\$&'));
-  const PRIVATE = repos.length ? new RegExp(`github\\.com[/:]marks-mentorships/(?:${repos.join('|')})(?![\\w-])`, 'gi') : /(?!)/g;
+  const PRIVATE = repos.length ? privateLink(repos) : /(?!)/g;
   const hits = [];
   // a path can hold a banned word itself, so every line goes through the same filter
   const hit = (what, file, line) => hits.push(plain(`${what}: ${file}${line ? ':' + line : ''}`).replace(banned ?? /(?!)/g, '[banned]'));
@@ -62,11 +71,17 @@ function guard(root, files, env, skip) {
   }
   for (const file of files) {
     if (banned && lines(banned, file, plain(file)).length) hit('banned word in a file name', file);
-    if (BINARY.test(file) || !statSync(join(root, file), { throwIfNoEntry: false })?.isFile()) continue;
-    const text = readFileSync(join(root, file), 'utf8');
+    let text;
+    try {
+      if (BINARY.test(file) || !statSync(join(root, file), { throwIfNoEntry: false })?.isFile()) continue;
+      text = readFileSync(join(root, file), 'utf8');
+    } catch {
+      hit('could not read', file);
+      continue;
+    }
     const flat = plain(text);
     const checks = [['secret-looking string', SECRET], ['banned word', banned]];
-    if (!/^(tools|\.github)\//.test(file)) checks.push(['link to a private course repo', PRIVATE]);
+    if (!LINK_FIXTURES.has(file)) checks.push(['link to a private course repo', PRIVATE]);
     for (const [what, re] of checks) for (const line of re ? lines(re, text, flat) : []) hit(what, file, line);
   }
   return hits;
@@ -77,13 +92,16 @@ function guard(root, files, env, skip) {
 function selftest() {
   const dir = mkdtempSync(join(tmpdir(), 'guard-'));
   const config = JSON.stringify({ courses: [{ repo: 'learn_dbt', public: false }, { repo: 'learn_sql', public: true }] });
-  const clean = '<a href="https://github.com/marks-mentorships/learn_sql">SQL</a> ANTHROPIC_API_KEY=sk-ant-... https://marklearndata.com/courses/dbt/';
+  // links to a public repo, a repo whose name only starts like a private one, a class name that starts with sk-
+  const clean = '<a href="https://github.com/marks-mentorships/learn_sql">SQL</a> marks-mentorships/learn_dbt-extras ANTHROPIC_API_KEY=sk-ant-... <i class="sk-toolbar-button-large"> https://marklearndata.com/courses/dbt/';
   const run = (extra = {}, env = 'zyxco', skip = false) => {
     const root = mkdtempSync(join(dir, 'site-'));
     const files = { 'tools/courses.config.json': config, 'index.html': clean, ...extra };
     for (const [name, text] of Object.entries(files)) {
       mkdirSync(dirname(join(root, name)), { recursive: true });
-      writeFileSync(join(root, name), text);
+      // null: a link to itself, which no user can read, root included
+      if (text === null) symlinkSync(name, join(root, name));
+      else writeFileSync(join(root, name), text);
     }
     return guard(root, Object.keys(files), env, skip);
   };
@@ -100,10 +118,17 @@ function selftest() {
     fails({ 'a.md': 'git clone git@github.com:marks-mentorships/learn_dbt.git' }, [link + ': a.md:1']);
     fails({ 'a.md': 'HTTPS://GITHUB.COM/MARKS-MENTORSHIPS/LEARN_DBT' }, [link + ': a.md:1']);
     fails({ 'a.md': 'https://github.com/marks-mentorships/learn%5Fdbt' }, [link + ': a.md']);
-    assert.deepEqual(run({ 'tools/a.mjs': 'github.com/marks-mentorships/learn_dbt', 'a.png': 'github.com/marks-mentorships/learn_dbt' }), [], 'tools/ and images are not scanned for links');
+    fails({ 'a.md': 'marks-mentorships&sol;learn&#95;dbt' }, [link + ': a.md']);
+    fails({ 'a.md': 'marks-mentorships/learn&#x05F;dbt' }, [link + ': a.md']);
+    fails({ 'a.md': 'gh repo clone marks-mentorships/learn_dbt' }, [link + ': a.md:1']);
+    fails({ 'a.md': 'https://marks-mentorships.github.io/learn_dbt/' }, [link + ': a.md:1']);
+    fails({ 'a.md': 'the repo marks-mentorships/learn_dbt.' }, [link + ': a.md:1']);
+    fails({ 'tools/a.mjs': 'marks-mentorships/learn_dbt', '.github/workflows/a.yml': 'marks-mentorships/learn_dbt' }, [link + ': tools/a.mjs:1', link + ': .github/workflows/a.yml:1']);
+    assert.deepEqual(run({ 'tools/guard.mjs': 'marks-mentorships/learn_dbt', 'tools/sync-lessons.mjs': 'marks-mentorships/learn_dbt', 'a.png': 'marks-mentorships/learn_dbt' }), [], 'the two fixture files and images are not scanned for links');
+    fails({ loop: null }, ['could not read: loop']);
     // built in pieces, so this file does not trip its own check
-    for (const secret of ['-----BEGIN OPENSSH ' + 'PRIVATE KEY-----', 'ghp_' + 'a1'.repeat(18), 'github_pat_' + 'a1'.repeat(20), 'xoxb-' + '12'.repeat(12),
-      'AKIA' + 'A1'.repeat(8), 'sk-ant-' + 'a1'.repeat(10), 'sk-' + 'a1'.repeat(12)]) {
+    for (const secret of ['-----BEGIN OPENSSH ' + 'PRIVATE KEY-----\n' + 'a1'.repeat(20), 'ghp_' + 'a1'.repeat(18), 'github_pat_' + 'a1'.repeat(20), 'xoxb-' + '12'.repeat(12),
+      'AKIA' + 'A1'.repeat(8), 'sk-ant-' + 'a1'.repeat(10), 'sk-' + 'a1'.repeat(16), 'https://user:' + 'a1b2c3@example.com/']) {
       fails({ 'tools/a.mjs': 'key = ' + secret }, ['secret-looking string: tools/a.mjs:1']);
     }
     fails({ 'a.md': 'made at ZyxCo' }, ['banned word: a.md:1']);
