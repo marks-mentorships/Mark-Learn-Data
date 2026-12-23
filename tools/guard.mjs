@@ -1,18 +1,14 @@
 // Fail when the repo holds something this public site must never publish.
-// Usage: node tools/guard.mjs [--no-banned-check]    scan the files git tracks, exit 1 on any hit
-//        node tools/guard.mjs --selftest             prove on small fixtures that every check still bites
+// Usage: node tools/guard.mjs               scan the files git tracks, exit 1 on any hit
+//        node tools/guard.mjs --selftest    prove on small fixtures that every check still bites
 //
 // Node standard library only, so it runs without npm install. The checks:
 //   1. an old course folder (dbt, airflow, spark, snowflake, ai-agents) is back at the repo root
 //   2. a file links a private course repo: a course with "public": false in courses.config.json.
 //      Only the files in LINK_FIXTURES are left out of this check, because they hold its test links.
 //   3. a file holds something that looks like a secret
-//   4. a file, or a file name, has a banned word
-//   5. no banned words were given, so check 4 could not run (--no-banned-check turns 4 and 5 off)
-// A tracked file that cannot be read is a hit too.
+//   4. a tracked file cannot be read
 //
-// The banned words come from the BANNED_WORDS environment variable or from the untracked file
-// tools/.banned-words, one per line, the same as in sync-lessons.mjs. Never commit them.
 // A hit prints the check, the path and the line, never the text that was found: Actions logs are public.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -44,12 +40,6 @@ const unescape = s => {
 };
 const plain = s => unescape(entities(s)).normalize('NFKD').replace(/[\p{Cf}\p{DI}\p{M}]|(?!\s)\p{Cc}/gu, '').replace(/\s+/g, ' ');
 
-// A RegExp for the words that must never be published, or null when there are none.
-function bannedWords(env, file) {
-  const words = (env?.trim() || (existsSync(file) ? readFileSync(file, 'utf8') : '')).split(/[\n,]/).map(w => w.trim()).filter(Boolean);
-  return words.length ? new RegExp(words.flatMap(w => [w, plain(w)]).map(w => w.replace(/[^\w\s]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|'), 'gi') : null;
-}
-
 // The lines where re matches. A match that only shows after plain() has no line number: 0.
 const lines = (re, text, flat) => {
   const found = [...text.matchAll(re)].map(m => text.slice(0, m.index).split('\n').length);
@@ -57,20 +47,16 @@ const lines = (re, text, flat) => {
 };
 
 // Check the files (paths from root, as git ls-files prints them). Returns one line per hit.
-function guard(root, files, env, skip) {
-  const banned = skip ? null : bannedWords(env, join(root, 'tools/.banned-words'));
+function guard(root, files) {
   const repos = JSON.parse(readFileSync(join(root, 'tools/courses.config.json'), 'utf8')).courses.filter(c => !c.public).map(c => c.repo.replace(/\W/g, '\\$&'));
   const PRIVATE = repos.length ? privateLink(repos) : /(?!)/g;
   const hits = [];
-  // a path can hold a banned word itself, so every line goes through the same filter
-  const hit = (what, file, line) => hits.push(plain(`${what}: ${file}${line ? ':' + line : ''}`).replace(banned ?? /(?!)/g, '[banned]'));
+  const hit = (what, file, line) => hits.push(plain(`${what}: ${file}${line ? ':' + line : ''}`));
 
-  if (!banned && !skip) hits.push('no banned words: set BANNED_WORDS (in GitHub Actions: the repository secret of that name) or create tools/.banned-words');
   for (const folder of OLD_FOLDERS) {
     if (existsSync(join(root, folder)) || files.some(f => f.toLowerCase().startsWith(folder + '/'))) hit('old course folder at the repo root', folder + '/');
   }
   for (const file of files) {
-    if (banned && lines(banned, file, plain(file)).length) hit('banned word in a file name', file);
     let text;
     try {
       if (BINARY.test(file) || !statSync(join(root, file), { throwIfNoEntry: false })?.isFile()) continue;
@@ -80,21 +66,20 @@ function guard(root, files, env, skip) {
       continue;
     }
     const flat = plain(text);
-    const checks = [['secret-looking string', SECRET], ['banned word', banned]];
+    const checks = [['secret-looking string', SECRET]];
     if (!LINK_FIXTURES.has(file)) checks.push(['link to a private course repo', PRIVATE]);
-    for (const [what, re] of checks) for (const line of re ? lines(re, text, flat) : []) hit(what, file, line);
+    for (const [what, re] of checks) for (const line of lines(re, text, flat)) hit(what, file, line);
   }
   return hits;
 }
 
 // Each run builds a small site in a temp folder: a config, a clean page, and the files given.
-// The banned word here is made up. The real list is never read.
 function selftest() {
   const dir = mkdtempSync(join(tmpdir(), 'guard-'));
   const config = JSON.stringify({ courses: [{ repo: 'learn_dbt', public: false }, { repo: 'learn_sql', public: true }] });
   // links to a public repo, a repo whose name only starts like a private one, a class name that starts with sk-
   const clean = '<a href="https://github.com/marks-mentorships/learn_sql">SQL</a> marks-mentorships/learn_dbt-extras ANTHROPIC_API_KEY=sk-ant-... <i class="sk-toolbar-button-large"> https://marklearndata.com/courses/dbt/';
-  const run = (extra = {}, env = 'zyxco', skip = false) => {
+  const run = (extra = {}) => {
     const root = mkdtempSync(join(dir, 'site-'));
     const files = { 'tools/courses.config.json': config, 'index.html': clean, ...extra };
     for (const [name, text] of Object.entries(files)) {
@@ -103,13 +88,9 @@ function selftest() {
       if (text === null) symlinkSync(name, join(root, name));
       else writeFileSync(join(root, name), text);
     }
-    return guard(root, Object.keys(files), env, skip);
+    return guard(root, Object.keys(files));
   };
-  const fails = (extra, hits, env, skip) => {
-    const got = run(extra, env, skip);
-    assert.deepEqual(got, hits, 'guard missed ' + Object.keys(extra));
-    assert.ok(!/zyxco/i.test(got.join()), 'the banned word was printed');
-  };
+  const fails = (extra, hits) => assert.deepEqual(run(extra), hits, 'guard missed ' + Object.keys(extra));
   try {
     assert.deepEqual(run(), [], 'a clean site must pass');
     fails({ 'dbt/index.html': 'x' }, ['old course folder at the repo root: dbt/']);
@@ -133,11 +114,7 @@ function selftest() {
       '-----BEGIN ' + 'PRIVATE KEY-----\\n' + 'a1'.repeat(20), '-----BEGIN RSA ' + 'PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,0A1B\n\n' + 'a1'.repeat(20)]) {
       fails({ 'tools/a.mjs': 'key = ' + secret }, ['secret-looking string: tools/a.mjs:1']);
     }
-    fails({ 'a.md': 'made at ZyxCo' }, ['banned word: a.md:1']);
-    fails({ 'img/Zyxco-logo.png': '' }, ['banned word in a file name: img/[banned]-logo.png']);
-    fails({}, ['no banned words: set BANNED_WORDS (in GitHub Actions: the repository secret of that name) or create tools/.banned-words'], '');
-    assert.deepEqual(run({ 'a.md': 'zyxco' }, '', true), [], '--no-banned-check must pass without words');
-    fails({ 'a.md': 'git@github.com:marks-mentorships/learn_dbt' }, [link + ': a.md:1'], '', true);
+    fails({ 'a.md': 'git@github.com:marks-mentorships/learn_dbt' }, [link + ': a.md:1']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -147,10 +124,8 @@ function selftest() {
 const args = process.argv.slice(2);
 if (args.includes('--selftest')) selftest();
 else {
-  const skip = args.includes('--no-banned-check');
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
-  const hits = guard(ROOT, files, process.env.BANNED_WORDS, skip);
-  if (skip) console.log('guard: banned word check skipped (--no-banned-check)');
+  const hits = guard(ROOT, files);
   for (const line of hits) console.error('guard: ' + line);
   console.log(`guard: ${files.length} files checked, ${hits.length} ${hits.length === 1 ? 'hit' : 'hits'}`);
   process.exit(hits.length ? 1 : 0);

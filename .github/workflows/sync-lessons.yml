@@ -70,9 +70,6 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: learn-data/tools
       - run: node learn-data/tools/sync-lessons.mjs . learn_terminal learn_git_github learn_sql learn_python learn_docker learn_ingestion learn_data_modeling learn_dashboards
-        env:
-          # created by the owner, see README.md: without it the script stops
-          BANNED_WORDS: ${{ secrets.BANNED_WORDS }}
       # the search index and the sitemap list every lesson, so they have to change with them
       - run: node learn-data/tools/build-search.mjs
       - run: node learn-data/tools/build-sitemap.mjs

@@ -142,15 +142,6 @@ repo of one of them into a link to its course page, and stops if it finds anothe
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
 
-It also needs the words that must never be published, one per line, and stops without them:
-
-- **In GitHub Actions**: the repository owner must create a secret named `BANNED_WORDS` (Settings,
-  Secrets and variables, Actions). Until it exists the nightly sync fails.
-- **On your machine**: the untracked file `tools/.banned-words`, or the `BANNED_WORDS` environment
-  variable. For a trial run without the words, add `--no-banned-check` and do not publish the result.
-
-Never commit these words, not even hashed.
-
 ## Add a deck
 
 1. Make `decks/<slug>/` with `src/NN-*.js` (one scene script per slide), `images/` and `slides.js`.

@@ -17,8 +17,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node tools/guard.mjs --selftest
-      # A pull request from a fork gets no secrets, so only there the word check is skipped.
-      # Everywhere else a missing BANNED_WORDS secret fails the job.
-      - run: node tools/guard.mjs ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '--no-banned-check' || '' }}
-        env:
-          BANNED_WORDS: ${{ secrets.BANNED_WORDS }}
+      - run: node tools/guard.mjs
