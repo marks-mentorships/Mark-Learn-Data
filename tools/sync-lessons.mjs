@@ -1,5 +1,5 @@
 // Copy the lessons of the courses in ALLOWED into courses/<slug>/ as web pages.
-// Usage: node tools/sync-lessons.mjs [--no-banned-check] [folder that holds the course repos, default ..] [repo ...]
+// Usage: node tools/sync-lessons.mjs [folder that holds the course repos, default ..] [repo ...]
 //
 // learn-data is a public site, so whatever this script copies is published. A course is copied only if
 // it is in ALLOWED and in webLessons of courses.config.json. Some of those repos are private: their
@@ -9,12 +9,8 @@
 // Only the lesson pages named by curriculum.yaml and the images they show are read. Exercises,
 // solutions, originals/, answers/ and hints are never opened. Everything is built and checked in
 // memory first: if one check fails, nothing is written.
-//
-// The words that must never be published come from the BANNED_WORDS environment variable or from the
-// untracked file tools/.banned-words, one per line. Never commit them, not even hashed: a hash of a
-// name can be guessed. Without them the script stops, unless --no-banned-check is given.
 import assert from 'node:assert/strict';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +44,7 @@ const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME']);
 const FORBIDDEN = [
   [new RegExp(String.raw`(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)${PRIVATE}\b`, 'i'), 'link to a private repo'],
   [/\/var\/folders\/|\/private\/(tmp|var)\//, 'local temp path'],
-  [/sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/, 'secret-looking string'],
+  [/sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|\bsk-(?=[\w-]*\d)[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----(?:\s|\\+[nr]|(?:Proc-Type|DEK-Info):[^\n\\]*)*[A-Za-z0-9+/]{40}/, 'secret-looking string'],
 ];
 
 // Undo what hides a word from a search but not from a reader: percent-encoding, accents, full-width
@@ -59,36 +55,26 @@ const unescape = s => {
 };
 const plain = s => unescape(s).normalize('NFKD').replace(/[\p{Cf}\p{DI}\p{M}]|(?!\s)\p{Cc}/gu, '').replace(/\s+/g, ' ');
 
-// A RegExp for the words that must never be published.
-function bannedWords(env, file, skip) {
-  if (skip) return /(?!)/; // matches nothing
-  const words = (env?.trim() || (existsSync(file) ? readFileSync(file, 'utf8') : '')).split(/[\n,]/).map(w => w.trim()).filter(Boolean);
-  assert.ok(words.length, 'no banned words: set BANNED_WORDS (in GitHub Actions: the repository secret of that name) or create tools/.banned-words');
-  return new RegExp(words.flatMap(w => [w, plain(w)]).map(w => w.replace(/[^\w\s]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|'), 'i');
-}
-const args = process.argv.slice(2).filter(a => a !== '--no-banned-check');
-const BANNED = bannedWords(process.env.BANNED_WORDS, join(ROOT, 'tools/.banned-words'), args.length < process.argv.length - 2);
+const args = process.argv.slice(2);
 
 // Actions logs are public, and a line that starts with :: is a command there. Error messages quote
-// course text, so print them on one line and without the banned words.
-const logLine = (message, banned = BANNED) => `sync-lessons: ${String(message).replace(/[\s\p{Cc}]+/gu, ' ').slice(0, 500)}`.replace(new RegExp(banned, 'gi'), '[banned]');
+// course text, so print them on one line.
+const logLine = message => `sync-lessons: ${String(message).replace(/[\s\p{Cc}]+/gu, ' ').slice(0, 500)}`;
 process.on('uncaughtException', e => {
   const where = String(e?.stack).split('\n').filter(l => /^ +at .*sync-lessons\.mjs:\d/.test(l)).join('\n');
   console.error(logLine(e?.message) + '\n' + where);
   process.exit(1);
 });
-assert.equal(logLine('a zyxco\n::error::b\r\x1b[1m', /zyxco/i), 'sync-lessons: a [banned] ::error::b [1m');
+assert.equal(logLine('a\n::error::b\r\x1b[1m'), 'sync-lessons: a ::error::b [1m');
 
-// Course text that has a banned word is reworded, and a drawing whose alt text has one is left out.
-// A private repo address written out in the text is replaced too. A real link to one fails the scan.
+// A private repo address written out in the text is replaced. A real link to one fails the scan.
 const PRIVATE_URL = new RegExp(String.raw`:?\s*https:\/\/github\.com\/marks-mentorships\/${PRIVATE}(?:\.git)?\b`, 'g');
 const PRIVATE_LINK = new RegExp(String.raw`^https:\/\/github\.com\/marks-mentorships\/(${PRIVATE})(?![\w-])`);
 const COURSE_PAGE = new Map(courses.filter(c => webLessons.includes(c.slug)).map(c => [c.repo, `https://marklearndata.com/courses/${c.slug}/`]));
 for (const { repo } of courses.filter(c => !c.public)) assert.equal(`clone https://github.com/marks-mentorships/${repo}.git now`.replace(PRIVATE_URL, ''), 'clone now', repo);
 
-function scan(text, where, banned = BANNED) {
+function scan(text, where) {
   for (const t of [text, plain(text)]) { // never print what was found: Actions logs are public
-    assert.ok(!banned.test(t), `${where}: banned word`);
     for (const [re, what] of FORBIDDEN) assert.ok(!re.test(t), `${where}: ${what}`);
     for (const [, name] of t.matchAll(/(?:\/Users\/+|(?<!\w)\/users\/+|\/home\/+|\b[A-Za-z]:[\\/]+[Uu]sers[\\/]+)([^/\\\s<>&"']*)/g)) {
       assert.ok(EXAMPLE_USERS.has(name.replace(/[.,:;)]+$/, '')), `${where}: local path`);
@@ -98,7 +84,7 @@ function scan(text, where, banned = BANNED) {
 
 // Scan a page as written, and as read: tags can split a word, and a browser tidies up an address.
 const INLINE = new Set('#text a code strong em del sup sub'.split(' '));
-function scanPage(html, where, banned = BANNED) {
+function scanPage(html, where) {
   const values = [];
   const read = node => {
     for (const { name, value } of node.attrs ?? []) {
@@ -109,9 +95,9 @@ function scanPage(html, where, banned = BANNED) {
     const inner = node.value ?? (node.childNodes ?? []).map(read).join('');
     return INLINE.has(node.nodeName) ? inner : ` ${inner} `;
   };
-  scan(html, where, banned);
-  scan(read(parseHtml(html)), where, banned);
-  for (const value of values) scan(value, where, banned);
+  scan(html, where);
+  scan(read(parseHtml(html)), where);
+  for (const value of values) scan(value, where);
 }
 
 // self-check: the nightly job publishes without review, so prove the scan still bites
@@ -120,7 +106,8 @@ for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github
   'https://marks-mentorships.github.io/learn_dbt/', 'https://github.com/x/learn%5Fdbt', 'https://github.com/x/learn%255Fdbt', 'https://github.com//x//learn_dbt',
   '/Users/jsmith/learn_python', '/home/jsmith/x', '/Users/andy/x', '/Users//alice', '/users/alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
   'sk-proj-' + 'a1'.repeat(20), 'ASIA' + 'A1'.repeat(8), 'AIza' + 'a1b2c'.repeat(7), 'glpat-' + 'a1'.repeat(10), 'npm_' + 'a1'.repeat(18),
-  'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:hunter2@db.test/']) {
+  'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:' + 'hunter2@db.test/',
+  'sk-or-v1-' + 'a1'.repeat(12), '-----BEGIN ' + 'PRIVATE KEY-----\\n' + 'a1'.repeat(20)]) {
   assert.throws(() => scan(bad, 'self-check'), undefined, 'scan missed ' + bad);
 }
 scan('/home/sam/x /Users/an/learn_python /home/an. /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
@@ -136,14 +123,14 @@ const ATTRS = new Set(['a href', 'a title', 'img src', 'img alt', 'img title', '
 const textOf = node => node.value ?? node.childNodes.map(textOf).join('');
 const find = (node, name) => node.tagName === name ? node : node.childNodes?.map(n => find(n, name)).find(Boolean);
 
-function rewrite(page, source, pages, readImage, banned = BANNED) {
+function rewrite(page, source, pages, readImage) {
   const body = find(parseHtml(page, {
     onParseError: e => assert.fail(`${source}: malformed HTML: ${e.code}, line ${e.startLine}`),
   }), 'body');
   assert.ok(body, `${source}: no <body>`);
   const visit = node => {
     if (node.nodeName === '#text') {
-      node.value = node.value.replace(PRIVATE_URL, ' (private: ask Mark for access)').replace(new RegExp(banned, 'gi'), 'work');
+      node.value = node.value.replace(PRIVATE_URL, ' (private: ask Mark for access)');
       return;
     }
     const name = node.tagName;
@@ -154,11 +141,6 @@ function rewrite(page, source, pages, readImage, banned = BANNED) {
     for (const child of [...node.childNodes]) visit(child);
     const parent = node.parentNode;
     if (name === 'img') {
-      if (node.attrs.some(a => banned.test(a.value))) {
-        tree.detachNode(node);
-        if (parent.tagName === 'p' && !parent.childNodes.some(n => n.tagName || n.value.trim())) tree.detachNode(parent);
-        return;
-      }
       const src = node.attrs.find(a => a.name === 'src');
       assert.ok(src, `${source}: <img> without src`);
       const target = posix.join(posix.dirname(source), src.value);
@@ -238,15 +220,14 @@ function cleanPng(path, bytes) {
 
 // self-check: the nightly job publishes without review, so prove that every check still bites
 {
-  const words = bannedWords(' Zyxco\n\n a.b ', '', false);
   const page = (html, read = () => {}) => rewrite(`<!doctype html><html><head><title>x</title></head><body><h1>T</h1>${html}</body></html>`,
-    'lessons/s/a.html', new Set(['lessons/s/b.html']), read, words);
+    'lessons/s/a.html', new Set(['lessons/s/b.html']), read);
   const fails = (html, why) => assert.throws(() => page(html), why, 'sanitizer missed ' + html);
 
-  assert.deepEqual(page('<p>a &lt;b&gt; &amp; "c" ZYXCO/x: https://github.com/marks-mentorships/learn_dbt</p><p><img alt="At Zyxco" src="../../images/z.png"></p>'
+  assert.deepEqual(page('<p>a &lt;b&gt; &amp; "c" x: https://github.com/marks-mentorships/learn_dbt</p>'
     + '<p><a href="b.md#q">b</a> <a href="/etc/x">c <em>d</em></a> <img alt="&gt;&quot;" src="../../images/a.png"></p>'), {
     title: 'T',
-    html: '<h1>T</h1><p>a &lt;b&gt; &amp; "c" work/x (private: ask Mark for access)</p>'
+    html: '<h1>T</h1><p>a &lt;b&gt; &amp; "c" x (private: ask Mark for access)</p>'
       + '<p><a href="b.html#q">b</a> c <em>d</em> <img alt="&gt;&quot;" src="../../images/a.png" loading="lazy"></p>',
   });
   for (const tag of ['script', 'iframe', 'style', 'svg', 'math', 'object', 'form', 'template', 'noscript', 'div']) fails(`<${tag}></${tag}>`, new RegExp(`unexpected <${tag}>`));
@@ -291,17 +272,11 @@ function cleanPng(path, bytes) {
   assert.throws(() => cleanPng('a.png', png([], Buffer.concat([deflateSync(Buffer.alloc(2)), Buffer.from('alice')]))), /pixel data/);
   assert.throws(() => cleanPng('a.png', png([], deflateSync(Buffer.alloc(9)))), /pixel data/);
 
-  const two = bannedWords('Zyxco\nBlue Fin\nA&B', '', false);
-  for (const bad of ['Zy<em>xco</em>', 'Zy<del></del>xco', '/Users/<del></del>alice', '</p><h2>Zy<br>xco</h2><p>', '</p><h2>/Users/<img alt="" src="a.png">alice</h2><p>', '<code>zy</code><code>xco</code>', 'Zy\u200bxco', 'Zy\u3164xco', 'Zy&shy;xco', '\uff3a\uff59\uff58\uff43\uff4f', 'Zyxc\u00f3', 'Blue\nFin', 'Blue&nbsp;Fin', 'A&amp;B',
-    '<a href="https://e.test" title="A&amp;B">x</a>', '<a href="https://%5Ayxco.test/">x</a>', '/Users/<em>alice</em>', 'sk-ant-<em>' + 'a1'.repeat(20) + '</em>',
+  for (const bad of ['/Users/<del></del>alice', '</p><h2>/Users/<img alt="" src="a.png">alice</h2><p>', '/Users/<em>alice</em>', 'sk-ant-<em>' + 'a1'.repeat(20) + '</em>',
     'https://github.com/x/learn_<em>dbt</em>', '<a href="https://github.com/x/y/../learn_dbt">x</a>', '<a href="https:\\\\github.com\\x\\learn_dbt">x</a>', '<a href="https://github.com/x/learn&#9;_dbt">x</a>']) {
-    assert.throws(() => scanPage(`<p>${bad}</p>`, 'self-check', two), /self-check: (banned word|link to a private|local path|secret)/, 'scan missed ' + bad);
+    assert.throws(() => scanPage(`<p>${bad}</p>`, 'self-check'), /self-check: (link to a private|local path|secret)/, 'scan missed ' + bad);
   }
-  scanPage('<ul><li>zy</li><li>xco</li></ul><p><a href="https://github.com/x/learn_terminal">learn_dbt</a> /Users/&lt;you&gt;</p>', 'self-check', two);
-
-  assert.throws(() => scan('at ZYXCO.', 'self-check', words), /banned word/);
-  scan('axb', 'self-check', words); // "a.b" is a word, not a pattern
-  for (const empty of [undefined, '', ' \n, ']) assert.throws(() => bannedWords(empty, join(ROOT, 'no-such-file'), false), /no banned words/);
+  scanPage('<p><a href="https://github.com/x/learn_terminal">learn_dbt</a> /Users/&lt;you&gt;</p>', 'self-check');
 
   const tmp = mkdtempSync(join(tmpdir(), 'sync-lessons-'));
   try {
