@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/python/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Python for data, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic about Python for data: an, the analyst at a small homestay app in Hanoi, goes from a first line of code to a script that loads the bookings every night. The same topics as the free course Python for data.">
+<meta property="og:title" content="Python for data, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic about Python for data: an, the analyst at a small homestay app in Hanoi, goes from a first line of code to a script that loads the bookings every night. The same topics as the free course Python for data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/python/">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/python/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="python">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Python for data, the comic</span>
+  <a href="../../pdfs/python-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Python for data, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, cleans the same export by hand every morning. Then an learns to write a script, use functions and files, work on whole tables with pandas and DuckDB, and build a load that runs at night. 48 pages: scroll to read, or <a href="../../pdfs/python-comic.pdf" download>download the PDF</a> (12 MB). To write the code yourself, take <a href="https://github.com/marks-mentorships/learn_python">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 first lines</a> · <a href="#ch2">2 functions and files</a> · <a href="#ch3">3 whole tables</a> · <a href="#ch4">4 it runs without an</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about python: a few lines of code take a messy booking and give back a clean one.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about writing a first script and working with one booking, then a few.">
+  <img src="images/1-02-why-python.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. SQL answers questions about a table, and Python does the work around it: fetch, clean, run, repeat.">
+  <img src="images/1-03-virtual-environment.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A virtual environment is a folder with one project&#x27;s own Python and packages, and activating it makes this tab use them.">
+  <img src="images/1-04-read-the-error.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Python runs a file from top to bottom, stops at the first line that fails, and the last line of the error says why.">
+  <img src="images/1-05-numbers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A variable is a name for a value, whole numbers and decimals are different types, and money is kept in whole numbers.">
+  <img src="images/1-06-clean-text.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. String methods clean text one step at a time, and each one gives back a new text.">
+  <img src="images/1-07-f-strings.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. An f-string puts values into a sentence, and the part after the colon sets how a number looks.">
+  <img src="images/1-08-lists-and-dicts.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A table in Python is a list of dictionaries: one dictionary per row, with the column names as keys.">
+  <img src="images/1-09-if-elif-else.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Python checks the conditions from top to bottom, takes the first true one, and the indented lines belong to it.">
+  <img src="images/1-10-loop-total.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A loop runs the same lines for every row, and a total that starts at 0 before the loop adds up only the rows you want.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about naming pieces of work and using them on real files.">
+  <img src="images/2-02-functions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. A function is one name for a piece of work: values go in, a result comes out, and you write it only once.">
+  <img src="images/2-03-return-or-print.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. Print only shows a value on the screen, while return hands it back so the next line can use it.">
+  <img src="images/2-04-comprehension.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. A list comprehension is SELECT, FROM and WHERE in one line of Python.">
+  <img src="images/2-05-sorting.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. Sorted needs a key that says what to sort by, and a second value in the key decides ties.">
+  <img src="images/2-06-import-and-main.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. Any Python file can lend its functions to another file, and the main guard keeps its own run code from running then.">
+  <img src="images/2-07-read-a-log.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. Open a file with &quot;with&quot;, read it one line at a time, and it closes itself.">
+  <img src="images/2-08-csv-and-json.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A CSV file holds only text, so numbers must be converted, while JSON keeps numbers and can nest one thing inside another.">
+  <img src="images/2-09-good-rows-bad-rows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. Catch only the error you expect, keep the bad rows in their own list, and show how many there are.">
+  <img src="images/2-10-refuse-a-bad-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. When a whole file is wrong, raise an error with a clear message and stop, instead of making wrong numbers.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about working on a whole table at once, with pandas and with SQL.">
+  <img src="images/3-02-dataframe.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A DataFrame is a whole table in one variable, and one line of math works on every row.">
+  <img src="images/3-03-filter.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. A condition gives True or False for every row, and putting it in brackets keeps the True rows.">
+  <img src="images/3-04-change-with-loc.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. Picking rows first and then changing them only changes a copy, while .loc changes the real table.">
+  <img src="images/3-05-join-with-a-guard.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. Merge is JOIN, and validate stops the script when a repeated key would multiply your rows.">
+  <img src="images/3-06-revenue-per-city.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. Groupby puts rows with the same value together, and agg makes one result row per group.">
+  <img src="images/3-07-clean-the-raw-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. Clean a raw table one problem at a time, and count the rows after each step so you know where every row went.">
+  <img src="images/3-08-sql-inside-python.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. DuckDB is a database that runs inside your script and can query files directly, with values passed as parameters.">
+  <img src="images/3-09-load-it-twice.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. A load script will run again one day, so build the table new each time instead of adding the same rows.">
+  <img src="images/3-10-parquet.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A Parquet file keeps the type of every column, so nobody has to guess what is a date or a number.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about a script that fetches its own data, checks itself, and runs while everybody sleeps.">
+  <img src="images/4-02-ask-an-api.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. An API answers requests over the web with a status code and data, and you check the code before you use the data.">
+  <img src="images/4-03-keep-the-token-out.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. A token is a secret that proves who you are, so it lives in the environment and never in the code.">
+  <img src="images/4-04-every-page.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. A long list comes one page at a time, so loop until there is no next page and compare your count with the total.">
+  <img src="images/4-05-retry-with-patience.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. A busy server may work a second later, so try again, wait longer each time, and give up in the end.">
+  <img src="images/4-06-test-the-edges.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. A test is code that checks your code, and the best tests stand on both sides of the point where the answer changes.">
+  <img src="images/4-07-a-project-with-uv.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. Pyproject.toml says which packages a project needs, and uv.lock records the exact versions so every computer gets the same ones.">
+  <img src="images/4-08-a-script-with-an-exit-code.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. A script for the night takes its input from the command line, and its exit code tells the caller whether it worked.">
+  <img src="images/4-09-all-or-nothing.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. A transaction makes a group of steps all happen or none, so a failed load leaves the old rows in place.">
+  <img src="images/4-10-the-nightly-load.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. The nightly load joins everything: fetch every page, refuse an empty answer, and replace one month in one transaction.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-the-next-morning.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The work an did by hand each morning is now a script that ran before anybody woke up.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you write these scripts yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
