@@ -12,7 +12,7 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Glossary | Learn Data</title>
-<meta name="description" content="78 data and tooling terms from the Learn Data comics and courses, in plain words.">
+<meta name="description" content="440 data and tooling terms from the Learn Data comics and courses, in plain words.">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
 .jump, label, dt { font-family:var(--hand); }
@@ -54,13 +54,13 @@ dd { margin:2px 0 6px; }
 <!-- /chrome:top -->
 <main>
   <h1><span class="hi">Glossary</span></h1>
-  <p class="lede">78 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
+  <p class="lede">440 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
   <div id="filter" hidden>
     <label for="q">Filter terms</label>
     <input id="q" type="search" autocomplete="off">
     <p id="count" role="status"></p>
   </div>
-  <nav class="jump" aria-label="Jump to letter"><a href="#letter-a">A</a> <span aria-hidden="true">B</span> <a href="#letter-c">C</a> <a href="#letter-d">D</a> <a href="#letter-e">E</a> <a href="#letter-f">F</a> <a href="#letter-g">G</a> <a href="#letter-h">H</a> <a href="#letter-i">I</a> <span aria-hidden="true">J</span> <span aria-hidden="true">K</span> <a href="#letter-l">L</a> <a href="#letter-m">M</a> <span aria-hidden="true">N</span> <a href="#letter-o">O</a> <a href="#letter-p">P</a> <a href="#letter-q">Q</a> <a href="#letter-r">R</a> <a href="#letter-s">S</a> <a href="#letter-t">T</a> <span aria-hidden="true">U</span> <a href="#letter-v">V</a> <a href="#letter-w">W</a> <span aria-hidden="true">X</span> <span aria-hidden="true">Y</span> <span aria-hidden="true">Z</span></nav>
+  <nav class="jump" aria-label="Jump to letter"><a href="#letter-a">A</a> <a href="#letter-b">B</a> <a href="#letter-c">C</a> <a href="#letter-d">D</a> <a href="#letter-e">E</a> <a href="#letter-f">F</a> <a href="#letter-g">G</a> <a href="#letter-h">H</a> <a href="#letter-i">I</a> <a href="#letter-j">J</a> <a href="#letter-k">K</a> <a href="#letter-l">L</a> <a href="#letter-m">M</a> <a href="#letter-n">N</a> <a href="#letter-o">O</a> <a href="#letter-p">P</a> <a href="#letter-q">Q</a> <a href="#letter-r">R</a> <a href="#letter-s">S</a> <a href="#letter-t">T</a> <a href="#letter-u">U</a> <a href="#letter-v">V</a> <a href="#letter-w">W</a> <a href="#letter-x">X</a> <span aria-hidden="true">Y</span> <span aria-hidden="true">Z</span></nav>
   <section id="letter-a">
     <h2>A</h2>
     <dl>
@@ -68,19 +68,166 @@ dd { margin:2px 0 6px; }
         <dt><a href="#absolute-path">Absolute path</a></dt>
         <dd>A path that starts at <code>/</code> or <code>~</code>. It works from any folder. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="accumulating-snapshot">
+        <dt><a href="#accumulating-snapshot">Accumulating snapshot</a></dt>
+        <dd>A fact table with one row per process, such as a booking, and a date column for each step. The row is updated as steps happen. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="act">
+        <dt><a href="#act">act</a></dt>
+        <dd>A tool that runs workflows on your own computer, in Docker. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="action">
+        <dt><a href="#action">Action</a></dt>
+        <dd>A ready-made step from another repo, used with <code>uses:</code>, such as <code>actions/checkout</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="actionlint">
+        <dt><a href="#actionlint">actionlint</a></dt>
+        <dd>A linter for workflow files. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="activate">
+        <dt><a href="#activate">Activate</a></dt>
+        <dd>To make one terminal tab use a virtual environment: <code>source .venv/bin/activate</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="additive-measure">
+        <dt><a href="#additive-measure">Additive measure</a></dt>
+        <dd>A measure you can add up over every dimension, such as revenue. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="additive-metric">
+        <dt><a href="#additive-metric">Additive metric</a></dt>
+        <dd>A metric whose parts add up to the total, such as revenue by city or by day. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="address">
+        <dt><a href="#address">Address</a></dt>
+        <dd>The name of a resource inside Terraform: its type and label, such as <code>local_file.readme</code>. With <code>for_each</code> a key follows, such as <code>local_file.layer[&quot;gold&quot;]</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="aggregate-function">
+        <dt><a href="#aggregate-function">Aggregate function</a></dt>
+        <dd>A function that turns many rows into one value, such as <code>COUNT</code>, <code>SUM</code> or <code>AVG</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
       <div class="term" id="alias">
         <dt><a href="#alias">Alias</a></dt>
         <dd>A short name you give to a longer command. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+        <dd>A name you give to a column or a table inside one query, with <code>AS</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="altair">
+        <dt><a href="#altair">Altair</a></dt>
+        <dd>The Python library this course uses for charts. You name the data, a mark and the encodings. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
       </div>
       <div class="term" id="answer-file">
         <dt><a href="#answer-file">Answer file</a></dt>
         <dd><code>answers/&lt;id&gt;.txt</code>, where the learner writes a name or a commit subject for a detective exercise. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+      </div>
+      <div class="term" id="anti-join">
+        <dt><a href="#anti-join">Anti-join</a></dt>
+        <dd>A query that keeps the rows without a match, for example listings that nobody booked. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="api">
+        <dt><a href="#api">API</a></dt>
+        <dd>A program that answers requests from other programs. The practice API of this course runs on your own computer. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A way for one program to ask another for data. Here you send HTTP requests and get JSON back. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>An address that a program calls to get data. The booking API answers with JSON. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="api-key">
+        <dt><a href="#api-key">API key</a></dt>
+        <dd>A secret text that tells the API who is asking. Keep it in an environment variable, not in the code. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="apply">
+        <dt><a href="#apply">Apply</a></dt>
+        <dd>Carry out a plan and record the result in the state. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="apptest">
+        <dt><a href="#apptest">AppTest</a></dt>
+        <dd>The part of Streamlit that runs an app without a browser, so that a test can click and read values. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="arn">
+        <dt><a href="#arn">ARN</a></dt>
+        <dd>Amazon Resource Name, the full name of a thing in AWS, such as <code>arn:aws:s3:::homestay-lake</code>. Policies use it. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="artifact">
+        <dt><a href="#artifact">Artifact</a></dt>
+        <dd>A file that a run uploads. Later jobs and people can download it. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="asset">
+        <dt><a href="#asset">Asset</a></dt>
+        <dd>A named piece of data; updating it can start other DAGs. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="at-least-once">
+        <dt><a href="#at-least-once">At least once</a></dt>
+        <dd>Each message is handled once or more. A crash can repeat messages. It happens when you commit the offset after the work. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="at-most-once">
+        <dt><a href="#at-most-once">At most once</a></dt>
+        <dd>Each message is handled once or not at all. A crash can lose messages. It happens when you commit the offset before the work. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="attribute">
+        <dt><a href="#attribute">Attribute</a></dt>
+        <dd>A column that describes something and that you filter or group by. Most live in a dimension, such as <code>room_type</code>. Some stay on the fact, such as <code>platform</code> and <code>state</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="average-booking-value">
+        <dt><a href="#average-booking-value">Average booking value</a></dt>
+        <dd>Paid revenue divided by paid bookings for the same period. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+    </dl>
+  </section>
+  <section id="letter-b">
+    <h2>B</h2>
+    <dl>
+      <div class="term" id="backend">
+        <dt><a href="#backend">Backend</a></dt>
+        <dd>Where the state is kept. The default is a file in the folder. A team uses a shared place, such as an S3 bucket. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="backfill">
+        <dt><a href="#backfill">Backfill</a></dt>
+        <dd>Loading an old period again, or for the first time. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>Creating DAG runs for past dates on request. **Catchup** is Airflow doing this by itself for missed schedule dates. <span class="from">Airflow course</span></dd>
+        <dd>Running the pipeline for days in the past, one day after the other. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="backoff">
+        <dt><a href="#backoff">Backoff</a></dt>
+        <dd>Waiting longer after each failed try. **Exponential backoff** doubles the wait each time. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="bi-tool">
+        <dt><a href="#bi-tool">BI tool</a></dt>
+        <dd>Business intelligence tool: software that lets people read, filter and share data without writing an app. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="bind-mount">
+        <dt><a href="#bind-mount">Bind mount</a></dt>
+        <dd>A folder or file on your computer that a container sees at a path of its own. Both sides use the same files. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="bridge-table">
+        <dt><a href="#bridge-table">Bridge table</a></dt>
+        <dd>A table between two things that match many to many, such as listings and amenities. Its name starts with <code>bridge_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="broker">
+        <dt><a href="#broker">Broker</a></dt>
+        <dd>The program that stores messages and serves them to clients. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="bucket">
+        <dt><a href="#bucket">Bucket</a></dt>
+        <dd>A named container for objects in S3. On real AWS, two accounts cannot normally use the same bucket name. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="build-cache">
+        <dt><a href="#build-cache">Build cache</a></dt>
+        <dd>The saved results of earlier build steps. Docker uses a result again until a step or its files change, and then runs that step and all later ones. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="build-context">
+        <dt><a href="#build-context">Build context</a></dt>
+        <dd>The folder you give to <code>docker build</code>. The build can copy files only from there. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-c">
     <h2>C</h2>
     <dl>
+      <div class="term" id="cache">
+        <dt><a href="#cache">Cache</a></dt>
+        <dd>A store of earlier results. With the same arguments, a cached function returns its stored result and does not run the query again. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+        <dd>Files that a workflow keeps between runs to save time. A job must still work when the cache is empty. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="case">
+        <dt><a href="#case">CASE</a></dt>
+        <dd>An expression that turns conditions into values. It returns the value of the first condition that is true. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
       <div class="term" id="catalogue">
         <dt><a href="#catalogue">Catalogue</a></dt>
         <dd>The list of all courses, live and coming soon, on the courses page. <span class="from">Learn Data</span></dd>
@@ -89,13 +236,58 @@ dd { margin:2px 0 6px; }
         <dt><a href="#catch-up-script">Catch-up script</a></dt>
         <dd>A script that rebuilds, in a fresh learner account, every object the course expects to exist by the end of a given stage. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
       </div>
+      <div class="term" id="cd-continuous-delivery-or-deployment">
+        <dt><a href="#cd-continuous-delivery-or-deployment">CD (continuous delivery or deployment)</a></dt>
+        <dd>Bringing a checked change to its users with an automated process. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="cheat-sheet">
         <dt><a href="#cheat-sheet">Cheat sheet</a></dt>
         <dd>A short reference that lists the commands or ideas of one subject, to look things up rather than to learn them. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="check">
+        <dt><a href="#check">Check</a></dt>
+        <dd>Anything that ends green or red, such as a linter, a test or a job in a pull request. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="check-rule">
+        <dt><a href="#check-rule">Check rule</a></dt>
+        <dd>One entry of <code>dbt_checks.rules</code> in <code>curriculum.yaml</code>, run when the learner presses <code>v</code>. <span class="from">dbt course</span></dd>
+      </div>
       <div class="term" id="checker">
         <dt><a href="#checker">Checker</a></dt>
         <dd>The code that decides whether an exercise passes, by running tests or querying the tool the exercise targets. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+      </div>
+      <div class="term" id="checkpoint">
+        <dt><a href="#checkpoint">Checkpoint</a></dt>
+        <dd>The exercise at the end of a stage. Most checkpoints look at your own files and your own warehouse, not at a temporary copy. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="child-table">
+        <dt><a href="#child-table">Child table</a></dt>
+        <dd>A table dlt makes from a list inside a row, here <code>bookings__extras</code>. The column <code>_dlt_parent_id</code> points at the parent row. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="ci-continuous-integration">
+        <dt><a href="#ci-continuous-integration">CI (continuous integration)</a></dt>
+        <dd>Running the same checks on every change, on a clean machine, before the change is merged. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="clause">
+        <dt><a href="#clause">Clause</a></dt>
+        <dd>One part of a query, such as <code>WHERE</code> or <code>ORDER BY</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="cluster">
+        <dt><a href="#cluster">Cluster</a></dt>
+        <dd>The CeleryExecutor setup in Docker Compose on port 8091. Used in stage 3. <span class="from">Airflow course</span></dd>
+        <dd>The Spark Standalone containers: <code>spark-master</code>, <code>spark-worker-1</code> and <code>spark-worker-2</code>. <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="cluster-exercise">
+        <dt><a href="#cluster-exercise">Cluster exercise</a></dt>
+        <dd>An exercise you submit with <code>spark-submit</code> to the cluster. The verifier reads the run from the History Server (<code>verifier: cluster</code>). <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="coalesce">
+        <dt><a href="#coalesce">COALESCE</a></dt>
+        <dd>A function that returns its first argument that is not NULL. Use it to give a missing value a fallback. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="column">
+        <dt><a href="#column">Column</a></dt>
+        <dd>One named kind of fact in a table, such as <code>price_per_night</code>. Every value in it has the same type. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
       </div>
       <div class="term" id="comic">
         <dt><a href="#comic">Comic</a></dt>
@@ -105,15 +297,71 @@ dd { margin:2px 0 6px; }
         <dt><a href="#command">Command</a></dt>
         <dd>A line you type and run with Enter, such as <code>ls -la</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="command-line-argument">
+        <dt><a href="#command-line-argument">Command-line argument</a></dt>
+        <dd>A value typed after the name of a script: <code>2026-03</code> in <code>python report.py 2026-03</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
       <div class="term" id="commit">
         <dt><a href="#commit">Commit</a></dt>
         <dd>A saved snapshot of your project in Git. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="committed-offset">
+        <dt><a href="#committed-offset">Committed offset</a></dt>
+        <dd>The bookmark of a group in one partition: the offset of the next message to read. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="compaction">
+        <dt><a href="#compaction">Compaction</a></dt>
+        <dd>Cleaning a topic by key: the broker keeps at least the newest message of each key and removes older ones later. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="compose-project">
+        <dt><a href="#compose-project">Compose project</a></dt>
+        <dd>The name that groups what Compose made for one stack. It comes from <code>name:</code> in the file, from <code>-p</code>, or from the folder name. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="comprehension">
+        <dt><a href="#comprehension">Comprehension</a></dt>
+        <dd>A list, dictionary or set built from a loop in one line: <code>[b[&quot;city&quot;] for b in bookings]</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="concurrency-group">
+        <dt><a href="#concurrency-group">Concurrency group</a></dt>
+        <dd>A name shared by jobs or runs that must not run at the same time. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="configuration">
+        <dt><a href="#configuration">Configuration</a></dt>
+        <dd>All <code>.tf</code> files in one folder, read together. The order of the files and blocks does not matter. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="conformed-dimension">
+        <dt><a href="#conformed-dimension">Conformed dimension</a></dt>
+        <dd>A dimension that several fact tables share, with the same keys and the same meaning. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="connection">
+        <dt><a href="#connection">Connection</a></dt>
+        <dd>An open link from a program to a database. Close it when you are done, so that other programs can open the file. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="consumer">
+        <dt><a href="#consumer">Consumer</a></dt>
+        <dd>A program that reads messages from a topic. Reading does not remove them. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="consumer-group">
+        <dt><a href="#consumer-group">Consumer group</a></dt>
+        <dd>Consumers with the same <code>group.id</code> that share the partitions of a topic. Each partition goes to one consumer of the group. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="container">
+        <dt><a href="#container">Container</a></dt>
+        <dd>One run of an image, with its own name, files and state. It still exists after it stops, until you remove it. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="conversion">
+        <dt><a href="#conversion">Conversion</a></dt>
+        <dd>The share of visits that become a paid booking: paid bookings divided by visits. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
       </div>
       <div class="term" id="course">
         <dt><a href="#course">Course</a></dt>
         <dd>One subject taught from start to finish with lessons and exercises that run on your own computer. <span class="from">Learn Data</span></dd>
         <dd>One subject taught from start to finish in the learner's terminal, made of stages. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
         <dd>One subject taught end to end in its own folder, with its own stages, lessons and exercises. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+      </div>
+      <div class="term" id="course-folder">
+        <dt><a href="#course-folder">Course folder</a></dt>
+        <dd>The clone of this repo. <code>dbt-learn</code> and the scripts run from here. <span class="from">dbt course</span></dd>
       </div>
       <div class="term" id="course-window">
         <dt><a href="#course-window">Course window</a></dt>
@@ -123,18 +371,180 @@ dd { margin:2px 0 6px; }
         <dt><a href="#course-workspace">Course workspace</a></dt>
         <dd>The one shared Snowflake workspace the learner creates in Stage 0 and keeps adding files to through the Snowflake course. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
       </div>
+      <div class="term" id="cross-product">
+        <dt><a href="#cross-product">Cross product</a></dt>
+        <dd>Every row of one table next to every row of the other. It is usually the sign of a missing join condition. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="csv">
+        <dt><a href="#csv">CSV</a></dt>
+        <dd>A text file with one row per line and commas between the values. Every value in it is text. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A text file with one row per line and a separator between values. It holds no types: every value is text. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="cte">
+        <dt><a href="#cte">CTE</a></dt>
+        <dd>A named step at the start of a query, written <code>WITH name AS (...)</code>. The letters stand for common table expression. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="cursor-field">
+        <dt><a href="#cursor-field">Cursor field</a></dt>
+        <dd>The column that shows what changed, here <code>updated_at</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
     </dl>
   </section>
   <section id="letter-d">
     <h2>D</h2>
     <dl>
+      <div class="term" id="dag">
+        <dt><a href="#dag">DAG</a></dt>
+        <dd>A workflow defined in Python: tasks and the order they run in. <span class="from">Airflow course</span></dd>
+        <dd>A list of tasks and the order they run in, with no circles. Airflow reads it from a Python file. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="dag-run">
+        <dt><a href="#dag-run">DAG run</a></dt>
+        <dd>One execution of a DAG. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="data-contract">
+        <dt><a href="#data-contract">Data contract</a></dt>
+        <dd>A written rule about which fields must arrive, with which types, and what happens when they do not. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="data-lake">
+        <dt><a href="#data-lake">Data lake</a></dt>
+        <dd>Storage that keeps data as files. This course uses three layers: bronze (raw), silver (cleaned) and gold (ready for reports). <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="data-source">
+        <dt><a href="#data-source">Data source</a></dt>
+        <dd>A block that reads or computes something and creates nothing, such as <code>aws_iam_policy_document</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="data-test">
+        <dt><a href="#data-test">Data test</a></dt>
+        <dd>A dbt test that looks for bad rows in a table. With the default settings, one bad row makes it fail. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+        <dd>A query that looks for bad rows. dbt reports a failure when the query finds any. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="database">
+        <dt><a href="#database">Database</a></dt>
+        <dd>A place that keeps data in tables and answers queries about it. In this course it is one file, <code>homestay.duckdb</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="dataframe">
+        <dt><a href="#dataframe">DataFrame</a></dt>
+        <dd>A pandas table: rows, named columns, and one type per column. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="dataset">
+        <dt><a href="#dataset">Dataset</a></dt>
+        <dd>The TPC-H Parquet files you generate under <code>data/</code>. <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="date">
+        <dt><a href="#date">DATE</a></dt>
+        <dd>A day without a time, such as <code>2020-01-31</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="date-dimension">
+        <dt><a href="#date-dimension">Date dimension</a></dt>
+        <dd>A table with one row per calendar day, including days on which nothing happened. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="date-spine">
+        <dt><a href="#date-spine">Date spine</a></dt>
+        <dd>A list of every day in a period. Left join your data to it to show the days on which nothing happened. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="dead-letter-queue-dlq">
+        <dt><a href="#dead-letter-queue-dlq">Dead letter queue (DLQ)</a></dt>
+        <dd>A topic for messages that could not be handled, kept so that somebody can look at them. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
       <div class="term" id="deck">
         <dt><a href="#deck">Deck</a></dt>
         <dd>A set of slides on one subject, with its own viewer and a PDF. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="declarative">
+        <dt><a href="#declarative">Declarative</a></dt>
+        <dd>You write the end result, not the steps. Terraform works out the steps. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="defer">
+        <dt><a href="#defer">Defer</a></dt>
+        <dd>Reading a model that you did not build from another place, usually production. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="degenerate-dimension">
+        <dt><a href="#degenerate-dimension">Degenerate dimension</a></dt>
+        <dd>An id or label that stays in the fact table and has no dimension table of its own, such as <code>booking_id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="delivery-report">
+        <dt><a href="#delivery-report">Delivery report</a></dt>
+        <dd>The answer for one message: it was stored at this partition and offset, or it failed with this error. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="delta">
+        <dt><a href="#delta">Delta</a></dt>
+        <dd>The change that <code>st.metric</code> shows under the value, compared with an earlier period. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
       <div class="term" id="demo-course">
         <dt><a href="#demo-course">Demo course</a></dt>
         <dd>A course with reading lessons only and no exercises or checker. None remain. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+      </div>
+      <div class="term" id="deploy">
+        <dt><a href="#deploy">Deploy</a></dt>
+        <dd>Putting a version in the place where its users read it. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="destroy">
+        <dt><a href="#destroy">Destroy</a></dt>
+        <dd>Remove the resources that the state lists. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="dictionary">
+        <dt><a href="#dictionary">Dictionary</a></dt>
+        <dd>Pairs of a key and a value, such as <code>{&quot;city&quot;: &quot;Hue&quot;}</code>. You look up a value by its key. One table row fits in one dictionary. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="dimension">
+        <dt><a href="#dimension">Dimension</a></dt>
+        <dd>A table that describes who, what, where or when. Its name starts with <code>dim_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+        <dd>A table that describes the things in the facts, such as listings, users and dates. You group and filter by its columns. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="dimension-table">
+        <dt><a href="#dimension-table">Dimension table</a></dt>
+        <dd>A table that describes things that facts refer to, such as listings. Its name starts with <code>dim_</code> here. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="dimensional-model">
+        <dt><a href="#dimensional-model">Dimensional model</a></dt>
+        <dd>A copy of an app's data arranged into fact tables and dimensions, so that questions are short to write and hard to get wrong. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="distinct-count">
+        <dt><a href="#distinct-count">Distinct count</a></dt>
+        <dd>The number of different things, such as guests. Distinct counts of several months do not add up to the count for the quarter. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="dlt">
+        <dt><a href="#dlt">dlt</a></dt>
+        <dd>A Python library for extract and load. It finds types, creates tables and saves the state. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="dlt-source">
+        <dt><a href="#dlt-source">dlt source</a></dt>
+        <dd>In dlt, a group of resources, such as all the endpoints of one API. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="docker-client">
+        <dt><a href="#docker-client">Docker client</a></dt>
+        <dd>The <code>docker</code> command you type. It sends your request to the Docker server. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="docker-compose">
+        <dt><a href="#docker-compose">Docker Compose</a></dt>
+        <dd>The part of Docker that starts several containers from one file, with <code>docker compose</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="docker-server">
+        <dt><a href="#docker-server">Docker server</a></dt>
+        <dd>The program that builds images and runs containers. On a Mac it runs inside a small Linux virtual machine. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="dockerfile">
+        <dt><a href="#dockerfile">Dockerfile</a></dt>
+        <dd>A text file with the steps that build an image. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="dockerignore">
+        <dt><a href="#dockerignore"><code>.dockerignore</code></a></dt>
+        <dd>A file that lists what to leave out of the build context, such as secrets and large data files. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="drift">
+        <dt><a href="#drift">Drift</a></dt>
+        <dd>A difference between the real thing and the state, because something changed outside Terraform. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="drilling-across">
+        <dt><a href="#drilling-across">Drilling across</a></dt>
+        <dd>Adding up each fact table on its own to the same columns, then joining the results. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="duckdb">
+        <dt><a href="#duckdb">DuckDB</a></dt>
+        <dd>The database this course uses. It runs inside one program on your computer, with no server and no account. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>A database that runs inside your Python program. It needs no server and reads CSV files, Parquet files and DataFrames. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A database that runs inside your Python program and keeps its data in one file. It needs no server. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
       </div>
     </dl>
   </section>
@@ -145,25 +555,108 @@ dd { margin:2px 0 6px; }
         <dt><a href="#ecosystem-bar">Ecosystem bar</a></dt>
         <dd>The thin line at the top of every page that links markmentorship.com and marklearndata.com and marks the site you are on. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="edge-case">
+        <dt><a href="#edge-case">Edge case</a></dt>
+        <dd>A value where the rule changes, such as exactly 7 nights when the discount starts at 7. Most mistakes hide there. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="elt">
+        <dt><a href="#elt">ELT</a></dt>
+        <dd>Extract, load, transform: load the raw data into the warehouse first and transform it there. ETL transforms the data before loading it. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="encoding">
+        <dt><a href="#encoding">Encoding</a></dt>
+        <dd>The link between a column and something you can see, such as the x position or the color. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
       <div class="term" id="engine">
         <dt><a href="#engine">Engine</a></dt>
         <dd>The program every course shares. It knows how to run a course and nothing about any subject. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
+        <dd>learn_engine, the shared runner that provides the CLI, progress and quizzes. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="environment">
+        <dt><a href="#environment">Environment</a></dt>
+        <dd>A named place to deploy to, such as <code>production</code>, with its own rules and secrets in GitHub. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
       </div>
       <div class="term" id="environment-variable">
         <dt><a href="#environment-variable">Environment variable</a></dt>
         <dd>A named value that the shell passes to the programs it starts. <code>export</code> creates one. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+        <dd>A named value that lives in the terminal session, outside the code. Scripts read secrets such as tokens from it. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A named value that a program reads when it starts. Containers get their settings this way, with <code>-e</code> or in compose.yaml. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="etl-and-elt">
+        <dt><a href="#etl-and-elt">ETL and ELT</a></dt>
+        <dd>The order of the steps. ETL transforms before the load. ELT loads first and transforms inside the warehouse, so a mistake can be redone from the raw copy. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="event">
+        <dt><a href="#event">Event</a></dt>
+        <dd>A fact with a time: something that happened, such as &quot;booking 1105 was created at 09:01:08&quot;. It never changes. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="event-time">
+        <dt><a href="#event-time">Event time</a></dt>
+        <dd>When something happened in the real world. In the data it is <code>event_time</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="evolve-and-freeze">
+        <dt><a href="#evolve-and-freeze">Evolve and freeze</a></dt>
+        <dd>Two contract settings in dlt. Evolve accepts the change. Freeze stops the load. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="exactly-once">
+        <dt><a href="#exactly-once">Exactly once</a></dt>
+        <dd>The result is as if each message was handled once. Kafka transactions give it from topic to topic. For a database you need an idempotent sink, or offsets stored in the same transaction as the rows. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="exception">
+        <dt><a href="#exception">Exception</a></dt>
+        <dd>An error that Python raises while the code runs, such as <code>ValueError</code>. It stops the script unless the code catches it with <code>try</code> and <code>except</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
       <div class="term" id="exercise">
         <dt><a href="#exercise">Exercise</a></dt>
         <dd>Work the learner does until the verifier passes it, or skips. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
         <dd>A file the learner edits until the checker passes it. The learner cannot move past an exercise until it passes. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a></span></dd>
+        <dd>A Python file the learner edits until it passes its checks. <span class="from">Airflow course</span></dd>
         <dd>A file the learner edits until the checker passes it. The learner cannot move past an exercise until it passes or they skip it. <span class="from"><a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+      </div>
+      <div class="term" id="exercise-page">
+        <dt><a href="#exercise-page">Exercise page</a></dt>
+        <dd>The file under <code>exercises/</code> with the goal and steps. The learner reads it and changes the project, not the page. <span class="from">dbt course</span></dd>
+      </div>
+      <div class="term" id="exit-code">
+        <dt><a href="#exit-code">Exit code</a></dt>
+        <dd>The number a program returns when it ends. 0 means it worked, any other number means it failed. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>The number a program gives back when it ends. 0 means success, and any other number means that something went wrong. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+        <dd>The number a command leaves behind when it ends. 0 means success, and any other number means failure. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="extract">
+        <dt><a href="#extract">Extract</a></dt>
+        <dd>Get a copy of the data out of the source. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-f">
     <h2>F</h2>
     <dl>
+      <div class="term" id="f-string">
+        <dt><a href="#f-string">f-string</a></dt>
+        <dd>Text with an <code>f</code> before the quotes. Python replaces each <code>{...}</code> with a value: <code>f&quot;{nights} nights&quot;</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="fact-table">
+        <dt><a href="#fact-table">Fact table</a></dt>
+        <dd>A table of things that happened, with numbers and keys to the dimensions. Its name starts with <code>fct_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+        <dd>A table of events or measurements, such as bookings. Its name starts with <code>fct_</code> here. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+        <dd>A table of events with numbers you can add up. Here it is <code>fct_bookings</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="fan-out">
+        <dt><a href="#fan-out">Fan-out</a></dt>
+        <dd>A join that repeats rows because one row matches several rows in the other table. Sums over the repeated rows are too high. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>A join that repeats rows because one row matches many. Sums after it are too high. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+        <dd>A join that repeats rows because one row matches several rows on the other side. Sums after such a join are too high. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+        <dd>A join that repeats rows because the key is not unique on the other side. Sums get too big, and there is no error message. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="file-check">
+        <dt><a href="#file-check">File check</a></dt>
+        <dd>A check that a dataset or table exists and is large enough (<code>verifier: file</code>). <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="filter">
+        <dt><a href="#filter">Filter</a></dt>
+        <dd>A condition that keeps some rows and drops the others. <code>WHERE</code> filters rows, and <code>HAVING</code> filters groups. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
       <div class="term" id="fixed-check">
         <dt><a href="#fixed-check">Fixed check</a></dt>
         <dd>The part of an agent exercise's check that runs the learner's code against a fake model, so it gives the same result every time. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
@@ -172,15 +665,50 @@ dd { margin:2px 0 6px; }
         <dt><a href="#folder-directory">Folder (directory)</a></dt>
         <dd>A place that holds files and other folders. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="for-each">
+        <dt><a href="#for-each">for_each</a></dt>
+        <dd>Makes one copy of a resource or module for each element of a map or a set of strings. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="foreign-key">
+        <dt><a href="#foreign-key">Foreign key</a></dt>
+        <dd>A column that holds the <code>id</code> of a row in another table. <code>bookings.user_id</code> holds a <code>users.id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>A column that points at a row in another table. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="formatter">
+        <dt><a href="#formatter">Formatter</a></dt>
+        <dd>A tool that rewrites the layout of code, such as spaces and line breaks, without changing what the code does. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="fresh-clone">
+        <dt><a href="#fresh-clone">Fresh clone</a></dt>
+        <dd>A new copy of a repo from Git, with nothing extra from your laptop. If the project works there, nothing is missing from the repo. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="freshness">
+        <dt><a href="#freshness">Freshness</a></dt>
+        <dd>How old the newest row in the warehouse is. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>How recent the data is. This course shows it as the last booking date in the data. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+        <dd>How recent the data is. The dashboard shows it as the last day that was loaded. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
       <div class="term" id="full-course">
         <dt><a href="#full-course">Full course</a></dt>
         <dd>A course with lessons, exercises, hints, quizzes and a checker, taken through the course CLI. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+      </div>
+      <div class="term" id="full-load">
+        <dt><a href="#full-load">Full load</a></dt>
+        <dd>Fetch everything and replace the table. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="function">
+        <dt><a href="#function">Function</a></dt>
+        <dd>A named piece of code that takes values and returns a result. You run it by calling it: <code>stay_cost(850_000, 3)</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-g">
     <h2>G</h2>
     <dl>
+      <div class="term" id="gate-job">
+        <dt><a href="#gate-job">Gate job</a></dt>
+        <dd>One last job, here <code>ci-ok</code>, that is green only when all the others succeeded. The ruleset requires only this one. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="gh">
         <dt><a href="#gh">gh</a></dt>
         <dd>GitHub's command line tool. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
@@ -193,18 +721,70 @@ dd { margin:2px 0 6px; }
         <dt><a href="#github-exercise">GitHub exercise</a></dt>
         <dd>An exercise checked with <code>gh</code> against the learner's own practice repo. It has no seed and no reference solution. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
       </div>
+      <div class="term" id="given-file">
+        <dt><a href="#given-file">Given file</a></dt>
+        <dd>A file of the project that is already finished. You read it and use it, but you do not edit it. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="grain">
+        <dt><a href="#grain">Grain</a></dt>
+        <dd>What one row stands for. The grain of <code>payments</code> is one payment try, not one booking. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>What one row of a table stands for. Say it as &quot;one row per ...&quot;. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+        <dd>What one row of a table stands for. One row of <code>fct_bookings</code> is one booking. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+        <dd>What one row of a table stands for. The grain of <code>fct_bookings</code> is one booking. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="group">
+        <dt><a href="#group">Group</a></dt>
+        <dd>All rows that share the same value in the <code>GROUP BY</code> columns. The query returns one row per group. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="guardrail">
+        <dt><a href="#guardrail">Guardrail</a></dt>
+        <dd>A metric that must not get worse while a team improves another one, such as the cancellation rate. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
     </dl>
   </section>
   <section id="letter-h">
     <h2>H</h2>
     <dl>
+      <div class="term" id="half-open-range">
+        <dt><a href="#half-open-range">Half-open range</a></dt>
+        <dd>A range that includes its start and leaves out its end: <code>&gt;= '2020-01-01' AND &lt; '2020-02-01'</code>. It cannot lose the last day of the month. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>A range that includes its start and leaves out its end: <code>valid_from &lt;= d AND d &lt; valid_to</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="half-open-window">
+        <dt><a href="#half-open-window">Half-open window</a></dt>
+        <dd>A period that includes its start and not its end. Windows that touch leave no gap and load no row twice. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="hard-delete">
+        <dt><a href="#hard-delete">Hard delete</a></dt>
+        <dd>A row that is removed from the source. It leaves no <code>updated_at</code> behind, so an incremental load does not see it. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="hash-join">
+        <dt><a href="#hash-join">Hash join</a></dt>
+        <dd>A join step that puts one table into a lookup table in memory and then looks up every row of the other. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="hcl">
+        <dt><a href="#hcl">HCL</a></dt>
+        <dd>The language of <code>.tf</code> files. It is made of blocks with arguments inside. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="healthcheck">
+        <dt><a href="#healthcheck">Healthcheck</a></dt>
+        <dd>A command that Docker runs again and again inside a container to see if the program is ready, not only started. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
       <div class="term" id="hidden-file">
         <dt><a href="#hidden-file">Hidden file</a></dt>
         <dd>A file whose name starts with a dot. Plain <code>ls</code> does not show it; <code>ls -a</code> does. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="high-watermark">
+        <dt><a href="#high-watermark">High watermark</a></dt>
+        <dd>The offset that the next message in a partition will get, as <code>./rpk topic describe -p</code> shows it. It has nothing to do with the watermark of event time. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
       <div class="term" id="hint">
         <dt><a href="#hint">Hint</a></dt>
         <dd>Help for one exercise, given in order from a nudge to the full answer. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
+      </div>
+      <div class="term" id="history-server">
+        <dt><a href="#history-server">History Server</a></dt>
+        <dd>The web page and API at http://localhost:18080 that keeps finished Spark runs. <span class="from">Spark course</span></dd>
       </div>
       <div class="term" id="home-folder">
         <dt><a href="#home-folder">Home folder</a></dt>
@@ -213,21 +793,143 @@ dd { margin:2px 0 6px; }
       <div class="term" id="hook">
         <dt><a href="#hook">Hook</a></dt>
         <dd>A fixed point where the engine lets a course add its own behaviour. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
+        <dd>A reusable connection to an outside system, used inside tasks and operators. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="hot-partition">
+        <dt><a href="#hot-partition">Hot partition</a></dt>
+        <dd>A partition that gets far more messages than the others, because one key is far more common. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-i">
     <h2>I</h2>
     <dl>
+      <div class="term" id="iam">
+        <dt><a href="#iam">IAM</a></dt>
+        <dd>The AWS service that decides who may do what. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="idempotent">
+        <dt><a href="#idempotent">Idempotent</a></dt>
+        <dd>Running it twice gives the same result as running it once. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>Doing it twice gives the same result as doing it once. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+        <dd>Safe to run again. The second run leaves the same rows as the first. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="image">
+        <dt><a href="#image">Image</a></dt>
+        <dd>A packaged file system plus the settings for starting it, such as the default command. It does not change after it is built. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="import">
+        <dt><a href="#import">Import</a></dt>
+        <dd>Bring a resource that already exists under Terraform's management, without creating it again. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="incremental-load">
+        <dt><a href="#incremental-load">Incremental load</a></dt>
+        <dd>Fetch only the rows that changed since the last run. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="index">
+        <dt><a href="#index">Index</a></dt>
+        <dd>The labels of the rows of a DataFrame. A filter keeps the labels, so they can have gaps. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="infrastructure-as-code">
+        <dt><a href="#infrastructure-as-code">Infrastructure as code</a></dt>
+        <dd>Text files say what must exist, and a program builds it. The files can be reviewed, repeated and kept in Git. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="ingestion">
+        <dt><a href="#ingestion">Ingestion</a></dt>
+        <dd>Getting data out of its source and into the warehouse. It is the extract and load steps together. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="inner-join">
+        <dt><a href="#inner-join">Inner join</a></dt>
+        <dd>A join that keeps only the rows with a match in both tables. <code>JOIN</code> alone means <code>INNER JOIN</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="input-metric">
+        <dt><a href="#input-metric">Input metric</a></dt>
+        <dd>A metric that a team can change soon, such as visits or conversion. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
       <div class="term" id="item">
         <dt><a href="#item">Item</a></dt>
         <dd>One step of a course: a lesson or an exercise. It has an id that never changes meaning. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
       </div>
     </dl>
   </section>
+  <section id="letter-j">
+    <h2>J</h2>
+    <dl>
+      <div class="term" id="job">
+        <dt><a href="#job">Job</a></dt>
+        <dd>A group of steps that run on one runner. Jobs run at the same time unless <code>needs:</code> puts them in order. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="job-output">
+        <dt><a href="#job-output">Job output</a></dt>
+        <dd>A small text value that one job passes to another through <code>$GITHUB_OUTPUT</code> and <code>outputs:</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="join">
+        <dt><a href="#join">Join</a></dt>
+        <dd>Putting rows of two tables side by side when a condition is true, usually a foreign key that equals an <code>id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="json">
+        <dt><a href="#json">JSON</a></dt>
+        <dd>A text format for lists and objects that can sit inside each other. Most web APIs answer in JSON. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="json-lines">
+        <dt><a href="#json-lines">JSON Lines</a></dt>
+        <dd>A text file with one JSON object per line. The file ending is <code>.jsonl</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+    </dl>
+  </section>
+  <section id="letter-k">
+    <h2>K</h2>
+    <dl>
+      <div class="term" id="kafka">
+        <dt><a href="#kafka">Kafka</a></dt>
+        <dd>The protocol and its ideas: topics, partitions, offsets, consumer groups. Apache Kafka is also the first program that speaks it. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="kafka-transaction">
+        <dt><a href="#kafka-transaction">Kafka transaction</a></dt>
+        <dd>Several messages, and also offsets, that become visible together or not at all to consumers that read only committed messages. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="key">
+        <dt><a href="#key">Key</a></dt>
+        <dd>The column, or columns, that identify one row. For a booking it is <code>id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>Bytes that travel with a message. Messages with the same key go to the same partition, as long as the partitioner and the number of partitions stay the same. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="kpi">
+        <dt><a href="#kpi">KPI</a></dt>
+        <dd>Key performance indicator: one of the few metrics a team watches most. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="kpi-row">
+        <dt><a href="#kpi-row">KPI row</a></dt>
+        <dd>The three to five most important numbers, side by side at the top of the page. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+    </dl>
+  </section>
   <section id="letter-l">
     <h2>L</h2>
     <dl>
+      <div class="term" id="lag">
+        <dt><a href="#lag">Lag</a></dt>
+        <dd>How far a group is behind: the high watermark minus the committed offset, per partition. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="lag-2">
+        <dt><a href="#lag-2">LAG</a></dt>
+        <dd>A window function that returns a value from an earlier row, by default the row before. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="late-event">
+        <dt><a href="#late-event">Late event</a></dt>
+        <dd>An event that arrives after the watermark has already closed its window. You can drop and count it, put it in a side topic, or correct the window. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="late-row">
+        <dt><a href="#late-row">Late row</a></dt>
+        <dd>A row that reaches the source after newer rows were loaded, so its <code>updated_at</code> is behind the watermark. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="latest-run">
+        <dt><a href="#latest-run">Latest run</a></dt>
+        <dd>The newest run in the History Server with the exercise's application name. Only this run counts. <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="layer">
+        <dt><a href="#layer">Layer</a></dt>
+        <dd>The file changes made by one build step, stored on top of the layers below. Images that share layers store them once. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
       <div class="term" id="learner">
         <dt><a href="#learner">Learner</a></dt>
         <dd>The person taking a course. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
@@ -240,24 +942,107 @@ dd { margin:2px 0 6px; }
         <dt><a href="#learning-path">Learning path</a></dt>
         <dd>The order in which the catalogue suggests taking the courses. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="least-privilege">
+        <dt><a href="#least-privilege">Least privilege</a></dt>
+        <dd>Give only the rights a job needs, and no more. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="left-join">
+        <dt><a href="#left-join">Left join</a></dt>
+        <dd>A join that keeps every row of the first table. Where there is no match, the columns of the second table are NULL. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
       <div class="term" id="lesson">
         <dt><a href="#lesson">Lesson</a></dt>
         <dd>A page the learner reads. It explains one idea. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
         <dd>A page the learner reads in the browser. It explains one idea and is never graded. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+        <dd>A page the learner reads in the browser. It is never graded. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="lifecycle-rule">
+        <dt><a href="#lifecycle-rule">Lifecycle rule</a></dt>
+        <dd>A setting inside a resource that changes how Terraform treats it, such as <code>prevent_destroy</code> or <code>ignore_changes</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="linter">
+        <dt><a href="#linter">Linter</a></dt>
+        <dd>A tool that reads code without running it and reports likely mistakes and style problems. ruff does this for Python, sqlfluff for SQL. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="list">
+        <dt><a href="#list">List</a></dt>
+        <dd>Values in order, such as <code>[&quot;B0001&quot;, &quot;B0002&quot;]</code>. You pick one by its position, and positions start at 0. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
       <div class="term" id="live-check">
         <dt><a href="#live-check">Live check</a></dt>
         <dd>The part of an agent exercise's check that makes one real model call and asserts only on things the checker can compute itself. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
       </div>
+      <div class="term" id="load">
+        <dt><a href="#load">Load</a></dt>
+        <dd>Put the copy into the warehouse. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
       <div class="term" id="local-exercise">
         <dt><a href="#local-exercise">Local exercise</a></dt>
         <dd>An exercise that needs only a playground folder, so the tests can solve it offline. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+        <dd>An exercise whose pytest file runs inside the <code>spark-local</code> container (<code>verifier: local</code>). <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="local-value">
+        <dt><a href="#local-value">Local value</a></dt>
+        <dd>A name for an expression inside one module, written in a <code>locals</code> block. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="localstack">
+        <dt><a href="#localstack">LocalStack</a></dt>
+        <dd>A program in a container that answers like AWS on your own computer. Version 4.14.0 stores IAM policies but does not enforce them. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="lock-file">
+        <dt><a href="#lock-file">Lock file</a></dt>
+        <dd>A file, here <code>uv.lock</code>, with the exact version of every installed package. It makes the project install the same way on every computer. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd><code>.terraform.lock.hcl</code>. It records the exact provider versions and their checksums. It belongs in Git. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="lookback">
+        <dt><a href="#lookback">Lookback</a></dt>
+        <dd>Starting the next extract some hours before the watermark, to catch late rows. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="loop">
+        <dt><a href="#loop">Loop</a></dt>
+        <dd>Lines that run again for each value, written with <code>for</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-m">
     <h2>M</h2>
     <dl>
+      <div class="term" id="main-guard">
+        <dt><a href="#main-guard">Main guard</a></dt>
+        <dd>The line <code>if __name__ == &quot;__main__&quot;:</code>. The code under it runs when you start the file as a script, and not when another file imports it. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="main-process">
+        <dt><a href="#main-process">Main process</a></dt>
+        <dd>The program a container starts first. When it ends, the container stops. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="manifest">
+        <dt><a href="#manifest">Manifest</a></dt>
+        <dd>The file <code>target/manifest.json</code>, where dbt describes every model of the project. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="mark">
+        <dt><a href="#mark">Mark</a></dt>
+        <dd>The shape that shows the data in a chart, such as a line or a bar. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="marker">
+        <dt><a href="#marker">Marker</a></dt>
+        <dd>A label on a pytest test, such as <code>slow</code>. You can select or leave out tests by marker. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="mart">
+        <dt><a href="#mart">Mart</a></dt>
+        <dd>A table built for one question, ready for a dashboard. <code>mart_daily_revenue</code> holds the revenue of each city on each day. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="mask">
+        <dt><a href="#mask">Mask</a></dt>
+        <dd>A column of <code>True</code> and <code>False</code> values that picks rows of a DataFrame. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="matrix">
+        <dt><a href="#matrix">Matrix</a></dt>
+        <dd>A list of values that turns one job into several, for example one for each Python version. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="measure">
+        <dt><a href="#measure">Measure</a></dt>
+        <dd>A number in a fact table that you add up or average, such as <code>amount_vnd</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
       <div class="term" id="mentor-call">
         <dt><a href="#mentor-call">Mentor call</a></dt>
         <dd>The short box at the end of a comic, a lesson and the catalogue that links to the note form on markmentorship.com. <span class="from">Learn Data</span></dd>
@@ -266,11 +1051,106 @@ dd { margin:2px 0 6px; }
         <dt><a href="#merge-commit">Merge commit</a></dt>
         <dd>A commit with two parents, made when both branches have new commits. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
       </div>
+      <div class="term" id="message">
+        <dt><a href="#message">Message</a></dt>
+        <dd>What Kafka carries: a key, a value, headers and a timestamp. In this course the value is the JSON of one event. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="method">
+        <dt><a href="#method">Method</a></dt>
+        <dd>A function that belongs to a value and is called with a dot: <code>city.strip()</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="metric">
+        <dt><a href="#metric">Metric</a></dt>
+        <dd>A number that a team follows over time, such as paid revenue. It has a definition, a unit and an owner. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="metric-definition">
+        <dt><a href="#metric-definition">Metric definition</a></dt>
+        <dd>Everything needed to compute a metric the same way twice: expression, table, filter, time column, unit, description and owner. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="metric-drift">
+        <dt><a href="#metric-drift">Metric drift</a></dt>
+        <dd>Two teams use one name for a metric but compute it in different ways, so their numbers differ. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="metric-tree">
+        <dt><a href="#metric-tree">Metric tree</a></dt>
+        <dd>A metric split into parts that multiply back to it. Here, revenue is visits times conversion times average booking value. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="micro-batch">
+        <dt><a href="#micro-batch">Micro-batch</a></dt>
+        <dd>A small group of messages that is loaded together, in one transaction. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="model">
+        <dt><a href="#model">Model</a></dt>
+        <dd>A SQL file in a dbt project. dbt turns it into a table or a view. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+        <dd>A <code>select</code> in a <code>.sql</code> file. dbt runs it and saves the result as a table or a view. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="module">
+        <dt><a href="#module">Module</a></dt>
+        <dd>A <code>.py</code> file that another file imports. <code>import csv</code> loads a module that comes with Python. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A folder of <code>.tf</code> files that is used as one building block. The folder where you run Terraform is the root module. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="moved-block">
+        <dt><a href="#moved-block">Moved block</a></dt>
+        <dd>Says that a resource has a new address, so that Terraform does not replace it. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="multi-stage-build">
+        <dt><a href="#multi-stage-build">Multi-stage build</a></dt>
+        <dd>A Dockerfile with more than one <code>FROM</code>. The last stage copies only what it needs, so the final image stays small. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="must-have">
+        <dt><a href="#must-have">Must-have</a></dt>
+        <dd>A requirement that removes a tool from the choice when it fails, whatever its total score. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+    </dl>
+  </section>
+  <section id="letter-n">
+    <h2>N</h2>
+    <dl>
+      <div class="term" id="named-volume">
+        <dt><a href="#named-volume">Named volume</a></dt>
+        <dd>Storage that Docker manages under a name. It stays when the container is removed. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="natural-key">
+        <dt><a href="#natural-key">Natural key</a></dt>
+        <dd>The id that comes from the app, such as <code>listing_id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="network">
+        <dt><a href="#network">Network</a></dt>
+        <dd>A private connection between containers. On a network that you create, containers find each other by name. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="non-additive-measure">
+        <dt><a href="#non-additive-measure">Non-additive measure</a></dt>
+        <dd>A number you cannot add up at all, such as a rate. Add up its parts, then divide. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="none">
+        <dt><a href="#none">None</a></dt>
+        <dd>The value that means &quot;no value&quot;. It is not the same as <code>0</code> or empty text. A function without <code>return</code> gives <code>None</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="null">
+        <dt><a href="#null">NULL</a></dt>
+        <dd>The mark for a missing or unknown value. A comparison with NULL is neither true nor false, so test for it with <code>IS NULL</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
     </dl>
   </section>
   <section id="letter-o">
     <h2>O</h2>
     <dl>
+      <div class="term" id="object">
+        <dt><a href="#object">Object</a></dt>
+        <dd>One file in a bucket. Its name is its **key**, such as <code>bronze/bookings/bookings_2020-01.csv</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="offset">
+        <dt><a href="#offset">Offset</a></dt>
+        <dd>The position of a message in its partition. The first message of a new partition has offset 0. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="one-big-table">
+        <dt><a href="#one-big-table">One big table</a></dt>
+        <dd>A star already joined into one wide table. Its name starts with <code>obt_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="operator">
+        <dt><a href="#operator">Operator</a></dt>
+        <dd>A template for a task, such as <code>BashOperator</code>. <span class="from">Airflow course</span></dd>
+      </div>
       <div class="term" id="option-flag">
         <dt><a href="#option-flag">Option (flag)</a></dt>
         <dd>An extra word starting with <code>-</code> that changes what a command does, such as <code>-a</code> in <code>ls -a</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
@@ -282,12 +1162,25 @@ dd { margin:2px 0 6px; }
       <div class="term" id="output">
         <dt><a href="#output">Output</a></dt>
         <dd>The text a command prints. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+        <dd>A value that a configuration shows after an apply, or that a module gives to its caller. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="output-metric">
+        <dt><a href="#output-metric">Output metric</a></dt>
+        <dd>A metric that shows the result, such as revenue. It moves late. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="owner">
+        <dt><a href="#owner">Owner</a></dt>
+        <dd>The person to ask about a metric or a dashboard. Each one has exactly one name. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-p">
     <h2>P</h2>
     <dl>
+      <div class="term" id="package">
+        <dt><a href="#package">Package</a></dt>
+        <dd>Code from other people that you install, such as pandas. Also called a library. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
       <div class="term" id="package-manager">
         <dt><a href="#package-manager">Package manager</a></dt>
         <dd>A tool that installs other programs: Homebrew on Mac, apt on Ubuntu. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
@@ -295,6 +1188,41 @@ dd { margin:2px 0 6px; }
       <div class="term" id="page">
         <dt><a href="#page">Page</a></dt>
         <dd>One drawing in a comic, holding a single panel. <span class="from">Learn Data</span></dd>
+        <dd>One part of a long API answer. The booking API sends 10 bookings per page, so you ask for page after page until there is no next one. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="page-cursor">
+        <dt><a href="#page-cursor">Page cursor</a></dt>
+        <dd>The value an API gives you to ask for the next page, here <code>next_cursor</code>. It is not the pipeline's cursor field. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="pagination">
+        <dt><a href="#pagination">Pagination</a></dt>
+        <dd>Sending a long list in pages. You ask for the next page until there is none. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>Sending a long list in parts, called pages. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="paid-revenue">
+        <dt><a href="#paid-revenue">Paid revenue</a></dt>
+        <dd>In this course, the sum of <code>amount</code> for bookings with status <code>paid</code>, by booking date. Pending and cancelled bookings are left out. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="parameter-and-argument">
+        <dt><a href="#parameter-and-argument">Parameter and argument</a></dt>
+        <dd>A parameter is a name in the <code>def</code> line of a function. An argument is the value you give it when you call the function. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="parametrized-test">
+        <dt><a href="#parametrized-test">Parametrized test</a></dt>
+        <dd>One test function that pytest runs once for each row in a list of cases. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="parquet">
+        <dt><a href="#parquet">Parquet</a></dt>
+        <dd>A file format for tables that stores the type of every column. Programs read it, people do not. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="partition">
+        <dt><a href="#partition">Partition</a></dt>
+        <dd>The group of rows a window function looks at, set with <code>PARTITION BY</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>One part of a topic, and a log of its own. Order is only guaranteed inside one partition. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="partitioner">
+        <dt><a href="#partitioner">Partitioner</a></dt>
+        <dd>The function that picks the partition, usually from a hash of the key. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
       </div>
       <div class="term" id="path">
         <dt><a href="#path">Path</a></dt>
@@ -304,9 +1232,21 @@ dd { margin:2px 0 6px; }
         <dt><a href="#path-2">PATH</a></dt>
         <dd>The variable that lists the folders where the shell looks for commands. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="percentage-point">
+        <dt><a href="#percentage-point">Percentage point</a></dt>
+        <dd>The difference between two percentages. A rate that goes from 8% to 6% falls by 2 percentage points, which is 25 percent. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="periodic-snapshot">
+        <dt><a href="#periodic-snapshot">Periodic snapshot</a></dt>
+        <dd>A fact table with one row per thing and period, such as one row per listing and month. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
       <div class="term" id="permission">
         <dt><a href="#permission">Permission</a></dt>
         <dd>The rule for who may read, write or run a file. <code>chmod</code> changes it. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="permissions">
+        <dt><a href="#permissions">Permissions</a></dt>
+        <dd>What the workflow's own token (<code>GITHUB_TOKEN</code>) may do in the repo. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
       </div>
       <div class="term" id="pid">
         <dt><a href="#pid">PID</a></dt>
@@ -316,13 +1256,49 @@ dd { margin:2px 0 6px; }
         <dt><a href="#pipe">Pipe</a></dt>
         <dd><code>|</code>, which sends the output of one command into the next command. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="pipeline">
+        <dt><a href="#pipeline">Pipeline</a></dt>
+        <dd>The program that runs these steps in order, usually every day. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="plan">
+        <dt><a href="#plan">Plan</a></dt>
+        <dd>The list of changes Terraform would make to get from the state to the configuration. Making a plan changes no resource. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
       <div class="term" id="playground-folder">
         <dt><a href="#playground-folder">Playground folder</a></dt>
         <dd><code>playground/&lt;id&gt;/</code>, the learner's own copy of one exercise's starting repo. <code>x</code> builds it again. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
       </div>
+      <div class="term" id="point-in-time-join">
+        <dt><a href="#point-in-time-join">Point-in-time join</a></dt>
+        <dd>A join that finds the version that was true on the day of the fact. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="poison-message">
+        <dt><a href="#poison-message">Poison message</a></dt>
+        <dd>A message that the consumer cannot handle. Without care it stops the program each time it is read. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="policy">
+        <dt><a href="#policy">Policy</a></dt>
+        <dd>A JSON document that allows or denies actions on resources. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="poll-loop">
+        <dt><a href="#poll-loop">Poll loop</a></dt>
+        <dd>The loop at the heart of a consumer: ask for the next message, handle it, ask again. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="pool">
+        <dt><a href="#pool">Pool</a></dt>
+        <dd>A named limit on how many task slots can run at once. <span class="from">Airflow course</span></dd>
+      </div>
       <div class="term" id="practice-repo">
         <dt><a href="#practice-repo">Practice repo</a></dt>
         <dd><code>git-learn-practice</code>, the one private GitHub repo the learner creates in Stage 6 and uses again in Stages 7 and 11. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+      </div>
+      <div class="term" id="pre-commit-hook">
+        <dt><a href="#pre-commit-hook">Pre-commit hook</a></dt>
+        <dd>A check that git runs on your computer before it creates a commit. If the check fails, there is no commit. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="primary-key">
+        <dt><a href="#primary-key">Primary key</a></dt>
+        <dd>The column whose value names exactly one row. In this course it is always <code>id</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
       </div>
       <div class="term" id="private-course">
         <dt><a href="#private-course">Private course</a></dt>
@@ -332,17 +1308,49 @@ dd { margin:2px 0 6px; }
         <dt><a href="#process">Process</a></dt>
         <dd>A program that is running now. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="processing-time">
+        <dt><a href="#processing-time">Processing time</a></dt>
+        <dd>When the system handled the event. In the data <code>received_at</code> stands for it. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="producer">
+        <dt><a href="#producer">Producer</a></dt>
+        <dd>A program that sends messages to a topic. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
       <div class="term" id="progress">
         <dt><a href="#progress">Progress</a></dt>
         <dd>What the engine remembers about one learner in one course: the current item, and which items are finished, verified or skipped. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
+      </div>
+      <div class="term" id="project">
+        <dt><a href="#project">Project</a></dt>
+        <dd><code>dbt_project/</code>, the dbt project the learner creates in Stage 1 and builds on until the end. <span class="from">dbt course</span></dd>
       </div>
       <div class="term" id="prompt">
         <dt><a href="#prompt">Prompt</a></dt>
         <dd>The short text at the start of the line that says the shell is ready. It usually ends with <code>%</code> (zsh) or <code>$</code> (bash). <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="provider">
+        <dt><a href="#provider">Provider</a></dt>
+        <dd>A plugin that teaches Terraform one kind of system, such as local files, Docker or AWS. <code>terraform init</code> downloads it. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="provider-cache">
+        <dt><a href="#provider-cache">Provider cache</a></dt>
+        <dd>One shared folder with downloaded providers, here <code>.providers/</code>. Each exercise links to it, so nothing is unpacked twice. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="prune">
+        <dt><a href="#prune">Prune</a></dt>
+        <dd>Remove everything of one kind that is not in use. Without a filter it also removes what belongs to your other projects. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="public-access-block">
+        <dt><a href="#public-access-block">Public access block</a></dt>
+        <dd>Four bucket settings that stop its content from becoming public. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
       <div class="term" id="public-course">
         <dt><a href="#public-course">Public course</a></dt>
         <dd>A course whose repo anyone can open and install. <span class="from">Learn Data</span></dd>
+      </div>
+      <div class="term" id="publish-a-port">
+        <dt><a href="#publish-a-port">Publish a port</a></dt>
+        <dd>Connect a port on your computer to a port in a container with <code>-p</code>, so that programs on your computer can reach it. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
       </div>
       <div class="term" id="pull-request">
         <dt><a href="#pull-request">Pull request</a></dt>
@@ -352,11 +1360,35 @@ dd { margin:2px 0 6px; }
         <dt><a href="#pull-request-pr">Pull request (PR)</a></dt>
         <dd>A request on GitHub to merge the changes of one branch into another. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="pyproject-toml">
+        <dt><a href="#pyproject-toml">pyproject.toml</a></dt>
+        <dd>The file that describes a project: its name, its Python version and the packages it needs. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
     </dl>
   </section>
   <section id="letter-q">
     <h2>Q</h2>
     <dl>
+      <div class="term" id="quarantine">
+        <dt><a href="#quarantine">Quarantine</a></dt>
+        <dd>A separate place for rows that break a rule, each with the reason. The good rows still load. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="query">
+        <dt><a href="#query">Query</a></dt>
+        <dd>One SQL statement that returns rows. It starts with <code>SELECT</code> or <code>WITH</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="query-parameter">
+        <dt><a href="#query-parameter">Query parameter</a></dt>
+        <dd>A value sent separately from the SQL text and marked with <code>?</code> in the query. It keeps user input from changing the query. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="query-parameter-sql">
+        <dt><a href="#query-parameter-sql">Query parameter (SQL)</a></dt>
+        <dd>A value that you send next to a query instead of writing it into the text, such as <code>$city</code>. The database never reads it as SQL. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="query-plan">
+        <dt><a href="#query-plan">Query plan</a></dt>
+        <dd>The steps the database takes to answer a query. <code>EXPLAIN</code> prints it. <code>EXPLAIN ANALYZE</code> runs the query and adds real row counts and times. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
       <div class="term" id="quiz">
         <dt><a href="#quiz">Quiz</a></dt>
         <dd>A set of multiple-choice questions about a stage, asked when the learner finishes it. The score does not block progress. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
@@ -366,106 +1398,620 @@ dd { margin:2px 0 6px; }
   <section id="letter-r">
     <h2>R</h2>
     <dl>
+      <div class="term" id="rate-limit">
+        <dt><a href="#rate-limit">Rate limit</a></dt>
+        <dd>The number of requests an API accepts in a period. Above it, the API answers 429. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="ratio-metric">
+        <dt><a href="#ratio-metric">Ratio metric</a></dt>
+        <dd>One total divided by another, such as average booking value. Divide the totals. Do not average the ratios. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="raw-layer">
+        <dt><a href="#raw-layer">Raw layer</a></dt>
+        <dd>The tables that hold the data as it arrived, before any cleaning. When a later step has a mistake, you can build everything again from here. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="raw-table">
+        <dt><a href="#raw-table">Raw table</a></dt>
+        <dd>A table with the data as the source sent it, changed as little as possible. Names start with <code>raw_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="raw-tables">
+        <dt><a href="#raw-tables">Raw tables</a></dt>
+        <dd><code>raw_customers</code>, <code>raw_orders</code> and <code>raw_payments</code>, loaded by <code>scripts/ingest_raw.py</code>. dbt does not build them. <span class="from">dbt course</span></dd>
+      </div>
       <div class="term" id="rc-file">
         <dt><a href="#rc-file">rc file</a></dt>
         <dd>The file your shell reads when a window opens: <code>~/.zshrc</code> or <code>~/.bashrc</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="rebalance">
+        <dt><a href="#rebalance">Rebalance</a></dt>
+        <dd>The moment a group shares its partitions again, because a consumer joined or left. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="reconcile">
+        <dt><a href="#reconcile">Reconcile</a></dt>
+        <dd>Compare two numbers for the same thing, and list the rows that explain the difference. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="reconciliation">
+        <dt><a href="#reconciliation">Reconciliation</a></dt>
+        <dd>Comparing the result of a stream with a batch over the same data, to find what is missing or different. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
       </div>
       <div class="term" id="redirection">
         <dt><a href="#redirection">Redirection</a></dt>
         <dd>Sending output into a file. <code>&gt;</code> replaces the file, <code>&gt;&gt;</code> adds to the end. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="redpanda">
+        <dt><a href="#redpanda">Redpanda</a></dt>
+        <dd>The broker this course runs. It is a separate program that speaks the Kafka protocol. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="reference">
+        <dt><a href="#reference">Reference</a></dt>
+        <dd>An address and an attribute in an expression, such as <code>local_file.bookings.filename</code>. It also tells Terraform what must be created first. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
       <div class="term" id="reference-solution">
         <dt><a href="#reference-solution">Reference solution</a></dt>
         <dd><code>tests/solutions/&lt;id&gt;.sh</code>, a script that brings a fresh playground folder to a passing state. Learners do not see it in the course. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+      </div>
+      <div class="term" id="referential-integrity">
+        <dt><a href="#referential-integrity">Referential integrity</a></dt>
+        <dd>Every foreign key has a matching row in the table it points at. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="refresh-only-plan">
+        <dt><a href="#refresh-only-plan">Refresh-only plan</a></dt>
+        <dd>A plan that shows only what changed outside Terraform. Applying it updates the state and leaves the real things alone. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="registry">
+        <dt><a href="#registry">Registry</a></dt>
+        <dd>A server that stores images, so that other computers can download them. This course uses Docker Hub. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
       </div>
       <div class="term" id="relative-path">
         <dt><a href="#relative-path">Relative path</a></dt>
         <dd>A path that starts at the folder you are in now. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="release">
+        <dt><a href="#release">Release</a></dt>
+        <dd>A published version: a tag with notes for the people who use it. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="removed-block">
+        <dt><a href="#removed-block">Removed block</a></dt>
+        <dd>Tells Terraform to stop managing a resource. With <code>destroy = false</code> the real thing stays. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="replacement">
+        <dt><a href="#replacement">Replacement</a></dt>
+        <dd>Destroy a resource and create it again, because an argument cannot be changed in place. The plan marks it with <code>-/+</code> and &quot;forces replacement&quot;. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="replay">
+        <dt><a href="#replay">Replay</a></dt>
+        <dd>Reading messages again from an earlier offset. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
       <div class="term" id="repository-repo">
         <dt><a href="#repository-repo">Repository (repo)</a></dt>
         <dd>A project folder together with its Git history. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="required-check">
+        <dt><a href="#required-check">Required check</a></dt>
+        <dd>A check that must be green before GitHub allows the merge. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="rerun">
+        <dt><a href="#rerun">Rerun</a></dt>
+        <dd>Streamlit runs the script again from top to bottom, for example after a reader changes a widget. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="resource">
+        <dt><a href="#resource">Resource</a></dt>
+        <dd>In dlt, a function that yields the rows of one table. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>One thing that Terraform creates and manages, such as a file, a container or a bucket. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="retention">
+        <dt><a href="#retention">Retention</a></dt>
+        <dd>How long, or how much, a topic keeps before the broker deletes old messages. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="retry">
+        <dt><a href="#retry">Retry</a></dt>
+        <dd>Sending a request again after a temporary error, with a longer wait each time and a maximum number of tries. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>Sending the same request again after a failure that may pass, such as 503. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>Sending a failed request again after a short wait. It helps with a server error such as 503, and not with a wrong request such as 400. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="retry-after">
+        <dt><a href="#retry-after">Retry-After</a></dt>
+        <dd>A header in the answer that says how many seconds to wait before the next try. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="revenue">
+        <dt><a href="#revenue">Revenue</a></dt>
+        <dd>The amount of the bookings with status <code>paid</code>, counted on the day they were paid. Pending, cancelled and refunded bookings do not count. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="role">
+        <dt><a href="#role">Role</a></dt>
+        <dd>An identity with policies that a person or a program takes on for a while. Its **trust policy** says who may take it. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="role-playing-dimension">
+        <dt><a href="#role-playing-dimension">Role-playing dimension</a></dt>
+        <dd>One dimension joined to a fact more than once, each time with another meaning, such as booking date and check-in date. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="rollback">
+        <dt><a href="#rollback">Rollback</a></dt>
+        <dd>Going back to the last version that worked. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="root">
         <dt><a href="#root">Root</a></dt>
         <dd>The folder at the very top of the computer, written <code>/</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="row">
+        <dt><a href="#row">Row</a></dt>
+        <dd>One record in a table. In <code>cities</code>, one row is one city. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="rpk">
+        <dt><a href="#rpk">rpk</a></dt>
+        <dd>Redpanda's command-line tool. In this course <code>./rpk</code> runs it inside the container. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="rule">
+        <dt><a href="#rule">Rule</a></dt>
+        <dd>One check on an <code>airflow</code> exercise, listed under <code>airflow_checks:</code> in <code>curriculum.yaml</code>. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="ruleset">
+        <dt><a href="#ruleset">Ruleset</a></dt>
+        <dd>Rules in GitHub that protect a branch, for example that a pull request needs an approval. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="run">
+        <dt><a href="#run">Run</a></dt>
+        <dd>One execution of a workflow. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="run-log">
+        <dt><a href="#run-log">Run log</a></dt>
+        <dd>A table with one row for every run: which day, when it started and ended, and whether it worked. Here it is <code>ops.pipeline_runs</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="runner">
+        <dt><a href="#runner">Runner</a></dt>
+        <dd>The machine that runs a job. On GitHub's own runners, every job starts on a new one. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="running-total">
+        <dt><a href="#running-total">Running total</a></dt>
+        <dd>The sum of all rows up to the current one, in a given order. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-s">
     <h2>S</h2>
     <dl>
+      <div class="term" id="s3">
+        <dt><a href="#s3">S3</a></dt>
+        <dd>The storage service of AWS. It keeps objects in buckets. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="safe-to-run-again">
+        <dt><a href="#safe-to-run-again">Safe to run again</a></dt>
+        <dd>Said of a load that leaves the same table after one run and after two. Also called idempotent. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="saved-plan">
+        <dt><a href="#saved-plan">Saved plan</a></dt>
+        <dd>A plan written to a file with <code>-out</code>. <code>terraform apply</code> on that file does exactly what was reviewed. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="scaffold">
+        <dt><a href="#scaffold">Scaffold</a></dt>
+        <dd>The unsolved starting version of an exercise, kept in <code>originals/</code>. <span class="from">Airflow course</span></dd>
+        <dd>The unsolved exercise file. A copy is kept under <code>originals/</code>, and <code>x</code> restores it. <span class="from">Spark course</span></dd>
+      </div>
+      <div class="term" id="scan">
+        <dt><a href="#scan">Scan</a></dt>
+        <dd>The step of a plan that reads a table. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="scheduler">
+        <dt><a href="#scheduler">Scheduler</a></dt>
+        <dd>The program that starts a DAG at its planned times. In this course that program is part of Airflow. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="schema">
+        <dt><a href="#schema">Schema</a></dt>
+        <dd>The names and types of the fields. In DuckDB, a schema is also a group of tables, such as <code>raw</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="schema-drift">
+        <dt><a href="#schema-drift">Schema drift</a></dt>
+        <dd>The source changes its shape: a field is added, removed or renamed, or its type changes. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
       <div class="term" id="script">
         <dt><a href="#script">Script</a></dt>
         <dd>A text file of commands that you can run. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+        <dd>A <code>.py</code> file that you run with <code>python file.py</code>. Python runs its lines from top to bottom. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
       <div class="term" id="second-tab">
         <dt><a href="#second-tab">Second tab</a></dt>
         <dd>The terminal tab where the learner types Git commands. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
       </div>
+      <div class="term" id="secret">
+        <dt><a href="#secret">Secret</a></dt>
+        <dd>A private value stored in GitHub's settings. A workflow reads it by name, and GitHub hides it in the logs. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="seed">
         <dt><a href="#seed">Seed</a></dt>
         <dd><code>seed/&lt;id&gt;/</code>, the committed starting files of an exercise, with a <code>setup.sh</code> that builds its git history. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+      </div>
+      <div class="term" id="semantic-layer">
+        <dt><a href="#semantic-layer">Semantic layer</a></dt>
+        <dd>A tool that stores metric definitions and writes the SQL for them. Also called a modeling layer. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="semantic-version">
+        <dt><a href="#semantic-version">Semantic version</a></dt>
+        <dd>A version number with three parts, <code>major.minor.patch</code>. The part that goes up says how big the change is for users. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="semi-additive-measure">
+        <dt><a href="#semi-additive-measure">Semi-additive measure</a></dt>
+        <dd>A measure you can add up over some dimensions but not over time, such as the reviews a listing has received up to the end of a month. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="sensitive">
+        <dt><a href="#sensitive">Sensitive</a></dt>
+        <dd>A mark that hides a value on the screen. It does not hide the value in the state. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="sensor">
+        <dt><a href="#sensor">Sensor</a></dt>
+        <dd>A task that waits until something is true. <span class="from">Airflow course</span></dd>
       </div>
       <div class="term" id="series">
         <dt><a href="#series">Series</a></dt>
         <dd>All the comics on this site, in their suggested reading order. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="service">
+        <dt><a href="#service">Service</a></dt>
+        <dd>One entry under <code>services:</code> in compose.yaml. It describes how to run one part of the stack, and its name works as a host name. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+      </div>
       <div class="term" id="shell">
         <dt><a href="#shell">Shell</a></dt>
         <dd>The program inside the terminal that reads your command, runs it and prints the answer. Mac uses zsh, Ubuntu on WSL uses bash. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="silent-failure">
+        <dt><a href="#silent-failure">Silent failure</a></dt>
+        <dd>A page that loads without an error and shows a wrong number. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="sink">
+        <dt><a href="#sink">Sink</a></dt>
+        <dd>The place a consumer writes to. In this course it is a DuckDB file. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
       </div>
       <div class="term" id="slide">
         <dt><a href="#slide">Slide</a></dt>
         <dd>One drawing in a deck, with a title and speaker notes. <span class="from">Learn Data</span></dd>
       </div>
+      <div class="term" id="slim-ci">
+        <dt><a href="#slim-ci">Slim CI</a></dt>
+        <dd>Building only the changed models and what comes after them. dbt finds the changes by comparing with a saved manifest. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="slowly-changing-dimension-scd">
+        <dt><a href="#slowly-changing-dimension-scd">Slowly changing dimension (SCD)</a></dt>
+        <dd>A dimension whose attributes sometimes change, such as the price of a listing. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="smoke-test">
+        <dt><a href="#smoke-test">Smoke test</a></dt>
+        <dd>A few fast checks on a new build that show whether it works at all. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="snowflake-schema">
+        <dt><a href="#snowflake-schema">Snowflake schema</a></dt>
+        <dd>A star in which a dimension keeps its chain of smaller tables, such as listings, cities and countries. It has nothing to do with the product Snowflake. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="soft-delete">
+        <dt><a href="#soft-delete">Soft delete</a></dt>
+        <dd>Marking a row as deleted, here with <code>is_deleted</code>, and keeping it. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="solution">
+        <dt><a href="#solution">Solution</a></dt>
+        <dd>A working version of a local exercise under <code>solutions/</code>, used by the course tests. <span class="from">Spark course</span></dd>
+      </div>
       <div class="term" id="source">
         <dt><a href="#source">source</a></dt>
         <dd>The command that makes the current window read a file of settings again. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="source-2">
+        <dt><a href="#source-2">Source</a></dt>
+        <dd>The system the data comes from. Here: the booking API, the listings sheet and the payment files. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>A table that dbt reads but does not build. The raw tables are the sources of this project. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="source-table">
+        <dt><a href="#source-table">Source table</a></dt>
+        <dd>A table copied from the app. In this course the source tables are in the schema <code>app</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="sql">
+        <dt><a href="#sql">SQL</a></dt>
+        <dd>The language for asking a database questions. You describe the rows you want, and the database works out how to get them. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
       </div>
       <div class="term" id="ssh-key">
         <dt><a href="#ssh-key">SSH key</a></dt>
         <dd>A pair of files that proves who you are. You give the public one (<code>.pub</code>) to GitHub and never share the private one. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="stack">
+        <dt><a href="#stack">Stack</a></dt>
+        <dd>All the services in one compose.yaml, running together. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+        <dd>The set of tools that move data from the app to a number on a page. In this course it is also the folder <code>stack/</code>, which holds your whole project. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
       <div class="term" id="stage">
         <dt><a href="#stage">Stage</a></dt>
         <dd>An ordered group of items inside a course, about one theme. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
         <dd>An ordered group of lessons and exercises inside a course, ending with a quiz. <span class="from"><a href="https://github.com/marks-mentorships/learn_snowflake">Snowflake course</a>, <a href="https://github.com/marks-mentorships/learn_ai_agents">AI agents course</a></span></dd>
+        <dd>An ordered group of lessons and exercises, ending with a quiz. This course has stages 0 to 3. <span class="from">Airflow course</span></dd>
       </div>
       <div class="term" id="staging-area">
         <dt><a href="#staging-area">Staging area</a></dt>
         <dd>The changes chosen with <code>git add</code> for the next commit. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
+      </div>
+      <div class="term" id="staging-model">
+        <dt><a href="#staging-model">Staging model</a></dt>
+        <dd>A view over one raw table that fixes names, types and spelling. Later models read staging, not raw. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="staging-table">
+        <dt><a href="#staging-table">Staging table</a></dt>
+        <dd>A table made from a raw table, with clean names and types. Names start with <code>stg_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="standalone">
+        <dt><a href="#standalone">Standalone</a></dt>
+        <dd>All of Airflow's parts (scheduler, API server, triggerer and so on) started on your machine by one command, <code>./start.sh</code>, on port 8090. Used in stages 0 to 2. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="standard-output-and-standard-error">
+        <dt><a href="#standard-output-and-standard-error">Standard output and standard error</a></dt>
+        <dd>The two places a script can print to. Results go to standard output, problems to standard error. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="star-schema">
+        <dt><a href="#star-schema">Star schema</a></dt>
+        <dd>One fact table joined directly to its dimensions. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+        <dd>One fact table in the middle, joined to its dimensions by key. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="state">
+        <dt><a href="#state">State</a></dt>
+        <dd>What the pipeline saves between runs. Here it is the watermark, in the table <code>_ingest_state</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>The file in which Terraform remembers which real things belong to which address. It can hold secrets in plain text, so it does not belong in Git. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="state-lock">
+        <dt><a href="#state-lock">State lock</a></dt>
+        <dd>A mark that stops two people from changing the same state at the same time. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="status-code">
+        <dt><a href="#status-code">Status code</a></dt>
+        <dd>The number in every HTTP answer. 200 means success, 404 not found, 401 no valid token, 503 busy, try again. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>The number in an HTTP answer that says how it went. 200 is success, 401 means no valid key, 429 means too many requests, and 5xx means the server failed. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="step">
+        <dt><a href="#step">Step</a></dt>
+        <dd>One part of a job: a command (<code>run:</code>) or an action (<code>uses:</code>). <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="stream">
+        <dt><a href="#stream">Stream</a></dt>
+        <dd>Events that keep arriving, with no last one. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="streamlit">
+        <dt><a href="#streamlit">Streamlit</a></dt>
+        <dd>A Python library that turns a script into a web page. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="string">
+        <dt><a href="#string">String</a></dt>
+        <dd>A piece of text, written between quotes. Its type is <code>str</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="subquery">
+        <dt><a href="#subquery">Subquery</a></dt>
+        <dd>A query in brackets inside another query. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="surrogate-key">
+        <dt><a href="#surrogate-key">Surrogate key</a></dt>
+        <dd>A key that the model makes for each row of a dimension, such as <code>guest_key</code>. It has no meaning outside the model. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-t">
     <h2>T</h2>
     <dl>
+      <div class="term" id="table">
+        <dt><a href="#table">Table</a></dt>
+        <dd>A named grid of data, such as <code>bookings</code>. Every row has the same columns. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="tag">
+        <dt><a href="#tag">Tag</a></dt>
+        <dd>The part of an image name after the colon, such as <code>17.12-alpine</code>. Without one, Docker uses <code>latest</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_docker">Docker course</a></span></dd>
+        <dd>A fixed name for one commit, such as <code>v1.3.0</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="target">
+        <dt><a href="#target">Target</a></dt>
+        <dd>A named connection in <code>profiles.yml</code>, such as <code>dev</code>, <code>ci</code> or <code>prod</code>. It decides where dbt writes. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="task">
+        <dt><a href="#task">Task</a></dt>
+        <dd>One step of a DAG. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="templater">
+        <dt><a href="#templater">Templater</a></dt>
+        <dd>The part of sqlfluff that turns Jinja into plain SQL before the rules read it. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="terminal">
         <dt><a href="#terminal">Terminal</a></dt>
         <dd>The app that gives you the text window. It only shows text and takes your typing. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+      <div class="term" id="terraform-test">
+        <dt><a href="#terraform-test">Terraform test</a></dt>
+        <dd>A <code>.tftest.hcl</code> file with <code>run</code> blocks that check what a configuration does. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="test">
+        <dt><a href="#test">Test</a></dt>
+        <dd>A function that runs your code and compares the result with the right answer. <code>pytest</code> finds and runs the functions whose names start with <code>test_</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="tie-breaker">
+        <dt><a href="#tie-breaker">Tie-breaker</a></dt>
+        <dd>An extra sort column that decides the order of rows that are otherwise equal. Without one, the order of equal rows can change. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="timeout">
+        <dt><a href="#timeout">Timeout</a></dt>
+        <dd>The number of seconds that a request waits for the server before it gives up. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>The longest time your code waits for an answer before it gives up. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="timestamp">
+        <dt><a href="#timestamp">TIMESTAMP</a></dt>
+        <dd>A day with a time, such as <code>2020-01-31 15:15:00</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="token">
+        <dt><a href="#token">Token</a></dt>
+        <dd>A secret text that tells an API who is asking. It never belongs in the code or in git. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="tombstone">
+        <dt><a href="#tombstone">Tombstone</a></dt>
+        <dd>A message with a key and no value. In a compacted topic it says that the key is deleted. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="topic">
+        <dt><a href="#topic">Topic</a></dt>
+        <dd>A named log of messages. New messages go at the end. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="traceback">
+        <dt><a href="#traceback">Traceback</a></dt>
+        <dd>The text Python prints when an exception stops a script. The last line names the error. The lines above it show where it happened. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="transaction">
+        <dt><a href="#transaction">Transaction</a></dt>
+        <dd>A group of changes to a database that all happen or all do not. <code>commit</code> makes them final. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>A group of statements that succeed or fail together. Half of the work is never saved. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>A group of changes that happen all together or not at all. If one of them fails, the database goes back to how it was. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="transaction-fact">
+        <dt><a href="#transaction-fact">Transaction fact</a></dt>
+        <dd>A fact table with one row per event. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="transform">
+        <dt><a href="#transform">Transform</a></dt>
+        <dd>Change data into the shape people need, such as real types and one row per booking. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
+      <div class="term" id="trigger">
+        <dt><a href="#trigger">Trigger</a></dt>
+        <dd>An event under <code>on:</code> that starts a workflow, such as a push, a pull request or a time. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="ttl">
+        <dt><a href="#ttl">TTL</a></dt>
+        <dd>Time to live: how long a cached result stays valid. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="tumbling-window">
+        <dt><a href="#tumbling-window">Tumbling window</a></dt>
+        <dd>A window of fixed length that starts where the last one ends, so each event belongs to exactly one. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="type">
+        <dt><a href="#type">Type</a></dt>
+        <dd>The kind of value a column holds: INTEGER, DECIMAL, VARCHAR (text), BOOLEAN, DATE or TIMESTAMP. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+        <dd>The kind of a value: <code>int</code> (whole number), <code>float</code> (decimal), <code>str</code> (text), <code>bool</code> (<code>True</code> or <code>False</code>), <code>list</code>, <code>dict</code>. The type decides what you can do with the value. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+      </div>
+      <div class="term" id="type-1">
+        <dt><a href="#type-1">Type 1</a></dt>
+        <dd>Overwrite the old value. The history is lost. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="type-2">
+        <dt><a href="#type-2">Type 2</a></dt>
+        <dd>Add a new row for each change, with the dates between which it was true. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+    </dl>
+  </section>
+  <section id="letter-u">
+    <h2>U</h2>
+    <dl>
+      <div class="term" id="unit-test">
+        <dt><a href="#unit-test">Unit test</a></dt>
+        <dd>A test that calls a small piece of code with known input and compares the result with the expected value. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
+      <div class="term" id="unknown-member">
+        <dt><a href="#unknown-member">Unknown member</a></dt>
+        <dd>A dimension row with key <code>-1</code> for facts whose guest or listing is missing. It keeps those facts in every join. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="upsert">
+        <dt><a href="#upsert">Upsert</a></dt>
+        <dd>Update the row if its key exists, and insert it if not. **Merge** is the SQL statement that can do this. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>Insert a row, or update it when its key is already there. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+        <dd>Update the row if its key is already in the table, and insert it if it is not. It keeps one row per booking when a booking arrives again. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="uv">
+        <dt><a href="#uv">uv</a></dt>
+        <dd>The tool this course uses to install Python and packages. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-v">
     <h2>V</h2>
     <dl>
+      <div class="term" id="validation">
+        <dt><a href="#validation">Validation</a></dt>
+        <dd>A rule inside a variable that refuses a bad value before anything is built. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="variable">
+        <dt><a href="#variable">Variable</a></dt>
+        <dd>A name for a value, such as <code>nights = 3</code>. A later line can give the name another value. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
+        <dd>An input of a configuration. Its value comes, for example, from a default, a <code>.tfvars</code> file or <code>-var</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="vega-lite-specification">
+        <dt><a href="#vega-lite-specification">Vega-Lite specification</a></dt>
+        <dd>The JSON description of a chart that Altair writes and the browser draws. The checks of this course read it. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
       <div class="term" id="verifier">
         <dt><a href="#verifier">Verifier</a></dt>
         <dd>The part of a course that decides whether an exercise passes, and says what is wrong when it does not. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
+        <dd>The code that checks an exercise: <code>airflow</code> asks a running Airflow, <code>native_pytest</code> runs pytest on this machine. <span class="from">Airflow course</span></dd>
+      </div>
+      <div class="term" id="version">
+        <dt><a href="#version">Version</a></dt>
+        <dd>One row of a type 2 dimension. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="versioning">
+        <dt><a href="#versioning">Versioning</a></dt>
+        <dd>A bucket setting that keeps the old versions of an object when it is overwritten or deleted. <span class="from"><a href="https://github.com/marks-mentorships/learn_terraform">Terraform course</a></span></dd>
+      </div>
+      <div class="term" id="view">
+        <dt><a href="#view">View</a></dt>
+        <dd>A saved query with a name. It stores the SQL, not the rows, so it always reads the current data. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="virtual-environment">
+        <dt><a href="#virtual-environment">Virtual environment</a></dt>
+        <dd>A folder, here <code>.venv/</code>, with a Python and the packages of one project. Other projects cannot change it. <span class="from"><a href="https://github.com/marks-mentorships/learn_python">Python for data course</a></span></dd>
       </div>
     </dl>
   </section>
   <section id="letter-w">
     <h2>W</h2>
     <dl>
+      <div class="term" id="warehouse">
+        <dt><a href="#warehouse">Warehouse</a></dt>
+        <dd><code>database/dev.duckdb</code>, the DuckDB file dbt reads and writes. <code>database/prod.duckdb</code> is the production one from Stage 7. <span class="from">dbt course</span></dd>
+        <dd>The database for questions about the business, separate from the database the app runs on. Here it is a DuckDB file. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>The database that holds the data for analysis. Here it is one DuckDB file, <code>stack/warehouse/homestay.duckdb</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="watermark">
+        <dt><a href="#watermark">Watermark</a></dt>
+        <dd>The largest cursor field value loaded so far. The next run starts there. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+        <dd>A moving limit in event time: &quot;I expect no more events from before this moment&quot;. It decides when a window is finished. It is not the high watermark of a partition. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+      </div>
+      <div class="term" id="weight">
+        <dt><a href="#weight">Weight</a></dt>
+        <dd>The share of a fact that each row of a bridge gets. The weights of one fact add up to 1, so totals stay right. <span class="from"><a href="https://github.com/marks-mentorships/learn_data_modeling">Data modeling course</a></span></dd>
+      </div>
+      <div class="term" id="widget">
+        <dt><a href="#widget">Widget</a></dt>
+        <dd>A control on the page that returns a value to the script, such as a select box or a date input. <span class="from"><a href="https://github.com/marks-mentorships/learn_dashboards">Dashboards and metrics course</a></span></dd>
+      </div>
+      <div class="term" id="wildcard">
+        <dt><a href="#wildcard">Wildcard</a></dt>
+        <dd>A character that stands for other characters in a <code>LIKE</code> pattern. <code>%</code> stands for any number of characters, <code>_</code> for exactly one. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="window">
+        <dt><a href="#window">Window</a></dt>
+        <dd>A stretch of time over which you count or sum. <span class="from"><a href="https://github.com/marks-mentorships/learn_streaming">Streaming course</a></span></dd>
+        <dd>The period you ask for, with a start that is included and an end that is not. One day is the window from that day to the next day. <span class="from"><a href="https://github.com/marks-mentorships/learn_capstone">Capstone course</a></span></dd>
+      </div>
+      <div class="term" id="window-function">
+        <dt><a href="#window-function">Window function</a></dt>
+        <dd>A function that looks at other rows but keeps every row. It is written with <code>OVER (...)</code>. <span class="from"><a href="https://github.com/marks-mentorships/learn_sql">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="workflow">
+        <dt><a href="#workflow">Workflow</a></dt>
+        <dd>A YAML file in <code>.github/workflows/</code> that says what to run and when. <span class="from"><a href="https://github.com/marks-mentorships/learn_cicd">CI/CD course</a></span></dd>
+      </div>
       <div class="term" id="working-tree">
         <dt><a href="#working-tree">Working tree</a></dt>
         <dd>The files the learner sees and edits in a repo. This is Git's own term. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
       </div>
+      <div class="term" id="write-disposition">
+        <dt><a href="#write-disposition">Write disposition</a></dt>
+        <dd>What dlt does with the rows already in the table: append to them, replace them, or merge into them. <span class="from"><a href="https://github.com/marks-mentorships/learn_ingestion">Ingestion course</a></span></dd>
+      </div>
       <div class="term" id="wsl">
         <dt><a href="#wsl">WSL</a></dt>
         <dd>Windows Subsystem for Linux. It runs a real Linux (Ubuntu) inside Windows. <span class="from"><a href="https://github.com/marks-mentorships/learn_terminal">Terminal course</a></span></dd>
+      </div>
+    </dl>
+  </section>
+  <section id="letter-x">
+    <h2>X</h2>
+    <dl>
+      <div class="term" id="xcom">
+        <dt><a href="#xcom">XCom</a></dt>
+        <dd>A small value that one task passes to another. <span class="from">Airflow course</span></dd>
       </div>
     </dl>
   </section>
