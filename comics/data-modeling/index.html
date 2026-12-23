@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/data-modeling/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Data modeling, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to data modeling: an, the analyst at a small homestay app in Hanoi, turns the app’s tables into a star schema and learns to trust the numbers. The same topics as the free course Data modeling.">
+<meta property="og:title" content="Data modeling, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to data modeling: an, the analyst at a small homestay app in Hanoi, turns the app’s tables into a star schema and learns to trust the numbers. The same topics as the free course Data modeling.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/data-modeling/">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="data-modeling">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/data-modeling-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Data modeling, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, builds a star schema one table at a time and learns to say what a row means, stop double counting, keep history and share dimensions. 48 pages: scroll to read, or <a href="../../pdfs/data-modeling-comic.pdf" download>download the PDF</a> (12 MB). To build the tables yourself, take <a href="https://github.com/marks-mentorships/learn_data_modeling">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 one row per what?</a> · <a href="#ch2">2 numbers you can trust</a> · <a href="#ch3">3 when things change</a> · <a href="#ch4">4 one model, many questions</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about turning messy app tables into one clear picture: a star.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about saying what one row means, and building a first star from the app’s tables.">
+  <img src="images/1-02-three-joins.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A simple question about cities needs three joins in the app’s tables, and everybody writes those joins again.">
+  <img src="images/1-03-a-copy-for-questions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A dimensional model is a second copy of the app’s data, arranged so that questions are short to write and hard to get wrong.">
+  <img src="images/1-04-the-grain.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. The grain of a table is what one row stands for, and you say it as &quot;one row per ...&quot;.">
+  <img src="images/1-05-prove-it.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. To test a claimed grain, group by its columns and keep the groups with more than one row; no rows back means the claim holds.">
+  <img src="images/1-06-coarser-and-finer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. You can add rows up to a coarser grain or split them to a finer one, but you cannot get lost detail back from a total.">
+  <img src="images/1-07-facts-and-dimensions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A fact table holds what happened with its numbers, and a dimension holds who, what and where.">
+  <img src="images/1-08-three-roles.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. In a question, the thing you sum is a measure, the words after &quot;by&quot; and &quot;for&quot; are attributes, and keys connect the tables.">
+  <img src="images/1-09-flatten.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. A dimension copies the city, region and country onto the listing’s own row, so one join finds everything.">
+  <img src="images/1-10-the-star-answers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. In a star, one fact joins straight to its dimensions, so the question that needed three joins now needs one.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about bookings that vanish and money that is counted twice, and how to stop both.">
+  <img src="images/2-02-a-key-of-our-own.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. A surrogate key is a number your model makes up, so each row of a dimension has its own key that does not depend on the app.">
+  <img src="images/2-03-24-bookings-vanish.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. An inner join silently drops every booking that has no matching guest, and no error tells you.">
+  <img src="images/2-04-the-unknown-guest.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. An extra row with key -1, &quot;Unknown&quot;, gives every booking a guest to point at, so no join drops it.">
+  <img src="images/2-05-one-row-per-day.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A date dimension has one row for every day, so &quot;weekend&quot; is defined once and days with no bookings still show up.">
+  <img src="images/2-06-one-table-two-roles.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. One date table can play two roles: join it once for the booking day and once more for the check-in day.">
+  <img src="images/2-07-fan-out.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. When the table you join to has several rows per booking, the booking repeats and its amount is counted again: this is fan-out.">
+  <img src="images/2-08-add-up-first.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. To join safely, first bring the second table to the same grain, one row per booking, and only then join.">
+  <img src="images/2-09-average-of-averages.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. Never average a rate; add up the money, add up the nights, and divide at the end.">
+  <img src="images/2-10-the-same-guest-twice.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Counts of different guests do not add up across months, because a guest who comes back is counted again each month.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about homes that change over time, and tables that remember what was true before.">
+  <img src="images/3-02-the-report-changed.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. When a home changes, an old booking joined to today's listing is reported as something it was not.">
+  <img src="images/3-03-overwrite.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. Type 1 writes the new value over the old one, which is right for a mistake and wrong for a real change.">
+  <img src="images/3-04-add-a-row.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. Type 2 keeps the old row, gives it an end date, and adds a new row, so one listing has one row per version.">
+  <img src="images/3-05-the-day-it-changed.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. A version is valid from its first day up to, but not including, its last day, so every day belongs to exactly one version.">
+  <img src="images/3-06-build-the-history.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. A change log has only start dates, and lead looks at the next row to find where each version ends.">
+  <img src="images/3-07-the-right-version.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. A point-in-time join gives each booking the version that was valid on the day it was booked, and you store that key in the fact.">
+  <img src="images/3-08-as-it-was-as-it-is.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. &quot;As booked&quot; and &quot;as it is today&quot; are two honest reports of the same money, so say which one you show.">
+  <img src="images/3-09-close-then-insert.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. A daily load of new versions takes two steps: close the row that changed, then insert the new row.">
+  <img src="images/3-10-check-the-history.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A good load can run twice without harm, and a good history has no overlap, no gap and one current row per listing.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about new kinds of questions, answered by new tables around the same dimensions.">
+  <img src="images/4-02-one-row-per-month.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A periodic snapshot has one row per listing and month, also when nothing happened, so an empty month shows as 0.">
+  <img src="images/4-03-a-level-is-not-a-flow.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. Nights add up over months, but a level such as &quot;reviews so far&quot; does not; over time you take the last value.">
+  <img src="images/4-04-a-row-that-fills-up.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. An accumulating snapshot has one row per booking with one date per step, and the row fills up as the steps happen.">
+  <img src="images/4-05-shared-dimensions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. When several facts share the same dimensions, their numbers can be compared; the bus matrix shows which ones do.">
+  <img src="images/4-06-drill-across.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. To compare two facts, sum each one to the same grain first, then join the two results with a FULL JOIN.">
+  <img src="images/4-07-many-to-many.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. A bridge table links many homes to many amenities, but each booking then appears once per amenity, so those rows must not be added up.">
+  <img src="images/4-08-share-the-money.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. When money must be shared, each bridge row gets a weight, and the weights of one listing add up to 1.">
+  <img src="images/4-09-one-big-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. One big table is fine for readers who do not join, if it is built from the star, but things that never happened are not in it.">
+  <img src="images/4-10-four-questions-first.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. Design a table in four steps, in this order: process, grain, dimensions, measures; then write the SQL.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-one-row-per-what.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. an is now the one who asks the question that finds most wrong totals: one row per what?">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you build these tables yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
