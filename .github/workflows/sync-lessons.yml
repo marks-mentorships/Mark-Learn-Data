@@ -22,7 +22,8 @@ jobs:
         with:
           path: learn-data
           persist-credentials: false # only the last step gets the write token
-      # public courses only: never add learn_dbt, learn_airflow or learn_spark
+      # open repos only: this job has no token for a private one. The lessons of the private courses
+      # that are on the site are synced by hand, see README.md. Never add learn_dbt, learn_airflow or learn_spark.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: marks-mentorships/learn_terminal
@@ -32,16 +33,6 @@ jobs:
         with:
           repository: marks-mentorships/learn_git_github
           path: learn_git_github
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_snowflake
-          path: learn_snowflake
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_ai_agents
-          path: learn_ai_agents
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -73,32 +64,12 @@ jobs:
           repository: marks-mentorships/learn_dashboards
           path: learn_dashboards
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_streaming
-          path: learn_streaming
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_terraform
-          path: learn_terraform
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_cicd
-          path: learn_cicd
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          repository: marks-mentorships/learn_capstone
-          path: learn_capstone
-          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
         working-directory: learn-data/tools
-      - run: node learn-data/tools/sync-lessons.mjs .
+      - run: node learn-data/tools/sync-lessons.mjs . learn_terminal learn_git_github learn_sql learn_python learn_docker learn_ingestion learn_data_modeling learn_dashboards
         env:
           # created by the owner, see README.md: without it the script stops
           BANNED_WORDS: ${{ secrets.BANNED_WORDS }}
@@ -111,7 +82,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh auth setup-git
-          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents courses/sql courses/python courses/docker courses/ingestion courses/data-modeling courses/dashboards courses/streaming courses/terraform courses/cicd courses/capstone search/index.json sitemap.xml
+          git add -A courses/terminal courses/git-github courses/sql courses/python courses/docker courses/ingestion courses/data-modeling courses/dashboards search/index.json sitemap.xml
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

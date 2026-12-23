@@ -42,10 +42,24 @@
   <h1><span class="hi">Docker</span></h1>
   <p class="lede">Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.</p>
   <aside class="run">
-    <h2>Do the exercises in your terminal</h2>
-    <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
+    <h2>Before this</h2>
+    <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a></p>
+    <h2>What you need</h2>
+    <ul>
+      <li>Mac, or Windows with WSL (Ubuntu)</li>
+      <li>git and uv</li>
+      <li>Docker Engine 24 or newer with Compose 2.20 or newer</li>
+      <li>about 3 GB of free disk; ports 15432, 18088 and 18089 free</li>
+    </ul>
+    <h2>Start</h2>
+    <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
+uv run docker-learn</code></pre>
+    <p>Or clone it yourself:</p>
+    <pre><code>git clone https://github.com/marks-mentorships/learn_docker.git
+cd learn_docker
+uv sync
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
   </aside>

@@ -42,12 +42,20 @@
   <h1><span class="hi">AI agents</span></h1>
   <p class="lede">Work with coding agents on data, then build a small agent yourself, fence it in and measure how often it is right.</p>
   <aside class="run">
-    <h2>Do the exercises in your terminal</h2>
-    <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
-    <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ai_agents
-cd learn_ai_agents
+    <h2>Before this</h2>
+    <p><a href="../terminal/">Terminal</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a>, <a href="../snowflake/">Snowflake</a></p>
+    <h2>What you need</h2>
+    <ul>
+      <li>git and uv</li>
+      <li>Python 3.11 or newer</li>
+      <li>an Anthropic API key (the live checks cost money)</li>
+      <li>a Snowflake trial account with a connection named learn</li>
+    </ul>
+    <h2>Start</h2>
+    <p>The exercises run and are checked on your own computer.</p>
+    <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
+    <pre><code>uv sync
 uv run ai-agents-learn</code></pre>
-    <p>The code is in <a href="https://github.com/marks-mentorships/learn_ai_agents">learn_ai_agents on GitHub</a>.</p>
   </aside>
   <section>
     <h2>Stage 0 — Working with agents</h2>

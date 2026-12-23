@@ -1,8 +1,10 @@
-// Copy the lessons of the PUBLIC courses into courses/<slug>/ as web pages.
+// Copy the lessons of the courses in ALLOWED into courses/<slug>/ as web pages.
 // Usage: node tools/sync-lessons.mjs [--no-banned-check] [folder that holds the course repos, default ..] [repo ...]
 //
-// NEVER add a private course to ALLOWED. learn-data is a public site, so whatever this script
-// copies is published: learn_dbt, learn_airflow and learn_spark must not appear here.
+// learn-data is a public site, so whatever this script copies is published. A course is copied only if
+// it is in ALLOWED and in webLessons of courses.config.json. Some of those repos are private: their
+// lessons are free to read, and the exercises stay in the repo. learn_dbt, learn_airflow and
+// learn_spark publish no lessons and must not appear in ALLOWED.
 //
 // Only the lesson pages named by curriculum.yaml and the images they show are read. Exercises,
 // solutions, originals/, answers/ and hints are never opened. Everything is built and checked in
@@ -19,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { defaultTreeAdapter as tree, parse as parseHtml, serialize } from 'parse5';
 import { parse } from 'yaml';
+import { ASK, GITHUB, INSTALL, PRIVATE, blocks, courses, esc, webLessons } from './course-blocks.mjs';
 import { footer, head, mentorCall, nav } from './nav.mjs';
 
 const ALLOWED = new Map([
@@ -39,13 +42,11 @@ const ALLOWED = new Map([
 ]);
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const GITHUB = 'https://github.com/marks-mentorships/';
-const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.2 learn install `;
 
 // home folders the lessons use as examples (an is the learner in the comics); any other name looks like somebody's real machine
 const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME']);
 const FORBIDDEN = [
-  [/(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)learn_(dbt|airflow|spark)\b/i, 'link to a private repo'],
+  [new RegExp(String.raw`(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)${PRIVATE}\b`, 'i'), 'link to a private repo'],
   [/\/var\/folders\/|\/private\/(tmp|var)\//, 'local temp path'],
   [/sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/, 'secret-looking string'],
 ];
@@ -80,7 +81,10 @@ assert.equal(logLine('a zyxco\n::error::b\r\x1b[1m', /zyxco/i), 'sync-lessons: a
 
 // Course text that has a banned word is reworded, and a drawing whose alt text has one is left out.
 // A private repo address written out in the text is replaced too. A real link to one fails the scan.
-const PRIVATE_URL = /:?\s*https:\/\/github\.com\/marks-mentorships\/learn_(?:dbt|airflow|spark)(?:\.git)?\b/g;
+const PRIVATE_URL = new RegExp(String.raw`:?\s*https:\/\/github\.com\/marks-mentorships\/${PRIVATE}(?:\.git)?\b`, 'g');
+const PRIVATE_LINK = new RegExp(String.raw`^https:\/\/github\.com\/marks-mentorships\/(${PRIVATE})(?![\w-])`);
+const COURSE_PAGE = new Map(courses.filter(c => webLessons.includes(c.slug)).map(c => [c.repo, `https://marklearndata.com/courses/${c.slug}/`]));
+for (const { repo } of courses.filter(c => !c.public)) assert.equal(`clone https://github.com/marks-mentorships/${repo}.git now`.replace(PRIVATE_URL, ''), 'clone now', repo);
 
 function scan(text, where, banned = BANNED) {
   for (const t of [text, plain(text)]) { // never print what was found: Actions logs are public
@@ -121,7 +125,6 @@ for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github
 }
 scan('/home/sam/x /Users/an/learn_python /home/an. /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
 
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const titleHtml = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const relative = (from, to) => posix.relative(posix.dirname(from), to);
 
@@ -166,6 +169,9 @@ function rewrite(page, source, pages, readImage, banned = BANNED) {
     }
     const href = node.attrs.find(a => a.name === 'href');
     if (!href) return;
+    // a link to the private repo of a course whose lessons are on this site goes to that course's page
+    const lessonsOf = href.value.match(PRIVATE_LINK)?.[1];
+    if (COURSE_PAGE.has(lessonsOf)) href.value = COURSE_PAGE.get(lessonsOf);
     if (/^(file:|\/|[a-z]:\\)/i.test(href.value)) { // a local path: keep the text, drop the link
       for (const child of [...node.childNodes]) {
         tree.detachNode(child);
@@ -340,7 +346,7 @@ ${footer()}
 function build(sources, repo, config) {
   const slug = ALLOWED.get(repo);
   const course = config.find(c => c.repo === repo);
-  assert.ok(course?.public === true, `${repo}: courses.config.json does not mark it public`);
+  assert.ok(course, `${repo}: not in courses.config.json`);
   assert.ok(!lstatSync(join(sources, repo)).isSymbolicLink(), `${repo}: is a symlink, so it may be another repo`);
   const read = reader(join(sources, repo));
   const { stages } = parse(read('curriculum.yaml').toString());
@@ -357,16 +363,19 @@ function build(sources, repo, config) {
     return { path, ...rewrite(read(path).toString(), path, pages, readImage) }; // title is escaped HTML text
   });
 
-  const repoLink = `<a href="${GITHUB}${repo}">${repo} on GitHub</a>`;
-  const install = `  <aside class="run">
+  const home = (from) => relative(from, 'index.html');
+  // under every lesson: where the exercises are
+  const install = course.public ? `  <aside class="run">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>${esc(INSTALL + repo)}
 cd ${repo}
 uv run ${esc(course.command)}</code></pre>
-    <p>The code is in ${repoLink}.</p>
+    <p>The code is in <a href="${GITHUB}${repo}">${repo} on GitHub</a>.</p>
+  </aside>` : `  <aside class="run">
+    <h2>Do the exercises in your terminal</h2>
+    <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="${ASK}">ask Mark for access</a>.</p>
   </aside>`;
-  const home = (from) => relative(from, 'index.html');
 
   lessons.forEach((lesson, i) => {
     const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${label}</span> ${other.title}</a>` : '';
@@ -396,7 +405,7 @@ ${install}`));
   });
   files.set('index.html', shell(slug, 'index.html', `${esc(course.title)} lessons`, '', `  <h1><span class="hi">${esc(course.title)}</span></h1>
   <p class="lede">${esc(course.description)}</p>
-${install}
+${blocks(course)}
 ${sections.join('\n')}`));
 
   for (const [path, content] of files) {
@@ -434,7 +443,8 @@ const [from, ...names] = args;
 const sources = resolve(from ?? join(ROOT, '..'));
 const repos = names.length ? names : [...ALLOWED.keys()];
 for (const repo of repos) assert.ok(ALLOWED.has(repo), `refusing ${repo}: only ${[...ALLOWED.keys()].join(', ')} may be published`);
-const config = JSON.parse(readFileSync(join(ROOT, 'tools/courses.config.json'), 'utf8')).courses;
+for (const repo of repos) assert.ok(webLessons.includes(ALLOWED.get(repo)), `${repo}: not in webLessons of courses.config.json`);
+const config = courses;
 
 const built = repos.map(repo => build(sources, repo, config));
 for (const { slug, files, lessons, images } of built) {
