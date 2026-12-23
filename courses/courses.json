@@ -75,6 +75,7 @@
         "Python 3.11 or newer (uv can install it)"
       ],
       "url": "https://github.com/marks-mentorships/learn_sql",
+      "webLessons": "sql/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -263,6 +264,7 @@
         "Python 3.11 or newer"
       ],
       "url": "https://github.com/marks-mentorships/learn_data_modeling",
+      "webLessons": "data-modeling/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -294,6 +296,7 @@
         "a web browser; port 8501 free"
       ],
       "url": "https://github.com/marks-mentorships/learn_dashboards",
+      "webLessons": "dashboards/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -393,6 +396,7 @@
         "Docker; port 19092 free"
       ],
       "url": "https://github.com/marks-mentorships/learn_streaming",
+      "webLessons": "streaming/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -425,6 +429,7 @@
         "ports 8088, 5544 and 4566 free; about 3.5 GB of free disk"
       ],
       "url": "https://github.com/marks-mentorships/learn_terraform",
+      "webLessons": "terraform/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -458,6 +463,7 @@
         "Docker and act, only for Stage 6"
       ],
       "url": "https://github.com/marks-mentorships/learn_cicd",
+      "webLessons": "cicd/",
       "counts": {
         "stages": 10,
         "lessons": [
@@ -523,6 +529,7 @@
         "about 1 GB of free disk; ports 8765 and 8501 free"
       ],
       "url": "https://github.com/marks-mentorships/learn_capstone",
+      "webLessons": "capstone/",
       "counts": {
         "stages": 10,
         "lessons": [
