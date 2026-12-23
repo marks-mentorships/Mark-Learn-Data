@@ -23,6 +23,16 @@ const ABOUT = {
   dbt: 'A folder of loose SQL scripts becomes a tested dbt project that runs every night.',
   airflow: 'Cron scripts become Airflow pipelines that run in order, retry and raise the alarm.',
   spark: 'A view log too big for one laptop teaches an how Spark works in pieces.',
+  sql: 'an asks the booking database questions, from a first SELECT to window functions and query plans.',
+  python: 'an turns a spreadsheet chore into a tested Python script that is safe to run every night.',
+  docker: 'A report that only runs on one laptop gets an image, a volume and a Compose file.',
+  ingestion: 'an loads files and an API into the warehouse so that a second run changes nothing.',
+  'data-modeling': 'Three joins for every question become a star schema with a stated grain.',
+  dashboards: 'Two dashboards disagree on revenue, and an learns to define a number once and test it.',
+  streaming: 'Bookings arrive as events, and an learns topics, consumer groups and how to store each one once.',
+  terraform: 'Infrastructure made by hand becomes Terraform code that an can plan, review and apply.',
+  cicd: 'Checks that someone forgot to run become a pipeline that runs on every pull request.',
+  capstone: 'an builds one stack end to end: API to warehouse to dbt to a dashboard, run every day.',
 };
 
 const series = [...readFileSync(join(COMICS, 'reader.js'), 'utf8').matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)]

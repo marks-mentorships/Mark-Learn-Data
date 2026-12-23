@@ -74,6 +74,7 @@
         "git and uv",
         "Python 3.11 or newer (uv can install it)"
       ],
+      "comic": "sql",
       "url": "https://github.com/marks-mentorships/learn_sql",
       "webLessons": "sql/",
       "counts": {
@@ -106,6 +107,7 @@
         "a text editor",
         "Python 3.13 (uv can install it)"
       ],
+      "comic": "python",
       "url": "https://github.com/marks-mentorships/learn_python",
       "webLessons": "python/",
       "counts": {
@@ -139,6 +141,7 @@
         "Docker Engine 24 or newer with Compose 2.20 or newer",
         "about 3 GB of free disk; ports 15432, 18088 and 18089 free"
       ],
+      "comic": "docker",
       "url": "https://github.com/marks-mentorships/learn_docker",
       "webLessons": "docker/",
       "counts": {
@@ -235,6 +238,7 @@
         "git, curl and uv",
         "Python 3.11 to 3.14 (uv can install it)"
       ],
+      "comic": "ingestion",
       "url": "https://github.com/marks-mentorships/learn_ingestion",
       "webLessons": "ingestion/",
       "counts": {
@@ -266,6 +270,7 @@
         "git and uv",
         "Python 3.11 or newer"
       ],
+      "comic": "data-modeling",
       "url": "https://github.com/marks-mentorships/learn_data_modeling",
       "webLessons": "data-modeling/",
       "counts": {
@@ -298,6 +303,7 @@
         "Python 3.11 or newer",
         "a web browser; port 8501 free"
       ],
+      "comic": "dashboards",
       "url": "https://github.com/marks-mentorships/learn_dashboards",
       "webLessons": "dashboards/",
       "counts": {
@@ -398,6 +404,7 @@
         "Python 3.11 or newer",
         "Docker; port 19092 free"
       ],
+      "comic": "streaming",
       "url": "https://github.com/marks-mentorships/learn_streaming",
       "webLessons": "streaming/",
       "counts": {
@@ -431,6 +438,7 @@
         "Docker, for Stage 4 and Stages 6 to 9",
         "ports 8088, 5544 and 4566 free; about 3.5 GB of free disk"
       ],
+      "comic": "terraform",
       "url": "https://github.com/marks-mentorships/learn_terraform",
       "webLessons": "terraform/",
       "counts": {
@@ -465,6 +473,7 @@
         "Python 3.12 or newer (uv can install it)",
         "Docker and act, only for Stage 6"
       ],
+      "comic": "cicd",
       "url": "https://github.com/marks-mentorships/learn_cicd",
       "webLessons": "cicd/",
       "counts": {
@@ -531,6 +540,7 @@
         "git and uv (uv installs Python 3.12)",
         "about 1 GB of free disk; ports 8765 and 8501 free"
       ],
+      "comic": "capstone",
       "url": "https://github.com/marks-mentorships/learn_capstone",
       "webLessons": "capstone/",
       "counts": {

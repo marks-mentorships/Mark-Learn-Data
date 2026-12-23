@@ -31,7 +31,7 @@ every output below was run on a Mac or comes from the course. Copy them exactly,
 - Render only your own files, with Node 22 (the default `node` is 18, which Playwright refuses):
 
 ```sh
-cd /Users/minhpham/projects/Mark-Mentorships-Hub/.run/wt/comic-terminal
+cd learn-data   # the repo root
 ~/.nvm/versions/node/v22.23.2/bin/node tools/render.mjs comics/terminal/src/2-*.js
 ```
 

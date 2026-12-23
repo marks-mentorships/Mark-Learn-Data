@@ -5,11 +5,21 @@
     ['analytics-stack', 'The analytics stack'],
     ['terminal', 'The terminal'],
     ['git-github', 'Git and GitHub'],
-    ['snowflake', 'Learn Snowflake'],
-    ['ai-agents', 'AI agents'],
+    ['sql', 'SQL'],
+    ['python', 'Python for data'],
+    ['docker', 'Docker'],
     ['dbt', 'dbt'],
+    ['snowflake', 'Learn Snowflake'],
+    ['ingestion', 'Ingestion'],
+    ['data-modeling', 'Data modeling'],
+    ['dashboards', 'Dashboards and metrics'],
     ['airflow', 'Learn Airflow'],
     ['spark', 'Learn Spark'],
+    ['streaming', 'Streaming'],
+    ['terraform', 'Terraform'],
+    ['cicd', 'CI/CD'],
+    ['ai-agents', 'AI agents'],
+    ['capstone', 'The capstone'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;

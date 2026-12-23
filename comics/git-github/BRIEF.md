@@ -25,13 +25,13 @@ on white, rough.js, Architects Daughter handwriting, a violet highlighter and on
 - Render only your own files, with Node 22 (the default `node` is 18, which Playwright refuses):
 
 ```sh
-cd /Users/minhpham/projects/Mark-Mentorships-Hub/.run/wt/comic-git-github
+cd learn-data   # the repo root
 ~/.nvm/versions/node/v22.23.2/bin/node tools/render.mjs comics/git-github/src/2-*.js
 ```
 
   Never run `tools/render.mjs` with no arguments: that re-renders every deck and comic in the repo.
   `tools/node_modules` is already in this worktree. If it is missing, copy it from
-  `/Users/minhpham/projects/Mark-Mentorships-Hub/learn-data/tools/node_modules` (it is ignored by git).
+  `tools/node_modules` of your main checkout (it is ignored by git).
 
 - The template to copy is `comics/analytics-stack/src/0-02-cast.js` (its PNG is `comics/analytics-stack/images/0-02-cast.png`).
   Change the `// out:` line first. If you forget, you overwrite a page of the other comic.

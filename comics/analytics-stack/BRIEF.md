@@ -26,7 +26,7 @@ and do not copy text from the book. The comic retells the deck's own content.
 - Render only your own files, with Node 22 (the default `node` is 18, which Playwright refuses):
 
 ```sh
-cd /Users/minhpham/projects/Mark-Mentorships-Hub/learn-data
+cd learn-data   # the repo root
 ~/.nvm/versions/node/v22.23.2/bin/node tools/render.mjs comics/analytics-stack/src/2-*.js
 ```
 
