@@ -27,6 +27,9 @@ const ALLOWED = new Map([
   ['learn_snowflake', 'snowflake'],
   ['learn_ai_agents', 'ai-agents'],
   ['learn_sql', 'sql'],
+  ['learn_python', 'python'],
+  ['learn_docker', 'docker'],
+  ['learn_ingestion', 'ingestion'],
   ['learn_data_modeling', 'data-modeling'],
   ['learn_dashboards', 'dashboards'],
   ['learn_streaming', 'streaming'],
@@ -39,8 +42,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GITHUB = 'https://github.com/marks-mentorships/';
 const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.1 learn install `;
 
-// home folders the lessons use as examples; any other name looks like somebody's real machine
-const EXAMPLE_USERS = new Set(['', 'sam', 'you', 'YOUR_NAME']);
+// home folders the lessons use as examples (an is the learner in the comics); any other name looks like somebody's real machine
+const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME']);
 const FORBIDDEN = [
   [/(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)learn_(dbt|airflow|spark)\b/i, 'link to a private repo'],
   [/\/var\/folders\/|\/private\/(tmp|var)\//, 'local temp path'],
@@ -111,12 +114,12 @@ function scanPage(html, where, banned = BANNED) {
 for (const bad of ['https://github.com/marks-mentorships/learn_dbt', 'git@github.com:x/learn_spark.git', '/home/alice/x', 'sk-ant-' + 'a1'.repeat(20),
   'gh repo clone marks-mentorships/learn_dbt', 'https://api.github.com/repos/x/learn_spark', 'https://raw.githubusercontent.com/x/learn_airflow/main/a',
   'https://marks-mentorships.github.io/learn_dbt/', 'https://github.com/x/learn%5Fdbt', 'https://github.com/x/learn%255Fdbt', 'https://github.com//x//learn_dbt',
-  '/Users//alice', '/users/alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
+  '/Users/jsmith/learn_python', '/home/jsmith/x', '/Users/andy/x', '/Users//alice', '/users/alice', 'C:\\\\Users\\\\alice', 'c:\\users\\alice', '%2FUsers%2Falice', '/Users\u200b/alice',
   'sk-proj-' + 'a1'.repeat(20), 'ASIA' + 'A1'.repeat(8), 'AIza' + 'a1b2c'.repeat(7), 'glpat-' + 'a1'.repeat(10), 'npm_' + 'a1'.repeat(18),
   'https://hooks.slack.com/services/T01/B01/' + 'a1'.repeat(12), 'eyJ' + 'a1'.repeat(9) + '.eyJ' + 'a1'.repeat(9), 'https://bob:hunter2@db.test/']) {
   assert.throws(() => scan(bad, 'self-check'), undefined, 'scan missed ' + bad);
 }
-scan('/home/sam/x /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
+scan('/home/sam/x /Users/an/learn_python /home/an. /Users/you https://api.github.com/users/octocat PUT file://exercises/a.sql exercises/stage7/learn_dbt/ sk-ant-...', 'self-check');
 
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const titleHtml = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
