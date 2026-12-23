@@ -165,7 +165,7 @@ Never commit these words, not even hashed.
 
 3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
 4. Add its cover to the root `index.html` and a row to the Comics table above.
-5. Run `nav.mjs`, `build-comics-index.mjs` and `build-search.mjs`.
+5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
 
 Rules:
 
