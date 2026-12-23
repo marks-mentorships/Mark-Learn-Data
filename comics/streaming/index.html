@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/streaming/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Streaming, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to streaming: an, the analyst at a small homestay app in Hanoi, goes from a first message in a broker to a pipeline that survives a crash. The same topics as the free course Learn streaming.">
+<meta property="og:title" content="Streaming, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to streaming: an, the analyst at a small homestay app in Hanoi, goes from a first message in a broker to a pipeline that survives a crash. The same topics as the free course Learn streaming.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/streaming/">
+<meta property="og:image" content="https://marklearndata.com/comics/streaming/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Streaming, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/streaming/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="streaming">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Streaming, the comic</span>
+  <a href="../../pdfs/streaming-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Streaming, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, gets events instead of a nightly copy and learns to read them in order, load them without losing or doubling any, and count the ones that come late. 48 pages: scroll to read, or <a href="../../pdfs/streaming-comic.pdf" download>download the PDF</a> (12 MB). To run the broker and break the pipeline yourself, take <a href="https://github.com/marks-mentorships/learn_streaming">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 every change, written down</a> · <a href="#ch2">2 many readers, one log</a> · <a href="#ch3">3 nothing lost, nothing twice</a> · <a href="#ch4">4 when did it happen?</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about streaming: events that arrive one by one and are written down in order.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about writing down every change as an event, in a log.">
+  <img src="images/1-02-table-or-stream.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A table row holds only the latest state, while a stream keeps every change that led to it.">
+  <img src="images/1-03-app-broker-reader.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. The app writes to a broker and readers read from it, so nobody has to wait for anybody else.">
+  <img src="images/1-04-start-the-broker.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. One Docker command starts a broker on your own laptop, and rpk creates a topic, sends a message and reads it back.">
+  <img src="images/1-05-the-log.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A topic is split into partitions, each partition is a log, and an offset is a message's place in it.">
+  <img src="images/1-06-reading-removes-nothing.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Reading a message does not remove it, so many readers can read the same log at their own speed.">
+  <img src="images/1-07-what-a-topic-forgets.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A topic either deletes old messages after a time limit, or keeps at least the newest message for each key.">
+  <img src="images/1-08-flush.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. produce() only puts a message in a queue in memory, and flush() waits until the broker has it.">
+  <img src="images/1-09-delivery-reports.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. A delivery report is how your program learns that the broker stored or refused a message.">
+  <img src="images/1-10-a-good-event.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A good event is a fact with an id, a type, a time and its data, and a bad one goes to a separate topic with a reason.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about reading a topic: in order, together, and from the right place.">
+  <img src="images/2-02-key-keeps-order.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Order is only promised inside one partition, and messages with the same key go to the same partition, as long as the hash and the partition count stay the same.">
+  <img src="images/2-03-hot-key.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. A key with few values fills one partition, so choose an id that has many values and must stay in order.">
+  <img src="images/2-04-hash-and-partitions.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. A key's partition is the remainder of its hash divided by the partition count, so changing the hash or the count can move a key.">
+  <img src="images/2-05-the-poll-loop.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A consumer is a loop that asks for a message and handles three answers: nothing yet, an error, or a message.">
+  <img src="images/2-06-poison-message.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. One message that cannot be read must not stop the stream: put it aside in a dead letter queue and go on.">
+  <img src="images/2-07-start-anywhere.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. Because the log keeps everything, you can start reading at an exact offset or at a moment in time.">
+  <img src="images/2-08-consumer-groups.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. Readers with the same group id share the partitions, and every other group still gets every message.">
+  <img src="images/2-09-the-bookmark.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. A committed offset is the group's saved bookmark, and it points at the next message to read.">
+  <img src="images/2-10-lag.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Lag is how many messages a group still has to read, and if the code was wrong you can move the bookmark back.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about loading a topic into a table without losing or doubling rows, even after a crash.">
+  <img src="images/3-02-topic-to-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A sink writes a batch of messages into a raw table in one transaction, and keeps each message's address in the row.">
+  <img src="images/3-03-latest-status.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. The raw table keeps every message, and a view on top shows the newest event of each booking.">
+  <img src="images/3-04-repeats-inflate.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. An event can be delivered twice, so count each event_id once before you add up money.">
+  <img src="images/3-05-crash-loses.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. If you save the bookmark before you write the rows, a crash in between loses the whole batch without any error.">
+  <img src="images/3-06-crash-repeats.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. If you write the rows first and save the bookmark last, a crash repeats a batch but loses nothing.">
+  <img src="images/3-07-write-twice-store-once.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. With the event_id as primary key, writing the same event again changes nothing.">
+  <img src="images/3-08-old-news-must-not-win.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. The last event to arrive is not always the newest, so update a row only when the incoming event is newer.">
+  <img src="images/3-09-bookmark-in-the-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. If the rows and the bookmark are saved in one transaction of the same database, a crash undoes both or neither.">
+  <img src="images/3-10-exactly-once.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. A Kafka transaction makes several messages appear together or not at all, but it stops at the edge of Kafka.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about time: which window an event belongs to, how long to wait, and when not to stream at all.">
+  <img src="images/4-02-two-clocks.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. Event time is when something happened, and processing time is when your program saw it, and they can be far apart.">
+  <img src="images/4-03-tumbling-windows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. A tumbling window is a fixed slice of time, and an event belongs to the slice you get by rounding its time down.">
+  <img src="images/4-04-two-answers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. Counting by arrival time gives a different answer than counting by event time, and event time is the one that says when things happened.">
+  <img src="images/4-05-watermark.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. A watermark is the program's guess that it has seen everything up to a time, and it decides when a window is closed.">
+  <img src="images/4-06-the-price-of-waiting.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. The longer you wait for late events, the more complete and the slower the answer, and you must choose.">
+  <img src="images/4-07-recompute-the-window.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. When a late event comes, compute the whole window again from the stored events instead of adding to the old total.">
+  <img src="images/4-08-batch-or-stream.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. Stream only if a person or a program acts on the result within minutes, and otherwise a batch is cheaper and simpler.">
+  <img src="images/4-09-check-the-stream.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. Compute the same numbers once with a batch and compare, because it finds mistakes that no alert will show.">
+  <img src="images/4-10-the-whole-pipeline.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. A pipeline survives a crash at any point if it handles bad messages, writes rows and windows together, and moves the bookmark last.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-seconds-later.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The alert is a stream because a host acts on it at once, and the dashboard stays a daily batch because that is enough.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you run the broker and break the pipeline yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
