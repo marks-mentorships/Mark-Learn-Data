@@ -11,20 +11,21 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
 const GITHUB = 'https://github.com/marks-mentorships/';
 
-// reads both styles in use: "**Term**:" with the definition below, and "- **Term**: definition"
+// reads the three styles in use: "**Term**:" with the definition below, "- **Term**: definition",
+// and a table row "| **Term** | definition |"
 function parse(md) {
   const terms = [];
   let open = null;
   for (const line of md.split('\n')) {
-    const m = line.match(/^(?:- )?\*\*(.+?)\*\*:\s*(.*)$/);
+    const m = line.match(/^(?:- )?\*\*(.+?)\*\*:\s*(.*)$/) ?? line.match(/^\|\s*\*\*(.+?)\*\*\s*\|\s*(.*?)\s*\|\s*$/);
     if (m) terms.push(open = { term: m[1], def: m[2] });
-    else if (!line.trim() || /^(_Avoid_|#|- )/.test(line)) open = null;
+    else if (!line.trim() || /^(_Avoid_|#|- |\|)/.test(line)) open = null;
     else if (open) open.def = (open.def + ' ' + line.trim()).trim();
   }
   return terms;
 }
-assert.deepEqual(parse('**A**:\none\ntwo\n_Avoid_: x\n\n- **B (b)**: three\n## C\nfour'),
-  [{ term: 'A', def: 'one two' }, { term: 'B (b)', def: 'three' }]);
+assert.deepEqual(parse('**A**:\none\ntwo\n_Avoid_: x\n\n- **B (b)**: three\n## C\nfour\n| T | M |\n| --- | --- |\n| **C** | `five` |'),
+  [{ term: 'A', def: 'one two' }, { term: 'B (b)', def: 'three' }, { term: 'C', def: '`five`' }]);
 
 const { courses } = JSON.parse(readFileSync(join(ROOT, 'courses/courses.json'), 'utf8'));
 const sources = [
@@ -50,18 +51,21 @@ for (const s of sources.filter(s => existsSync(s.file))) {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // the terminal glossary writes "a path that..."; on its own page a definition starts with a capital
-const inline = s => esc(s.replace(/^[a-z](?=[a-z]* )/, c => c.toUpperCase()))
-  .replace(/`([^`]+)`/g, '<code>$1</code>')
+const code = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const inline = s => code(s.replace(/^[a-z](?=[a-z]* )/, c => c.toUpperCase()))
+  .replace(/&lt;(https?:[^\s&]+)&gt;/g, '$1')
   .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2">$1</a>');
 
+// `.dockerignore` is filed under D
+const key = term => term.replace(/^[^a-z0-9]+/i, '');
 const ids = new Set();
 const groups = new Map();
-for (const term of [...terms.keys()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }) || a.localeCompare(b, 'en'))) {
+for (const term of [...terms.keys()].sort((a, b) => key(a).localeCompare(key(b), 'en', { sensitivity: 'base' }) || a.localeCompare(b, 'en'))) {
   const base = term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   let id = base;
   for (let n = 2; ids.has(id); n++) id = base + '-' + n;
   ids.add(id);
-  const letter = term[0].toUpperCase();
+  const letter = key(term)[0]?.toUpperCase() ?? '';
   assert.match(letter, /[A-Z]/, term + ': must start with a letter');
   if (!groups.has(letter)) groups.set(letter, []);
   groups.get(letter).push({ term, id, defs: terms.get(term) });
@@ -74,11 +78,12 @@ const body = [...groups].map(([letter, list]) => `  <section id="letter-${letter
     <h2>${letter}</h2>
     <dl>
 ${list.map(t => `      <div class="term" id="${t.id}">
-        <dt><a href="#${t.id}">${esc(t.term)}</a></dt>
+        <dt><a href="#${t.id}">${code(t.term)}</a></dt>
 ${[...t.defs].map(([def, list]) => `        <dd>${inline(def)} <span class="from">${from(list)}</span></dd>`).join('\n')}
       </div>`).join('\n')}
     </dl>
   </section>`).join('\n');
+assert.doesNotMatch(body, /marks-mentorships\/learn_(dbt|airflow|spark)/, 'private repo link in the glossary');
 
 const description = `${terms.size} data and tooling terms from the Learn Data comics and courses, in plain words.`;
 mkdirSync(join(ROOT, 'glossary'), { recursive: true });
