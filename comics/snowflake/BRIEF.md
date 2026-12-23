@@ -1,6 +1,6 @@
 # Comic brief: "learn snowflake, drawn"
 
-A 48-page comic for the course Learn Snowflake (github.com/marks-mentorships/learn_snowflake).
+A 48-page comic for the course Learn Snowflake (https://marklearndata.com/courses/snowflake/).
 It is one comic in a series. The first one is `comics/analytics-stack/`: same format, same cast, same company.
 The format follows a picture-book comic: portrait pages, one panel per page, a big narration line at the top,
 stick people talking in speech bubbles, lots of white space, one beat per page. The drawing style is Mark's own
@@ -188,7 +188,7 @@ These are in the course but have no page: workspaces, the Snowsight menu, multi-
 data metric functions, lineage, search optimization, query acceleration, notebooks, the Marketplace, Horizon Catalog, Cortex Search,
 Git workspaces, the `snow` CLI deploys, Performance explorer, the Trust Center, the Model Registry, the Feature Store, Openflow, Postgres and containers. Do not add them to a page.
 
-Never put a link or a repo name on a page other than `github.com/marks-mentorships/learn_snowflake`.
+Never put a link or a repo name on a page other than `marklearndata.com/courses/#snowflake`.
 
 ## Page list
 
@@ -878,7 +878,7 @@ EXECUTE CODE BUNDLE WORK.ORDER_REPORT
 - **Reader gets:** the story is over, and the reader can do every step in the free course on their own trial account.
 - **Caption:** "the end" at size 130 near the top. Then, lower down: "now do it yourself, on your own trial account".
 - **On the page:** linh, tuan, an, hoa, bao in one row, `s` about 0.5, waving, with names under their feet.
-- **Drawn:** a paper sign: `github.com/marks-mentorships/learn_snowflake`. Under it, a terminal frame: `$ uv sync` and `$ uv run snowflake-learn`. Grey line at the bottom, size 38, two lines at most: "you need basic SQL and a terminal. choose Enterprise and AWS when you sign up."
+- **Drawn:** a paper sign: `marklearndata.com/courses/#snowflake`. Under it, a terminal frame: `$ uv sync` and `$ uv run snowflake-learn`. Grey line at the bottom, size 38, two lines at most: "you need basic SQL and a terminal. choose Enterprise and AWS when you sign up."
 - **Violet / blue:** violet behind the course address. No blue.
 - **Bubbles:** none.
 

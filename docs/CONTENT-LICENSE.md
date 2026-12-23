@@ -30,14 +30,14 @@ and anything else not listed here.
 
 ## Lessons and glossary terms from the courses
 
-The pages and images under `courses/<slug>/` are copied from the public course repos, and
+The pages and images under `courses/<slug>/` are copied from the course repos, and
 `glossary/` also quotes the `GLOSSARY.md` of those repos and of learn_engine. They keep the licence
 of the repo they come from. Copyright (c) 2026 Mark Pham.
 
 | Source | Licence |
 | --- | --- |
-| https://github.com/marks-mentorships/learn_snowflake | CC BY 4.0 |
-| https://github.com/marks-mentorships/learn_ai_agents | CC BY 4.0 |
+| https://marklearndata.com/courses/snowflake/ | CC BY 4.0 |
+| https://marklearndata.com/courses/ai-agents/ | CC BY 4.0 |
 | https://github.com/marks-mentorships/learn_terminal | MIT |
 | https://github.com/marks-mentorships/learn_git_github | MIT |
 | https://github.com/marks-mentorships/learn_sql | MIT |
@@ -46,10 +46,10 @@ of the repo they come from. Copyright (c) 2026 Mark Pham.
 | https://github.com/marks-mentorships/learn_ingestion | MIT |
 | https://github.com/marks-mentorships/learn_data_modeling | MIT |
 | https://github.com/marks-mentorships/learn_dashboards | MIT |
-| https://github.com/marks-mentorships/learn_streaming | MIT |
-| https://github.com/marks-mentorships/learn_terraform | MIT |
-| https://github.com/marks-mentorships/learn_cicd | MIT |
-| https://github.com/marks-mentorships/learn_capstone | MIT |
+| https://marklearndata.com/courses/streaming/ | MIT |
+| https://marklearndata.com/courses/terraform/ | MIT |
+| https://marklearndata.com/courses/cicd/ | MIT |
+| https://marklearndata.com/courses/capstone/ | MIT |
 | https://github.com/marks-mentorships/learn_engine | MIT, also Copyright (c) 2026 Vu Trinh |
 
 `search/index.json` holds short extracts of all of the above, under the same terms.
@@ -61,9 +61,9 @@ Guidebook (https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf)
 Holistics. The text and drawings are original. No text or figures from the book
 are reproduced, and this project is not affiliated with Holistics.
 
-## Archived courses
+## Removed courses
 
-The courses removed from the main branch stay available at the
-`courses-archive` git tag. They keep their original licence terms and credits:
-course content is CC BY 4.0, code is MIT, and the Airflow course (airflow/) is
+The courses removed from the main branch keep their original licence
+terms and credits: course content is CC BY 4.0, code is MIT, and the
+Airflow course (airflow/) is
 Copyright (c) 2026 Mark Pham and Vu Trinh.

@@ -1,6 +1,6 @@
 # Comic brief: "ai agents, drawn"
 
-A 48-page comic for the course "Learn AI Agents" (https://github.com/marks-mentorships/learn_ai_agents).
+A 48-page comic for the course "Learn AI Agents" (https://marklearndata.com/courses/ai-agents/).
 It is one comic in a series. The pilot is `comics/analytics-stack/`: same format, same cast, same
 company. This file is self-contained: you do not need to read the course.
 
@@ -203,7 +203,7 @@ payments give 39 rows but only **37** different orders, because two orders were 
 - Snowflake's own agents (1-10, 4-02 to 4-04) are read-along in the course: it teaches them but does not run them, and on a trial account
   they need a credit card. `PAYMENTS_AGENT` and `PAYMENTS_SV` are made-up example names. Draw diagrams there, not live results.
 - Snowflake CoWork is the new name of Snowflake Intelligence. CoCo is the new name the docs use for Cortex Code.
-- Link only to `github.com/marks-mentorships/learn_ai_agents`. No other course link anywhere.
+- Link only to `marklearndata.com/courses/#ai-agents`. No other course link anywhere.
 
 ## Page list
 
@@ -602,7 +602,7 @@ page's one highlight and "Blue" its one accent. Positions are suggestions; the d
 - **Reader gets:** the story is over, and the free course lets the reader build the same agent.
 - **Caption:** none at the top. `the end` at size about 130, y about 420.
 - **People:** all five in a row, waving, happy, s about 0.5, gy about 1100, names under the feet: linh, tuan, an, hoa, bao.
-- **Draw:** below them: "build it yourself, one small exercise at a time" with `cCaption` at size 56, y about 1330. Then a rough box with `github.com/marks-mentorships/learn_ai_agents` at 48. Then, with `cCaption` in GREY at 40 so it wraps: `9 stages. the live checks use your own Anthropic key and a Snowflake account.`
+- **Draw:** below them: "build it yourself, one small exercise at a time" with `cCaption` at size 56, y about 1330. Then a rough box with `marklearndata.com/courses/#ai-agents` at 48. Then, with `cCaption` in GREY at 40 so it wraps: `9 stages. the live checks use your own Anthropic key and a Snowflake account.`
 - **Bubbles:** none.
 - **Violet:** behind the course address. **Blue:** none.
 
