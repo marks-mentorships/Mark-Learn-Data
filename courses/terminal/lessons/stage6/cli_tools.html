@@ -49,7 +49,7 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 <h2>zoxide: a smarter <code>cd</code></h2>
 <p><strong>zoxide</strong> remembers every folder you visit. Later you type part of a name and it jumps to the folder you use most that matches.</p>
 <p>Say you are in your dbt project and want to open your Airflow project. There is no <code>airflow</code> folder here. Plain <code>cd airflow</code> fails. With zoxide, <code>cd airflow</code> takes you straight to <code>~/work/airflow</code>.</p>
-
+<p><img alt="You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow." src="../../images/stage6/cli_tools/01_zoxide_jump.png" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install zoxide             # Mac
 $ sudo apt install -y zoxide      # WSL
