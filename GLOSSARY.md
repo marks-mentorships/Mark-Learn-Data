@@ -11,6 +11,9 @@ All the comics on this site, in their suggested reading order.
 **Page**:
 One drawing in a comic, holding a single panel.
 
+**Cheat sheet**:
+One A4 page per course that lists the commands and patterns of that course, as an image and a PDF.
+
 **Deck**:
 A set of slides on one subject, with its own viewer and a PDF.
 

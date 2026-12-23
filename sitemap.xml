@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marklearndata.com/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/</loc></url>
   <url><loc>https://marklearndata.com/comics/</loc></url>
   <url><loc>https://marklearndata.com/comics/ai-agents/</loc></url>
   <url><loc>https://marklearndata.com/comics/airflow/</loc></url>

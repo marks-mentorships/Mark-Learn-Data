@@ -11,7 +11,10 @@ linter: what is committed is what is served. Pushing to `main` deploys within ab
 - `index.html`: the home page, one card per deck or comic.
 - `decks/<slug>/`: a slide deck (`index.html` viewer, `slides.js`, `src/`, `images/`).
 - `comics/<slug>/`: a comic (`index.html` reader, `src/`, `images/`, `BRIEF.md`).
-- `pdfs/`: every generated PDF, one per deck or comic. Nothing else writes PDFs anywhere.
+- `cheatsheets/<slug>/`: a one-page A4 cheat sheet per course (`src/sheet.js`, `sheet.png`); `cheatsheets/BRIEF.md`
+  holds the rules, `cheatsheets/kit.js` the layout helpers. After adding or changing a sheet, rebuild its PDF and
+  run `node tools/build-cheatsheets-index.mjs`, which writes `cheatsheets/index.html` and `cheatsheets/thumbs/`.
+- `pdfs/`: every generated PDF, one per deck, comic or cheat sheet. Nothing else writes PDFs anywhere.
 - `tools/`: the Node scripts that turn scene scripts into PNGs and PNGs into a PDF.
 
 The analytics stack deck and comic retell The Analytics Setup Guidebook (Holistics) for people

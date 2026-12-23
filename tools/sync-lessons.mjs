@@ -40,7 +40,7 @@ const ALLOWED = new Map([
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GITHUB = 'https://github.com/marks-mentorships/';
-const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.1 learn install `;
+const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.2 learn install `;
 
 // home folders the lessons use as examples (an is the learner in the comics); any other name looks like somebody's real machine
 const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME']);

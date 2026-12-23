@@ -470,7 +470,7 @@
 {"t":"term","n":"Catalogue","u":"glossary/#catalogue","s":"The list of all courses, live and coming soon, on the courses page."},
 {"t":"term","n":"Catch-up script","u":"glossary/#catch-up-script","s":"A script that rebuilds, in a fresh learner account, every object the course expects to exist by the end of a given stage."},
 {"t":"term","n":"CD (continuous delivery or deployment)","u":"glossary/#cd-continuous-delivery-or-deployment","s":"Bringing a checked change to its users with an automated process."},
-{"t":"term","n":"Cheat sheet","u":"glossary/#cheat-sheet","s":"A short reference that lists the commands or ideas of one subject, to look things up rather than to learn them."},
+{"t":"term","n":"Cheat sheet","u":"glossary/#cheat-sheet","s":"One A4 page per course that lists the commands and patterns of that course, as an image and a PDF. A short reference that lists the commands or ideas of one subject, to look things up rather than to learn them."},
 {"t":"term","n":"Check","u":"glossary/#check","s":"Anything that ends green or red, such as a linter, a test or a job in a pull request."},
 {"t":"term","n":"Check rule","u":"glossary/#check-rule","s":"One entry of dbt_checks.rules in curriculum.yaml, run when the learner presses v."},
 {"t":"term","n":"Checker","u":"glossary/#checker","s":"The code that decides whether an exercise passes, by running tests or querying the tool the exercise targets."},

@@ -13,7 +13,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
 const SITE = 'https://marklearndata.com/';
 const GITHUB = 'https://github.com/marks-mentorships/';
-const INSTALL = 'uvx --from git+' + GITHUB + 'learn_engine@v0.1.1 learn install ';
+const INSTALL = 'uvx --from git+' + GITHUB + 'learn_engine@v0.1.2 learn install ';
 
 const { courses, webLessons } = JSON.parse(readFileSync(join(ROOT, 'tools/courses.config.json'), 'utf8'));
 const seen = new Map();
@@ -91,6 +91,7 @@ const cards = data.map((c, i) => {
   const links = [
     c.comic && `<a href="../comics/${c.comic}/">read the comic<span class="sr">: ${esc(c.title)}</span></a>`,
     c.webLessons && `<a href="${c.webLessons}">web lessons<span class="sr">: ${esc(c.title)}</span></a>`,
+    existsSync(join(ROOT, 'cheatsheets', c.slug, 'sheet.png')) && `<a href="../cheatsheets/#${c.slug}">cheat sheet<span class="sr">: ${esc(c.title)}</span></a>`,
     c.url && `<a href="${c.url}">code on GitHub<span class="sr">: ${esc(c.title)}</span></a>`,
   ].filter(Boolean);
   const before = c.prerequisites.map(p => `<a href="#${p}">${esc(seen.get(p).title)}</a>`).join(', ');
