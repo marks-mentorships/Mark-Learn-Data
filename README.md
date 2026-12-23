@@ -61,7 +61,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
-| `sitemap.xml` | Every `index.html` page. `tools/build-sitemap.mjs` writes it. |
+| `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
 | `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (the markup every page shares) and the page builders. `courses.config.json` holds the course list. |
 | `pdfs/` | Every generated PDF (one per deck or comic). |
@@ -117,13 +117,14 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | The header, footer or banner (`tools/nav.mjs`) | everything |
 | A page added or removed | `build-sitemap.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
+| A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
 
 Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull them first. A course
 that is missing there silently gives no glossary terms.
 
-`.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs` and `build-search.mjs` every night and
-commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
+`.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs`, `build-search.mjs` and `build-sitemap.mjs`
+every night and commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
 synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret, a
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
