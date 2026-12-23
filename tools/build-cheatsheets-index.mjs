@@ -28,8 +28,10 @@ for (const c of courses) {
 const description = `${courses.length} one-page cheat sheets, one per course: the commands and patterns you look up after the course.`;
 const cards = courses.map((c, i) => `  <article class="card" id="${c.slug}">
     <a class="thumb" href="${c.slug}/sheet.png" tabindex="-1" aria-hidden="true"><img src="thumbs/${c.slug}.png" width="620" height="877"${i > 2 ? ' loading="lazy"' : ''} alt=""></a>
+    <div>
     <h2>${esc(c.title)}</h2>
     <p class="links"><a href="${c.slug}/sheet.png">open<span class="sr"> the ${esc(c.title)} cheat sheet</span></a> · <a href="../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(c.title)} cheat sheet</span></a> · <a href="../courses/#${c.slug}">the course<span class="sr">: ${esc(c.title)}</span></a></p>
+    </div>
   </article>`).join('\n\n');
 
 writeFileSync(join(SHEETS, 'index.html'), `<!doctype html>
@@ -46,12 +48,14 @@ ${head('../', 'cheatsheets/')}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}cheatsheets/">
 <style>
-.sheets { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:20px; }
-.card { padding:14px; }
+/* one sheet per row, like the comics library: 17 sheets cannot fill a grid without a lone last card */
+.card { display:flex; gap:20px; padding:16px; align-items:center; }
+.card .thumb { flex:0 0 140px; }
 .card .thumb img { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
-.card h2 { font-size:1.7rem; margin:10px 0 2px; }
-.card p { margin:4px 0; }
-.links { font-family:var(--hand); font-size:1.1rem; }
+.card h2 { font-size:2.1rem; margin:0 0 4px; }
+.card p { margin:6px 0; }
+.links { font-family:var(--hand); font-size:1.15rem; }
+@media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:84px; } .card h2 { font-size:1.6rem; } }
 </style>
 </head>
 <body>
@@ -60,9 +64,7 @@ ${nav('../', 'courses/')}
   <h1><span class="hi">Cheat sheets</span></h1>
   <p class="lede">${description} Each one prints on a single A4 page: choose "fit to page".</p>
 
-  <div class="sheets">
 ${cards}
-  </div>
 
 ${mentorCall}
   <footer>
