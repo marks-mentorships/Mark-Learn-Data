@@ -26,11 +26,18 @@ const ALLOWED = new Map([
   ['learn_git_github', 'git-github'],
   ['learn_snowflake', 'snowflake'],
   ['learn_ai_agents', 'ai-agents'],
+  ['learn_sql', 'sql'],
+  ['learn_data_modeling', 'data-modeling'],
+  ['learn_dashboards', 'dashboards'],
+  ['learn_streaming', 'streaming'],
+  ['learn_terraform', 'terraform'],
+  ['learn_cicd', 'cicd'],
+  ['learn_capstone', 'capstone'],
 ]);
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GITHUB = 'https://github.com/marks-mentorships/';
-const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.0 learn install `;
+const INSTALL = `uvx --from git+${GITHUB}learn_engine@v0.1.1 learn install `;
 
 // home folders the lessons use as examples; any other name looks like somebody's real machine
 const EXAMPLE_USERS = new Set(['', 'sam', 'you', 'YOUR_NAME']);

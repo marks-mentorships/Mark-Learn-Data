@@ -43,6 +43,41 @@ jobs:
           repository: marks-mentorships/learn_ai_agents
           path: learn_ai_agents
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_sql
+          path: learn_sql
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_data_modeling
+          path: learn_data_modeling
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_dashboards
+          path: learn_dashboards
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_streaming
+          path: learn_streaming
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_terraform
+          path: learn_terraform
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_cicd
+          path: learn_cicd
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: marks-mentorships/learn_capstone
+          path: learn_capstone
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
@@ -52,15 +87,16 @@ jobs:
         env:
           # created by the owner, see README.md: without it the script stops
           BANNED_WORDS: ${{ secrets.BANNED_WORDS }}
-      # the search index lists every lesson, so it has to change with them
+      # the search index and the sitemap list every lesson, so they have to change with them
       - run: node learn-data/tools/build-search.mjs
+      - run: node learn-data/tools/build-sitemap.mjs
       - name: Commit and publish if changed
         working-directory: learn-data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh auth setup-git
-          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents search/index.json
+          git add -A courses/terminal courses/git-github courses/snowflake courses/ai-agents courses/sql courses/data-modeling courses/dashboards courses/streaming courses/terraform courses/cicd courses/capstone search/index.json sitemap.xml
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -38,6 +38,16 @@ of the repo they come from. Copyright (c) 2026 Mark Pham.
 | https://github.com/marks-mentorships/learn_ai_agents | CC BY 4.0 |
 | https://github.com/marks-mentorships/learn_terminal | MIT |
 | https://github.com/marks-mentorships/learn_git_github | MIT |
+| https://github.com/marks-mentorships/learn_sql | MIT |
+| https://github.com/marks-mentorships/learn_python | MIT |
+| https://github.com/marks-mentorships/learn_docker | MIT |
+| https://github.com/marks-mentorships/learn_ingestion | MIT |
+| https://github.com/marks-mentorships/learn_data_modeling | MIT |
+| https://github.com/marks-mentorships/learn_dashboards | MIT |
+| https://github.com/marks-mentorships/learn_streaming | MIT |
+| https://github.com/marks-mentorships/learn_terraform | MIT |
+| https://github.com/marks-mentorships/learn_cicd | MIT |
+| https://github.com/marks-mentorships/learn_capstone | MIT |
 | https://github.com/marks-mentorships/learn_engine | MIT, also Copyright (c) 2026 Vu Trinh |
 
 `search/index.json` holds short extracts of all of the above, under the same terms.

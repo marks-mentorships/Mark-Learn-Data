@@ -13,7 +13,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
 const SITE = 'https://marklearndata.com/';
 const GITHUB = 'https://github.com/marks-mentorships/';
-const INSTALL = 'uvx --from git+' + GITHUB + 'learn_engine@v0.1.0 learn install ';
+const INSTALL = 'uvx --from git+' + GITHUB + 'learn_engine@v0.1.1 learn install ';
 
 const { courses, webLessons } = JSON.parse(readFileSync(join(ROOT, 'tools/courses.config.json'), 'utf8'));
 const seen = new Map();

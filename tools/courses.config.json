@@ -1,5 +1,5 @@
 {
-  "webLessons": ["terminal", "git-github", "snowflake", "ai-agents"],
+  "webLessons": ["terminal", "git-github", "sql", "snowflake", "data-modeling", "dashboards", "streaming", "terraform", "cicd", "ai-agents", "capstone"],
   "courses": [
     {"slug": "terminal", "title": "Terminal", "repo": "learn_terminal", "public": true, "status": "live", "command": "terminal-learn", "description": "Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.", "prerequisites": [], "needs": ["Mac, or Windows with WSL (Ubuntu)", "git and uv", "Python 3.11 or newer (uv can install it)"], "comic": "terminal"},
     {"slug": "git-github", "title": "Git and GitHub", "repo": "learn_git_github", "public": true, "status": "live", "command": "git-learn", "description": "Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.", "prerequisites": ["terminal"], "needs": ["Mac, or Windows with WSL (Ubuntu)", "Git 2.34 or newer, and uv", "a GitHub account, with gh auth login done"], "comic": "git-github"},
