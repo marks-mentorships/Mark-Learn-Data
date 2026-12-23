@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/docker/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Docker, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to Docker: an, the analyst at a small homestay app in Hanoi, goes from a script that fails on another laptop to a whole stack that starts with one command. The same topics as the free course Docker.">
+<meta property="og:title" content="Docker, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to Docker: an, the analyst at a small homestay app in Hanoi, goes from a script that fails on another laptop to a whole stack that starts with one command. The same topics as the free course Docker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/docker/">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/docker/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="docker">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Docker, the comic</span>
+  <a href="../../pdfs/docker-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Docker, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, has a script that works on one laptop only, and learns to pack it in a container, keep its data, build an image and run a database, a loader and an API together. 48 pages: scroll to read, or <a href="../../pdfs/docker-comic.pdf" download>download the PDF</a> (12 MB). To type the commands yourself, take <a href="https://github.com/marks-mentorships/learn_docker">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 a box that runs anywhere</a> · <a href="#ch2">2 doors, storage and a recipe</a> · <a href="#ch3">3 fast builds, one file</a> · <a href="#ch4">4 ready, broken, clean</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about Docker: a program and everything it needs, packed in one box that runs anywhere.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about running programs in containers and looking inside them.">
+  <img src="images/1-02-works-on-my-machine.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. The same script fails on another computer when that computer lacks something the script needs.">
+  <img src="images/1-03-image-and-container.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. An image is a package that does not change, and a container is one run of it; you can start many from one image.">
+  <img src="images/1-04-client-and-server.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. The docker command only sends requests; a server in the background does the work, and it runs Linux.">
+  <img src="images/1-05-docker-run.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. In docker run, flags for Docker come before the image name, and the command for the container comes after it.">
+  <img src="images/1-06-life-of-a-container.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A stopped container still exists with its name and files until you remove it, and only docker ps -a shows it.">
+  <img src="images/1-07-exit-codes.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. When a container's main program ends, it leaves a number: 0 means success and anything else is a clue.">
+  <img src="images/1-08-read-the-logs.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. docker logs shows what a container printed, even after it stopped, so the reason is usually there.">
+  <img src="images/1-09-go-inside.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. docker exec runs a command inside a running container, and changes made there vanish with that container.">
+  <img src="images/1-10-ask-and-take.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. docker inspect answers one exact question about a container, and docker cp takes a file out, even when it is stopped.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about connecting a container to your computer and then building an image of your own.">
+  <img src="images/2-02-publish-a-port.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. A container's port is closed to your computer until you publish it with -p, your port first and the container's port second.">
+  <img src="images/2-03-settings-with-e.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. A container gets its settings as environment variables, and the postgres image uses three of them to set up your database.">
+  <img src="images/2-04-the-new-box-is-empty.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. Files a container writes belong to that container, so a new container from the same image starts without them.">
+  <img src="images/2-05-named-volume.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A named volume is storage outside the container, so a new container with the same volume sees the old data.">
+  <img src="images/2-06-bind-mount.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. A bind mount shows a folder of your own inside the container, and ro lets the container read it but not change it.">
+  <img src="images/2-07-who-owns-the-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. Many containers run as root, so on Linux their files belong to root unless you pass your own user number with --user.">
+  <img src="images/2-08-first-dockerfile.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A Dockerfile is a recipe: a base image, your files and a start command, and docker build turns it into an image.">
+  <img src="images/2-09-run-or-cmd.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. RUN happens once while the image is built, and CMD happens every time a container starts.">
+  <img src="images/2-10-entrypoint-and-cmd.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. ENTRYPOINT is the part that always runs, CMD holds the defaults, and words after the image name replace only the defaults.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about building quickly and running several containers from one file.">
+  <img src="images/3-02-layers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. An image is a stack of layers, and Docker reuses a layer when the step and its files are the same as before.">
+  <img src="images/3-03-order-matters.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. The first changed step makes every step below it run again, so put what changes rarely at the top and your code at the bottom.">
+  <img src="images/3-04-dockerignore.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. COPY . . takes everything in the folder, secrets too, so .dockerignore lists what must stay out of the image.">
+  <img src="images/3-05-two-stages.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. A multi-stage build does the heavy work in one stage and copies only the result into the image you ship.">
+  <img src="images/3-06-names-on-a-network.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. On a network you create, containers find each other by name.">
+  <img src="images/3-07-localhost-is-me.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. Inside a container, localhost means that same container, so use the other container’s name and its own port.">
+  <img src="images/3-08-flags-become-a-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. Docker Compose reads the same settings from a file called compose.yaml, so you stop typing long commands.">
+  <img src="images/3-09-a-stack-of-two.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. One compose file starts a database and a loader together, on one network, where the service name is the host name.">
+  <img src="images/3-10-password-out-of-the-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. compose.yaml takes the password from a .env file that stays out of git, and it stops with a clear message when the value is missing.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about starting a stack in the right order, fixing it when it breaks, and cleaning up safely.">
+  <img src="images/4-02-started-is-not-ready.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. A container counts as up as soon as its program starts, but the database inside may need a few more seconds.">
+  <img src="images/4-03-healthcheck.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. A healthcheck asks the database again and again if it is ready, and service_healthy makes the loader wait for a yes.">
+  <img src="images/4-04-three-in-a-row.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. A job that runs once can be a step too: the API starts only after the loader has ended with code 0.">
+  <img src="images/4-05-why-no-change.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. restart runs the same old image, up -d picks up new settings, and up -d --build picks up new code.">
+  <img src="images/4-06-four-steps.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. When a container will not work, go in order: state, logs, settings, look inside; then change one thing.">
+  <img src="images/4-07-port-is-taken.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. Only one container at a time can use a port on your computer, so change your side, the number on the left of the last colon.">
+  <img src="images/4-08-out-of-memory.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. When a job stops with no error and exit code 137, ask Docker if it ran out of memory.">
+  <img src="images/4-09-clean-up.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. down removes the containers and keeps the data, down -v deletes the data too, and a prune takes from every project on the computer.">
+  <img src="images/4-10-read-a-big-one.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. A big compose file is read by its services first: for each one ask which image, which command, which ports, and what it waits for.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-a-new-laptop.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. With Docker installed, a new laptop needs one settings file and one command to run the database, the loader and the API.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free Docker course is where you type these commands yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
