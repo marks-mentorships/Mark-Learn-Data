@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/ingestion/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Data ingestion, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to data ingestion: an, the analyst at a small homestay app in Hanoi, takes over an old copy script and builds a pipeline that loads bookings every day. The same topics as the free course Learn data ingestion.">
+<meta property="og:title" content="Data ingestion, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to data ingestion: an, the analyst at a small homestay app in Hanoi, takes over an old copy script and builds a pipeline that loads bookings every day. The same topics as the free course Learn data ingestion.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/ingestion/">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data ingestion, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="ingestion">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data ingestion, the comic</span>
+  <a href="../../pdfs/ingestion-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Data ingestion, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, takes over the script that copies data into the warehouse and learns to read files and an API, retry, fetch only what changed, load safely twice and let it run alone. 48 pages: scroll to read, or <a href="../../pdfs/ingestion-comic.pdf" download>download the PDF</a> (11 MB). To build the pipeline yourself, take <a href="https://github.com/marks-mentorships/learn_ingestion">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 get the first copy</a> · <a href="#ch2">2 fail, wait, remember</a> · <a href="#ch3">3 nothing lost, nothing doubled</a> · <a href="#ch4">4 it runs without you</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about carrying data from its sources into a warehouse, every day.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about getting data out of three kinds of sources and into the warehouse for the first time.">
+  <img src="images/1-02-no-copy-today.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. The answers live in the app database, but questions belong on a copy, and someone has to make that copy every day.">
+  <img src="images/1-03-extract-and-load.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Ingestion is two steps: extract gets a copy out of the source, and load puts it into the warehouse as it is.">
+  <img src="images/1-04-a-csv-is-text.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A CSV file has no types, so load every column as text and do not let a tool guess.">
+  <img src="images/1-05-try-cast.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. TRY_CAST turns text it cannot read into NULL without a word, so count the values before and after.">
+  <img src="images/1-06-an-object-in-a-line.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. JSON Lines holds one object per line, and an object inside it can be opened into columns.">
+  <img src="images/1-07-a-folder-of-files.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. One pattern loads a whole folder of files, and two extra columns say where each row came from and when.">
+  <img src="images/1-08-check-the-status.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Every API answer has a status code, and a refused request can look like an empty source if you do not check it.">
+  <img src="images/1-09-pages-that-shift.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Page numbers shift when a new row arrives while you read, but a page cursor is a bookmark that stays in place.">
+  <img src="images/1-10-all-or-nothing-file.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Write to a temporary file and rename it at the end, so a half-written file never looks complete.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about a pipeline that survives failed requests and fetches only what changed.">
+  <img src="images/2-02-retry-or-fix.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. Retry failures that can go away by themselves, and fix the ones that are your own mistake.">
+  <img src="images/2-03-wait-longer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. Wait longer after each failure, up to a limit, and obey the server when it says how long.">
+  <img src="images/2-04-ten-pages-fifteen-requests.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. With retries, a run with five failed requests still brings home all ten pages.">
+  <img src="images/2-05-all-or-only-changes.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. A full load moves every row each day, while an incremental load moves only what is new or changed.">
+  <img src="images/2-06-swap-the-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. Fill a new table beside the old one and swap the names at the end, so nobody ever sees a half-full table.">
+  <img src="images/2-07-which-column-moves.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. To find changes, follow the column that moves whenever a row changes: updated_at, not id or created_at.">
+  <img src="images/2-08-the-watermark.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. The watermark is the newest updated_at you have loaded, and the state is that value saved for the next run.">
+  <img src="images/2-09-the-tie.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. Ask for changes from the watermark on, not after it, because another row can share that same second.">
+  <img src="images/2-10-save-it-last.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Save the new watermark only after the rows are loaded, so a failed run fetches them again instead of losing them.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about loads that can run twice, miss nothing, and survive a change in the source.">
+  <img src="images/3-02-loaded-twice.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A load that only adds rows doubles the numbers when it runs twice, and no error tells you.">
+  <img src="images/3-03-keep-the-latest.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. You can keep every version in a raw log and build a clean table with only the newest version of each booking.">
+  <img src="images/3-04-merge.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. A merge compares rows by key: a known booking is updated, a new one is inserted, so a second run changes nothing.">
+  <img src="images/3-05-one-envelope.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. A transaction makes several steps count as one, so a crash in the middle undoes them all.">
+  <img src="images/3-06-late-rows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. Some changes arrive late, behind the watermark, so start each fetch a few hours earlier.">
+  <img src="images/3-07-missing-bookings.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. A deleted row leaves no change to fetch, so compare the lists of ids and mark what is gone.">
+  <img src="images/3-08-new-shape.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. A source can add, remove, rename or retype a field without warning, and the quiet changes are the dangerous ones.">
+  <img src="images/3-09-two-names-one-column.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. Keep the old and the new field in the raw table, and join them into one column for everyone else.">
+  <img src="images/3-10-quarantine.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. Rows that break a rule go to a separate place with a reason, while the good rows still load.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about a library that does much of the work, and a pipeline that runs alone every morning.">
+  <img src="images/4-02-hello-dlt.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. dlt is a Python library that takes your rows, works out the tables and types, and loads them, nested data included.">
+  <img src="images/4-03-append-replace-merge.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. One setting says what happens to the rows already there, and the default simply adds.">
+  <img src="images/4-04-dlt-remembers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. dlt saves the watermark for you, but you still send it to the API and you still handle late rows.">
+  <img src="images/4-05-describe-the-api.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. Instead of writing request code, you can describe the API to dlt: the key, the pages, the rows and what changed.">
+  <img src="images/4-06-freeze.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. By default dlt accepts every surprise, so a schema contract says which changes must stop the load.">
+  <img src="images/4-07-the-clock.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. A scheduler starts the pipeline each day and reads its exit code, so an error must never be hidden.">
+  <img src="images/4-08-four-checks.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. A run can succeed and still load bad data, so check the table after each load and name what failed.">
+  <img src="images/4-09-backfill.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. To load an old period again, cut it into windows that meet exactly, so nothing is missed and nothing comes twice.">
+  <img src="images/4-10-the-whole-run.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. The whole pipeline is six steps in a safe order, and running it again changes nothing.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-which-tool.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. Tools trade control for less work, but with every one of them the same decisions about your data stay yours.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you build this pipeline yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
