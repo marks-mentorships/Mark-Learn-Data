@@ -1,5 +1,119 @@
-/* Site navigation, shared by every page except the deck viewer. Markup: tools/nav.mjs. */
-.site { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 18px; margin:0; padding:10px 16px; border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; line-height:1.6; }
-.site a { color:var(--ink); text-decoration:none; padding:2px 4px; border-radius:6px 14px 8px 12px; }
-.site a:hover { text-decoration:underline; }
-.site a[aria-current] { background:var(--hi); }
+/* The shared look. Copied from markmentorship.com, assets/style.css (repo marks-mentorships/Mentorship-Website):
+   tokens, body type, header, button, card, footer and cookie banner. Change the look there first, then here.
+   One difference: there rough.js draws the boxes, here they are plain CSS borders. */
+@import url("eco.css");
+
+:root {
+  --ink:#111; --violet:#7c3aed; --blue:#2f6fdb; --grey:#666; --bg:#fff; --hi:rgba(124,58,237,.28);
+  --hand:'Architects Daughter',cursive;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --sketch:255px 15px 225px 15px/15px 225px 15px 255px; --soft:6px 14px 8px 12px;
+  --dur-instant:100ms; --dur-fast:150ms; --dur-base:220ms; --ease-out:cubic-bezier(0.22,1,0.36,1);
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; overflow-wrap:break-word; }
+.hand { font-family:var(--hand); }
+img { max-width:100%; height:auto; }
+a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; transition:color var(--dur-fast) var(--ease-out); }
+a:hover { color:var(--violet); }
+p { max-width:62ch; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, figure:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+.skip-link { position:absolute; left:-9999px; top:0; background:var(--bg); padding:8px 16px; z-index:10; }
+.skip-link:focus { position:fixed; left:8px; top:8px; z-index:30; }
+
+/* page basics */
+main { max-width:820px; margin:0 auto; padding:40px 16px; }
+h1, h2, h3, .meta, main footer { font-family:var(--hand); font-weight:400; }
+h1 { font-size:3rem; line-height:1.2; margin:0 0 12px; }
+h2 { font-size:clamp(28px,4vw,40px); line-height:1.25; margin:0 0 16px; }
+h3 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:var(--soft); }
+.lede, .meta { color:var(--grey); }
+.lede { font-size:1.1rem; margin:0 0 32px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+main footer { margin-top:64px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
+main footer p { margin:4px 0; }
+
+/* header */
+.site-header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 16px; max-width:1200px; margin:0 auto; }
+.brand { display:flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; font-size:22px; }
+.site-nav { display:flex; gap:0 12px; flex-wrap:wrap; font-size:18px; }
+.site-nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+.site-nav a:hover, .site-nav a[aria-current] { color:var(--violet); }
+.nav-toggle { display:none; font-size:17px; min-height:44px; background:none; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:2px 10px; cursor:pointer; }
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] { color:var(--violet); border-color:var(--violet); }
+.header-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
+
+/* buttons */
+.btn { display:inline-block; padding:8px 18px; text-decoration:none; font-size:18px; border:2px solid var(--ink); border-radius:var(--sketch); transition:transform var(--dur-fast) var(--ease-out); }
+button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px; }
+@media (hover:hover) { .btn:hover { transform:translateY(-2px) rotate(-1deg); } }
+.btn:active { transform:scale(0.97); transition-duration:var(--dur-instant); }
+
+/* cards */
+.card { border:2px solid var(--ink); border-radius:var(--sketch); padding:20px 22px; margin:0 0 24px; }
+.card p { margin:8px 0; }
+
+/* mentor call: at the end of comics, lessons and the catalogue */
+.mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
+.mentor-call p { margin:0; font-size:22px; }
+
+/* footer */
+.site-footer { border-top:2px solid var(--ink); margin-top:40px; padding:24px 16px 40px; text-align:center; color:var(--grey); font-size:17px; }
+.site-footer nav { margin:10px 0 0; display:flex; justify-content:center; flex-wrap:wrap; gap:18px; }
+.site-footer a { position:relative; color:var(--ink); text-decoration:none; }
+.site-footer a::after { content:""; position:absolute; inset:-9px -6px; }
+.site-footer a:hover { color:var(--violet); }
+.privacy { max-width:640px; margin:18px auto 0; font-size:15px; }
+.privacy a, .linklike { margin-left:8px; }
+.privacy a { text-decoration:underline; }
+.linklike { background:none; border:0; padding:0; font:inherit; color:var(--ink); text-decoration:underline; cursor:pointer; }
+.linklike:hover { color:var(--violet); }
+
+/* cookie choice: a small card in the corner, never a wall in front of the page */
+.consent { position:fixed; right:16px; bottom:16px; left:16px; max-width:420px; margin-left:auto; z-index:20; background:var(--bg); border:2px solid var(--ink); border-radius:var(--soft); padding:14px 16px; font-size:15px; }
+.consent p { margin:0; }
+.consent .consent-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+
+@media (min-width:1161px) {
+  .site-header { flex-wrap:nowrap; gap:12px; }
+  .brand { flex-shrink:0; }
+  .site-nav { flex-wrap:nowrap; gap:0 14px; font-size:17px; }
+  .site-nav a { white-space:nowrap; }
+  .header-actions { flex-shrink:0; }
+}
+/* sticky only where the header is one row */
+@media (max-width:640px), (min-width:1161px) {
+  .site-header { position:sticky; top:0; z-index:10; background:var(--bg); }
+  .site-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
+  .is-scrolled .site-header::after { opacity:1; }
+  [id] { scroll-margin-top:90px; } /* a linked heading lands below the header */
+}
+@media (max-width:1160px) {
+  .site-nav { order:1; width:100%; }
+}
+@media (max-width:640px) {
+  /* phones: one sticky row (brand · sections · button); the links are a drawer */
+  .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; }
+  .site-header { flex-wrap:nowrap; gap:8px; }
+  .brand { font-size:18px; gap:8px; min-width:0; }
+  .brand span { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .brand img { width:36px; height:36px; }
+  .site-nav { position:absolute; top:100%; left:0; right:0; order:0; width:auto; margin:0; padding:8px 16px 16px; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:0; background:var(--bg); border-bottom:2px solid var(--ink); box-shadow:0 12px 24px rgba(17,17,17,0.08); z-index:11; visibility:hidden; opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
+  .site-nav.is-open { visibility:visible; opacity:1; pointer-events:auto; transform:none; }
+  .site-nav a { padding:0 4px; min-height:48px; border-bottom:1px solid rgba(17,17,17,0.12); }
+  .site-nav a:last-child { border-bottom:none; }
+  .header-actions { gap:8px; flex-shrink:0; }
+  .header-actions .btn { padding:8px 12px; }
+  h1 { font-size:2.4rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .btn:hover, .btn:active { transform:none; }
+  .site-nav { transition:none; }
+}
+@media print {
+  .site-header { position:static; }
+  .consent, .mentor-call { display:none !important; }
+}

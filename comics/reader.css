@@ -1,4 +1,14 @@
-/* Shared reader additions; each comic page keeps its own base style. */
+/* The comic pages: what site.css does not cover. */
+.site-header { position:relative; z-index:2; } /* only the comic bar stays on screen */
+.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-top:2px dashed var(--ink); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
+.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
+.bar a { white-space:nowrap; }
+main { max-width:760px; padding-top:32px; }
+h1 { font-size:2.6rem; }
+.lede { margin:0 0 16px; }
+main nav { margin:0 0 28px; font-family:var(--hand); font-size:1.1rem; }
+.pages img { display:block; width:100%; margin:0 0 24px; border:2px solid var(--ink); border-radius:var(--soft); scroll-margin-top:60px; }
+@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } h1 { font-size:2.1rem; } }
 .page { margin:0 0 24px; scroll-margin-top:60px; }
 .pages .page img { margin:0; }
 .page figcaption { text-align:right; font-family:var(--hand); font-size:.95rem; }

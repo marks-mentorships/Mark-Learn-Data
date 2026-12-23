@@ -35,7 +35,6 @@
   });
 
   const bar = document.querySelector('.bar');
-  bar.setAttribute('role', 'banner');
   const indicator = make('div', { className: 'indicator', hidden: true });
   document.body.append(indicator);
 

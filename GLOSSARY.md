@@ -34,3 +34,9 @@ A course whose repo anyone can open and install.
 
 **Private course**:
 A course whose repo is not open to the public, so this site does not link to it.
+
+**Ecosystem bar**:
+The thin line at the top of every page that links markmentorship.com and marklearndata.com and marks the site you are on.
+
+**Mentor call**:
+The short box at the end of a comic, a lesson and the catalogue that links to the note form on markmentorship.com.

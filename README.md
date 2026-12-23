@@ -3,6 +3,22 @@
 Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses
 you run in your own terminal. A plain static site: <https://marklearndata.com/>.
 
+## The shared look
+
+The site is part of <https://markmentorship.com/> and looks like it. `site.css` holds the tokens,
+type, header, button, card, footer and cookie banner, copied from that site's `assets/style.css`:
+change the look there first, then copy it here. Fonts and the logo live in `assets/`, so no page
+loads anything from the other domain.
+
+`tools/nav.mjs` writes the shared markup of every page: canonical address, ecosystem bar, header,
+mentor call, footer and cookie banner. In pages made by hand it sits between `<!-- chrome:* -->`
+marks: do not edit inside them. The builders import the same functions. The deck viewer gets only the
+ecosystem bar and the font (`eco.css`).
+
+`consent.js` asks before counting visits. Nothing is requested from Google Tag Manager or Microsoft
+Clarity until the visitor says yes. It links visits across both domains and sends `mentor_click` for
+links to the note form. `site.js` runs the phone "sections" drawer.
+
 ## Site map
 
 | Page | What it is | How it is made |
@@ -43,9 +59,11 @@ you run in your own terminal. A plain static site: <https://marklearndata.com/>.
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
 | `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
-| `site.css` | The site navigation, on every page except the deck viewer. |
+| `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
+| `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
+| `sitemap.xml` | Every `index.html` page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
-| `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (site navigation) and the page builders. `courses.config.json` holds the course list. |
+| `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (the markup every page shares) and the page builders. `courses.config.json` holds the course list. |
 | `pdfs/` | Every generated PDF (one per deck or comic). |
 | `docs/` | The content licence. |
 
@@ -84,19 +102,20 @@ earlier ones wrote:
 
 ```sh
 SRC=..                                    # the folder that holds up-to-date course checkouts
-node tools/nav.mjs                        # the navigation in the pages made by hand
+node tools/nav.mjs                        # header, footer and banner in the pages made by hand
 node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
 node tools/build-search.mjs               # search/index.json
+node tools/build-sitemap.mjs              # sitemap.xml
 ```
 
 | You changed | Run |
 | --- | --- |
 | A course's status, text or order (`tools/courses.config.json`) | everything from `build-catalogue.mjs` on |
-| A link in the navigation (`tools/nav.mjs`) | everything |
-| The first `<style>` block of the home page (two builders copy it) | `build-catalogue.mjs`, `build-comics-index.mjs` |
+| The header, footer or banner (`tools/nav.mjs`) | everything |
+| A page added or removed | `build-sitemap.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
 

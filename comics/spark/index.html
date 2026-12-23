@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/spark/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
 <title>Learn Spark, the comic | Learn Data</title>
 <meta name="description" content="A 48-page hand-drawn comic for people getting into data: an, the data analyst at a small homestay app in Hanoi, learns how Spark splits one big job into small pieces, moves rows between machines, runs on a cluster and gets faster.">
 <meta property="og:title" content="Learn Spark, the comic | Learn Data">
@@ -15,38 +22,32 @@
 <meta property="og:image:alt" content="Cover of the comic Learn Spark.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://marklearndata.com/comics/spark/social.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
-<style>
-/* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
-:root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28);
-  --hand:'Architects Daughter',cursive; color-scheme:light; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
-a:hover { color:var(--violet); }
-:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
-.bar { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--bg); border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
-.bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--grey); }
-.bar a { white-space:nowrap; }
-main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
-h1, nav, footer { font-family:var(--hand); }
-h1 { font-size:2.6rem; line-height:1.1; margin:0 0 12px; font-weight:400; }
-.hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:6px 14px 8px 12px; }
-.lede { color:var(--grey); font-size:1.1rem; margin:0 0 16px; }
-nav { margin:0 0 28px; font-size:1.1rem; }
-.pages img { display:block; width:100%; height:auto; margin:0 0 24px; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; scroll-margin-top:60px; }
-footer { margin-top:48px; color:var(--grey); font-size:1rem; border-top:2px dashed var(--ink); padding-top:16px; }
-footer p { margin:4px 0; }
-@media (max-width:560px) { .bar .title { display:none; } .bar { justify-content:space-between; } }
-</style>
 <link rel="stylesheet" href="../reader.css">
 <script defer src="../reader.js"></script>
-<link rel="stylesheet" href="../../site.css">
 </head>
 <body data-comic="spark">
-<nav class="site" aria-label="Site"><a href="../../">Home</a><a href="../../courses/">Courses</a><a href="../../comics/" aria-current="true">Comics</a><a href="../../decks/analytics-stack/">Deck</a><a href="../../glossary/">Glossary</a><a href="../../search/">Search</a></nav>
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
 <div class="bar">
   <a href="../../">&larr; Learn Data</a>
   <span class="title">Learn Spark, the comic</span>
@@ -106,9 +107,41 @@ footer p { margin:4px 0; }
   <img id="epilogue" src="images/5-01-linh-gets-her-answer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. The finished job answers the question: hoi an gets many views for each booking, and spark is only worth it when the data is too big for simpler tools.">
   <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the reader can do every step in the spark course by asking mark for access.">
   </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>
 </main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
 </body>
 </html>

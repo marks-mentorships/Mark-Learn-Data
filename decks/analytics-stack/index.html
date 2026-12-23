@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/decks/analytics-stack/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../eco.css">
+<!-- /chrome:head -->
 <title>The analytics stack, drawn | Learn Data</title>
 <meta name="description" content="47 hand-drawn slides on the analytics stack for people getting into data, following the five chapters of The Analytics Setup Guidebook: high-level overview, centralizing data, data modeling for analytics, using data, conclusion.">
 <meta property="og:title" content="The analytics stack, drawn | Learn Data">
@@ -13,9 +18,6 @@
 <meta property="og:image:width" content="2000">
 <meta property="og:image:height" content="1125">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <style>
 /* draw-like-me: ink on white, handwriting, violet highlighter, one blue accent. Always light, like the drawings. */
 :root { --ink:#111; --grey:#666; --bg:#fff; --violet:#7c3aed; --hi:rgba(124,58,237,.28); --blue:#2f6fdb;
@@ -26,6 +28,7 @@ body { display:flex; flex-direction:column; background:var(--bg); color:var(--in
 a { color:var(--ink); text-decoration-thickness:2px; text-underline-offset:3px; }
 a:hover { color:var(--violet); }
 :focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+.eco-bar { flex:none; }
 .bar { display:flex; align-items:center; gap:12px; padding:8px 12px; border-bottom:2px dashed var(--ink); font-family:var(--hand); font-size:1.1rem; }
 .bar .home { white-space:nowrap; }
 .bar .title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -71,6 +74,9 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
 </style>
 </head>
 <body>
+<!-- chrome:top -->
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<!-- /chrome:top -->
 <div class="bar">
   <a class="home" href="../../">&larr; Learn Data</a>
   <span class="title" id="title" aria-live="polite"><span class="sec" id="sec"></span><span id="titleText"></span></span>

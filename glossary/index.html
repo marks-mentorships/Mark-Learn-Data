@@ -4,11 +4,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/glossary/">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../consent.js"></script>
+<script src="../site.js" defer></script>
+<!-- /chrome:head -->
 <title>Glossary | Learn Data</title>
-<meta name="description" content="76 data and tooling terms from the Learn Data comics and courses, in plain words.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<meta name="description" content="78 data and tooling terms from the Learn Data comics and courses, in plain words.">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
 .jump, label, dt { font-family:var(--hand); }
@@ -17,20 +21,40 @@
 .jump span { color:#bbb; }
 input { display:block; width:100%; font:inherit; padding:8px 14px; margin:4px 0; border:2px solid var(--ink); border-radius:var(--soft); }
 dl { margin:0; }
-.term { margin:0 0 20px; scroll-margin-top:16px; }
+.term { margin:0 0 20px; }
 .term:target { border-left:4px solid var(--violet); padding-left:12px; }
 dt { font-size:1.35rem; }
 dt a { text-decoration:none; }
 dd { margin:2px 0 6px; }
 .from { display:block; font-size:.9rem; color:var(--grey); }
 </style>
-<link rel="stylesheet" href="../site.css">
 </head>
 <body>
-<nav class="site" aria-label="Site"><a href="../">Home</a><a href="../courses/">Courses</a><a href="../comics/">Comics</a><a href="../decks/analytics-stack/">Deck</a><a href="../glossary/" aria-current="true">Glossary</a><a href="../search/">Search</a></nav>
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../">
+    <img src="../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../courses/">courses</a>
+    <a href="../comics/">comics</a>
+    <a href="../decks/analytics-stack/">deck</a>
+    <a href="../glossary/" aria-current="true">glossary</a>
+    <a href="../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
 <main>
   <h1><span class="hi">Glossary</span></h1>
-  <p class="lede">76 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
+  <p class="lede">78 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
   <div id="filter" hidden>
     <label for="q">Filter terms</label>
     <input id="q" type="search" autocomplete="off">
@@ -117,6 +141,10 @@ dd { margin:2px 0 6px; }
   <section id="letter-e">
     <h2>E</h2>
     <dl>
+      <div class="term" id="ecosystem-bar">
+        <dt><a href="#ecosystem-bar">Ecosystem bar</a></dt>
+        <dd>The thin line at the top of every page that links markmentorship.com and marklearndata.com and marks the site you are on. <span class="from">Learn Data</span></dd>
+      </div>
       <div class="term" id="engine">
         <dt><a href="#engine">Engine</a></dt>
         <dd>The program every course shares. It knows how to run a course and nothing about any subject. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
@@ -230,6 +258,10 @@ dd { margin:2px 0 6px; }
   <section id="letter-m">
     <h2>M</h2>
     <dl>
+      <div class="term" id="mentor-call">
+        <dt><a href="#mentor-call">Mentor call</a></dt>
+        <dd>The short box at the end of a comic, a lesson and the catalogue that links to the note form on markmentorship.com. <span class="from">Learn Data</span></dd>
+      </div>
       <div class="term" id="merge-commit">
         <dt><a href="#merge-commit">Merge commit</a></dt>
         <dd>A commit with two parents, made when both branches have new commits. <span class="from"><a href="https://github.com/marks-mentorships/learn_git_github">Git and GitHub course</a></span></dd>
@@ -438,6 +470,32 @@ dd { margin:2px 0 6px; }
     </dl>
   </section>
 </main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
 <script>
 (() => {
   const box = document.getElementById('filter'), input = document.getElementById('q'), count = document.getElementById('count');

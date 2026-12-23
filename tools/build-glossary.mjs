@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { css, nav } from './nav.mjs';
+import { footer, head, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
@@ -88,11 +88,9 @@ writeFileSync(join(ROOT, 'glossary/index.html'), `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${head('../', 'glossary/')}
 <title>Glossary | Learn Data</title>
 <meta name="description" content="${description}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
 .jump, label, dt { font-family:var(--hand); }
@@ -101,14 +99,13 @@ writeFileSync(join(ROOT, 'glossary/index.html'), `<!doctype html>
 .jump span { color:#bbb; }
 input { display:block; width:100%; font:inherit; padding:8px 14px; margin:4px 0; border:2px solid var(--ink); border-radius:var(--soft); }
 dl { margin:0; }
-.term { margin:0 0 20px; scroll-margin-top:16px; }
+.term { margin:0 0 20px; }
 .term:target { border-left:4px solid var(--violet); padding-left:12px; }
 dt { font-size:1.35rem; }
 dt a { text-decoration:none; }
 dd { margin:2px 0 6px; }
 .from { display:block; font-size:.9rem; color:var(--grey); }
 </style>
-${css('../')}
 </head>
 <body>
 ${nav('../', 'glossary/')}
@@ -123,6 +120,7 @@ ${nav('../', 'glossary/')}
   <nav class="jump" aria-label="Jump to letter">${jump}</nav>
 ${body}
 </main>
+${footer()}
 <script>
 (() => {
   const box = document.getElementById('filter'), input = document.getElementById('q'), count = document.getElementById('count');

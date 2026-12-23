@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { css, nav } from './nav.mjs';
+import { footer, head, mentorCall, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
@@ -109,8 +109,6 @@ ${start(c)}${links.length ? `    <p class="links">${links.join(' · ')}</p>\n` :
 const live = data.filter(c => c.status === 'live').length;
 const description = `The learning path for data work: ${data.length} hands-on courses that run in your terminal, ${live} of them ready now.`;
 
-// same base style as the home page, so the two cannot drift apart
-const style = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<style>\n([\s\S]*?)<\/style>/)[1];
 mkdirSync(join(ROOT, 'courses'), { recursive: true });
 writeFileSync(join(ROOT, 'courses/courses.json'), JSON.stringify({ courses: data }, null, 2) + '\n');
 writeFileSync(join(ROOT, 'courses/index.html'), `<!doctype html>
@@ -119,6 +117,7 @@ writeFileSync(join(ROOT, 'courses/index.html'), `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${head('../', 'courses/')}
 <title>Courses | Learn Data</title>
 <meta name="description" content="${description}">
 <meta property="og:title" content="Courses | Learn Data">
@@ -130,12 +129,10 @@ writeFileSync(join(ROOT, 'courses/index.html'), `<!doctype html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cover of the comic The analytics stack, drawn.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
 <style>
-${style}h3, .path, .tag, .links { font-family:var(--hand); }
-h3 { font-size:1.35rem; font-weight:400; margin:16px 0 4px; }
+h3, .path, .tag, .links { font-family:var(--hand); }
+h3 { font-size:1.35rem; margin:16px 0 4px; }
+.card h2 { font-size:2.1rem; margin:0 0 4px; }
 .path { list-style:none; counter-reset:step; padding:0; margin:0 0 56px; }
 .path li { counter-increment:step; position:relative; border:2px solid var(--ink); border-radius:var(--sketch); padding:8px 18px; margin:0 0 26px; font-size:1.25rem; }
 .path li::before { content:counter(step) '. '; }
@@ -143,17 +140,14 @@ h3 { font-size:1.35rem; font-weight:400; margin:16px 0 4px; }
 .path span { display:block; font-size:.95rem; color:var(--grey); }
 .setup { margin:0 0 40px; }
 .setup p { margin:8px 0 0; }
-.soon { border-style:dashed !important; }
-.card { scroll-margin-top:16px; }
+.soon { border-style:dashed; }
 .card:target { border-color:var(--violet); }
-.tag { display:inline-block; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; padding:0 10px; margin:4px 0; }
+.tag { display:inline-block; border:2px solid var(--ink); border-radius:var(--soft); padding:0 10px; margin:4px 0; }
 .card ul { margin:4px 0; padding-left:20px; }
-pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink); border-radius:6px 14px 8px 12px; padding:8px 12px; font-size:.85rem; margin:6px 0; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink); border-radius:var(--soft); padding:8px 12px; font-size:.85rem; margin:6px 0; }
 .links { font-size:1.15rem; }
-.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-@media (max-width:560px) { h1 { font-size:2.4rem; } h2 { font-size:1.6rem; } .card { padding:12px 14px; } }
+@media (max-width:560px) { .card h2 { font-size:1.6rem; } .card { padding:12px 14px; } }
 </style>
-${css('../')}
 </head>
 <body>
 ${nav('../', 'courses/')}
@@ -179,10 +173,13 @@ ${steps}
 
 ${cards}
 
+${mentorCall}
+
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Text is <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>
 </main>
+${footer()}
 </body>
 </html>
 `);
