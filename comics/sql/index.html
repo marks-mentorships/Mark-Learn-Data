@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/sql/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>SQL, the comic | Learn Data</title>
+<meta name="description" content="A 48-page hand-drawn comic for people new to SQL: an, the analyst at a small homestay app in Hanoi, goes from a first SELECT to a full report, and learns to check that a query that runs is also right. The same topics as the free course SQL.">
+<meta property="og:title" content="SQL, the comic | Learn Data">
+<meta property="og:description" content="A 48-page hand-drawn comic for people new to SQL: an, the analyst at a small homestay app in Hanoi, goes from a first SELECT to a full report, and learns to check that a query that runs is also right. The same topics as the free course SQL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/sql/">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL, drawn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/sql/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="sql">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">SQL, the comic</span>
+  <a href="../../pdfs/sql-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">SQL, the comic</span></h1>
+  <p class="lede">Four chapters, told as a story. an, the data analyst at a small homestay app in Hanoi, has a query that runs and a number that is wrong. So an starts again from the first line: asking one table, counting and joining, adding up money without counting it twice, and ranking the cities for one last report. 48 pages: scroll to read, or <a href="../../pdfs/sql-comic.pdf" download>download the PDF</a> (13 MB). To write the queries yourself, take <a href="https://github.com/marks-mentorships/learn_sql">the course</a>.</p>
+  <nav aria-label="Chapters"><a href="#cover">cover</a> · <a href="#ch1">1 ask one table</a> · <a href="#ch2">2 count and join</a> · <a href="#ch3">3 steps, grain and time</a> · <a href="#ch4">4 look across, look inside</a> · <a href="#epilogue">epilogue</a></nav>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" width="1500" height="2000" decoding="async" alt="Page 1. This is a comic about SQL: a person asks a table a question and gets rows back.">
+  <img src="images/0-02-cast.png" width="1500" height="2000" decoding="async" alt="Page 2. Who is in the story, and what the four chapters teach.">
+  <img id="ch1" src="images/1-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Chapter 1 is about asking one table for exactly the rows you want.">
+  <img src="images/1-02-a-table.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A database keeps data in tables; one row is one thing, one column is one fact about every thing, and one cell holds one value.">
+  <img src="images/1-03-five-tables.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. The data sits in five tables, and an id stored in one table points to a row in another.">
+  <img src="images/1-04-build-and-open.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. The whole database is one file; you build it once from five CSV files and then open it read-only.">
+  <img src="images/1-05-pick-and-compute.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. SELECT names the columns you want, FROM names the table, and AS names a column you compute.">
+  <img src="images/1-06-sort-and-cut.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A table has no order of its own; ORDER BY sorts, a second column breaks ties, and LIMIT cuts after the sorting.">
+  <img src="images/1-07-and-before-or.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. WHERE keeps the rows that pass a test, and SQL reads AND before OR, so put brackets around the OR.">
+  <img src="images/1-08-search-text.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. LIKE matches text against a pattern and cares about capitals, so compare in lower case to miss nothing.">
+  <img src="images/1-09-the-missing-eight.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. NULL means unknown, a test on an unknown value is not true, and WHERE drops the row without a word.">
+  <img src="images/1-10-case.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. CASE turns a value into a label, the first test that is true wins, and a missing value needs its own test at the top.">
+  <img src="images/1-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 13. The five ideas of chapter 1 in one place.">
+  <img id="ch2" src="images/2-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 14. Chapter 2 is about counting rows in groups and putting two tables side by side.">
+  <img src="images/2-02-many-rows-one-number.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 15. An aggregate such as COUNT, MIN, MAX, SUM or AVG turns many rows into one value.">
+  <img src="images/2-03-count-what-exactly.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 16. COUNT(*) counts rows, COUNT(column) skips NULL, and AVG divides only by the values that exist.">
+  <img src="images/2-04-group-by.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 17. GROUP BY makes one pile of rows per value, and each pile becomes one row of the result.">
+  <img src="images/2-05-two-gates.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 18. WHERE filters rows before they are grouped, and HAVING filters the groups after.">
+  <img src="images/2-06-count-some-rows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 19. CASE inside SUM counts only some rows of a group, so the total stays next to the part.">
+  <img src="images/2-07-inner-join.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 20. A join puts two rows side by side when the key matches, and an inner join keeps only the rows that match.">
+  <img src="images/2-08-left-join.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 21. A LEFT JOIN keeps every row of the first table and fills the other side with NULL when nothing matches.">
+  <img src="images/2-09-on-or-where.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 22. After a LEFT JOIN, a condition on the right table belongs in ON; in WHERE it removes the rows you wanted to keep.">
+  <img src="images/2-10-linh-gets-an-answer.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 23. Count the id of the right table, not the rows, and cities with nothing show an honest zero.">
+  <img src="images/2-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 24. The five ideas of chapter 2 in one place.">
+  <img id="ch3" src="images/3-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 25. Chapter 3 is about splitting a question into steps, not counting twice, and not losing a day.">
+  <img src="images/3-02-a-query-in-a-query.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 26. A subquery in brackets runs as part of the bigger query and hands it a value, so you never type a number that can change.">
+  <img src="images/3-03-the-not-in-trap.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 27. NOT IN returns nothing at all when its list holds a NULL, so take the NULLs out first.">
+  <img src="images/3-04-name-each-step.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 28. A CTE gives a step a name with WITH, so a long query reads from top to bottom like a recipe.">
+  <img src="images/3-05-one-row-per-what.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 29. The grain is what one row stands for: bookings has one row per booking, payments has one row per payment try.">
+  <img src="images/3-06-three-guests-become-six.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 30. Joining one row to many repeats it, so its numbers are added more than once and no error says so.">
+  <img src="images/3-07-first-one-row-each.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 31. To fix a fan-out, first add up the many side to one row per booking, then join.">
+  <img src="images/3-08-one-word-two-numbers.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 32. Revenue can mean paid money or paid plus pending, so give each number its own name and show both.">
+  <img src="images/3-09-the-lost-day.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 33. A date without a time means midnight, so BETWEEN loses the last day; use &gt;= the start and &lt; the next start.">
+  <img src="images/3-10-the-day-that-is-not-there.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 34. GROUP BY shows only days that have rows; join from a calendar to show the empty days as zero.">
+  <img src="images/3-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 35. The five ideas of chapter 3 in one place.">
+  <img id="ch4" src="images/4-01-opener.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 36. Chapter 4 is about comparing a row with the rows around it, and seeing what the database does with a query.">
+  <img src="images/4-02-keep-the-rows.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 37. GROUP BY folds rows into one per group, while a window function with OVER keeps every row and writes the group&#x27;s number beside it.">
+  <img src="images/4-03-ties.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 38. ROW_NUMBER, RANK and DENSE_RANK differ only in how they treat equal values.">
+  <img src="images/4-04-best-of-each.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 39. To pick the first of each group, number the rows inside each group, then keep number 1 in a second step.">
+  <img src="images/4-05-running-total.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 40. SUM with ORDER BY inside OVER adds up everything from the first row to this one.">
+  <img src="images/4-06-the-row-before.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 41. LAG reads the value from the row before, so you can compare a month with the last one.">
+  <img src="images/4-07-read-the-plan.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 42. EXPLAIN shows the steps the database chose; read them from the bottom up and look at the row counts.">
+  <img src="images/4-08-the-missing-join.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 43. A forgotten join condition pairs every row with every row, and the plan names it: Cross Product.">
+  <img src="images/4-09-let-it-skip.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 44. A plain range on the stored column lets the database skip whole blocks of rows; a test on text made from it does not.">
+  <img src="images/4-10-the-report.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 45. A real report is small steps put together, and which city is best depends on what you count.">
+  <img src="images/4-11-what-an-learned.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 46. The five ideas of chapter 4 in one place.">
+  <img id="epilogue" src="images/5-01-one-row-per-what.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 47. Five habits catch most wrong numbers, and an now asks them of everyone else.">
+  <img src="images/5-02-the-end.png" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 48. The story is over, and the free course is where you write these queries yourself.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
