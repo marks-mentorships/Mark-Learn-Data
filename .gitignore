@@ -5,3 +5,4 @@ node_modules/
 *.pdf
 !pdfs/*.pdf
 tools/.banned-words
+.shots/
