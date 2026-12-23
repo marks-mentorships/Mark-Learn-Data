@@ -25,7 +25,8 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | --- | --- | --- |
 | `index.html` | The home page | by hand |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
-| `courses/<slug>/` | Lessons of the public courses as web pages | `tools/sync-lessons.mjs`, also run every night |
+| `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
+| `courses/covers/` | The small comic cover on each course card | by hand, see below |
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
 | `decks/analytics-stack/` | The slide deck | by hand |
@@ -120,12 +121,24 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
 
+A course card shows `courses/covers/<slug>.webp`, a small copy of the comic cover. `build-catalogue.mjs` stops
+if one is missing. Make it once, and again when the cover changes:
+
+```sh
+cwebp -q 80 -resize 480 640 comics/<slug>/images/0-01-cover.png -o courses/covers/<slug>.webp
+```
+
 Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull them first. A course
 that is missing there silently gives no glossary terms.
 
 `.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs`, `build-search.mjs` and `build-sitemap.mjs`
-every night and commits what changed. The catalogue and the glossary are rebuilt by hand. Only public courses may be
-synced: `sync-lessons.mjs` refuses the others, and stops if it finds a private link, a secret, a
+every night for the eight courses with an open repo, and commits what changed. The catalogue and the glossary are
+rebuilt by hand. So are the lessons of the six courses whose repo is private but whose lessons are on the site
+(Snowflake, Streaming, Terraform, CI/CD, AI agents, Capstone): the nightly job cannot read a private repo, so
+after changing one of their lessons run `node tools/sync-lessons.mjs "$SRC" learn_snowflake` (or the repo you
+changed), then `build-search.mjs` and `build-sitemap.mjs`. Only the courses in `webLessons` of
+`tools/courses.config.json` may be synced: `sync-lessons.mjs` refuses the others, turns a link to the private
+repo of one of them into a link to its course page, and stops if it finds another private link, a secret, a
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
 
@@ -180,9 +193,15 @@ The hands-on courses live in their own repos:
 
 - [learn_terminal](https://github.com/marks-mentorships/learn_terminal)
 - [learn_git_github](https://github.com/marks-mentorships/learn_git_github)
-- [learn_snowflake](https://github.com/marks-mentorships/learn_snowflake)
-- [learn_ai_agents](https://github.com/marks-mentorships/learn_ai_agents)
-- learn_dbt, learn_airflow and learn_spark: private, ask Mark for access. Never link to them here.
+- [learn_sql](https://github.com/marks-mentorships/learn_sql)
+- [learn_python](https://github.com/marks-mentorships/learn_python)
+- [learn_docker](https://github.com/marks-mentorships/learn_docker)
+- [learn_ingestion](https://github.com/marks-mentorships/learn_ingestion)
+- [learn_data_modeling](https://github.com/marks-mentorships/learn_data_modeling)
+- [learn_dashboards](https://github.com/marks-mentorships/learn_dashboards)
+- learn_dbt, learn_snowflake, learn_airflow, learn_spark, learn_streaming, learn_terraform, learn_cicd,
+  learn_ai_agents and learn_capstone: private, ask Mark for access. Never link to them here. `"public": false`
+  in `tools/courses.config.json` is what marks a repo private for every builder.
 
 ## Licence
 

@@ -192,7 +192,7 @@
       "slug": "snowflake",
       "title": "Snowflake",
       "repo": "learn_snowflake",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "snowflake-learn",
       "description": "Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.",
@@ -207,7 +207,6 @@
         "a Snowflake connection named learn (the course README shows how)"
       ],
       "comic": "snowflake",
-      "url": "https://github.com/marks-mentorships/learn_snowflake",
       "webLessons": "snowflake/",
       "counts": {
         "stages": 18,
@@ -389,7 +388,7 @@
       "slug": "streaming",
       "title": "Streaming",
       "repo": "learn_streaming",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "streaming-learn",
       "description": "Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.",
@@ -405,7 +404,6 @@
         "Docker; port 19092 free"
       ],
       "comic": "streaming",
-      "url": "https://github.com/marks-mentorships/learn_streaming",
       "webLessons": "streaming/",
       "counts": {
         "stages": 10,
@@ -422,7 +420,7 @@
       "slug": "terraform",
       "title": "Terraform",
       "repo": "learn_terraform",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "terraform-learn",
       "description": "Infrastructure as code: plans, state, variables and modules, up to a small data lake on LocalStack. No cloud bill.",
@@ -439,7 +437,6 @@
         "ports 8088, 5544 and 4566 free; about 3.5 GB of free disk"
       ],
       "comic": "terraform",
-      "url": "https://github.com/marks-mentorships/learn_terraform",
       "webLessons": "terraform/",
       "counts": {
         "stages": 10,
@@ -456,7 +453,7 @@
       "slug": "cicd",
       "title": "CI/CD",
       "repo": "learn_cicd",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "cicd-learn",
       "description": "Linting, pre-commit hooks, tests, GitHub Actions, dbt in CI, releases and safe deploys.",
@@ -474,7 +471,6 @@
         "Docker and act, only for Stage 6"
       ],
       "comic": "cicd",
-      "url": "https://github.com/marks-mentorships/learn_cicd",
       "webLessons": "cicd/",
       "counts": {
         "stages": 10,
@@ -491,7 +487,7 @@
       "slug": "ai-agents",
       "title": "AI agents",
       "repo": "learn_ai_agents",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "ai-agents-learn",
       "description": "Work with coding agents on data, then build a small agent yourself, fence it in and measure how often it is right.",
@@ -508,7 +504,6 @@
         "a Snowflake trial account with a connection named learn"
       ],
       "comic": "ai-agents",
-      "url": "https://github.com/marks-mentorships/learn_ai_agents",
       "webLessons": "ai-agents/",
       "counts": {
         "stages": 9,
@@ -525,7 +520,7 @@
       "slug": "capstone",
       "title": "Capstone",
       "repo": "learn_capstone",
-      "public": true,
+      "public": false,
       "status": "live",
       "command": "capstone-learn",
       "description": "Build one stack from a booking API to a dashboard, and finish with a repo you can show.",
@@ -541,7 +536,6 @@
         "about 1 GB of free disk; ports 8765 and 8501 free"
       ],
       "comic": "capstone",
-      "url": "https://github.com/marks-mentorships/learn_capstone",
       "webLessons": "capstone/",
       "counts": {
         "stages": 10,

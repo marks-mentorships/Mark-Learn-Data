@@ -46,6 +46,7 @@
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage7/grading_answers.html</loc></url>
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage7/why_evals.html</loc></url>
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage8/capstone_brief.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/airflow/</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/lessons/stage0/stack_tour.html</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/lessons/stage0/welcome.html</loc></url>
@@ -129,6 +130,7 @@
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage8/conformed_dimensions.html</loc></url>
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage9/design_process.html</loc></url>
   <url><loc>https://marklearndata.com/courses/data-modeling/lessons/stage9/one_big_table.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/dbt/</loc></url>
   <url><loc>https://marklearndata.com/courses/docker/</loc></url>
   <url><loc>https://marklearndata.com/courses/docker/lessons/stage0/install_docker.html</loc></url>
   <url><loc>https://marklearndata.com/courses/docker/lessons/stage0/welcome.html</loc></url>
@@ -309,6 +311,7 @@
   <url><loc>https://marklearndata.com/courses/snowflake/lessons/stage9/clustering.html</loc></url>
   <url><loc>https://marklearndata.com/courses/snowflake/lessons/stage9/query_profile.html</loc></url>
   <url><loc>https://marklearndata.com/courses/snowflake/lessons/stage9/search_and_acceleration.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/spark/</loc></url>
   <url><loc>https://marklearndata.com/courses/sql/</loc></url>
   <url><loc>https://marklearndata.com/courses/sql/lessons/stage0/homestay_data.html</loc></url>
   <url><loc>https://marklearndata.com/courses/sql/lessons/stage0/welcome.html</loc></url>

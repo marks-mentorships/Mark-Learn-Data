@@ -42,10 +42,23 @@
   <h1><span class="hi">SQL</span></h1>
   <p class="lede">From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.</p>
   <aside class="run">
-    <h2>Do the exercises in your terminal</h2>
-    <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
+    <h2>Before this</h2>
+    <p><a href="../terminal/">Terminal</a></p>
+    <h2>What you need</h2>
+    <ul>
+      <li>Mac, or Windows with WSL (Ubuntu)</li>
+      <li>git and uv</li>
+      <li>Python 3.11 or newer (uv can install it)</li>
+    </ul>
+    <h2>Start</h2>
+    <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
+uv run sql-learn</code></pre>
+    <p>Or clone it yourself:</p>
+    <pre><code>git clone https://github.com/marks-mentorships/learn_sql.git
+cd learn_sql
+uv sync
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
   </aside>

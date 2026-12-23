@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { footer, head, nav } from './nav.mjs';
+import { PRIVATE } from './course-blocks.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = resolve(process.argv[2] ?? join(ROOT, '..'));
@@ -32,7 +33,7 @@ const sources = [
   { name: 'Learn Data', file: join(ROOT, 'GLOSSARY.md') },
   { name: 'Course engine', file: join(SOURCES, 'learn_engine/GLOSSARY.md'), url: GITHUB + 'learn_engine' },
   // private courses give their terms but never a link
-  ...courses.map(c => ({ name: c.title + ' course', file: join(SOURCES, c.repo, 'GLOSSARY.md'), url: c.public ? c.url : undefined })),
+  ...courses.map(c => ({ name: c.title + ' course', file: join(SOURCES, c.repo, 'GLOSSARY.md'), url: c.public ? c.url : `../courses/${c.slug}/` })),
 ];
 
 const terms = new Map(); // case-sensitive: Path and PATH are different terms
@@ -83,7 +84,7 @@ ${[...t.defs].map(([def, list]) => `        <dd>${inline(def)} <span class="from
       </div>`).join('\n')}
     </dl>
   </section>`).join('\n');
-assert.doesNotMatch(body, /marks-mentorships\/learn_(dbt|airflow|spark)/, 'private repo link in the glossary');
+assert.doesNotMatch(body, new RegExp('marks-mentorships/' + PRIVATE), 'private repo link in the glossary');
 
 const description = `${terms.size} data and tooling terms from the Learn Data comics and courses, in plain words.`;
 mkdirSync(join(ROOT, 'glossary'), { recursive: true });

@@ -42,12 +42,20 @@
   <h1><span class="hi">Streaming</span></h1>
   <p class="lede">Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.</p>
   <aside class="run">
-    <h2>Do the exercises in your terminal</h2>
-    <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
-    <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_streaming
-cd learn_streaming
+    <h2>Before this</h2>
+    <p><a href="../sql/">SQL</a>, <a href="../python/">Python for data</a>, <a href="../docker/">Docker</a></p>
+    <h2>What you need</h2>
+    <ul>
+      <li>Mac, or Windows with WSL (Ubuntu)</li>
+      <li>git and uv</li>
+      <li>Python 3.11 or newer</li>
+      <li>Docker; port 19092 free</li>
+    </ul>
+    <h2>Start</h2>
+    <p>The exercises run and are checked on your own computer.</p>
+    <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
+    <pre><code>uv sync
 uv run streaming-learn</code></pre>
-    <p>The code is in <a href="https://github.com/marks-mentorships/learn_streaming">learn_streaming on GitHub</a>.</p>
   </aside>
   <section>
     <h2>Stage 0 — Setup</h2>

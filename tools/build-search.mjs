@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { PRIVATE } from './course-blocks.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
@@ -47,8 +48,7 @@ for (const c of courses) {
   entries.push({ t: 'course', n: c.title, u: 'courses/#' + c.slug, s: c.description + (c.status === 'live' ? '' : ' (coming soon)') });
 }
 
-for (const slug of dirs('courses')) {
-  const course = courses.find(c => c.slug === slug)?.title ?? slug;
+for (const { slug, title: course } of courses.filter(c => c.webLessons).sort((a, b) => a.slug < b.slug ? -1 : 1)) { // the other course pages have no lessons
   const files = readdirSync(join(ROOT, 'courses', slug, 'lessons'), { recursive: true }).filter(f => f.endsWith('.html')).sort();
   for (const file of files) {
     const u = `courses/${slug}/lessons/${file}`;
@@ -63,7 +63,7 @@ for (const slug of dirs('courses')) {
 
 const json = '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]\n';
 assert.doesNotMatch(json, /&(ldquo|rdquo|lsquo|rsquo|mdash|ndash|hellip|amp|nbsp|#\d+);/, 'undecoded entity in the index');
-assert.doesNotMatch(json, /marks-mentorships\/learn_(dbt|airflow|spark)/, 'private repo link in the index');
+assert.doesNotMatch(json, new RegExp('marks-mentorships/' + PRIVATE), 'private repo link in the index');
 
 // self-check of the ranking on the real index
 const sandbox = {};

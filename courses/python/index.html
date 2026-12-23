@@ -42,10 +42,24 @@
   <h1><span class="hi">Python for data</span></h1>
   <p class="lede">Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.</p>
   <aside class="run">
-    <h2>Do the exercises in your terminal</h2>
-    <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
+    <h2>Before this</h2>
+    <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a></p>
+    <h2>What you need</h2>
+    <ul>
+      <li>Mac, or Windows with WSL (Ubuntu)</li>
+      <li>git and uv</li>
+      <li>a text editor</li>
+      <li>Python 3.13 (uv can install it)</li>
+    </ul>
+    <h2>Start</h2>
+    <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
+uv run python-learn</code></pre>
+    <p>Or clone it yourself:</p>
+    <pre><code>git clone https://github.com/marks-mentorships/learn_python.git
+cd learn_python
+uv sync
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
   </aside>
