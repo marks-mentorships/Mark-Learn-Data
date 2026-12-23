@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A static site of hand-drawn explainers about data, served by GitHub Pages from the root of `main`
-(https://marks-mentorships.github.io/learn-data/). There is no build step, no test suite and no
+(https://marklearndata.com/). There is no build step, no test suite and no
 linter: what is committed is what is served. Pushing to `main` deploys within about a minute.
 
 - `index.html`: the home page, one card per deck or comic.

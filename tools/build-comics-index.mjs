@@ -11,7 +11,7 @@ import { css, nav } from './nav.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const COMICS = join(ROOT, 'comics');
-const SITE = 'https://marks-mentorships.github.io/learn-data/';
+const SITE = 'https://marklearndata.com/';
 
 // one line each, condensed from the story in comics/<slug>/BRIEF.md
 const ABOUT = {

@@ -1,7 +1,7 @@
 # Learn Data
 
 Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses
-you run in your own terminal. A plain static site: <https://marks-mentorships.github.io/learn-data/>.
+you run in your own terminal. A plain static site: <https://marklearndata.com/>.
 
 ## Site map
 
