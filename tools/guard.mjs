@@ -35,7 +35,7 @@ const entities = s => s.replace(/&#(?:x0*([\da-f]{1,5})|0*(\d{1,6}));?|&(\w+);/g
 // Three changes: both patterns have the g flag, a private link may not go on into a longer repo name,
 // and plain() also decodes HTML entities.
 const privateLink = repos => new RegExp(String.raw`(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)(?:${repos.join('|')})(?![\w-])`, 'gi');
-const SECRET = /sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----\s*[A-Za-z0-9+/]{40}/g;
+const SECRET = /sk-ant-[\w-]{16,}|\bsk-[A-Za-z0-9]{32,}|\bsk-(proj|svcacct|admin)-[\w-]{20,}|\bsk-(?=[\w-]*\d)[\w-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|npm_[A-Za-z0-9]{36}|A[KS]IA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abp]-\d[\w-]{20,}|hooks\.slack\.com\/services\/T\w+\/B\w+\/\w{10,}|\beyJ[\w-]{10,}\.eyJ[\w-]{10,}|https?:\/\/[^\s/:@<>"']+:[^\s/@<>"']+@|PRIVATE KEY-----(?:\s|\\+[nr]|(?:Proc-Type|DEK-Info):[^\n\\]*)*[A-Za-z0-9+/]{40}/g;
 // Undo what hides a word from a search but not from a reader: percent-encoding, accents, full-width
 // letters, invisible characters. shortcut: look-alike letters of other alphabets still pass.
 const unescape = s => {
@@ -128,7 +128,9 @@ function selftest() {
     fails({ loop: null }, ['could not read: loop']);
     // built in pieces, so this file does not trip its own check
     for (const secret of ['-----BEGIN OPENSSH ' + 'PRIVATE KEY-----\n' + 'a1'.repeat(20), 'ghp_' + 'a1'.repeat(18), 'github_pat_' + 'a1'.repeat(20), 'xoxb-' + '12'.repeat(12),
-      'AKIA' + 'A1'.repeat(8), 'sk-ant-' + 'a1'.repeat(10), 'sk-' + 'a1'.repeat(16), 'https://user:' + 'a1b2c3@example.com/']) {
+      'AKIA' + 'A1'.repeat(8), 'sk-ant-' + 'a1'.repeat(10), 'sk-' + 'a1'.repeat(16), 'sk-or-v1-' + 'a1'.repeat(12), 'https://user:' + 'a1b2c3@example.com/',
+      // a key inside JSON (newlines written as \n) and an encrypted PEM key (header lines before the body)
+      '-----BEGIN ' + 'PRIVATE KEY-----\\n' + 'a1'.repeat(20), '-----BEGIN RSA ' + 'PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,0A1B\n\n' + 'a1'.repeat(20)]) {
       fails({ 'tools/a.mjs': 'key = ' + secret }, ['secret-looking string: tools/a.mjs:1']);
     }
     fails({ 'a.md': 'made at ZyxCo' }, ['banned word: a.md:1']);
