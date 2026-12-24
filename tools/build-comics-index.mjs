@@ -123,7 +123,7 @@ ${concepts.length ? `#concepts { margin-top:64px; }
 ${nav('../', 'comics/')}
 <main>
   <h1><span class="hi">Comics</span></h1>
-  <p class="lede">${description} The main character is a data analyst called an. New here? Start with the first one.</p>
+  <p class="lede">${description.replace(/\d+ short ones/, '<a href="#concepts">$&</a>')} The main character is a data analyst called an. New here? Start with the first one.</p>
 
 ${cards(series, 'h2')}
 ${concepts.length ? `
