@@ -6,11 +6,13 @@
 // from jsDelivr. Run it after a change to run.js, to its DuckDB-WASM version or to the course's data.
 //   1. At 1280 and 390 px, on stage1/select_from.html: the first query gives the 4 rows of the lesson, LIMIT 2
 //      gives 2, a wrong column gives DuckDB's error, several statements run once each and in order, and a
-//      7-column result scrolls inside the page. With jsDelivr or only its wasm file blocked, the page says that
-//      DuckDB did not load.
+//      7-column result scrolls inside the page. A statement that changes the tables says that all boxes share
+//      them. A query that never ends gets a stop button: with the keyboard alone it stops that query and one that
+//      waits behind it, and the next run has the tables as they were. With jsDelivr or only its wasm file
+//      blocked, the page says that DuckDB did not load.
 //   2. Every query of every lesson gives what the lesson prints under it: the same rows (in the same order when
 //      the query has ORDER BY), or the same error. A query with nothing comparable under it (a plan, no result)
-//      only has to run.
+//      only has to run. None of them says that it changed the tables.
 // Prints one line per difference. Exit code 1 when a check fails.
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -43,12 +45,55 @@ for (const width of [1280, 390]) {
   await run.click();
   await said(first, /^Done$/);
   assert.deepEqual(await first.locator('td').allTextContents(), ['é;', '321', '0']);
+  // what one box leaves behind, the next one finds: the page says so, also when a later statement fails, but only then
+  const shared = '. All boxes on this page share the same tables. Reload the page to get them back as they were.';
+  for (const [sql, words] of [
+    ['DELETE FROM payments WHERE id = 1;', 'Done' + shared],
+    ['DELETE FROM payments WHERE id = 2; SELEC 1;', 'DuckDB could not run that' + shared],
+    ['BEGIN;', 'Done' + shared],
+    ["SELECT CAST('x' AS INTEGER);", 'DuckDB could not run that' + shared], // an error while BEGIN is open: every query fails now
+    ['ROLLBACK;', 'Done'],
+    ["SELECT 'delete' AS a; -- update", '1 row'],
+    ['EXPLAIN SELECT 1;', 'Done'],
+    ['SELEC 1;', 'DuckDB could not run that:'],
+  ]) {
+    await box.fill(sql);
+    await run.click();
+    await first.getByText(words, { exact: true }).waitFor({ timeout: 120_000 });
+    assert.equal(await first.locator('.sql-out pre').count(), words.startsWith('DuckDB') ? 1 : 0, sql);
+  }
   const star = page.locator('.sql-run').nth(1); // SELECT * FROM listings: 7 columns
   await star.getByRole('button', { name: 'run' }).click();
   await said(star, /^3 rows$/);
   const [fits, scrolls] = await star.locator('table').evaluate(t => [document.documentElement.scrollWidth <= innerWidth, t.scrollWidth > t.clientWidth]);
   assert.ok(fits && (scrolls || width > 390), `${width} px: the page is no wider than the screen, and on a phone the 7 columns scroll in their box`);
   await page.close();
+
+  // the very first run never ends, a second box waits behind it, and there is only a keyboard
+  const stuck = await browser.newPage({ viewport: { width, height: 800 } });
+  await stuck.goto(`${site}/courses/sql/lessons/stage1/select_from.html`);
+  const [one, two] = [0, 1].map(i => stuck.locator('.sql-run').nth(i)), focused = () => stuck.evaluate(() => document.activeElement.textContent);
+  await one.locator('textarea').fill('DELETE FROM payments; SELECT COUNT(*) FROM bookings a, bookings b, bookings c, bookings d, bookings e;');
+  await stuck.keyboard.press('Tab');
+  await stuck.keyboard.press('Enter');
+  await said(one, /^Still running\. Press stop to end it\.$/);
+  await two.getByRole('button', { name: 'run' }).click();
+  await said(two, /^Still running/);
+  assert.ok(await stuck.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} px: the stop button fits the screen`);
+  await one.getByRole('button', { name: 'run' }).focus();
+  await stuck.keyboard.press('Tab');
+  assert.equal(await focused(), 'stop');
+  await stuck.keyboard.press('Enter');
+  for (const block of [one, two]) await said(block, /^Stopped\. The next run starts with the tables as they were\.$/);
+  assert.equal(await stuck.getByRole('button', { name: 'stop' }).count(), 0, 'no stop button when nothing runs');
+  assert.equal(await focused(), 'run');
+  await one.locator('textarea').fill('SELECT COUNT(*) AS n FROM payments;');
+  await stuck.keyboard.press('Tab');
+  await stuck.keyboard.press('Enter');
+  await said(one, /^1 row$/);
+  assert.equal(await one.locator('td').textContent(), '321');
+  assert.equal(await focused(), 'run', 'the run button keeps the focus, so Enter runs the query again');
+  await stuck.close();
 
   for (const blocked of ['https://cdn.jsdelivr.net/**', '**/*.wasm']) {
     const offline = await browser.newPage({ viewport: { width, height: 800 } });
@@ -59,7 +104,7 @@ for (const width of [1280, 390]) {
     assert.ok(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} px: the message fits the screen`);
     await offline.close();
   }
-  console.log(`${width} px: 4 rows, then 2 rows, then DuckDB's error, then 5 statements; the wide result stays inside the page; without DuckDB, a message`);
+  console.log(`${width} px: 4 rows, then 2 rows, then DuckDB's error, then 5 statements; the wide result stays inside the page; a change says that all boxes share the tables; a query that never ends stops; without DuckDB, a message`);
 }
 
 // the lines of a result as the DuckDB CLI prints it: names, types, then one line per row
@@ -73,7 +118,7 @@ for (const lesson of readdirSync(lessons, { recursive: true }).filter(f => f.end
     for (const block of document.querySelectorAll('.sql-run')) {
       const button = block.querySelector('button');
       button.click();
-      while (button.disabled) await new Promise(next => setTimeout(next, 20));
+      while (button.ariaDisabled) await new Promise(next => setTimeout(next, 20));
       done.push({
         sql: block.querySelector('textarea').value,
         status: block.querySelector('[role=status]').textContent,
@@ -88,7 +133,7 @@ for (const lesson of readdirSync(lessons, { recursive: true }).filter(f => f.end
     ran++;
     const fails = /^\w+ Error:/.test(under); // the lesson shows a query that DuckDB refuses
     let wrong = '';
-    if (/did not load/.test(status)) wrong = status;
+    if (/did not load|share/.test(status)) wrong = status;
     else if (fails) wrong = error.trim() === under.trim() ? '' : `not the printed error: ${error.split('\n')[0] || status}`;
     else if (error) wrong = error.split('\n')[0];
     else if (under.startsWith('┌')) {
