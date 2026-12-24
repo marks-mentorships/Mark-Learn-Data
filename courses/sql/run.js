@@ -11,7 +11,7 @@
   const MAX = 1000; // rows shown: a join without ON can be millions of rows
   // a statement that starts like this gives rows, and DuckDB can read it again through query()
   const ROWS = /^[(\s]*(select|with|from|values|table|describe|desc|show|summarize)\b/i;
-  // What a statement that starts like this does is still there for the next box. ROLLBACK takes it back.
+  // What a statement that starts like this does is still there for the next box. ROLLBACK takes it back, up to BEGIN.
   // shortcut: WITH ... DELETE is not seen; look at the result (one column, Count) when a lesson changes data
   const CHANGES = /^(insert|update|delete|merge|truncate|create|drop|alter|copy|begin|start)\b/i;
   const here = document.currentScript.src;
@@ -66,7 +66,7 @@
         db.terminate();
         engine = null; // the next run loads DuckDB again, from the browser's cache
         loading = 'Loading DuckDB again…';
-        done('Stopped. The next run starts with the tables as they were.');
+        done('Stopped. The next run starts with fresh tables.');
       };
     });
     return { db, conn, stop, stopped };
@@ -74,7 +74,7 @@
 
   // Run every statement of sql, put each result or the error in out, and give the words for the status line.
   async function run({ db, conn }, sql, out) {
-    let said = 'Nothing to run', changed = false;
+    let said = 'Nothing to run', changed = false, before = false; // before: was anything changed ahead of BEGIN
     try {
       // DuckDB's own lexer says where a statement ends: a ";" in a string or a comment is not a token.
       // Its offsets count UTF-8 bytes.
@@ -98,7 +98,8 @@
         // shortcut: after BEGIN, a query that fails while it runs (a bad cast) has ended the transaction by the
         // second try, which then only says so; keep the first error when a lesson teaches transactions
         table ??= await conn.query(statement);
-        changed = CHANGES.test(words) || (changed && !/^(rollback|abort)\b/i.test(words));
+        if (/^(begin|start)\b/i.test(words)) before = changed;
+        changed = CHANGES.test(words) || (/^(rollback|abort)\b/i.test(words) ? before : changed);
         const rows = Math.min(table.numRows, MAX);
         said = !query ? 'Done' : table.numRows > MAX ? `The first ${MAX} rows` : rows === 1 ? '1 row' : `${rows} rows`;
         if (!query && !rows) continue; // CREATE, SET, BEGIN: nothing to show

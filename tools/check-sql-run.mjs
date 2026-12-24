@@ -8,8 +8,8 @@
 //      gives 2, a wrong column gives DuckDB's error, several statements run once each and in order, and a
 //      7-column result scrolls inside the page. A statement that changes the tables says that all boxes share
 //      them. A query that never ends gets a stop button: with the keyboard alone it stops that query and one that
-//      waits behind it, and the next run has the tables as they were. With jsDelivr or only its wasm file
-//      blocked, the page says that DuckDB did not load.
+//      waits behind it, and the next run has fresh tables. With jsDelivr or only its wasm file blocked, the page
+//      says that DuckDB did not load.
 //   2. Every query of every lesson gives what the lesson prints under it: the same rows (in the same order when
 //      the query has ORDER BY), or the same error. A query with nothing comparable under it (a plan, no result)
 //      only has to run. None of them says that it changed the tables.
@@ -53,6 +53,7 @@ for (const width of [1280, 390]) {
     ['BEGIN;', 'Done' + shared],
     ["SELECT CAST('x' AS INTEGER);", 'DuckDB could not run that' + shared], // an error while BEGIN is open: every query fails now
     ['ROLLBACK;', 'Done'],
+    ['DELETE FROM payments WHERE id = 3; BEGIN; DELETE FROM payments; ROLLBACK;', 'Done' + shared], // the first DELETE stays
     ["SELECT 'delete' AS a; -- update", '1 row'],
     ['EXPLAIN SELECT 1;', 'Done'],
     ['SELEC 1;', 'DuckDB could not run that:'],
@@ -84,7 +85,7 @@ for (const width of [1280, 390]) {
   await stuck.keyboard.press('Tab');
   assert.equal(await focused(), 'stop');
   await stuck.keyboard.press('Enter');
-  for (const block of [one, two]) await said(block, /^Stopped\. The next run starts with the tables as they were\.$/);
+  for (const block of [one, two]) await said(block, /^Stopped\. The next run starts with fresh tables\.$/);
   assert.equal(await stuck.getByRole('button', { name: 'stop' }).count(), 0, 'no stop button when nothing runs');
   assert.equal(await focused(), 'run');
   await one.locator('textarea').fill('SELECT COUNT(*) AS n FROM payments;');
