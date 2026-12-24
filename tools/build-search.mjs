@@ -68,7 +68,7 @@ for (const c of courses) {
 const JUNK = /^(?=.*\d)[\da-f]{7,}$|^\d{5,}$/; // a commit hash, a long number
 for (const { slug, title: course } of courses.filter(c => c.webLessons)) {
   const order = read('courses', slug, 'index.html'); // lists the lessons in course order
-  const files = readdirSync(join(ROOT, 'courses', slug, 'lessons'), { recursive: true }).filter(f => f.endsWith('.html'))
+  const files = readdirSync(join(ROOT, 'courses', slug, 'lessons'), { recursive: true }).filter(f => f.endsWith('.html')).sort()
     .sort((a, b) => order.indexOf(`"lessons/${a}"`) - order.indexOf(`"lessons/${b}"`));
   for (const file of files) {
     const u = `courses/${slug}/lessons/${file}`;
