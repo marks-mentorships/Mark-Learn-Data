@@ -128,7 +128,7 @@
       line.hidden = !place;
       if (!place) return;
       link.href = place.path;
-      link.textContent = 'continue: ' + (lessons.length ? '' : place.course + ' · ') + place.title + ' →';
+      link.textContent = 'continue: ' + (lessons.length ? '' : place.course + ' · ') + place.title + '\u00a0→'; // the arrow never stands alone on a line
     }
     show();
     addEventListener('pageshow', show); // back from a lesson: the browser shows the page as it was left
