@@ -23,6 +23,14 @@
   ];
   // the short comics, in the same format; the <body> of each one names its course in data-course
   const CONCEPTS = [
+    ['app-db-vs-warehouse', 'App database vs warehouse'],
+    ['index-vs-partition', 'Index, partition, cluster'],
+    ['single-node-vs-distributed', 'Single node vs distributed'],
+    ['traditional-vs-cloud-warehouse', 'Traditional vs cloud warehouse'],
+    ['etl-vs-elt', 'ETL vs ELT'],
+    ['normal-forms', 'Normal forms 1, 2, 3'],
+    ['kimball-vs-inmon', 'Kimball vs Inmon'],
+    ['scd-vs-snapshots', 'SCD types vs snapshots'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;
