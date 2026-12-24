@@ -120,6 +120,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
+| `courses/sql/run.js`, which runs the queries of the SQL lessons in the page | `check-sql-run.mjs` |
 
 A course card shows `courses/covers/<slug>.webp`, a small copy of the comic cover. `build-catalogue.mjs` stops
 if one is missing. Make it once, and again when the cover changes:
