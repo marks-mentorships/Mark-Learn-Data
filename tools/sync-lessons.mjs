@@ -424,9 +424,12 @@ uv run ${esc(course.command)}</code></pre>
   // after the last lesson: the next course of the catalogue, and after the last course the catalogue
   const after = config[config.indexOf(course) + 1];
   const end = after ? { path: `../${after.slug}/index.html`, title: esc(after.title), label: 'Next course &rarr;' } : { path: '../index.html', title: 'All courses' };
+  // The place in the course: "lesson 9 of 20", as the course card counts. In Terminal and Git the exercises have lesson
+  // pages of their own, which the card does not count: there it is "page 9 of 36".
+  const unit = items.filter(item => item.type === 'lesson').length === lessons.length ? 'lesson' : 'page';
   lessons.forEach((lesson, i) => {
     const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${other.label ?? label}</span> ${other.title}</a>` : '';
-    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a> / lesson ${i + 1} of ${lessons.length}`;
+    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
     files.set(lesson.path, shell(slug, lesson.path, lesson.title, crumbs, `  <article>
 ${lesson.html}
   </article>
@@ -518,6 +521,8 @@ ${sections.join('\n')}`));
       assert.ok(end([{ slug: 'dbt', title: 'A & B' }]).includes(part), 'not on the lesson page: ' + part);
     }
     assert.ok(end([]).includes('<a rel="next" href="../../index.html"><span>Next &rarr;</span> All courses</a>'), 'the last course ends at the catalogue');
+    writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: [{ type: 'exercise', title: 'E', lesson: 'lessons/a.html' }] }] }));
+    assert.ok(end([]).includes(' / page 1 of 1</nav>'), 'the page of an exercise is not a lesson on the course card');
     symlinkSync(join(tmp, repo), join(tmp, 'learn_snowflake'));
     assert.throws(() => build(tmp, 'learn_snowflake', [{ ...config[0], repo: 'learn_snowflake' }]), /is a symlink/);
     writeFileSync(curriculum, 'stages: []');
