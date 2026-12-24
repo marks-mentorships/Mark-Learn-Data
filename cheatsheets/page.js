@@ -17,8 +17,11 @@
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
         .then(() => say('copied'), () => { getSelection().selectAllChildren(code); say('selected'); });
     });
-    // at the end of the note, or beside its own box when the entry has several
-    if (code.closest('.apart')) code.parentNode.after(button);
-    else code.closest('.entry').querySelector('dd').append(button);
+    // at the end of the note, or in one row with its own box when the entry has several
+    if (code.closest('.apart')) {
+      const box = code.parentNode, row = document.createElement('div');
+      box.replaceWith(row);
+      row.append(box, button);
+    } else code.closest('.entry').querySelector('dd').append(button);
   }
 })();
