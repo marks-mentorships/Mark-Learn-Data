@@ -7,9 +7,9 @@
 //   1. At 1280 and 390 px, a new reader sees no link. An opened lesson is where to continue, and it is not read yet,
 //      not even when its end shows at once: then it takes 5 seconds. Two lessons read to the end give two ticks and a
 //      link to the third: after Back, after a reload and in another tab. The home page links the course opened last; a
-//      lesson that is only looked up again changes nothing. After the last lesson the link goes to the first one left
-//      out, and it is gone when all are read. Back to a lesson moves the place back. A lesson that is no longer in the
-//      course is not linked.
+//      lesson that is only looked up again changes nothing. After the last lesson the link goes to the newest place
+//      that was not read, and it is gone when all are read. Back to a lesson moves the place back. A lesson that is no
+//      longer in the course is not linked.
 //   2. n and p go to the next and the previous lesson. They do nothing with a modifier key, in a field, or in the
 //      middle of a quiz that is answered with the keyboard.
 //   3. With localStorage blocked, full or broken the pages work, only without the ticks and the link.
