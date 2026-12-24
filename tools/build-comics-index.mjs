@@ -112,6 +112,7 @@ ${head('../', 'comics/')}
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } .card h2 { font-size:1.6rem; } }
 ${concepts.length ? `#concepts { margin-top:64px; }
 #concepts .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+#concepts .grid > :first-child:nth-last-child(odd) { grid-column:1 / -1; }
 #concepts .card { gap:12px; padding:12px; margin:0; font-size:.95rem; }
 #concepts .thumb { flex-basis:96px; }
 #concepts h3 { font-size:1.4rem; margin:0 0 4px; }
