@@ -30,7 +30,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
 | `cheatsheets/` | The cheat sheets, one per course | `tools/build-cheatsheets-index.mjs` |
-| `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` by hand |
+| `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` (on top of `courses/lessons.css`) by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
 | `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
 | `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
@@ -61,7 +61,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
