@@ -69,6 +69,10 @@ SELECT strftime(created_at, '%Y-%m'), count(*) FROM obt GROUP BY 1 ORDER BY 1;  
 - The left join keeps the 33 bookings without a payment. The data modeling comic uses an inner join (563 rows), so 1-07 prints
   no row count.
 - Made up, and the page says "what if": the new name Railway Flat (1-06).
+- How the names were made, because the size depends on it: a home has a title from `listings.csv` plus its id ("Bamboo Villa 53401"),
+  a guest has a name from `users.csv` plus the id ("Trang Phan 122178") and the email `user<id>@example.com`. In DuckDB:
+  `l.id = hash(concat(h.id, 'home_name')) % 24 + 1` and `u.id = hash(concat(g.id, 'guest_name')) % 80 + 1`.
+  The big table adds to each booking the title, room type, city, region and country of the home, the name, email and country of the guest, the month name and the weekday.
 - Measured (`comics/BRIEF.md`, star-vs-one-big-table), 10 million made-up bookings, every home and guest with a name of its own:
   146 MB and 398 MB. Of the 398 MB, the bookings are 130, seven columns of words that repeat 28 (546 as plain text), home titles,
   guest names and emails 241 (567 as plain text). The rounded parts add up to 399, so the page says "about". 241 of the
