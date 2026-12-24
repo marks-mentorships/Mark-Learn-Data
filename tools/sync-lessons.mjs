@@ -480,7 +480,7 @@ ${sections.join('\n')}`));
     </fieldset>
     <script src="../../quiz.js" defer></script>
   </section>
-  <nav class="pager"`), 'the quiz block changed');
+  <nav class="pager"`), 'the quiz block changed: courses/quiz.js and lessons.css read this markup');
     const closed = build(tmp, repo, [{ ...config[0], public: false }]);
     assert.ok(!closed.asked && !closed.files.get('lessons/a.html').includes('quiz'), 'a private course keeps its quiz');
     for (const answer of ['c', 'constructor']) {
