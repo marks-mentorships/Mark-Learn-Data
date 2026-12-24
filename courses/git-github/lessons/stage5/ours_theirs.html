@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 26 of 53</nav>
   <article>
 <h1>Ours, theirs and –abort</h1>
 <p>Sometimes you do not want to mix two versions of a file. You want one whole side. Git has a shortcut for that, and an exit when a merge goes wrong.</p>
@@ -52,7 +52,7 @@
 git merge redesign
 </code></pre>
 <p>Here <code>main</code> is ours and <code>redesign</code> is theirs.</p>
-<p><img alt="A commit graph: Add bakery site splits into main (Move the site to port 8080) and redesign (Redesign the site). Ours is labelled HEAD, the side you stand on. Theirs is the side you pull in." src="../../images/stage5/ours_theirs/01_ours_theirs_map.png" loading="lazy"></p>
+<p><img alt="A commit graph: Add bakery site splits into main (Move the site to port 8080) and redesign (Redesign the site). Ours is labelled HEAD, the side you stand on. Theirs is the side you pull in." src="../../images/stage5/ours_theirs/01_ours_theirs_map.png" width="2000" height="900" loading="lazy"></p>
 <p>This is confusing in one case. In a rebase the two names swap. You do not use rebase in this stage, so the rule is simple: ours is where you stand.</p>
 <h2>Take one whole side of a file</h2>
 <p>Say the merge conflicts in two files:</p>
@@ -88,7 +88,7 @@ git status --short
 <p><code>config.json</code> is gone from the list. It is now identical to <code>main</code>, so it has no change to commit. Finish the merge:</p>
 <pre><code class="language-bash">git commit --no-edit
 </code></pre>
-<p><img alt="Two rows. config.json: ours port 8080 is highlighted, with git checkout --ours config.json. README.md: theirs A new look for the bakery is highlighted, with git checkout --theirs README.md." src="../../images/stage5/ours_theirs/02_per_file.png" loading="lazy"></p>
+<p><img alt="Two rows. config.json: ours port 8080 is highlighted, with git checkout --ours config.json. README.md: theirs A new look for the bakery is highlighted, with git checkout --theirs README.md." src="../../images/stage5/ours_theirs/02_per_file.png" width="2000" height="1000" loading="lazy"></p>
 <p>To check that you got the right sides, compare the merge to each parent:</p>
 <pre><code class="language-bash">git diff --name-only main^1 main
 </code></pre>
@@ -110,7 +110,7 @@ git status --short
 nothing to commit, working tree clean
 </code></pre>
 <p>Then you can merge again, whenever you are ready.</p>
-<p><img alt="Two states: main is clean on the left, merging with UU README.md and UU config.json on the right. git merge redesign goes right, a blue git merge --abort goes back left, and fixing then git add and git commit leads down to a merge commit." src="../../images/stage5/ours_theirs/03_abort.png" loading="lazy"></p>
+<p><img alt="Two states: main is clean on the left, merging with UU README.md and UU config.json on the right. git merge redesign goes right, a blue git merge --abort goes back left, and fixing then git add and git commit leads down to a merge commit." src="../../images/stage5/ours_theirs/03_abort.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>--abort</code> only works while the merge is in progress. After <code>git commit</code>, the merge is a normal commit. To undo that, use <code>git reset --hard HEAD~1</code> from Stage 3. It throws away the merge commit, so only use it before you push.</p>
 <p>If you ran <code>git merge --abort</code> and git says <code>There is no merge to abort (MERGE_HEAD missing).</code>, you are not in a merge. Nothing is wrong.</p>
 <h2>Common mistakes</h2>
@@ -122,6 +122,13 @@ nothing to commit, working tree clean
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Ours, theirs and --abort</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -152,7 +159,7 @@ nothing to commit, working tree clean
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="resolve_conflict.html"><span>&larr; Previous</span> Resolve a conflict step by step</a><a rel="next" href="../stage6/remotes_explained.html"><span>Next &rarr;</span> Remotes, origin and fetch</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

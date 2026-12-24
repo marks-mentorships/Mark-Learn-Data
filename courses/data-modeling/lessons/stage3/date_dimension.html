@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 8 of 20</nav>
   <article>
 <h1>The date dimension</h1>
 <p>A <strong>date dimension</strong> is a table with one row per day. Each row describes the day: year, quarter, month, month name, day name and a weekend flag.</p>
@@ -108,7 +108,7 @@ WHERE date_key = 20200104;
 </code></pre>
 <h2>One table, two roles</h2>
 <p>A booking has two dates: the day it was made and the check-in day. You do not build two date tables. You join <code>dim_date</code> twice and give each copy an alias. This is a <strong>role-playing dimension</strong>: one table, two roles.</p>
-<p><img alt="fct_bookings row 44 has booked_date_key 20200104 and check_in_date_key 20200114. Each has its own arrow into the one dim_date table: the first finds a Saturday, the second a Tuesday." src="../../images/stage3/date_dimension/01_two_roles.png" loading="lazy"></p>
+<p><img alt="fct_bookings row 44 has booked_date_key 20200104 and check_in_date_key 20200114. Each has its own arrow into the one dim_date table: the first finds a Saturday, the second a Tuesday." src="../../images/stage3/date_dimension/01_two_roles.png" width="2000" height="1100" loading="lazy"></p>
 <pre><code class="language-sql">SELECT f.booking_id,
        booked.full_date   AS booked_on,
        booked.day_name    AS booked_day,
@@ -135,6 +135,14 @@ WHERE f.booking_id = 44;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build dim_date</li>
+      <li>One date table, two roles</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -173,7 +181,7 @@ WHERE f.booking_id = 44;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="surrogate_keys.html"><span>&larr; Previous</span> Surrogate keys and the unknown member</a><a rel="next" href="../stage4/fan_out.html"><span>Next &rarr;</span> Fan-out: when a join repeats your numbers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

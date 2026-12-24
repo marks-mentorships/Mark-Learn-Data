@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 13 of 19</nav>
   <article>
 <h1>When the shape changes</h1>
 <p>It is 13 January. Tuan ships a new version of the app. Nobody tells An. Her pipeline runs as it did yesterday, but the 20 new bookings, 571 to 590, do not look like the old ones.</p>
 <p><strong>Schema drift</strong> means the source changes its shape: a field is added, removed or renamed, or its type changes. API day 4 has this new shape.</p>
-<p><img alt="Booking 570 and booking 571 as two field lists. Lines join the equal field names, a blue arrow leads from nights to night_count, and the new field channel is highlighted." src="../../images/stage6/schema_drift/01_two_shapes.png" loading="lazy"></p>
+<p><img alt="Booking 570 and booking 571 as two field lists. Lines join the equal field names, a blue arrow leads from nights to night_count, and the new field channel is highlighted." src="../../images/stage6/schema_drift/01_two_shapes.png" width="2000" height="1180" loading="lazy"></p>
 <h2>Four kinds of drift</h2>
 <table>
 <thead>
@@ -218,6 +218,15 @@ EOF
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Compare a row with the expected shape</li>
+      <li>Make room for new fields</li>
+      <li>One column from two names</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -256,7 +265,7 @@ EOF
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/late_and_deleted_rows.html"><span>&larr; Previous</span> What the cursor does not see</a><a rel="next" href="contracts_and_quarantine.html"><span>Next &rarr;</span> Decide what may come in</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

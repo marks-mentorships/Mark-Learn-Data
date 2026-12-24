@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 11 of 20</nav>
   <article>
 <h1>Subqueries</h1>
 <p>Some questions need two steps. “Which listing has the highest price?” First find the highest price. Then find the listing with that price. You can write both steps in one query.</p>
@@ -135,7 +135,7 @@ ORDER BY name;
   0 rows
 </code></pre>
 <p>No rows, and no error. <code>NULL</code> means unknown. SQL cannot say that a city is different from an unknown value.</p>
-<p><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.png" loading="lazy"></p>
+<p><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.png" width="2000" height="1100" loading="lazy"></p>
 <pre><code class="language-sql">SELECT 2 NOT IN (1, NULL) AS result;
 </code></pre>
 <pre><code class="language-text">┌─────────┐
@@ -180,6 +180,14 @@ ORDER BY l.title;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Above the average price</li>
+      <li>Users who never referred anybody</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -226,7 +234,7 @@ ORDER BY l.title;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/left_join.html"><span>&larr; Previous</span> LEFT JOIN: keep the rows without a match</a><a rel="next" href="ctes.html"><span>Next &rarr;</span> CTEs: name each step</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

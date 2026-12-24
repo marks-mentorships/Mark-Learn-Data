@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 14 of 20</nav>
   <article>
 <h1>Docker Compose</h1>
 <p>A <code>docker run</code> line grows fast, and you must type it again each time. <strong>Docker Compose</strong> reads a file, <code>compose.yaml</code>, that says which containers to run. You keep that file in Git.</p>
@@ -58,7 +58,7 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
 </code></pre>
-<p><img alt="On the left, the parts of a docker run command, numbered 1 to 4: name, port, folder and image. On the right, compose.yaml with the same numbers next to the service name, ports, volumes and image." src="../../images/stage6/compose_basics/01_flags_to_keys.png" loading="lazy"></p>
+<p><img alt="On the left, the parts of a docker run command, numbered 1 to 4: name, port, folder and image. On the right, compose.yaml with the same numbers next to the service name, ports, volumes and image." src="../../images/stage6/compose_basics/01_flags_to_keys.png" width="2000" height="1100" loading="lazy"></p>
 <p>A <strong>service</strong> is one entry under <code>services:</code>. A <strong>stack</strong> is all of them together.</p>
 <table>
 <thead>
@@ -161,6 +161,14 @@ volumes:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>From docker run to compose</li>
+      <li>A database and a loader in one stack</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -183,7 +191,7 @@ volumes:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="networks.html"><span>&larr; Previous</span> Container networks</a><a rel="next" href="env_files.html"><span>Next &rarr;</span> Variables and .env files</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

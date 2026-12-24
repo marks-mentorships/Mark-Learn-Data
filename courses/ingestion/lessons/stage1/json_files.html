@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 4 of 19</nav>
   <article>
 <h1>JSON, JSON Lines and folders of files</h1>
 <p>The payment tool that Linh pays for drops one file per day into <code>data/files</code>. An has three of them, from 2020-01-10 to 2020-01-12.</p>
@@ -112,7 +112,7 @@
 </code></pre>
 <p><code>now()</code> is the current time, so yours will be different. It is a <code>TIMESTAMP WITH TIME ZONE</code>, and the exercise accepts it as it is.</p>
 <h2>Two columns for every load</h2>
-<p><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" loading="lazy"></p>
+<p><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" width="2000" height="1050" loading="lazy"></p>
 <p>Add these two to every table you load:</p>
 <ul>
 <li><strong>source file</strong>: which file the row came from. When a number looks wrong, you know which file to open.</li>
@@ -134,6 +134,14 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load JSON Lines with a nested field</li>
+      <li>Load a folder of daily files</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -172,7 +180,7 @@
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_as_text.html"><span>&larr; Previous</span> CSV files are only text</a><a rel="next" href="../stage2/http_requests.html"><span>Next &rarr;</span> Requests, answers and status codes</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

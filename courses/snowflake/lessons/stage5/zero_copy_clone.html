@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 20 of 62</nav>
   <article>
 <h1>Zero-copy cloning</h1>
 <p>Testing a change against production data usually means copying it first, which takes time and doubles the storage. In Snowflake, <code>CLONE</code> makes a full copy of a table, schema or database in seconds and uses no extra storage until something changes.</p>
@@ -51,7 +51,7 @@
 <li>Neither side ever sees the other’s changes.</li>
 </ul>
 <p>Storage grows only for the micro-partitions that are new on either side. A clone of a 1 TB table whose changes touch 1% of its micro-partitions costs about 10 GB of extra storage.</p>
-<p><img alt="After the clone, RAW and RAW_DEV read the same micro-partitions with 99 rows; the DELETE on RAW_DEV writes new micro-partitions with 89 rows that only the clone sees." src="../../images/stage5/zero_copy_clone/shared_partitions.png" loading="lazy"></p>
+<p><img alt="After the clone, RAW and RAW_DEV read the same micro-partitions with 99 rows; the DELETE on RAW_DEV writes new micro-partitions with 89 rows that only the clone sees." src="../../images/stage5/zero_copy_clone/shared_partitions.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Cloning a schema</h2>
 <pre><code class="language-sql">CREATE SCHEMA IF NOT EXISTS LEARN_SNOWFLAKE.RAW_DEV CLONE LEARN_SNOWFLAKE.RAW;
 </code></pre>
@@ -102,8 +102,15 @@ CREATE DATABASE LEARN_SNOWFLAKE_DEV CLONE LEARN_SNOWFLAKE;
 <li>Run <code>SHOW FILE FORMATS IN SCHEMA LEARN_SNOWFLAKE.RAW_DEV;</code>. The file formats came along.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Clone a schema</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="fail_safe.html"><span>&larr; Previous</span> Fail-safe and retention</a><a rel="next" href="../stage6/streams.html"><span>Next &rarr;</span> Streams</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

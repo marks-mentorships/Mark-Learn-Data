@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 11 of 20</nav>
   <article>
 <h1>Data tests</h1>
 <p><code>dbt build</code> can finish without an error and still publish a wrong number. A data test is how you catch that.</p>
-<p><img alt="Data flows from raw to staging to the star, then meets a gate of data tests. Booking 44 with the status 'payed' fails at the gate, and mart_daily_revenue is not rebuilt, so it keeps yesterday's numbers" src="../../images/stage5/data_tests/01_gate.png" loading="lazy"></p>
+<p><img alt="Data flows from raw to staging to the star, then meets a gate of data tests. Booking 44 with the status 'payed' fails at the gate, and mart_daily_revenue is not rebuilt, so it keeps yesterday's numbers" src="../../images/stage5/data_tests/01_gate.png" width="2000" height="1000" loading="lazy"></p>
 <h2>A data test is a query that returns bad rows</h2>
 <p>A <strong>data test</strong> is a query that looks for rows that break a rule. No rows means the test passes. One row or more means it fails.</p>
 <p>You do not write the query for common rules. You name the test in a <code>.yml</code> file, and dbt writes the SQL.</p>
@@ -151,8 +151,15 @@ Done. PASS=15 WARN=0 ERROR=1 SKIP=2 NO-OP=0 REUSED=0 TOTAL=18
 <p>This project needs only these four tests.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Test the star schema</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/join_traps.html"><span>&larr; Previous</span> Joins that change the total</a><a rel="next" href="one_revenue_number.html"><span>Next &rarr;</span> One revenue number</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

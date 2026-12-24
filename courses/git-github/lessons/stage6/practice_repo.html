@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 29 of 53</nav>
   <article>
 <h1>Your practice repo on GitHub</h1>
 <h2>One repo for the next three stages</h2>
@@ -59,7 +59,7 @@ gh repo create git-learn-practice --private --clone
 ✓ Added remote https://github.com/sam/git-learn-practice.git
 </code></pre>
 <p>The repo has no commits yet, so there is nothing to download. <code>gh</code> sets up the folder and <code>origin</code> for you.</p>
-<p><img alt="A command gh repo create git-learn-practice --private --clone with two arrows. Arrow 1 creates a private empty repo on github.com. Arrow 2 clones it to ~/git-learn-practice. A blue arrow marks origin as the link from the clone back to GitHub." src="../../images/stage6/practice_repo/01_create_clone.png" loading="lazy"></p>
+<p><img alt="A command gh repo create git-learn-practice --private --clone with two arrows. Arrow 1 creates a private empty repo on github.com. Arrow 2 clones it to ~/git-learn-practice. A blue arrow marks origin as the link from the clone back to GitHub." src="../../images/stage6/practice_repo/01_create_clone.png" width="2000" height="1000" loading="lazy"></p>
 <p>The clone already has <code>origin</code> set. Check it:</p>
 <pre><code class="language-bash">cd ~/git-learn-practice
 git remote -v
@@ -79,10 +79,10 @@ git push -u origin main
 branch 'main' set up to track 'origin/main'.
 </code></pre>
 <p><code>* [new branch]</code> means GitHub had no <code>main</code> and now has one. Your hashes will differ from the ones in the pictures.</p>
-<p><img alt="Left, your laptop with README.md and commit c7e9a02 Add README on main. Right, GitHub after the push with README.md and the same commit. A blue arrow labelled git push -u origin main joins them." src="../../images/stage6/practice_repo/02_first_push.png" loading="lazy"></p>
+<p><img alt="Left, your laptop with README.md and commit c7e9a02 Add README on main. Right, GitHub after the push with README.md and the same commit. A blue arrow labelled git push -u origin main joins them." src="../../images/stage6/practice_repo/02_first_push.png" width="2000" height="1000" loading="lazy"></p>
 <h2>What -u does</h2>
 <p><code>-u</code> links your local <code>main</code> to <code>origin/main</code> (its upstream). You only need it on the first push of a branch. After that, <code>git push</code>, <code>git pull</code> and <code>git status</code> need no extra words.</p>
-<p><img alt="Left, first time: git push -u origin main, where origin is the remote, main is the branch, and -u remembers the pair, linking main and origin/main with two blue arrows. Right, every time after: git push, git pull and git status need no names." src="../../images/stage6/practice_repo/03_upstream.png" loading="lazy"></p>
+<p><img alt="Left, first time: git push -u origin main, where origin is the remote, main is the branch, and -u remembers the pair, linking main and origin/main with two blue arrows. Right, every time after: git push, git pull and git status need no names." src="../../images/stage6/practice_repo/03_upstream.png" width="2000" height="1000" loading="lazy"></p>
 <h2>See it on GitHub</h2>
 <p>Open the repo in your browser:</p>
 <pre><code class="language-bash">gh browse
@@ -97,8 +97,15 @@ branch 'main' set up to track 'origin/main'.
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your practice repo on GitHub</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="local_remote.html"><span>&larr; Previous</span> Push and pull with a local remote</a><a rel="next" href="push_pull.html"><span>Next &rarr;</span> git push and git pull</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

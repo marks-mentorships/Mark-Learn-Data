@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 4 of 20</nav>
   <article>
 <h1>SQLFluff: lint SQL that has Jinja in it</h1>
 <h2>What a SQL linter sees</h2>
@@ -80,7 +80,7 @@ All Finished!
 </code></pre>
 <pre><code>SELECT city, revenue from city_revenue
 </code></pre>
-<p><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.png" loading="lazy"></p>
+<p><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.png" width="2000" height="1000" loading="lazy"></p>
 <p>With the builtins switched off, you get <code>Undefined jinja template variable: 'ref'</code>.</p>
 <h2>Read one message</h2>
 <pre><code class="language-bash">sqlfluff lint warehouse/models/marts/extra.sql
@@ -143,8 +143,16 @@ capitalisation_policy = upper
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Set up sqlfluff</li>
+      <li>Clean a dbt model</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="lint_python.html"><span>&larr; Previous</span> Ruff: check and format</a><a rel="next" href="../stage2/hook_basics.html"><span>Next &rarr;</span> What a pre-commit hook does</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

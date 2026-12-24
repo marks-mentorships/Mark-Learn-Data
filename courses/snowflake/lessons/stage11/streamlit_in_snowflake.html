@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 40 of 62</nav>
   <article>
 <h1>Streamlit in Snowflake</h1>
 <p>A dashboard shows what you decided to show. A <strong>Streamlit</strong> app is Python: a script that draws a page with <code>st.title</code>, <code>st.metric</code> and <code>st.bar_chart</code>, and reruns top to bottom each time a viewer changes something. <strong>Streamlit in Snowflake</strong> hosts that script next to the data, so the app queries tables with no connection details and no server of yours to run. It is a <code>STREAMLIT</code> object in a schema, like a table or a function.</p>
@@ -82,7 +82,7 @@
 </table>
 <p>The release 2026_06 behavior change bundle changed the default. Before it, a <code>CREATE STREAMLIT</code> without <code>RUNTIME_NAME</code> made a warehouse-runtime app. With the bundle enabled, the same statement makes a container-runtime app, which needs a compute pool. Both runtimes stay supported, existing apps are not touched, and Snowflake’s own advice for keeping the old behavior is to set <code>RUNTIME_NAME</code> yourself. The <code>CREATE STREAMLIT</code> reference page still says the runtime defaults to the warehouse runtime, so read the bundle page for what your account does. The course never relies on the default: every <code>CREATE STREAMLIT</code> in it sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>.</p>
 <p>Why the warehouse runtime: a container-runtime app needs a compute pool, and Snowpark Container Services, which runs compute pools, does not support trial accounts. The Stage 10 notebook has the same limit. The warehouse runtime needs only a warehouse, and <code>LEARN_WH</code> exists.</p>
-<p><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.png" loading="lazy"></p>
+<p><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.png" width="2000" height="1250" loading="lazy"></p>
 <h2>The app folder</h2>
 <p><code>exercises/stage11/orders_app/</code> holds two finished files.</p>
 <p><code>streamlit_app.py</code> is the main file:</p>
@@ -181,8 +181,15 @@ $$;
 <li>Owner’s rights in Streamlit in Snowflake: https://docs.snowflake.com/en/developer-guide/streamlit/owners-rights</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Deploy a Streamlit app</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowflake_dashboards.html"><span>&larr; Previous</span> Snowflake Dashboards</a><a rel="next" href="choosing_a_dashboard.html"><span>Next &rarr;</span> Dashboard, Streamlit app or BI tool</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

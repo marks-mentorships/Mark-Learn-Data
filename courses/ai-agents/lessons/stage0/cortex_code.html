@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 7 of 23</nav>
   <article>
 <h1>Cortex Code in Snowflake</h1>
 <p>Cortex Code is Snowflake’s own coding agent. Snowflake’s docs now call it <strong>CoCo</strong>. It works inside your Snowflake account and knows about roles, privileges, schemas and SQL.</p>
 <p>It follows the same loop as every agent in this stage. It reads your request, makes a plan, runs the steps and keeps the context of the session.</p>
-<p><img alt="CoCo runs in your Snowflake account as your active role from four places: the Snowsight side panel, CoCo mode, CoCo Desktop and the cortex CLI, which uses the learn connection." src="../../images/stage0/cortex_code/cortex_code.png" loading="lazy"></p>
+<p><img alt="CoCo runs in your Snowflake account as your active role from four places: the Snowsight side panel, CoCo mode, CoCo Desktop and the cortex CLI, which uses the learn connection." src="../../images/stage0/cortex_code/cortex_code.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Where you use it</h2>
 <table>
 <thead>
@@ -121,7 +121,7 @@ cortex
 GRANT EXECUTE AGENT TASK ON ACCOUNT TO ROLE automation_user;
 </code></pre>
 <p>This is read-along. The course does not run it. The first line stops everyone but the roles you name in the second from creating or running automations.</p>
-<p><img alt="A CoCo automation: a prompt with a schedule of daily at 9am becomes an AGENT TASK in USER$.PUBLIC. Each run happens in a Snowflake sandbox as your default role and leaves a thread. Next to it, the Skills and plugins page in Snowsight lists skills, which CoCo in Snowsight runs, and plugins, which it does not." src="../../images/stage0/cortex_code/automations_skills.png" loading="lazy"></p>
+<p><img alt="A CoCo automation: a prompt with a schedule of daily at 9am becomes an AGENT TASK in USER$.PUBLIC. Each run happens in a Snowflake sandbox as your default role and leaves a thread. Next to it, the Skills and plugins page in Snowsight lists skills, which CoCo in Snowsight runs, and plugins, which it does not." src="../../images/stage0/cortex_code/automations_skills.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Skills and plugins</h2>
 <p>A <strong>skill</strong> is a packaged set of instructions that gives CoCo a specialized ability. In Snowsight you run a skill by typing <code>/</code> in the message box. Snowflake ships built-in skills, and you can add your own. A skill needs an active warehouse, because it runs queries on it.</p>
 <p>In Snowsight, <strong>AI</strong> then <strong>Skills and plugins</strong> is the catalog. Someone with the right privileges can browse the skills, change who has access, change the owner or delete one. You can share a skill with a link. Pasting the link into the message box installs it. Sharing is rolling out in stages, so it may not be on in your account yet.</p>
@@ -188,7 +188,7 @@ ALTER USER jsmith SET CORTEX_CODE_CLI_DAILY_EST_CREDIT_LIMIT_PER_USER = 10;
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="safety.html"><span>&larr; Previous</span> Safety and good habits</a><a rel="next" href="../stage1/messages_api.html"><span>Next &rarr;</span> The Messages API</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

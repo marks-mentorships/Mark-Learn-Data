@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 6 of 20</nav>
   <article>
 <h1>The star schema</h1>
 <p>A <strong>star schema</strong> is one fact table joined directly to its dimensions. Drawn on paper, the fact sits in the middle and each dimension is one join away.</p>
-<p><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.png" loading="lazy"></p>
+<p><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Flatten the dimension</h2>
 <p>In the app, a listing’s country is two tables away: <code>listings</code> points at <code>cities</code>, and <code>cities</code> points at <code>countries</code>.</p>
 <p>A dimension copies the city, the region and the country onto the listing row. This is called <strong>flattening</strong>.</p>
@@ -174,6 +174,16 @@ JOIN app.users u ON u.id = b.user_id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build dim_listing</li>
+      <li>Build dim_guest</li>
+      <li>Build fct_bookings</li>
+      <li>Ask the star a question</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -212,7 +222,7 @@ JOIN app.users u ON u.id = b.user_id;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="facts_and_dimensions.html"><span>&larr; Previous</span> Facts and dimensions</a><a rel="next" href="../stage3/surrogate_keys.html"><span>Next &rarr;</span> Surrogate keys and the unknown member</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

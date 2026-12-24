@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 12 of 19</nav>
   <article>
 <h1>What the cursor does not see</h1>
 <p>An incremental load asks: what changed since my watermark? It reads the <strong>cursor field</strong>, <code>updated_at</code>. Two kinds of change get past that question.</p>
 <h2>Late rows</h2>
 <p>On day 2, booking 121 was cancelled at 20:15. The copy of Tuan’s app that saved the change was offline. The API showed the change only on day 3. By then your watermark was already 22:20.</p>
 <p>A <strong>late row</strong> appears after you loaded newer rows, so its <code>updated_at</code> is behind your watermark. Booking 122 is another one, changed at 20:40.</p>
-<p><img alt="A time line of 2020-01-11. The watermark is at 22:20. Bookings 121 at 20:15 and 122 at 20:40 appear on day 3 behind it, inside a band from 19:20 to 22:20 labelled lookback, 3 hours." src="../../images/stage5/late_and_deleted_rows/01_lookback.png" loading="lazy"></p>
+<p><img alt="A time line of 2020-01-11. The watermark is at 22:20. Bookings 121 at 20:15 and 122 at 20:40 appear on day 3 behind it, inside a band from 19:20 to 22:20 labelled lookback, 3 hours." src="../../images/stage5/late_and_deleted_rows/01_lookback.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Look back a little</h2>
 <p>A <strong>lookback</strong> starts the next extract some hours before the watermark. This compares both on day 3. Put it between <code>python - &lt;&lt;'EOF'</code> and <code>EOF</code>, in the course folder:</p>
 <pre><code class="language-python">from source.api import load_day
@@ -120,6 +120,14 @@ print(gone)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Look back a little</li>
+      <li>Find deleted bookings</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -142,7 +150,7 @@ print(gone)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="idempotent_loads.html"><span>&larr; Previous</span> Running twice must be safe</a><a rel="next" href="../stage6/schema_drift.html"><span>Next &rarr;</span> When the shape changes</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

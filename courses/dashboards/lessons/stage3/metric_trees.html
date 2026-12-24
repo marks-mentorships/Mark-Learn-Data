@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 7 of 19</nav>
   <article>
 <h1>Break a metric into branches</h1>
 <h2>Why did it move?</h2>
@@ -53,7 +53,7 @@
 <li><strong>conversion</strong>: paid bookings divided by visits</li>
 <li><strong>average booking value</strong>: paid revenue divided by paid bookings</li>
 </ul>
-<p><img alt="A metric tree for January to March 2026. Paid revenue fell 10.0 percent. Under it, visits rose 4.9 percent, conversion fell 10.1 percent and is highlighted, and average booking value fell 4.5 percent. Conversion splits into four channels: social fell 11.6 percent, direct 11.0, search 9.9 and partner 8.7." src="../../images/stage3/metric_trees/01_revenue_tree.png" loading="lazy"></p>
+<p><img alt="A metric tree for January to March 2026. Paid revenue fell 10.0 percent. Under it, visits rose 4.9 percent, conversion fell 10.1 percent and is highlighted, and average booking value fell 4.5 percent. Conversion splits into four channels: social fell 11.6 percent, direct 11.0, search 9.9 and partner 8.7." src="../../images/stage3/metric_trees/01_revenue_tree.png" width="2000" height="1150" loading="lazy"></p>
 <h2>The parts must multiply back exactly</h2>
 <p>Write the tree out as divisions:</p>
 <pre><code>visits × (bookings / visits) × (revenue / bookings)
@@ -220,6 +220,14 @@ ORDER BY month, status;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Query the tree</li>
+      <li>Find what moved in February</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -266,7 +274,7 @@ ORDER BY month, status;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/compare_periods.html"><span>&larr; Previous</span> Compare periods fairly</a><a rel="next" href="guardrails.html"><span>Next &rarr;</span> Input metrics, output metrics and guardrails</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

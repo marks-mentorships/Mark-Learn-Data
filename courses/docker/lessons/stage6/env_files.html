@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 15 of 20</nav>
   <article>
 <h1>Variables and .env files</h1>
 <p>A password written in <code>compose.yaml</code> goes to Git with the file. Compose can take the value from somewhere else.</p>
@@ -69,7 +69,7 @@
 <p><code>:-</code> and <code>:?</code> treat an empty value like a missing one.</p>
 <h2>Where the value comes from</h2>
 <p>Compose looks in your <strong>shell</strong> first, then in a file called <code>.env</code> next to <code>compose.yaml</code>. After that comes the default.</p>
-<p><img alt="Three boxes in a row: your shell, then the .env file, then the default. The first one that has a value fills in compose.yaml. A separate arrow goes from environment in compose.yaml into the container." src="../../images/stage6/env_files/01_where_values_come_from.png" loading="lazy"></p>
+<p><img alt="Three boxes in a row: your shell, then the .env file, then the default. The first one that has a value fills in compose.yaml. A separate arrow goes from environment in compose.yaml into the container." src="../../images/stage6/env_files/01_where_values_come_from.png" width="2000" height="1100" loading="lazy"></p>
 <p>Try it in a new folder of its own, not in an exercise folder. The commands below write <code>compose.yaml</code> and <code>.env</code>, and would overwrite the files there.</p>
 <pre><code class="language-bash">mkdir ~/env-demo
 cd ~/env-demo
@@ -151,6 +151,13 @@ docker compose config
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Take the password out of the file</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -181,7 +188,7 @@ docker compose config
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="compose_basics.html"><span>&larr; Previous</span> Docker Compose</a><a rel="next" href="../stage7/healthchecks.html"><span>Next &rarr;</span> Healthchecks and start order</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

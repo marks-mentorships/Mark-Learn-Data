@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 16 of 20</nav>
   <article>
 <h1>OVER and PARTITION BY</h1>
 <h2>GROUP BY folds rows. A window function keeps them.</h2>
 <p>Linh wants to see each listing next to a number about its city. <code>GROUP BY city_id</code> cannot do that. It folds all the listings of a city into one row, so the titles are gone.</p>
 <p>A <strong>window function</strong> calculates over a set of rows and writes the answer on each row. No row disappears. You make one by putting <code>OVER</code> after a function such as <code>AVG</code>, <code>MAX</code> or <code>COUNT</code>.</p>
 <p><code>AVG(price_per_night) OVER (PARTITION BY city_id)</code> writes the city’s average next to every listing.</p>
-<p><img alt="GROUP BY turns four listings into two city rows, while OVER with PARTITION BY keeps all four rows and adds a city_avg column" src="../../images/stage8/window_basics/01_keep_rows.png" loading="lazy"></p>
+<p><img alt="GROUP BY turns four listings into two city rows, while OVER with PARTITION BY keeps all four rows and adds a city_avg column" src="../../images/stage8/window_basics/01_keep_rows.png" width="2000" height="1200" loading="lazy"></p>
 <h2>OVER () looks at the whole result</h2>
 <p>With nothing inside the brackets, the window is every row of the result. Each row gets the same number.</p>
 <pre><code class="language-sql">SELECT title, city_id, price_per_night,
@@ -146,6 +146,13 @@ ORDER BY bookings DESC;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Price against the city average</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -168,7 +175,7 @@ ORDER BY bookings DESC;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/months_calendar.html"><span>&larr; Previous</span> Months and missing days</a><a rel="next" href="ranking.html"><span>Next &rarr;</span> ROW_NUMBER, RANK and top N per group</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

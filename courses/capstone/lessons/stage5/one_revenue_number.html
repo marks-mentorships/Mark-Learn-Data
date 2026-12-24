@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 12 of 20</nav>
   <article>
 <h1>One revenue number</h1>
 <h2>Both queries were right</h2>
 <p>Hoa in marketing said the quarter made 1.20M dollars. Bao in sales said 1.35M. Linh asked which one is true.</p>
 <p>Both queries ran without an error. Hoa added up <strong>paid</strong> bookings. Bao added up <strong>paid and pending</strong> bookings. Both called the result “revenue”.</p>
-<p><img alt="Before: marketing sums paid bookings and shows 1.20M, sales sums paid and pending bookings and shows 1.35M, both from fct_bookings. After: both read mart_daily_revenue, where the rule is paid bookings on the day paid, and both show 1.20M" src="../../images/stage5/one_revenue_number/01_one_rule.png" loading="lazy"></p>
+<p><img alt="Before: marketing sums paid bookings and shows 1.20M, sales sums paid and pending bookings and shows 1.35M, both from fct_bookings. After: both read mart_daily_revenue, where the rule is paid bookings on the day paid, and both show 1.20M" src="../../images/stage5/one_revenue_number/01_one_rule.png" width="2000" height="1100" loading="lazy"></p>
 <p>These totals are for the whole quarter, which you load in Stage 6. With only the first week loaded, the same two rules give 18756.02 and 23190.36.</p>
 <h2>A metric is a rule</h2>
 <p>A <strong>metric</strong> is a number with a written rule. The rule says three things:</p>
@@ -157,8 +157,17 @@ from three
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>mart_daily_revenue</li>
+      <li>Prove the revenue number</li>
+      <li>Checkpoint 5: marketing and sales agree</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="data_tests.html"><span>&larr; Previous</span> Data tests</a><a rel="next" href="../stage6/what_a_runner_does.html"><span>Next &rarr;</span> What a runner does</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

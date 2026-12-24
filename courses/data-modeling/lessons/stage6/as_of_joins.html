@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 13 of 20</nav>
   <article>
 <h1>Join a fact to the right version</h1>
 <p><code>dim_listing_history</code> has one row per listing and version. A booking belongs to one of those versions. This page shows how to find it, and which version to report.</p>
@@ -84,7 +84,7 @@ ORDER BY b.id;
 └────────────┴────────────┴─────────────┴────────────┴────────────┘
 </code></pre>
 <p>Each booking found one version. <code>created_at</code> has a time of day, and <code>::DATE</code> keeps only the day.</p>
-<p><img alt="A timeline of listing 8 with three versions: private room at 600,000 from 2019-10-26, entire home at 700,000 from 2020-02-01, entire home at 900,000 from 2020-05-20. Booking 43 falls in the first, booking 87 sits exactly on 2020-02-01 and belongs to the second, booking 328 falls in the third." src="../../images/stage6/as_of_joins/01_bookings_on_timeline.png" loading="lazy"></p>
+<p><img alt="A timeline of listing 8 with three versions: private room at 600,000 from 2019-10-26, entire home at 700,000 from 2020-02-01, entire home at 900,000 from 2020-05-20. Booking 43 falls in the first, booking 87 sits exactly on 2020-02-01 and belongs to the second, booking 328 falls in the third." src="../../images/stage6/as_of_joins/01_bookings_on_timeline.png" width="2000" height="1000" loading="lazy"></p>
 <h2>The change day</h2>
 <p>Booking 87 was made on 2020-02-01, the day listing 8 changed. The old version ends that day and the new one starts that day. <code>valid_to</code> is left out, so only the new version matches.</p>
 <p><code>BETWEEN</code> includes both ends. Look what it does:</p>
@@ -176,6 +176,14 @@ WHERE listing_id = 8 AND is_current;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Look up the version at booking time</li>
+      <li>As it was, as it is</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -214,7 +222,7 @@ WHERE listing_id = 8 AND is_current;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/scd_type2.html"><span>&larr; Previous</span> Type 2: rows with a lifetime</a><a rel="next" href="loading_history.html"><span>Next &rarr;</span> Load new versions every day</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

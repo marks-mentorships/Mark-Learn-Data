@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 5 of 20</nav>
   <article>
 <h1>docker logs and docker exec</h1>
 <p>A container runs apart from your terminal. When something goes wrong inside it, you need two tools. <code>docker logs</code> shows what it printed. <code>docker exec</code> runs a command inside it.</p>
-<p><img alt="A container box holds two processes. The main process is nginx: what it writes to stdout and stderr goes to docker logs. A second small process, sh, is started from outside by docker exec." src="../../images/stage2/logs_and_exec/01_logs_and_exec.png" loading="lazy"></p>
+<p><img alt="A container box holds two processes. The main process is nginx: what it writes to stdout and stderr goes to docker logs. A second small process, sh, is started from outside by docker exec." src="../../images/stage2/logs_and_exec/01_logs_and_exec.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Read what a container printed</h2>
 <p>Start a web server to look at:</p>
 <pre><code class="language-bash">docker run -d --name dlearn-web nginx:1.30.9-alpine
@@ -118,6 +118,14 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>What went wrong in the load?</li>
+      <li>Run commands in a running container</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -164,7 +172,7 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/container_lifecycle.html"><span>&larr; Previous</span> The life of a container</a><a rel="next" href="inspect_format.html"><span>Next &rarr;</span> docker inspect and –format</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

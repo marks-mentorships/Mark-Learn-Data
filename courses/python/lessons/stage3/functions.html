@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 7 of 21</nav>
   <article>
 <h1>Functions</h1>
 <h2>Why functions</h2>
@@ -62,7 +62,7 @@
 </code></pre>
 <pre><code class="language-text">2700000
 </code></pre>
-<p><img alt="A box labelled stay_cost. Arrows go in with 850_000 for price and 3 for nights, and a dashed arrow with cleaning_fee=150_000. One arrow labelled return comes out with 2_700_000. Below, show_cost, which only prints, writes 1000000 to the screen, and result is None." src="../../images/stage3/functions/01_in_and_out.png" loading="lazy"></p>
+<p><img alt="A box labelled stay_cost. Arrows go in with 850_000 for price and 3 for nights, and a dashed arrow with cleaning_fee=150_000. One arrow labelled return comes out with 2_700_000. Below, show_cost, which only prints, writes 1000000 to the screen, and result is None." src="../../images/stage3/functions/01_in_and_out.png" width="2000" height="1150" loading="lazy"></p>
 <h2><code>return</code> is not <code>print</code></h2>
 <p><code>return</code> hands a value back to the <strong>caller</strong>, the line that called the function. The caller can store it and use it again. <code>print</code> only shows text on the screen.</p>
 <p>A function without <code>return</code> gives back <code>None</code>:</p>
@@ -153,6 +153,14 @@ print(total([2, 10, 8]))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Price a stay</li>
+      <li>Text to amount</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -200,7 +208,7 @@ print(stay_cost(10, 2), stay_cost(10, 2, fee=0))</code></pre>
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/if_and_for.html"><span>&larr; Previous</span> Decisions and loops</a><a rel="next" href="comprehensions_and_sorting.html"><span>Next &rarr;</span> Comprehensions and sorting</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

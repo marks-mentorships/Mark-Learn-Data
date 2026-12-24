@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 9 of 20</nav>
   <article>
 <h1>Fan-out: when a join repeats your numbers</h1>
 <p>A join can return more rows than the table you started with. Each extra row carries a copy of your numbers. <code>sum</code> adds every copy.</p>
@@ -83,7 +83,7 @@ WHERE b.id = 2;
 └───────┴────────────┴─────────┴──────────┘
 </code></pre>
 <p>The booking now fills two rows. <code>amount_vnd</code> is on both. <code>sum(b.amount_vnd)</code> gives 6,000,000. The real number is 3,000,000. This is <strong>fan-out</strong>.</p>
-<p><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.png" loading="lazy"></p>
+<p><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The rule</h2>
 <p>Look at the join column in the table you join <strong>to</strong>.</p>
 <ul>
@@ -210,6 +210,14 @@ ORDER BY booking_id, ticket_id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Fix a report that counts twice</li>
+      <li>Two facts in one report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -256,7 +264,7 @@ ORDER BY booking_id, ticket_id;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/date_dimension.html"><span>&larr; Previous</span> The date dimension</a><a rel="next" href="safe_aggregation.html"><span>Next &rarr;</span> Numbers you can add, and numbers you cannot</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

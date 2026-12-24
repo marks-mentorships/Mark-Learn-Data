@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 27 of 36</nav>
   <article>
 <h1>CLI tools: zoxide, eza, lazygit and lzop</h1>
 <p><strong>This lesson is optional.</strong> There is no exercise. Everything you learned still works without these tools. They make the terminal faster and cleaner once you use it every day.</p>
@@ -49,7 +49,7 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 <h2>zoxide: a smarter <code>cd</code></h2>
 <p><strong>zoxide</strong> remembers every folder you visit. Later you type part of a name and it jumps to the folder you use most that matches.</p>
 <p>Say you are in your dbt project and want to open your Airflow project. There is no <code>airflow</code> folder here. Plain <code>cd airflow</code> fails. With zoxide, <code>cd airflow</code> takes you straight to <code>~/work/airflow</code>.</p>
-<p><img alt="You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow." src="../../images/stage6/cli_tools/01_zoxide_jump.png" loading="lazy"></p>
+<p><img alt="You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow." src="../../images/stage6/cli_tools/01_zoxide_jump.png" width="2000" height="1000" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install zoxide             # Mac
 $ sudo apt install -y zoxide      # WSL
@@ -69,7 +69,7 @@ eval "$(zoxide init bash --cmd cd)"    # WSL, in ~/.bashrc
 <p>zoxide only knows folders you have visited <strong>since you installed it</strong>. Use <code>cd</code> normally for a day and it learns your favorites.</p>
 <h2>eza: a nicer <code>ls</code></h2>
 <p><strong>eza</strong> is a modern <code>ls</code>. It has clearer colors, and it can list folders before files, so you see the structure of a project at a glance.</p>
-<p><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.png" loading="lazy"></p>
+<p><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.png" width="2000" height="1000" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install eza              # Mac
 $ sudo apt install -y eza       # WSL (Ubuntu 24.04 or newer)
@@ -106,7 +106,7 @@ alias la="eza -la --group-directories-first"
 <p>These aliases hide the real <code>ls</code>. When you need the original, for example to follow a guide exactly, type <code>command ls -la</code>.</p>
 <h2>lazygit: git with a screen</h2>
 <p><strong>lazygit</strong> is a terminal app for git. It shows your changed files, branches, commits and the diff in one window. The steps you do with four <code>git</code> commands become one key each.</p>
-<p><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.png" loading="lazy"></p>
+<p><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.png" width="2000" height="1100" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lazygit              # Mac
 $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
@@ -154,7 +154,7 @@ $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
 <p>Learn the real <code>git</code> commands first (stage 7). lazygit is easier once you know what each key does behind the scenes.</p>
 <h2>lzop: fast compression</h2>
 <p><strong>lzop</strong> shrinks files, like <code>gzip</code> or a zip file. It is built for speed: it compresses much faster than gzip, and the file comes out a bit bigger. Pick it when speed matters more than size, for example a large CSV export you want to move or back up now.</p>
-<p><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.png" loading="lazy"></p>
+<p><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.png" width="2000" height="1050" loading="lazy"></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lzop              # Mac
 $ sudo apt install -y lzop       # WSL
@@ -189,7 +189,7 @@ $ lzop -dc export.csv.lzo | head     # read it without unpacking
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="oh_my_zsh.html"><span>&larr; Previous</span> Oh My Zsh: themes and plugins (Mac, optional)</a><a rel="next" href="terminal_apps.html"><span>Next &rarr;</span> Better terminal apps</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 20 of 20</nav>
   <article>
 <h1>Read a big compose file</h1>
 <p>Tuan sends An the compose file of a new tool. It has many services and strange symbols. You do not need to start it to understand it.</p>
@@ -150,7 +150,7 @@ alpine:3.25.1
 python:3.13.18-slim-bookworm
 </code></pre>
 <p>The order of the lines can differ.</p>
-<p><img alt="The services of reports.yaml as boxes. prepare runs once and ends. An arrow labelled completed with code 0 goes from prepare to report, which keeps running on port 18089. shell is dashed and off, because of its profile tools." src="../../images/stage9/read_a_big_compose/01_who_waits.png" loading="lazy"></p>
+<p><img alt="The services of reports.yaml as boxes. prepare runs once and ends. An arrow labelled completed with code 0 goes from prepare to report, which keeps running on port 18089. shell is dashed and off, because of its profile tools." src="../../images/stage9/read_a_big_compose/01_who_waits.png" width="2000" height="900" loading="lazy"></p>
 <h2>What to take to the tool courses</h2>
 <p>Tools such as Airflow and Spark come with files like this.</p>
 <ul>
@@ -176,6 +176,13 @@ python:3.13.18-slim-bookworm
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Read a stack you did not write</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -197,8 +204,8 @@ python:3.13.18-slim-bookworm
     </fieldset>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="disk_and_prune.html"><span>&larr; Previous</span> Disk space and safe cleanup</a></nav>
-  <aside class="run">
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="disk_and_prune.html"><span>&larr; Previous</span> Disk space and safe cleanup</a><a rel="next" href="../../../dbt/index.html"><span>Next course &rarr;</span> dbt</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

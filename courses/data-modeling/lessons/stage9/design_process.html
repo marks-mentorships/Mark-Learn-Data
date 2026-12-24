@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 20 of 20</nav>
   <article>
 <h1>Design a model in four steps</h1>
 <p>Someone asks for numbers. Before you write SQL, answer four questions.</p>
@@ -51,7 +51,7 @@
 <li><strong>Choose the measures.</strong> Which numbers are true at that grain?</li>
 </ol>
 <p>The order matters. You cannot choose dimensions or measures until you know what one row is.</p>
-<p><img alt="Four boxes in a row: process, grain, dimensions, measures. Under them the answers for payments: a guest pays; one row per payment; date, guest, listing version, kind; amount_vnd." src="../../images/stage9/design_process/01_four_steps.png" loading="lazy"></p>
+<p><img alt="Four boxes in a row: process, grain, dimensions, measures. Under them the answers for payments: a guest pays; one row per payment; date, guest, listing version, kind; amount_vnd." src="../../images/stage9/design_process/01_four_steps.png" width="2000" height="900" loading="lazy"></p>
 <h2>A worked example: payments</h2>
 <p>The request: “How much money came in each month, and from whom?”</p>
 <ol>
@@ -137,6 +137,14 @@ FROM fct_bookings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Final build: the reviews fact</li>
+      <li>Final build: the report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -174,8 +182,8 @@ FROM fct_bookings;
     </fieldset>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="one_big_table.html"><span>&larr; Previous</span> When one big table is fine</a></nav>
-  <aside class="run">
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="one_big_table.html"><span>&larr; Previous</span> When one big table is fine</a><a rel="next" href="../../../dashboards/index.html"><span>Next course &rarr;</span> Dashboards and metrics</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

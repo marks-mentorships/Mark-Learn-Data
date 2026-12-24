@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 8 of 53</nav>
   <article>
 <h1>Writing good commit messages</h1>
 <p>A commit message is a note to your future self and your team. In six months you will read it to answer one question: why did this change?</p>
 <h2>Good and bad history</h2>
 <p>Both histories below are for the same project.</p>
-<p><img alt="Two lists of commits. On the left: stuff, fix, asdf, more changes, final FINAL v2. On the right, highlighted: Add invoice page, Fix tax rounding on invoices, Add PDF download button, Remove unused logo file, Update README setup steps." src="../../images/stage1/commit_messages/02_good_bad.png" loading="lazy"></p>
+<p><img alt="Two lists of commits. On the left: stuff, fix, asdf, more changes, final FINAL v2. On the right, highlighted: Add invoice page, Fix tax rounding on invoices, Add PDF download button, Remove unused logo file, Update README setup steps." src="../../images/stage1/commit_messages/02_good_bad.png" width="2000" height="950" loading="lazy"></p>
 <p><code>git log --oneline</code> shows only the subject line, so the subject has to carry the meaning. “fix” does not say what was fixed. “Fix tax rounding on invoices” does.</p>
 <h2>Anatomy of a message</h2>
 <pre><code>Fix tax rounding on invoices
@@ -57,7 +57,7 @@ could be off by one cent. Round once, on the invoice total.
 <li><strong>Blank line</strong>: required. Git uses it to tell the subject from the body.</li>
 <li><strong>Body</strong> (optional): says why you made the change, and anything a reader should know. Wrap lines at about 72 characters.</li>
 </ul>
-<p><img alt="A commit message box with the subject Fix tax rounding on invoices highlighted, then a blank line, then a body of three short lines, with labels for subject, empty line and body." src="../../images/stage1/commit_messages/01_anatomy.png" loading="lazy"></p>
+<p><img alt="A commit message box with the subject Fix tax rounding on invoices highlighted, then a blank line, then a body of three short lines, with labels for subject, empty line and body." src="../../images/stage1/commit_messages/01_anatomy.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Rules for the subject</h2>
 <ul>
 <li>Use the <strong>imperative mood</strong>, as if giving an order: <code>Add</code>, <code>Fix</code>, <code>Remove</code>, <code>Update</code>. A test: the subject should finish the sentence “If applied, this commit will …”.</li>
@@ -69,7 +69,7 @@ could be off by one cent. Round once, on the invoice total.
 <p>The diff already shows what changed. The body is for what the diff cannot show: why you did it, what you tried first, what to watch for. A short subject is enough for small changes. Add a body when someone might ask “why?”.</p>
 <h2>Use the editor for longer messages</h2>
 <p><code>git commit -m "..."</code> is fine for a subject. For a body, run <code>git commit</code> with no <code>-m</code>. Git opens the editor you chose in the ready check.</p>
-<p><img alt="The command git commit with an arrow to a nano window containing the subject Add contact page, a body, and grey comment lines. Beside it the three steps: type the message, Ctrl + O then Enter to save, Ctrl + X to close." src="../../images/stage1/commit_messages/03_editor.png" loading="lazy"></p>
+<p><img alt="The command git commit with an arrow to a nano window containing the subject Add contact page, a body, and grey comment lines. Beside it the three steps: type the message, Ctrl + O then Enter to save, Ctrl + X to close." src="../../images/stage1/commit_messages/03_editor.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li><strong>nano:</strong> type the message, press <strong>Ctrl + O</strong> then <strong>Enter</strong> to save, then <strong>Ctrl + X</strong> to exit.</li>
 <li><strong>VS Code:</strong> type the message, save the tab (<strong>Cmd + S</strong> on a Mac, <strong>Ctrl + S</strong> on Windows), then close the tab. Git waits for the tab to close.</li>
@@ -80,7 +80,7 @@ could be off by one cent. Round once, on the invoice total.
 </code></pre>
 <h2>Conventional Commits</h2>
 <p>Some teams start every subject with a type word and a colon: <code>feat: add invoice page</code>, <code>fix: round tax once, on the total</code>, <code>docs: update README setup steps</code>. This style is called <strong>Conventional Commits</strong>. Tools can read it to build change logs. It is optional. Follow the style your team already uses, and do not mix styles in one repo.</p>
-<p><img alt="A list of four conventional commit subjects with the type words feat, fix, docs and chore highlighted in a column, each followed by a short subject." src="../../images/stage1/commit_messages/04_conventional.png" loading="lazy"></p>
+<p><img alt="A list of four conventional commit subjects with the type words feat, fix, docs and chore highlighted in a column, each followed by a short subject." src="../../images/stage1/commit_messages/04_conventional.png" width="2000" height="800" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Vague subjects</strong> such as <code>update</code>, <code>fix</code>, <code>changes</code>, <code>wip</code>. Say what.</li>
@@ -111,7 +111,7 @@ could be off by one cent. Round once, on the invoice total.
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="add_commit.html"><span>&larr; Previous</span> git add and git commit</a><a rel="next" href="ignore_files.html"><span>Next &rarr;</span> .gitignore</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

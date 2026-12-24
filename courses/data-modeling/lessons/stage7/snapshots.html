@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 15 of 20</nav>
   <article>
 <h1>Transactions and periodic snapshots</h1>
 <p>A <strong>fact table</strong> can have three different shapes. This lesson shows two of them. The next lesson shows the third.</p>
@@ -56,7 +56,7 @@
 <h2>Periodic snapshot</h2>
 <p>A <strong>periodic snapshot</strong> has one row per thing per period. Here that is one row per listing and month.</p>
 <p>The row exists <strong>also when nothing happened</strong>. A listing with no booked nights in March still has a row, with 0.</p>
-<p><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" loading="lazy"></p>
+<p><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Build it dense</h2>
 <p>A snapshot with a row for every pair is called <strong>dense</strong>. A plain <code>GROUP BY</code> does not give you that. <code>booking_nights</code> has one row per booked night, so a month without nights has nothing to group:</p>
 <pre><code class="language-sql">SELECT date_trunc('month', night)::DATE AS month_start, listing_id, count(*) AS nights_booked
@@ -161,6 +161,14 @@ WHERE listing_id = 8 AND month_start &lt; DATE '2020-04-01';
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build a monthly snapshot</li>
+      <li>Sum over listings, not over months</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -207,7 +215,7 @@ WHERE listing_id = 8 AND month_start &lt; DATE '2020-04-01';
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/loading_history.html"><span>&larr; Previous</span> Load new versions every day</a><a rel="next" href="accumulating_snapshots.html"><span>Next &rarr;</span> Accumulating snapshots</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

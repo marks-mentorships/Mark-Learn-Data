@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 14 of 36</nav>
   <article>
 <h1>Search for files: <code>find</code></h1>
 <h2><code>grep</code> vs <code>find</code></h2>
@@ -47,7 +47,7 @@
 <li><code>find</code> looks for <strong>files and folders</strong> by their name, type, size or age.</li>
 </ul>
 <p>Use <code>find</code> when you think “I know a file is somewhere in here, but I forgot where.”</p>
-<p><img alt="Left: grep looks inside a file at its lines of text. Right: find looks at the names of files and folders." src="../../images/stage3/find/01_grep_vs_find.png" loading="lazy"></p>
+<p><img alt="Left: grep looks inside a file at its lines of text. Right: find looks at the names of files and folders." src="../../images/stage3/find/01_grep_vs_find.png" width="2000" height="900" loading="lazy"></p>
 <h2>The basic shape</h2>
 <pre><code class="language-bash">find WHERE -name "NAME"
 </code></pre>
@@ -59,19 +59,19 @@
 ./documents/work/report.txt
 </code></pre>
 <p>Always type the starting place. <code>.</code> means “the folder I am in right now”. Linux (WSL) and new Macs let you leave it out, but old Macs do not. Typing <code>.</code> works everywhere.</p>
-<p><img alt="Left: a folder tree with two summary.txt files circled. Right: find . -name summary.txt prints their two paths under budget." src="../../images/stage3/find/02_find_tree.png" loading="lazy"></p>
+<p><img alt="Left: a folder tree with two summary.txt files circled. Right: find . -name summary.txt prints their two paths under budget." src="../../images/stage3/find/02_find_tree.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Wildcards: the <code>*</code> star</h2>
 <p><code>*</code> stands for “anything”. Put quotes around the pattern so the terminal passes the star to <code>find</code> instead of expanding it itself.</p>
 <pre><code class="language-bash">$ find . -name "*.jpg"      # every file that ends in .jpg
 $ find . -name "budget*"    # every file that starts with budget
 </code></pre>
 <p>Capital letters matter. <code>-iname</code> works like <code>-name</code> but ignores case, so <code>-iname "*.JPG"</code> also finds <code>cat.jpg</code>.</p>
-<p><img alt="The star in *.tmp means any name. draft.tmp, backup.tmp and session.tmp match, but notes.tmp.txt does not because it ends in .txt. The three matching paths are listed on the right." src="../../images/stage3/find/03_wildcard.png" loading="lazy"></p>
+<p><img alt="The star in *.tmp means any name. draft.tmp, backup.tmp and session.tmp match, but notes.tmp.txt does not because it ends in .txt. The three matching paths are listed on the right." src="../../images/stage3/find/03_wildcard.png" width="2000" height="900" loading="lazy"></p>
 <h2>Only files, or only folders</h2>
 <pre><code class="language-bash">$ find . -type f -name "*.log"    # f = files only
 $ find . -type d -name "photos"   # d = directories (folders) only
 </code></pre>
-<p><img alt="Left: -type d finds only the folder archive at ./logs/archive. Right: -type f finds only the files app.log and app-2023.log." src="../../images/stage3/find/04_type_f_d.png" loading="lazy"></p>
+<p><img alt="Left: -type d finds only the folder archive at ./logs/archive. Right: -type f finds only the files app.log and app-2023.log." src="../../images/stage3/find/04_type_f_d.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Size and age</h2>
 <pre><code class="language-bash">$ find . -size +1M          # bigger than 1 megabyte
 $ find . -mtime -1          # changed in the last 24 hours
@@ -83,7 +83,7 @@ $ find . -mtime -1          # changed in the last 24 hours
 $ find . -name "*.tmp" -delete   # then delete
 </code></pre>
 <p><strong>Warning:</strong> <code>-delete</code> has no undo, no trash can. Run the command <strong>without</strong> <code>-delete</code> first, read the list, and only then add <code>-delete</code>. It is the same on Mac and WSL.</p>
-<p><img alt="A thoughtful stick figure beside two steps. Step 1 lists the three .tmp files. Step 2 adds -delete and the files are gone with no undo and no trash." src="../../images/stage3/find/05_look_first.png" loading="lazy"></p>
+<p><img alt="A thoughtful stick figure beside two steps. Step 1 lists the three .tmp files. Step 2 adds -delete and the files are gone with no undo and no trash." src="../../images/stage3/find/05_look_first.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Reading the output</h2>
 <p>Every result is a path that starts from where you began searching. If you started with <code>.</code>, each line starts with <code>./</code>. Use <code>cat</code> on a path to read the file:</p>
 <pre><code class="language-bash">$ cat ./projects/api/notes.txt
@@ -126,6 +126,13 @@ $ find . -name "*.tmp" -delete   # then delete
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Find files with find</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -148,7 +155,7 @@ $ find . -name "*.tmp" -delete   # then delete
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="grep.html"><span>&larr; Previous</span> Search inside files: grep</a><a rel="next" href="pipes.html"><span>Next &rarr;</span> Pipes: chain commands with |</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

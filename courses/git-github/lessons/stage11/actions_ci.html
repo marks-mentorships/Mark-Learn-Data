@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 50 of 53</nav>
   <article>
 <h1>GitHub Actions: a check on every push</h1>
 <p>So far you ran every check by hand: <code>git status</code>, <code>git log</code>, a look at the file. <strong>GitHub Actions</strong> is GitHub’s robot. You write down what to check, and GitHub runs it for you on every push.</p>
 <p>A check that runs by itself on every change is called <strong>continuous integration</strong>, or <strong>CI</strong>. A broken change shows up in minutes, not weeks.</p>
-<p><img alt="Four boxes left to right: you run git push origin main, GitHub sees a push event, a fresh runner called ubuntu-latest runs ci.yml (highlighted), and a green tick means the run passed." src="../../images/stage11/actions_ci/01_push_to_run.png" loading="lazy"></p>
+<p><img alt="Four boxes left to right: you run git push origin main, GitHub sees a push event, a fresh runner called ubuntu-latest runs ci.yml (highlighted), and a green tick means the run passed." src="../../images/stage11/actions_ci/01_push_to_run.png" width="2000" height="900" loading="lazy"></p>
 <p>Some words you will see:</p>
 <ul>
 <li>A <strong>workflow</strong> is one YAML file that describes what to run.</li>
@@ -68,7 +68,7 @@ jobs:
           test -f README.md
           test -f CONTRIBUTING.md
 </code></pre>
-<p><img alt="The ci.yml file on the left with a note for each line on the right: name is shown in the Actions tab, on says when it runs and is highlighted, the job called check, runs-on is the machine, checkout copies the repo, and each command must exit 0." src="../../images/stage11/actions_ci/02_yaml_lines.png" loading="lazy"></p>
+<p><img alt="The ci.yml file on the left with a note for each line on the right: name is shown in the Actions tab, on says when it runs and is highlighted, the job called check, runs-on is the machine, checkout copies the repo, and each command must exit 0." src="../../images/stage11/actions_ci/02_yaml_lines.png" width="2000" height="1000" loading="lazy"></p>
 <ul>
 <li><code>name: CI</code> is the label you see in the Actions tab and in <code>gh run list</code>.</li>
 <li><code>on: [push, pull_request]</code> lists the events. A push to any branch starts a run, and so does opening or updating a pull request.</li>
@@ -86,7 +86,7 @@ jobs:
 <pre><code>STATUS  TITLE            WORKFLOW  BRANCH  EVENT  ID           ELAPSED  AGE
 *       Add CI workflow  CI        main    push   49912345678  3s       3s
 </code></pre>
-<p><img alt="A gh run list table with three rows: a star for still running, a cross for failed on the highlighted row Break the check, and a tick for passed on Add CI workflow. A legend explains the three symbols." src="../../images/stage11/actions_ci/03_run_list.png" loading="lazy"></p>
+<p><img alt="A gh run list table with three rows: a star for still running, a cross for failed on the highlighted row Break the check, and a tick for passed on Add CI workflow. A legend explains the three symbols." src="../../images/stage11/actions_ci/03_run_list.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li><code>*</code> means the run is still going. A tick means it passed. <code>X</code> means it failed.</li>
 <li>The newest run is the top row. Your IDs and times will differ.</li>
@@ -111,7 +111,7 @@ check   Check files 2026-12-17T09:12:03.4559290Z shell: /usr/bin/bash -e {0}
 check   Check files 2026-12-17T09:12:03.4560122Z ##[endgroup]
 check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with exit code 1.
 </code></pre>
-<p><img alt="A gh run view --log-failed output with five lines. Each line starts with the job check and the step Check files. The last line, ##[error] Process completed with exit code 1, is highlighted, and an arrow marks test -f LICENSE as the command that ran." src="../../images/stage11/actions_ci/04_failed_log.png" loading="lazy"></p>
+<p><img alt="A gh run view --log-failed output with five lines. Each line starts with the job check and the step Check files. The last line, ##[error] Process completed with exit code 1, is highlighted, and an arrow marks test -f LICENSE as the command that ran." src="../../images/stage11/actions_ci/04_failed_log.png" width="2000" height="1000" loading="lazy"></p>
 <p>Read it from the bottom.</p>
 <ol>
 <li>The last line, <code>##[error]</code>, says the step failed with exit code 1.</li>
@@ -130,6 +130,13 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>GitHub Actions CI</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -168,7 +175,7 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage10/git_guis.html"><span>&larr; Previous</span> VS Code and lazygit</a><a rel="next" href="releases.html"><span>Next &rarr;</span> Tags and releases on GitHub</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

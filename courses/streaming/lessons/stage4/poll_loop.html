@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 9 of 20</nav>
   <article>
 <h1>The poll loop</h1>
 <p>A <strong>consumer</strong> is a program that reads messages from a topic. Almost every consumer is one loop: ask for a message, handle what comes back, ask again.</p>
-<p><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.png" loading="lazy"></p>
+<p><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.png" width="2000" height="1150" loading="lazy"></p>
 <h2>The config</h2>
 <pre><code class="language-python">consumer = Consumer({
     "bootstrap.servers": BOOTSTRAP,
@@ -210,8 +210,17 @@ rm demo_poll.py
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Count events with a poll loop</li>
+      <li>Stop at the end</li>
+      <li>The message that breaks everything</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/partitioners.html"><span>&larr; Previous</span> How a key finds its partition</a><a rel="next" href="offsets_and_time.html"><span>Next &rarr;</span> Read from any place or time</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

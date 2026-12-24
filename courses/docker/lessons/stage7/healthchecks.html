@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 16 of 20</nav>
   <article>
 <h1>Healthchecks and start order</h1>
 <h2>Started is not ready</h2>
 <p>A container is “Up” as soon as its main process starts. That says nothing about the program inside. A new Postgres needs a few seconds to prepare its data folder. A loader that connects at once gets <code>Connection refused</code> and ends with an error.</p>
-<p><img alt="Timeline of a new Postgres container: first a temporary server on a socket file only, then a restart, then the real server on port 5432. A loader that starts at once fails. A loader that waits for healthy loads 240 bookings." src="../../images/stage7/healthchecks/01_started_not_ready.png" loading="lazy"></p>
+<p><img alt="Timeline of a new Postgres container: first a temporary server on a socket file only, then a restart, then the real server on port 5432. A loader that starts at once fails. A loader that waits for healthy loads 240 bookings." src="../../images/stage7/healthchecks/01_started_not_ready.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Healthcheck</h2>
 <p>A <strong>healthcheck</strong> is a command that Docker runs inside the container again and again. Exit code 0 means the check passed. The container has one of three states:</p>
 <ul>
@@ -159,6 +159,15 @@ dlearn-hello-web-1   nginx:1.30.9-alpine   "/docker-entrypoint.…"   web       
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Teach Docker when Postgres is ready</li>
+      <li>Make the loader wait</li>
+      <li>Database, loader and API</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -203,7 +212,7 @@ dlearn-hello-web-1   nginx:1.30.9-alpine   "/docker-entrypoint.…"   web       
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/env_files.html"><span>&larr; Previous</span> Variables and .env files</a><a rel="next" href="operate_a_stack.html"><span>Next &rarr;</span> Run a stack day to day</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

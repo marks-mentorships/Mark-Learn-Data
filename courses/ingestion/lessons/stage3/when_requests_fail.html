@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 7 of 19</nav>
   <article>
 <h1>When a request fails</h1>
 <p>An runs the pipeline every day. One day Tuan’s API is busy, and a request comes back without rows. The pipeline must decide: try again, or stop?</p>
@@ -144,7 +144,7 @@ Retry-After: 1
 <p>Press <strong>Ctrl + C</strong> in the API tab to stop it.</p>
 <h2>Backoff: wait longer each time</h2>
 <p><strong>Backoff</strong> means waiting before the next try, longer after each failure. <strong>Exponential backoff</strong> doubles the wait: 1, 2, 4, 8 seconds.</p>
-<p><img alt="A time line. A request gets 503, the client waits 1 second, the next request gets 503, the client waits 2 seconds, and the third request gets 200." src="../../images/stage3/when_requests_fail/01_growing_waits.png" loading="lazy"></p>
+<p><img alt="A time line. A request gets 503, the client waits 1 second, the next request gets 503, the client waits 2 seconds, and the third request gets 200." src="../../images/stage3/when_requests_fail/01_growing_waits.png" width="2000" height="900" loading="lazy"></p>
 <p>Doubling grows fast. The tenth wait would be 512 seconds. So set a <strong>cap</strong>, the longest wait you allow. With a cap of 30 the waits are 1, 2, 4, 8, 16, 30, 30.</p>
 <p>In Python, <code>**</code> is “to the power of”, and <code>min</code> keeps a number under a limit:</p>
 <pre><code class="language-bash">python -c "print([min(2 ** (n - 1), 30) for n in range(1, 8)])"
@@ -171,6 +171,14 @@ Retry-After: 1
 <p>The next two exercises cover this page: which status to retry (<code>should_retry</code>) and how long to wait (<code>wait_time</code>).</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Is it worth a second try?</li>
+      <li>How long to wait</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
@@ -225,7 +233,7 @@ Retry-After: 1
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/pagination.html"><span>&larr; Previous</span> Getting all the pages</a><a rel="next" href="polite_clients.html"><span>Next &rarr;</span> A client that keeps going</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

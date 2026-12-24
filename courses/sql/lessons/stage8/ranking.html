@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 17 of 20</nav>
   <article>
 <h1>ROW_NUMBER, RANK and top N per group</h1>
 <h2>Number the rows in each group</h2>
@@ -51,7 +51,7 @@
 <li><code>RANK</code> gives 1, 2, 2, 4. Tied rows share a number, then one number is skipped.</li>
 <li><code>DENSE_RANK</code> gives 1, 2, 2, 3. Tied rows share a number and nothing is skipped.</li>
 </ul>
-<p><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.png" loading="lazy"></p>
+<p><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.png" width="2000" height="900" loading="lazy"></p>
 <pre><code class="language-sql">SELECT title, price_per_night,
        ROW_NUMBER() OVER (ORDER BY price_per_night DESC, id) AS row_number,
        RANK() OVER (ORDER BY price_per_night DESC) AS rank,
@@ -152,6 +152,14 @@ LINE 3: WHERE ROW_NUMBER() OVER (ORDER BY id) = 1;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>The two most expensive listings per city</li>
+      <li>Each guest's latest booking</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -190,7 +198,7 @@ LINE 3: WHERE ROW_NUMBER() OVER (ORDER BY id) = 1;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="window_basics.html"><span>&larr; Previous</span> OVER and PARTITION BY</a><a rel="next" href="running_lag.html"><span>Next &rarr;</span> Running totals and LAG</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

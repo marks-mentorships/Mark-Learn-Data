@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 2 of 19</nav>
   <article>
 <h1>Meet the tables</h1>
 <h2>Grain</h2>
 <p>The <strong>grain</strong> of a table is what one row stands for. Ask “one row is one what?” before you count or add anything. If you get the grain wrong, the metric is wrong.</p>
 <h2>The three main tables</h2>
-<p><img alt="Three tables. In dim_listings one row is one homestay. In fct_bookings one row is one booking. In fct_visits one row is one channel on one day. listing_id joins bookings to listings. Channel and day join many bookings to one visits row: direct on 2025-01-01 has 141 visits and 12 bookings." src="../../images/stage0/meet_the_tables/01_three_tables.png" loading="lazy"></p>
+<p><img alt="Three tables. In dim_listings one row is one homestay. In fct_bookings one row is one booking. In fct_visits one row is one channel on one day. listing_id joins bookings to listings. Channel and day join many bookings to one visits row: direct on 2025-01-01 has 141 visits and 12 bookings." src="../../images/stage0/meet_the_tables/01_three_tables.png" width="2000" height="1050" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -158,6 +158,13 @@ with duckdb.connect("data/homestay.duckdb", read_only=True) as con:
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your first Streamlit page</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
@@ -212,7 +219,7 @@ with duckdb.connect("data/homestay.duckdb", read_only=True) as con:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome: from a table to a dashboard people trust</a><a rel="next" href="../stage1/metrics_drift.html"><span>Next &rarr;</span> Two dashboards, two revenues</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

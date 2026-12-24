@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 16 of 20</nav>
   <article>
 <h1>Which day does a run load?</h1>
 <p>A scheduled run starts at some time. It must load one day of bookings. These are not the same date.</p>
@@ -51,7 +51,7 @@
 </code></pre>
 <p><code>"0 1 * * *"</code> is <strong>cron</strong> text: minute 0, hour 1, every day. So the clock ticks at 01:00 UTC.</p>
 <p>The run that starts on 11 January at 01:00 covers 10 January 01:00 to 11 January 01:00. <strong><code>ds</code></strong> is the date where the interval starts, as text: <code>2020-01-10</code>.</p>
-<p><img alt="A time line with ticks at 01:00 on 10, 11 and 12 January. The interval from the 10th to the 11th is highlighted. The run starts at its end, and ds is the date at its start: 2020-01-10." src="../../images/stage7/which_day/01_data_interval.png" loading="lazy"></p>
+<p><img alt="A time line with ticks at 01:00 on 10, 11 and 12 January. The interval from the 10th to the 11th is highlighted. The run starts at its end, and ds is the date at its start: 2020-01-10." src="../../images/stage7/which_day/01_data_interval.png" width="2000" height="1000" loading="lazy"></p>
 <p>The interval only picks the date. Your pipeline does not load “01:00 to 01:00”. <code>ingest --day 2020-01-10</code> asks the API for the calendar day 10 January.</p>
 <h2>The trap: <code>"@daily"</code> and plain cron text</h2>
 <p>In Airflow 3, <code>schedule="@daily"</code> and <code>schedule="0 1 * * *"</code> make runs <strong>without</strong> an interval. Start and end are the same moment. <code>ds</code> is the day the run starts.</p>
@@ -108,8 +108,16 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>The daily DAG</li>
+      <li>Checkpoint 7: the DAG runs your pipeline</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="airflow_minimum.html"><span>&larr; Previous</span> The Airflow you need for this project</a><a rel="next" href="../stage8/dashboard_minimum.html"><span>Next &rarr;</span> The Streamlit you need for this project</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

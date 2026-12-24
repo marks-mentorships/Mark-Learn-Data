@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 11 of 36</nav>
   <article>
 <h1>Read files: <code>cat</code>, <code>less</code>, <code>head</code> and <code>tail</code></h1>
 <h2>Why read files in the terminal?</h2>
@@ -74,7 +74,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Four file drawings. cat prints the whole of a short file, less shows a long file one screen at a time, head shows the first lines, tail shows the last lines." src="../../images/stage2/read_files/01_pick_tool.png" loading="lazy"></p>
+<p><img alt="Four file drawings. cat prints the whole of a short file, less shows a long file one screen at a time, head shows the first lines, tail shows the last lines." src="../../images/stage2/read_files/01_pick_tool.png" width="2000" height="900" loading="lazy"></p>
 <h2><code>cat</code>: print everything</h2>
 <pre><code class="language-bash">$ cat poem.txt
 Roses are red,
@@ -85,7 +85,7 @@ Terminals are black,
      1  Roses are red,
      2  Terminals are black,
 </code></pre>
-<p><img alt="Left: poem.txt with its four lines. Right: the output of cat -n poem.txt, the same four lines with the numbers 1 to 4 in front." src="../../images/stage2/read_files/02_cat_n.png" loading="lazy"></p>
+<p><img alt="Left: poem.txt with its four lines. Right: the output of cat -n poem.txt, the same four lines with the numbers 1 to 4 in front." src="../../images/stage2/read_files/02_cat_n.png" width="2000" height="800" loading="lazy"></p>
 <p>For a very long file <code>cat</code> scrolls past in a blur and you only see the end. Use something else.</p>
 <h2><code>less</code>: scroll through a long file</h2>
 <pre><code class="language-bash">$ less server.log
@@ -121,7 +121,7 @@ Terminals are black,
 </tr>
 </tbody>
 </table>
-<p><img alt="Left: the screen of less server.log showing heartbeat lines and a colon prompt at the bottom. Right: the keys space for next page, b for back a page, /word to search, and q to quit." src="../../images/stage2/read_files/03_less_keys.png" loading="lazy"></p>
+<p><img alt="Left: the screen of less server.log showing heartbeat lines and a colon prompt at the bottom. Right: the keys space for next page, b for back a page, /word to search, and q to quit." src="../../images/stage2/read_files/03_less_keys.png" width="2000" height="900" loading="lazy"></p>
 <p>If the terminal seems stuck after you opened a file, press <strong>q</strong>.</p>
 <h2><code>head</code> and <code>tail</code>: the start and the end</h2>
 <pre><code class="language-bash">$ head server.log
@@ -131,9 +131,9 @@ Terminals are black,
 $ tail -n 1 server.log
 </code></pre>
 <p><code>tail -n 1</code> is “just the last line”. <code>head -n 1</code> is “just the first line”.</p>
-<p><img alt="A 120-line server.log. head -n 3 copies lines 1, 2 and 3 into an output box. tail -n 1 copies only line 120." src="../../images/stage2/read_files/04_head_tail.png" loading="lazy"></p>
+<p><img alt="A 120-line server.log. head -n 3 copies lines 1, 2 and 3 into an output box. tail -n 1 copies only line 120." src="../../images/stage2/read_files/04_head_tail.png" width="2000" height="1000" loading="lazy"></p>
 <p>For log files that are still being written, <code>tail -f server.log</code> follows the file and shows new lines as they appear. Press <strong>Ctrl + C</strong> to stop it.</p>
-<p><img alt="tail -f server.log shows the last heartbeat lines and a new line 121 appears by itself. Ctrl plus C stops it." src="../../images/stage2/read_files/05_tail_f.png" loading="lazy"></p>
+<p><img alt="tail -f server.log shows the last heartbeat lines and a new line 121 appears by itself. Ctrl plus C stops it." src="../../images/stage2/read_files/05_tail_f.png" width="2000" height="900" loading="lazy"></p>
 <h2>Mac vs WSL</h2>
 <p>All four commands work the same in zsh (Mac) and bash (WSL). Nothing to remember here. In both, press <strong>q</strong> to leave <code>less</code>.</p>
 <h2>Common mistakes</h2>
@@ -143,6 +143,13 @@ $ tail -n 1 server.log
 <li><strong>Binary files.</strong> <code>cat</code> on a picture or a program prints garbage. Only use these tools on text.</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Read files: cat, less, head, tail</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -157,7 +164,7 @@ $ tail -n 1 server.log
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cp_mv_rm.html"><span>&larr; Previous</span> Copy, move and delete: cp, mv and rm</a><a rel="next" href="redirection.html"><span>Next &rarr;</span> Redirection: &gt; and &gt;&gt;</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

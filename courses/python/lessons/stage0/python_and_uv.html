@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 2 of 21</nav>
   <article>
 <h1>Python, uv and the virtual environment</h1>
 <h2>Running a file</h2>
@@ -83,7 +83,7 @@ python --version
 </code></pre>
 <p><strong>Activating</strong> puts <code>.venv/bin</code> first on your <code>PATH</code>. <code>PATH</code> is the list of folders where the shell looks for a program. It searches from left to right and takes the first match.</p>
 <p>Activation does this for one tab only. It also adds <code>(python-learn)</code> to the prompt. <code>deactivate</code> undoes it.</p>
-<p><img alt="The shell searches PATH from left to right. First comes ~/learn_python/.venv/bin, which holds python. The environment has pandas 3.1.2, duckdb 2.0.1, requests 2.34.2 and pytest 9.2.0. Further right is /usr/bin with a system python3 with no pandas and no duckdb." src="../../images/stage0/python_and_uv/01_path_search.png" loading="lazy"></p>
+<p><img alt="The shell searches PATH from left to right. First comes ~/learn_python/.venv/bin, which holds python. The environment has pandas 3.1.2, duckdb 2.0.1, requests 2.34.2 and pytest 9.2.0. Further right is /usr/bin with a system python3 with no pandas and no duckdb." src="../../images/stage0/python_and_uv/01_path_search.png" width="2000" height="1100" loading="lazy"></p>
 <p>The same command before and after activation, on a Mac with no other <code>python</code> installed:</p>
 <pre><code class="language-bash">which python
 </code></pre>
@@ -163,6 +163,15 @@ SyntaxError: '(' was never closed
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Check your Python</li>
+      <li>Your first script</li>
+      <li>Read the error, fix the line</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>8 questions on this lesson. Pick an answer to see why.</p>
@@ -233,7 +242,7 @@ SyntaxError: '(' was never closed
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to Python for data</a><a rel="next" href="../stage1/names_and_numbers.html"><span>Next &rarr;</span> Variables and numbers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 14 of 23</nav>
   <article>
 <h1>Defense in depth</h1>
 <blockquote>
@@ -77,7 +77,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Claude's SQL passes four layers before it reaches LEARN_SNOWFLAKE.RAW: check_sql in your Python blocks a DELETE by its first word, the role LEARN_READER with secondary roles NONE stops any write, drop or grant, the LEARN_WH warehouse with LEARN_MONITOR and STATEMENT_TIMEOUT_IN_SECONDS = 30 stops long or expensive queries, and QUERY_TAG = 'learn-agent' stops nothing but lets you audit the queries later." src="../../images/stage4/defense_in_depth/layers.png" loading="lazy"></p>
+<p><img alt="Claude's SQL passes four layers before it reaches LEARN_SNOWFLAKE.RAW: check_sql in your Python blocks a DELETE by its first word, the role LEARN_READER with secondary roles NONE stops any write, drop or grant, the LEARN_WH warehouse with LEARN_MONITOR and STATEMENT_TIMEOUT_IN_SECONDS = 30 stops long or expensive queries, and QUERY_TAG = 'learn-agent' stops nothing but lets you audit the queries later." src="../../images/stage4/defense_in_depth/layers.png" width="2000" height="1300" loading="lazy"></p>
 <p>The order matters. The Snowflake layers come first because they do not depend on your code being right.</p>
 <h2>Layer 1: a role that cannot write</h2>
 <p>In Stage 2 of the Snowflake course you built <code>LEARN_READER</code>: <code>USAGE</code> on the <code>LEARN_SNOWFLAKE</code> database, the <code>RAW</code> schema and the <code>LEARN_WH</code> warehouse, and <code>SELECT</code> on future tables in <code>RAW</code>. It owns nothing and has no privilege to insert, update, delete, create or drop. If a <code>DELETE</code> ever reaches Snowflake under this role, Snowflake refuses it. That holds no matter how the statement is written, which is more than any check in Python can promise.</p>
@@ -178,14 +178,22 @@ ORDER BY start_time DESC;
 <li><strong>Returning what you asked for.</strong> <code>prepare</code> returns what Snowflake reports. Returning the strings you sent would hide a setting that did not take.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="check_sql removes comments and strings before it judges a query: SELECT id, 'drop table x' AS note FROM t -- DROP it is allowed because both DROPs were in a string and a comment, /* hi */ DELETE FROM t is blocked on its first word DELETE, and SHOW STAGES -&gt;&gt; REMOVE @s is blocked because -&gt;&gt; runs a second statement." src="../../images/stage4/sql_guard/stripped_sql.png" loading="lazy"></p>
+<p><img alt="check_sql removes comments and strings before it judges a query: SELECT id, 'drop table x' AS note FROM t -- DROP it is allowed because both DROPs were in a string and a comment, /* hi */ DELETE FROM t is blocked on its first word DELETE, and SHOW STAGES -&gt;&gt; REMOVE @s is blocked because -&gt;&gt; runs a second statement." src="../../images/stage4/sql_guard/stripped_sql.png" width="2000" height="1250" loading="lazy"></p>
 <ol>
 <li>Open <code>exercises/stage4/sql_guard.py</code>. <code>run_sql</code>, <code>ALLOWED_FIRST_WORDS</code> and <code>BLOCKED_WORDS</code> are ready-made. Write <code>check_sql</code>, then <code>guarded_run_sql</code>. Press <code>v</code>. The fixed check runs about 35 allowed and blocked queries; the live check sends a <code>DELETE</code> and expects an <code>error</code> key back.</li>
 <li>Open <code>exercises/stage4/session_guard.py</code> and write <code>prepare</code>. Press <code>v</code>. The live check expects role <code>LEARN_READER</code>, warehouse <code>LEARN_WH</code> and timeout <code>30</code>. It works over <code>[learn]</code> and over <code>[learn_svc]</code>. If <code>USE ROLE LEARN_READER</code> fails, run <code>uv run ai-agents-learn setup</code> once from the course folder (or finish Stage 2 of the Snowflake course), then press <code>v</code> again; running it twice is safe, because the settings last only for the check’s own session.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Allow only read-only SQL</li>
+      <li>A read-only session with limits</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/errors_recovery.html"><span>&larr; Previous</span> Errors and recovery</a><a rel="next" href="budgets_approval.html"><span>Next &rarr;</span> Budgets and approval</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

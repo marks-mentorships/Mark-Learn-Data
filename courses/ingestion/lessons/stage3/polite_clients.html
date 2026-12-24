@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 8 of 19</nav>
   <article>
 <h1>A client that keeps going</h1>
 <p>You can now decide whether to retry and how long to wait. This page puts both around a real request. First by hand, then with the library.</p>
 <h2>The loop</h2>
 <p>Every retrying client does the same four things: send, check the answer, wait, send again.</p>
-<p><img alt="A loop: send, check, wait, then send again. Two arrows leave the loop from check: a 200 returns the body, and the last try or a 400 raises the error." src="../../images/stage3/polite_clients/01_retry_loop.png" loading="lazy"></p>
+<p><img alt="A loop: send, check, wait, then send again. Two arrows leave the loop from check: a 200 returns the body, and the last try or a 400 raises the error." src="../../images/stage3/polite_clients/01_retry_loop.png" width="2000" height="1100" loading="lazy"></p>
 <p>In Python it is a <code>for</code> loop with a limit:</p>
 <pre><code class="language-python">for attempt in range(1, max_attempts + 1):
     # send the request
@@ -196,6 +196,14 @@ page 10 200
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>A request that survives</li>
+      <li>Let the library retry</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -218,7 +226,7 @@ page 10 200
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="when_requests_fail.html"><span>&larr; Previous</span> When a request fails</a><a rel="next" href="../stage4/full_or_incremental.html"><span>Next &rarr;</span> All of it, or only the changes</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

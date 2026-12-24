@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 1 of 20</nav>
   <article>
 <h1>What is dimensional modeling?</h1>
 <p>A homestay app saves each booking as one small row. That is good for the app. It is slow to work with and easy to get wrong when somebody asks a question about all bookings.</p>
@@ -54,7 +54,7 @@
 <li>A <strong>fact table</strong> says what happened, with numbers. For example, one row per booking.</li>
 <li>A <strong>dimension</strong> says who, what, where or when. For example, one row per guest.</li>
 </ul>
-<p><img alt="On the left, booking 44 is spread over the app tables bookings, users, listings, cities and countries. On the right, the same booking is one row of fct_bookings, joined to dim_guest, dim_listing_history and dim_date." src="../../images/stage0/what_is_modeling/01_app_to_star.png" loading="lazy"></p>
+<p><img alt="On the left, booking 44 is spread over the app tables bookings, users, listings, cities and countries. On the right, the same booking is one row of fct_bookings, joined to dim_guest, dim_listing_history and dim_date." src="../../images/stage0/what_is_modeling/01_app_to_star.png" width="2000" height="1100" loading="lazy"></p>
 <h2>What you will build</h2>
 <p>The picture on the right is a <strong>star schema</strong>: one fact table in the middle and its dimensions around it.</p>
 <ul>
@@ -142,6 +142,13 @@ WHERE id = 1;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Answer a question from the app tables</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -172,7 +179,7 @@ WHERE id = 1;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="meet_the_data.html"><span>Next &rarr;</span> The app tables and how checks work</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

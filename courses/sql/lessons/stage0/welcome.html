@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 1 of 20</nav>
   <article>
 <h1>Welcome to SQL</h1>
 <p>You will run queries yourself after the Stage 0 exercise <strong>Build the database</strong>. For now, read.</p>
 <h2>What a database is</h2>
 <p>An app writes every booking, user and payment to a <strong>database</strong>. A database keeps its data in <strong>tables</strong>. A table has named <strong>columns</strong> and any number of <strong>rows</strong>. Each column also has a <strong>type</strong>, such as whole number, text or date.</p>
-<p><img alt="The first three rows of the cities table. One row is one city, one column holds the name of every city, and one cell holds one value." src="../../images/stage0/welcome/01_table_row_column.png" loading="lazy"></p>
+<p><img alt="The first three rows of the cities table. One row is one city, one column holds the name of every city, and one cell holds one value." src="../../images/stage0/welcome/01_table_row_column.png" width="2000" height="1100" loading="lazy"></p>
 <h2>What SQL is</h2>
 <p><strong>SQL</strong> is the language you use to ask a database for rows. You describe the rows you want. The database works out how to get them.</p>
 <p>One SQL statement that returns rows is a <strong>query</strong>. This query asks for the name and region of every city:</p>
@@ -124,6 +124,13 @@
 <p><strong>A comma before <code>FROM</code>.</strong> DuckDB accepts <code>SELECT name, region, FROM cities;</code>. Postgres and some other databases reject it. Leave out the comma after the last column.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your first query</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -146,7 +153,7 @@
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="homestay_data.html"><span>Next &rarr;</span> The homestay data and your two tabs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 14 of 20</nav>
   <article>
 <h1>A real run on your own computer</h1>
 <p>To try a workflow on GitHub you commit, push and wait. When it fails, you do it again, and the history fills with <code>fix ci</code> commits.</p>
 <p><strong>act</strong> is a tool that runs your workflow on your own computer. Each job runs in a Docker <strong>container</strong>. There is no push and no waiting for GitHub.</p>
-<p><img alt="act on your laptop reads demo.yml and starts one container for each job, lint and test, while the cable to GitHub is unplugged." src="../../images/stage6/run_with_act/laptop_run.png" loading="lazy"></p>
+<p><img alt="act on your laptop reads demo.yml and starts one container for each job, lint and test, while the cable to GitHub is unplugged." src="../../images/stage6/run_with_act/laptop_run.png" width="2000" height="1150" loading="lazy"></p>
 <p>You need Docker and act for this lesson and the next 3 exercises. No Docker? Press <code>s</code> on each exercise to skip it.</p>
 <h2>Install act</h2>
 <p>The course is tested with act <strong>0.2.99</strong>.</p>
@@ -289,8 +289,17 @@ jobs:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Green in the linter, red in a run</li>
+      <li>Choose the event and pass a secret</li>
+      <li>Pass a value between jobs</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/cache_secrets_artifacts.html"><span>&larr; Previous</span> Caches, secrets and artifacts</a><a rel="next" href="../stage7/dbt_build_in_ci.html"><span>Next &rarr;</span> dbt build as a check</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

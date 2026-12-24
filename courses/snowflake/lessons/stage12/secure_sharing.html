@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 42 of 62</nav>
   <article>
 <h1>Secure data sharing</h1>
 <p>Secure Data Sharing lets one Snowflake account give another account read access to its data without copying it. Nothing is exported, loaded or sent: the second account queries the first account’s data in place. This lesson is about how that works and what it costs. You build no share in this stage, because a share needs a second account, so the SQL below is a read-only example. The graded exercise comes in the lesson after next, with Iceberg.</p>
@@ -70,7 +70,7 @@ ALTER SHARE ORDERS_SHARE ADD ACCOUNTS = &lt;organization_name&gt;.&lt;consumer_a
 GRANT IMPORTED PRIVILEGES ON DATABASE ORDERS_FROM_PROVIDER TO ROLE LEARN_ROLE;
 </code></pre>
 <p><code>IMPORTED PRIVILEGES</code> is how a consumer opens the shared database to its own roles. The view hides <code>USER_ID</code>, which the provider chose not to share. The course does not run this block, and <code>RAW</code> stays as it is.</p>
-<p><img alt="a provider puts a secure view of RAW_ORDERS into the share ORDERS_SHARE and the consumer account builds a read-only database from it, with no copy of the data; a plain view is refused by a default share, and this is a read-only example the course never runs." src="../../images/stage12/secure_sharing/share_flow.png" loading="lazy"></p>
+<p><img alt="a provider puts a secure view of RAW_ORDERS into the share ORDERS_SHARE and the consumer account builds a read-only database from it, with no copy of the data; a plain view is refused by a default share, and this is a read-only example the course never runs." src="../../images/stage12/secure_sharing/share_flow.png" width="2000" height="1300" loading="lazy"></p>
 <h2>Same region only</h2>
 <p>A direct share works only with accounts in the same region. To share across regions or clouds, the docs point to <strong>listings</strong>, the next lesson.</p>
 <h2>Reader accounts</h2>
@@ -99,7 +99,7 @@ GRANT IMPORTED PRIVILEGES ON DATABASE ORDERS_FROM_PROVIDER TO ROLE LEARN_ROLE;
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage11/choosing_a_dashboard.html"><span>&larr; Previous</span> Dashboard, Streamlit app or BI tool</a><a rel="next" href="marketplace.html"><span>Next &rarr;</span> Listings and the Snowflake Marketplace</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

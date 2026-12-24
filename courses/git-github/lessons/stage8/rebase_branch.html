@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 38 of 53</nav>
   <article>
 <h1>git rebase: a straight history</h1>
 <h2>Catching up with main</h2>
 <p>You branched <code>add-search</code> from <code>main</code>. While you worked, Diego added a contact page and a footer to <code>main</code>. Now your branch is behind. You want <code>main</code>’s new work under your commits before you open a PR.</p>
 <p>You already know one way: <code>git merge main</code> on your branch. It ties the two lines together with a merge commit. <strong><code>git rebase main</code></strong> is the other way. It moves your commits so they start from the tip of <code>main</code>.</p>
-<p><img alt="Top: git merge main, a fork with a Merge branch commit joining the two lines. Bottom: git rebase main, one straight line where Add search page and Add search styles sit after Add footer, with the old copies drawn dashed below." src="../../images/stage8/rebase_branch/01_merge_vs_rebase.png" loading="lazy"></p>
+<p><img alt="Top: git merge main, a fork with a Merge branch commit joining the two lines. Bottom: git rebase main, one straight line where Add search page and Add search styles sit after Add footer, with the old copies drawn dashed below." src="../../images/stage8/rebase_branch/01_merge_vs_rebase.png" width="2000" height="1150" loading="lazy"></p>
 <p>Merge keeps the real shape of what happened. Rebase tells the story as if you started your work after <code>main</code> moved. Neither is wrong. Rebase gives a history that reads in a straight line.</p>
 <h2>Run it</h2>
 <p>Stand on the branch that moves, and name the branch to rebase onto:</p>
@@ -70,7 +70,7 @@ git rebase main
 <p>One straight line. No merge commit.</p>
 <h2>What Git did</h2>
 <p>Git found where the two branches split, set your commits aside, moved <code>add-search</code> to the tip of <code>main</code>, and <strong>replayed</strong> your commits one by one on top.</p>
-<p><img alt="Before: main ends at Add footer, add-search has Add search page and Add search styles branching from Add about page. After: add-search has the same two commits with new hashes c56796d and dfe149f, placed after Add footer." src="../../images/stage8/rebase_branch/02_replay.png" loading="lazy"></p>
+<p><img alt="Before: main ends at Add footer, add-search has Add search page and Add search styles branching from Add about page. After: add-search has the same two commits with new hashes c56796d and dfe149f, placed after Add footer." src="../../images/stage8/rebase_branch/02_replay.png" width="2000" height="1150" loading="lazy"></p>
 <p>Look at the hashes. In this run, <code>Add search page</code> was <code>5d904fe</code> and is now <code>dfe149f</code>. <code>Add search styles</code> was <code>b9964cd</code> and is now <code>c56796d</code>. The message and the change are the same, but each commit has a <strong>new parent</strong>, and a hash covers the parent, so the hash changes. Your new hashes will differ from the ones shown here.</p>
 <p>The old commits still exist for a while, but no branch points to them. Rebase <strong>rewrites history</strong>. The next lesson says when that is safe.</p>
 <p><code>main</code> did not move. Rebase changes only the branch you stand on.</p>
@@ -90,7 +90,7 @@ main
 feat
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 1ae6388 (Edit f on feat)
 </code></pre>
-<p><img alt="Boxes in a row: rebase, stops with CONFLICT, 1 edit file, 2 git add, 3 git rebase --continue, with an arrow back to the stop for the next commit. A blue arrow from the stop leads to git rebase --abort, back to before the rebase." src="../../images/stage8/rebase_branch/03_conflict.png" loading="lazy"></p>
+<p><img alt="Boxes in a row: rebase, stops with CONFLICT, 1 edit file, 2 git add, 3 git rebase --continue, with an arrow back to the stop for the next commit. A blue arrow from the stop leads to git rebase --abort, back to before the rebase." src="../../images/stage8/rebase_branch/03_conflict.png" width="2000" height="1000" loading="lazy"></p>
 <p>Fix it the same way, then continue:</p>
 <pre><code class="language-bash">git add f
 git rebase --continue
@@ -107,7 +107,7 @@ git rebase --continue
 <pre><code class="language-bash">git pull --rebase
 </code></pre>
 <p>is <code>git fetch</code> plus a rebase. Your local commits are replayed on top of what you just fetched. No merge commit.</p>
-<p><img alt="Top: git pull with a local commit and a remote commit joined by a merge commit. Bottom: git pull --rebase with the same two commits in one line, the local commit moved to the end." src="../../images/stage8/rebase_branch/04_pull_rebase.png" loading="lazy"></p>
+<p><img alt="Top: git pull with a local commit and a remote commit joined by a merge commit. Bottom: git pull --rebase with the same two commits in one line, the local commit moved to the end." src="../../images/stage8/rebase_branch/04_pull_rebase.png" width="2000" height="1000" loading="lazy"></p>
 <p>You can make it the rule for one repo:</p>
 <pre><code class="language-bash">git config pull.rebase true
 </code></pre>
@@ -127,6 +127,13 @@ git rebase --continue
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git rebase</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -157,7 +164,7 @@ git rebase --continue
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="stash_work.html"><span>&larr; Previous</span> git stash: put work aside</a><a rel="next" href="squash_commits.html"><span>Next &rarr;</span> Squash commits with interactive rebase</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 12 of 53</nav>
   <article>
 <h1>git blame and git show</h1>
 <h2>Who wrote this line?</h2>
@@ -56,7 +56,7 @@ b242432d (Mei Chen      2026-01-12 10:00:00 +0000 10)         subtotal = round(s
 <li><code>-L 7,11</code> limits the output to lines 7 to 11. <code>-L 9,9</code> shows one line.</li>
 <li>The name “blame” is a joke. It is a tool for finding who to ask, not who to scold.</li>
 </ul>
-<p><img alt="Five lines of git blame output as columns: commit, author, date, line number and the line itself. The line discount = 0.5 is highlighted and its author, Diego Alvarez, is circled in blue." src="../../images/stage2/blame_show/01_blame_columns.png" loading="lazy"></p>
+<p><img alt="Five lines of git blame output as columns: commit, author, date, line number and the line itself. The line discount = 0.5 is highlighted and its author, Diego Alvarez, is circled in blue." src="../../images/stage2/blame_show/01_blame_columns.png" width="2000" height="900" loading="lazy"></p>
 <h2>A line has one author, a file has many</h2>
 <p>Look at the output again. The line <code>discount = 0.5</code> belongs to Diego. The line above it was changed by Priya and the line below it by Mei. If you ask for the latest commit on the file, you get the wrong person:</p>
 <pre><code class="language-bash">git log -n 1 --format="%an: %s" -- cart.py
@@ -64,7 +64,7 @@ b242432d (Mei Chen      2026-01-12 10:00:00 +0000 10)         subtotal = round(s
 <pre><code>Mei Chen: Round the discounted price
 </code></pre>
 <p>Mei’s commit touched the file last, and even a line next to the discount. She did not write <code>discount = 0.5</code>. Use <code>git blame</code> for line questions.</p>
-<p><img alt="Two boxes. On the left, git blame cart.py gives a name per line, with Diego circled on the discount line. On the right, git log -1 -- cart.py gives a single name for the whole file, Mei Chen, with the subject Round the discounted price." src="../../images/stage2/blame_show/02_blame_vs_log.png" loading="lazy"></p>
+<p><img alt="Two boxes. On the left, git blame cart.py gives a name per line, with Diego circled on the discount line. On the right, git log -1 -- cart.py gives a single name for the whole file, Mei Chen, with the subject Round the discounted price." src="../../images/stage2/blame_show/02_blame_vs_log.png" width="2000" height="900" loading="lazy"></p>
 <h2>Open the commit with git show</h2>
 <p>Blame gives you a hash. Copy it and use <strong><code>git show</code></strong> to open the whole commit: who, when, the message, and the lines it changed.</p>
 <pre><code class="language-bash">git show 32a402af
@@ -92,7 +92,7 @@ index 7d0b592..8e16627 100644
      return round(subtotal * (1 + TAX_RATE), 2)
 </code></pre>
 <p>Now you know who added the line, when, and the message they wrote. <code>git show</code> with no hash shows the newest commit.</p>
-<p><img alt="Two steps. First box: git blame -L 9,9 cart.py prints 32a402af, Diego Alvarez, the date, line 9 and discount = 0.5. A blue arrow labelled copy the hash points to the second box: git show 32a402af prints the commit with author, date, subject Add member discount and the added line discount = 0.5, highlighted." src="../../images/stage2/blame_show/03_blame_then_show.png" loading="lazy"></p>
+<p><img alt="Two steps. First box: git blame -L 9,9 cart.py prints 32a402af, Diego Alvarez, the date, line 9 and discount = 0.5. A blue arrow labelled copy the hash points to the second box: git show 32a402af prints the commit with author, date, subject Add member discount and the added line discount = 0.5, highlighted." src="../../images/stage2/blame_show/03_blame_then_show.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Follow one file through time</h2>
 <p>To see every commit that changed a file, with the changes inside:</p>
 <pre><code class="language-bash">git log -p -- cart.py
@@ -108,6 +108,13 @@ index 7d0b592..8e16627 100644
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git blame and git show</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -130,7 +137,7 @@ index 7d0b592..8e16627 100644
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="diff_changes.html"><span>&larr; Previous</span> git diff: see what changed</a><a rel="next" href="read_the_graph.html"><span>Next &rarr;</span> Reading the history graph</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

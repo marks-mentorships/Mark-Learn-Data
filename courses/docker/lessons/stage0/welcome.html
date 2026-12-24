@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 1 of 20</nav>
   <article>
 <h1>What Docker is for</h1>
 <h2>It works on my machine</h2>
 <p>An is the first analyst at a small homestay booking app. She writes <code>report.py</code> to count bookings. It fails on her laptop, which has Python 3.11. It runs on Tuan’s laptop, which has 3.13. Linh, the founder, has no Python at all.</p>
 <p>The script is fine. The computers are different. The same happens with a database: one laptop has Postgres installed, another does not, and a third has an older version.</p>
 <p><strong>Docker</strong> runs a program together with everything it needs: the right Python, the script and its packages. You hand over all of it at once, so it runs the same way on every computer that has Docker.</p>
-<p><img alt="Three laptops, shown twice. Without Docker, An has Python 3.11 and Linh has no Python, so report.py fails for both and runs only for Tuan, who has 3.13. With Docker, all three run the same container, which holds Python 3.13, report.py and its packages." src="../../images/stage0/welcome/01_same_box.png" loading="lazy"></p>
+<p><img alt="Three laptops, shown twice. Without Docker, An has Python 3.11 and Linh has no Python, so report.py fails for both and runs only for Tuan, who has 3.13. With Docker, all three run the same container, which holds Python 3.13, report.py and its packages." src="../../images/stage0/welcome/01_same_box.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Four words</h2>
 <ul>
 <li>An <strong>image</strong> is a package of files plus a start command. It holds the program and everything the program needs. An image does not run. It is the thing you download and keep.</li>
@@ -123,7 +123,7 @@
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="install_docker.html"><span>Next &rarr;</span> Install Docker and check it</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

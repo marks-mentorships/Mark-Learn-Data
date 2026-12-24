@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 17 of 20</nav>
   <article>
 <h1>Conformed dimensions</h1>
 <p>The app now records support tickets. To compare tickets with bookings safely, both must describe guests, listings and days in the same way.</p>
@@ -49,7 +49,7 @@
 <p>Imagine two teams that each keep their own city list. One writes <code>HCMC</code>. The other writes <code>Ho Chi Minh City</code>. To the database these are two different texts. The two numbers never meet in one report, and no error tells you.</p>
 <h2>The bus matrix</h2>
 <p>A <strong>bus matrix</strong> is a table with business processes as rows and dimensions as columns. A mark shows that a process can be described by that dimension. Draw it before you build.</p>
-<p><img alt="A bus matrix. Rows are bookings, tickets, payments and reviews. Columns are dim_date, dim_guest and dim_listing_history. Bookings and tickets are marked in all three columns and highlighted. Payments and reviews have a date, and reach guest and listing through their booking." src="../../images/stage8/conformed_dimensions/01_bus_matrix.png" loading="lazy"></p>
+<p><img alt="A bus matrix. Rows are bookings, tickets, payments and reviews. Columns are dim_date, dim_guest and dim_listing_history. Bookings and tickets are marked in all three columns and highlighted. Payments and reviews have a date, and reach guest and listing through their booking." src="../../images/stage8/conformed_dimensions/01_bus_matrix.png" width="2000" height="1100" loading="lazy"></p>
 <p><code>app.payments</code> and <code>app.reviews</code> hold a <code>booking_id</code>, not a guest or a listing. A fact built on them takes both from the booking.</p>
 <p>Read the matrix by column. Two processes can be compared by anything that both have a mark under. Bookings and tickets can be compared by date, by guest and by listing. The city is an attribute of the listing, so they can be compared by city too. <code>via booking</code> counts too, once the fact has taken the key from its booking.</p>
 <h2>Drill across</h2>
@@ -130,6 +130,14 @@ ORDER BY city_name;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>A second fact table</li>
+      <li>Two facts, one report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -168,7 +176,7 @@ ORDER BY city_name;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/accumulating_snapshots.html"><span>&larr; Previous</span> Accumulating snapshots</a><a rel="next" href="bridge_tables.html"><span>Next &rarr;</span> Bridge tables</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

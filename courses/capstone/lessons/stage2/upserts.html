@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 6 of 20</nav>
   <article>
 <h1>Rows that change: the upsert</h1>
 <h2>Bookings change</h2>
@@ -79,7 +79,7 @@
 <p><strong>Replace all</strong> deletes the table and loads it again. Then you need the whole history every day, and it grows every day.</p>
 <h2>Upsert: insert or update by key</h2>
 <p>An <strong>upsert</strong> inserts a row when its key is new, and updates the row when the key exists. The key here is <code>booking_id</code>.</p>
-<p><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.png" loading="lazy"></p>
+<p><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.png" width="2000" height="1200" loading="lazy"></p>
 <p>The picture starts from an empty table and loads only these two days. 4 January gives 17 rows. 5 January sends 23 bookings: 3 are already in the table and 20 are new to it.</p>
 <h2>on conflict, line by line</h2>
 <pre><code class="language-sql">insert into b values (?, ?, ?)
@@ -170,8 +170,17 @@ with duckdb.connect("tx.duckdb") as con:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Upsert the bookings</li>
+      <li>Ingest one day of bookings</li>
+      <li>Checkpoint 2: the first week is in</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="api_windows.html"><span>&larr; Previous</span> Pages, windows and retries</a><a rel="next" href="../stage3/dbt_minimum.html"><span>Next &rarr;</span> The dbt you need for this project</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

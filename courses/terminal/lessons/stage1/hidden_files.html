@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 6 of 36</nav>
   <article>
 <h1>Hidden files: <code>ls -la</code> and dotfiles</h1>
 <h2>Files that hide</h2>
@@ -47,7 +47,7 @@
 </code></pre>
 <p>These are called <strong>dotfiles</strong>. They are hidden because they are settings and housekeeping, not things you open every day. You will meet many of them later: your shell settings live in <code>.zshrc</code> (Mac) or <code>.bashrc</code> (WSL), and your SSH keys live in a hidden folder called <code>.ssh</code>.</p>
 <p>Hidden does not mean secret or protected. It only means “do not clutter the normal view”.</p>
-<p><img alt="Two lists of the same folder: plain ls shows README.txt, notes.txt and photos, while ls -a also shows the highlighted hidden entries .hidden_note and .secrets, plus dot and dot dot." src="../../images/stage1/hidden_files/01_ls_vs_ls_a.png" loading="lazy"></p>
+<p><img alt="Two lists of the same folder: plain ls shows README.txt, notes.txt and photos, while ls -a also shows the highlighted hidden entries .hidden_note and .secrets, plus dot and dot dot." src="../../images/stage1/hidden_files/01_ls_vs_ls_a.png" width="2000" height="900" loading="lazy"></p>
 <h2>Options: changing how a command works</h2>
 <p>Most commands take <strong>options</strong> (also called <strong>flags</strong>) that change what they do. Options start with a dash and come right after the command name:</p>
 <pre><code class="language-bash">$ ls -a
@@ -55,7 +55,7 @@
 <p>You can combine several one-letter options after a single dash:</p>
 <pre><code class="language-bash">$ ls -la
 </code></pre>
-<p><img alt="The command ls -la photos split into command, option and folder, with the option highlighted as glued to the dash. Two wrong versions are crossed out: ls - la with a space, and ls photos -la with the folder before the option." src="../../images/stage1/hidden_files/03_option_glue.png" loading="lazy"></p>
+<p><img alt="The command ls -la photos split into command, option and folder, with the option highlighted as glued to the dash. Two wrong versions are crossed out: ls - la with a space, and ls photos -la with the folder before the option." src="../../images/stage1/hidden_files/03_option_glue.png" width="2000" height="900" loading="lazy"></p>
 <h2>Useful <code>ls</code> options</h2>
 <table>
 <thead>
@@ -92,13 +92,13 @@ drwxr-xr-x  12 sam  staff   384 Mar  3 10:10 ..
 -rw-r--r--   1 sam  staff   118 Mar  3 10:11 notes.txt
 drwxr-xr-x   3 sam  staff    96 Mar  3 10:12 photos
 </code></pre>
-<p><img alt="Two ls -la lines split into columns: permissions, links, owner, group, size, date and name. A blue circle marks the leading d meaning folder on the photos line and a black circle marks the dash meaning file on the notes.txt line; the name column is highlighted." src="../../images/stage1/hidden_files/02_ls_la_row.png" loading="lazy"></p>
+<p><img alt="Two ls -la lines split into columns: permissions, links, owner, group, size, date and name. A blue circle marks the leading d meaning folder on the photos line and a black circle marks the dash meaning file on the notes.txt line; the name column is highlighted." src="../../images/stage1/hidden_files/02_ls_la_row.png" width="2000" height="800" loading="lazy"></p>
 <p>From left to right on each line: permissions, a count, the owner, the group, the size in bytes, the date, and the <strong>name</strong>. You can ignore most of it for now. Two things to learn:</p>
 <ul>
 <li>The first letter is <code>d</code> for a <strong>directory</strong> (folder) and <code>-</code> for a normal file.</li>
 <li>The first two rows, <code>.</code> and <code>..</code>, are not real files. They are the shortcuts from the last lesson: this folder, and its parent. They show up in every folder.</li>
 </ul>
-<p><img alt="Dot dot points to the parent folder playground and a single dot, in blue, points to the current folder hidden_files, with the caption in every folder." src="../../images/stage1/hidden_files/04_dot_dotdot.png" loading="lazy"></p>
+<p><img alt="Dot dot points to the parent folder playground and a single dot, in blue, points to the current folder hidden_files, with the caption in every folder." src="../../images/stage1/hidden_files/04_dot_dotdot.png" width="2000" height="1000" loading="lazy"></p>
 <p>Permissions (<code>rwx</code>) get their own lesson in stage 4.</p>
 <h2>Mac vs WSL: small differences</h2>
 <ul>
@@ -107,13 +107,13 @@ drwxr-xr-x   3 sam  staff    96 Mar  3 10:12 photos
 <li>In Finder, press <strong>Cmd + Shift + .</strong> (a period) to show or hide hidden files. On Windows, <code>explorer.exe .</code> in Ubuntu opens the folder, and Explorer usually shows dotfiles as normal files.</li>
 </ul>
 <p>To open the current folder in the file manager, use <code>open .</code> on a Mac or <code>explorer.exe .</code> on WSL.</p>
-<p><img alt="Mac and Windows columns: Mac has a .DS_Store file, shows hidden files in Finder with Cmd, Shift and period, and opens a folder with open dot; WSL has none of that, Explorer shows dotfiles, and explorer.exe dot opens the folder." src="../../images/stage1/hidden_files/06_mac_vs_wsl.png" loading="lazy"></p>
+<p><img alt="Mac and Windows columns: Mac has a .DS_Store file, shows hidden files in Finder with Cmd, Shift and period, and opens a folder with open dot; WSL has none of that, Explorer shows dotfiles, and explorer.exe dot opens the folder." src="../../images/stage1/hidden_files/06_mac_vs_wsl.png" width="2000" height="900" loading="lazy"></p>
 <h2>Look inside a hidden folder</h2>
 <p>Hidden folders work like any other folder. Use <code>cd</code> and <code>ls -la</code> again:</p>
 <pre><code class="language-bash">$ cd .secrets
 $ ls -la
 </code></pre>
-<p><img alt="Moving through hidden things: from hidden_files, cd .secrets enters the highlighted .secrets folder, and ls -la shows .password.txt. Below, typing cd .se and pressing Tab completes to cd .secrets/." src="../../images/stage1/hidden_files/05_hidden_folder.png" loading="lazy"></p>
+<p><img alt="Moving through hidden things: from hidden_files, cd .secrets enters the highlighted .secrets folder, and ls -la shows .password.txt. Below, typing cd .se and pressing Tab completes to cd .secrets/." src="../../images/stage1/hidden_files/05_hidden_folder.png" width="2000" height="900" loading="lazy"></p>
 <p>Tab completion also works with the dot: type <code>cd .se</code> and press <strong>Tab</strong>.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -123,6 +123,13 @@ $ ls -la
 <li><strong><code>cat</code> says no such file.</strong> For a dotfile you must type the dot: <code>cat .hidden_note</code>, not <code>cat hidden_note</code>.</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Hidden files</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -137,7 +144,7 @@ $ ls -la
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="paths.html"><span>&larr; Previous</span> Paths: absolute, relative and the shortcuts ~ . ..</a><a rel="next" href="shortcuts.html"><span>Next &rarr;</span> Command line shortcuts</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 1 of 62</nav>
   <article>
 <h1>What is Snowflake?</h1>
 <p>Snowflake is a cloud data warehouse sold as a service. You do not install it. You do not patch it or size disks. You open an account on AWS, Azure or GCP, write SQL, and pay for storage and compute separately.</p>
@@ -51,7 +51,7 @@
 <li><strong>Sharing.</strong> You can share live tables with another account without copying files.</li>
 <li><strong>One place for many jobs.</strong> SQL, Python, dashboards, dbt projects and AI functions all run inside the same account.</li>
 </ul>
-<p><img alt="Three warehouses read one copy of the tables in storage, and the suspended one uses 0 credits." src="../../images/stage0/what_is_snowflake/storage_compute.png" loading="lazy"></p>
+<p><img alt="Three warehouses read one copy of the tables in storage, and the suspended one uses 0 credits." src="../../images/stage0/what_is_snowflake/storage_compute.png" width="2000" height="1100" loading="lazy"></p>
 <h2>A minimal example</h2>
 <p>Every trial account comes with a sample database called <code>SNOWFLAKE_SAMPLE_DATA</code>. This query counts customers by market segment:</p>
 <pre><code class="language-sql">USE WAREHOUSE COMPUTE_WH;
@@ -81,7 +81,7 @@ ORDER BY 2 DESC;
 </ol>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="architecture.html"><span>Next &rarr;</span> Snowflake architecture</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

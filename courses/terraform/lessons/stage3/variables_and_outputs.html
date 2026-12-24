@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 8 of 19</nav>
   <article>
 <h1>Inputs, locals and outputs</h1>
 <p>Linh wants the same bookings report for Hanoi, Hue and Da Nang. So far every value in your code is typed in. This page gives a configuration inputs, checked values, shared values and results.</p>
@@ -69,7 +69,7 @@ Use a -var or -var-file command line argument to provide a value for this
 variable.
 </code></pre>
 <h2>Ways to set a value</h2>
-<p><img alt="Four places can set the variable city, from weakest to strongest: the default, the environment variable TF_VAR_city, the file terraform.tfvars, and -var on the command line, which wins. An output hands the file name back to terraform output." src="../../images/stage3/variables_and_outputs/01_values_in_values_out.png" loading="lazy"></p>
+<p><img alt="Four places can set the variable city, from weakest to strongest: the default, the environment variable TF_VAR_city, the file terraform.tfvars, and -var on the command line, which wins. An output hands the file name back to terraform output." src="../../images/stage3/variables_and_outputs/01_values_in_values_out.png" width="2000" height="1100" loading="lazy"></p>
 <p>From weakest to strongest:</p>
 <ol>
 <li><code>default</code> in the variable block.</li>
@@ -209,8 +209,17 @@ Plan: 1 to add, 0 to change, 1 to destroy.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Replace typed-in values with variables</li>
+      <li>Refuse a bad value</li>
+      <li>One name, used everywhere</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/refactoring.html"><span>&larr; Previous</span> Change the code, keep the resource</a><a rel="next" href="for_each.html"><span>Next &rarr;</span> for_each: one block, many resources</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

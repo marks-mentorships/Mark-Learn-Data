@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 14 of 19</nav>
   <article>
 <h1>Lay out the page</h1>
 <p>Hoa opens the dashboard between two meetings. She has ten seconds. She needs the main numbers first, and each number needs something to compare it with.</p>
@@ -50,7 +50,7 @@
 <li><strong>Breakdown</strong>: which city or channel makes up the number.</li>
 <li><strong>Detail</strong>: the rows behind it, for the reader who wants to check.</li>
 </ol>
-<p><img alt="A page in four bands, read from top to bottom. A KPI row for January 2026 shows paid revenue of 1,333,160 dollars, 2,947 paid bookings and an average booking value of 452 dollars. Below it are a monthly revenue trend, revenue bars by city, and a table of booking rows." src="../../images/stage6/page_order/01_four_bands.png" loading="lazy"></p>
+<p><img alt="A page in four bands, read from top to bottom. A KPI row for January 2026 shows paid revenue of 1,333,160 dollars, 2,947 paid bookings and an average booking value of 452 dollars. Below it are a monthly revenue trend, revenue bars by city, and a table of booking rows." src="../../images/stage6/page_order/01_four_bands.png" width="2000" height="1200" loading="lazy"></p>
 <h2>A KPI row in Streamlit</h2>
 <p>Here are two numbers for January 2026, side by side. Save this as <code>kpi_example.py</code> in the course folder:</p>
 <pre><code class="language-python">import os
@@ -218,6 +218,15 @@ $22,970
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build a KPI row</li>
+      <li>Better or worse than last month?</li>
+      <li>A page that agrees with itself</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>8 questions on this lesson. Pick an answer to see why.</p>
@@ -288,7 +297,7 @@ $22,970
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/caching.html"><span>&larr; Previous</span> Cache the queries</a><a rel="next" href="../stage7/how_dashboards_break.html"><span>Next &rarr;</span> How dashboards break</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

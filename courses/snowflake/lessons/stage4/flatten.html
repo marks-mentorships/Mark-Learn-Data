@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 16 of 62</nav>
   <article>
 <h1>FLATTEN</h1>
 <p>A <code>placed</code> event holds its items as an array. Order 3 bought two items:</p>
@@ -126,7 +126,7 @@
        LATERAL FLATTEN(input =&gt; e.v:items) f;
 </code></pre>
 <p><code>f.value</code> is one item object, so <code>f.value:sku</code> reads its <code>sku</code>. The 40 <code>placed</code> events hold 82 items, so the result has 82 rows.</p>
-<p><img alt="LATERAL FLATTEN turns order 3's items array into two rows, SKU-105 with quantity 1 at 46.83 and SKU-368 with quantity 3 at 73.24, and the 40 placed events give 82 item rows." src="../../images/stage4/flatten/one_row_per_item.png" loading="lazy"></p>
+<p><img alt="LATERAL FLATTEN turns order 3's items array into two rows, SKU-105 with quantity 1 at 46.83 and SKU-368 with quantity 3 at 73.24, and the 40 placed events give 82 item rows." src="../../images/stage4/flatten/one_row_per_item.png" width="2000" height="1150" loading="lazy"></p>
 <h2>OUTER =&gt; TRUE</h2>
 <p>The 77 <code>shipped</code>, <code>completed</code> and <code>returned</code> events have an empty <code>items</code> list. By default <code>FLATTEN</code> returns nothing for them, so they drop out of the result, the way an inner join drops rows with no match.</p>
 <p><code>OUTER =&gt; TRUE</code> keeps them. Each one gets a single row with <code>NULL</code> in <code>KEY</code>, <code>INDEX</code> and <code>VALUE</code>, like a left join:</p>
@@ -153,8 +153,15 @@
 <li>Add <code>outer =&gt; TRUE</code> and run the query again: 159 rows. Take it out before you press <code>v</code> again.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Flatten the order items</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="variant_json.html"><span>&larr; Previous</span> VARIANT and JSON</a><a rel="next" href="qualify.html"><span>Next &rarr;</span> QUALIFY</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

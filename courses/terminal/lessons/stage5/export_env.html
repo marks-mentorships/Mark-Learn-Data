@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 21 of 36</nav>
   <article>
 <h1>Environment variables: <code>export</code></h1>
 <h2>What is a variable?</h2>
@@ -47,7 +47,7 @@
 $ echo $GREETING
 hello
 </code></pre>
-<p><img alt="A box named GREETING holds hello. Setting it uses no dollar sign, and reading it with echo $GREETING prints hello." src="../../images/stage5/export_env/01_variable_box.png" loading="lazy"></p>
+<p><img alt="A box named GREETING holds hello. Setting it uses no dollar sign, and reading it with echo $GREETING prints hello." src="../../images/stage5/export_env/01_variable_box.png" width="2000" height="900" loading="lazy"></p>
 <h2>What is an environment variable?</h2>
 <p>A plain variable lives only inside your shell. Programs that your shell starts cannot see it.</p>
 <p>An <strong>environment variable</strong> is one you have <strong>exported</strong>. The word <code>export</code> shares it with every program started from that shell. This is how tools find out your settings: your editor, your home folder, your API keys, your <code>PATH</code> (previous lesson).</p>
@@ -62,14 +62,14 @@ $ sh -c 'echo "child sees: $GREETING"'
 child sees: hello
 </code></pre>
 <p>Before <code>export</code> the child sees nothing. After it, the child sees the value. You can also do both at once: <code>export GREETING=hello</code>.</p>
-<p><img alt="Before export a child program cannot see the shell variable GREETING, and after export it sees hello." src="../../images/stage5/export_env/02_child_cant_see.png" loading="lazy"></p>
+<p><img alt="Before export a child program cannot see the shell variable GREETING, and after export it sees hello." src="../../images/stage5/export_env/02_child_cant_see.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Variables you already have</h2>
 <pre><code class="language-bash">$ echo $HOME       # your home folder
 $ echo $USER       # your username
 $ echo $SHELL      # your shell
 $ env              # print every environment variable
 </code></pre>
-<p><img alt="A table of HOME, USER and SHELL values on Mac and on WSL, plus env which prints every variable." src="../../images/stage5/export_env/03_env_have.png" loading="lazy"></p>
+<p><img alt="A table of HOME, USER and SHELL values on Mac and on WSL, plus env which prints every variable." src="../../images/stage5/export_env/03_env_have.png" width="2000" height="900" loading="lazy"></p>
 <p>Names are CAPITAL letters with underscores by convention.</p>
 <h2>Keep it: write it in your rc file</h2>
 <p>Like aliases, an exported variable is forgotten when the window closes. To keep it, put the line in your rc file.</p>
@@ -110,7 +110,7 @@ $ source ~/.bashrc     # WSL
 $ echo $LEARN_TERMINAL_NAME
 Sam
 </code></pre>
-<p><img alt="An export line appended to the rc file is loaded by source, and echo $LEARN_TERMINAL_NAME then prints Sam in every new window." src="../../images/stage5/export_env/05_keep_it.png" loading="lazy"></p>
+<p><img alt="An export line appended to the rc file is loaded by source, and echo $LEARN_TERMINAL_NAME then prints Sam in every new window." src="../../images/stage5/export_env/05_keep_it.png" width="2000" height="900" loading="lazy"></p>
 <h2>Quotes matter</h2>
 <table>
 <thead>
@@ -134,7 +134,7 @@ Sam
 </tr>
 </tbody>
 </table>
-<p><img alt="Three export commands: an unquoted value with a space is wrong, a quoted value is right, and spaces around the equals sign are wrong." src="../../images/stage5/export_env/04_quotes.png" loading="lazy"></p>
+<p><img alt="Three export commands: an unquoted value with a space is wrong, a quoted value is right, and spaces around the equals sign are wrong." src="../../images/stage5/export_env/04_quotes.png" width="2000" height="900" loading="lazy"></p>
 <h2>Secrets</h2>
 <p>Real tools read secrets such as API keys from environment variables. Never put a real password in a file that you share or upload to GitHub. Your rc file stays on your computer, but do not paste it in public.</p>
 <h2>Common mistakes</h2>
@@ -147,6 +147,13 @@ Sam
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Environment variables</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -161,7 +168,7 @@ Sam
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="alias.html"><span>&larr; Previous</span> Aliases: your own shortcuts</a><a rel="next" href="path_add.html"><span>Next &rarr;</span> Add a folder to your PATH for good</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

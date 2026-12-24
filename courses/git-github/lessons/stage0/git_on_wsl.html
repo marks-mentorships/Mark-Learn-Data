@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 3 of 53</nav>
   <article>
 <h1>Git on Windows (WSL)</h1>
 <h2>Use the git inside Ubuntu</h2>
 <p>You may have <strong>Git for Windows</strong> installed (<code>git.exe</code>). Do not use it for this course. Every command here runs in Ubuntu, so use the git that lives in Ubuntu.</p>
-<p><img alt="Two boxes. Windows holds Git for Windows, git.exe under /mnt/c/Program Files/Git, marked not this one. Ubuntu holds git installed with apt, which git printing /usr/bin/git, marked use this one." src="../../images/stage0/git_on_wsl/01_two_gits.png" loading="lazy"></p>
+<p><img alt="Two boxes. Windows holds Git for Windows, git.exe under /mnt/c/Program Files/Git, marked not this one. Ubuntu holds git installed with apt, which git printing /usr/bin/git, marked use this one." src="../../images/stage0/git_on_wsl/01_two_gits.png" width="2000" height="900" loading="lazy"></p>
 <p>In your Ubuntu tab, check:</p>
 <pre><code class="language-bash">git --version
 which git
@@ -62,7 +62,7 @@ which git
 </ul>
 <h2>Is your Git new enough?</h2>
 <p>This course needs Git <strong>2.34 or newer</strong>. Ubuntu 20.04 ships Git 2.25, which is too old. Check your Ubuntu version with <code>lsb_release -d</code>.</p>
-<p><img alt="Horizontal bars for the git version apt gives you: Ubuntu 20.04 has git 2.25.1, marked too old; Ubuntu 22.04 has 2.34.1 and Ubuntu 24.04 has 2.43.0, both at or past the blue 2.34 minimum line. Below: sudo add-apt-repository ppa:git-core/ppa." src="../../images/stage0/git_on_wsl/03_git_versions.png" loading="lazy"></p>
+<p><img alt="Horizontal bars for the git version apt gives you: Ubuntu 20.04 has git 2.25.1, marked too old; Ubuntu 22.04 has 2.34.1 and Ubuntu 24.04 has 2.43.0, both at or past the blue 2.34 minimum line. Below: sudo add-apt-repository ppa:git-core/ppa." src="../../images/stage0/git_on_wsl/03_git_versions.png" width="2000" height="900" loading="lazy"></p>
 <p>If your version is older than 2.34, add the Git maintainers’ package source (a <strong>PPA</strong>), then install again:</p>
 <pre><code class="language-bash">sudo add-apt-repository ppa:git-core/ppa
 sudo apt update &amp;&amp; sudo apt install -y git
@@ -71,7 +71,7 @@ git --version
 <p>Press <strong>Enter</strong> if it asks you to confirm. The new version should print.</p>
 <h2>Keep repos in your home folder</h2>
 <p>Ubuntu sees your Windows disk at <code>/mnt/c</code>. Do not keep Git repos there.</p>
-<p><img alt="Two boxes. ~/projects/app on the Linux disk is fast with no file-mode noise. /mnt/c/Users/sam/app on the Windows disk is slow, and every file looks changed, marked avoid this for repos." src="../../images/stage0/git_on_wsl/02_where_repos.png" loading="lazy"></p>
+<p><img alt="Two boxes. ~/projects/app on the Linux disk is fast with no file-mode noise. /mnt/c/Users/sam/app on the Windows disk is slow, and every file looks changed, marked avoid this for repos." src="../../images/stage0/git_on_wsl/02_where_repos.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li>Git is much slower there, because each file access crosses from Linux to Windows.</li>
 <li>Windows does not store Linux file permissions, so Git can report files as changed when they are not.</li>
@@ -83,7 +83,7 @@ git --version
 <pre><code class="language-bash">git config --global core.autocrlf input
 </code></pre>
 <p><code>input</code> means: when you commit, change CRLF to LF. Never change files on checkout. That is the right setting for Git in Ubuntu.</p>
-<p><img alt="A notes.txt box with hello\r\n from a Windows editor, an arrow labelled git commit to a box where git stores hello\n with only LF, and the command git config --global core.autocrlf input below." src="../../images/stage0/git_on_wsl/04_line_endings.png" loading="lazy"></p>
+<p><img alt="A notes.txt box with hello\r\n from a Windows editor, an arrow labelled git commit to a box where git stores hello\n with only LF, and the command git config --global core.autocrlf input below." src="../../images/stage0/git_on_wsl/04_line_endings.png" width="2000" height="900" loading="lazy"></p>
 <h2>Open things from Ubuntu</h2>
 <ul>
 <li><strong>A GitHub page:</strong> <code>gh browse</code> opens the repo you are in. If no browser opens, print the address with <code>gh browse -n</code> and open it with <code>explorer.exe "&lt;address&gt;"</code>.</li>
@@ -100,7 +100,7 @@ git --version
 <p>Press <code>n</code> to move on.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_on_mac.html"><span>&larr; Previous</span> Git on your Mac</a><a rel="next" href="ready_check.html"><span>Next &rarr;</span> Ready check</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

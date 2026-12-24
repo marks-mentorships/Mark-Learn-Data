@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 14 of 53</nav>
   <article>
 <h1>git restore: throw away edits, unstage files</h1>
 <h2>Two kinds of “oops”</h2>
@@ -57,7 +57,7 @@ Changes not staged for commit:
     modified:   plan.txt
 </code></pre>
 <p>Git prints the right command in the hint line under each heading. Read those hints.</p>
-<p><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.png" loading="lazy"></p>
+<p><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.png" width="2000" height="950" loading="lazy"></p>
 <h2>Throw away edits: <code>git restore &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore plan.txt
 </code></pre>
@@ -66,7 +66,7 @@ Changes not staged for commit:
 <li><code>plan.txt</code> is the file to fix.</li>
 </ul>
 <p>Your bad edits are replaced by the saved version.</p>
-<p><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.png" loading="lazy"></p>
+<p><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.png" width="2000" height="950" loading="lazy"></p>
 <p><strong>This cannot be undone.</strong> You never committed those edits, so Git has no copy of them. Use <code>git diff plan.txt</code> first if you are not sure.</p>
 <h2>Unstage a file: <code>git restore --staged &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore --staged todo.txt
@@ -80,7 +80,7 @@ Changes not staged for commit:
  M todo.txt        after: modified, not staged
 </code></pre>
 <p>The first column is the staging area. The second column is the working tree. A letter in the first column means “staged”.</p>
-<p><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.png" loading="lazy"></p>
+<p><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.png" width="2000" height="820" loading="lazy"></p>
 <h2>Older guides</h2>
 <p>You will see two older commands in blog posts and answers online:</p>
 <table>
@@ -102,7 +102,7 @@ Changes not staged for commit:
 </tbody>
 </table>
 <p>They still work. <code>restore</code> is newer and does only one job, so it is harder to misuse.</p>
-<p><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.png" loading="lazy"></p>
+<p><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.png" width="2000" height="800" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git restore &lt;file&gt;</code> to “undo my last commit”.</strong> It only touches uncommitted edits. Stage 3 has other tools for commits.</li>
@@ -112,6 +112,13 @@ Changes not staged for commit:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git restore</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -142,7 +149,7 @@ Changes not staged for commit:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/read_the_graph.html"><span>&larr; Previous</span> Reading the history graph</a><a rel="next" href="amend_commit.html"><span>Next &rarr;</span> git commit –amend: fix the last commit</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

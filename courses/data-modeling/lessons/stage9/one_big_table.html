@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 19 of 20</nav>
   <article>
 <h1>When one big table is fine</h1>
 <p>A star keeps facts and dimensions apart. The reader joins them in every query. Some readers cannot or will not write joins.</p>
 <h2>What it is</h2>
 <p><strong>One big table</strong> is a fact table with its dimension columns already joined. It is often called <strong>OBT</strong>. The reader writes no joins.</p>
 <p><code>obt_bookings</code> has one row per booking.</p>
-<p><img alt="On the left, the star: fct_bookings joined to dim_guest, dim_listing_history and dim_date. An arrow leads to the wide table obt_bookings, showing booking 44. Below it, two listings with no bookings are not in the table." src="../../images/stage9/one_big_table/01_star_to_wide.png" loading="lazy"></p>
+<p><img alt="On the left, the star: fct_bookings joined to dim_guest, dim_listing_history and dim_date. An arrow leads to the wide table obt_bookings, showing booking 44. Below it, two listings with no bookings are not in the table." src="../../images/stage9/one_big_table/01_star_to_wide.png" width="2000" height="1100" loading="lazy"></p>
 <h2>A worked example</h2>
 <p>This is booking 44 as one row of <code>obt_bookings</code>. The last column shows where each value comes from.</p>
 <table>
@@ -174,6 +174,14 @@ WHERE g.guest_id = 5;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build one big table</li>
+      <li>What the big table cannot see</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -212,7 +220,7 @@ WHERE g.guest_id = 5;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/bridge_tables.html"><span>&larr; Previous</span> Bridge tables</a><a rel="next" href="design_process.html"><span>Next &rarr;</span> Design a model in four steps</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

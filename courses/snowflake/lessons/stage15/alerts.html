@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 52 of 62</nav>
   <article>
 <h1>Alerts</h1>
 <p>A <strong>task</strong> runs a statement on a schedule. An <strong>alert</strong> runs a check on a schedule, and runs an action only when the check finds something. You use one to be told, or to react, when the data crosses a line: no new orders for a day, an error count above a limit, a table that grew too fast. An alert is an object in a schema, like a table or a task.</p>
@@ -75,7 +75,7 @@
 <p><code>HAVING COUNT(*) &gt; 50</code> with no <code>GROUP BY</code> returns one row when the table has more than 50 rows and none when it has fewer. That is the usual way to turn a number into “a row or no row”. <code>RAW_ORDERS</code> has 99 rows, so this alert fires every time.</p>
 <p>The action is often an <code>INSERT</code> into a log table, as here, or a <code>CALL</code> to a procedure that sends an email through a notification integration. The course writes to a table, because an email needs an integration the trial does not have set up.</p>
 <p><code>CREATE ALERT</code> does not check the names inside the condition or the action. A typo in a table name is an error at run time, and you find it in the alert history. The course relies on <code>IF NOT EXISTS</code>: the docs allow it on <code>CREATE ALERT</code>, but not together with <code>OR REPLACE</code>.</p>
-<p><img alt="ORDERS_ALERT checks RAW_ORDERS every 60 minutes on LEARN_WH and inserts a row into ALERT_LOG only when the condition returns a row, and EXECUTE ALERT runs it once while it stays suspended." src="../../images/stage15/alerts/alert_parts.png" loading="lazy"></p>
+<p><img alt="ORDERS_ALERT checks RAW_ORDERS every 60 minutes on LEARN_WH and inserts a row into ALERT_LOG only when the condition returns a row, and EXECUTE ALERT runs it once while it stays suspended." src="../../images/stage15/alerts/alert_parts.png" width="2000" height="1300" loading="lazy"></p>
 <h2>Warehouse or serverless</h2>
 <p>An alert needs compute for its condition. You choose one of two ways:</p>
 <ul>
@@ -128,8 +128,15 @@ GRANT EXECUTE MANAGED ALERT ON ACCOUNT TO ROLE &lt;role&gt;;
 <li>SHOW ALERTS: https://docs.snowflake.com/en/sql-reference/sql/show-alerts</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Create an alert and run it once</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage14/dcm_projects.html"><span>&larr; Previous</span> DCM Projects</a><a rel="next" href="event_tables_and_logging.html"><span>Next &rarr;</span> Event tables, logging and tracing</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

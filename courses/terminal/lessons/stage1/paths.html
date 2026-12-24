@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 5 of 36</nav>
   <article>
 <h1>Paths: absolute, relative and the shortcuts <code>~</code> <code>.</code> <code>..</code></h1>
 <h2>What is a path?</h2>
@@ -52,7 +52,7 @@
 <pre><code>/home/sam/projects/notes.txt
 </code></pre>
 <p><strong>An absolute path always starts with <code>/</code></strong> (or with <code>~</code>, see below). Run <code>pwd</code> to see the absolute path of where you are.</p>
-<p><img alt="A vertical chain of boxes from the root slash through Users, sam and projects to notes.txt, with a blue arrow labeled start at the top, next to the full address /Users/sam/projects/notes.txt which works from any folder." src="../../images/stage1/paths/01_absolute_address.png" loading="lazy"></p>
+<p><img alt="A vertical chain of boxes from the root slash through Users, sam and projects to notes.txt, with a blue arrow labeled start at the top, next to the full address /Users/sam/projects/notes.txt which works from any folder." src="../../images/stage1/paths/01_absolute_address.png" width="2000" height="950" loading="lazy"></p>
 <h2>Relative paths: directions from here</h2>
 <p>A <strong>relative path</strong> starts from the folder you are in right now. It is like saying “two doors down on the left”. It does <strong>not</strong> start with <code>/</code>.</p>
 <p>Say you are in <code>/Users/sam/projects</code>:</p>
@@ -60,7 +60,7 @@
 $ cat docs/guide.txt
 </code></pre>
 <p>Both are relative: the terminal starts looking in the current folder. The answer depends on where you are, so the same relative path can mean different files in different places.</p>
-<p><img alt="Two panels. Standing in projects, cat notes.txt finds the file next to it. Standing in sam, the same words cat notes.txt are crossed out with no such file, joined by a blue arrow labeled same words." src="../../images/stage1/paths/02_relative_from_here.png" loading="lazy"></p>
+<p><img alt="Two panels. Standing in projects, cat notes.txt finds the file next to it. Standing in sam, the same words cat notes.txt are crossed out with no such file, joined by a blue arrow labeled same words." src="../../images/stage1/paths/02_relative_from_here.png" width="2000" height="1000" loading="lazy"></p>
 <h2>The four shortcut names</h2>
 <table>
 <thead>
@@ -93,13 +93,13 @@ $ cat docs/guide.txt
 </tr>
 </tbody>
 </table>
-<p><img alt="A row of folders slash, Users, sam, projects and docs with docs highlighted as where you are. Arrows from below name the shortcuts: slash is root, tilde is home (sam), two dots is the parent (projects, in blue), and one dot is here (docs)." src="../../images/stage1/paths/03_four_shortcuts.png" loading="lazy"></p>
+<p><img alt="A row of folders slash, Users, sam, projects and docs with docs highlighted as where you are. Arrows from below name the shortcuts: slash is root, tilde is home (sam), two dots is the parent (projects, in blue), and one dot is here (docs)." src="../../images/stage1/paths/03_four_shortcuts.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>~</code> is a bit special: the shell swaps it for your home folder before the command runs. So <code>~/projects</code> is an absolute path:</p>
 <ul>
 <li>on Mac it becomes <code>/Users/sam/projects</code></li>
 <li>on WSL it becomes <code>/home/sam/projects</code></li>
 </ul>
-<p><img alt="The shell swaps the tilde before the command runs: cd ~/projects becomes cd /Users/sam/projects on a Mac and cd /home/sam/projects on WSL. Below, cd &quot;~/projects&quot; with quotes is crossed out because no swap happens inside quotes." src="../../images/stage1/paths/04_tilde_swap.png" loading="lazy"></p>
+<p><img alt="The shell swaps the tilde before the command runs: cd ~/projects becomes cd /Users/sam/projects on a Mac and cd /home/sam/projects on WSL. Below, cd &quot;~/projects&quot; with quotes is crossed out because no swap happens inside quotes." src="../../images/stage1/paths/04_tilde_swap.png" width="2000" height="900" loading="lazy"></p>
 <h2>Chaining <code>..</code></h2>
 <p>You can chain <code>..</code> with <code>/</code> to climb several levels:</p>
 <pre><code class="language-bash">$ pwd
@@ -112,7 +112,7 @@ $ pwd
 <pre><code class="language-bash">$ cd ../../music
 </code></pre>
 <p>Read it as: up, up, then into <code>music</code>.</p>
-<p><img alt="A small tree with projects on top and docs and music below it, and school under docs marked you are here. Numbered arrows go up to docs, up to projects, then down into music, matching cd ../../music split into up, up, into." src="../../images/stage1/paths/05_chain_dotdot.png" loading="lazy"></p>
+<p><img alt="A small tree with projects on top and docs and music below it, and school under docs marked you are here. Numbered arrows go up to docs, up to projects, then down into music, matching cd ../../music split into up, up, into." src="../../images/stage1/paths/05_chain_dotdot.png" width="2000" height="950" loading="lazy"></p>
 <h2>When does <code>.</code> matter?</h2>
 <p><code>.</code> is “right here”. <code>cat ./notes.txt</code> and <code>cat notes.txt</code> do the same thing. You will see <code>./</code> a lot in stage 4, when you run your own scripts.</p>
 <h2>Copying a path</h2>
@@ -130,6 +130,13 @@ $ pwd
 <li><strong>Backslashes.</strong> On Windows PowerShell paths use <code>\</code>. In the Ubuntu terminal and on a Mac they always use <code>/</code>.</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Absolute and relative paths</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -160,7 +167,7 @@ $ pwd
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="pwd_ls_cd.html"><span>&larr; Previous</span> Navigate: pwd, ls and cd</a><a rel="next" href="hidden_files.html"><span>Next &rarr;</span> Hidden files: ls -la and dotfiles</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

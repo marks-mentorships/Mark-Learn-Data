@@ -38,17 +38,17 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 4 of 53</nav>
   <article>
 <h1>Ready check</h1>
 <p>Before the first repo, your machine needs a few settings. You will set three of them now. learn_terminal already set the others.</p>
-<p><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.png" loading="lazy"></p>
+<p><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.png" width="2000" height="900" loading="lazy"></p>
 <p>All three commands use <code>--global</code>, so they save to <code>~/.gitconfig</code> and apply to every repo on your computer. Your name and email from learn_terminal are in the same file.</p>
 <h2>1. The editor</h2>
 <pre><code class="language-bash">git config --global core.editor nano
 </code></pre>
 <p>Git opens an <strong>editor</strong> when you need to type a message: a <code>git commit</code> without <code>-m</code>, or a merge. <code>nano</code> is a simple editor that runs inside the terminal. Save with <strong>Ctrl + O</strong> then <strong>Enter</strong>, and exit with <strong>Ctrl + X</strong>.</p>
-<p><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.png" loading="lazy"></p>
+<p><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.png" width="2000" height="900" loading="lazy"></p>
 <p>If you set up VS Code’s <code>code</code> command in learn_terminal, you can use it instead. Test it first:</p>
 <pre><code class="language-bash">code --version
 </code></pre>
@@ -66,7 +66,7 @@
 <pre><code class="language-bash">git config --global pull.rebase false
 </code></pre>
 <p><code>git pull</code> fetches new commits and joins them to yours. When both you and GitHub added commits, the two histories have <strong>diverged</strong>. With <code>pull.rebase false</code>, a plain <code>git pull</code> joins them with a <strong>merge</strong>, which makes one new commit that has both as parents.</p>
-<p><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.png" loading="lazy"></p>
+<p><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.png" width="2000" height="900" loading="lazy"></p>
 <p>If you leave it unset, Git stops and asks you to choose. That is a good question, but not one to answer on day one. Stage 8 shows the other choice, <code>git pull --rebase</code>.</p>
 <h2>Check your tools</h2>
 <p>These two are already done if you finished learn_terminal. Look at them anyway:</p>
@@ -84,7 +84,7 @@ gh auth status
 <pre><code class="language-bash">git config --global --list
 </code></pre>
 <h2>What the check looks at</h2>
-<p><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.png" loading="lazy"></p>
+<p><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.png" width="2000" height="900" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Forgot <code>--global</code>.</strong> The setting then only applies inside one repo. Without a repo, Git prints an error. Run the command again with <code>--global</code>.</li>
@@ -93,6 +93,13 @@ gh auth status
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Ready check</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -131,7 +138,7 @@ gh auth status
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_on_wsl.html"><span>&larr; Previous</span> Git on Windows (WSL)</a><a rel="next" href="../stage1/git_init.html"><span>Next &rarr;</span> git init and git status</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

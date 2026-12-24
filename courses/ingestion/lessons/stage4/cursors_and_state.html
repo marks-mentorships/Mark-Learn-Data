@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 10 of 19</nav>
   <article>
 <h1>Remember where you stopped</h1>
 <p>An incremental load asks: “What changed since last time?” To ask that, An’s pipeline must know when “last time” was.</p>
@@ -70,7 +70,7 @@ day 2:  id 401  cancelled  created_at 2020-01-09T08:30:00Z  updated_at 2020-01-1
 <p>Times such as <code>2020-01-10T23:59:30Z</code> compare correctly as text, because all of them have the same format.</p>
 <h2>Ties: use “from”, not “after”</h2>
 <p>At the end of day 1, the newest <code>updated_at</code> is <code>2020-01-10T23:59:30Z</code>. Bookings 498, 499 and 500 share it. Booking 501 was saved in that same second, but the API shows it only on day 2, after your first run.</p>
-<p><img alt="A time line of updated_at. Bookings 498, 499 and 500 sit on the watermark 23:59:30, and booking 501, circled in blue, sits on it too. Asking for later than the watermark loses 501. Asking from the watermark on gets it." src="../../images/stage4/cursors_and_state/01_tie_on_watermark.png" loading="lazy"></p>
+<p><img alt="A time line of updated_at. Bookings 498, 499 and 500 sit on the watermark 23:59:30, and booking 501, circled in blue, sits on it too. Asking for later than the watermark loses 501. Asking from the watermark on gets it." src="../../images/stage4/cursors_and_state/01_tie_on_watermark.png" width="2000" height="1100" loading="lazy"></p>
 <p>If you ask for rows <strong>later than</strong> the watermark (<code>&gt;</code>), booking 501 is lost forever. Ask for rows <strong>from</strong> the watermark on (<code>&gt;=</code>). Some rows then come twice, and that is the price.</p>
 <p>The API parameter <code>updated_since</code> means <code>&gt;=</code>. Run the API with <code>--day 2</code> in your second tab, then ask for 3 rows:</p>
 <pre><code class="language-bash">curl -H "Authorization: Bearer learn-key" "http://127.0.0.1:8765/v2/bookings?limit=3&amp;updated_since=2020-01-10T23:59:30Z"
@@ -147,6 +147,15 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Find the new watermark</li>
+      <li>Save and read the state</li>
+      <li>Load only what changed</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
@@ -201,7 +210,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="full_or_incremental.html"><span>&larr; Previous</span> All of it, or only the changes</a><a rel="next" href="../stage5/idempotent_loads.html"><span>Next &rarr;</span> Running twice must be safe</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

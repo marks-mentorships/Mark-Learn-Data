@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 7 of 20</nav>
   <article>
 <h1>Surrogate keys and the unknown member</h1>
 <p>So far your dimensions use the ids from the app. Now a dimension gets its own key, and every fact gets a row to point at.</p>
@@ -83,7 +83,7 @@ SELECT * FROM dim_city ORDER BY city_key;
 <h2>The unknown member</h2>
 <p>The extra row with key <code>-1</code> and the text <code>Unknown</code> is the <strong>unknown member</strong>. A fact with no match gets <code>-1</code>, never NULL.</p>
 <p>In this app, 9 bookings have no <code>user_id</code>. Another 15 point at a user who was deleted (ids 81 to 83).</p>
-<p><img alt="Three bookings. Booking 44 with user 5 points at the guest row for Jia Koh. Booking 35 with an empty user_id and booking 19 with deleted user 81 both point at the row with guest_key -1, Unknown." src="../../images/stage3/surrogate_keys/01_unknown_member.png" loading="lazy"></p>
+<p><img alt="Three bookings. Booking 44 with user 5 points at the guest row for Jia Koh. Booking 35 with an empty user_id and booking 19 with deleted user 81 both point at the row with guest_key -1, Unknown." src="../../images/stage3/surrogate_keys/01_unknown_member.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Why not NULL</h2>
 <p>An inner join drops a row when the key is NULL, or when it matches nothing. So the total of a report changes with the join. Here is the total through an inner join on the app’s ids:</p>
 <pre><code class="language-sql">SELECT count(*) AS n, sum(b.amount_vnd) AS total
@@ -128,6 +128,14 @@ JOIN dim_guest g USING (guest_key);
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Add a surrogate key and an unknown guest</li>
+      <li>Look up keys while loading the fact</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -166,7 +174,7 @@ JOIN dim_guest g USING (guest_key);
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/star_schema.html"><span>&larr; Previous</span> The star schema</a><a rel="next" href="date_dimension.html"><span>Next &rarr;</span> The date dimension</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

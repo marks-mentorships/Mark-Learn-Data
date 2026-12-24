@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 10 of 19</nav>
   <article>
 <h1>Honest axes and quiet colors</h1>
 <p>Every number on a chart can be correct while the chart still misleads. These are the choices that do it.</p>
 <h2>Bars start at zero</h2>
 <p>The <strong>length</strong> of a bar is its value. Cut the axis and the lengths stop meaning anything.</p>
 <p>In March 2026, Hanoi earned 394,020 USD and Da Nang 316,520 USD. Hanoi is 1.24 times Da Nang. Now start the axis at 300,000. Only the part above 300,000 is drawn: 94,020 for Hanoi and 16,520 for Da Nang. The Hanoi bar looks <strong>5.7 times</strong> as long.</p>
-<p><img alt="The six cities of March 2026 twice. Left: the axis starts at 15,000 and the cities are in alphabetical order, so Hue has almost no bar. Right: the axis starts at zero and the bars are sorted from Hanoi down to Hue." src="../../images/stage4/honest_axes/01_cut_and_zero.png" loading="lazy"></p>
+<p><img alt="The six cities of March 2026 twice. Left: the axis starts at 15,000 and the cities are in alphabetical order, so Hue has almost no bar. Right: the axis starts at zero and the bars are sorted from Hanoi down to Hue." src="../../images/stage4/honest_axes/01_cut_and_zero.png" width="2000" height="1100" loading="lazy"></p>
 <p>In Altair a bar starts at zero unless you change the scale. This line cuts the axis:</p>
 <pre><code class="language-python">y=alt.Y("revenue:Q", scale=alt.Scale(domain=[300_000, 400_000]))
 </code></pre>
@@ -131,6 +131,14 @@ st.altair_chart(
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Fix a misleading bar chart</li>
+      <li>Make one line stand out</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -177,7 +185,7 @@ st.altair_chart(
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="question_to_chart.html"><span>&larr; Previous</span> From question to chart</a><a rel="next" href="../stage5/how_streamlit_runs.html"><span>Next &rarr;</span> How Streamlit runs your script</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

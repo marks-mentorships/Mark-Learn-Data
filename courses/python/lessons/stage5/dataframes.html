@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 12 of 21</nav>
   <article>
 <h1>DataFrames</h1>
 <h2>A table in one variable</h2>
@@ -103,7 +103,7 @@ print(first[["check_in", "nights", "check_out"]])
 </code></pre>
 <h2>Filter and sort</h2>
 <p>A comparison on a column gives one <code>True</code> or <code>False</code> per row. Put that column inside the brackets and you keep the <code>True</code> rows. It is the <code>WHERE</code> of pandas.</p>
-<p><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" loading="lazy"></p>
+<p><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" width="2000" height="1100" loading="lazy"></p>
 <p>For two conditions, use <code>&amp;</code> (and) or <code>|</code> (or). Put parentheses around <strong>each</strong> condition:</p>
 <pre><code class="language-python">long_stays = bookings[(bookings["status"] == "confirmed") &amp; (bookings["nights"] &gt;= 10)]
 print(len(long_stays))
@@ -173,6 +173,15 @@ print(three.reset_index(drop=True)[["booking_id", "nights"]])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load the bookings</li>
+      <li>The biggest stays</li>
+      <li>The change that does nothing</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -219,7 +228,7 @@ print(three.reset_index(drop=True)[["booking_id", "nights"]])
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/errors.html"><span>&larr; Previous</span> Errors: catch and raise</a><a rel="next" href="joins_and_groups.html"><span>Next &rarr;</span> Joins and groups</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

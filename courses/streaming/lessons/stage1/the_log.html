@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 3 of 20</nav>
   <article>
 <h1>Topics, offsets and the log</h1>
 <p>This page shows how a broker stores messages: in logs. Everything later in the course builds on it.</p>
@@ -53,7 +53,7 @@
 <p>A topic is cut into <strong>partitions</strong>. Each partition is its own log.</p>
 <p>The <strong>offset</strong> is the position of a message inside its partition. Offsets start at 0 in every partition and are never used twice.</p>
 <p>So one message has one address: <strong>topic, partition, offset</strong>. “Offset 3” alone is not an address, because every partition has its own offset 3.</p>
-<p><img alt="Three logs: partition 0, 1 and 2 of the topic seek-replay, each with offsets counting from 0. An arrow points past the last message of partition 0: next message, offset 125, the high watermark. Two readers stand under partition 1 at different offsets." src="../../images/stage1/the_log/three_logs.png" loading="lazy"></p>
+<p><img alt="Three logs: partition 0, 1 and 2 of the topic seek-replay, each with offsets counting from 0. An arrow points past the last message of partition 0: next message, offset 125, the high watermark. Two readers stand under partition 1 at different offsets." src="../../images/stage1/the_log/three_logs.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The high watermark</h2>
 <p>The <strong>high watermark</strong> is the offset that the next message in a partition will get.</p>
 <p>Fill a topic with 373 booking events and look at it. (<code>seek_replay</code> is an exercise of Stage 4. Its topic is a good example.)</p>
@@ -182,8 +182,16 @@ Produced to partition 0 at offset 1 with timestamp 1797945478214.
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Create a topic with settings</li>
+      <li>Read the log with rpk</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/start_redpanda.html"><span>&larr; Previous</span> Start Redpanda and meet the lab</a><a rel="next" href="retention.html"><span>Next &rarr;</span> Retention and compaction</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

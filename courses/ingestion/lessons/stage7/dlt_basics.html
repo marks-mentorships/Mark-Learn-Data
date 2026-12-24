@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 15 of 19</nav>
   <article>
 <h1>What dlt takes over</h1>
 <p>An has built the pipeline by hand: pages, retries, types, upserts and state. It works. It is also a lot of code to look after.</p>
@@ -64,7 +64,7 @@ pipeline.run(rows, table_name="bookings")
 <p><code>pipeline.run</code> does three steps. It <strong>extracts</strong> your rows. It <strong>normalizes</strong> them: it works out the columns and types. Then it <strong>loads</strong> them.</p>
 <h2>Nested data becomes columns and tables</h2>
 <p>Booking 5 has an object, <code>contact</code>, and a list, <code>extras</code>.</p>
-<p><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.png" loading="lazy"></p>
+<p><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.png" width="2000" height="1050" loading="lazy"></p>
 <ul>
 <li>The object becomes columns: <code>contact__country</code> and <code>contact__language</code>.</li>
 <li>The list becomes its own table, <code>bookings__extras</code>, with one row per entry. This is a <strong>child table</strong>.</li>
@@ -215,6 +215,14 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
 <p>Write your code, save, and press <code>v</code> to check.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Your first pipeline</li>
+      <li>Upsert with dlt</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -253,7 +261,7 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/contracts_and_quarantine.html"><span>&larr; Previous</span> Decide what may come in</a><a rel="next" href="dlt_cursors.html"><span>Next &rarr;</span> dlt remembers the cursor</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

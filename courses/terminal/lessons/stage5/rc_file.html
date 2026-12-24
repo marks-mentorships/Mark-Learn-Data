@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / lesson 19 of 36</nav>
   <article>
 <h1>Your shell’s settings file</h1>
 <h2>What is a config file?</h2>
 <p>Every time you open a terminal, the shell (the program that reads your commands) starts up. First it reads a <strong>settings file</strong> and runs every line in it. This is where you keep your own shortcuts and settings, so you do not retype them every day.</p>
-<p><img alt="Opening a new window starts the shell, which reads the rc file line by line before the prompt appears. The file is ~/.zshrc on Mac and ~/.bashrc on WSL." src="../../images/stage5/rc_file/01_open_window.png" loading="lazy"></p>
+<p><img alt="Opening a new window starts the shell, which reads the rc file line by line before the prompt appears. The file is ~/.zshrc on Mac and ~/.bashrc on WSL." src="../../images/stage5/rc_file/01_open_window.png" width="2000" height="900" loading="lazy"></p>
 <p>Config files are called <strong>rc files</strong> (“run commands”). They are text files in your home folder. Their names start with a dot, which makes them <strong>hidden</strong> (you used <code>ls -a</code> in stage 1).</p>
 <h2>Which file is mine?</h2>
 <p>It depends on your shell. Check:</p>
@@ -75,7 +75,7 @@
 </table>
 <p>If it says something else, ask your instructor before going further. In this course, the rest of stage 5 calls your file “your rc file”. Wherever you see <code>~/.zshrc</code>, WSL students use <code>~/.bashrc</code> instead. Both are shown in every command.</p>
 <p><code>~</code> means your home folder. <code>~/.zshrc</code> is the file <code>.zshrc</code> in your home folder.</p>
-<p><img alt="echo $SHELL gives /bin/zsh, so the file is ~/.zshrc on Mac, or /bin/bash, so the file is ~/.bashrc on WSL." src="../../images/stage5/rc_file/02_which_file.png" loading="lazy"></p>
+<p><img alt="echo $SHELL gives /bin/zsh, so the file is ~/.zshrc on Mac, or /bin/bash, so the file is ~/.bashrc on WSL." src="../../images/stage5/rc_file/02_which_file.png" width="2000" height="900" loading="lazy"></p>
 <h2>Step 1: always make a backup</h2>
 <p>You are about to edit a file your terminal depends on. A typo can break your terminal. A <strong>backup</strong> is a copy you can restore.</p>
 <p><strong>Mac (zsh):</strong></p>
@@ -95,7 +95,7 @@ $ cp ~/.zshrc ~/.zshrc.bak
 <pre><code class="language-bash">$ cp ~/.zshrc.bak ~/.zshrc      # Mac
 $ cp ~/.bashrc.bak ~/.bashrc    # WSL
 </code></pre>
-<p><img alt="The rc file is copied to a .bak file with cp, and an arrow shows copying it back to undo. Names are shown for Mac and WSL." src="../../images/stage5/rc_file/03_backup.png" loading="lazy"></p>
+<p><img alt="The rc file is copied to a .bak file with cp, and an arrow shows copying it back to undo. Names are shown for Mac and WSL." src="../../images/stage5/rc_file/03_backup.png" width="2000" height="900" loading="lazy"></p>
 <h2>Step 2: read it</h2>
 <pre><code class="language-bash">$ cat ~/.zshrc      # Mac
 $ cat ~/.bashrc     # WSL
@@ -112,7 +112,7 @@ $ echo '# hello from me' &gt;&gt; ~/.bashrc     # WSL
 <li><strong>One</strong> arrow <code>&gt;</code> would <strong>replace the whole file</strong>. Do not do that. (This is why we made a backup.)</li>
 <li>Put the text in single quotes <code>'...'</code>.</li>
 </ul>
-<p><img alt="&gt;&gt; adds the new line to the end of the file, while &gt; replaces the whole file and the old lines are gone." src="../../images/stage5/rc_file/04_append_overwrite.png" loading="lazy"></p>
+<p><img alt="&gt;&gt; adds the new line to the end of the file, while &gt; replaces the whole file and the old lines are gone." src="../../images/stage5/rc_file/04_append_overwrite.png" width="2000" height="1000" loading="lazy"></p>
 <h3>Way B: edit with <code>nano</code></h3>
 <p><code>nano</code> is a small text editor inside the terminal. It is installed on Mac and on Ubuntu.</p>
 <pre><code class="language-bash">$ nano ~/.zshrc      # Mac
@@ -137,7 +137,7 @@ $ nano ~/.bashrc     # WSL
 </tr>
 </tbody>
 </table>
-<p><img alt="A nano screen with two lines of text and the bottom bar showing ^O Write Out and ^X Exit, with the keys to save and exit." src="../../images/stage5/rc_file/05_nano.png" loading="lazy"></p>
+<p><img alt="A nano screen with two lines of text and the bottom bar showing ^O Write Out and ^X Exit, with the keys to save and exit." src="../../images/stage5/rc_file/05_nano.png" width="2000" height="1000" loading="lazy"></p>
 <p>Scroll to the end of the file with <strong>Ctrl + V</strong> or the arrow keys before typing.</p>
 <p><strong>Do not use Windows Notepad</strong> to edit <code>~/.bashrc</code> on WSL. It can add invisible Windows line endings that break bash.</p>
 <h2>Step 4: tell the terminal to reread it</h2>
@@ -164,6 +164,13 @@ $ sed -i '/hello from me/d' ~/.bashrc
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your shell rc file</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -186,7 +193,7 @@ $ sed -i '/hello from me/d' ~/.bashrc
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/processes.html"><span>&larr; Previous</span> Processes: ps, kill, Ctrl-C and top</a><a rel="next" href="alias.html"><span>Next &rarr;</span> Aliases: your own shortcuts</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

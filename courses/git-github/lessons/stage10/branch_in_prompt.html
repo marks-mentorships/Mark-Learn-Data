@@ -38,15 +38,15 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / lesson 48 of 53</nav>
   <article>
 <h1>Show the branch in your prompt</h1>
 <p>Many mistakes come from one question: which branch am I on? You can ask <code>git status</code>. Or you can make your <strong>prompt</strong> (the text before your cursor) answer it on every line.</p>
-<p><img alt="Two terminal boxes. Before: the prompt app %. After: the prompt app (add-hours*) % with the branch name in brackets highlighted, and a blue arrow labelled branch plus changes." src="../../images/stage10/branch_in_prompt/01_before_after.png" loading="lazy"></p>
+<p><img alt="Two terminal boxes. Before: the prompt app %. After: the prompt app (add-hours*) % with the branch name in brackets highlighted, and a blue arrow labelled branch plus changes." src="../../images/stage10/branch_in_prompt/01_before_after.png" width="2000" height="900" loading="lazy"></p>
 <p>The prompt shows the branch inside a repo and nothing outside one. A small sign after the name shows the state of your files:</p>
-<p><img alt="Four prompts. app (main) % means clean. app (add-hours*) % means edited files not staged yet. app (add-hours+) % means staged files ready to commit. app % with no brackets means you are not in a repo. A note says bash prints a space before the sign." src="../../images/stage10/branch_in_prompt/02_prompt_parts.png" loading="lazy"></p>
+<p><img alt="Four prompts. app (main) % means clean. app (add-hours*) % means edited files not staged yet. app (add-hours+) % means staged files ready to commit. app % with no brackets means you are not in a repo. A note says bash prints a space before the sign." src="../../images/stage10/branch_in_prompt/02_prompt_parts.png" width="2000" height="900" loading="lazy"></p>
 <p>Mac uses zsh and WSL uses bash. The setup differs, so each has its own section. Do the one for your system.</p>
-<p><img alt="Two boxes. Mac (zsh): file ~/.zshrc, option 1 an Oh My Zsh theme, option 2 vcs_info with a PROMPT line, then source ~/.zshrc. WSL (bash): file ~/.bashrc, source git-sh-prompt, PS1 with __git_ps1, then source ~/.bashrc. A note says Starship works on both." src="../../images/stage10/branch_in_prompt/03_mac_wsl.png" loading="lazy"></p>
+<p><img alt="Two boxes. Mac (zsh): file ~/.zshrc, option 1 an Oh My Zsh theme, option 2 vcs_info with a PROMPT line, then source ~/.zshrc. WSL (bash): file ~/.bashrc, source git-sh-prompt, PS1 with __git_ps1, then source ~/.bashrc. A note says Starship works on both." src="../../images/stage10/branch_in_prompt/03_mac_wsl.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Mac (zsh)</h2>
 <p><strong>Option 1: Oh My Zsh.</strong> If you installed Oh My Zsh in learn_terminal, you may already have it. The default theme, <code>robbyrussell</code>, shows the branch like this:</p>
 <pre><code>➜  app git:(add-hours) ✗
@@ -140,7 +140,7 @@ PS1='\W$(__git_ps1 " (%s)") \$ '
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="worktrees.html"><span>&larr; Previous</span> git worktree</a><a rel="next" href="git_guis.html"><span>Next &rarr;</span> VS Code and lazygit</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 16 of 20</nav>
   <article>
 <h1>Accumulating snapshots</h1>
 <h2>A process with steps</h2>
@@ -65,7 +65,7 @@ ORDER BY happened_at;
 <p>An <strong>accumulating snapshot</strong> has one row per thing that goes through the process. Here it is one row per booking, with one date column per step. Such a step is called a <strong>milestone</strong>.</p>
 <p>A milestone that has not happened is NULL. When it happens, the row is <strong>updated</strong>. Transaction facts and periodic snapshots are different: you only add rows to them.</p>
 <p>In the next exercise you do not run an update. You rebuild the whole table from the events, and the result is the same.</p>
-<p><img alt="The row of booking 44 drawn on three days. On January 4 it has the booked and confirmed dates. On January 14 the check-in date is added, and on January 15 the check-out date. The cancelled cell stays empty. Booking 45 was cancelled, so it has only a booked date and a cancelled date, and its three middle cells stay empty." src="../../images/stage7/accumulating_snapshots/01_row_fills_up.png" loading="lazy"></p>
+<p><img alt="The row of booking 44 drawn on three days. On January 4 it has the booked and confirmed dates. On January 14 the check-in date is added, and on January 15 the check-out date. The cancelled cell stays empty. Booking 45 was cancelled, so it has only a booked date and a cancelled date, and its three middle cells stay empty." src="../../images/stage7/accumulating_snapshots/01_row_fills_up.png" width="2000" height="1100" loading="lazy"></p>
 <h2>From events to columns</h2>
 <p>An aggregate with <code>FILTER</code> looks at some rows only. So one <code>GROUP BY</code> can make one column per event:</p>
 <pre><code class="language-sql">SELECT booking_id,
@@ -188,6 +188,13 @@ FROM fct_booking_lifecycle;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Build an accumulating snapshot</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -218,7 +225,7 @@ FROM fct_booking_lifecycle;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snapshots.html"><span>&larr; Previous</span> Transactions and periodic snapshots</a><a rel="next" href="../stage8/conformed_dimensions.html"><span>Next &rarr;</span> Conformed dimensions</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 5 of 19</nav>
   <article>
 <h1>Requests, answers and status codes</h1>
 <p>In stage 0 you asked the booking API with <code>curl</code>. Now An asks it from Python. A pipeline has to notice a bad answer without you watching.</p>
 <h2>A request and an answer</h2>
-<p><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.png" loading="lazy"></p>
+<p><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
 <p>A <strong>request</strong> has four parts:</p>
 <ul>
 <li><strong>Method:</strong> what you want to do. <code>GET</code> means “give me”.</li>
@@ -172,6 +172,14 @@ if token is None:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Fetch one page</li>
+      <li>Send a key without writing it down</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -210,7 +218,7 @@ if token is None:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/json_files.html"><span>&larr; Previous</span> JSON, JSON Lines and folders of files</a><a rel="next" href="pagination.html"><span>Next &rarr;</span> Getting all the pages</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

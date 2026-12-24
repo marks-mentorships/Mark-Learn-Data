@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 15 of 19</nav>
   <article>
 <h1>How dashboards break</h1>
 <h2>Silent failures</h2>
@@ -80,7 +80,7 @@
 <h2>Test the metric on a tiny table</h2>
 <p>A <strong>test</strong> is code that runs your code and compares the result with the answer you expect.</p>
 <p>You cannot add up 38,305 bookings in your head, so you do not know what the right answer is. You can add up five rows. Make a tiny table, write down the answer by hand, then ask the query for its answer.</p>
-<p><img alt="Five bookings with statuses paid, paid, pending, cancelled and paid. With the rule status = 'paid' the query gives 3, the same as the count by hand, marked with a check. With the broken rule status &lt;&gt; 'cancelled' the same five rows give 4, marked with a cross." src="../../images/stage7/how_dashboards_break/01_tiny_table.png" loading="lazy"></p>
+<p><img alt="Five bookings with statuses paid, paid, pending, cancelled and paid. With the rule status = 'paid' the query gives 3, the same as the count by hand, marked with a check. With the broken rule status &lt;&gt; 'cancelled' the same five rows give 4, marked with a cross." src="../../images/stage7/how_dashboards_break/01_tiny_table.png" width="2000" height="1200" loading="lazy"></p>
 <p>Three to five rows are enough. Each row is there for a reason.</p>
 <h2>Worked example: a test for paid bookings</h2>
 <p>The metric is <strong>paid bookings</strong>, a count. The table has three rows: two paid and one cancelled. The expected answer is 2.</p>
@@ -170,6 +170,14 @@ ORDER BY s.day;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Write tests that catch mistakes</li>
+      <li>Find the days that do not match</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -216,7 +224,7 @@ ORDER BY s.day;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/page_order.html"><span>&larr; Previous</span> Lay out the page</a><a rel="next" href="test_an_app.html"><span>Next &rarr;</span> Test an app without a browser</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

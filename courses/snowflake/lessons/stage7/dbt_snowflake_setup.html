@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 24 of 62</nav>
   <article>
 <h1>dbt on Snowflake: setup</h1>
 <p>Stage 6 kept pipelines inside Snowflake with streams, tasks and dynamic tables. dbt is the other common way to transform data in Snowflake: you write each model as a <code>SELECT</code>, and dbt works out the order, writes the <code>CREATE</code> statements, runs tests and documents the result. If you did the dbt course, the models here will look familiar. The difference is the warehouse: this time dbt talks to your Snowflake account instead of DuckDB.</p>
@@ -139,7 +139,7 @@ openssl rsa -in ~/.snowflake/keys/learn_dbt.p8 -pubout | grep -v -- '-----' | tr
 <li><code>threads: 4</code> lets dbt build up to four independent models at once on the same warehouse.</li>
 <li>The three targets differ only in <code>schema</code>. <code>--target ci</code> builds the same models into <code>DBT_CI</code>.</li>
 </ul>
-<p><img alt="Local dbt reads profiles.yml, signs a JWT with learn_dbt.p8 as the service user LEARN_DBT and works as LEARN_TRANSFORMER, which reads RAW and owns DBT_DEV, DBT_CI and DBT_PROD." src="../../images/stage7/dbt_snowflake_setup/dbt_signin.png" loading="lazy"></p>
+<p><img alt="Local dbt reads profiles.yml, signs a JWT with learn_dbt.p8 as the service user LEARN_DBT and works as LEARN_TRANSFORMER, which reads RAW and owns DBT_DEV, DBT_CI and DBT_PROD." src="../../images/stage7/dbt_snowflake_setup/dbt_signin.png" width="2000" height="1200" loading="lazy"></p>
 <h3>Finding the account identifier</h3>
 <p>Use the same value as <code>account</code> under <code>[learn]</code> in <code>~/.snowflake/connections.toml</code>. If you need to look it up, in Snowsight open the account menu at the bottom left and choose <strong>Account details</strong>, or run:</p>
 <pre><code class="language-sql">SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME();
@@ -187,8 +187,16 @@ sources:
 <li>Future grants and <code>GRANT ... ON ALL</code>: https://docs.snowflake.com/en/sql-reference/sql/grant-privilege</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Create the dbt role and service user</li>
+      <li>Declare the sources and build staging</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/dynamic_tables.html"><span>&larr; Previous</span> Dynamic tables</a><a rel="next" href="dbt_materializations.html"><span>Next &rarr;</span> Snowflake materializations in dbt</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

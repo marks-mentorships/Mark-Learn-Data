@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 3 of 20</nav>
   <article>
 <h1>SELECT, ORDER BY and LIMIT</h1>
 <p>Linh asks: “What do our places cost per week, and which are the most expensive?” You answer with one <strong>query</strong>: a statement that returns rows. In this lesson you choose columns, compute new ones, sort the rows and keep the first few.</p>
 <p>Run the examples in your second tab: <code>duckdb -readonly homestay.duckdb</code>.</p>
-<p><img alt="Four steps on the listings table: all columns, only title and price, rows sorted by price with id deciding between two listings at 75.00, and the first five rows kept." src="../../images/stage1/select_from/01_four_steps.png" loading="lazy"></p>
+<p><img alt="Four steps on the listings table: all columns, only title and price, rows sorted by price with id deciding between two listings at 75.00, and the first five rows kept." src="../../images/stage1/select_from/01_four_steps.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Pick columns</h2>
 <p><code>SELECT</code> names the columns you want. <code>FROM</code> names the table. Commas separate the columns. A <code>;</code> ends the query.</p>
 <pre><code class="language-sql">SELECT title, price_per_night
@@ -158,6 +158,14 @@ LIMIT 3;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Pick and compute columns</li>
+      <li>The five most expensive listings</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -194,7 +202,7 @@ LIMIT 3;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/homestay_data.html"><span>&larr; Previous</span> The homestay data and your two tabs</a><a rel="next" href="where_filters.html"><span>Next &rarr;</span> WHERE: keep the rows you need</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
