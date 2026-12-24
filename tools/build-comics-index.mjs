@@ -1,6 +1,7 @@
 // Build comics/index.html and every comics/<slug>/social.png (1200x630 link preview).
 // Usage: node tools/build-comics-index.mjs
-// Order and titles come from SERIES in comics/reader.js; page counts and PDF links from comics/<slug>/.
+// Order and titles come from SERIES (long comics) and CONCEPTS (short ones) in comics/reader.js; page counts,
+// PDF links and the card text of a short comic from comics/<slug>/.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -13,7 +14,7 @@ const ROOT = resolve(HERE, '..');
 const COMICS = join(ROOT, 'comics');
 const SITE = 'https://marklearndata.com/';
 
-// one line each, condensed from the story in comics/<slug>/BRIEF.md
+// the long comics, one line each, condensed from the story in comics/<slug>/BRIEF.md
 const ABOUT = {
   'analytics-stack': 'an, a first data analyst, learns how data gets from the app to a dashboard. Start here.',
   terminal: 'an opens a terminal for the first time and works up to a first pull request.',
@@ -35,19 +36,26 @@ const ABOUT = {
   capstone: 'an builds one stack end to end: API to warehouse to dbt to a dashboard, run every day.',
 };
 
-const series = [...readFileSync(join(COMICS, 'reader.js'), 'utf8').matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)]
-  .map(([, slug, title]) => ({ slug, title }));
+const [series, concepts] = readFileSync(join(COMICS, 'reader.js'), 'utf8').split('const CONCEPTS')
+  .map(list => [...list.matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)].map(([, slug, title]) => ({ slug, title })));
+const comics = [...series, ...concepts];
 const dirs = readdirSync(COMICS, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
-assert.deepEqual(series.map(c => c.slug).sort(), dirs, 'SERIES in comics/reader.js must list every folder in comics/');
-assert.deepEqual(Object.keys(ABOUT).sort(), dirs, 'ABOUT must describe every comic');
+assert.deepEqual(comics.map(c => c.slug).sort(), dirs, 'SERIES and CONCEPTS in comics/reader.js must list every folder in comics/');
+assert.deepEqual(Object.keys(ABOUT).sort(), series.map(c => c.slug).sort(), 'ABOUT must describe every comic in SERIES');
 
-for (const c of series) {
+for (const c of comics) {
   const html = readFileSync(join(COMICS, c.slug, 'index.html'), 'utf8');
   c.pages = readdirSync(join(COMICS, c.slug, 'images')).filter(f => f.endsWith('.png')).length;
   c.pdf = html.match(/href="\.\.\/\.\.\/(pdfs\/[^"]+\.pdf)"/)?.[1];
   assert.ok(c.pdf && c.pages, c.slug + ': no PDF link or no pages');
-  // comics/reader.js ends a comic with a link to the course of the same slug; the first comic links the course list
-  assert.ok(c === series[0] || existsSync(join(ROOT, 'courses', c.slug, 'index.html')), c.slug + ': no courses/' + c.slug + '/ for the link at the end of the comic');
+  c.course = html.match(/<body[^>]*\sdata-course="([\w-]+)"/)?.[1];
+  assert.equal(Boolean(c.course), concepts.includes(c), c.slug + ': a comic in CONCEPTS has data-course on its <body>, a comic in SERIES has not');
+  assert.ok(!c.course || c.pages === 12, c.slug + ': a short comic has 12 pages, not ' + c.pages);
+  c.about = c.course ? html.match(/<meta name="description" content="([^"<]+)">/)?.[1] : ABOUT[c.slug];
+  assert.ok(c.about, c.slug + ': no description for its card');
+  // comics/reader.js ends a comic with a link to the course in data-course, else the one of the same slug; the first comic links the course list
+  const course = c.course ?? c.slug;
+  assert.ok(c === series[0] || existsSync(join(ROOT, 'courses', course, 'index.html')), c.slug + ': no courses/' + course + '/ for the link at the end of the comic');
   // each page is also a lossless WebP (tools/render.mjs writes it) and the reader page loads that one through srcset
   for (const [tag, name] of html.matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"[^>]*>/g)) {
     assert.ok(tag.includes(` srcset="images/${name}.webp"`) && existsSync(join(COMICS, c.slug, 'images', name + '.webp')), `${c.slug}/${name}: no srcset or no .webp`);
@@ -55,13 +63,13 @@ for (const c of series) {
   assert.ok(existsSync(join(ROOT, 'courses/covers', c.slug + '.webp')), c.slug + ': no courses/covers image, see README.md');
 }
 
-const description = `${series.length} hand-drawn comics about data, to read in order or one at a time.`;
-const cards = series.map((c, i) => `  <article class="card">
-    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/${c.slug}.webp" width="480" height="640"${i ? ' loading="lazy"' : ''} alt=""></a>
+const description = `${series.length} hand-drawn comics about data, to read in order or one at a time${concepts.length ? `, and ${concepts.length} short ones about one choice each` : ''}.`;
+const cards = (list, h) => list.map(c => `  <article class="card">
+    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/${c.slug}.webp" width="480" height="640"${c === series[0] ? '' : ' loading="lazy"'} alt=""></a>
     <div>
-      <h2><a href="${c.slug}/">${c.title}</a></h2>
+      <${h}><a href="${c.slug}/">${c.title}</a></${h}>
       <p class="meta">${c.pages} pages</p>
-      <p>${ABOUT[c.slug]}</p>
+      <p>${c.about}</p>
       <p class="links"><a href="${c.slug}/">read<span class="sr"> ${c.title}</span></a> · <a href="../${c.pdf}" download>PDF<span class="sr"> of ${c.title}</span></a></p>
     </div>
   </article>`).join('\n\n');
@@ -94,7 +102,14 @@ ${head('../', 'comics/')}
 .card p { margin:6px 0; }
 .links { font-family:var(--hand); font-size:1.15rem; }
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } .card h2 { font-size:1.6rem; } }
-</style>
+${concepts.length ? `#concepts { margin-top:64px; }
+#concepts .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+#concepts .card { gap:12px; padding:12px; margin:0; font-size:.95rem; }
+#concepts .thumb { flex-basis:96px; }
+#concepts h3 { font-size:1.4rem; margin:0 0 4px; }
+#concepts h3 a { text-decoration:none; }
+@media (max-width:700px) { #concepts .grid { grid-template-columns:1fr; } }
+` : ''}</style>
 </head>
 <body>
 ${nav('../', 'comics/')}
@@ -102,8 +117,16 @@ ${nav('../', 'comics/')}
   <h1><span class="hi">Comics</span></h1>
   <p class="lede">${description} The main character is a data analyst called an. New here? Start with the first one.</p>
 
-${cards}
-
+${cards(series, 'h2')}
+${concepts.length ? `
+  <section id="concepts">
+  <h2>Short comics</h2>
+  <p class="meta">12 pages each, one choice per comic: which one, and when.</p>
+  <div class="grid">
+${cards(concepts, 'h3')}
+  </div>
+  </section>
+` : ''}
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>
@@ -117,7 +140,7 @@ const b64 = p => readFileSync(p).toString('base64');
 const font = b64(join(HERE, 'node_modules/@fontsource/architects-daughter/files/architects-daughter-latin-400-normal.woff2'));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-for (const c of series) {
+for (const c of comics) {
   await page.setContent(`<style>@font-face{font-family:hand;src:url(data:font/woff2;base64,${font})}
 body{margin:0;width:1200px;height:630px;display:flex;align-items:center;background:#fff;color:#111;font-family:hand}
 img{width:420px;height:560px;margin:0 56px 0 48px;border:4px solid #111;border-radius:8px 20px 10px 16px}
@@ -130,4 +153,4 @@ p{font-size:40px;color:#666;margin:8px 0}</style>
   await page.screenshot({ path: join(COMICS, c.slug, 'social.png') });
 }
 await browser.close();
-console.log(`comics/index.html and ${series.length} social.png written`);
+console.log(`comics/index.html and ${comics.length} social.png written`);
