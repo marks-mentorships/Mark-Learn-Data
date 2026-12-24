@@ -7,7 +7,7 @@ dl, dd { margin:0; }
 .entry { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:2px 20px; align-items:center; margin:0 0 10px; }
 .wide .entry { grid-template-columns:minmax(0,1fr); }
 .entry pre { margin:0; padding:8px 12px; font-size:.85rem; }
-.entry dd { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--grey); line-height:1.4; }
+.entry dd { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--grey); line-height:1.4; overflow-wrap:anywhere; } /* anywhere: a long name in the note must not push the button off a phone */
 /* the entry a search result links to */
 .entry:target pre { border-color:var(--violet); background:var(--hi); }
 .copy { flex:none; padding:8px 0 8px 8px; font-size:1.05rem; }
