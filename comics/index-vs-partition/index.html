@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/index-vs-partition/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Index, partition, cluster, the short comic | Learn Data</title>
+<meta name="description" content="All three let a query read less: an index finds a few rows, a partition skips pieces you cut yourself, and clustering keeps alike rows together.">
+<meta property="og:title" content="Index, partition, cluster, the short comic | Learn Data">
+<meta property="og:description" content="All three let a query read less: an index finds a few rows, a partition skips pieces you cut yourself, and clustering keeps alike rows together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/index-vs-partition/">
+<meta property="og:image" content="https://marklearndata.com/comics/index-vs-partition/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Index, partition, cluster.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/index-vs-partition/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="index-vs-partition" data-course="sql">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/index-vs-partition-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Index, partition, cluster</span></h1>
+  <p class="lede">All three let a query read less: an index finds a few rows, a partition skips pieces you cut yourself, and clustering keeps alike rows together. 12 pages: scroll to read, or <a href="../../pdfs/index-vs-partition-comic.pdf" download>download the PDF</a> (3.9 MB). To work with it yourself, take <a href="../../courses/sql/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. Three ways to make a query read less: an index, a partition, and clustering.">
+  <img src="images/1-01-it-works.png" srcset="images/1-01-it-works.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. Without an index the database reads the whole table (a full scan) to find the bookings of one guest; with an index it reads a few pages.">
+  <img src="images/1-02-a-sorted-list.png" srcset="images/1-02-a-sorted-list.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. an index is a second, sorted list (a B-tree) that points to the rows, like the word list at the back of a book.">
+  <img src="images/1-03-the-planner-says-no.png" srcset="images/1-03-the-planner-says-no.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. When a question needs most of the rows, the planner of Postgres ignores the index and reads the whole table from start to end (a sequential scan), because that is cheaper.">
+  <img src="images/1-04-not-free.png" srcset="images/1-04-not-free.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. an index is not free: every new booking is also written into every index, so the same load took 1.9 seconds without extra indexes and 12 seconds with four.">
+  <img src="images/1-05-no-such-button.png" srcset="images/1-05-no-such-button.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A normal Snowflake table comes without an index: it is already cut into blocks (micro-partitions), knows the smallest and largest value in each, and skips the blocks that cannot match (pruning).">
+  <img src="images/1-06-cut-by-day.png" srcset="images/1-06-cut-by-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A partition cuts the table by a column you choose, so a question about one day opens one piece (partition pruning).">
+  <img src="images/1-07-too-many-pieces.png" srcset="images/1-07-too-many-pieces.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Cut by guest and you get a heap of tiny pieces, and BigQuery stops at 10,000 partitions in a table: cut by something people filter on, and keep each piece big.">
+  <img src="images/1-08-neighbours.png" srcset="images/1-08-neighbours.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Clustering keeps alike rows close together, so each block has a narrow smallest and largest value (min and max) and most blocks are skipped.">
+  <img src="images/1-09-the-filter-decides.png" srcset="images/1-09-the-filter-decides.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Each of the three mostly helps questions that filter on its own column, and a function around that column may switch the help off.">
+  <img src="images/1-10-slow-checklist.png" srcset="images/1-10-slow-checklist.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. an index when an app looks for a few rows, a partition when a big warehouse table is asked by date, clustering when it is asked by city or guest. Still slow? Fewer columns, a filter on the partition or cluster column, a join that multiplies rows, a summary table, and a bigger engine last.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. an index for a few rows in the app, a partition for a big warehouse table by date, clustering for a big one by city or guest, and nothing for a small table.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
