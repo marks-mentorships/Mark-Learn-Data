@@ -59,7 +59,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. `courses/quiz.js` runs the questions under a lesson. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
@@ -141,6 +141,11 @@ changed), then `build-search.mjs` and `build-sitemap.mjs`. Only the courses in `
 repo of one of them into a link to its course page, and stops if it finds another private link, a secret, a
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
+
+For a course with an open repo, `sync-lessons.mjs` also reads the quiz files that `curriculum.yaml` names and
+puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
+questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a
+course with a private repo stays in the repo.
 
 ## Add a deck
 
