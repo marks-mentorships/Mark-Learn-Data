@@ -115,7 +115,13 @@
     link(SERIES[at - 1], 'prev', '← previous: ', ''),
     make('a', { href: '../', textContent: 'all comics' }),
     link(SERIES[at + 1], 'next', 'next: ', ' →'));
-  pagesBox.after(nav);
+  // a comic and its course share a slug (tools/build-comics-index.mjs checks it); the first comic has no course
+  const first = slug === SERIES[0][0];
+  const course = make('p', { className: 'resume' }, make('a', {
+    href: '../../courses/' + (first ? '' : slug + '/'),
+    textContent: first ? 'now try it yourself: pick a course →' : 'now try it yourself: take the course →',
+  }));
+  pagesBox.after(course, nav);
 
   // the pN ids did not exist while the page was parsed, so the browser could not scroll to them
   const hash = location.hash && document.getElementById(location.hash.slice(1));

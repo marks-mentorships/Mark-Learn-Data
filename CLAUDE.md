@@ -94,7 +94,8 @@ for speech bubbles (`cBubble`), narration (`cCaption`), name labels (`cLabel`) a
 (`cChapter`). `comics/<slug>/BRIEF.md` holds the cast, the story arc, the file naming
 (`<chapter>-<NN>-<slug>.js`) and the page rules. Read it before you draw or edit a page.
 
-The PDF binds `images/*.png` in file-name order, so `images/` must hold only pages. The `<img>` list
+The PDF binds `images/*.png` in file-name order, so `images/` must hold only pages: each PNG and the lossless
+WebP copy that `render.mjs` writes beside it (the reader loads the WebP through `srcset`). The `<img>` list
 in the comic's `index.html` is written by hand, with alt text taken from each page's
 "Reader gets" line. After adding or removing a page, update that list and rebuild the PDF.
 

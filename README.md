@@ -26,7 +26,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `index.html` | The home page | by hand |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
 | `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
-| `courses/covers/` | The small comic cover on each course card | by hand, see below |
+| `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
 | `decks/analytics-stack/` | The slide deck | by hand |
@@ -121,12 +121,18 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
 
-A course card shows `courses/covers/<slug>.webp`, a small copy of the comic cover. `build-catalogue.mjs` stops
-if one is missing. Make it once, and again when the cover changes:
+A course card, the home page and the comics library show `courses/covers/<slug>.webp`, a small copy of the comic
+cover. `build-catalogue.mjs` and `build-comics-index.mjs` stop if one is missing. Make it once, and again when the
+cover changes. The second line is the deck cover on the home page:
 
 ```sh
 cwebp -q 80 -resize 480 640 comics/<slug>/images/0-01-cover.png -o courses/covers/<slug>.webp
+cwebp -q 80 -resize 1480 0 decks/analytics-stack/images/01-cover.png -o decks/analytics-stack/cover.webp
 ```
+
+A comic page is also stored as a lossless WebP beside its PNG: the same pixels at under half the bytes. `render.mjs`
+writes it (it needs `cwebp`: `brew install webp`), and the reader page loads it through `srcset`. The PNG stays
+as `src`, for the PDF and the search index.
 
 Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull them first. A course
 that is missing there silently gives no glossary terms.
@@ -156,10 +162,10 @@ also strips image metadata).
      [the analytics stack brief](comics/analytics-stack/BRIEF.md).
    - `src/<chapter>-<NN>-<slug>.js`: one scene script per page, with `// size: 1500x2000`,
      `// out: comics/<slug>/images/<same name>.png` and `// kit: tools/comic-kit.js` headers.
-   - `images/`: the rendered pages, and nothing else.
+   - `images/`: the rendered pages (a PNG and its WebP copy each), and nothing else.
    - `index.html`: the reader. Copy it from an existing comic, then update the title, description,
-     og tags, text, links and the `<img>` list (one per page, in file-name order, with alt text from
-     the page's "Reader gets" line).
+     og tags, text, links and the `<img>` list (one per page, in file-name order, with the PNG as `src`,
+     the WebP as `srcset` and alt text from the page's "Reader gets" line).
 2. Render the pages and build the PDF, with Node 22 (see `.nvmrc`):
 
    ```sh
@@ -169,7 +175,8 @@ also strips image metadata).
    ```
 
 3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
-4. Add its cover to the root `index.html` and a row to the Comics table above.
+4. Make its small cover (`courses/covers/<slug>.webp`, see above). To show it on the home page, add it to the root
+   `index.html`. Add a row to the Comics table above.
 5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
 
 Rules:

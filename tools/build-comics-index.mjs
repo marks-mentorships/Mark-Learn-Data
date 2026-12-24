@@ -2,7 +2,7 @@
 // Usage: node tools/build-comics-index.mjs
 // Order and titles come from SERIES in comics/reader.js; page counts and PDF links from comics/<slug>/.
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -46,11 +46,18 @@ for (const c of series) {
   c.pages = readdirSync(join(COMICS, c.slug, 'images')).filter(f => f.endsWith('.png')).length;
   c.pdf = html.match(/href="\.\.\/\.\.\/(pdfs\/[^"]+\.pdf)"/)?.[1];
   assert.ok(c.pdf && c.pages, c.slug + ': no PDF link or no pages');
+  // comics/reader.js ends a comic with a link to the course of the same slug; the first comic links the course list
+  assert.ok(c === series[0] || existsSync(join(ROOT, 'courses', c.slug, 'index.html')), c.slug + ': no courses/' + c.slug + '/ for the link at the end of the comic');
+  // each page is also a lossless WebP (tools/render.mjs writes it) and the reader page loads that one through srcset
+  for (const [tag, name] of html.matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"[^>]*>/g)) {
+    assert.ok(tag.includes(` srcset="images/${name}.webp"`) && existsSync(join(COMICS, c.slug, 'images', name + '.webp')), `${c.slug}/${name}: no srcset or no .webp`);
+  }
+  assert.ok(existsSync(join(ROOT, 'courses/covers', c.slug + '.webp')), c.slug + ': no courses/covers image, see README.md');
 }
 
 const description = `${series.length} hand-drawn comics about data, to read in order or one at a time.`;
 const cards = series.map((c, i) => `  <article class="card">
-    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img class="cover" src="${c.slug}/images/0-01-cover.png" width="1500" height="2000"${i ? ' loading="lazy"' : ''} alt=""></a>
+    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/${c.slug}.webp" width="480" height="640"${i ? ' loading="lazy"' : ''} alt=""></a>
     <div>
       <h2><a href="${c.slug}/">${c.title}</a></h2>
       <p class="meta">${c.pages} pages</p>
