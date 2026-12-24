@@ -8,8 +8,8 @@
 //      gives 2, a wrong column gives DuckDB's error, several statements run once each and in order, and a
 //      7-column result scrolls inside the page. A statement that changes the tables says that all boxes share
 //      them. A query that never ends gets a stop button: with the keyboard alone it stops that query and one that
-//      waits behind it, and the next run has fresh tables. With jsDelivr or only its wasm file blocked, the page
-//      says that DuckDB did not load.
+//      waits behind it, no box goes on asking for a reload, and the next run has fresh tables. With jsDelivr or only
+//      its wasm file blocked, the page says that DuckDB did not load.
 //   2. Every query of every lesson gives what the lesson prints under it: the same rows (in the same order when
 //      the query has ORDER BY), or the same error. A query with nothing comparable under it (a plan, no result)
 //      only has to run. None of them says that it changed the tables.
@@ -50,12 +50,16 @@ for (const width of [1280, 390]) {
   for (const [sql, words] of [
     ['DELETE FROM payments WHERE id = 1;', 'Done' + shared],
     ['DELETE FROM payments WHERE id = 2; SELEC 1;', 'DuckDB could not run that' + shared],
+    ['EXPLAIN ANALYZE DELETE FROM payments WHERE id = 3;', 'Done' + shared], // it runs what it explains
+    ['WITH old AS (SELECT 4 AS id) DELETE FROM payments WHERE id IN (FROM old);', 'Done' + shared],
     ['BEGIN;', 'Done' + shared],
     ["SELECT CAST('x' AS INTEGER);", 'DuckDB could not run that' + shared], // an error while BEGIN is open: every query fails now
     ['ROLLBACK;', 'Done'],
-    ['DELETE FROM payments WHERE id = 3; BEGIN; DELETE FROM payments; ROLLBACK;', 'Done' + shared], // the first DELETE stays
-    ["SELECT 'delete' AS a; -- update", '1 row'],
-    ['EXPLAIN SELECT 1;', 'Done'],
+    ['BEGIN; WITH old AS (SELECT 5 AS id) DELETE FROM payments WHERE id IN (FROM old); ROLLBACK;', 'Done'],
+    ['DELETE FROM payments WHERE id = 5; BEGIN; DELETE FROM payments; ROLLBACK;', 'Done' + shared], // the first DELETE stays
+    ["WITH a AS (SELECT 'delete from a' AS b) -- merge into one\nSELECT b FROM a; -- update", '1 row'],
+    ["EXPLAIN ANALYZE SELECT 'delete' AS a;", 'Done'],
+    ['EXPLAIN DELETE FROM payments;', 'Done'],
     ['SELEC 1;', 'DuckDB could not run that:'],
   ]) {
     await box.fill(sql);
@@ -70,11 +74,14 @@ for (const width of [1280, 390]) {
   assert.ok(fits && (scrolls || width > 390), `${width} px: the page is no wider than the screen, and on a phone the 7 columns scroll in their box`);
   await page.close();
 
-  // the very first run never ends, a second box waits behind it, and there is only a keyboard
+  // one box changes the tables, the next run never ends, a third box waits behind it, and there is only a keyboard
   const stuck = await browser.newPage({ viewport: { width, height: 800 } });
   await stuck.goto(`${site}/courses/sql/lessons/stage1/select_from.html`);
-  const [one, two] = [0, 1].map(i => stuck.locator('.sql-run').nth(i)), focused = () => stuck.evaluate(() => document.activeElement.textContent);
-  await one.locator('textarea').fill('DELETE FROM payments; SELECT COUNT(*) FROM bookings a, bookings b, bookings c, bookings d, bookings e;');
+  const [one, two, changer] = [0, 1, 2].map(i => stuck.locator('.sql-run').nth(i)), focused = () => stuck.evaluate(() => document.activeElement.textContent);
+  await changer.locator('textarea').fill('DELETE FROM payments;');
+  await changer.getByRole('button', { name: 'run' }).click();
+  await said(changer, /^Done\. All boxes/);
+  await one.locator('textarea').fill('SELECT COUNT(*) FROM bookings a, bookings b, bookings c, bookings d, bookings e;');
   await stuck.keyboard.press('Tab');
   await stuck.keyboard.press('Enter');
   await said(one, /^Still running\. Press stop to end it\.$/);
@@ -86,6 +93,7 @@ for (const width of [1280, 390]) {
   assert.equal(await focused(), 'stop');
   await stuck.keyboard.press('Enter');
   for (const block of [one, two]) await said(block, /^Stopped\. The next run starts with fresh tables\.$/);
+  await said(changer, /^Done$/); // the tables are as they were: no reload needed
   assert.equal(await stuck.getByRole('button', { name: 'stop' }).count(), 0, 'no stop button when nothing runs');
   assert.equal(await focused(), 'run');
   await one.locator('textarea').fill('SELECT COUNT(*) AS n FROM payments;');

@@ -11,9 +11,11 @@
   const MAX = 1000; // rows shown: a join without ON can be millions of rows
   // a statement that starts like this gives rows, and DuckDB can read it again through query()
   const ROWS = /^[(\s]*(select|with|from|values|table|describe|desc|show|summarize)\b/i;
-  // What a statement that starts like this does is still there for the next box. ROLLBACK takes it back, up to BEGIN.
-  // shortcut: WITH ... DELETE is not seen; look at the result (one column, Count) when a lesson changes data
-  const CHANGES = /^(insert|update|delete|merge|truncate|create|drop|alter|copy|begin|start)\b/i;
+  // What these statements do is still there for the next box. ROLLBACK takes it back, up to BEGIN.
+  // WITH can come before a change or hold one. shortcut: EXECUTE is not seen; add it when a lesson prepares a statement
+  const CHANGES = /^(insert|update|delete|merge|truncate|create|drop|alter|copy|begin|start)\b|^with\b.*\b((insert|merge)\b.*\binto|delete\s+from|update\b.*\bset)\b/is;
+  const ANALYZE = /^explain\s*(analy[sz]e\b|\([^)]*\banaly[sz]e\b[^)]*\))\s*/i; // runs the statement behind it, a plain EXPLAIN does not
+  const SHARED = '. All boxes on this page share the same tables. Reload the page to get them back as they were.';
   const here = document.currentScript.src;
   // an element with these attributes and children; a child that is a string becomes text
   const el = (tag, attributes, ...children) => {
@@ -66,6 +68,9 @@
         db.terminate();
         engine = null; // the next run loads DuckDB again, from the browser's cache
         loading = 'Loading DuckDB again…';
+        for (const status of document.querySelectorAll('.sql-bar [role=status]')) { // every change is gone: no box asks for a reload
+          if (status.textContent.endsWith(SHARED)) status.textContent = status.textContent.slice(0, -SHARED.length);
+        }
         done('Stopped. The next run starts with fresh tables.');
       };
     });
@@ -88,9 +93,11 @@
         from = end + 1;
         if (start === undefined) continue; // nothing but comments
         const words = part(start, end);
+        const changes = CHANGES.test(words.replace(/--.*|\/\*[^]*?\*\/|'[^']*'/g, '').replace(ANALYZE, '')); // a word in a comment or a string changes nothing
         // Rows are read through query(): DuckDB then writes every value as text itself, so 42.00 stays 42.00,
         // and it stops after MAX rows. A second column of the same name comes back as name_1.
-        let query = ROWS.test(words);
+        // It refuses WITH ... DELETE, and after BEGIN a refusal ends the transaction: a change never goes that way.
+        let query = !changes && ROWS.test(words);
         let table = query ? await conn.query(`SELECT COLUMNS(*)::VARCHAR FROM query('${statement.replaceAll("'", "''")}') LIMIT ${MAX + 1}`).catch(() => { query = false; }) : undefined;
         // Anything else runs as written, once. So does a query that failed, for an error about the learner's own text.
         // shortcut: such a result (EXPLAIN, PIVOT, INSERT ... RETURNING) is shown with String(), so a date is a
@@ -99,7 +106,7 @@
         // second try, which then only says so; keep the first error when a lesson teaches transactions
         table ??= await conn.query(statement);
         if (/^(begin|start)\b/i.test(words)) before = changed;
-        changed = CHANGES.test(words) || (/^(rollback|abort)\b/i.test(words) ? before : changed);
+        changed = changes || (/^(rollback|abort)\b/i.test(words) ? before : changed);
         const rows = Math.min(table.numRows, MAX);
         said = !query ? 'Done' : table.numRows > MAX ? `The first ${MAX} rows` : rows === 1 ? '1 row' : `${rows} rows`;
         if (!query && !rows) continue; // CREATE, SET, BEGIN: nothing to show
@@ -119,7 +126,7 @@
       changed ||= /transaction is aborted/.test(e.message); // a BEGIN is open, maybe in another box: now every query fails
       out.append(el('pre', {}, e.message));
     }
-    return changed ? said.replace(/:?$/, '. All boxes on this page share the same tables. Reload the page to get them back as they were.') : said;
+    return changed ? said.replace(/:?$/, SHARED) : said;
   }
 
   let first = true;
