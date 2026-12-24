@@ -5,6 +5,7 @@
 // it is in ALLOWED and in webLessons of courses.config.json. Some of those repos are private: their
 // lessons are free to read, and the exercises stay in the repo. learn_dbt, learn_airflow and
 // learn_spark publish no lessons and must not appear in ALLOWED.
+// One exception to the rule below: from learn_sql it also copies data/load.sql and the CSV files it names.
 //
 // Only the lesson pages named by curriculum.yaml and the images they show are read. Exercises,
 // solutions, originals/, answers/ and hints are never opened. Everything is built and checked in
