@@ -45,9 +45,15 @@ assert.deepEqual(Object.keys(ABOUT).sort(), series.map(c => c.slug).sort(), 'ABO
 
 for (const c of comics) {
   const html = readFileSync(join(COMICS, c.slug, 'index.html'), 'utf8');
-  c.pages = readdirSync(join(COMICS, c.slug, 'images')).filter(f => f.endsWith('.png')).length;
-  c.pdf = html.match(/href="\.\.\/\.\.\/(pdfs\/[^"]+\.pdf)"/)?.[1];
+  const pngs = readdirSync(join(COMICS, c.slug, 'images')).filter(f => f.endsWith('.png')).sort();
+  c.pages = pngs.length;
+  const pdfs = new Set([...html.matchAll(/href="\.\.\/\.\.\/(pdfs\/[^"]+\.pdf)"/g)].map(m => m[1]));
+  [c.pdf] = pdfs;
   assert.ok(c.pdf && c.pages, c.slug + ': no PDF link or no pages');
+  // a new comic starts as a copy of another one: stop when a part of the page still belongs to that one
+  assert.ok(html.includes(`<body data-comic="${c.slug}"`), c.slug + ': data-comic on <body> is not the folder name');
+  assert.ok([...html.matchAll(/content="https:\/\/marklearndata\.com\/comics\/([\w-]+)\//g)].every(m => m[1] === c.slug), c.slug + ': an og or twitter tag holds the address of another comic');
+  assert.ok(pdfs.size === 1 && existsSync(join(ROOT, c.pdf)) && !comics.some(o => o !== c && o.pdf === c.pdf), c.slug + ': links more than one PDF, a missing one, or the PDF of another comic');
   c.course = html.match(/<body[^>]*\sdata-course="([\w-]+)"/)?.[1];
   assert.equal(Boolean(c.course), concepts.includes(c), c.slug + ': a comic in CONCEPTS has data-course on its <body>, a comic in SERIES has not');
   assert.ok(!c.course || c.pages === 12, c.slug + ': a short comic has 12 pages, not ' + c.pages);
@@ -57,7 +63,9 @@ for (const c of comics) {
   const course = c.course ?? c.slug;
   assert.ok(c === series[0] || existsSync(join(ROOT, 'courses', course, 'index.html')), c.slug + ': no courses/' + course + '/ for the link at the end of the comic');
   // each page is also a lossless WebP (tools/render.mjs writes it) and the reader page loads that one through srcset
-  for (const [tag, name] of html.matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"[^>]*>/g)) {
+  const imgs = [...html.matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"[^>]*>/g)];
+  assert.deepEqual(imgs.map(m => m[1] + '.png'), pngs, c.slug + ': the <img> list must hold every page in images/, in file-name order');
+  for (const [tag, name] of imgs) {
     assert.ok(tag.includes(` srcset="images/${name}.webp"`) && existsSync(join(COMICS, c.slug, 'images', name + '.webp')), `${c.slug}/${name}: no srcset or no .webp`);
   }
   assert.ok(existsSync(join(ROOT, 'courses/covers', c.slug + '.webp')), c.slug + ': no courses/covers image, see README.md');
