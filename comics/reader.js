@@ -119,7 +119,7 @@
   const first = slug === SERIES[0][0];
   const course = make('p', { className: 'resume' }, make('a', {
     href: '../../courses/' + (first ? '' : slug + '/'),
-    textContent: first ? 'now try it yourself: pick a course →' : 'now try it yourself: take the course →',
+    textContent: first ? 'now try it: pick a course →' : 'now try it: take the course →',
   }));
   pagesBox.after(course, nav);
 
