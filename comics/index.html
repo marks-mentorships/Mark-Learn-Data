@@ -12,9 +12,9 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Comics | Learn Data</title>
-<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time, and 16 short ones about one choice each.">
+<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time, and 24 short ones about one choice each.">
 <meta property="og:title" content="Comics | Learn Data">
-<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time, and 16 short ones about one choice each.">
+<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time, and 24 short ones about one choice each.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/comics/">
 <meta property="og:image" content="https://marklearndata.com/comics/analytics-stack/social.png">
@@ -34,6 +34,7 @@
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } .card h2 { font-size:1.6rem; } }
 #concepts { margin-top:64px; }
 #concepts .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+#concepts .grid > :first-child:nth-last-child(odd) { grid-column:1 / -1; }
 #concepts .card { gap:12px; padding:12px; margin:0; font-size:.95rem; }
 #concepts .thumb { flex-basis:96px; }
 #concepts h3 { font-size:1.4rem; margin:0 0 4px; }
@@ -66,7 +67,7 @@
 <!-- /chrome:top -->
 <main>
   <h1><span class="hi">Comics</span></h1>
-  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time, and <a href="#concepts">16 short ones</a> about one choice each. The main character is a data analyst called an. New here? Start with the first one.</p>
+  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time, and <a href="#concepts">24 short ones</a> about one choice each. The main character is a data analyst called an. New here? Start with the first one.</p>
 
   <article class="card">
     <a class="thumb" href="analytics-stack/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/analytics-stack.webp" width="480" height="640" alt=""></a>
@@ -253,12 +254,32 @@
   <p class="meta">12 pages each, one choice per comic: which one, and when.</p>
   <div class="grid">
   <article class="card">
+    <a class="thumb" href="four-data-jobs/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/four-data-jobs.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="four-data-jobs/">Four data jobs, one booking</a></h3>
+      <p class="meta">12 pages</p>
+      <p>The data engineer brings the data in, the analytics engineer cleans it, the analyst answers with it, and the data scientist predicts. One booking visits all four.</p>
+      <p class="links"><a href="four-data-jobs/">read<span class="sr"> Four data jobs, one booking</span></a> · <a href="../pdfs/four-data-jobs-comic.pdf" download>PDF<span class="sr"> of Four data jobs, one booking</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
     <a class="thumb" href="app-db-vs-warehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/app-db-vs-warehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h3><a href="app-db-vs-warehouse/">App database vs warehouse</a></h3>
       <p class="meta">12 pages</p>
       <p>The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why.</p>
       <p class="links"><a href="app-db-vs-warehouse/">read<span class="sr"> App database vs warehouse</span></a> · <a href="../pdfs/app-db-vs-warehouse-comic.pdf" download>PDF<span class="sr"> of App database vs warehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="sql-vs-nosql/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/sql-vs-nosql.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="sql-vs-nosql/">SQL vs NoSQL</a></h3>
+      <p class="meta">12 pages</p>
+      <p>SQL keeps each fact once, in tables, and joins them when you ask. A document store keeps what one screen needs together, in one place.</p>
+      <p class="links"><a href="sql-vs-nosql/">read<span class="sr"> SQL vs NoSQL</span></a> · <a href="../pdfs/sql-vs-nosql-comic.pdf" download>PDF<span class="sr"> of SQL vs NoSQL</span></a></p>
     </div>
   </article>
 
@@ -273,12 +294,32 @@
   </article>
 
   <article class="card">
+    <a class="thumb" href="acid-vs-eventual/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/acid-vs-eventual.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="acid-vs-eventual/">ACID vs eventual consistency</a></h3>
+      <p class="meta">12 pages</p>
+      <p>With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers.</p>
+      <p class="links"><a href="acid-vs-eventual/">read<span class="sr"> ACID vs eventual consistency</span></a> · <a href="../pdfs/acid-vs-eventual-comic.pdf" download>PDF<span class="sr"> of ACID vs eventual consistency</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
     <a class="thumb" href="single-node-vs-distributed/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/single-node-vs-distributed.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h3><a href="single-node-vs-distributed/">Single node vs distributed</a></h3>
       <p class="meta">12 pages</p>
       <p>Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail.</p>
       <p class="links"><a href="single-node-vs-distributed/">read<span class="sr"> Single node vs distributed</span></a> · <a href="../pdfs/single-node-vs-distributed-comic.pdf" download>PDF<span class="sr"> of Single node vs distributed</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="vm-container-serverless/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/vm-container-serverless.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="vm-container-serverless/">VM, container, serverless</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A VM is a whole computer to look after, a container brings its own libraries, and serverless takes only your code. The less you look after, the less you can change.</p>
+      <p class="links"><a href="vm-container-serverless/">read<span class="sr"> VM, container, serverless</span></a> · <a href="../pdfs/vm-container-serverless-comic.pdf" download>PDF<span class="sr"> of VM, container, serverless</span></a></p>
     </div>
   </article>
 
@@ -329,6 +370,36 @@
       <p class="meta">12 pages</p>
       <p>One day in an app, copied to the warehouse in three ways: full load, incremental, CDC. See which changes reach the copy, and which never do.</p>
       <p class="links"><a href="full-incremental-cdc/">read<span class="sr"> Full load, incremental, CDC</span></a> · <a href="../pdfs/full-incremental-cdc-comic.pdf" download>PDF<span class="sr"> of Full load, incremental, CDC</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="append-overwrite-merge/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/append-overwrite-merge.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="append-overwrite-merge/">Append, overwrite, merge</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Sooner or later, the same job runs twice. Append, overwrite a day, or merge by id: see which ones keep the table right, and when to take each.</p>
+      <p class="links"><a href="append-overwrite-merge/">read<span class="sr"> Append, overwrite, merge</span></a> · <a href="../pdfs/append-overwrite-merge-comic.pdf" download>PDF<span class="sr"> of Append, overwrite, merge</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="batch-vs-streaming/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/batch-vs-streaming.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="batch-vs-streaming/">Batch vs streaming</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Batch works through a pile on a schedule, and a stream handles each event as it comes. Ask who acts on the number, and how fast.</p>
+      <p class="links"><a href="batch-vs-streaming/">read<span class="sr"> Batch vs streaming</span></a> · <a href="../pdfs/batch-vs-streaming-comic.pdf" download>PDF<span class="sr"> of Batch vs streaming</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="timestamps/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/timestamps.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="timestamps/">Timestamps and time zones</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A timestamp is a moment or a clock on a wall, and its type tells you which. Store the moment, remember the place, and decide whose day you count.</p>
+      <p class="links"><a href="timestamps/">read<span class="sr"> Timestamps and time zones</span></a> · <a href="../pdfs/timestamps-comic.pdf" download>PDF<span class="sr"> of Timestamps and time zones</span></a></p>
     </div>
   </article>
 
@@ -393,22 +464,32 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="acid-vs-eventual/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/acid-vs-eventual.webp" width="480" height="640" loading="lazy" alt=""></a>
-    <div>
-      <h3><a href="acid-vs-eventual/">ACID vs eventual consistency</a></h3>
-      <p class="meta">12 pages</p>
-      <p>With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers.</p>
-      <p class="links"><a href="acid-vs-eventual/">read<span class="sr"> ACID vs eventual consistency</span></a> · <a href="../pdfs/acid-vs-eventual-comic.pdf" download>PDF<span class="sr"> of ACID vs eventual consistency</span></a></p>
-    </div>
-  </article>
-
-  <article class="card">
     <a class="thumb" href="tests-vs-contracts/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/tests-vs-contracts.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h3><a href="tests-vs-contracts/">Data tests vs data contracts</a></h3>
       <p class="meta">12 pages</p>
       <p>A test finds bad rows after they land. A contract is agreed before the data is sent. Who finds out first, and who has to fix it?</p>
       <p class="links"><a href="tests-vs-contracts/">read<span class="sr"> Data tests vs data contracts</span></a> · <a href="../pdfs/tests-vs-contracts-comic.pdf" download>PDF<span class="sr"> of Data tests vs data contracts</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="hash-mask-encrypt/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/hash-mask-encrypt.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="hash-mask-encrypt/">Hash, mask, encrypt</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Mask to show a part, hash with a secret to match, encrypt to get the value back. Treat a hashed phone number as personal data.</p>
+      <p class="links"><a href="hash-mask-encrypt/">read<span class="sr"> Hash, mask, encrypt</span></a> · <a href="../pdfs/hash-mask-encrypt-comic.pdf" download>PDF<span class="sr"> of Hash, mask, encrypt</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="prompt-rag-fine-tuning/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/prompt-rag-fine-tuning.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="prompt-rag-fine-tuning/">Prompt, RAG, fine-tuning</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Give the chatbot a note, a library, or a school? Start with the prompt, look up facts with RAG, and fine-tune when the tone or the format is still wrong.</p>
+      <p class="links"><a href="prompt-rag-fine-tuning/">read<span class="sr"> Prompt, RAG, fine-tuning</span></a> · <a href="../pdfs/prompt-rag-fine-tuning-comic.pdf" download>PDF<span class="sr"> of Prompt, RAG, fine-tuning</span></a></p>
     </div>
   </article>
   </div>
