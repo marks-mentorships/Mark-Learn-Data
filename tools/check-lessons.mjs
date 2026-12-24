@@ -7,12 +7,16 @@
 //   1. At 1280 and 390 px, a new reader sees no link. An opened lesson is where to continue, and it is not read yet,
 //      not even when its end shows at once: then it takes 5 seconds. Two lessons read to the end give two ticks and a
 //      link to the third: after Back, after a reload and in another tab. The home page links the course opened last; a
-//      lesson that is only looked up again changes nothing. After the last lesson of a course nothing is left.
+//      lesson that is only looked up again changes nothing. After the last lesson the link goes to the first one left
+//      out, and it is gone when all are read. Back to a lesson moves the place back. A lesson that is no longer in the
+//      course is not linked.
 //   2. n and p go to the next and the previous lesson. They do nothing with a modifier key, in a field, or in the
 //      middle of a quiz that is answered with the keyboard.
 //   3. With localStorage blocked, full or broken the pages work, only without the ticks and the link.
 //   4. Every copy button of every page gives what the reader types, for a Mac and for Windows: no prompt, no output,
-//      no comment that zsh would trip over, and nothing that bash and zsh both refuse to read.
+//      no comment that zsh would trip over, and nothing that bash and zsh both refuse to read. A block with several
+//      prompts has no button: one Enter would run "look first" and "then delete" together. Text that is selected by
+//      hand does not get the word on the button.
 // Exit code 1 when a check fails.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -82,16 +86,30 @@ for (const width of [1280, 390]) {
   await open('/');
   await shows(0, terminal[0]);
   assert.match(await link.textContent(), /^continue: Terminal · /);
-  for (const last of [lessons.at(-1), terminal.at(-1)]) {
-    await open(last);
-    await readToEnd(page);
-    await page.locator('.pager [rel=next]').click(); // the next course
-    await page.waitForURL(/\/courses\/[\w-]+\/index\.html$/);
-  }
+  await open(lessons.at(-1));
+  await readToEnd(page);
+  await page.locator('.pager [rel=next]').click(); // the next course
+  await page.waitForURL(/\/courses\/[\w-]+\/index\.html$/);
   await open('/courses/sql/');
-  await shows(3);
-  await page.evaluate(() => { localStorage.clear(); dispatchEvent(new Event('pageshow')); }); // a page from the browser's page cache
-  await shows(0);
+  await shows(3, lessons[2]);
+  // the browser's page cache: Back shows a page as it was left, without a load. Here the next lesson is open in another tab
+  const back = data => page.evaluate(data => { if (data) localStorage.lessons = data; dispatchEvent(new Event('pageshow')); }, data);
+  await link.click();
+  await page.waitForURL('**' + lessons[2]);
+  const next = await page.context().newPage();
+  await next.goto(site + lessons[3]);
+  await next.close();
+  await back();
+  await open('/courses/sql/');
+  await shows(3, lessons[2]);
+  const stored = (last, read) => JSON.stringify({ last: last.map(path => ({ path, title: 'T', course: 'C' })), read: Object.fromEntries(read.map(path => [path, 1])) });
+  await back(stored(lessons, lessons));
+  await shows(lessons.length);
+  await back(stored(['/courses/sql/lessons/gone.html', terminal[0], lessons[0]], [lessons[0]]));
+  await shows(1);
+  await page.reload();
+  await open('/');
+  await shows(0, terminal[0]);
 
   const stays = async (key, why) => {
     await page.evaluate(() => { window.here = true; });
@@ -123,15 +141,13 @@ for (const width of [1280, 390]) {
   await goes('p', lessons[1]);
   await page.locator('.choice').first().click();
   await goes('n', lessons[2]);
-  console.log(`${width} px: two lessons read, two ticks, continue with the third, and nothing after the last; n and p go on and back`);
+  console.log(`${width} px: two lessons read, two ticks, continue with the third, also after the last, and nothing when all are read; n and p go on and back`);
 
   const store = data => { try { localStorage.setItem('lessons', data); } catch { /* full */ } };
-  const place = path => ({ path, title: 'T', course: 'C' });
   for (const [what, before, value] of [
     ['blocked', () => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } })],
     ['full', () => { for (let size = 2 ** 23; size; size >>= 1) try { localStorage.setItem('fill' + size, 'x'.repeat(size)); } catch { /* the rest is smaller */ } }],
-    ...['x', 'null', '5', '{}', '{"last":{},"read":{}}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":[]}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":{"5":5}}'].map(data => [data, store, data]),
-    ['a circle', store, JSON.stringify({ last: [place('/a')], read: { '/a': place('/b'), '/b': place('/a') } })],
+    ...['x', 'null', '5', '{}', '{"last":{},"read":{}}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":[]}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":{}}'].map(data => [data, store, data]),
   ]) {
     const { page, open, link } = await reader(width, before, value);
     for (const path of ['/', '/courses/sql/']) {
@@ -153,6 +169,15 @@ await pwd.open('/courses/terminal/lessons/stage1/pwd_ls_cd.html');
 await pwd.page.locator('.copy').first().click();
 await pwd.page.getByRole('status').getByText('copied').waitFor({ state: 'attached' });
 assert.equal(await pwd.page.evaluate(() => navigator.clipboard.readText()), 'pwd');
+const box = await pwd.page.locator('.cmd').first().boundingBox(); // select it by hand, a little too far
+await pwd.page.mouse.move(box.x + 18, box.y + 20);
+await pwd.page.mouse.down();
+await pwd.page.mouse.move(box.x + 150, box.y + box.height + 8, { steps: 5 });
+await pwd.page.mouse.up();
+await pwd.page.keyboard.press('ControlOrMeta+c');
+assert.equal(await pwd.page.evaluate(() => navigator.clipboard.readText()), '$ pwd\n/Users/sam/projects\n');
+await pwd.open('/courses/terminal/lessons/stage3/find.html');
+assert.deepEqual([await pwd.page.locator('pre', { hasText: 'look first' }).count(), await pwd.page.locator('.cmd', { hasText: 'look first' }).count()], [1, 0], 'a copy button on "look first, then delete"');
 
 const PROMPT = /^(\$|PS>) /, courses = resolve(import.meta.dirname, '../courses');
 const pages = ['', ...readdirSync(courses, { recursive: true }).filter(file => file.endsWith('.html') && file !== 'index.html')].map(file => '/courses/' + file);
@@ -179,7 +204,7 @@ for (const [platform, other] of [['MacIntel', '# WSL'], ['Win32', '# Mac']]) {
         const lines = copied.split('\n');
         for (const [i, line] of lines.entries()) {
           const at = rows.findIndex(row => row.replace(PROMPT, '').startsWith(line));
-          assert.ok(rows[at] !== undefined && (!prompts || PROMPT.test(rows[at]) || lines[i - 1]?.endsWith('\\')), 'not something to type: ' + where);
+          assert.ok(rows[at] !== undefined && (!prompts || (i ? lines[i - 1].endsWith('\\') : PROMPT.test(rows[at]))), 'not one command to type: ' + where);
           assert.ok(!line || !(rows[at] + (rows[at - 1]?.match(/^#.*/) ?? '')).includes(other), 'for the other system: ' + where);
           assert.doesNotMatch(line, /^(\$|PS>) |(^|\s)# /, 'a prompt or a comment: ' + where);
         }

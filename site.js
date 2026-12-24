@@ -22,7 +22,7 @@
   addEventListener('resize', function () { if (matchMedia('(min-width: 641px)').matches) setOpen(false); });
 })();
 
-// A copy button on every block of commands. The words and the look are those of the cheat sheet pages.
+// A copy button on a block of commands. The words and the look are those of the cheat sheet pages.
 (function () {
   var PROMPT = /^(\$|PS>) /m;
   var OTHER = /^Mac/.test(navigator.platform) ? /# WSL\b/ : /# Mac\b/; // says that a line is for the other system
@@ -32,9 +32,11 @@
   // shortcut: under a prompt only "\" carries a command on to the next line; read quotes and "<<" too when a lesson needs it
   function typed(text) {
     if (!PROMPT.test(text) && /<</.test(text)) return text.trim(); // a here-document: a # in it belongs to the file
-    var commands = text.match(/^(# .*\n)?(\$|PS>) (.*\\\n)*.*/gm) || text.split('\n'); // each with the comment above it
-    return commands.filter(function (command) { return !OTHER.test(command); }).join('\n')
-      .replace(/^(\$|PS>) /gm, '').replace(/^# .*\n?|[ \t]+# .*/gm, '').trim();
+    var commands = (text.match(/^(# .*\n)?(\$|PS>) (.*\\\n)*.*/gm) || text.split('\n')) // each with the comment above it
+      .filter(function (command) { return !OTHER.test(command); });
+    // Two prompts are two steps: run one, look, then run the next. Pasted together, one Enter runs both, and the second may delete.
+    if (PROMPT.test(text) && commands.length > 1) return '';
+    return commands.join('\n').replace(/^(\$|PS>) /gm, '').replace(/^# .*\n?|[ \t]+# .*/gm, '').trim();
   }
 
   var status = document.createElement('p'); // tells a screen reader what the button did
@@ -64,8 +66,9 @@
 })();
 
 // Lessons remember the reader, in this browser only. localStorage 'lessons' holds
-//   last: the place in each course, the newest course first: [{ path, title, course }]
-//   read: the lessons read to the end, each with the lesson after it: { path: { path, title, course } or null }
+//   last: each lesson opened, and the one after each lesson read, the newest first: [{ path, title, course }]
+//   read: the lessons read to the end: { path: 1 }
+// The first of `last` that was not read is where to continue.
 (function () {
   function load() {
     try {
@@ -88,19 +91,22 @@
   function lesson() {
     var article = document.querySelector('article'), here = location.pathname, next = pager.querySelector('[rel=next]');
     var course = document.querySelector('.crumbs a:last-of-type').textContent;
-    save(function (saved) {
-      if (here in saved.read) return; // looking something up again does not move the reader's place
-      saved.last = [{ path: here, title: article.querySelector('h1').textContent, course: course }]
-        .concat(saved.last.filter(function (place) { return place && place.course !== course; }));
-    });
+    function move(path, title) {
+      save(function (saved) {
+        if (here in saved.read) return; // looking something up again does not move the reader's place
+        saved.last = [{ path: path, title: title, course: course }].concat(saved.last.filter(function (at) { return at && at.path !== path; }));
+      });
+    }
+    function opened() { move(here, article.querySelector('h1').textContent); }
+    opened();
+    addEventListener('pageshow', opened); // back from the next lesson: the browser shows the page as it was left
     // Read: the reader got to the end of the text. A few lessons show their end at once: they count after 5 seconds,
     // from the moment the tab is looked at (a tab in the background draws no frame).
     function check() {
       if (article.getBoundingClientRect().bottom > innerHeight) return;
       removeEventListener('scroll', check);
-      save(function (saved) {
-        saved.read[here] = /\/lessons\//.test(next.pathname) ? { path: next.pathname, title: next.lastChild.textContent.trim(), course: course } : null;
-      });
+      if (/\/lessons\//.test(next.pathname)) move(next.pathname, next.lastChild.textContent.trim());
+      save(function (saved) { saved.read[here] = 1; });
     }
     addEventListener('scroll', check, { passive: true });
     requestAnimationFrame(function () { setTimeout(check, 5000); });
@@ -113,18 +119,17 @@
     link.className = 'btn hand';
     line.append(link);
     document.querySelector('main > .lede').after(line);
+    // A lesson can get a new name, or go. Only its course page can tell: it forgets the old place, for the home page too.
+    var paths = Array.from(lessons, function (a) { return a.pathname; }), folder = new URL('lessons/', location).pathname;
+    if (paths.length) save(function (saved) {
+      saved.last = saved.last.filter(function (at) { return at && (paths.includes(at.path) || String(at.path).indexOf(folder) !== 0); });
+    });
     function show() {
-      var saved = load(), here = new URL('.', location).pathname; // '/' or '/courses/sql/'
+      var saved = load();
       lessons.forEach(function (a) { a.classList.toggle('read', a.pathname in saved.read); });
-      var place = saved.last.map(function (at) {
-        // a lesson that was read: go on to the one after it, but once only, because lessons can change places
-        while (at && at.path in saved.read) {
-          var after = saved.read[at.path];
-          saved.read[at.path] = null;
-          at = after;
-        }
-        return at;
-      }).filter(function (at) { return at && at.title && String(at.path).indexOf(here) === 0; })[0];
+      var place = saved.last.find(function (at) {
+        return at && at.title && !(at.path in saved.read) && (paths.length ? paths.includes(at.path) : /^\//.test(at.path));
+      });
       line.hidden = !place;
       if (!place) return;
       link.href = place.path;

@@ -58,7 +58,7 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 
 /* the copy button on a block of commands (site.js): on the top line of the box, so it covers no text and moves nothing */
 .cmd { position:relative; }
-.cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; }
+.cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; -webkit-user-select:none; user-select:none; } /* not in a selection made by hand */
 .cmd .copy::after { content:""; position:absolute; inset:-8px -6px; } /* room for a finger */
 
 /* mentor call: at the end of comics, lessons and the catalogue */
