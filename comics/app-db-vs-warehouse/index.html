@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/app-db-vs-warehouse/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>App database vs warehouse, the short comic | Learn Data</title>
+<meta name="description" content="The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why.">
+<meta property="og:title" content="App database vs warehouse, the short comic | Learn Data">
+<meta property="og:description" content="The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/app-db-vs-warehouse/">
+<meta property="og:image" content="https://marklearndata.com/comics/app-db-vs-warehouse/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic App database vs warehouse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/app-db-vs-warehouse/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="app-db-vs-warehouse" data-course="sql">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/app-db-vs-warehouse-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">App database vs warehouse</span></h1>
+  <p class="lede">The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why. 12 pages: scroll to read, or <a href="../../pdfs/app-db-vs-warehouse-comic.pdf" download>download the PDF</a> (3.9 MB). To work with it yourself, take <a href="../../courses/sql/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. The app database keeps booking 44 as one whole row. The warehouse keeps the same booking as one cell in each column strip.">
+  <img src="images/1-01-why-twice.png" srcset="images/1-01-why-twice.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A booking often lives in two places: in the database behind the app, and as a copy in the warehouse, a database for questions.">
+  <img src="images/1-02-two-questions.png" srcset="images/1-02-two-questions.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. The app wants one booking with all its columns. A report wants one column of all the bookings.">
+  <img src="images/1-03-rows-in-pages.png" srcset="images/1-03-rows-in-pages.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A row store keeps all the columns of one booking side by side, and packs whole bookings into pages, usually 8 KB each.">
+  <img src="images/1-04-find-one.png" srcset="images/1-04-find-one.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. To show one booking, the app database follows its index and reads only 4 pages, index included. The whole table has 147,800.">
+  <img src="images/1-05-add-one-column.png" srcset="images/1-05-add-one-column.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. To add up one column, a row store reads every page of the table, with all the other columns too.">
+  <img src="images/1-06-one-strip-each.png" srcset="images/1-06-one-strip-each.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A column store keeps each column in its own strip, so the same sum reads one strip: 42 MB, where the row store reads 1,211 MB.">
+  <img src="images/1-07-small-when-alike.png" srcset="images/1-07-small-when-alike.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Values in one column look alike, so they compress well. A dictionary keeps each city name once and a short code per row: 82 MB becomes 4.7 MB.">
+  <img src="images/1-08-one-booking-in.png" srcset="images/1-08-one-booking-in.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A new booking goes to one place in a row store and to twelve strips in a column store, so most warehouses like big batches.">
+  <img src="images/1-09-two-crowds.png" srcset="images/1-09-two-crowds.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. OLTP is many people with tiny questions, OLAP is a few people with heavy ones. The words name the work. Most OLTP databases store rows, most OLAP databases store columns.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. The screens of the app use the app database. Questions over many rows use the warehouse. A small company can start with a read replica.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. The app reads and writes whole rows, reports read a few columns of many rows. Row stores and column stores are each built for one of the two.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
