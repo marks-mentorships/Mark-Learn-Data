@@ -22,13 +22,20 @@ table rules 11 to 19 in `comics/data-modeling/BRIEF.md`.
 
 - The cover shows the title, one drawing that already holds the difference, and no more than one line of text.
 - One idea a page. The drawing must make sense without the bubbles.
+- One picture carries the comic and comes back on most pages, changed a little each time. In ETL vs ELT it is a
+  door into the warehouse: the T stands in front of it or behind it. Helpers that several pages share may go in
+  `comics/<slug>/kit.js`, loaded with a second `// kit:` line.
+- Vary the pages. On at least 5 of the 12, do something else than two people with two bubbles along the bottom:
+  one person beside the drawing, a person inside it, three people, or nobody.
+- At most two grey notes on a page. A page that needs more has too many ideas.
 - The same thing looks the same in every comic: a database is a `cyl()`, a screen or a query is a `frame()`, a
   file is a `rect()` with its name on it, a table has a header row and a line under it.
 - The first page with people names their job: "an, analyst", "tuan, engineer", "linh, founder", "hoa,
   marketing", "bao, sales".
 - The textbook name of an idea (OLTP, MPP, 2NF, WAL) stands in a "Reader gets" line, because those lines
   feed the site search. Explain the name on the same page.
-- `1-10` helps the reader decide: the options side by side, each with "take this when ...".
+- `1-10` helps the reader decide: one wide box per option, each with a small version of the main picture, its
+  name and "take this when ...". Each reason is true for that option only.
 - `1-11` has three takeaways in an's words, then "in one breath:" and one sentence a reader can say in an
   interview.
 - Be fair to both sides. Write "most" or "usually" where there are exceptions.
@@ -46,6 +53,12 @@ Look for these first:
 - table columns lined up with spaces: the font is not monospaced, so place each column by its x
 - feet, labels or text in the signature corner
 - a PNG older than its script: render all 12 pages again at the end
+- a term without an explanation on the page where it first shows
+- one word with two meanings (load, join), or one thing with two names (home and listing)
+- a number without its unit, or "all" and "never" where the source has exceptions
+- a caption that does not break at the end of its sentence
+- table names or headers that touch a line, and a cylinder whose lid does not meet its walls
+- a `BRIEF.md` that no longer matches the pages, or a card text of more than two sentences
 
 ## Data
 
@@ -132,6 +145,48 @@ page is 8 KB. Three rules for the pages:
 
 - 5.8 MB as a star, with city, region and country as text on every home. 5.5 MB split into three tables. The three
   text columns are 22 MB as plain text and 1.6 MB stored. Say that the split saves "less than a tenth".
+
+Measured on 2026-12-25 on the same laptop. Print "on our laptop" or "about" next to a time.
+
+**hash-mask-encrypt** (Python, one core, the made-up number `0123456789`)
+
+- Its SHA-256 starts with `84d89877`. The laptop finds it again in 1.5 s by hashing the numbers that start with 012,
+  one after the other. All 10 million of them take 4.3 s. Keep "that start with 012" in the sentence.
+- Hashed with a secret (HMAC), there are 0 matches in the same 10 million tries. Whoever has the secret finds the
+  number in 4.3 s, so the secret has to stay secret.
+- The same secret gives the same text every time, so a join works. Two secrets give two texts, and the join breaks.
+  For a text on a page, take a made-up secret and write it down in the comic's `BRIEF.md`, so that it can be checked.
+
+**vm-container-serverless** (Docker on a Mac, the image was already there)
+
+- A container starts, prints one line and is gone in about 0.4 s. The same line without a container: 0.016 s. The image
+  is 43 MB to download and 200 MB on the disk.
+- This is the container alone. On a Mac, containers run inside a small Linux machine, and that one was already on.
+  Nobody measured a VM or a serverless function: print no time for them.
+
+**sql-vs-nosql** (MongoDB 8 and Postgres 18, the 400 bookings, counts only)
+
+- The screen of booking 44 with guest, home, city, payment and review: 1 document, or 6 tables and 5 joins.
+- Home 2 gets a new name: 28 documents change, or 1 row.
+- A typing mistake in a field name, `has_pol` for `has_pool`: MongoDB takes it, unless the collection has a rule
+  (`$jsonSchema`). Then it says `Document failed validation`. Postgres says
+  `column "has_pol" of relation "listings" does not exist`.
+- "What did guests from Singapore pay, per room type?" The tables answer with 4 joins: entire home 115,250,000,
+  private room 49,700,000, shared room 17,550,000 VND, refunds taken off. The documents give an empty answer and no
+  error, because the guest's country is not in them. With the country added to 376 documents, the sums are the same.
+  Write "these documents do not hold the answer", not "MongoDB cannot": it has a join too (`$lookup`).
+- 15 of the 400 bookings name a guest (81, 82, 83) who is not in `users.csv`, and 9 have no guest. A foreign key in
+  Postgres refuses the 15. MongoDB takes them.
+
+**star-vs-one-big-table** (DuckDB, 10 million bookings, every home and every guest has a name of its own)
+
+- 146 MB as a star, 398 MB as one big table, 2.7 times more. As Parquet: 247 and 503 MB.
+- Words that repeat pack very well: seven columns such as city, country, room type and month are 546 MB as plain text
+  and 28 MB in the file. Names do not: home title, guest name and email are 567 MB as plain text and 241 MB in the
+  file. Without those three, the big table is only 8% bigger than the star.
+- Revenue per city and month: 34 ms with the star, 25 ms with the big table. Revenue per guest country: 34 and 12 ms.
+  The answers are the same. The big table is a little faster because it needs no join. Nobody would notice, so say so.
+- One home gets a new name: 1 row in the star, about 100 rows in the big table. In the 400 bookings: 36 for home 8.
 
 The table, so that anyone can build it again (DuckDB, run in a copy of `learn_data_modeling`):
 
