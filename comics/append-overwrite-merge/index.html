@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/append-overwrite-merge/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Append, overwrite, merge, the short comic | Learn Data</title>
+<meta name="description" content="Sooner or later, the same job runs twice. Append, overwrite a day, or merge by id: see which ones keep the table right, and when to take each.">
+<meta property="og:title" content="Append, overwrite, merge, the short comic | Learn Data">
+<meta property="og:description" content="Sooner or later, the same job runs twice. Append, overwrite a day, or merge by id: see which ones keep the table right, and when to take each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/append-overwrite-merge/">
+<meta property="og:image" content="https://marklearndata.com/comics/append-overwrite-merge/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Append, overwrite, merge.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/append-overwrite-merge/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="append-overwrite-merge" data-course="ingestion">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/append-overwrite-merge-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Append, overwrite, merge</span></h1>
+  <p class="lede">Sooner or later, the same job runs twice. Append, overwrite a day, or merge by id: see which ones keep the table right, and when to take each. 12 pages: scroll to read, or <a href="../../pdfs/append-overwrite-merge-comic.pdf" download>download the PDF</a> (3.2 MB). To work with it yourself, take <a href="../../courses/ingestion/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. The same job ran twice. An append adds the rows again, and an overwrite or a merge leaves the table as it was after the first run.">
+  <img src="images/1-01-two-totals.png" srcset="images/1-01-two-totals.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A job that copies new rows can run twice. The report then shows 9,000,000 VND instead of 4,500,000, and nothing in the report warns you.">
+  <img src="images/1-02-why-twice.png" srcset="images/1-02-why-twice.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A retry is normal: a job can write its rows and crash before it reports success, and the scheduler cannot see the difference, so if it is set to try again, it runs the job a second time.">
+  <img src="images/1-03-append.png" srcset="images/1-03-append.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Append adds the new rows and never looks at the old ones. It is simple and fast, and a second run adds the same rows again.">
+  <img src="images/1-04-idempotent.png" srcset="images/1-04-idempotent.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A job is idempotent when, with the same input, one run or five runs leave the same table.">
+  <img src="images/1-05-overwrite-one-day.png" srcset="images/1-05-overwrite-one-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Overwrite deletes one day and writes it again (delete+insert). In one transaction all of it happens or nothing, so nobody sees an empty day.">
+  <img src="images/1-06-merge-on-a-key.png" srcset="images/1-06-merge-on-a-key.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A merge compares rows by a key, here the id: a known id is updated, a new id is inserted. This is also called an upsert.">
+  <img src="images/1-07-blind-spots.png" srcset="images/1-07-blind-spots.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Append keeps the doubles until somebody drops them by id, overwrite misses a late row of an older day, and a plain merge keeps deleted rows and needs a real key.">
+  <img src="images/1-08-not-today.png" srcset="images/1-08-not-today.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A job that asks the clock which day it is loads another day when it runs late, so give it the day as a parameter.">
+  <img src="images/1-09-backfill.png" srcset="images/1-09-backfill.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A backfill runs the job again for days in the past. With an idempotent job March stays at 79 bookings, with append it becomes 158.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Append for events that never change, overwrite for a day you can fetch again in full, merge for rows that change later.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Plan for the second run: make the write idempotent by overwriting a whole day or merging on a key, and append what never changes.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
