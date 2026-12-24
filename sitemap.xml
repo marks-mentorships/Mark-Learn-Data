@@ -13,6 +13,7 @@
   <url><loc>https://marklearndata.com/comics/bronze-silver-gold/</loc></url>
   <url><loc>https://marklearndata.com/comics/capstone/</loc></url>
   <url><loc>https://marklearndata.com/comics/cicd/</loc></url>
+  <url><loc>https://marklearndata.com/comics/correlation-vs-causation/</loc></url>
   <url><loc>https://marklearndata.com/comics/csv-vs-parquet/</loc></url>
   <url><loc>https://marklearndata.com/comics/dashboards/</loc></url>
   <url><loc>https://marklearndata.com/comics/data-modeling/</loc></url>
@@ -31,12 +32,14 @@
   <url><loc>https://marklearndata.com/comics/normal-forms/</loc></url>
   <url><loc>https://marklearndata.com/comics/prompt-rag-fine-tuning/</loc></url>
   <url><loc>https://marklearndata.com/comics/python/</loc></url>
+  <url><loc>https://marklearndata.com/comics/replication-vs-sharding/</loc></url>
   <url><loc>https://marklearndata.com/comics/scd-vs-snapshots/</loc></url>
   <url><loc>https://marklearndata.com/comics/single-node-vs-distributed/</loc></url>
   <url><loc>https://marklearndata.com/comics/snowflake/</loc></url>
   <url><loc>https://marklearndata.com/comics/spark/</loc></url>
   <url><loc>https://marklearndata.com/comics/sql-vs-nosql/</loc></url>
   <url><loc>https://marklearndata.com/comics/sql/</loc></url>
+  <url><loc>https://marklearndata.com/comics/star-vs-one-big-table/</loc></url>
   <url><loc>https://marklearndata.com/comics/star-vs-snowflake/</loc></url>
   <url><loc>https://marklearndata.com/comics/streaming/</loc></url>
   <url><loc>https://marklearndata.com/comics/terminal/</loc></url>
