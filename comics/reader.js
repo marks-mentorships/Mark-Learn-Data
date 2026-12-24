@@ -1,4 +1,4 @@
-// Shared comic reader. Progressive enhancement: without it the page is still 48 images in a column.
+// Shared comic reader. Progressive enhancement: without it the page is still a column of images.
 (() => {
   // series order; tools/build-comics-index.mjs reads this list, so keep one ['slug', 'title'] per line
   const SERIES = [
@@ -20,6 +20,9 @@
     ['cicd', 'CI/CD'],
     ['ai-agents', 'AI agents'],
     ['capstone', 'The capstone'],
+  ];
+  // the short comics, in the same format; the <body> of each one names its course in data-course
+  const CONCEPTS = [
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;
@@ -107,18 +110,20 @@
 
   const nav = make('nav', { className: 'series' });
   nav.setAttribute('aria-label', 'More comics');
-  const at = SERIES.findIndex(([s]) => s === slug);
+  const list = CONCEPTS.some(([s]) => s === slug) ? CONCEPTS : SERIES;
+  const at = list.findIndex(([s]) => s === slug);
   const link = (entry, rel, before, after) => entry
     ? make('a', { href: '../' + entry[0] + '/', rel, textContent: before + entry[1] + after })
     : make('span');
   nav.append(
-    link(SERIES[at - 1], 'prev', '← previous: ', ''),
-    make('a', { href: '../', textContent: 'all comics' }),
-    link(SERIES[at + 1], 'next', 'next: ', ' →'));
-  // a comic and its course share a slug (tools/build-comics-index.mjs checks it); the first comic has no course
+    link(list[at - 1], 'prev', '← previous: ', ''),
+    make('a', { href: list === CONCEPTS ? '../#concepts' : '../', textContent: 'all comics' }),
+    link(list[at + 1], 'next', 'next: ', ' →'));
+  // a long comic and its course share a slug, a short one has data-course (tools/build-comics-index.mjs checks both);
+  // the first comic has no course
   const first = slug === SERIES[0][0];
   const course = make('p', { className: 'resume' }, make('a', {
-    href: '../../courses/' + (first ? '' : slug + '/'),
+    href: '../../courses/' + (first ? '' : (document.body.dataset.course ?? slug) + '/'),
     textContent: first ? 'now try it: pick a course →' : 'now try it: take the course →',
   }));
   pagesBox.after(course, nav);

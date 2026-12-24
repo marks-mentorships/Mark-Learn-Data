@@ -51,6 +51,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | [dbt](comics/dbt/) | 48 | Loose SQL scripts become a tested dbt project. [PDF](pdfs/dbt-comic.pdf). |
 | [Learn Airflow](comics/airflow/) | 48 | Cron scripts become Airflow pipelines. [PDF](pdfs/airflow-comic.pdf). |
 | [Learn Spark](comics/spark/) | 48 | A log too big for one laptop. [PDF](pdfs/spark-comic.pdf). |
+| [Short comics](comics/#concepts) | 12 each | One choice per comic: which one, and when. Each has its own PDF. |
 
 ## Layout
 
@@ -178,6 +179,16 @@ also strips image metadata).
 4. Make its small cover (`courses/covers/<slug>.webp`, see above). To show it on the home page, add it to the root
    `index.html`. Add a row to the Comics table above.
 5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
+
+A short comic is 12 pages about one choice: which one, and when. The steps are the same, except:
+
+- [comics/BRIEF.md](comics/BRIEF.md) holds the rules all short comics share. There is no cast page and there are no
+  chapters, so `index.html` has no chapter links.
+- `<body data-comic="<slug>" data-course="<course>">` names the folder in `courses/` that the last link opens.
+- The comic goes in `CONCEPTS` in `comics/reader.js`, not in `SERIES`, and not in `ABOUT`: its card on `/comics/` shows
+  the `<meta name="description">` of its own page.
+- It gets no row in the Comics table, because one row stands for all of them. Keep their number even: the cards stand
+  in two columns.
 
 Rules:
 
