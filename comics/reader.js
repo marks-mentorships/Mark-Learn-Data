@@ -27,10 +27,16 @@
     ['index-vs-partition', 'Index, partition, cluster'],
     ['single-node-vs-distributed', 'Single node vs distributed'],
     ['traditional-vs-cloud-warehouse', 'Traditional vs cloud warehouse'],
+    ['csv-vs-parquet', 'CSV vs Parquet'],
+    ['lake-warehouse-lakehouse', 'Lake, warehouse, lakehouse'],
     ['etl-vs-elt', 'ETL vs ELT'],
+    ['full-incremental-cdc', 'Full load, incremental, CDC'],
     ['normal-forms', 'Normal forms 1, 2, 3'],
+    ['star-vs-snowflake', 'Star vs snowflake schema'],
     ['kimball-vs-inmon', 'Kimball vs Inmon'],
     ['scd-vs-snapshots', 'SCD types vs snapshots'],
+    ['bronze-silver-gold', 'Bronze, silver, gold'],
+    ['extract-vs-live', 'BI extract vs live query'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;
