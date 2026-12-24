@@ -1,0 +1,18 @@
+/* A cheat sheet as a page (cheatsheets/<slug>/index.html): what site.css and courses/lessons.css do not cover. */
+.lede { margin:0 0 8px; }
+.links { font-family:var(--hand); font-size:1.15rem; margin:0; }
+section h2 { color:var(--violet); }
+dl, dd { margin:0; }
+/* one entry: the code, then what it does. Side by side where there is room */
+.entry { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:2px 20px; align-items:center; margin:0 0 10px; }
+.wide .entry { grid-template-columns:minmax(0,1fr); }
+.entry pre { margin:0; padding:8px 12px; font-size:.85rem; }
+.entry dd { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--grey); line-height:1.4; }
+/* the entry a search result links to */
+.entry:target pre { border-color:var(--violet); background:var(--hi); }
+.copy { flex:none; padding:8px 0 8px 8px; font-size:1.05rem; }
+@media (max-width:700px) {
+  .entry { grid-template-columns:minmax(0,1fr); margin-bottom:14px; }
+  .entry pre { padding:8px 10px; font-size:13px; } /* a 42-character line fits a 390 px phone */
+}
+@media print { .copy { display:none; } }
