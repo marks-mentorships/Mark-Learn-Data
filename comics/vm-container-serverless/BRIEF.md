@@ -52,7 +52,7 @@ GROUP BY 1 ORDER BY 1;
 - The job itself, the holiday and the ten minutes are made up. The pages say "say the job needs ten minutes".
 - 10 minutes of 24 hours: 1 of 144 parts, 2.5 degrees of the dial. The other time is 23 hours 50 minutes.
 - About 0.4 s: a container that starts, prints one line and is gone, on our laptop, image already there. Measured
-  number of `comics/BRIEF.md`. Nobody measured a VM or a function, so the pages give no time for them.
+  number of `comics/BRIEF.md`: `docker run --rm --pull=never python:3.13-slim python -c "print('done')"`, the middle one of five runs. Nobody measured a VM or a function, so the pages give no time for them.
 - 1-06: 5 computers with 8 containers are 40. After one breaks, 4 computers with 10 are 40. The page says "what if".
 
 ## Sources
