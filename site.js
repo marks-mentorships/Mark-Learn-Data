@@ -25,29 +25,16 @@
 // A copy button on every block of commands. The words and the look are those of the cheat sheet pages.
 (function () {
   var PROMPT = /^(\$|PS>) /m;
-  // One piece of a command: a comment (1), "\" and what follows it, a quoted string, a here-document up to its
-  // last line, or any other character. Pieces may hold line ends, and the command goes on after those.
-  var PIECE = /((?:^|[ \t]+)#(?!!).*)|\\[\s\S]|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|<<-?[ \t]*(["']?)(\w+)\2[\s\S]*?\n[ \t]*\3$|./gm;
-  var MINE = /^Mac/.test(navigator.platform) ? 'Mac' : 'WSL';
+  var OTHER = /^Mac/.test(navigator.platform) ? /# WSL\b/ : /# Mac\b/; // says that a line is for the other system
 
-  // What the reader types. Where lines start with a prompt, the other lines are what the terminal prints back.
-  // Comments go: zsh, the shell of a Mac, takes a typed "# Mac" for two more words of the command. They also
-  // say which system a line is for ("# Mac", "# WSL"), at its end or above it: the other system's lines go too.
+  // What the reader types. In a block with prompts, the other lines are what the terminal prints back.
+  // Comments go: zsh, the shell of a Mac, takes a pasted "# Mac" for two more words of the command.
+  // shortcut: under a prompt only "\" carries a command on to the next line; read quotes and "<<" too when a lesson needs it
   function typed(text) {
-    var start = PROMPT.test(text) ? '(?:\\$|PS>) ' : '';
-    var commands = text.match(new RegExp('^' + start + '(?:' + PIECE.source + ')+|^#.*', 'gm')) || [];
-    var heading;
-    return commands.map(function (command) {
-      var system;
-      command = command.replace(PROMPT, '').replace(PIECE, function (piece, comment) {
-        if (!comment) return piece;
-        system = (/#\s*(Mac|WSL)\b/.exec(comment) || [])[1];
-        return '';
-      });
-      if (!command) heading = system;
-      system = system || heading;
-      return system && system !== MINE ? '' : command;
-    }).filter(Boolean).join('\n');
+    if (!PROMPT.test(text) && /<</.test(text)) return text.trim(); // a here-document: a # in it belongs to the file
+    var commands = text.match(/^(# .*\n)?(\$|PS>) (.*\\\n)*.*/gm) || text.split('\n'); // each with the comment above it
+    return commands.filter(function (command) { return !OTHER.test(command); }).join('\n')
+      .replace(/^(\$|PS>) /gm, '').replace(/^# .*\n?|[ \t]+# .*/gm, '').trim();
   }
 
   var status = document.createElement('p'); // tells a screen reader what the button did
@@ -106,19 +93,17 @@
       saved.last = [{ path: here, title: article.querySelector('h1').textContent, course: course }]
         .concat(saved.last.filter(function (place) { return place && place.course !== course; }));
     });
-    // Read: the end of the text has been on the screen, or was passed (the End key jumps over it), and the page
-    // was open for 5 seconds. Without the seconds, a short lesson would count as soon as it is opened.
-    var opened; // when the tab was first looked at: the observer reports once at that moment
-    new IntersectionObserver(function (reports, observer) {
-      opened = opened || Date.now();
-      if (!reports.pop().isIntersecting) return;
-      observer.disconnect();
-      setTimeout(function () {
-        save(function (saved) {
-          saved.read[here] = next && /\/lessons\//.test(next.pathname) ? { path: next.pathname, title: next.lastChild.textContent.trim(), course: course } : null;
-        });
-      }, Math.max(0, opened + 5000 - Date.now()));
-    }, { rootMargin: '9999999px 0px 0px' }).observe(article.lastElementChild);
+    // Read: the reader got to the end of the text. A few lessons show their end at once: they count after 5 seconds,
+    // from the moment the tab is looked at (a tab in the background draws no frame).
+    function check() {
+      if (article.getBoundingClientRect().bottom > innerHeight) return;
+      removeEventListener('scroll', check);
+      save(function (saved) {
+        saved.read[here] = /\/lessons\//.test(next.pathname) ? { path: next.pathname, title: next.lastChild.textContent.trim(), course: course } : null;
+      });
+    }
+    addEventListener('scroll', check, { passive: true });
+    requestAnimationFrame(function () { setTimeout(check, 5000); });
   }
 
   // the home page and a course page: a link to where the reader stopped, and on a course page a tick at each lesson read
@@ -132,8 +117,12 @@
       var saved = load(), here = new URL('.', location).pathname; // '/' or '/courses/sql/'
       lessons.forEach(function (a) { a.classList.toggle('read', a.pathname in saved.read); });
       var place = saved.last.map(function (at) {
-        // a lesson that was read: go on to the one after it. n ends a circle, after lessons changed places
-        for (var n = 0; at && at.path in saved.read && n < 999; n++) at = saved.read[at.path];
+        // a lesson that was read: go on to the one after it, but once only, because lessons can change places
+        while (at && at.path in saved.read) {
+          var after = saved.read[at.path];
+          saved.read[at.path] = null;
+          at = after;
+        }
         return at;
       }).filter(function (at) { return at && at.title && String(at.path).indexOf(here) === 0; })[0];
       line.hidden = !place;
@@ -149,15 +138,15 @@
 
 // n and p: the next and the previous lesson, as in the terminal
 (function () {
-  var tabbing = false; // the reader moves around with the keyboard
-  document.addEventListener('pointerdown', function () { tabbing = false; });
+  var pointer = false; // the reader's last move was with a mouse or a finger
+  document.addEventListener('pointerdown', function () { pointer = true; });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Tab') tabbing = true;
+    if (e.key === 'Tab') pointer = false;
     var rel = { n: 'next', p: 'prev' }[e.key];
     var link = rel && document.querySelector('.pager [rel=' + rel + ']');
     if (!link || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-    var quiz = tabbing && e.target.closest('.quiz');
+    var quiz = !pointer && e.target.closest('.quiz');
     if (quiz && quiz.querySelector('.choice:enabled')) return; // in the middle of the questions
     link.click();
   });
