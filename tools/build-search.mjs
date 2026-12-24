@@ -1,10 +1,11 @@
-// Build search/index.json from the comics, decks, glossary page, web lessons and course catalogue.
-// Usage: node tools/build-search.mjs   (after build-glossary, build-catalogue and sync-lessons)
+// Build search/index.json from the comics, decks, glossary page, cheat sheet pages, web lessons and course catalogue.
+// Usage: node tools/build-search.mjs   (after build-glossary, build-catalogue, build-cheatsheets-index and sync-lessons)
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { gzipSync } from 'node:zlib';
 import { PRIVATE } from './course-blocks.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,6 +16,9 @@ const text = html => html.replace(/<[^>]*>/g, '')
   .replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (all, e) => e[0] === '#' ? String.fromCodePoint(Number('0' + e.slice(1))) : ENTITIES[e] ?? all)
   .replace(/\s+/g, ' ').trim();
 assert.equal(text('<h2>a &amp; <code>&gt;&#62;&#x3e;</code></h2>'), 'a & >>>');
+// the search page's own code: how it splits text into words (words), which words it skips (filler), how it ranks (rank)
+const search = {};
+vm.runInNewContext(read('search/search.js'), search);
 
 const entries = [];
 
@@ -48,8 +52,24 @@ for (const c of courses) {
   entries.push({ t: 'course', n: c.title, u: 'courses/#' + c.slug, s: c.description + (c.status === 'live' ? '' : ' (coming soon)') });
 }
 
-for (const { slug, title: course } of courses.filter(c => c.webLessons).sort((a, b) => a.slug < b.slug ? -1 : 1)) { // the other course pages have no lessons
-  const files = readdirSync(join(ROOT, 'courses', slug, 'lessons'), { recursive: true }).filter(f => f.endsWith('.html')).sort();
+// cheat sheets: each sheet's page, and every line on it
+for (const c of courses) {
+  const page = read('cheatsheets', c.slug, 'index.html');
+  const lines = [...page.matchAll(/<div class="entry" id="(e\d+)"><dt><pre><code>([\s\S]*?)<\/code><\/pre><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)];
+  assert.equal(lines.length, page.split('<dt>').length - 1, c.slug + ': a cheat sheet entry is not in the shape this script reads');
+  assert.ok(lines.length, c.slug + ': no entries on the cheat sheet page');
+  const boxes = [...page.matchAll(/<h2>\d+\. (.*?)<\/h2>/g)].map(m => text(m[1]));
+  entries.push({ t: 'sheet', n: c.title + ' cheat sheet', u: `cheatsheets/${c.slug}/`, s: boxes.join(' · ') });
+  for (const [, id, code, note] of lines) entries.push({ t: 'line', n: text(code), u: `cheatsheets/${c.slug}/#${id}`, s: text(note), c: c.title });
+}
+
+// Lessons, in learning order: when two lessons match as well, the one a learner meets first is listed first.
+// The other course pages have no lessons.
+const JUNK = /^(?=.*\d)[\da-f]{7,}$|^\d{5,}$/; // a commit hash, a long number
+for (const { slug, title: course } of courses.filter(c => c.webLessons)) {
+  const order = read('courses', slug, 'index.html'); // lists the lessons in course order
+  const files = readdirSync(join(ROOT, 'courses', slug, 'lessons'), { recursive: true }).filter(f => f.endsWith('.html'))
+    .sort((a, b) => order.indexOf(`"lessons/${a}"`) - order.indexOf(`"lessons/${b}"`));
   for (const file of files) {
     const u = `courses/${slug}/lessons/${file}`;
     const article = read(u).match(/<article>([\s\S]*?)<\/article>/)?.[1];
@@ -57,7 +77,13 @@ for (const { slug, title: course } of courses.filter(c => c.webLessons).sort((a,
     assert.ok(title, u + ': no <article>');
     const headings = [...article.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)].map(m => text(m[1]))
       .filter(h => h !== 'Do the exercises in your terminal'); // boilerplate on every page
-    entries.push({ t: 'lesson', n: title, u, s: headings.join(' · '), c: course + ' course' });
+    const s = headings.join(' · ');
+    // The text of the lesson, kept small for a phone: each word once, in a to z order (it compresses better),
+    // without the words the title and headings already have, filler words and junk. k: used three times or more.
+    const uses = new Map(), shown = new Set(search.words(title + ' ' + s));
+    for (const w of search.words(text(article.replace(/<[^>]*>/g, ' ')))) uses.set(w, (uses.get(w) ?? 0) + 1);
+    const rest = [...uses.keys()].filter(w => !shown.has(w) && !search.filler(w) && !JUNK.test(w)).sort();
+    entries.push({ t: 'lesson', n: title, u, s, k: rest.filter(w => uses.get(w) > 2).join(' '), b: rest.filter(w => uses.get(w) < 3).join(' '), c: course + ' course' });
   }
 }
 
@@ -65,16 +91,37 @@ const json = '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]\n';
 assert.doesNotMatch(json, /&(ldquo|rdquo|lsquo|rsquo|mdash|ndash|hellip|amp|nbsp|#\d+);/, 'undecoded entity in the index');
 assert.doesNotMatch(json, new RegExp('marks-mentorships/' + PRIVATE), 'private repo link in the index');
 
-// self-check of the ranking on the real index
-const sandbox = {};
-vm.runInNewContext(read('search/search.js'), sandbox);
-const top = q => sandbox.rank(entries, q).slice(0, 5);
+// self-check of the ranking: on five made-up entries, then on the real index
+const made = [
+  { t: 'lesson', n: 'git revert: undo a commit safely', u: 'revert', s: 'Why revert is safe', k: 'history', b: 'hash' },
+  { t: 'lesson', n: 'How to write a commit message', u: 'message', s: 'Subject line', k: 'amend', b: 'history revert undo' },
+  { t: 'line', n: 'git revert HEAD', u: 'line', s: 'undo the last commit with a new commit', c: 'Git and GitHub' },
+  { t: 'comic', n: 'Git and GitHub, page 18', u: 'comic', s: 'git revert undoes one old commit', c: 'Git and GitHub' },
+  { t: 'term', n: 'CTE', u: 'cte', s: 'A named query inside a query.' },
+];
+const found = q => search.rank(made, q).map(e => e.u).join(' ');
+assert.equal(found('undo commit'), 'revert message line comic');
+assert.equal(found('how do i undo a commit'), found('undo commit'), 'filler words must not rule an entry out');
+assert.equal(found('what is a cte'), 'cte');
+assert.equal(found('how to'), 'message', 'a query of filler words only still searches');
+assert.equal(found('how to commit 5'), 'message revert line comic', 'a title that has the filler words comes first');
+assert.equal(found('revert'), 'revert line comic message', 'a title, then a cheat sheet line or shown text, then the text of a lesson');
+assert.equal(found('history'), 'revert message', 'a word a lesson uses often (k) beats one it uses once (b)');
+assert.equal(found('hash'), 'revert');
+
+const top = q => search.rank(entries, q).slice(0, 5);
 for (const q of ['pipe', 'incremental', 'warehouse', 'rebase']) assert.ok(top(q).length, q + ': no results');
 assert.ok(top('pipe').some(e => e.t === 'term' && e.n === 'Pipe'), 'pipe: glossary term not in the top 5');
-assert.equal(sandbox.rank(entries, 'rebase zzzz').length, 0, 'every query word must match');
-assert.equal(sandbox.rank(entries, ' -- ').length, 0);
+assert.equal(search.rank(entries, 'rebase zzzz').length, 0, 'every query word must match');
+assert.equal(search.rank(entries, ' -- ').length, 0);
+// plain questions, a word that only the text of a lesson has, and the cheat sheets
+assert.ok(top('how do i undo a commit')[0]?.u.startsWith('courses/git-github/lessons/'), 'undo a commit: a Git lesson must come first');
+assert.ok(search.rank(entries, 'date_trunc').some(e => e.t === 'lesson'), 'date_trunc: no lesson found by its text');
+assert.equal(top('sql cheat sheet')[0]?.u, 'cheatsheets/sql/');
+assert.ok(search.rank(entries, 'coalesce').some(e => e.t === 'line' && e.c === 'SQL'), 'coalesce: the line of the SQL cheat sheet is not found');
 
 writeFileSync(join(ROOT, 'search/index.json'), json);
 const count = {};
 for (const e of entries) count[e.t] = (count[e.t] ?? 0) + 1;
-console.log(`search/index.json: ${entries.length} entries, ${Buffer.byteLength(json)} bytes`, count);
+// a phone downloads the gzipped size before the first result shows: watch it when you add text
+console.log(`search/index.json: ${entries.length} entries, ${Buffer.byteLength(json)} bytes, ${gzipSync(json).length} gzipped`, count);

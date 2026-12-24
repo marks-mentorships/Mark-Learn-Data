@@ -2,6 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marklearndata.com/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/ai-agents/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/airflow/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/capstone/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/cicd/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/dashboards/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/data-modeling/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/dbt/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/docker/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/git-github/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/ingestion/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/python/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/snowflake/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/spark/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/sql/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/streaming/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/terminal/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/terraform/</loc></url>
   <url><loc>https://marklearndata.com/comics/</loc></url>
   <url><loc>https://marklearndata.com/comics/ai-agents/</loc></url>
   <url><loc>https://marklearndata.com/comics/airflow/</loc></url>
