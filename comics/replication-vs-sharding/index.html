@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/replication-vs-sharding/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Replication vs sharding, the short comic | Learn Data</title>
+<meta name="description" content="Replication copies all the data to more machines, for more readers and a spare. Sharding splits the data, for more writes and more room.">
+<meta property="og:title" content="Replication vs sharding, the short comic | Learn Data">
+<meta property="og:description" content="Replication copies all the data to more machines, for more readers and a spare. Sharding splits the data, for more writes and more room.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/replication-vs-sharding/">
+<meta property="og:image" content="https://marklearndata.com/comics/replication-vs-sharding/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Replication vs sharding.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/replication-vs-sharding/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="replication-vs-sharding" data-course="streaming">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/replication-vs-sharding-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Replication vs sharding</span></h1>
+  <p class="lede">Replication copies all the data to more machines, for more readers and a spare. Sharding splits the data, for more writes and more room. 12 pages: scroll to read, or <a href="../../pdfs/replication-vs-sharding-comic.pdf" download>download the PDF</a> (4.1 MB). To work with it yourself, take <a href="../../courses/streaming/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. Replication is a photocopier, and every copy holds all the data. Sharding is a pair of scissors, and each machine holds a part.">
+  <img src="images/1-01-too-busy.png" srcset="images/1-01-too-busy.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. Before you add machines, find out who keeps the database busy: the people who only ask (reads) or the people who change something (writes). A bigger machine (vertical scaling) is the first step, but there is always a biggest one.">
+  <img src="images/1-02-copies.png" srcset="images/1-02-copies.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Replication keeps a full copy of the data on other machines. The main database (the primary) takes the changes, and the copies (read replicas) answer the questions.">
+  <img src="images/1-03-a-spare.png" srcset="images/1-03-a-spare.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. When the main database dies, a copy can take over (failover). But a copy is not a backup: a row that somebody deletes in the main database is soon deleted in the copy too.">
+  <img src="images/1-04-every-write-everywhere.png" srcset="images/1-04-every-write-everywhere.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Copies scale reads, not writes. Every copy has to write every change too, and every copy needs room for all the data.">
+  <img src="images/1-05-split-by-guest.png" srcset="images/1-05-split-by-guest.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Sharding splits the rows over several machines. With user_id % 4, four machines hold 90, 88, 97 and 116 bookings. Nine more bookings have no guest, so they need a rule of their own. Each part is a shard.">
+  <img src="images/1-06-the-key-decides.png" srcset="images/1-06-the-key-decides.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. The shard key picks the machine. With the guest as the key, &quot;show me guest 5&quot; asks one machine, and &quot;show me home 8&quot; has to ask all four. Choose the key by the question you ask most, and check that it spreads the rows.">
+  <img src="images/1-07-one-more-machine.png" srcset="images/1-07-one-more-machine.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. From four to five machines, user_id % 5 moves 308 of 391 bookings (resharding). Many systems cut the data into many small pieces first. With 20 pieces, only four pieces move, with 79 bookings.">
+  <img src="images/1-08-when-the-line-is-cut.png" srcset="images/1-08-when-the-line-is-cut.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. The CAP theorem: when the line between two copies is cut (a network partition), a copy must refuse (consistency) or give an answer that may be old (availability). While the line works, you can have both if the copy waits for the news, so &quot;two out of three&quot; misleads.">
+  <img src="images/1-09-both.png" srcset="images/1-09-both.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Many large systems do both: they split the data into shards, and every shard has its own copies. Kafka calls such a part a partition, and usually keeps copies of each one.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Fix slow queries, then take a bigger machine (vertical scaling). Take copies for too many reads or for a spare. Take shards last, when the writes or the data are too much for the biggest machine (horizontal scaling).">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Replication copies all the data, for more readers and a spare. Sharding splits the data, for more writes and more room. First a bigger machine, then copies, and shards last.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
