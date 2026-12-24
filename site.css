@@ -56,6 +56,11 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .card { border:2px solid var(--ink); border-radius:var(--sketch); padding:20px 22px; margin:0 0 24px; }
 .card p { margin:8px 0; }
 
+/* the copy button on a block of commands (site.js): on the top line of the box, so it covers no text and moves nothing */
+.cmd { position:relative; }
+.cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; }
+.cmd .copy::after { content:""; position:absolute; inset:-8px -6px; } /* room for a finger */
+
 /* mentor call: at the end of comics, lessons and the catalogue */
 .mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
 .mentor-call p { margin:0; font-size:22px; }
@@ -115,5 +120,5 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 }
 @media print {
   .site-header { position:static; }
-  .consent, .mentor-call { display:none !important; }
+  .consent, .mentor-call, .cmd .copy { display:none !important; }
 }

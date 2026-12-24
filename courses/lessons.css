@@ -14,6 +14,8 @@ td code, th code { overflow-wrap:normal; }
 blockquote { margin:16px 0; padding:2px 16px; border-left:4px solid var(--blue); color:var(--grey); }
 li { margin:4px 0; }
 .tag { display:inline-block; font-size:.85rem; color:var(--grey); border:2px solid var(--ink); border-radius:var(--soft); padding:0 8px; }
+/* a lesson the reader has read to its end (site.js) */
+.read::after { content:"\2713"; content:"\2713" / "read"; display:inline-block; margin-left:.4em; color:var(--violet); font-weight:700; }
 .run { border:2px solid var(--ink); border-radius:var(--sketch); padding:8px 22px 12px; margin:40px 0; }
 .run h2 { margin:12px 0 4px; font-size:1.5rem; }
 .run pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
