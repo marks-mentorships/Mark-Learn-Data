@@ -60,7 +60,8 @@ for (const c of courses) {
   assert.ok(lines.length, c.slug + ': no entries on the cheat sheet page');
   const boxes = [...page.matchAll(/<h2>\d+\. (.*?)<\/h2>/g)].map(m => text(m[1]));
   entries.push({ t: 'sheet', n: c.title + ' cheat sheet', u: `cheatsheets/${c.slug}/`, s: boxes.join(' · ') });
-  for (const [, id, code, note] of lines) entries.push({ t: 'line', n: text(code), u: `cheatsheets/${c.slug}/#${id}`, s: text(note), c: c.title });
+  // an entry with a box for each command ('apart' in its sheet.js): a dot between them, so they do not read as one
+  for (const [, id, code, note] of lines) entries.push({ t: 'line', n: text(code.replaceAll('</pre>', ' · ')), u: `cheatsheets/${c.slug}/#${id}`, s: text(note), c: c.title });
 }
 
 // Lessons, in learning order: when two lessons match as well, the one a learner meets first is listed first.
@@ -118,6 +119,7 @@ assert.equal(search.rank(entries, ' -- ').length, 0);
 assert.ok(top('how do i undo a commit')[0]?.u.startsWith('courses/git-github/lessons/'), 'undo a commit: a Git lesson must come first');
 assert.ok(search.rank(entries, 'date_trunc').some(e => e.t === 'lesson'), 'date_trunc: no lesson found by its text');
 assert.equal(top('sql cheat sheet')[0]?.u, 'cheatsheets/sql/');
+assert.equal(top('brew install tree')[0]?.n, 'brew install tree · sudo apt install tree');
 assert.ok(search.rank(entries, 'coalesce').some(e => e.t === 'line' && e.c === 'SQL'), 'coalesce: the line of the SQL cheat sheet is not found');
 
 writeFileSync(join(ROOT, 'search/index.json'), json);
