@@ -126,6 +126,35 @@ Switched to branch 'main'
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>git status</code> prints <code>HEAD detached at 8a66ff9</code>. What does it mean?</legend>
+      <button type="button" class="choice"><b>a</b> The repository is damaged and needs repair</button>
+      <button type="button" class="choice" data-correct><b>b</b> HEAD points at a commit, not at a branch</button>
+      <button type="button" class="choice"><b>c</b> Your last commit failed and was not saved</button>
+      <button type="button" class="choice"><b>d</b> You have merge conflicts to resolve first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Detached means <code>HEAD</code> points straight at a commit instead of a branch name. It happens when you check out a hash or a tag, and during a bisect. It is not an error.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are on a detached HEAD and made a commit you want to keep. What do you run before you leave?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git commit --amend --no-edit</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git switch main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git push origin HEAD</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git switch -c my-work</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git switch -c my-work</code> makes a branch at the current commit and attaches <code>HEAD</code> to it. If you switch to <code>main</code> first, no name points at the commit and it is easy to lose.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You checked out the tag <code>v1.0.0</code> to run the old release. You never made a branch. Is it safe to do <code>git switch main</code> afterwards?</legend>
+      <button type="button" class="choice"><b>a</b> No, switching away deletes the tag v1.0.0</button>
+      <button type="button" class="choice"><b>b</b> No, git deletes the release files for good</button>
+      <button type="button" class="choice" data-correct><b>c</b> Yes, you made no commits, so nothing is lost</button>
+      <button type="button" class="choice"><b>d</b> Yes, but only after running git bisect reset</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Looking around on a detached HEAD changes nothing. The tag stays, and <code>git switch main</code> takes you back. Git only warns you when you leave commits behind.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="bisect_bug.html"><span>&larr; Previous</span> git bisect: find the commit that broke it</a><a rel="next" href="tag_versions.html"><span>Next &rarr;</span> Tags: name a version</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

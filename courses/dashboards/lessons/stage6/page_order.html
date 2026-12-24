@@ -218,6 +218,75 @@ $22,970
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What should a reader see first on a dashboard page?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The few key numbers the team watches</button>
+      <button type="button" class="choice"><b>b</b> The table of every booking behind the numbers</button>
+      <button type="button" class="choice"><b>c</b> A long note on how each query was written</button>
+      <button type="button" class="choice"><b>d</b> The smallest breakdown, such as one city by day</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A page reads from top to bottom: KPI row, trend, breakdown, then detail rows. The key numbers answer the main question at once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. An has twelve numbers that someone might like. How many belong in the KPI row?</legend>
+      <button type="button" class="choice"><b>a</b> All twelve, so nobody has to ask for one</button>
+      <button type="button" class="choice" data-correct><b>b</b> Three to five of the most important</button>
+      <button type="button" class="choice"><b>c</b> Only one, because a row cannot hold more</button>
+      <button type="button" class="choice"><b>d</b> As many as fit on the screen without scrolling</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With more than five numbers nothing stands out. Other numbers can go lower on the page.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A KPI shows <code>2,268</code> paid bookings for February 2026 with the delta <code>-23.0%</code>, compared with January. What does it say?</legend>
+      <button type="button" class="choice"><b>a</b> February had 23.0% of the bookings that January had</button>
+      <button type="button" class="choice"><b>b</b> February had 23 bookings fewer than January had</button>
+      <button type="button" class="choice" data-correct><b>c</b> February had 23.0% fewer bookings than January</button>
+      <button type="button" class="choice"><b>d</b> Bookings will fall by 23.0% again next month</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A percent delta is the change relative to the earlier period: 2,268 / 2,947 - 1 is about -23.0%. It says nothing about the next month.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. For which metric should you pass <code>delta_color=&quot;inverse&quot;</code> to <code>st.metric</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Paid revenue, because money matters the most</button>
+      <button type="button" class="choice"><b>b</b> Any metric that happens to be down this month</button>
+      <button type="button" class="choice"><b>c</b> Paid bookings, because it is a count, not money</button>
+      <button type="button" class="choice" data-correct><b>d</b> Cancellation rate, because a rise is bad news</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>inverse</code> makes a rise red and a fall green. That fits metrics where up is bad. It depends on the meaning of the metric, not on which way it moved this month.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. The cancellation rate goes from 8.75% to 7.22%. Which sentence is correct?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It fell by about 1.5 percentage points</button>
+      <button type="button" class="choice"><b>b</b> It fell by about 1.5 percent of its old value</button>
+      <button type="button" class="choice"><b>c</b> It fell by about 17.5 percentage points</button>
+      <button type="button" class="choice"><b>d</b> It fell to about 1.5 percent of all bookings</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 8.75 - 7.22 = 1.53 percentage points. Relative to the old rate that is 1.53 / 8.75, about 17.5 percent.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. The city bars add up to more than the paid revenue KPI above them. What is the most likely cause?</legend>
+      <button type="button" class="choice"><b>a</b> Streamlit rounds each bar up before drawing it</button>
+      <button type="button" class="choice" data-correct><b>b</b> The city query uses another status or date filter</button>
+      <button type="button" class="choice"><b>c</b> A bar chart cannot show sums that match a metric</button>
+      <button type="button" class="choice"><b>d</b> The cache always returns old rows to charts first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The parts and the total must use the same definition and the same period. Compare the <code>WHERE</code> clauses of the two queries.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. A script calls <code>st.altair_chart(...)</code> and then, further down, <code>st.metric(...)</code>. Neither uses a column or container. Where does the metric appear?</legend>
+      <button type="button" class="choice"><b>a</b> Above the chart, as metrics always go first</button>
+      <button type="button" class="choice"><b>b</b> Beside the chart, in a second column</button>
+      <button type="button" class="choice" data-correct><b>c</b> Below the chart, following the call order</button>
+      <button type="button" class="choice"><b>d</b> Wherever the reader last dragged it to</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Streamlit adds elements to the page in the order the script calls them. To move the metric up, move its code up.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>8. The average booking value is <code>431.8100036</code>. Which is the best way to show it in a KPI?</legend>
+      <button type="button" class="choice"><b>a</b> <code>431.8100036</code></button>
+      <button type="button" class="choice"><b>b</b> <code>431.810 USD</code></button>
+      <button type="button" class="choice"><b>c</b> <code>0.00043M</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>$432</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Round to what the reader can use. Whole dollars are enough to compare months, and <code>$</code> says it is money.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/caching.html"><span>&larr; Previous</span> Cache the queries</a><a rel="next" href="../stage7/how_dashboards_break.html"><span>Next &rarr;</span> How dashboards break</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -122,6 +122,27 @@ ssh-add ~/.ssh/id_ed25519
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which file is your SSH public key?</legend>
+      <button type="button" class="choice"><b>a</b> <code>~/.ssh/id_ed25519</code></button>
+      <button type="button" class="choice"><b>b</b> <code>~/.ssh/known_hosts</code></button>
+      <button type="button" class="choice"><b>c</b> <code>~/.ssh/authorized_keys</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>~/.ssh/id_ed25519.pub</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ssh-keygen</code> makes a pair. The <code>.pub</code> file is the public key (the padlock) and is the one you give to GitHub. The file without <code>.pub</code> is the private key and must never be shared.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You want help with SSH in a GitHub issue. Which key file is safe to paste there?</legend>
+      <button type="button" class="choice"><b>a</b> The private key, <code>id_ed25519</code>, so that helpers can test your setup</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only the public key, <code>id_ed25519.pub</code></button>
+      <button type="button" class="choice"><b>c</b> Both files, <code>id_ed25519</code> and <code>id_ed25519.pub</code>, so nothing is missing</button>
+      <button type="button" class="choice"><b>d</b> Neither file needs care, because GitHub hides keys that you paste</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Anyone with your private key can act as you on GitHub. Only the <code>.pub</code> file is safe to share. If a private key leaks, remove the matching key on GitHub and make a new pair.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_config.html"><span>&larr; Previous</span> Git: tell it who you are</a><a rel="next" href="github_ssh.html"><span>Next &rarr;</span> Give GitHub your public key</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

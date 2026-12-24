@@ -193,6 +193,75 @@ docker run --rm -e CITY=Hanoi python:3.13.18-slim-bookworm python -c 'import os;
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A container you started an hour ago no longer answers. What do you run first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>docker ps -a</code>, to see whether it runs and how it ended</button>
+      <button type="button" class="choice"><b>b</b> <code>docker rm</code> and then <code>docker run</code>, to get a fresh one that works</button>
+      <button type="button" class="choice"><b>c</b> <code>docker build</code> again, in case the image is out of date</button>
+      <button type="button" class="choice"><b>d</b> <code>docker ps</code>, which lists every container that ever ran on your computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> State comes first. <code>-a</code> also lists stopped containers, and the STATUS column shows the exit code. Plain <code>docker ps</code> hides them, and removing the container throws away its logs.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A container from a python image stops at once. You want to see which files are in its working folder. What do you run?</legend>
+      <button type="button" class="choice"><b>a</b> <code>docker exec -it</code> on the stopped container, with <code>ls</code> as the command</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>docker run --rm -it</code> with the image name and <code>sh</code> at the end</button>
+      <button type="button" class="choice"><b>c</b> <code>docker logs</code> with the container name, which prints the folder</button>
+      <button type="button" class="choice"><b>d</b> <code>docker compose config</code>, which lists the files in the image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker exec</code> needs a running container. A new container from the same image with <code>sh</code> in place of the normal command lets you look around with <code>pwd</code> and <code>ls</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>docker compose ps -a</code> shows <code>db</code> as Exited and <code>api</code> as Created. Where do you start reading?</legend>
+      <button type="button" class="choice"><b>a</b> The logs of <code>api</code>, because it is the service that people actually open</button>
+      <button type="button" class="choice"><b>b</b> The last line of the whole output of <code>docker compose logs</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> The logs of <code>db</code>, and the first error in them</button>
+      <button type="button" class="choice"><b>d</b> The Dockerfile of <code>api</code>, line by line</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>api</code> never started, so it has nothing in its logs. It is waiting for <code>db</code>. Fix the service that fails first; later errors are often caused by it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>up</code> fails with <code>port is already allocated</code> for the line <code>127.0.0.1:18088:80</code>. What do you change?</legend>
+      <button type="button" class="choice"><b>a</b> The <code>80</code>, because two containers cannot both use it inside</button>
+      <button type="button" class="choice"><b>b</b> The <code>127.0.0.1</code>, so that the port is open to your whole network</button>
+      <button type="button" class="choice"><b>c</b> The service name, so that Docker sees a new service</button>
+      <button type="button" class="choice" data-correct><b>d</b> The <code>18088</code>, the port on your computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each container has its own network, so many can use port 80 inside. A port on your computer can be taken only once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A loader in a container says <code>Connection refused</code> to <code>127.0.0.1</code> port 5432. The database runs in another service of the same stack. Why?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Inside the loader, <code>127.0.0.1</code> is the loader itself</button>
+      <button type="button" class="choice"><b>b</b> The database port must be published to your computer first</button>
+      <button type="button" class="choice"><b>c</b> The password is wrong, so the database refuses the loader</button>
+      <button type="button" class="choice"><b>d</b> Containers can only talk to each other through your computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>localhost</code> and <code>127.0.0.1</code> mean the container you are in. Use the service name of the database as the host. No published port is needed, and a wrong password gives <code>password authentication failed</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A job ends with exit code 137 and no error in its logs. How do you find out whether it ran out of memory?</legend>
+      <button type="button" class="choice"><b>a</b> Nothing to check, because code 137 always means out of memory</button>
+      <button type="button" class="choice" data-correct><b>b</b> Read <code>OOMKilled</code> with <code>docker inspect</code></button>
+      <button type="button" class="choice"><b>c</b> Search the logs again for the word <code>memory</code>, further up in the output</button>
+      <button type="button" class="choice"><b>d</b> Look at the size of the image with <code>docker images</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 137 means the process was killed from outside. <code>docker kill</code> gives 137 too. <code>OOMKilled</code> is true only when memory was the reason, and the killed program cannot log it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. A variable in your <code>compose.yaml</code> does not seem to have the value you expect. What does <code>docker compose config</code> show you?</legend>
+      <button type="button" class="choice"><b>a</b> The logs of every service, merged in the order of their times</button>
+      <button type="button" class="choice"><b>b</b> The exit code of each container in the stack</button>
+      <button type="button" class="choice" data-correct><b>c</b> The file as Compose reads it, with the values filled in</button>
+      <button type="button" class="choice"><b>d</b> The files that are inside each image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker compose config</code> prints the file after Compose has read it. It also reports YAML mistakes. It does not show what happened at run time; for that use <code>ps -a</code> and <code>logs</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>8. Postgres starts in Compose and <code>ps -a</code> shows it as Exited with code 1. You have not looked further. What is the next step?</legend>
+      <button type="button" class="choice"><b>a</b> Add <code>trust</code> to the settings so that no password is needed</button>
+      <button type="button" class="choice"><b>b</b> Run <code>docker compose down -v</code> and start the stack one more time</button>
+      <button type="button" class="choice"><b>c</b> Open a shell in the stopped container with <code>docker exec</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> Read <code>docker compose logs db</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> After the state come the logs. Postgres says there why it stopped, for example that no password was set. Changing things before reading them is guessing.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/operate_a_stack.html"><span>&larr; Previous</span> Run a stack day to day</a><a rel="next" href="../stage9/disk_and_prune.html"><span>Next &rarr;</span> Disk space and safe cleanup</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

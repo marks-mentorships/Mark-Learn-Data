@@ -176,6 +176,43 @@ WHERE listing_id = 8 AND is_current;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A booking is made on day <code>d</code>. Which condition picks the version that was valid on <code>d</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>valid_from &lt;= d AND d &lt; valid_to</code></button>
+      <button type="button" class="choice"><b>b</b> <code>valid_from &lt;= d AND is_current = true</code></button>
+      <button type="button" class="choice"><b>c</b> <code>valid_from BETWEEN d AND valid_to</code></button>
+      <button type="button" class="choice"><b>d</b> <code>d &gt;= valid_to AND d &lt; valid_from + 1</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The day is on or after <code>valid_from</code> and before <code>valid_to</code>. You also match on the natural key, such as <code>listing_id</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A guest books on 2020-01-04 and checks in on 2020-03-01. The price changed on 2020-02-01 and was agreed at booking. Which date do you use to look up the version?</legend>
+      <button type="button" class="choice"><b>a</b> 2020-03-01, the day of the stay</button>
+      <button type="button" class="choice"><b>b</b> 2020-02-01, the day the price changed</button>
+      <button type="button" class="choice" data-correct><b>c</b> 2020-01-04, the day of the booking</button>
+      <button type="button" class="choice"><b>d</b> The day on which you run the load</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The fact records a booking, and the price was agreed then. Use the date of the event the fact records.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Version 1 ends with <code>valid_to</code> 2020-02-01. Version 2 has <code>valid_from</code> 2020-02-01. Which version does a booking made on 2020-02-01 belong to?</legend>
+      <button type="button" class="choice"><b>a</b> Version 1, because its end is that day</button>
+      <button type="button" class="choice"><b>b</b> Both, so the booking appears twice</button>
+      <button type="button" class="choice"><b>c</b> Neither, so the booking is dropped</button>
+      <button type="button" class="choice" data-correct><b>d</b> Version 2, as <code>valid_to</code> is left out</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The range includes <code>valid_from</code> and leaves out <code>valid_to</code>. So the change day belongs to the new version.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A manager asks: &quot;How much did we earn, over all time, from listings that are private rooms today?&quot; How do you get the room type?</legend>
+      <button type="button" class="choice"><b>a</b> From the version that <code>listing_key</code> points at</button>
+      <button type="button" class="choice" data-correct><b>b</b> From the current row of that <code>listing_id</code></button>
+      <button type="button" class="choice"><b>c</b> From the oldest row of the same <code>listing_id</code></button>
+      <button type="button" class="choice"><b>d</b> From every row of the listing, then add them</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> &quot;Today&quot; means as it is now: go from the fact to its version, then through <code>listing_id</code> to the row with <code>is_current</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/scd_type2.html"><span>&larr; Previous</span> Type 2: rows with a lifetime</a><a rel="next" href="loading_history.html"><span>Next &rarr;</span> Load new versions every day</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -100,6 +100,27 @@ ID  TITLE           BRANCH     CREATED AT
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You push a brand new branch <code>add-about</code> for the first time. Which command also links it to <code>origin/add-about</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push origin add-about</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git push --force origin add-about</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git push -u origin add-about</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git pull origin add-about</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-u</code> (<code>--set-upstream</code>) sets the link between your local branch and the remote one. After that, plain <code>git push</code> and <code>git pull</code> on that branch know where to go.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In a terminal, you run <code>gh pr create</code> from a branch you never pushed. What does <code>gh</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> It stops and tells you to run <code>git push</code> yourself before trying again</button>
+      <button type="button" class="choice"><b>b</b> It creates the PR first and pushes the branch afterwards on its own</button>
+      <button type="button" class="choice" data-correct><b>c</b> It asks where to push the branch, pushes it, then opens the PR</button>
+      <button type="button" class="choice"><b>d</b> It asks you to pick a new base branch, then opens the PR for you</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> GitHub can only see what is on <code>origin</code>. So <code>gh</code> asks &quot;Where should we push the 'add-about' branch?&quot;, pushes it, and then opens the PR. It prints &quot;you must first push the current branch&quot; only when it cannot ask, for example in a script.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="github_flow.html"><span>&larr; Previous</span> The GitHub flow</a><a rel="next" href="merge_pr.html"><span>Next &rarr;</span> Merge a pull request</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

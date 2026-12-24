@@ -209,6 +209,49 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the difference between Git and GitHub?</legend>
+      <button type="button" class="choice"><b>a</b> They are two names for the same program, one for each system</button>
+      <button type="button" class="choice"><b>b</b> GitHub is the tool on your computer and Git is the website</button>
+      <button type="button" class="choice" data-correct><b>c</b> Git keeps history on your computer, GitHub hosts repos online</button>
+      <button type="button" class="choice"><b>d</b> Git only works on Mac, and GitHub only works on Windows machines</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git is the history tool that runs on your computer. GitHub is a website that hosts Git repos and adds pull requests, issues and Actions. You can use Git without GitHub.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is <code>gh</code>?</legend>
+      <button type="button" class="choice"><b>a</b> A Git command that prints the commit history of one file</button>
+      <button type="button" class="choice"><b>b</b> A package manager that installs tools on a Mac</button>
+      <button type="button" class="choice"><b>c</b> A setting stored inside the file ~/.gitconfig</button>
+      <button type="button" class="choice" data-correct><b>d</b> GitHub's command-line tool, which runs in your terminal</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh</code> is the GitHub CLI. It opens pull requests, creates repos and checks Actions from the terminal. It is a separate program from <code>git</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You need an internet connection to make a commit.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A commit is saved on your own computer. You only need the internet to push to or pull from GitHub.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In the course window, which key checks your work on an exercise?</legend>
+      <button type="button" class="choice"><b>a</b> <code>n</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>v</code></button>
+      <button type="button" class="choice"><b>c</b> <code>x</code></button>
+      <button type="button" class="choice"><b>d</b> <code>h</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>v</code> runs the verifier. <code>n</code> moves on once the exercise passes, <code>h</code> shows hints, and <code>x</code> gives you a fresh playground folder.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Where do you type the Git commands for an exercise?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> In a second terminal tab, in playground/&lt;exercise&gt;/</button>
+      <button type="button" class="choice"><b>b</b> In the course window, right after pressing the <code>l</code> key</button>
+      <button type="button" class="choice"><b>c</b> In your web browser, on the page of the lesson</button>
+      <button type="button" class="choice"><b>d</b> In PowerShell, if you are on a Windows computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The course window only listens for its keys. Do the work in a second tab. On Windows, that tab is Ubuntu, not PowerShell.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="git_on_mac.html"><span>Next &rarr;</span> Git on your Mac</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

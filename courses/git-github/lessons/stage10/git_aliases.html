@@ -115,6 +115,49 @@ git config --global diff.colorMoved default
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command makes <code>git st</code> run <code>git status -sb</code> in every repo on your computer?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git alias st &quot;status -sb&quot;</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git config alias.st &quot;status -sb&quot;</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git config --global alias.st &quot;status -sb&quot;</code></button>
+      <button type="button" class="choice"><b>d</b> <code>alias st='git status -sb'</code> typed into the file <code>~/.zshrc</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A Git alias is a setting named <code>alias.&lt;name&gt;</code>, and <code>--global</code> saves it in <code>~/.gitconfig</code> for every repo. Option b only affects one repo. Option d is a shell alias, which you would type as <code>st</code>, not <code>git st</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Where does Git store the aliases you set with <code>--global</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> In the file <code>~/.gitconfig</code></button>
+      <button type="button" class="choice"><b>b</b> In <code>~/.zshrc</code> or <code>~/.bashrc</code></button>
+      <button type="button" class="choice"><b>c</b> In the <code>.git</code> folder of the current repo</button>
+      <button type="button" class="choice"><b>d</b> In the file <code>~/.ssh/config</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> All <code>git config --global</code> settings go into <code>~/.gitconfig</code>, under a heading such as <code>[alias]</code>. <code>~/.zshrc</code> and <code>~/.bashrc</code> hold shell aliases, which are a different thing.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>git lg</code> is <code>log --oneline --graph --all</code>. It draws <code>main</code> but not your unmerged branch <code>add-hours</code>. What did you most likely leave out?</legend>
+      <button type="button" class="choice"><b>a</b> <code>--oneline</code></button>
+      <button type="button" class="choice"><b>b</b> <code>--graph</code></button>
+      <button type="button" class="choice"><b>c</b> <code>--global</code> on the alias</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>--all</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>--all</code>, <code>git log</code> only walks back from the branch you are on. <code>--all</code> adds every branch and tag, so unmerged branches appear in the graph.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A shell alias <code>alias gs='git status'</code> in <code>~/.zshrc</code> on your Mac also works in your WSL Ubuntu terminal.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A shell alias lives in one shell's file on one computer. Mac's <code>~/.zshrc</code> does not reach WSL, and WSL reads <code>~/.bashrc</code>. A Git alias in <code>~/.gitconfig</code> works in whatever shell runs Git on that machine.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does <code>git config --global push.autoSetupRemote true</code> change?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The first <code>git push</code> of a new branch sets its upstream, so no <code>-u</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git push</code> always pushes every local branch to GitHub at once</button>
+      <button type="button" class="choice"><b>c</b> <code>git push</code> skips the check for new commits that others made on GitHub</button>
+      <button type="button" class="choice"><b>d</b> <code>git push</code> deletes the branch on GitHub after its pull request is merged</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The setting makes Git do what <code>git push -u origin &lt;branch&gt;</code> does on the first push of a branch with no upstream. It needs Git 2.37 or newer.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage9/tag_versions.html"><span>&larr; Previous</span> Tags: name a version</a><a rel="next" href="worktrees.html"><span>Next &rarr;</span> git worktree</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

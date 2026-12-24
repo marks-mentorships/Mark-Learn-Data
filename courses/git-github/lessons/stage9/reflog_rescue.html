@@ -101,6 +101,35 @@ d13d075 HEAD@{3}: commit (initial): Add home page
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You ran <code>git reset --hard HEAD~1</code> and the last commit vanished from <code>git log</code>. Which command lists it so you can get its hash?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git log --all</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git reflog</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git status</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git revert HEAD</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git reflog</code> is the diary of where <code>HEAD</code> has been, so the commit you reset away is still listed. <code>git log</code> follows branches, and no branch reaches the lost commit any more.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git reflog</code> shows <code>f109120 HEAD@{1}: commit: Add pricing page</code>. You want to keep that commit without moving <code>main</code>. Which command?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git reset --hard f109120</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git revert f109120 --no-edit</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git cherry-pick f109120</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git branch rescue f109120</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git branch rescue &lt;hash&gt;</code> puts a new branch name on the lost commit and leaves <code>main</code> alone. <code>reset --hard</code> would move your current branch and rewrite your files. <code>cherry-pick</code> copies the commit onto <code>main</code>, so it moves <code>main</code>, and <code>revert</code> adds a commit that undoes it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A teammate lost a commit on their own laptop. Your <code>git reflog</code> has no line for it. Why can't your reflog help them?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It is local, so it only knows your own computer</button>
+      <button type="button" class="choice"><b>b</b> It is wiped by every git push to GitHub</button>
+      <button type="button" class="choice"><b>c</b> It only keeps entries made on the main branch</button>
+      <button type="button" class="choice"><b>d</b> Only the owner of the repo is allowed to read it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The reflog lives in your own <code>.git</code> folder. <code>git push</code> does not send it and a fresh clone starts empty. Entries also expire, after 90 days by default.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/rewrite_rules.html"><span>&larr; Previous</span> Rewriting history safely</a><a rel="next" href="bisect_bug.html"><span>Next &rarr;</span> git bisect: find the commit that broke it</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

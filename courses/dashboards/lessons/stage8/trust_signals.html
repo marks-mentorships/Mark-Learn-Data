@@ -122,6 +122,75 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A page says <code>Updated at 05:10</code>. What does that tell the reader for certain?</legend>
+      <button type="button" class="choice"><b>a</b> Bookings up to 05:10 today are all on the page</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only that a job ran at that time of day</button>
+      <button type="button" class="choice"><b>c</b> The numbers were tested and passed at 05:10</button>
+      <button type="button" class="choice"><b>d</b> The last booking was made at 05:10 today</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A job can run and load nothing new. <code>Data through 2026-03-31</code> comes from the data itself, so it says how far the data really reaches.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. How should you choose the age at which a page warns that its data is old?</legend>
+      <button type="button" class="choice"><b>a</b> Use 2 days for every dashboard in every company</button>
+      <button type="button" class="choice"><b>b</b> Pick the longest delay that has ever happened</button>
+      <button type="button" class="choice" data-correct><b>c</b> Base it on how often the data is loaded</button>
+      <button type="button" class="choice"><b>d</b> Warn on each visit, so that nobody is surprised</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A limit fits the loading schedule: a delay that is normal for a weekly load is a fault for a daily one. This course uses more than 2 days. A warning that always shows gets ignored.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Where should the text of a metric definition live?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> In one shared file that the pages read</button>
+      <button type="button" class="choice"><b>b</b> Typed into each page next to the number</button>
+      <button type="button" class="choice"><b>c</b> In a chat message that is pinned for the team</button>
+      <button type="button" class="choice"><b>d</b> In the head of the person who wrote the query</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With one file, <code>metrics/metrics.yml</code> in this course, one edit changes every page that reads it. Typed copies drift apart.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>help=</code> do in <code>st.metric</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Prints the text in large letters under the value</button>
+      <button type="button" class="choice" data-correct><b>b</b> Adds a tooltip beside the label of the metric</button>
+      <button type="button" class="choice"><b>c</b> Opens a documentation page in a new browser tab</button>
+      <button type="button" class="choice"><b>d</b> Replaces the label when the value is missing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>help=</code> adds a small question mark. The reader points at it to read the text, so the page stays short.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Why does each dashboard need one named owner?</legend>
+      <button type="button" class="choice"><b>a</b> Streamlit will not start an app that has no owner</button>
+      <button type="button" class="choice"><b>b</b> So that nobody else is able to open the page</button>
+      <button type="button" class="choice"><b>c</b> So that the database can run its queries faster</button>
+      <button type="button" class="choice" data-correct><b>d</b> So a reader knows whom to ask and who fixes it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A named owner answers questions and repairs the page. When a whole team owns it, each person assumes another one will.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A dashboard has an owner, but nobody has opened it in 90 days. What should happen to it under this course's rule?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Retire it, because nobody is using it</button>
+      <button type="button" class="choice"><b>b</b> Keep it, because somebody still owns it</button>
+      <button type="button" class="choice"><b>c</b> Give it a second owner to promote it</button>
+      <button type="button" class="choice"><b>d</b> Add a freshness warning and leave it up</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An unused page still gets found, believed and maintained. Views decide this, so the rule applies with or without an owner.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. In SQL, what does <code>WHERE owner = NULL</code> return from <code>dashboard_catalog</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Every row that has no owner</button>
+      <button type="button" class="choice" data-correct><b>b</b> No rows at all</button>
+      <button type="button" class="choice"><b>c</b> Every row in the table</button>
+      <button type="button" class="choice"><b>d</b> An error about the syntax</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A comparison with <code>NULL</code> is never true, so the filter drops every row without any error. Write <code>owner IS NULL</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>8. Paid revenue stops including pending bookings. What should readers be told?</legend>
+      <button type="button" class="choice"><b>a</b> Nothing, as long as the new number is correct</button>
+      <button type="button" class="choice"><b>b</b> Only that the dashboard was improved this week</button>
+      <button type="button" class="choice" data-correct><b>c</b> The date, the old rule and the new rule</button>
+      <button type="button" class="choice"><b>d</b> The full SQL of every query on the whole page</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A number that moves without a reason looks like a bug. With the date and both rules, a reader can explain an old report that shows the old figure.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/test_an_app.html"><span>&larr; Previous</span> Test an app without a browser</a><a rel="next" href="../stage9/five_questions.html"><span>Next &rarr;</span> Five questions for any BI tool</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -150,6 +150,43 @@ ORDER BY b.id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What happens to the number of rows when you change the grain?</legend>
+      <button type="button" class="choice"><b>a</b> Coarser gives more rows, finer gives fewer</button>
+      <button type="button" class="choice" data-correct><b>b</b> Coarser gives fewer rows, finer gives more</button>
+      <button type="button" class="choice"><b>c</b> Both keep the row count and change the columns</button>
+      <button type="button" class="choice"><b>d</b> Both give fewer rows, because rows are grouped</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A coarser grain groups rows together, such as payments into one row per booking. A finer grain splits a row, such as a booking into nights.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A booking of 3,000,000 dong for 5 nights becomes one row per night, split equally. What is the amount on each row?</legend>
+      <button type="button" class="choice"><b>a</b> 3,000,000</button>
+      <button type="button" class="choice"><b>b</b> 1,000,000</button>
+      <button type="button" class="choice" data-correct><b>c</b> 600,000</button>
+      <button type="button" class="choice"><b>d</b> 15,000,000</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 3,000,000 / 5 = 600,000. The five rows still add up to 3,000,000. Copying the full amount to every row would give a total of 15,000,000.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A booking has no payment. After <code>bookings LEFT JOIN payments p</code>, grouped by booking, what do <code>count(*)</code> and <code>count(p.id)</code> return for it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>count(*)</code> is 1 and <code>count(p.id)</code> is 0</button>
+      <button type="button" class="choice"><b>b</b> <code>count(*)</code> is 0 and <code>count(p.id)</code> is 0</button>
+      <button type="button" class="choice"><b>c</b> <code>count(*)</code> is 1 and <code>count(p.id)</code> is 1</button>
+      <button type="button" class="choice"><b>d</b> The booking is not in the result at all</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The <code>LEFT JOIN</code> keeps one row for the booking, with NULL in the payment columns. <code>count(*)</code> counts that row. <code>count(p.id)</code> skips the NULL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. The app records every payment. Why keep a table with one row per payment, not only monthly totals?</legend>
+      <button type="button" class="choice"><b>a</b> A table with more rows is always faster to query</button>
+      <button type="button" class="choice"><b>b</b> Monthly totals cannot be stored in a DuckDB table at all</button>
+      <button type="button" class="choice"><b>c</b> Finer tables never need a <code>GROUP BY</code> when queried</button>
+      <button type="button" class="choice" data-correct><b>d</b> You can sum payments later but cannot split a sum</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> From single payments you can build any total. From a monthly total you cannot get the payments back.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="grain.html"><span>&larr; Previous</span> What one row means</a><a rel="next" href="../stage2/facts_and_dimensions.html"><span>Next &rarr;</span> Facts and dimensions</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

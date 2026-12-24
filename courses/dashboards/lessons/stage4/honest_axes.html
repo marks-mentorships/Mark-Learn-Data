@@ -131,6 +131,51 @@ st.altair_chart(
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Why must the value axis of a bar chart start at zero?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The reader compares bar lengths</button>
+      <button type="button" class="choice"><b>b</b> Altair cannot draw any other axis</button>
+      <button type="button" class="choice"><b>c</b> Zero is needed to sort the bars</button>
+      <button type="button" class="choice"><b>d</b> Without zero the title is hidden</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The length of a bar stands for its value. Cut the axis and a difference of 1.24 times can look like 5.7 times.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. When may the y axis start above zero?</legend>
+      <button type="button" class="choice"><b>a</b> On a bar chart with small differences</button>
+      <button type="button" class="choice"><b>b</b> On any chart that has a clear title</button>
+      <button type="button" class="choice" data-correct><b>c</b> On a line chart read by its slope</button>
+      <button type="button" class="choice"><b>d</b> On a stacked bar with many parts</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> On a line the reader looks at the slope, not at a length. Bars and stacked bars show values as lengths, so they start at zero.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Your query ends with <code>ORDER BY revenue DESC</code>, but the Altair bars appear from A to Z. Why?</legend>
+      <button type="button" class="choice"><b>a</b> <code>.df()</code> shuffles the rows of the result</button>
+      <button type="button" class="choice"><b>b</b> DuckDB ignores <code>ORDER BY</code> with <code>GROUP BY</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> Altair sorts the names unless told otherwise</button>
+      <button type="button" class="choice"><b>d</b> Altair bars can only ever be in A to Z order</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> By default Altair ignores the row order for a name axis. Pass <code>sort=&quot;-x&quot;</code> to order horizontal bars by value.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. You want the reader to notice Da Nang among six city lines. What do you do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One strong color for it, gray for the rest</button>
+      <button type="button" class="choice"><b>b</b> Six bright colors and a longer legend</button>
+      <button type="button" class="choice"><b>c</b> Red for Da Nang, green for the other cities</button>
+      <button type="button" class="choice"><b>d</b> A second y axis used only for Da Nang</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One color for one message: the strong color draws the eye and the gray lines stay as background. Red against green fails for some color blind readers.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What is the main problem with a chart that has two y axes?</legend>
+      <button type="button" class="choice"><b>a</b> Streamlit cannot show it in a browser</button>
+      <button type="button" class="choice"><b>b</b> The x axis can no longer hold dates</button>
+      <button type="button" class="choice"><b>c</b> Both lines must then use the same unit</button>
+      <button type="button" class="choice" data-correct><b>d</b> The chosen scales can fake a relation</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> You pick both scales, so you can make any two lines cross or seem to move together. Draw two charts instead.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="question_to_chart.html"><span>&larr; Previous</span> From question to chart</a><a rel="next" href="../stage5/how_streamlit_runs.html"><span>Next &rarr;</span> How Streamlit runs your script</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

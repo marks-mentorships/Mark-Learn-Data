@@ -178,6 +178,19 @@ $ kill 5120
 </ul>
 <p>This lesson has no exercise. Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A command is stuck and your prompt will not come back. What do you try first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Ctrl + C</button>
+      <button type="button" class="choice"><b>b</b> Esc</button>
+      <button type="button" class="choice"><b>c</b> <code>clear</code>, then Enter</button>
+      <button type="button" class="choice"><b>d</b> Restart the computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with <code>pgrep NAME</code> or <code>ps aux | grep NAME</code>, and <code>kill PID</code>. Use <code>kill -9</code> only when a plain <code>kill</code> fails.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="which_path.html"><span>&larr; Previous</span> which, $PATH and “command not found”</a><a rel="next" href="../stage5/rc_file.html"><span>Next &rarr;</span> Your shell’s settings file</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

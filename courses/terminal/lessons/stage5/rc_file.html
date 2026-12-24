@@ -164,6 +164,27 @@ $ sed -i '/hello from me/d' ~/.bashrc
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>echo $SHELL</code> prints <code>/bin/zsh</code>. Which file holds your personal shell settings?</legend>
+      <button type="button" class="choice"><b>a</b> <code>~/.bashrc</code></button>
+      <button type="button" class="choice"><b>b</b> <code>~/.gitconfig</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>~/.zshrc</code></button>
+      <button type="button" class="choice"><b>d</b> <code>/etc/shells</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> zsh (Mac) reads <code>~/.zshrc</code> and bash (WSL) reads <code>~/.bashrc</code>. A shell does not read the other one's file, so editing the wrong file does nothing.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is the difference between <code>&gt;</code> and <code>&gt;&gt;</code> when you run <code>echo 'line' &gt; ~/.zshrc</code>?</legend>
+      <button type="button" class="choice"><b>a</b> No difference</button>
+      <button type="button" class="choice"><b>b</b> <code>&gt;&gt;</code> replaces the whole file. <code>&gt;</code> adds the line to the end of the file</button>
+      <button type="button" class="choice"><b>c</b> <code>&gt;</code> adds the line to the start of the file. <code>&gt;&gt;</code> adds it to the end</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>&gt;</code> replaces the whole file. <code>&gt;&gt;</code> adds to the end</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One arrow overwrites, two arrows append. Using <code>&gt;</code> on your rc file erases it. That is why the first step is always <code>cp ~/.zshrc ~/.zshrc.bak</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/processes.html"><span>&larr; Previous</span> Processes: ps, kill, Ctrl-C and top</a><a rel="next" href="alias.html"><span>Next &rarr;</span> Aliases: your own shortcuts</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

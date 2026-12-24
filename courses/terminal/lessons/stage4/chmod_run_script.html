@@ -194,6 +194,27 @@ $ stat -c "%a" script.sh
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You run <code>./deploy.sh</code> and see <code>permission denied</code>. What is the most likely fix?</legend>
+      <button type="button" class="choice"><b>a</b> Run it again with <code>sudo ./deploy.sh</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>chmod +x deploy.sh</code></button>
+      <button type="button" class="choice"><b>c</b> <code>chmod 644 deploy.sh</code></button>
+      <button type="button" class="choice"><b>d</b> Rename it to <code>deploy.command</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A new file is not allowed to run. <code>chmod +x</code> switches on the execute permission (the <code>x</code> you see in <code>ls -l</code>). On Mac you see <code>zsh: permission denied: ./deploy.sh</code>, on WSL <code>bash: ./deploy.sh: Permission denied</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does the mode <code>755</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> Everyone can read, write and run the file, including other users</button>
+      <button type="button" class="choice"><b>b</b> Owner can read and run. Everyone else can read, write and run</button>
+      <button type="button" class="choice" data-correct><b>c</b> Owner can read, write and run. Everyone else can read and run</button>
+      <button type="button" class="choice"><b>d</b> The file is 755 bytes large</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). <code>chmod 777</code> lets everyone read, write and run, which is almost never a good idea.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/pipes.html"><span>&larr; Previous</span> Pipes: chain commands with |</a><a rel="next" href="which_path.html"><span>Next &rarr;</span> which, $PATH and “command not found”</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

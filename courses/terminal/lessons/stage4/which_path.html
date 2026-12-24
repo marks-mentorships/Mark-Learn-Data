@@ -158,6 +158,27 @@ hello-tl: command not found             (WSL)
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Your script is in the current folder. Why does <code>script.sh</code> give <code>command not found</code>, while <code>./script.sh</code> works?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Without <code>./</code>, the shell only searches the folders in <code>$PATH</code>, and the current folder is not one of them</button>
+      <button type="button" class="choice"><b>b</b> <code>script.sh</code> does not have permission to run until you put <code>./</code> in front of its name</button>
+      <button type="button" class="choice"><b>c</b> The <code>./</code> tells the shell to ask for admin rights, which every script needs before it runs</button>
+      <button type="button" class="choice"><b>d</b> The <code>./</code> tells the shell which language the script is written in, so that it can pick the right program to run it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The shell looks for a bare command name in the folders listed in <code>$PATH</code>. <code>./script.sh</code> gives an exact location: &quot;this folder, this file&quot;.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>command not found</code> for a program you know you installed most likely means...</legend>
+      <button type="button" class="choice"><b>a</b> The program is broken</button>
+      <button type="button" class="choice"><b>b</b> The program only runs after you restart the computer at least once</button>
+      <button type="button" class="choice"><b>c</b> The program is installed, but your user is not allowed to run it</button>
+      <button type="button" class="choice" data-correct><b>d</b> The program is in a folder that is not listed in <code>$PATH</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The shell searched every folder in <code>$PATH</code> and found nothing with that name. <code>which NAME</code> or <code>echo $PATH</code> helps you find out where it lives and whether that folder is on the list.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="chmod_run_script.html"><span>&larr; Previous</span> Permissions: chmod and running scripts</a><a rel="next" href="processes.html"><span>Next &rarr;</span> Processes: ps, kill, Ctrl-C and top</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

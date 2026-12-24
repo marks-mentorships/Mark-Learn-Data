@@ -115,6 +115,27 @@ git log --oneline --graph --all
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In <code>git log --oneline --graph --all</code>, what does <code>(HEAD -&gt; main)</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> The newest commit that exists on GitHub</button>
+      <button type="button" class="choice" data-correct><b>b</b> You are on the branch main, at this commit</button>
+      <button type="button" class="choice"><b>c</b> The commit was copied here from the main branch</button>
+      <button type="button" class="choice"><b>d</b> A merge that has been started but not finished</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>HEAD</code> marks where you are now. <code>HEAD -&gt; main</code> says you are on the branch <code>main</code>, and the label sits on its newest commit.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. How many parents does a merge commit have?</legend>
+      <button type="button" class="choice"><b>a</b> None, merge commits start a new history</button>
+      <button type="button" class="choice"><b>b</b> One, the same as every other commit</button>
+      <button type="button" class="choice"><b>c</b> Three or more, one for each branch in the repo</button>
+      <button type="button" class="choice" data-correct><b>d</b> Two, one for each line of work it joined</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An ordinary commit has one parent. A merge commit joins two lines of work, so it has two: the branch you were on and the branch you merged in.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="blame_show.html"><span>&larr; Previous</span> git blame and git show</a><a rel="next" href="../stage3/restore_files.html"><span>Next &rarr;</span> git restore: throw away edits, unstage files</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

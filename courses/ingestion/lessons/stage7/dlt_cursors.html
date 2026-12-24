@@ -165,6 +165,27 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Tuan deletes the folder in <code>pipelines_dir</code> by mistake. The DuckDB file is fine. What happens on the next run of the incremental pipeline?</legend>
+      <button type="button" class="choice"><b>a</b> dlt stops and asks you to type the watermark in</button>
+      <button type="button" class="choice"><b>b</b> dlt loads every booking again from the start</button>
+      <button type="button" class="choice" data-correct><b>c</b> dlt reads the state back from the warehouse</button>
+      <button type="button" class="choice"><b>d</b> dlt drops the tables and creates them again</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The state is in the pipeline folder and also in <code>_dlt_pipeline_state</code> in the warehouse. If the folder is lost, dlt restores the state from the table.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A resource uses <code>dlt.sources.incremental(&quot;updated_at&quot;)</code> with no <code>initial_value</code>. It has never run. What is <code>updated_at.last_value</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The current time</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>None</code></button>
+      <button type="button" class="choice"><b>c</b> An empty list</button>
+      <button type="button" class="choice"><b>d</b> The newest <code>updated_at</code> in the API</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Nothing has been loaded, so there is no watermark yet. Your fetch function must accept <code>None</code> and ask for everything.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dlt_basics.html"><span>&larr; Previous</span> What dlt takes over</a><a rel="next" href="dlt_sources_and_contracts.html"><span>Next &rarr;</span> Describe the API, control the shape</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

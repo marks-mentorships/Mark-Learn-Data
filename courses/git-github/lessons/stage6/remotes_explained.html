@@ -114,6 +114,59 @@ origin  https://github.com/sam/git-learn-practice.git (push)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is a remote?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Another copy of the repo kept elsewhere</button>
+      <button type="button" class="choice"><b>b</b> A special branch that only exists on GitHub</button>
+      <button type="button" class="choice"><b>c</b> A backup that Git deletes after each push</button>
+      <button type="button" class="choice"><b>d</b> A setting that hides your commits from others</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A remote is another copy of the same repo, on GitHub, a server or even another folder. You send commits to it with <code>git push</code> and get commits from it with <code>git fetch</code> or <code>git pull</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>origin</code> mean in <code>git push origin main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The first commit ever made in the repo</button>
+      <button type="button" class="choice" data-correct><b>b</b> The nickname for the remote you cloned from</button>
+      <button type="button" class="choice"><b>c</b> The oldest branch that the project has</button>
+      <button type="button" class="choice"><b>d</b> The folder where Git keeps all of the history</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin</code> is the default nickname Git gives to the remote you cloned from. It stands for a URL. <code>git remote -v</code> shows which URL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What is <code>origin/main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> A branch on GitHub that you edit directly</button>
+      <button type="button" class="choice"><b>b</b> A second copy of your whole working tree</button>
+      <button type="button" class="choice" data-correct><b>c</b> Your last-known copy of <code>main</code> on GitHub</button>
+      <button type="button" class="choice"><b>d</b> A tag that marks the newest release on GitHub</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin/main</code> is a remote-tracking branch. Git moves it when you fetch, pull or push, so it is a snapshot of the remote, not a live view. You never commit on it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>git fetch</code> finishes. Which of these changed?</legend>
+      <button type="button" class="choice"><b>a</b> Your <code>main</code> branch and your files</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only <code>origin/main</code></button>
+      <button type="button" class="choice"><b>c</b> Nothing at all, the commits stay on GitHub</button>
+      <button type="button" class="choice"><b>d</b> The remote's <code>main</code> branch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch</code> downloads commits and moves <code>origin/main</code>. It leaves your <code>main</code> and your working files alone, so it is always safe. <code>git pull</code> adds a merge on top of a fetch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. <code>git pull</code> is the same as which pair of commands?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git fetch</code> then <code>git push</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git clone</code> then <code>git checkout</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git add</code> then <code>git commit</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git fetch</code> then <code>git merge</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git pull</code> fetches the remote's new commits and merges <code>origin/main</code> into your current branch. That merge can be a fast-forward, a merge commit, or a conflict.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. <code>git status -sb</code> prints <code>## main...origin/main [ahead 1, behind 2]</code>. What does it mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 1 commit only you have, 2 commits only GitHub has</button>
+      <button type="button" class="choice"><b>b</b> 2 commits only you have, 1 commit only GitHub has</button>
+      <button type="button" class="choice"><b>c</b> You have 3 commits that are not pushed to GitHub yet</button>
+      <button type="button" class="choice"><b>d</b> Your branch is level with GitHub after three fetches in a row</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ahead counts your commits that the remote does not have. Behind counts the remote's commits that you do not have. The numbers come from your last fetch.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/ours_theirs.html"><span>&larr; Previous</span> Ours, theirs and –abort</a><a rel="next" href="local_remote.html"><span>Next &rarr;</span> Push and pull with a local remote</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -147,6 +147,59 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A column is used as the cursor field. What must be true about it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Its value grows whenever a row is added or changed</button>
+      <button type="button" class="choice"><b>b</b> It is unique for every row and it is never changed after the row is created</button>
+      <button type="button" class="choice"><b>c</b> It is a whole number and not a time stored as text</button>
+      <button type="button" class="choice"><b>d</b> It is the primary key of the table in the source</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The load asks for rows from the saved value on. A change that does not raise the value can be missed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Booking 401 was paid on day 1 and cancelled on day 2. An's load uses <code>created_at</code> as the cursor field. What does her table show?</legend>
+      <button type="button" class="choice"><b>a</b> Cancelled, because the API sends every change</button>
+      <button type="button" class="choice"><b>b</b> No row, because a cancelled booking is deleted</button>
+      <button type="button" class="choice" data-correct><b>c</b> Paid, because <code>created_at</code> did not change</button>
+      <button type="button" class="choice"><b>d</b> An error, because the two times are different</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>created_at</code> stays the same when a booking changes, so the cancellation is never fetched. <code>updated_at</code> moves on every change.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. The watermark is <code>23:59:30</code>. Why does the load ask for <code>updated_at &gt;= 23:59:30</code> and not <code>&gt;</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>&gt;</code> is slower for the API to compute than <code>&gt;=</code></button>
+      <button type="button" class="choice"><b>b</b> <code>&gt;</code> would fetch the whole table again each time</button>
+      <button type="button" class="choice"><b>c</b> <code>&gt;=</code> never returns a row that was loaded before</button>
+      <button type="button" class="choice" data-correct><b>d</b> A row saved in that same second would be lost</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Booking 501 has the same <code>updated_at</code> as the watermark but shows up after the run. With <code>&gt;</code> it is never fetched. With <code>&gt;=</code> a few rows come twice, which is the price.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>incremental_load</code> runs for the first time on an empty warehouse. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> It stops with an error because there is no state</button>
+      <button type="button" class="choice" data-correct><b>b</b> There is no watermark, so it fetches every booking</button>
+      <button type="button" class="choice"><b>c</b> It fetches only the bookings changed today</button>
+      <button type="button" class="choice"><b>d</b> It saves today's date as the state and fetches nothing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>read_state</code> returns <code>None</code>, and <code>fetch_bookings</code> with <code>since=None</code> sets no filter. No special case is needed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A pipeline saves the new watermark first and loads the rows second. The load fails. What happens on the next run?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Those rows are skipped and stay missing</button>
+      <button type="button" class="choice"><b>b</b> Those rows are fetched and loaded again, with no harm done to the table</button>
+      <button type="button" class="choice"><b>c</b> The whole table is fetched again from the start</button>
+      <button type="button" class="choice"><b>d</b> The old watermark comes back on its own</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The state says those rows are done. Save the state after the load, so that a failure only means fetching them again.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. An runs an incremental load every day. Tuan deletes booking 77. What happens in her warehouse?</legend>
+      <button type="button" class="choice"><b>a</b> The next load removes booking 77 from the log</button>
+      <button type="button" class="choice"><b>b</b> The next load fails with a missing id error</button>
+      <button type="button" class="choice"><b>c</b> The next load marks booking 77 as cancelled</button>
+      <button type="button" class="choice" data-correct><b>d</b> Booking 77 stays, because no change arrives</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A deleted row never appears as a change. A full load sees deletes, and stage 5 shows another way: compare the ids.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="full_or_incremental.html"><span>&larr; Previous</span> All of it, or only the changes</a><a rel="next" href="../stage5/idempotent_loads.html"><span>Next &rarr;</span> Running twice must be safe</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

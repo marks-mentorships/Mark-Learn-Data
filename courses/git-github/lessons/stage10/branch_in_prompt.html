@@ -118,6 +118,27 @@ PS1='\W$(__git_ps1 " (%s)") \$ '
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Your zsh prompt shows <code>app (add-hours*) %</code>. What does the <code>*</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> The branch has not been pushed to GitHub yet</button>
+      <button type="button" class="choice"><b>b</b> You are in the middle of a merge</button>
+      <button type="button" class="choice"><b>c</b> You have staged files that are ready to commit</button>
+      <button type="button" class="choice" data-correct><b>d</b> Edited files are not staged yet</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With the <code>vcs_info</code> setup from the lesson, <code>*</code> marks unstaged changes and <code>+</code> marks staged changes. No sign means the working tree is clean.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You put <code>PS1=&quot;\W$(__git_ps1 ' (%s)') \$ &quot;</code> in <code>~/.bashrc</code>, with double quotes. The branch shows once and never changes when you switch branches. Why?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Double quotes run <code>__git_ps1</code> once. Use single quotes</button>
+      <button type="button" class="choice"><b>b</b> <code>__git_ps1</code> is a zsh function and does not run in bash</button>
+      <button type="button" class="choice"><b>c</b> bash only reads <code>PS1</code> again after you restart the computer</button>
+      <button type="button" class="choice"><b>d</b> Git caches the branch name until the next <code>git fetch</code> runs</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Double quotes expand <code>$(...)</code> immediately, so the branch name is baked into the prompt text. Single quotes keep <code>$(__git_ps1 ...)</code> as text, and bash runs it before every prompt.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="worktrees.html"><span>&larr; Previous</span> git worktree</a><a rel="next" href="git_guis.html"><span>Next &rarr;</span> VS Code and lazygit</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

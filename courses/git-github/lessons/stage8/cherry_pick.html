@@ -102,6 +102,27 @@ git cherry-pick --continue
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>release-1.0</code> has a bug fix that <code>main</code> needs, and two other commits it does not. Which command gets only the fix onto <code>main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git merge release-1.0 --no-ff</code>, while on <code>main</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git cherry-pick &lt;fix hash&gt;</code>, while on <code>main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git rebase release-1.0</code>, while on <code>main</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git stash pop stash@{0}</code>, while on <code>main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Cherry-pick copies one commit onto the branch you are on and makes a new commit with a new hash. Merge and rebase would bring the other release commits too.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does the <code>-x</code> option of <code>git cherry-pick</code> add?</legend>
+      <button type="button" class="choice"><b>a</b> A flag that skips conflicts</button>
+      <button type="button" class="choice"><b>b</b> A second copy on another branch</button>
+      <button type="button" class="choice" data-correct><b>c</b> A line naming the source commit</button>
+      <button type="button" class="choice"><b>d</b> A check that the commit has no tests missing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-x</code> appends <code>(cherry picked from commit &lt;hash&gt;)</code> to the message. It is a trail, so people can find the original later.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="squash_commits.html"><span>&larr; Previous</span> Squash commits with interactive rebase</a><a rel="next" href="rewrite_rules.html"><span>Next &rarr;</span> Rewriting history safely</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

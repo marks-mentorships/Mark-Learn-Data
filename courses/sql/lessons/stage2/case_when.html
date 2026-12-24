@@ -176,6 +176,35 @@ ORDER BY id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A CASE has no <code>ELSE</code>, and a row passes none of its <code>WHEN</code> tests. What value does the row get?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>NULL</code></button>
+      <button type="button" class="choice"><b>b</b> An empty string, <code>''</code></button>
+      <button type="button" class="choice"><b>c</b> The value of the last <code>THEN</code></button>
+      <button type="button" class="choice"><b>d</b> No value: the row is dropped</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>ELSE</code>, a row that passes no test gets NULL. CASE never removes rows. Only a filter such as <code>WHERE</code> does that.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>CASE WHEN price_per_night &lt; 80 THEN 'standard' WHEN price_per_night &lt; 40 THEN 'budget' ELSE 'premium' END</code>. What does a price of 24 get?</legend>
+      <button type="button" class="choice"><b>a</b> <code>'budget'</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>'standard'</code></button>
+      <button type="button" class="choice"><b>c</b> <code>'premium'</code></button>
+      <button type="button" class="choice"><b>d</b> A syntax error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The tests run from top to bottom and the first true one wins. 24 is under 80, so the second test is never tried. Put the narrow test first.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A rating is NULL. What does <code>CASE WHEN rating &gt;= 4 THEN 'happy' ELSE 'unhappy' END</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> <code>NULL</code></button>
+      <button type="button" class="choice"><b>b</b> <code>'happy'</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>'unhappy'</code></button>
+      <button type="button" class="choice"><b>d</b> A type error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>NULL &gt;= 4</code> is unknown, not true, so the row moves on to <code>ELSE</code>. Test <code>rating IS NULL</code> first when a missing rating needs its own label.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="null_logic.html"><span>&larr; Previous</span> NULL means unknown</a><a rel="next" href="../stage3/aggregates.html"><span>Next &rarr;</span> COUNT, SUM and AVG</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

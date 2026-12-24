@@ -163,6 +163,43 @@ a90277a Sam Lee: Add tea to price list
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>git log --oneline -n 3</code> print?</legend>
+      <button type="button" class="choice"><b>a</b> Every commit, with three lines each</button>
+      <button type="button" class="choice" data-correct><b>b</b> The 3 newest commits, one line each</button>
+      <button type="button" class="choice"><b>c</b> The 3 oldest commits, one line each</button>
+      <button type="button" class="choice"><b>d</b> Three lines about the current branch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--oneline</code> gives one line per commit (short hash and subject). <code>-n 3</code> stops after 3 commits. <code>git log</code> lists the newest first, so these are the 3 newest.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which command lists only the commits that changed <code>prices.csv</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git log --file prices.csv</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git log --grep=prices.csv</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git log -- prices.csv</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git log --only prices.csv</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Two dashes end the flags, and the path after them limits the log to commits that touched that file. <code>--grep</code> searches commit messages, not file names. The other two flags do not exist.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A commit message says &quot;Round tax to two decimals&quot;, but <code>git log --grep=Tax</code> prints nothing. Why?</legend>
+      <button type="button" class="choice"><b>a</b> <code>--grep</code> only searches the newest ten commits in the log</button>
+      <button type="button" class="choice"><b>b</b> <code>--grep</code> needs <code>--author</code> before it will search anything</button>
+      <button type="button" class="choice"><b>c</b> Git hides commits that are older than one week by default</button>
+      <button type="button" class="choice" data-correct><b>d</b> The search is case-sensitive: <code>Tax</code> does not match <code>tax</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The match is case-sensitive by default. Use <code>--grep=tax</code> or add <code>-i</code> to ignore case.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In <code>git log --format=&quot;%h %an: %s&quot;</code>, what does <code>%s</code> print?</legend>
+      <button type="button" class="choice"><b>a</b> The abbreviated hash of every commit</button>
+      <button type="button" class="choice"><b>b</b> The author name of each commit</button>
+      <button type="button" class="choice" data-correct><b>c</b> The subject line of the message</button>
+      <button type="button" class="choice"><b>d</b> The commit date in a short format</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>%h</code> is the short hash, <code>%an</code> is the author name and <code>%s</code> is the subject. <code>git log --format=%s</code> alone prints just the subjects.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/ignore_files.html"><span>&larr; Previous</span> .gitignore</a><a rel="next" href="diff_changes.html"><span>Next &rarr;</span> git diff: see what changed</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

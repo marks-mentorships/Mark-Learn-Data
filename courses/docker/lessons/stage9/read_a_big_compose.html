@@ -176,6 +176,27 @@ python:3.13.18-slim-bookworm
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A service has <code>&lt;&lt;: *common</code> and its own <code>environment:</code> with one variable. The <code>common</code> block has two other variables under <code>environment</code>. What does the service get?</legend>
+      <button type="button" class="choice"><b>a</b> All three variables</button>
+      <button type="button" class="choice"><b>b</b> Only the two shared variables</button>
+      <button type="button" class="choice" data-correct><b>c</b> Only its own variable</button>
+      <button type="button" class="choice"><b>d</b> An error about a repeated key</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A nested block written in the service replaces the pasted one as a whole. To keep both, paste the inner block with its own anchor.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A service has <code>profiles: [&quot;debug&quot;]</code>. You run <code>docker compose up</code> with no other words. What happens to it?</legend>
+      <button type="button" class="choice"><b>a</b> It starts after all the others</button>
+      <button type="button" class="choice"><b>b</b> It starts and then stops at once</button>
+      <button type="button" class="choice"><b>c</b> Compose asks you whether to start it</button>
+      <button type="button" class="choice" data-correct><b>d</b> It is not started</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Turn the profile on with <code>--profile debug</code>, or name the service in the command.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="disk_and_prune.html"><span>&larr; Previous</span> Disk space and safe cleanup</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

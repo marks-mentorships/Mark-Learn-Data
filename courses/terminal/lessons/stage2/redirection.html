@@ -116,6 +116,19 @@ $ cat part1.txt part2.txt &gt; combined.txt
 </ul>
 <p><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.png" loading="lazy"></p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>diary.txt</code> has two lines. You run <code>echo &quot;Wednesday&quot; &gt; diary.txt</code>. What does the file contain now?</legend>
+      <button type="button" class="choice"><b>a</b> The two old lines and then <code>Wednesday</code> on a new line</button>
+      <button type="button" class="choice"><b>b</b> The two old lines only, because nothing was changed</button>
+      <button type="button" class="choice" data-correct><b>c</b> Only <code>Wednesday</code>: <code>&gt;</code> replaces the whole file</button>
+      <button type="button" class="choice"><b>d</b> An error, because the file already exists</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&gt;</code> replaces everything in the file. To keep the old lines and add a new one, use <code>&gt;&gt;</code> (append).</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="read_files.html"><span>&larr; Previous</span> Read files: cat, less, head and tail</a><a rel="next" href="../stage3/grep.html"><span>Next &rarr;</span> Search inside files: grep</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -126,6 +126,35 @@ st.metric("Paid bookings", f"{result['bookings'][0]:,.0f}")
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Why pass a widget value to the query with <code>?</code> and not with an f-string?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It is used as data and never read as SQL</button>
+      <button type="button" class="choice"><b>b</b> The query result is stored for the next rerun</button>
+      <button type="button" class="choice"><b>c</b> An f-string cannot hold text that has any spaces</button>
+      <button type="button" class="choice"><b>d</b> DuckDB runs faster when a query has a <code>?</code> in it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With an f-string, a quote in a city name breaks the query, and an attacker can change what it reads. A parameter is never read as SQL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>st.date_input</code> started with two dates. The reader has clicked a new start date only. What does the call return?</legend>
+      <button type="button" class="choice"><b>a</b> The new start and the old end date</button>
+      <button type="button" class="choice"><b>b</b> <code>None</code> until the end date is chosen</button>
+      <button type="button" class="choice"><b>c</b> The same date twice, as two values</button>
+      <button type="button" class="choice" data-correct><b>d</b> A tuple that holds only one date</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Between the two clicks the app reruns with a tuple of one date. <code>start, end = dates</code> raises <code>ValueError</code> then, so check the length first.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A <code>sum(amount)</code> matches no rows. What does the DataFrame from <code>.df()</code> hold in that column?</legend>
+      <button type="button" class="choice"><b>a</b> The integer <code>0</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> The value <code>nan</code></button>
+      <button type="button" class="choice"><b>c</b> An empty string</button>
+      <button type="button" class="choice"><b>d</b> No row at all</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The sum of no rows is <code>NULL</code>, which arrives as <code>nan</code> in the DataFrame. There is still one row. <code>pd.isna</code> finds it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="how_streamlit_runs.html"><span>&larr; Previous</span> How Streamlit runs your script</a><a rel="next" href="caching.html"><span>Next &rarr;</span> Cache the queries</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

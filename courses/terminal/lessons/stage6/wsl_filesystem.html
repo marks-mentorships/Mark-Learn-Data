@@ -106,6 +106,19 @@ cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/      # Ubuntu to Windows
 </ul>
 <p>Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In WSL, where should you keep your projects for the best speed?</legend>
+      <button type="button" class="choice"><b>a</b> <code>/mnt/c/Users/you/Documents</code>, so Windows apps can open them</button>
+      <button type="button" class="choice"><b>b</b> <code>/mnt/c/Users/you/Desktop</code>, where they are easy to find</button>
+      <button type="button" class="choice"><b>c</b> It makes no difference</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>~/projects</code> inside Ubuntu</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Files under <code>/mnt/c</code> live on the Windows file system. Reading them from Ubuntu is much slower, which hurts Git and Python tools that touch thousands of small files. Your Ubuntu home folder (<code>~</code>) is fast.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="vscode_code_cmd.html"><span>&larr; Previous</span> VS Code and the code command</a><a rel="next" href="uv_python.html"><span>Next &rarr;</span> uv: Python without the pain</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

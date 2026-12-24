@@ -125,6 +125,19 @@ Untracked files:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Why run <code>git status</code> before <code>git add .</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git add .</code> refuses to run until you have run <code>git status</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git status</code> stages every changed file for you, to save time</button>
+      <button type="button" class="choice" data-correct><b>c</b> It stages everything, so you check for private files first</button>
+      <button type="button" class="choice"><b>d</b> <code>git add .</code> only works in a repo that has no commits yet</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The dot means &quot;everything here&quot;. Notes, logs and secrets get committed by accident when you do not look first.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="three_areas.html"><span>&larr; Previous</span> Working tree, staging area, repository</a><a rel="next" href="commit_messages.html"><span>Next &rarr;</span> Writing good commit messages</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

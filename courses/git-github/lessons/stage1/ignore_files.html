@@ -146,6 +146,27 @@ git commit -m "Stop tracking .env"
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>.env</code> was committed last week. You add <code>.env</code> to <code>.gitignore</code> today. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> Git deletes <code>.env</code> from every old commit in the history</button>
+      <button type="button" class="choice"><b>b</b> Git stops tracking <code>.env</code> and deletes your copy of it</button>
+      <button type="button" class="choice" data-correct><b>c</b> Git still tracks <code>.env</code>, so its changes still show up</button>
+      <button type="button" class="choice"><b>d</b> Git warns you on each commit, then skips the file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.gitignore</code> only affects untracked files. Run <code>git rm --cached .env</code> and commit to stop tracking it. The old commits still contain the file, so change the secret if it was real.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which command tells you which <code>.gitignore</code> line ignores <code>debug.log</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git status --why debug.log</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git ignore --explain debug.log</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git log debug.log</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git check-ignore -v debug.log</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git check-ignore -v</code> prints the file, line number and pattern that matched, for example <code>.gitignore:2:*.log	debug.log</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="commit_messages.html"><span>&larr; Previous</span> Writing good commit messages</a><a rel="next" href="../stage2/log_search.html"><span>Next &rarr;</span> git log: search the history</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -147,6 +147,19 @@ Sam
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You set a variable with <code>NAME=Sam</code> (no <code>export</code>). Can a program you start from that shell read it?</legend>
+      <button type="button" class="choice"><b>a</b> Yes, every program that you start from that shell can read it</button>
+      <button type="button" class="choice"><b>b</b> Yes, but only programs that are started from your home folder</button>
+      <button type="button" class="choice"><b>c</b> No, and no window can read it until you restart the computer</button>
+      <button type="button" class="choice" data-correct><b>d</b> No, only the shell itself can read it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>export</code>, the variable is private to the shell. <code>export NAME=Sam</code> makes it an environment variable, which child programs inherit.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="alias.html"><span>&larr; Previous</span> Aliases: your own shortcuts</a><a rel="next" href="path_add.html"><span>Next &rarr;</span> Add a folder to your PATH for good</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

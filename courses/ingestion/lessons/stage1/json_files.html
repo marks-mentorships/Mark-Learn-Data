@@ -134,6 +134,43 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A program adds one payment at a time to the end of a file. Why is JSON Lines easier for that than a JSON array?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Each line is a whole object, with no closing bracket to move</button>
+      <button type="button" class="choice"><b>b</b> JSON Lines stores every value on a line with its own fixed type</button>
+      <button type="button" class="choice"><b>c</b> A JSON array cannot hold an object nested inside another</button>
+      <button type="button" class="choice"><b>d</b> JSON Lines files are always compressed, so they stay small</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> In JSON Lines you just write one more line. A JSON array ends with <code>]</code>, so a new object has to go before it. Both can hold nested objects.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>method</code> is a STRUCT. A cash payment has no <code>last4</code> key. What does <code>method.last4</code> give for that row?</legend>
+      <button type="button" class="choice"><b>a</b> An error, because the key is missing on that line</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, and the row is still in the result</button>
+      <button type="button" class="choice"><b>c</b> An empty string, as for any missing text value</button>
+      <button type="button" class="choice"><b>d</b> The <code>last4</code> of the card payment on the line above</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB builds one STRUCT shape for the column. A key that a line does not have is <code>NULL</code> in that row.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An's computer is in Hanoi (UTC+7). <code>read_json</code> gave <code>paid_at</code> the type <code>TIMESTAMP WITH TIME ZONE</code>, and one value is <code>2020-01-10T23:59:30Z</code>. What does <code>CAST(paid_at AS TIMESTAMP)</code> give?</legend>
+      <button type="button" class="choice"><b>a</b> <code>2020-01-10 23:59:30</code>, the UTC time</button>
+      <button type="button" class="choice"><b>b</b> <code>2020-01-10 16:59:30</code>, seven hours back</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>2020-01-11 06:59:30</code>, the next day</button>
+      <button type="button" class="choice"><b>d</b> An error, because of the letter <code>Z</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A plain cast gives the local time of the computer, here seven hours ahead of UTC, so the payment lands on the wrong day. <code>paid_at AT TIME ZONE 'UTC'</code> gives <code>2020-01-10 23:59:30</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Linh says one payment amount in the warehouse looks wrong. Three daily files were loaded. What tells An which file to open?</legend>
+      <button type="button" class="choice"><b>a</b> The <code>loaded_at</code> value, which is the same for all three</button>
+      <button type="button" class="choice"><b>b</b> The <code>payment_id</code>, which holds the date of the file</button>
+      <button type="button" class="choice"><b>c</b> The order of the rows, which always follows the files</button>
+      <button type="button" class="choice" data-correct><b>d</b> The <code>source_file</code> column, filled from <code>filename</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>filename = true</code> records the file for each row. <code>loaded_at</code> says when the load ran, not which file a row came from, and a table has no guaranteed row order.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_as_text.html"><span>&larr; Previous</span> CSV files are only text</a><a rel="next" href="../stage2/http_requests.html"><span>Next &rarr;</span> Requests, answers and status codes</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -101,6 +101,35 @@ git switch add-footer
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is a branch in Git?</legend>
+      <button type="button" class="choice"><b>a</b> A full copy of your whole project folder</button>
+      <button type="button" class="choice"><b>b</b> A separate repository on GitHub, linked to this one</button>
+      <button type="button" class="choice" data-correct><b>c</b> A movable label that points at one commit</button>
+      <button type="button" class="choice"><b>d</b> A list of files you plan to change</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A branch is only a name attached to one commit. Making a branch copies nothing, so it is instant and costs no extra space.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are on <code>main</code> and run <code>git commit</code>. Which label moves forward to the new commit?</legend>
+      <button type="button" class="choice"><b>a</b> Every branch in the repository</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only <code>main</code>, the branch you are on</button>
+      <button type="button" class="choice"><b>c</b> Only the oldest branch, the first one made</button>
+      <button type="button" class="choice"><b>d</b> None, because labels never move</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git slides the label of the current branch to the new commit. Other branches stay where they were. HEAD still points at <code>main</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>HEAD -&gt; add-footer</code> mean in <code>git log</code> output?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> You are on the branch add-footer right now</button>
+      <button type="button" class="choice"><b>b</b> add-footer is the newest branch ever made in this repo</button>
+      <button type="button" class="choice"><b>c</b> add-footer has been merged into main</button>
+      <button type="button" class="choice"><b>d</b> add-footer is a remote branch on GitHub</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> HEAD says which branch you are on. The next commit you make goes on that branch.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/which_undo.html"><span>&larr; Previous</span> Which undo do I need?</a><a rel="next" href="branch_switch.html"><span>Next &rarr;</span> git branch and git switch</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

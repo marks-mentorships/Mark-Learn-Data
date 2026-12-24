@@ -116,6 +116,35 @@ print([pause * 2 ** attempt for attempt in range(4)])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Why use <code>params={&quot;month&quot;: &quot;2026-03&quot;}</code> and not write <code>?month=2026-03</code> into the URL yourself?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>requests</code> encodes special characters for you</button>
+      <button type="button" class="choice"><b>b</b> The server rejects a URL that you typed yourself</button>
+      <button type="button" class="choice"><b>c</b> It hides the values from the server's log</button>
+      <button type="button" class="choice"><b>d</b> It makes the server answer with all pages at once</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>requests</code> builds the part after <code>?</code> and encodes spaces, <code>&amp;</code> and other characters. A parameter with the value <code>None</code> is left out. The server still sees the values.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The practice API answers a <code>/bookings</code> request. How do you know there is another page?</legend>
+      <button type="button" class="choice"><b>a</b> <code>total</code> is larger than 0</button>
+      <button type="button" class="choice"><b>b</b> The status code is 200</button>
+      <button type="button" class="choice"><b>c</b> The list <code>bookings</code> is not empty</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>next_page</code> is not <code>None</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>next_page</code> holds the number of the next page, and <code>None</code> on the last page. The last page also has status 200 and rows in <code>bookings</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which answer is worth a retry after a short wait?</legend>
+      <button type="button" class="choice"><b>a</b> 404: there is no such listing</button>
+      <button type="button" class="choice" data-correct><b>b</b> 503: try again</button>
+      <button type="button" class="choice"><b>c</b> 401: missing or wrong token</button>
+      <button type="button" class="choice"><b>d</b> 400: page and per_page must be numbers</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A 503 is a problem on the server that may pass. These 4xx answers say your request is wrong, so the same request gets the same answer.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="http_requests.html"><span>&larr; Previous</span> Requests and answers</a><a rel="next" href="../stage8/testing.html"><span>Next &rarr;</span> Tests with pytest</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

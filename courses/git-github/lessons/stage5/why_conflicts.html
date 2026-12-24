@@ -131,6 +131,33 @@ git commit --no-edit
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. When does Git report a merge conflict?</legend>
+      <button type="button" class="choice"><b>a</b> When the two branches do not have the same name</button>
+      <button type="button" class="choice" data-correct><b>b</b> When both branches edit the same lines differently</button>
+      <button type="button" class="choice"><b>c</b> When one branch has more commits than the other</button>
+      <button type="button" class="choice"><b>d</b> When you run <code>git merge</code> on a branch with no changes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git merges changes in different files or different parts of a file on its own. It stops only when it cannot decide between two edits to the same lines, or when one branch edits a file the other deleted.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In a conflicted file, what is between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The version from the branch you are on</button>
+      <button type="button" class="choice"><b>b</b> The version from the branch you are merging in</button>
+      <button type="button" class="choice"><b>c</b> The version from the common ancestor commit</button>
+      <button type="button" class="choice"><b>d</b> A backup copy that Git deletes later</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The top half is your side (<code>HEAD</code>, the branch you stand on). The bottom half, between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name</code>, is the other branch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>git status</code> during a conflict lists <code>both modified: menu.txt</code>. The file is already resolved because Git says it merged everything.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>both modified</code> under &quot;Unmerged paths&quot; means the file still has a conflict. It is resolved only after you edit it and run <code>git add</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/tidy_branches.html"><span>&larr; Previous</span> Cleaning up branches</a><a rel="next" href="resolve_conflict.html"><span>Next &rarr;</span> Resolve a conflict step by step</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -164,6 +164,39 @@ print([b["booking_id"] for b in sorted(bookings, key=lambda b: (-b["amount_vnd"]
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does this code print?</legend>
+      <pre><code>nights = [2, 7, 10, 3]
+print([n * 10 for n in nights if n &gt;= 7])</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>[20, 70, 100, 30]</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>[70, 100]</code></button>
+      <button type="button" class="choice"><b>c</b> <code>[7, 10]</code></button>
+      <button type="button" class="choice"><b>d</b> <code>[100]</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The <code>if</code> keeps <code>7</code> and <code>10</code>. The value part, <code>n * 10</code>, is then applied to each kept number. It works like <code>SELECT n * 10 ... WHERE n &gt;= 7</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does this code print?</legend>
+      <pre><code>cities = [&quot;Hue&quot;, &quot;Hanoi&quot;, &quot;Hue&quot;]
+print(sorted(set(cities)))</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>['Hue', 'Hanoi', 'Hue']</code></button>
+      <button type="button" class="choice"><b>b</b> <code>['Hanoi', 'Hue', 'Hue']</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>['Hanoi', 'Hue']</code></button>
+      <button type="button" class="choice"><b>d</b> <code>['Hue']</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A set keeps each value once, so the second <code>Hue</code> goes. <code>sorted</code> gives back a list in alphabetical order.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In <code>sorted(rows, key=lambda row: row[&quot;price_vnd&quot;])</code>, what does <code>key=</code> do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It says what value to compare for each row</button>
+      <button type="button" class="choice"><b>b</b> It keeps only the rows that have that column</button>
+      <button type="button" class="choice"><b>c</b> It returns the prices instead of the rows</button>
+      <button type="button" class="choice"><b>d</b> It changes the order of <code>rows</code> itself</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>key</code> is a function that runs for each row and gives the value to sort by. The result is a new list of the same rows, and <code>rows</code> stays as it was.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="functions.html"><span>&larr; Previous</span> Functions</a><a rel="next" href="modules_and_main.html"><span>Next &rarr;</span> Modules and the main guard</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

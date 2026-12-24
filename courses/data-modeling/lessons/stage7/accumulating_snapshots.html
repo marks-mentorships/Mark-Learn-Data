@@ -188,6 +188,35 @@ FROM fct_booking_lifecycle;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In which kind of fact table is an existing row updated as time passes?</legend>
+      <button type="button" class="choice"><b>a</b> Transaction fact</button>
+      <button type="button" class="choice"><b>b</b> Periodic snapshot</button>
+      <button type="button" class="choice" data-correct><b>c</b> Accumulating snapshot</button>
+      <button type="button" class="choice"><b>d</b> None of the three kinds of fact</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An accumulating snapshot has one row per thing in a process. The row gets a new date each time a step happens.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In <code>fct_booking_lifecycle</code>, a booking has NULL in <code>checked_in_on</code>. What does it mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The check-in has not happened, yet or ever</button>
+      <button type="button" class="choice"><b>b</b> The booking was certainly cancelled</button>
+      <button type="button" class="choice"><b>c</b> The guest checked in on the same day as the booking</button>
+      <button type="button" class="choice"><b>d</b> The app lost the date of the check-in</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> NULL means the step has not happened. A confirmed booking may still get the date. A cancelled booking never does.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A booking was made on November 21. It has two <code>confirmed</code> events, on November 22 and November 23. Why take <code>min(happened_at)</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>min</code> removes the booking from the result</button>
+      <button type="button" class="choice"><b>b</b> <code>max</code> would return NULL for two events</button>
+      <button type="button" class="choice"><b>c</b> <code>min</code> keeps one row for each of the events</button>
+      <button type="button" class="choice" data-correct><b>d</b> The first event is when it happened</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The second event is a repeat that the app saved. <code>min</code> gives November 22, so the lag is 1 day. <code>max</code> gives November 23 and a lag of 2 days.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snapshots.html"><span>&larr; Previous</span> Transactions and periodic snapshots</a><a rel="next" href="../stage8/conformed_dimensions.html"><span>Next &rarr;</span> Conformed dimensions</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

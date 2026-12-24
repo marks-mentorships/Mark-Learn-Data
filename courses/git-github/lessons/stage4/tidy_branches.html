@@ -106,6 +106,25 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>git branch -d experiment</code> prints <code>error: the branch 'experiment' is not fully merged</code>. What should you do?</legend>
+      <button type="button" class="choice"><b>a</b> Run <code>git branch -D experiment</code> straight away, it is only a warning</button>
+      <button type="button" class="choice" data-correct><b>b</b> Check the work first, use -D only if you are sure</button>
+      <button type="button" class="choice"><b>c</b> Reinstall Git</button>
+      <button type="button" class="choice"><b>d</b> Switch to experiment and run <code>git branch -d</code> again</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The error means <code>experiment</code> has commits that no other branch has. <code>-D</code> would leave them on no branch. Merge the branch first if you want to keep the work, or use <code>-D</code> when you are sure.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Deleting the branch <code>add-footer</code> with <code>git branch -d</code> removes the commit <code>Add footer</code> from <code>main</code>'s history.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Deleting a branch deletes only its label. The commit stays in <code>main</code>'s history because <code>main</code> already contains it. That is why <code>-d</code> only works on merged branches.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_three_way.html"><span>&larr; Previous</span> Merge commits</a><a rel="next" href="../stage5/why_conflicts.html"><span>Next &rarr;</span> Why merge conflicts happen</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

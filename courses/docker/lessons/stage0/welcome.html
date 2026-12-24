@@ -101,6 +101,27 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You downloaded the python image yesterday. Nothing has been started since. What is running?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Nothing, because an image only runs as a container</button>
+      <button type="button" class="choice"><b>b</b> One container, which Docker made during the download</button>
+      <button type="button" class="choice"><b>c</b> The image itself, waiting in the background for a script</button>
+      <button type="button" class="choice"><b>d</b> A Python server that Docker keeps ready for your next command</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An image is a package of files plus a start command. It does not run. A container is one run of an image, and <code>docker run</code> makes one.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You run <code>docker run</code> with an image that is not on your computer, and you name no registry. Where does Docker look?</legend>
+      <button type="button" class="choice"><b>a</b> In the course folder, for a file that has the image name</button>
+      <button type="button" class="choice" data-correct><b>b</b> On Docker Hub, the registry it uses by default</button>
+      <button type="button" class="choice"><b>c</b> On the other computers that are on your local network</button>
+      <button type="button" class="choice"><b>d</b> Nowhere, so the command stops until you have built that image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A registry is the place images are downloaded from. Docker Hub is the one Docker uses when you name no other.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="install_docker.html"><span>Next &rarr;</span> Install Docker and check it</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

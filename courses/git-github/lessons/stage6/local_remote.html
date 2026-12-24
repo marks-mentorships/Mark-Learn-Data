@@ -93,6 +93,27 @@ git status -sb
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>-u</code> do in <code>git push -u origin main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It pushes every branch in the repo to GitHub</button>
+      <button type="button" class="choice"><b>b</b> It forces the push over the remote's whole history</button>
+      <button type="button" class="choice" data-correct><b>c</b> It links <code>main</code> to <code>origin/main</code> for later pushes</button>
+      <button type="button" class="choice"><b>d</b> It undoes your last commit before pushing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-u</code> is short for <code>--set-upstream</code>. It remembers that <code>main</code> goes with <code>origin/main</code>, so plain <code>git push</code>, <code>git pull</code> and <code>git status</code> know where to look. You need it once per branch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>server.git</code> is a bare repo. What is true about it?</legend>
+      <button type="button" class="choice"><b>a</b> It has no commits and no history yet</button>
+      <button type="button" class="choice" data-correct><b>b</b> It has the history but no working files</button>
+      <button type="button" class="choice"><b>c</b> It is read only for everyone who uses it</button>
+      <button type="button" class="choice"><b>d</b> It can only be used with GitHub, not folders</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A bare repo stores the history and has no working tree, which is how servers keep shared repos. You push to it and pull from it, but you do not edit files inside it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="remotes_explained.html"><span>&larr; Previous</span> Remotes, origin and fetch</a><a rel="next" href="practice_repo.html"><span>Next &rarr;</span> Your practice repo on GitHub</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

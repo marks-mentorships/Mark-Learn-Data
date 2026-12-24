@@ -170,6 +170,51 @@ ORDER BY s.day;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is a silent failure on a dashboard?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The page loads normally but a number on it is wrong</button>
+      <button type="button" class="choice"><b>b</b> The page stops with a red error box for every reader</button>
+      <button type="button" class="choice"><b>c</b> The page takes a very long time to show any chart</button>
+      <button type="button" class="choice"><b>d</b> The nightly job writes an error message to its log</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Nothing warns anyone. The page looks normal, so people believe the wrong number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why do you test a metric on a table with only a few rows?</legend>
+      <button type="button" class="choice"><b>a</b> pytest can only read tables with fewer than ten rows</button>
+      <button type="button" class="choice" data-correct><b>b</b> You can work out the right answer yourself by hand</button>
+      <button type="button" class="choice"><b>c</b> A small table proves that the real data has no errors</button>
+      <button type="button" class="choice"><b>d</b> DuckDB uses other rules for tables with many rows</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A test needs an expected answer that does not come from the code under test. With a few rows you can write it down yourself.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. When is a test for a metric worth having?</legend>
+      <button type="button" class="choice"><b>a</b> When it passes every time you run it on your laptop</button>
+      <button type="button" class="choice"><b>b</b> When it uses the real table with all of its bookings</button>
+      <button type="button" class="choice" data-correct><b>c</b> When it fails for a broken version of the metric</button>
+      <button type="button" class="choice"><b>d</b> When it runs the same query that the metric runs</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A test that passes for correct and broken code tells you nothing. Break the code on purpose and check that the test fails.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A metric for March uses <code>created_at &lt; '2026-03-31'</code> as its upper limit. Which test row finds the problem?</legend>
+      <button type="button" class="choice"><b>a</b> A paid booking dated 2026-03-15</button>
+      <button type="button" class="choice"><b>b</b> A cancelled booking dated 2026-03-01</button>
+      <button type="button" class="choice"><b>c</b> A paid booking dated 2026-04-15</button>
+      <button type="button" class="choice" data-correct><b>d</b> A paid booking dated 2026-03-31</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The rule drops the last day. Only a row on that day changes the result. This is why tests include the first and last day of a period.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. The source value is 90 and the saved value is <code>NULL</code>. What do <code>&lt;&gt;</code> and <code>IS DISTINCT FROM</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> <code>&lt;&gt;</code> gives <code>true</code>, <code>IS DISTINCT FROM</code> gives <code>NULL</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>&lt;&gt;</code> gives <code>NULL</code>, <code>IS DISTINCT FROM</code> gives <code>true</code></button>
+      <button type="button" class="choice"><b>c</b> <code>&lt;&gt;</code> gives <code>false</code>, <code>IS DISTINCT FROM</code> gives <code>true</code></button>
+      <button type="button" class="choice"><b>d</b> <code>&lt;&gt;</code> gives <code>true</code>, <code>IS DISTINCT FROM</code> gives <code>false</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&lt;&gt;</code> with <code>NULL</code> gives <code>NULL</code>, so <code>WHERE</code> drops the row. <code>IS DISTINCT FROM</code> treats <code>NULL</code> as a value and gives <code>true</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/page_order.html"><span>&larr; Previous</span> Lay out the page</a><a rel="next" href="test_an_app.html"><span>Next &rarr;</span> Test an app without a browser</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

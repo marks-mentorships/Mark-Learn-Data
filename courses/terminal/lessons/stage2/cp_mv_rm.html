@@ -120,6 +120,27 @@ $ rm *.tmp
 <li><strong>A typo in a rename.</strong> <code>mv a b</code> with an unknown folder <code>b</code> just renames <code>a</code> to <code>b</code>. Check with <code>ls</code> afterwards.</li>
 </ul>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>mv notes.txt old_notes.txt</code> do when <code>old_notes.txt</code> does not exist?</legend>
+      <button type="button" class="choice"><b>a</b> Copies the file</button>
+      <button type="button" class="choice"><b>b</b> Stops with an error because the new file is missing</button>
+      <button type="button" class="choice" data-correct><b>c</b> Renames <code>notes.txt</code> to <code>old_notes.txt</code></button>
+      <button type="button" class="choice"><b>d</b> Deletes <code>notes.txt</code> and leaves an empty new file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>mv</code> moves a file. Moving it to a new name in the same folder is how you rename. The original name is gone afterwards.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which is true about <code>rm file.txt</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The file moves to the Trash, where you can restore it</button>
+      <button type="button" class="choice"><b>b</b> The terminal always asks you to confirm before it deletes</button>
+      <button type="button" class="choice"><b>c</b> It only deletes empty files</button>
+      <button type="button" class="choice" data-correct><b>d</b> The file is deleted for good, there is no undo</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The terminal has no Trash. <code>rm</code> deletes immediately. Use <code>ls</code> first to check, and <code>rm -i</code> to be asked before each delete.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="mkdir_touch.html"><span>&larr; Previous</span> Make things: mkdir and touch</a><a rel="next" href="read_files.html"><span>Next &rarr;</span> Read files: cat, less, head and tail</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

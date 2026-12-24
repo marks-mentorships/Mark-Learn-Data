@@ -124,6 +124,27 @@
 <p><strong>A comma before <code>FROM</code>.</strong> DuckDB accepts <code>SELECT name, region, FROM cities;</code>. Postgres and some other databases reject it. Leave out the comma after the last column.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In the <code>cities</code> table, what is one row?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One city, with its id, name and region</button>
+      <button type="button" class="choice"><b>b</b> The name of every city in the table</button>
+      <button type="button" class="choice"><b>c</b> One single value, such as the text Hanoi</button>
+      <button type="button" class="choice"><b>d</b> The list of column names and the type of each one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A row is one record, here one city. The names of all cities together are a column.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>SELECT id, name region FROM cities;</code> return in DuckDB?</legend>
+      <button type="button" class="choice"><b>a</b> A syntax error, because a comma is missing between name and region</button>
+      <button type="button" class="choice"><b>b</b> Three columns: id, name and region</button>
+      <button type="button" class="choice" data-correct><b>c</b> Two columns: id, and the city names under the heading region</button>
+      <button type="button" class="choice"><b>d</b> Two columns: id, and the real values of the region column</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without the comma, <code>name region</code> means &quot;the column name, shown under the heading region&quot;. The query runs and the heading is wrong.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="homestay_data.html"><span>Next &rarr;</span> The homestay data and your two tabs</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

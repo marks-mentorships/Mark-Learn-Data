@@ -164,6 +164,19 @@ print(len(df), df["nights"].dtype)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>pd.to_numeric(pd.Series([&quot;830000&quot;, &quot;6,500,000&quot;]), errors=&quot;coerce&quot;)</code> do with <code>&quot;6,500,000&quot;</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It removes the commas and returns 6500000</button>
+      <button type="button" class="choice"><b>b</b> It raises <code>ValueError</code> and stops</button>
+      <button type="button" class="choice"><b>c</b> It keeps the text as it is</button>
+      <button type="button" class="choice" data-correct><b>d</b> It puts a missing value (<code>NaN</code>) there</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>errors=&quot;coerce&quot;</code> turns a value that is not a number into <code>NaN</code>, with no warning. A comma makes the text not a number, so remove the commas first and count the missing values after.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="joins_and_groups.html"><span>&larr; Previous</span> Joins and groups</a><a rel="next" href="../stage6/duckdb_in_python.html"><span>Next &rarr;</span> SQL inside Python</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

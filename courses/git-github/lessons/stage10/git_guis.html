@@ -164,6 +164,27 @@ git log --oneline --graph --all
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In lazygit, with the Files panel selected, which key stages or unstages the selected file?</legend>
+      <button type="button" class="choice"><b>a</b> <code>c</code>, which commits staged files</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>space</code></button>
+      <button type="button" class="choice"><b>c</b> <code>P</code>, which pushes</button>
+      <button type="button" class="choice"><b>d</b> <code>q</code>, which quits</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>space</code> toggles staging, <code>c</code> commits what is staged, <code>P</code> pushes and <code>q</code> quits. Press <code>?</code> to see every key for the panel you are in.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which statement about GitHub Desktop is true?</legend>
+      <button type="button" class="choice"><b>a</b> It runs on Mac, Windows and Linux, including WSL</button>
+      <button type="button" class="choice"><b>b</b> It is the best tool for repos that live inside Ubuntu on WSL</button>
+      <button type="button" class="choice" data-correct><b>c</b> It runs on Mac and Windows only, and suits WSL repos badly</button>
+      <button type="button" class="choice"><b>d</b> It replaces Git, so you do not need Git installed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> GitHub Desktop has no Linux version. On Windows it uses Windows' Git and reaches WSL files over a slow path, so keep WSL repos for VS Code in WSL mode or lazygit.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_in_prompt.html"><span>&larr; Previous</span> Show the branch in your prompt</a><a rel="next" href="../stage11/actions_ci.html"><span>Next &rarr;</span> GitHub Actions: a check on every push</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

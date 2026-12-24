@@ -151,6 +151,35 @@ docker compose config
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. The file has <code>${DB_PORT:-15432}</code>. <code>DB_PORT</code> is not set anywhere. What does Compose do?</legend>
+      <button type="button" class="choice"><b>a</b> It stops and prints 15432 as the error message</button>
+      <button type="button" class="choice" data-correct><b>b</b> It uses 15432</button>
+      <button type="button" class="choice"><b>c</b> It uses empty text and warns you about it</button>
+      <button type="button" class="choice"><b>d</b> It asks you to type a value in the terminal</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>:-</code> gives a default. <code>:?</code> is the form that stops with a message. A plain <code>${DB_PORT}</code> gives empty text and a warning.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>.env</code> holds <code>API_KEY=abc</code>. compose.yaml never mentions <code>API_KEY</code> and has no <code>env_file:</code>. Does the container get it?</legend>
+      <button type="button" class="choice"><b>a</b> Yes, Compose passes every line of <code>.env</code> to each container</button>
+      <button type="button" class="choice"><b>b</b> Yes, but only to the first service in the file</button>
+      <button type="button" class="choice" data-correct><b>c</b> No, <code>.env</code> only fills in <code>${...}</code> in compose.yaml</button>
+      <button type="button" class="choice"><b>d</b> Only after <code>docker compose up</code> is run with <code>--build</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.env</code> is used to replace variables in the compose file. To put a value in the container, use <code>environment:</code> or <code>env_file:</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You are not sure which port Compose will use. Your file takes it from a variable. What does <code>docker compose config</code> show you?</legend>
+      <button type="button" class="choice"><b>a</b> The ports of the containers that are running right now</button>
+      <button type="button" class="choice"><b>b</b> The text of compose.yaml exactly as you typed it</button>
+      <button type="button" class="choice"><b>c</b> The settings stored in Docker Desktop for this folder</button>
+      <button type="button" class="choice" data-correct><b>d</b> The file with all variables filled in</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>config</code> prints what Compose will use, after all replacements. It does not start anything. It prints passwords too, so do not paste it in a chat.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="compose_basics.html"><span>&larr; Previous</span> Docker Compose</a><a rel="next" href="../stage7/healthchecks.html"><span>Next &rarr;</span> Healthchecks and start order</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

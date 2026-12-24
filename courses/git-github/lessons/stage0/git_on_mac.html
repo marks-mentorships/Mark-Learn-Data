@@ -102,6 +102,19 @@ git config --global core.excludesFile ~/.gitignore_global
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>which git</code> prints /opt/homebrew/bin/git, and Apple's git also exists at /usr/bin/git. Which one runs when you type <code>git</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Apple's, because Apple built Git into macOS first</button>
+      <button type="button" class="choice"><b>b</b> Neither, because Git refuses to choose</button>
+      <button type="button" class="choice" data-correct><b>c</b> Homebrew's, since its folder is first in PATH</button>
+      <button type="button" class="choice"><b>d</b> Both of them, one after the other, in order</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The shell searches the folders in <code>PATH</code> from left to right and runs the first match. Homebrew's folder comes before <code>/usr/bin</code>, so its git wins.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to Git and GitHub</a><a rel="next" href="git_on_wsl.html"><span>Next &rarr;</span> Git on Windows (WSL)</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

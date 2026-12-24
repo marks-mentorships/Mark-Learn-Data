@@ -95,6 +95,27 @@ Merge made by the 'ort' strategy.
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Your push prints <code>! [rejected] main -&gt; main (fetch first)</code>. What now?</legend>
+      <button type="button" class="choice"><b>a</b> Run <code>git push --force</code> to overwrite GitHub</button>
+      <button type="button" class="choice"><b>b</b> Delete the repo and clone it again later</button>
+      <button type="button" class="choice" data-correct><b>c</b> Run <code>git pull</code>, fix any conflict, then <code>git push</code></button>
+      <button type="button" class="choice"><b>d</b> Run <code>git reset --hard origin/main</code>, then push again</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The remote has commits you lack. Pull to merge them into your branch, resolve a conflict if there is one, then push. Forcing the push would delete your teammate's commits from GitHub.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You edit a file on github.com, then commit a different file on your laptop. You run <code>git pull</code> with <code>pull.rebase false</code>. What does Git create?</legend>
+      <button type="button" class="choice"><b>a</b> Nothing, the push is blocked until you delete a commit</button>
+      <button type="button" class="choice"><b>b</b> A conflict, because both sides changed <code>main</code></button>
+      <button type="button" class="choice"><b>c</b> A new branch called <code>origin</code> for GitHub's work</button>
+      <button type="button" class="choice" data-correct><b>d</b> A merge commit that joins both commits</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The two commits touch different files, so Git merges them without help and makes a merge commit with two parents. A conflict only appears when both sides change the same lines of a file.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="push_pull.html"><span>&larr; Previous</span> git push and git pull</a><a rel="next" href="../stage7/github_flow.html"><span>Next &rarr;</span> The GitHub flow</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

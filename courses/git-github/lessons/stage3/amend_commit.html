@@ -93,6 +93,25 @@ git commit --amend --no-edit
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You committed, then noticed <code>hours.md</code> is missing from that commit. You have not pushed. Which commands fix it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>git add hours.md</code> then <code>git commit --amend --no-edit</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git add hours.md</code> then <code>git revert HEAD</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git commit --amend</code> alone, which picks up hours.md too</button>
+      <button type="button" class="choice"><b>d</b> <code>git reset --hard</code> then <code>git add hours.md</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Amend only includes what is staged, so stage the file first. <code>--no-edit</code> keeps the old message. Without <code>git add</code>, the untracked file is left out.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git commit --amend</code> edits the old commit in place, so its hash stays the same.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Amend makes a new commit and moves the branch to it, so the hash changes. That is why you must not amend a commit that you already pushed: your copy and the shared copy become two different commits.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="restore_files.html"><span>&larr; Previous</span> git restore: throw away edits, unstage files</a><a rel="next" href="reset_commits.html"><span>Next &rarr;</span> git reset: move the branch back</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

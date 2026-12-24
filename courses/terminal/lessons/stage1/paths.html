@@ -130,6 +130,35 @@ $ pwd
 <li><strong>Backslashes.</strong> On Windows PowerShell paths use <code>\</code>. In the Ubuntu terminal and on a Mac they always use <code>/</code>.</li>
 </ul>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which of these is an absolute path?</legend>
+      <button type="button" class="choice"><b>a</b> <code>documents/notes.txt</code></button>
+      <button type="button" class="choice"><b>b</b> <code>../../../documents/notes.txt</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>/home/sam/documents/notes.txt</code></button>
+      <button type="button" class="choice"><b>d</b> <code>./home/sam/documents/notes.txt</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An absolute path starts at the root <code>/</code> (or at <code>~</code>, your home folder). It works from anywhere. The others are relative: they depend on the folder you are in.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are in <code>/home/sam/projects/docs</code>. You run <code>cd ../..</code>. Where are you now?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>/home/sam</code></button>
+      <button type="button" class="choice"><b>b</b> <code>/home/sam/projects/docs</code></button>
+      <button type="button" class="choice"><b>c</b> <code>/home/sam/projects</code></button>
+      <button type="button" class="choice"><b>d</b> <code>/home</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each <code>..</code> means &quot;one folder up&quot;. Two of them take you from <code>docs</code> up to <code>projects</code>, then up to <code>sam</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>~</code> mean in a path?</legend>
+      <button type="button" class="choice"><b>a</b> The folder you are in now</button>
+      <button type="button" class="choice"><b>b</b> The folder one level above</button>
+      <button type="button" class="choice"><b>c</b> The top folder of the computer</button>
+      <button type="button" class="choice" data-correct><b>d</b> Your home folder</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>~</code> (tilde) is your home folder: <code>/Users/yourname</code> on a Mac, <code>/home/yourname</code> on WSL. <code>cd ~</code> or just <code>cd</code> takes you home. The current folder is <code>.</code> and the parent is <code>..</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="pwd_ls_cd.html"><span>&larr; Previous</span> Navigate: pwd, ls and cd</a><a rel="next" href="hidden_files.html"><span>Next &rarr;</span> Hidden files: ls -la and dotfiles</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

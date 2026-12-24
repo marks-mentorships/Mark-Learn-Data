@@ -143,6 +143,43 @@
 <p>The next exercise is a file of complaints. Name the question that would have caught each one, using the names in the first column. Press <code>v</code> to check your answers.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A team asks, &quot;Can a metric be defined once and used by every chart?&quot; Which of the five questions is this?</legend>
+      <button type="button" class="choice"><b>a</b> Whether it speaks SQL to the warehouse</button>
+      <button type="button" class="choice"><b>b</b> Whether the data is queried in place</button>
+      <button type="button" class="choice" data-correct><b>c</b> Whether it has a modeling layer</button>
+      <button type="button" class="choice"><b>d</b> Whether it was built for ETL or ELT</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A modeling layer is where a metric is defined once. The other questions are about the query language, where the data lives and the order of loading and transforming.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why does the team treat the modeling layer as the question that matters most?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Without it, people define a metric twice</button>
+      <button type="button" class="choice"><b>b</b> Without it, the tool cannot draw any charts</button>
+      <button type="button" class="choice"><b>c</b> Without it, the data must be copied out daily</button>
+      <button type="button" class="choice"><b>d</b> Without it, nobody can sign in to the tool</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each chart then carries its own copy of the definition, and the copies drift apart. That is how marketing and sales got two revenues.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A tool copies the data into itself once a night. What is the main risk?</legend>
+      <button type="button" class="choice"><b>a</b> The warehouse deletes the rows that were copied</button>
+      <button type="button" class="choice"><b>b</b> SQL stops working on the original tables</button>
+      <button type="button" class="choice"><b>c</b> Every metric is then defined exactly once</button>
+      <button type="button" class="choice" data-correct><b>d</b> Readers may see numbers that are out of date</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An extract is a copy from an earlier moment. The warehouse can already be right while the tool still shows the old number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In which case is a Streamlit app most likely to be enough?</legend>
+      <button type="button" class="choice"><b>a</b> Hundreds of readers who each build their own charts</button>
+      <button type="button" class="choice" data-correct><b>b</b> A few pages, built by a team that writes Python</button>
+      <button type="button" class="choice"><b>c</b> Each reader may see only their own region's rows</button>
+      <button type="button" class="choice"><b>d</b> Weekly emails with charts, sent with no code</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Streamlit suits a few pages and a team that writes Python. Self-made charts, row-level permissions and scheduled emails are work you would have to build yourself.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/trust_signals.html"><span>&larr; Previous</span> What readers need to see</a><a rel="next" href="fair_trial.html"><span>Next &rarr;</span> Run a fair trial</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

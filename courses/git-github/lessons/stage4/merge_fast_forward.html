@@ -89,6 +89,27 @@ Fast-forward
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You are on <code>fix-typo</code> and run <code>git merge main</code>. Git says <code>Already up to date.</code> Why?</legend>
+      <button type="button" class="choice"><b>a</b> The merge failed and nothing was changed</button>
+      <button type="button" class="choice" data-correct><b>b</b> main has no commits that fix-typo lacks</button>
+      <button type="button" class="choice"><b>c</b> You must be on main to merge anything</button>
+      <button type="button" class="choice"><b>d</b> fix-typo was already merged and deleted</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> You merge into the branch you stand on. Here <code>fix-typo</code> is the receiver, and <code>main</code> has nothing new for it. To bring <code>fix-typo</code> into <code>main</code>, switch to <code>main</code> first.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. When can Git do a fast-forward merge?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> When main has no new commits of its own</button>
+      <button type="button" class="choice"><b>b</b> Only when both branches changed the same file at once</button>
+      <button type="button" class="choice"><b>c</b> Whenever you pass <code>--no-edit</code></button>
+      <button type="button" class="choice"><b>d</b> Never, it needs a merge commit</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> If the branch you are on is simply behind the other one, Git slides its label forward. No new commit is made. If both branches have new commits, Git builds a merge commit.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_switch.html"><span>&larr; Previous</span> git branch and git switch</a><a rel="next" href="merge_three_way.html"><span>Next &rarr;</span> Merge commits</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -135,6 +135,43 @@ WHERE f.booking_id = 44;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Why does <code>dim_date</code> keep days on which nothing was booked?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> So a report can still show those days, with zero</button>
+      <button type="button" class="choice"><b>b</b> So the date keys have no gaps to slow the joins down</button>
+      <button type="button" class="choice"><b>c</b> So the fact table has one row for each day</button>
+      <button type="button" class="choice"><b>d</b> So <code>generate_series</code> has an end date to stop at</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The dimension lists all days, whether or not something happened. A left join from it to the fact keeps the empty days.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. How many rows does <code>range(DATE '2020-01-01', DATE '2020-01-03', INTERVAL 1 DAY)</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> 3</button>
+      <button type="button" class="choice"><b>b</b> 1</button>
+      <button type="button" class="choice"><b>c</b> 4</button>
+      <button type="button" class="choice" data-correct><b>d</b> 2</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>range</code> leaves out its end, so you get January 1 and 2. <code>generate_series</code> includes the end and returns 3 rows.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>isodow</code> return for Saturday and Sunday?</legend>
+      <button type="button" class="choice"><b>a</b> 6 and 0</button>
+      <button type="button" class="choice" data-correct><b>b</b> 6 and 7</button>
+      <button type="button" class="choice"><b>c</b> 5 and 6</button>
+      <button type="button" class="choice"><b>d</b> 7 and 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>isodow</code> runs from Monday 1 to Sunday 7. <code>dayofweek</code> is the one that gives Sunday 0.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>dim_date</code> plays two roles in <code>fct_bookings</code>. What does that mean?</legend>
+      <button type="button" class="choice"><b>a</b> It is copied into two tables with different names</button>
+      <button type="button" class="choice" data-correct><b>b</b> It is joined twice, once for each date key</button>
+      <button type="button" class="choice"><b>c</b> It holds dates and also holds booking amounts</button>
+      <button type="button" class="choice"><b>d</b> It has two rows for every day of the year</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One table is joined under two aliases: once on <code>booked_date_key</code> and once on <code>check_in_date_key</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="surrogate_keys.html"><span>&larr; Previous</span> Surrogate keys and the unknown member</a><a rel="next" href="../stage4/fan_out.html"><span>Next &rarr;</span> Fan-out: when a join repeats your numbers</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

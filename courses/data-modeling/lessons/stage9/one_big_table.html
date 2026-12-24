@@ -174,6 +174,43 @@ WHERE g.guest_id = 5;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is one big table, compared with a star?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The fact table with its dimension columns already joined</button>
+      <button type="button" class="choice"><b>b</b> All the app tables stacked on top of each other with <code>UNION ALL</code></button>
+      <button type="button" class="choice"><b>c</b> A dimension that holds every measure of every fact</button>
+      <button type="button" class="choice"><b>d</b> A fact table with more rows than the source</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One big table keeps the grain of its fact and adds the dimension columns, so the reader writes no joins.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In which case is one big table a good choice?</legend>
+      <button type="button" class="choice"><b>a</b> Five facts with different grains must share one table</button>
+      <button type="button" class="choice" data-correct><b>b</b> One team needs a bookings export, rebuilt from the star every night</button>
+      <button type="button" class="choice"><b>c</b> Each team wants to keep its own definition of revenue in its own copy</button>
+      <button type="button" class="choice"><b>d</b> Guest details are corrected by hand in the table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One fact, one audience and a rebuild from the star: the logic stays in one place.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>obt_bookings</code> has one row per booking. Which question can it <strong>not</strong> answer?</legend>
+      <button type="button" class="choice"><b>a</b> Which city has the most booking revenue?</button>
+      <button type="button" class="choice"><b>b</b> How many bookings came from guests in Singapore?</button>
+      <button type="button" class="choice" data-correct><b>c</b> Which listings were never booked?</button>
+      <button type="button" class="choice"><b>d</b> How many nights were booked on each platform?</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A listing with no booking has no row in the table. Start from the listing dimension for that question.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why should one big table be built from the star, not straight from the app tables?</legend>
+      <button type="button" class="choice"><b>a</b> A view cannot read more than one app table</button>
+      <button type="button" class="choice"><b>b</b> DuckDB cannot join app tables into a wide table</button>
+      <button type="button" class="choice"><b>c</b> A star makes the big table hold fewer columns</button>
+      <button type="button" class="choice" data-correct><b>d</b> Each definition lives once, in the star</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The star holds the logic. Every big table built on it gets the same answer.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/bridge_tables.html"><span>&larr; Previous</span> Bridge tables</a><a rel="next" href="design_process.html"><span>Next &rarr;</span> Design a model in four steps</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

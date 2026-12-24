@@ -120,6 +120,27 @@ print(gone)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. The watermark is 22:20. A booking changed at 20:15, but the API first showed it after that run. What catches it?</legend>
+      <button type="button" class="choice"><b>a</b> Asking for <code>updated_at</code> after 22:20</button>
+      <button type="button" class="choice" data-correct><b>b</b> Asking from 3 hours before 22:20</button>
+      <button type="button" class="choice"><b>c</b> Running the same request twice in a row</button>
+      <button type="button" class="choice"><b>d</b> Merging on <code>id</code> instead of appending</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A lookback starts the window before the watermark, so the late row is inside it. The merge makes the repeated rows harmless.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Booking 77 was deleted in the source. Why does an incremental load on <code>updated_at</code> not notice?</legend>
+      <button type="button" class="choice"><b>a</b> The API hides old rows after one day</button>
+      <button type="button" class="choice"><b>b</b> A merge deletes it without telling you</button>
+      <button type="button" class="choice"><b>c</b> The watermark moves backward after a delete</button>
+      <button type="button" class="choice" data-correct><b>d</b> No row is left to carry a new <code>updated_at</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A hard delete leaves nothing to fetch. Compare the ids you hold with the ids the source has now, then mark the missing ones.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="idempotent_loads.html"><span>&larr; Previous</span> Running twice must be safe</a><a rel="next" href="../stage6/schema_drift.html"><span>Next &rarr;</span> When the shape changes</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

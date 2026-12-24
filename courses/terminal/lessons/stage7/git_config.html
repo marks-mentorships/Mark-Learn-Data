@@ -83,6 +83,19 @@ git config --global --list
 <p><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command sets your Git name for every project on this computer?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git name --global &quot;Sam&quot;</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git config user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--global</code> writes to <code>~/.gitconfig</code>, so the setting applies everywhere. Without it, Git only changes the current project. Check with <code>git config --global user.name</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/uv_python.html"><span>&larr; Previous</span> uv: Python without the pain</a><a rel="next" href="ssh_keygen.html"><span>Next &rarr;</span> SSH keys: a lock and a key for GitHub</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

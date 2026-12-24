@@ -122,6 +122,35 @@ git bisect reset
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A bug appeared somewhere in the last 100 commits. About how many tests does <code>git bisect</code> need to find the first bad commit?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> About 7</button>
+      <button type="button" class="choice"><b>b</b> About 50</button>
+      <button type="button" class="choice"><b>c</b> About 100</button>
+      <button type="button" class="choice"><b>d</b> About 25</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Bisect halves the range with every test: 100, 50, 25, 12, 6, 3, 2, 1. That is about seven steps, because binary search grows with the logarithm of the number of commits.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are bisecting. You test the commit Git picked, and the bug is there. Which command do you run?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git bisect skip</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git bisect good</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git bisect bad</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git bisect reset</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The bug is present, so the commit is bad. <code>bad</code> tells Git the bug is in this commit or an earlier one in the range. <code>good</code> is for a commit where the code works. <code>reset</code> ends the whole bisect.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>git bisect run ./check.sh</code> calls the script on each commit. What does a script exit code of <code>0</code> tell Git?</legend>
+      <button type="button" class="choice"><b>a</b> The commit is bad</button>
+      <button type="button" class="choice"><b>b</b> The commit cannot be tested, skip it</button>
+      <button type="button" class="choice"><b>c</b> Stop the bisect</button>
+      <button type="button" class="choice" data-correct><b>d</b> The commit is good</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Exit code <code>0</code> means good. Codes <code>1</code> to <code>127</code> (except <code>125</code>) mean bad. <code>125</code> means skip this commit. Your script only has to exit with the right number.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="reflog_rescue.html"><span>&larr; Previous</span> git reflog: get back a lost commit</a><a rel="next" href="detached_head.html"><span>Next &rarr;</span> Detached HEAD</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

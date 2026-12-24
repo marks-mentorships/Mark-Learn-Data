@@ -92,6 +92,35 @@ HEAD is now at 19edd18 Add about text
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You are inside <code>app/</code> on <code>main</code> with uncommitted edits. Which command checks out the existing branch <code>hotfix</code> in a new folder beside <code>app</code>, without touching your edits?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git switch hotfix</code>, which carries your edits along</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git worktree add ../hotfix hotfix</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git stash &amp;&amp; git switch hotfix &amp;&amp; git stash pop</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git clone . ../hotfix</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git worktree add &lt;path&gt; &lt;branch&gt;</code> creates the folder and checks the branch out there. It shares one history with <code>app/</code>, and your edits in <code>app/</code> stay where they are. A clone would make a separate copy of the whole repo.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>hotfix</code> is checked out in the worktree <code>../hotfix</code>. You run <code>git switch hotfix</code> inside <code>app/</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> Git moves the branch into <code>app/</code> and empties the other folder for you</button>
+      <button type="button" class="choice"><b>b</b> Git switches and both folders now share the branch</button>
+      <button type="button" class="choice" data-correct><b>c</b> Git refuses: one branch, one worktree</button>
+      <button type="button" class="choice"><b>d</b> Git makes a copy named <code>hotfix-2</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Two folders on one branch could overwrite each other's work, so Git stops with an error such as <code>fatal: 'hotfix' is already used by worktree at ...</code>. Remove the other worktree or use another branch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You finished the hotfix. Which command removes the folder <code>../hotfix</code> and keeps the branch and its commits?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git branch -d hotfix</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git worktree remove ../hotfix</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git reset --hard hotfix</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git worktree add --delete ../hotfix</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git worktree remove</code> deletes the folder and Git's record of it. The branch stays. If you deleted the folder by hand, <code>git worktree prune</code> cleans up the record.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_aliases.html"><span>&larr; Previous</span> Git aliases and handy config</a><a rel="next" href="branch_in_prompt.html"><span>Next &rarr;</span> Show the branch in your prompt</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

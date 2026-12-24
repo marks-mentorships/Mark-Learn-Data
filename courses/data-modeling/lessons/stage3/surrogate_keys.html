@@ -128,6 +128,43 @@ JOIN dim_guest g USING (guest_key);
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which column is a surrogate key?</legend>
+      <button type="button" class="choice"><b>a</b> <code>users.id</code>, which the app assigns</button>
+      <button type="button" class="choice"><b>b</b> <code>users.email</code>, typed in by the user</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>dim_guest.guest_key</code>, made by your model</button>
+      <button type="button" class="choice"><b>d</b> <code>bookings.user_id</code>, copied over from the app</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A surrogate key is a number your model makes up. The other columns come from the app.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You want several rows for listing 8 in <code>dim_listing</code>, one per version. Why is <code>listing_id</code> not enough as the key?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It repeats, so it no longer points at one row</button>
+      <button type="button" class="choice"><b>b</b> It is a number, and a dimension key must be text</button>
+      <button type="button" class="choice"><b>c</b> DuckDB cannot join on a column from the app</button>
+      <button type="button" class="choice"><b>d</b> It changes each time the price of a listing changes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With one row per version, <code>listing_id</code> is the same on several rows. A surrogate key gives each row its own number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What is the <code>dim_guest</code> row with <code>guest_key = -1</code> for?</legend>
+      <button type="button" class="choice"><b>a</b> It stores the guests who never made a booking</button>
+      <button type="button" class="choice"><b>b</b> It marks cancelled bookings so reports skip them</button>
+      <button type="button" class="choice" data-correct><b>c</b> It gives facts with no matching guest a row to join</button>
+      <button type="button" class="choice"><b>d</b> It counts how many guests are stored in the whole table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A booking with no user, or with a deleted user, gets <code>guest_key = -1</code> and still finds a row.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A fact has 10 rows and 2 of them have a NULL <code>guest_key</code>. The other 8 all match. How many rows does an inner join to <code>dim_guest</code> on <code>guest_key</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> 10, with NULL names on 2 rows</button>
+      <button type="button" class="choice"><b>b</b> 12, with the 2 rows repeated</button>
+      <button type="button" class="choice"><b>c</b> 0, because one NULL fails the join</button>
+      <button type="button" class="choice" data-correct><b>d</b> 8, without the 2 NULL rows</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> NULL is equal to nothing, so an inner join drops those 2 rows. Their amounts vanish from the total.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/star_schema.html"><span>&larr; Previous</span> The star schema</a><a rel="next" href="date_dimension.html"><span>Next &rarr;</span> The date dimension</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

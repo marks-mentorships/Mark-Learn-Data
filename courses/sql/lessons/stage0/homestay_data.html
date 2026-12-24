@@ -159,6 +159,59 @@ duckdb --version
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does the column <code>bookings.user_id</code> hold?</legend>
+      <button type="button" class="choice"><b>a</b> The number of bookings that the user has made so far</button>
+      <button type="button" class="choice" data-correct><b>b</b> The id of a row in the users table</button>
+      <button type="button" class="choice"><b>c</b> The id that names this booking</button>
+      <button type="button" class="choice"><b>d</b> The name of the guest who booked</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>bookings.user_id</code> is a foreign key: it holds a <code>users.id</code>. The id that names the booking itself is <code>bookings.id</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Linh asks what one night costs at each place to stay. Which table has the answer?</legend>
+      <button type="button" class="choice"><b>a</b> bookings</button>
+      <button type="button" class="choice"><b>b</b> payments</button>
+      <button type="button" class="choice"><b>c</b> cities</button>
+      <button type="button" class="choice" data-correct><b>d</b> listings</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>listings</code> has one row per place to stay, with <code>price_per_night</code>. <code>payments</code> holds payment tries for bookings.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>-readonly</code> do in <code>duckdb -readonly homestay.duckdb</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It hides the tables that you are not allowed to read</button>
+      <button type="button" class="choice" data-correct><b>b</b> It stops your queries from changing the data</button>
+      <button type="button" class="choice"><b>c</b> It stops you from editing your .sql files</button>
+      <button type="button" class="choice"><b>d</b> It prints results without running the query</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The database is opened for reading only. A statement such as <code>DELETE</code> fails with an error. You can still edit your <code>.sql</code> files.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In the DuckDB shell you press Enter and get a new line with no <code>homestay D</code> prompt. Why?</legend>
+      <button type="button" class="choice"><b>a</b> The query is still running on a very large table</button>
+      <button type="button" class="choice"><b>b</b> The shell has stopped and you must open a new tab</button>
+      <button type="button" class="choice" data-correct><b>c</b> The query has no <code>;</code> yet, so the shell waits for more</button>
+      <button type="button" class="choice"><b>d</b> The database is read-only, so the shell ignores your query</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The shell runs a query only when it sees <code>;</code>. Type <code>;</code> and press Enter.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does <code>-f exercises/stage0/first_query.sql</code> do in a <code>duckdb</code> command?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Runs the SQL in that file and prints the result</button>
+      <button type="button" class="choice"><b>b</b> Saves the result of your last query into that file</button>
+      <button type="button" class="choice"><b>c</b> Creates a new database with that file name</button>
+      <button type="button" class="choice"><b>d</b> Checks your answer and marks the exercise as done</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-f</code> runs a file. To check an exercise, press <code>v</code> in <code>sql-learn</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. Why do you run <code>source .venv/bin/activate</code> before <code>duckdb</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It builds <code>homestay.duckdb</code> again from the CSV files</button>
+      <button type="button" class="choice"><b>b</b> It opens the database so that no query can change it</button>
+      <button type="button" class="choice"><b>c</b> It starts a database server that <code>duckdb</code> connects to</button>
+      <button type="button" class="choice" data-correct><b>d</b> It makes <code>duckdb</code> the version the course installed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The virtual environment holds DuckDB 2.0.1. Without it you may get another version, or <code>command not found</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to SQL</a><a rel="next" href="../stage1/select_from.html"><span>Next &rarr;</span> SELECT, ORDER BY and LIMIT</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

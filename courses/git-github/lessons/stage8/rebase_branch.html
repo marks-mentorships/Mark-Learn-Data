@@ -127,6 +127,35 @@ git rebase --continue
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You are on <code>add-search</code> and run <code>git rebase main</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> <code>main</code> is moved on top of your commits</button>
+      <button type="button" class="choice"><b>b</b> A merge commit is added to <code>add-search</code></button>
+      <button type="button" class="choice"><b>c</b> <code>main</code> and <code>add-search</code> are deleted and recreated</button>
+      <button type="button" class="choice" data-correct><b>d</b> Your commits are replayed on top of <code>main</code>'s tip</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rebase takes the commits that only your branch has and replays them after <code>main</code>'s latest commit. <code>main</code> does not move, and no merge commit is made.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. After a successful rebase, your commits have the same messages. What else is true?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> They get new hashes, as the parent changed</button>
+      <button type="button" class="choice"><b>b</b> They keep their old hashes on the branch</button>
+      <button type="button" class="choice"><b>c</b> They are marked with a special rebase tag</button>
+      <button type="button" class="choice"><b>d</b> They are copied to a backup branch as well</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A commit hash covers the commit's parent. Replaying a commit on a new parent makes a new commit, so the hash changes even when the change and the message are identical.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A rebase stops with a conflict. You fixed the file and ran <code>git add</code>. What is the next command?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git commit --amend</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git merge --continue</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git rebase --continue</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git push --force-with-lease</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git rebase --continue</code> records the fixed commit and replays the next one. If you want to cancel instead, <code>git rebase --abort</code> puts the branch back as it was.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="stash_work.html"><span>&larr; Previous</span> git stash: put work aside</a><a rel="next" href="squash_commits.html"><span>Next &rarr;</span> Squash commits with interactive rebase</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -122,6 +122,27 @@ ORDER BY month;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A table has two months: 22 signups in October and 18 in November. What does <code>SUM(signups) OVER (ORDER BY month)</code> show for the two rows?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 22, then 40</button>
+      <button type="button" class="choice"><b>b</b> 40, then 40</button>
+      <button type="button" class="choice"><b>c</b> 22, then 18</button>
+      <button type="button" class="choice"><b>d</b> A single row holding 40</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ORDER BY</code> inside <code>OVER</code> makes the total run: each row adds everything up to itself. Without it, both rows show 40.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>LAG(bookings) OVER (ORDER BY month)</code> return on the first month?</legend>
+      <button type="button" class="choice"><b>a</b> 0</button>
+      <button type="button" class="choice"><b>b</b> The value of the last month</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>NULL</code></button>
+      <button type="button" class="choice"><b>d</b> The value of that same month</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The first row has no row before it, so there is no value to read. That is why the change in percent is <code>NULL</code> there too.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="ranking.html"><span>&larr; Previous</span> ROW_NUMBER, RANK and top N per group</a><a rel="next" href="../stage9/query_plans.html"><span>Next &rarr;</span> Reading a query plan</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

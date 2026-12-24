@@ -96,6 +96,19 @@ sudo apt install -y gh
 <p><img alt="Three common mistakes and their fixes: a pasted token (use the web browser login), an expired code (run gh auth login again), and gh not found (open a new tab)." src="../../images/stage7/gh_auth/06_mistakes.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command logs the GitHub CLI in to your account?</legend>
+      <button type="button" class="choice"><b>a</b> <code>gh login --github</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>gh auth login</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git auth login</code></button>
+      <button type="button" class="choice"><b>d</b> <code>ssh -T git@github.com</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh auth login</code> starts the guided login. Check it afterwards with <code>gh auth status</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="github_ssh.html"><span>&larr; Previous</span> Give GitHub your public key</a><a rel="next" href="gh_daily.html"><span>Next &rarr;</span> Daily gh commands</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

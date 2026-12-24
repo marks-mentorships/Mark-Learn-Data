@@ -124,6 +124,33 @@ git switch --detach v0.9
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command makes an annotated tag called <code>v1.0.0</code> on the commit <code>dbadfc7</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git tag v1.0.0 dbadfc7</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git tag --list v1.0.0 dbadfc7</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git branch -f v1.0.0 dbadfc7</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git tag -a v1.0.0 dbadfc7</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-a</code> makes the tag annotated. Add <code>-m &quot;message&quot;</code> to skip the editor that Git opens for the message. Without <code>-a</code>, <code>git tag v1.0.0 dbadfc7</code> makes a lightweight tag, which is only a name. <code>--list</code> shows tags and <code>branch</code> makes a branch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git cat-file -t v0.9</code> prints <code>commit</code>. What kind of tag is <code>v0.9</code>?</legend>
+      <button type="button" class="choice"><b>a</b> An annotated tag</button>
+      <button type="button" class="choice" data-correct><b>b</b> A lightweight tag</button>
+      <button type="button" class="choice"><b>c</b> A local branch</button>
+      <button type="button" class="choice"><b>d</b> A remote tag on GitHub</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A lightweight tag is just a name that points straight at a commit, so <code>cat-file -t</code> reports <code>commit</code>. An annotated tag is its own object, so it reports <code>tag</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. After you create the tag <code>v1.0.0</code>, a plain <code>git push</code> sends it to GitHub.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git push</code> sends commits and branches only. Push a tag by name with <code>git push origin v1.0.0</code>. Stage 11 does that.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="detached_head.html"><span>&larr; Previous</span> Detached HEAD</a><a rel="next" href="../stage10/git_aliases.html"><span>Next &rarr;</span> Git aliases and handy config</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

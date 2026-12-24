@@ -143,6 +143,19 @@ $ tail -n 1 server.log
 <li><strong>Binary files.</strong> <code>cat</code> on a picture or a program prints garbage. Only use these tools on text.</li>
 </ul>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A log file has 50,000 lines and you only need the last 5. Which command?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>tail -n 5 app.log</code></button>
+      <button type="button" class="choice"><b>b</b> <code>cat -n app.log | head -n 5</code></button>
+      <button type="button" class="choice"><b>c</b> <code>head -n 5 app.log</code></button>
+      <button type="button" class="choice"><b>d</b> <code>less -n 5 app.log</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>tail -n 5</code> prints the last 5 lines. <code>head</code> prints the first lines. <code>cat -n app.log | head -n 5</code> prints the first 5 lines, numbered, and <code>less</code> is a viewer for scrolling the whole file.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cp_mv_rm.html"><span>&larr; Previous</span> Copy, move and delete: cp, mv and rm</a><a rel="next" href="redirection.html"><span>Next &rarr;</span> Redirection: &gt; and &gt;&gt;</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

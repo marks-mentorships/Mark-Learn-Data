@@ -137,6 +137,43 @@ FROM fct_bookings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the order of the four design steps?</legend>
+      <button type="button" class="choice"><b>a</b> Grain, process, measures, dimensions</button>
+      <button type="button" class="choice" data-correct><b>b</b> Process, grain, dimensions, measures</button>
+      <button type="button" class="choice"><b>c</b> Process, measures, grain, dimensions</button>
+      <button type="button" class="choice"><b>d</b> Dimensions, process, grain, measures</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Pick the process, declare the grain, choose the dimensions, then the measures.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Booking 2 has a deposit and a balance payment. What is the right grain for <code>fct_payments</code>?</legend>
+      <button type="button" class="choice"><b>a</b> One row per booking</button>
+      <button type="button" class="choice"><b>b</b> One row per guest per month</button>
+      <button type="button" class="choice" data-correct><b>c</b> One row per payment</button>
+      <button type="button" class="choice"><b>d</b> One row per kind of payment</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The process is a guest paying, and each payment has its own date and kind. Booking 2 gets two rows.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Your new fact table has a unique grain. Which further checks matter most?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Keys find their dimensions, and count and total match the source</button>
+      <button type="button" class="choice"><b>b</b> The table is sorted by date, and the columns are in alphabetical order</button>
+      <button type="button" class="choice"><b>c</b> The query runs without an error, and finishes in under a second</button>
+      <button type="button" class="choice"><b>d</b> The table has more columns than the source, and no column names repeat</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A unique grain can still hide lost rows and keys that point nowhere. Check the keys and reconcile with the source.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A review belongs to a booking. Where should <code>fct_reviews</code> get its <code>guest_key</code> and <code>listing_key</code>?</legend>
+      <button type="button" class="choice"><b>a</b> From the listing version that was current on the day of the review</button>
+      <button type="button" class="choice"><b>b</b> From new numbers made with <code>row_number()</code> inside <code>fct_reviews</code></button>
+      <button type="button" class="choice"><b>c</b> From the current row of each dimension</button>
+      <button type="button" class="choice" data-correct><b>d</b> From <code>fct_bookings</code>, joined on <code>booking_id</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>fct_bookings</code> already holds the guest and the listing version that was booked.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="one_big_table.html"><span>&larr; Previous</span> When one big table is fine</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

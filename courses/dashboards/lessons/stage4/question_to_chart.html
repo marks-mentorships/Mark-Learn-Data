@@ -145,6 +145,35 @@ st.altair_chart(chart)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Linh asks how daily visits moved over the last year. Which chart fits?</legend>
+      <button type="button" class="choice"><b>a</b> A pie with one slice for each day</button>
+      <button type="button" class="choice" data-correct><b>b</b> A line with the date on the x axis</button>
+      <button type="button" class="choice"><b>c</b> A histogram of the daily counts</button>
+      <button type="button" class="choice"><b>d</b> A scatter of visits against bookings</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The question is about change over time, so use a line on a time axis. A histogram shows how values are spread and loses the order of the days.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Bao wants to rank the four channels by paid revenue for one month. Which chart fits?</legend>
+      <button type="button" class="choice"><b>a</b> A line that joins the four channels</button>
+      <button type="button" class="choice"><b>b</b> A histogram of all booking amounts</button>
+      <button type="button" class="choice"><b>c</b> A single number with the total only</button>
+      <button type="button" class="choice" data-correct><b>d</b> A bar chart sorted by the revenue</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ranking compares categories, and sorted bars show the order at a glance. A line suggests that one channel leads into the next.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In Altair, what do <code>:T</code>, <code>:Q</code> and <code>:N</code> mean after a column name?</legend>
+      <button type="button" class="choice"><b>a</b> Title, query and number</button>
+      <button type="button" class="choice" data-correct><b>b</b> Time, number and name</button>
+      <button type="button" class="choice"><b>c</b> Text, quarter and null</button>
+      <button type="button" class="choice"><b>d</b> Total, count and name</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>:T</code> is time, <code>:Q</code> is a quantitative value (a number) and <code>:N</code> is a nominal value (a name).</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/guardrails.html"><span>&larr; Previous</span> Input metrics, output metrics and guardrails</a><a rel="next" href="honest_axes.html"><span>Next &rarr;</span> Honest axes and quiet colors</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

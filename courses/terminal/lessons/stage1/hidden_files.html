@@ -123,6 +123,19 @@ $ ls -la
 <li><strong><code>cat</code> says no such file.</strong> For a dotfile you must type the dot: <code>cat .hidden_note</code>, not <code>cat hidden_note</code>.</li>
 </ul>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>ls</code> shows an empty folder, but you think there are files. What should you try?</legend>
+      <button type="button" class="choice"><b>a</b> <code>cd ..</code> and then <code>ls</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>ls -la</code></button>
+      <button type="button" class="choice"><b>c</b> <code>ls -x</code></button>
+      <button type="button" class="choice"><b>d</b> <code>clear</code> and then <code>ls</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Names starting with a dot are hidden from plain <code>ls</code>. <code>ls -a</code> shows all of them, and <code>ls -la</code> shows all of them in a long list.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="paths.html"><span>&larr; Previous</span> Paths: absolute, relative and the shortcuts ~ . ..</a><a rel="next" href="shortcuts.html"><span>Next &rarr;</span> Command line shortcuts</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

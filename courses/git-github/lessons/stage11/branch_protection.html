@@ -80,6 +80,27 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does a ruleset that requires a pull request and status checks do to <code>git push origin main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It runs the checks first, then pushes your commits to main</button>
+      <button type="button" class="choice" data-correct><b>b</b> It rejects the push: changes must arrive in a pull request</button>
+      <button type="button" class="choice"><b>c</b> It asks one of your teammates for an approval in the terminal</button>
+      <button type="button" class="choice"><b>d</b> Nothing. Rules only apply to the web page</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With &quot;require a pull request&quot; on, GitHub refuses direct pushes to <code>main</code>. The change must arrive through a pull request, and the required checks must be green before it can merge.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Your <code>git-learn-practice</code> repo is private and you are on the Free plan. According to GitHub's docs, can you use rulesets on it?</legend>
+      <button type="button" class="choice"><b>a</b> Yes, they work on every repo you own, whatever plan you have</button>
+      <button type="button" class="choice"><b>b</b> Only if you first move the repo into a GitHub organization</button>
+      <button type="button" class="choice"><b>c</b> Yes, but only for tags, not for branches</button>
+      <button type="button" class="choice" data-correct><b>d</b> No: Free covers public repos only. Private needs a paid plan</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The docs say rulesets are available in public repos with GitHub Free, and in public and private repos with Pro, Team and Enterprise Cloud. That is why this course teaches branch rules as a lesson, not an exercise.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="releases.html"><span>&larr; Previous</span> Tags and releases on GitHub</a><a rel="next" href="forks_upstream.html"><span>Next &rarr;</span> Forks and upstream</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

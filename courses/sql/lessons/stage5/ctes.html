@@ -162,6 +162,35 @@ ORDER BY city_id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You want the average number of bookings per guest. Which plan works?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Count per guest in a CTE, then average</button>
+      <button type="button" class="choice"><b>b</b> Write <code>AVG(COUNT(*))</code> with <code>GROUP BY user_id</code></button>
+      <button type="button" class="choice"><b>c</b> Write <code>AVG(user_id)</code> from the <code>bookings</code> table</button>
+      <button type="button" class="choice"><b>d</b> Write <code>COUNT(AVG(*))</code> without any <code>GROUP BY</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It takes two steps. An aggregate inside an aggregate, as in option b, fails with <code>aggregate function calls cannot be nested</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. How long does the name of a CTE exist?</legend>
+      <button type="button" class="choice"><b>a</b> Until you close the DuckDB shell</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only for the query that defines it</button>
+      <button type="button" class="choice"><b>c</b> Until you delete it with <code>DROP TABLE</code></button>
+      <button type="button" class="choice"><b>d</b> Forever, saved in the database file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The name is gone after the <code>;</code>. A CTE saves nothing in the database.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You have the CTE <code>a</code> and want a second CTE <code>b</code> that reads from it. How do you continue after the <code>)</code> of <code>a</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>; WITH b AS (...)</code></button>
+      <button type="button" class="choice"><b>b</b> <code>WITH b AS (...)</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>, b AS (...)</code></button>
+      <button type="button" class="choice"><b>d</b> <code>AND b AS (...)</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Write <code>WITH</code> once and separate the CTEs with a comma. A <code>;</code> would end the query, and <code>a</code> would be gone.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="subqueries.html"><span>&larr; Previous</span> Subqueries</a><a rel="next" href="../stage6/grain.html"><span>Next &rarr;</span> Grain: what is one row?</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

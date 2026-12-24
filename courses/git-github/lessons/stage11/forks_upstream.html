@@ -147,6 +147,35 @@ gh pr create --fill
 <p>Finished? You are ready for <strong>learn_dbt</strong>, <strong>learn_airflow</strong> and <strong>learn_spark</strong>. All three keep their code in Git, so the habits from this course will pay off at once.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. After <code>gh repo fork owner/repo --clone</code>, which remote is your own fork?</legend>
+      <button type="button" class="choice"><b>a</b> <code>upstream</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>origin</code></button>
+      <button type="button" class="choice"><b>c</b> <code>fork</code></button>
+      <button type="button" class="choice"><b>d</b> <code>main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh</code> names your fork <code>origin</code> and the original project <code>upstream</code>. You push to <code>origin</code> and fetch from <code>upstream</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Your fork's <code>main</code> is behind the original project. Which commands bring it up to date?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push upstream main</code>, then <code>git pull origin main</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git fetch upstream</code>, then <code>git merge upstream/main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git remote remove origin</code>, then <code>git clone</code> again</button>
+      <button type="button" class="choice"><b>d</b> <code>git pull origin main</code>, then <code>git push upstream main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch upstream</code> downloads the new commits and <code>git merge upstream/main</code> brings them into your <code>main</code>. Then <code>git push origin main</code> updates your fork. <code>git pull origin main</code> only pulls from your own fork, which is just as old.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You want to add a big new feature to an open-source project. What is the polite first step?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Open an issue to ask the owners if they want it</button>
+      <button type="button" class="choice"><b>b</b> Send a pull request with the whole feature at once</button>
+      <button type="button" class="choice"><b>c</b> Push the feature to the project's <code>main</code> branch</button>
+      <button type="button" class="choice"><b>d</b> Fork the project and keep the feature private</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A big change may not fit the project. Open an issue first and agree on it. Then send small pull requests, and read <code>CONTRIBUTING.md</code> before you start.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_protection.html"><span>&larr; Previous</span> Branch protection and rulesets</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

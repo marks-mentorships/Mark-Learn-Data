@@ -119,6 +119,19 @@ $ some-script
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which line adds <code>$HOME/tl-bin</code> to the front of PATH without breaking anything?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>export PATH=&quot;$HOME/tl-bin:$PATH&quot;</code></button>
+      <button type="button" class="choice"><b>b</b> <code>export PATH=&quot;$HOME/tl-bin&quot;</code></button>
+      <button type="button" class="choice"><b>c</b> <code>PATH = &quot;$HOME/tl-bin:$PATH&quot;</code></button>
+      <button type="button" class="choice"><b>d</b> <code>export $PATH=&quot;$HOME/tl-bin:$PATH&quot;</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Keep the old value with <code>:$PATH</code> at the end. Setting PATH to only <code>$HOME/tl-bin</code> throws away the whole old list, so even <code>ls</code> stops working. Spaces around <code>=</code> break the command, and so does a <code>$</code> in front of the name being set.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="export_env.html"><span>&larr; Previous</span> Environment variables: export</a><a rel="next" href="source.html"><span>Next &rarr;</span> source: apply changes right now</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

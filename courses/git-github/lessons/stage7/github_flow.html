@@ -97,6 +97,25 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is a pull request?</legend>
+      <button type="button" class="choice"><b>a</b> A command that downloads new commits to your computer</button>
+      <button type="button" class="choice" data-correct><b>b</b> A request to merge one branch into another, with review</button>
+      <button type="button" class="choice"><b>c</b> A copy of the whole repo that lives on your own GitHub account</button>
+      <button type="button" class="choice"><b>d</b> A tag that marks a release and carries its own notes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A PR asks GitHub to merge a head branch into a base branch. It is also a page where people review the diff, talk, and see checks. Downloading commits is <code>git pull</code>, and a copy of a repo is a fork.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You can approve your own pull request, as long as you are the repo owner.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> GitHub does not let an author approve their own PR. Someone else must review it. In a personal practice repo you can still merge without a review, but you cannot give yourself an approval.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/rejected_push.html"><span>&larr; Previous</span> When a push is rejected</a><a rel="next" href="first_pr.html"><span>Next &rarr;</span> Open a pull request</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
