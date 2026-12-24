@@ -1,5 +1,5 @@
-// Build cheatsheets/index.html, every cheatsheets/<slug>/index.html (the sheet as text you can copy) and
-// every cheatsheets/thumbs/<slug>.png.
+// Build cheatsheets/index.html, every cheatsheets/<slug>/index.html (the sheet as text you can copy) and two small
+// pictures of every sheet in cheatsheets/thumbs/: <slug>.webp for the list, <slug>.png for a shared link to the page.
 // Usage: node tools/build-cheatsheets-index.mjs
 // Order and titles come from tools/courses.config.json; each course needs cheatsheets/<slug>/src/sheet.js,
 // its sheet.png and pdfs/<slug>-cheatsheet.pdf.
@@ -15,6 +15,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SHEETS = join(ROOT, 'cheatsheets');
 const SITE = 'https://marklearndata.com/';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// The commands of an entry marked 'apart' (cheatsheets/BRIEF.md): a line indented deeper than the first belongs to the
+// command above it. On a single line, two spaces or more stand between the commands.
+const commands = code => typeof code === 'string' ? code.split(/ {2,}/) : code.join('\n').split(new RegExp(`\\n(?=${code[0].match(/^ */)[0]}\\S)`));
+assert.deepEqual(commands('.tables   .quit'), ['.tables', '.quit']);
+assert.deepEqual(commands(['  db:', '    a: 1', '  app:  # b']), ['  db:\n    a: 1', '  app:  # b']);
 const credit = `  <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>`;
@@ -28,6 +33,8 @@ for (const c of courses) {
   assert.ok(existsSync(join(ROOT, 'pdfs', c.slug + '-cheatsheet.pdf')), c.slug + ': no PDF in pdfs/');
   // shortcut: sips exists only on macOS, where the sheets are rendered anyway (the kit needs Menlo). Use another resizer if that changes.
   execFileSync('sips', ['-Z', '877', join(SHEETS, c.slug, 'sheet.png'), '--out', join(SHEETS, 'thumbs', c.slug + '.png')], { stdio: 'ignore' });
+  // the list shows it 140 px wide: twice that is sharp on a phone too. Needs cwebp on the PATH (brew install webp).
+  execFileSync('cwebp', ['-quiet', '-q', '80', '-resize', '280', '396', join(SHEETS, c.slug, 'sheet.png'), '-o', join(SHEETS, 'thumbs', c.slug + '.webp')]);
 
   // The sheet as a page. A sheet script is one csSheet({...}) call (cheatsheets/kit.js): run it with a
   // csSheet that only keeps what it is given. tools/build-search.mjs reads the entries back from this page.
@@ -41,7 +48,7 @@ for (const c of courses) {
   const boxes = sheet.boxes.map((b, i) => `  <section${b.wide ? ' class="wide"' : ''}>
     <h2>${i + 1}. ${esc(b.title)}</h2>
     <dl>
-${b.items.map(([code, note]) => `      <div class="entry" id="e${++n}"><dt><pre><code>${esc([].concat(code).join('\n'))}</code></pre></dt><dd>${esc(note)}</dd></div>`).join('\n')}
+${b.items.map(([code, note, how]) => `      <div class="entry${how ? ' ' + how : ''}" id="e${++n}"><dt>${(how === 'apart' ? commands(code) : [[].concat(code).join('\n')]).map(c => `<pre><code>${esc(c)}</code></pre>`).join('\n')}</dt><dd>${esc(note)}</dd></div>`).join('\n')}
     </dl>
   </section>`).join('\n\n');
   writeFileSync(join(SHEETS, c.slug, 'index.html'), `<!doctype html>
@@ -86,7 +93,7 @@ ${footer()}
 
 const description = `${courses.length} one-page cheat sheets, one per course: the commands and patterns you look up after the course.`;
 const cards = courses.map((c, i) => `  <article class="card" id="${c.slug}">
-    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${c.slug}.png" width="620" height="877"${i > 2 ? ' loading="lazy"' : ''} alt=""></a>
+    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${c.slug}.webp" width="280" height="396"${i > 2 ? ' loading="lazy"' : ''} alt=""></a>
     <div>
     <h2>${esc(c.title)}</h2>
     <p class="links"><a href="${c.slug}/">open<span class="sr"> the ${esc(c.title)} cheat sheet</span></a> · <a href="../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(c.title)} cheat sheet</span></a> · <a href="../courses/#${c.slug}">the course<span class="sr">: ${esc(c.title)}</span></a></p>
@@ -132,4 +139,4 @@ ${footer()}
 </body>
 </html>
 `);
-console.log(`cheatsheets/index.html, ${courses.length} sheet pages and ${courses.length} thumbnails written`);
+console.log(`cheatsheets/index.html, ${courses.length} sheet pages and their thumbnails written`);

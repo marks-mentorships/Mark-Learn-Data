@@ -6,8 +6,8 @@ csSheet({title:'Python for data',slug:'python',sub:'Python 3.13, pandas 3.1, Duc
   {title:'run, values and functions',items:[
     ['source .venv/bin/activate','turn on the environment, then python file.py'],
     ['"  hoi an ".strip().title()','trim spaces, capitalize words: Hoi An'],
-    ['f"{2550000:,}"   f"{0.256:.1%}"','gives 2,550,000 and 25.6%'],
-    ['ids[0]  ids[-1]  ids[-3:]  ids[:2]','first, last, last three, first two'],
+    ['f"{2550000:,}"   f"{0.256:.1%}"','gives 2,550,000 and 25.6%','apart'],
+    ['ids[0]  ids[-1]  ids[-3:]  ids[:2]','first, last, last three, first two','apart'],
     ['booking.get("note", "none")','missing key gives "none", not a KeyError'],
     [['for b in bookings:','    n[b["city"]] = n.get(b["city"], 0) + 1'],'count per city (start: n = {})'],
     [['def stay_cost(price, nights, fee=150_000):','    return price * nights + fee'],'fee has a default. no return gives None'],

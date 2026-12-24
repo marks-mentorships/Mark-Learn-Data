@@ -120,8 +120,8 @@
   source = &quot;config/fees.csv&quot;
   etag   = filemd5(&quot;config/fees.csv&quot;)
 }</code></pre></dt><dd>upload a file. etag notices edits</dd></div>
-      <div class="entry" id="e18"><dt><pre><code>arn:aws:s3:::homestay-lake
-arn:aws:s3:::homestay-lake/gold/*</code></pre></dt><dd>s3:ListBucket needs line 1, GetObject line 2</dd></div>
+      <div class="entry apart" id="e18"><dt><pre><code>arn:aws:s3:::homestay-lake</code></pre>
+<pre><code>arn:aws:s3:::homestay-lake/gold/*</code></pre></dt><dd>s3:ListBucket needs line 1, GetObject line 2</dd></div>
     </dl>
   </section>
 
@@ -147,9 +147,9 @@ arn:aws:s3:::homestay-lake/gold/*</code></pre></dt><dd>s3:ListBucket needs line 
   <section class="wide">
     <h2>7. put it together: check, save the plan, review it, apply it</h2>
     <dl>
-      <div class="entry" id="e24"><dt><pre><code>terraform fmt -check -recursive &amp;&amp; terraform validate &amp;&amp; terraform test
-terraform plan -out=release.tfplan &amp;&amp; terraform show release.tfplan
-terraform apply release.tfplan   # exactly that file, no question asked</code></pre></dt><dd>run init first. a plan file can hold secrets: never commit it</dd></div>
+      <div class="entry apart" id="e24"><dt><pre><code>terraform fmt -check -recursive &amp;&amp; terraform validate &amp;&amp; terraform test</code></pre>
+<pre><code>terraform plan -out=release.tfplan &amp;&amp; terraform show release.tfplan</code></pre>
+<pre><code>terraform apply release.tfplan   # exactly that file, no question asked</code></pre></dt><dd>run init first. a plan file can hold secrets: never commit it</dd></div>
     </dl>
   </section>
 

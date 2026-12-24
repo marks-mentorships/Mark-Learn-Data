@@ -4,7 +4,7 @@
 // Reader gets: the Airflow patterns of the course on one page, in course order.
 csSheet({title:'Airflow',slug:'airflow',sub:'Airflow 3. UI: port 8090, or 8091 (Docker). airflow commands: export (box 7), then uv run.',boxes:[
   {title:'start and check',items:[
-    [['./start.sh','docker compose up -d'],'Stages 0-2 (standalone), then Stage 3 (Celery)'],
+    [['./start.sh','docker compose up -d'],'Stages 0-2 (standalone), then Stage 3 (Celery)','apart'],
     ['airflow dags list-import-errors','why is my DAG missing?'],
   ]},
   {title:'write a DAG',items:[
@@ -21,7 +21,7 @@ csSheet({title:'Airflow',slug:'airflow',sub:'Airflow 3. UI: port 8090, or 8091 (
     [['airflow connections add my_db \\','--conn-type postgres --conn-host localhost'],'save how to reach a system'],
     [['BashOperator(task_id="run_script",','  bash_command="echo \'Hello\' && date")'],'in airflow.providers.standard.operators.bash'],
     [['HttpHook(method="GET",','  http_conn_id="http_example").run("/get")'],'in airflow.providers.http.hooks.http'],
-    [['ti.xcom_push(key="key1", value="value1")','ti.xcom_pull(task_ids="producer",','             key="key1")'],'push and pull by key. ti = context["ti"]'],
+    [['ti.xcom_push(key="key1", value="value1")','ti.xcom_pull(task_ids="producer",','             key="key1")'],'push and pull by key. ti = context["ti"]','apart'],
   ]},
   {title:'schedule and trigger',items:[
     ['schedule="0 6 * * *"','cron: minute hour day month weekday'],
@@ -32,10 +32,10 @@ csSheet({title:'Airflow',slug:'airflow',sub:'Airflow 3. UI: port 8090, or 8091 (
   ]},
   {title:'wait, connect, branch',items:[
     [['FileSensor(task_id="wait_for_file",','  filepath="/tmp/trigger.txt",','  mode="reschedule", poke_interval=5)'],'wait for a file. needs fs_default connection'],
-    [['@task(outlets=[my_asset])','@dag(schedule=[my_asset])'],'my_asset = Asset("s3://..."): update starts a DAG'],
+    [['@task(outlets=[my_asset])','@dag(schedule=[my_asset])'],'my_asset = Asset("s3://..."): update starts a DAG','apart'],
     [['TriggerDagRunOperator(task_id="trigger",','  trigger_dag_id="trigger_target_dag")'],'start another DAG from a task'],
     ['process_item.expand(item=get_items())','one task copy per list item'],
-    [['@task.branch','@task.short_circuit'],'return the next task_id / return False to stop'],
+    [['@task.branch','@task.short_circuit'],'return the next task_id / return False to stop','apart'],
   ]},
   {title:'failures and limits',items:[
     ['@task(trigger_rule="all_done")','run even if an upstream task failed'],

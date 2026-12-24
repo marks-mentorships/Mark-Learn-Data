@@ -59,8 +59,12 @@
     <dl>
       <div class="entry" id="e1"><dt><pre><code>source .venv/bin/activate</code></pre></dt><dd>turn on the environment, then python file.py</dd></div>
       <div class="entry" id="e2"><dt><pre><code>&quot;  hoi an &quot;.strip().title()</code></pre></dt><dd>trim spaces, capitalize words: Hoi An</dd></div>
-      <div class="entry" id="e3"><dt><pre><code>f&quot;{2550000:,}&quot;   f&quot;{0.256:.1%}&quot;</code></pre></dt><dd>gives 2,550,000 and 25.6%</dd></div>
-      <div class="entry" id="e4"><dt><pre><code>ids[0]  ids[-1]  ids[-3:]  ids[:2]</code></pre></dt><dd>first, last, last three, first two</dd></div>
+      <div class="entry apart" id="e3"><dt><pre><code>f&quot;{2550000:,}&quot;</code></pre>
+<pre><code>f&quot;{0.256:.1%}&quot;</code></pre></dt><dd>gives 2,550,000 and 25.6%</dd></div>
+      <div class="entry apart" id="e4"><dt><pre><code>ids[0]</code></pre>
+<pre><code>ids[-1]</code></pre>
+<pre><code>ids[-3:]</code></pre>
+<pre><code>ids[:2]</code></pre></dt><dd>first, last, last three, first two</dd></div>
       <div class="entry" id="e5"><dt><pre><code>booking.get(&quot;note&quot;, &quot;none&quot;)</code></pre></dt><dd>missing key gives &quot;none&quot;, not a KeyError</dd></div>
       <div class="entry" id="e6"><dt><pre><code>for b in bookings:
     n[b[&quot;city&quot;]] = n.get(b[&quot;city&quot;], 0) + 1</code></pre></dt><dd>count per city (start: n = {})</dd></div>

@@ -55,7 +55,7 @@ for (const c of courses) {
 // cheat sheets: each sheet's page, and every line on it
 for (const c of courses) {
   const page = read('cheatsheets', c.slug, 'index.html');
-  const lines = [...page.matchAll(/<div class="entry" id="(e\d+)"><dt><pre><code>([\s\S]*?)<\/code><\/pre><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)];
+  const lines = [...page.matchAll(/<div class="entry[^"]*" id="(e\d+)"><dt><pre><code>([\s\S]*?)<\/code><\/pre><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)];
   assert.equal(lines.length, page.split('<dt>').length - 1, c.slug + ': a cheat sheet entry is not in the shape this script reads');
   assert.ok(lines.length, c.slug + ': no entries on the cheat sheet page');
   const boxes = [...page.matchAll(/<h2>\d+\. (.*?)<\/h2>/g)].map(m => text(m[1]));

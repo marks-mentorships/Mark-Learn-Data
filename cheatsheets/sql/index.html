@@ -61,7 +61,8 @@
       <div class="entry" id="e2"><dt><pre><code>duckdb -readonly homestay.duckdb</code></pre></dt><dd>open the shell. no query can change data</dd></div>
       <div class="entry" id="e3"><dt><pre><code>duckdb -readonly homestay.duckdb \
   -f exercises/stage1/pick_columns.sql</code></pre></dt><dd>run the query in a file</dd></div>
-      <div class="entry" id="e4"><dt><pre><code>.tables   .quit</code></pre></dt><dd>in the shell: list tables, leave</dd></div>
+      <div class="entry apart" id="e4"><dt><pre><code>.tables</code></pre>
+<pre><code>.quit</code></pre></dt><dd>in the shell: list tables, leave</dd></div>
       <div class="entry" id="e5"><dt><pre><code>SELECT title, price_per_night * 7
   AS week_price FROM listings;</code></pre></dt><dd>compute a column and name it</dd></div>
       <div class="entry" id="e6"><dt><pre><code>WHERE city_id IN (1, 2) AND is_active</code></pre></dt><dd>both tests must be true. IN takes a list</dd></div>

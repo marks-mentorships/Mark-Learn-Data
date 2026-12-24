@@ -62,8 +62,8 @@
       <div class="entry" id="e3"><dt><pre><code>docker run -d --name web \
   nginx:1.30.9-alpine</code></pre></dt><dd>run in the background, with a name</dd></div>
       <div class="entry" id="e4"><dt><pre><code>docker ps -a</code></pre></dt><dd>all containers, stopped ones too</dd></div>
-      <div class="entry" id="e5"><dt><pre><code>docker stop web
-docker start web</code></pre></dt><dd>stop it, then start the same one</dd></div>
+      <div class="entry apart" id="e5"><dt><pre><code>docker stop web</code></pre>
+<pre><code>docker start web</code></pre></dt><dd>stop it, then start the same one</dd></div>
       <div class="entry" id="e6"><dt><pre><code>docker rm -f web</code></pre></dt><dd>remove for good, even if running</dd></div>
     </dl>
   </section>
@@ -71,8 +71,8 @@ docker start web</code></pre></dt><dd>stop it, then start the same one</dd></div
   <section>
     <h2>2. look inside</h2>
     <dl>
-      <div class="entry" id="e7"><dt><pre><code>docker logs --tail 20 web
-docker logs -f web</code></pre></dt><dd>last 20 lines, or follow (Ctrl + C)</dd></div>
+      <div class="entry apart" id="e7"><dt><pre><code>docker logs --tail 20 web</code></pre>
+<pre><code>docker logs -f web</code></pre></dt><dd>last 20 lines, or follow (Ctrl + C)</dd></div>
       <div class="entry" id="e8"><dt><pre><code>docker exec -it web sh</code></pre></dt><dd>open a shell in a running container</dd></div>
       <div class="entry" id="e9"><dt><pre><code>docker exec web sh -c 'echo ok > /ok.txt'</code></pre></dt><dd>the > runs inside the container</dd></div>
       <div class="entry" id="e10"><dt><pre><code>docker inspect \
@@ -85,8 +85,8 @@ docker logs -f web</code></pre></dt><dd>last 20 lines, or follow (Ctrl + C)</dd>
     <h2>3. ports, variables, data</h2>
     <dl>
       <div class="entry" id="e12"><dt><pre><code>-p 127.0.0.1:18088:80</code></pre></dt><dd>run flag: your port to container port</dd></div>
-      <div class="entry" id="e13"><dt><pre><code>-e CITY=Hanoi
---env-file app.env</code></pre></dt><dd>run flags: set environment variables</dd></div>
+      <div class="entry apart" id="e13"><dt><pre><code>-e CITY=Hanoi</code></pre>
+<pre><code>--env-file app.env</code></pre></dt><dd>run flags: set environment variables</dd></div>
       <div class="entry" id="e14"><dt><pre><code>-v &quot;$PWD/site:/usr/share/nginx/html:ro&quot;</code></pre></dt><dd>run flag: your folder inside, read-only</dd></div>
       <div class="entry" id="e15"><dt><pre><code>-v pgdata:/var/lib/postgresql/data</code></pre></dt><dd>named volume: keeps Postgres 17 data</dd></div>
       <div class="entry" id="e16"><dt><pre><code>--user &quot;$(id -u):$(id -g)&quot;</code></pre></dt><dd>run flag: new files belong to you</dd></div>
@@ -126,12 +126,12 @@ CMD [&quot;--city&quot;, &quot;Hanoi&quot;]</code></pre></dt><dd>words after the
       - pgdata:/var/lib/postgresql/data
 volumes:
   pgdata:</code></pre></dt><dd>${PW:?...} stops if PW is not set</dd></div>
-      <div class="entry" id="e24"><dt><pre><code>    healthcheck:
+      <div class="entry apart" id="e24"><dt><pre><code>    healthcheck:
       test: [&quot;CMD&quot;, &quot;pg_isready&quot;,
        &quot;-h&quot;, &quot;127.0.0.1&quot;, &quot;-U&quot;, &quot;postgres&quot;]
       interval: 2s
-      retries: 15
-    depends_on:  # in another service
+      retries: 15</code></pre>
+<pre><code>    depends_on:  # in another service
       db:
         condition: service_healthy</code></pre></dt><dd>healthcheck: under db. depends_on: in your app</dd></div>
     </dl>
@@ -141,12 +141,12 @@ volumes:
     <h2>6. run a stack and clean up</h2>
     <dl>
       <div class="entry" id="e25"><dt><pre><code>docker compose up -d --build</code></pre></dt><dd>start. --build picks up new code</dd></div>
-      <div class="entry" id="e26"><dt><pre><code>docker compose ps -a
-docker compose logs -f db</code></pre></dt><dd>state of each service, then its output</dd></div>
-      <div class="entry" id="e27"><dt><pre><code>docker compose down
-docker compose down -v</code></pre></dt><dd>remove containers. -v also DELETES volumes</dd></div>
-      <div class="entry" id="e28"><dt><pre><code>docker ps -a --filter label=team=finance
-docker rm $(docker ps -aq \
+      <div class="entry apart" id="e26"><dt><pre><code>docker compose ps -a</code></pre>
+<pre><code>docker compose logs -f db</code></pre></dt><dd>state of each service, then its output</dd></div>
+      <div class="entry apart" id="e27"><dt><pre><code>docker compose down</code></pre>
+<pre><code>docker compose down -v</code></pre></dt><dd>remove containers. -v also DELETES volumes</dd></div>
+      <div class="entry apart" id="e28"><dt><pre><code>docker ps -a --filter label=team=finance</code></pre>
+<pre><code>docker rm $(docker ps -aq \
   --filter label=team=finance)</code></pre></dt><dd>look first, then remove only those</dd></div>
     </dl>
   </section>

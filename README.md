@@ -30,7 +30,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
 | `cheatsheets/` | The cheat sheets, one per course | `tools/build-cheatsheets-index.mjs` |
-| `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button on every entry | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` by hand |
+| `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
 | `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
 | `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
@@ -108,7 +108,7 @@ SRC=..                                    # the folder that holds up-to-date cou
 node tools/nav.mjs                        # header, footer and banner in the pages made by hand
 node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
-node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips)
+node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
 node tools/build-search.mjs               # search/index.json

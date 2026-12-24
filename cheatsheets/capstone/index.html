@@ -70,7 +70,9 @@
       <div class="entry" id="e5"><dt><pre><code>read_csv(?, delim = ?, header = true,
          all_varchar = true)</code></pre></dt><dd>read every column as text</dd></div>
       <div class="entry" id="e6"><dt><pre><code>create or replace table raw.listings as</code></pre></dt><dd>(then a select) a reload replaces, not adds</dd></div>
-      <div class="entry" id="e7"><dt><pre><code>begin   commit   rollback</code></pre></dt><dd>all the loads take effect, or none</dd></div>
+      <div class="entry apart" id="e7"><dt><pre><code>begin</code></pre>
+<pre><code>commit</code></pre>
+<pre><code>rollback</code></pre></dt><dd>all the loads take effect, or none</dd></div>
       <div class="entry" id="e8"><dt><pre><code>uv run python -m pipeline.load_snapshots</code></pre></dt><dd>load the three files</dd></div>
     </dl>
   </section>
@@ -97,8 +99,8 @@ where excluded.updated_at >= b.updated_at</code></pre></dt><dd>upsert: an older 
     <dl>
       <div class="entry" id="e13"><dt><pre><code>uv run dbt build --select +stg_bookings</code></pre></dt><dd>this model and all before it</dd></div>
       <div class="entry" id="e14"><dt><pre><code>uv run dbt build</code></pre></dt><dd>build and test (dbt run tests nothing)</dd></div>
-      <div class="entry" id="e15"><dt><pre><code>{{ source('raw', 'bookings') }}
-{{ ref('stg_bookings') }}</code></pre></dt><dd>read a raw table, read another model</dd></div>
+      <div class="entry apart" id="e15"><dt><pre><code>{{ source('raw', 'bookings') }}</code></pre>
+<pre><code>{{ ref('stg_bookings') }}</code></pre></dt><dd>read a raw table, read another model</dd></div>
       <div class="entry" id="e16"><dt><pre><code>cast(amount as decimal(12, 2))</code></pre></dt><dd>money is decimal, never double</dd></div>
     </dl>
   </section>

@@ -11,13 +11,13 @@ csSheet({title:'Spark',slug:'spark',sub:'Spark 4.0, PySpark. F and Window: from 
   {title:'RDDs and partitions',items:[
     ['rdd = sc.parallelize(nums, 4)','4 partitions. sc = spark.sparkContext'],
     ['rdd.filter(lambda x: x > 2)','transformation: lazy, nothing runs yet'],
-    ['rdd.collect()   rdd.count()   rdd.take(3)','actions: these run the work'],
+    ['rdd.collect()   rdd.count()   rdd.take(3)','actions: these run the work','apart'],
     ['pairs.reduceByKey(lambda a, b: a + b)','wide: shuffles rows by key'],
-    ['rdd.repartition(8)   rdd.coalesce(2)','full shuffle, or merge without one'],
+    ['rdd.repartition(8)   rdd.coalesce(2)','full shuffle, or merge without one','apart'],
   ]},
   {title:'DataFrames',items:[
     ['df = spark.read.parquet("orders/")','read Parquet files'],
-    ['df.printSchema()   df.show()','column types, first 20 rows'],
+    ['df.printSchema()   df.show()','column types, first 20 rows','apart'],
     ['df.select("name", "age")','keep these columns'],
     ['df.filter(F.col("age") > 25)','keep matching rows. same as where()'],
     ['df.withColumn("next", F.col("age") + 1)','add or replace a column'],
@@ -26,7 +26,7 @@ csSheet({title:'Spark',slug:'spark',sub:'Spark 4.0, PySpark. F and Window: from 
   ]},
   {title:'plans and cache',items:[
     ['df.explain("formatted")','the plan. Exchange means shuffle'],
-    ['df.cache()   df.count()','cache() is lazy: an action fills it'],
+    ['df.cache()   df.count()','cache() is lazy: an action fills it','apart'],
     ['df.unpersist()','free the cached data'],
   ]},
   {title:'tuning and faster joins',items:[

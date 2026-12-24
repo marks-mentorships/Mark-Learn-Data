@@ -107,8 +107,8 @@ dbt docs serve --port 8080</code></pre></dt><dd>make the docs site, then open it
       <div class="entry" id="e17"><dt><pre><code>- relationships:
     to: ref('dim_customers')
     field: customer_id</code></pre></dt><dd>under tests: every key exists there</dd></div>
-      <div class="entry" id="e18"><dt><pre><code>dbt test --select staging
-dbt test --select test_type:singular</code></pre></dt><dd>a folder; your .sql in tests/ (0 rows: pass)</dd></div>
+      <div class="entry apart" id="e18"><dt><pre><code>dbt test --select staging</code></pre>
+<pre><code>dbt test --select test_type:singular</code></pre></dt><dd>a folder; your .sql in tests/ (0 rows: pass)</dd></div>
     </dl>
   </section>
 

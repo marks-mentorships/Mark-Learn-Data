@@ -57,8 +57,8 @@
   <section>
     <h2>1. start and check</h2>
     <dl>
-      <div class="entry" id="e1"><dt><pre><code>./start.sh
-docker compose up -d</code></pre></dt><dd>Stages 0-2 (standalone), then Stage 3 (Celery)</dd></div>
+      <div class="entry apart" id="e1"><dt><pre><code>./start.sh</code></pre>
+<pre><code>docker compose up -d</code></pre></dt><dd>Stages 0-2 (standalone), then Stage 3 (Celery)</dd></div>
       <div class="entry" id="e2"><dt><pre><code>airflow dags list-import-errors</code></pre></dt><dd>why is my DAG missing?</dd></div>
     </dl>
   </section>
@@ -90,8 +90,8 @@ def extract():
   bash_command=&quot;echo 'Hello' &amp;&amp; date&quot;)</code></pre></dt><dd>in airflow.providers.standard.operators.bash</dd></div>
       <div class="entry" id="e13"><dt><pre><code>HttpHook(method=&quot;GET&quot;,
   http_conn_id=&quot;http_example&quot;).run(&quot;/get&quot;)</code></pre></dt><dd>in airflow.providers.http.hooks.http</dd></div>
-      <div class="entry" id="e14"><dt><pre><code>ti.xcom_push(key=&quot;key1&quot;, value=&quot;value1&quot;)
-ti.xcom_pull(task_ids=&quot;producer&quot;,
+      <div class="entry apart" id="e14"><dt><pre><code>ti.xcom_push(key=&quot;key1&quot;, value=&quot;value1&quot;)</code></pre>
+<pre><code>ti.xcom_pull(task_ids=&quot;producer&quot;,
              key=&quot;key1&quot;)</code></pre></dt><dd>push and pull by key. ti = context[&quot;ti&quot;]</dd></div>
     </dl>
   </section>
@@ -115,13 +115,13 @@ ti.xcom_pull(task_ids=&quot;producer&quot;,
       <div class="entry" id="e20"><dt><pre><code>FileSensor(task_id=&quot;wait_for_file&quot;,
   filepath=&quot;/tmp/trigger.txt&quot;,
   mode=&quot;reschedule&quot;, poke_interval=5)</code></pre></dt><dd>wait for a file. needs fs_default connection</dd></div>
-      <div class="entry" id="e21"><dt><pre><code>@task(outlets=[my_asset])
-@dag(schedule=[my_asset])</code></pre></dt><dd>my_asset = Asset(&quot;s3://...&quot;): update starts a DAG</dd></div>
+      <div class="entry apart" id="e21"><dt><pre><code>@task(outlets=[my_asset])</code></pre>
+<pre><code>@dag(schedule=[my_asset])</code></pre></dt><dd>my_asset = Asset(&quot;s3://...&quot;): update starts a DAG</dd></div>
       <div class="entry" id="e22"><dt><pre><code>TriggerDagRunOperator(task_id=&quot;trigger&quot;,
   trigger_dag_id=&quot;trigger_target_dag&quot;)</code></pre></dt><dd>start another DAG from a task</dd></div>
       <div class="entry" id="e23"><dt><pre><code>process_item.expand(item=get_items())</code></pre></dt><dd>one task copy per list item</dd></div>
-      <div class="entry" id="e24"><dt><pre><code>@task.branch
-@task.short_circuit</code></pre></dt><dd>return the next task_id / return False to stop</dd></div>
+      <div class="entry apart" id="e24"><dt><pre><code>@task.branch</code></pre>
+<pre><code>@task.short_circuit</code></pre></dt><dd>return the next task_id / return False to stop</dd></div>
     </dl>
   </section>
 

@@ -113,14 +113,14 @@
   <section>
     <h2>6. tidy up and rescue</h2>
     <dl>
-      <div class="entry" id="e26"><dt><pre><code>git stash -u
-git stash pop</code></pre></dt><dd>put work aside (new files too), bring back</dd></div>
-      <div class="entry" id="e27"><dt><pre><code>git rebase main
-git rebase -i HEAD~4</code></pre></dt><dd>replay on main, or squash the last 4</dd></div>
+      <div class="entry apart" id="e26"><dt><pre><code>git stash -u</code></pre>
+<pre><code>git stash pop</code></pre></dt><dd>put work aside (new files too), bring back</dd></div>
+      <div class="entry apart" id="e27"><dt><pre><code>git rebase main</code></pre>
+<pre><code>git rebase -i HEAD~4</code></pre></dt><dd>replay on main, or squash the last 4</dd></div>
       <div class="entry" id="e28"><dt><pre><code>git cherry-pick 47d4dd8</code></pre></dt><dd>copy one commit to this branch</dd></div>
       <div class="entry" id="e29"><dt><pre><code>git push --force-with-lease</code></pre></dt><dd>after a rebase. never on main</dd></div>
-      <div class="entry" id="e30"><dt><pre><code>git reflog
-git branch rescue f109120</code></pre></dt><dd>find a lost commit, put a branch on it</dd></div>
+      <div class="entry apart" id="e30"><dt><pre><code>git reflog</code></pre>
+<pre><code>git branch rescue f109120</code></pre></dt><dd>find a lost commit, put a branch on it</dd></div>
       <div class="entry" id="e31"><dt><pre><code>git bisect start HEAD 10a1ef4
 git bisect run ./check.sh
 git bisect reset</code></pre></dt><dd>find the bad commit, then go back</dd></div>

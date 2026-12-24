@@ -39,11 +39,11 @@ csSheet({title:'Git and GitHub',slug:'git-github',sub:'Git 2.34 or newer and the
     [['gh pr merge add-about \\','  --squash --delete-branch'],'merge as one commit, delete the branch'],
   ]},
   {title:'tidy up and rescue',items:[
-    [['git stash -u','git stash pop'],'put work aside (new files too), bring back'],
-    [['git rebase main','git rebase -i HEAD~4'],'replay on main, or squash the last 4'],
+    [['git stash -u','git stash pop'],'put work aside (new files too), bring back','apart'],
+    [['git rebase main','git rebase -i HEAD~4'],'replay on main, or squash the last 4','apart'],
     ['git cherry-pick 47d4dd8','copy one commit to this branch'],
     ['git push --force-with-lease','after a rebase. never on main'],
-    [['git reflog','git branch rescue f109120'],'find a lost commit, put a branch on it'],
+    [['git reflog','git branch rescue f109120'],'find a lost commit, put a branch on it','apart'],
     [['git bisect start HEAD 10a1ef4','git bisect run ./check.sh','git bisect reset'],'find the bad commit, then go back'],
   ]},
   {title:'speed up, release, automate',items:[

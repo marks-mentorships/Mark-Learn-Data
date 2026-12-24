@@ -21,7 +21,7 @@ csSheet({title:'Data modeling',slug:'data-modeling',sub:'SQL for DuckDB 2.0. app
     ['coalesce(g.guest_key, -1)','no match? use the unknown key'],
     ["strftime(d, '%Y%m%d')::INTEGER",'date key such as 20200104'],
     [["generate_series(DATE '2020-01-01',","  DATE '2020-01-31', INTERVAL 1 DAY)"],'every day, end included (range: not)'],
-    ['year(d)  monthname(d)  dayname(d)','parts of a date for dim_date'],
+    ['year(d)  monthname(d)  dayname(d)','parts of a date for dim_date','apart'],
     ['isodow(d) IN (6, 7)','is it Saturday or Sunday?'],
     [['JOIN dim_date AS booked','  ON booked.date_key = f.booked_date_key'],'one date table, one alias per role'],
   ]},

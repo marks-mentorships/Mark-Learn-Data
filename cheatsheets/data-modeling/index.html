@@ -93,7 +93,9 @@ JOIN dim_listing l USING (listing_id);</code></pre></dt><dd>rows and total must 
       <div class="entry" id="e12"><dt><pre><code>strftime(d, '%Y%m%d')::INTEGER</code></pre></dt><dd>date key such as 20200104</dd></div>
       <div class="entry" id="e13"><dt><pre><code>generate_series(DATE '2020-01-01',
   DATE '2020-01-31', INTERVAL 1 DAY)</code></pre></dt><dd>every day, end included (range: not)</dd></div>
-      <div class="entry" id="e14"><dt><pre><code>year(d)  monthname(d)  dayname(d)</code></pre></dt><dd>parts of a date for dim_date</dd></div>
+      <div class="entry apart" id="e14"><dt><pre><code>year(d)</code></pre>
+<pre><code>monthname(d)</code></pre>
+<pre><code>dayname(d)</code></pre></dt><dd>parts of a date for dim_date</dd></div>
       <div class="entry" id="e15"><dt><pre><code>isodow(d) IN (6, 7)</code></pre></dt><dd>is it Saturday or Sunday?</dd></div>
       <div class="entry" id="e16"><dt><pre><code>JOIN dim_date AS booked
   ON booked.date_key = f.booked_date_key</code></pre></dt><dd>one date table, one alias per role</dd></div>

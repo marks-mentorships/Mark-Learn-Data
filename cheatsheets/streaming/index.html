@@ -90,8 +90,8 @@
   on_delivery=on_delivery)</code></pre></dt><dd>same key, same partition, order kept</dd></div>
       <div class="entry" id="e13"><dt><pre><code>def on_delivery(err, msg):
     if err: print(f&quot;refused: {err}&quot;)</code></pre></dt><dd>runs once per message: did it arrive?</dd></div>
-      <div class="entry" id="e14"><dt><pre><code>p.poll(0)    # inside the loop
-p.flush()    # once, at the end</code></pre></dt><dd>no flush(): messages can be lost</dd></div>
+      <div class="entry apart" id="e14"><dt><pre><code>p.poll(0)    # inside the loop</code></pre>
+<pre><code>p.flush()    # once, at the end</code></pre></dt><dd>no flush(): messages can be lost</dd></div>
     </dl>
   </section>
 

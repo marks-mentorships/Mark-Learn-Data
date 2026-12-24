@@ -12,7 +12,7 @@ csSheet({title:'Capstone',slug:'capstone',sub:'Python 3.12, DuckDB, dbt, Airflow
   {title:'load files into raw',items:[
     [['read_csv(?, delim = ?, header = true,','         all_varchar = true)'],'read every column as text'],
     ['create or replace table raw.listings as','(then a select) a reload replaces, not adds'],
-    ['begin   commit   rollback','all the loads take effect, or none'],
+    ['begin   commit   rollback','all the loads take effect, or none','apart'],
     ['uv run python -m pipeline.load_snapshots','load the three files'],
   ]},
   {title:'get bookings from the API',items:[
@@ -24,7 +24,7 @@ csSheet({title:'Capstone',slug:'capstone',sub:'Python 3.12, DuckDB, dbt, Airflow
   {title:'dbt, in stack/transform',items:[
     ['uv run dbt build --select +stg_bookings','this model and all before it'],
     ['uv run dbt build','build and test (dbt run tests nothing)'],
-    [["{{ source('raw', 'bookings') }}","{{ ref('stg_bookings') }}"],'read a raw table, read another model'],
+    [["{{ source('raw', 'bookings') }}","{{ ref('stg_bookings') }}"],'read a raw table, read another model','apart'],
     ['cast(amount as decimal(12, 2))','money is decimal, never double'],
   ]},
   {title:'one trusted number',items:[
