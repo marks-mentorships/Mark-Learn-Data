@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/star-vs-one-big-table/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Star schema vs one big table, the short comic | Learn Data</title>
+<meta name="description" content="A star keeps each home once, one big table writes it on every booking. Build the star first, then make big tables from it for people who only read.">
+<meta property="og:title" content="Star schema vs one big table, the short comic | Learn Data">
+<meta property="og:description" content="A star keeps each home once, one big table writes it on every booking. Build the star first, then make big tables from it for people who only read.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/star-vs-one-big-table/">
+<meta property="og:image" content="https://marklearndata.com/comics/star-vs-one-big-table/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Star schema vs one big table.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/star-vs-one-big-table/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="star-vs-one-big-table" data-course="data-modeling">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/star-vs-one-big-table-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Star schema vs one big table</span></h1>
+  <p class="lede">A star keeps each home once, one big table writes it on every booking. Build the star first, then make big tables from it for people who only read. 12 pages: scroll to read, or <a href="../../pdfs/star-vs-one-big-table-comic.pdf" download>download the PDF</a> (3.7 MB). To work with it yourself, take <a href="../../courses/data-modeling/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. Star schema vs one big table: keep each home once and join it when you ask, or write it on every booking.">
+  <img src="images/1-01-no-joins-please.png" srcset="images/1-01-no-joins-please.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A table of bookings holds ids, not names. To filter by city or room type, somebody has to join it to the table of homes.">
+  <img src="images/1-02-the-star.png" srcset="images/1-02-the-star.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. In a star schema a fact table (bookings) stands in the middle and dimension tables (home, guest, day) stand around it. Here every home has one row, and a join finds it by its id.">
+  <img src="images/1-03-one-big-table.png" srcset="images/1-03-one-big-table.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. One big table (OBT) writes the home, the guest and the day on every booking. Nobody has to join, but &quot;Hanoi&quot; stands there 114 times.">
+  <img src="images/1-04-is-it-huge.png" srcset="images/1-04-is-it-huge.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. The big table is 2.7 times bigger. A column store packs words that repeat, such as city and room type, to almost nothing (compression). Names and emails rarely repeat, and they are nine tenths of the extra size.">
+  <img src="images/1-05-is-it-faster.png" srcset="images/1-05-is-it-faster.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. The big table is faster because it needs no join. At ten million rows the star took 34 thousandths of a second (ms), so at this size speed does not decide.">
+  <img src="images/1-06-a-new-name.png" srcset="images/1-06-a-new-name.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. When a home gets a new name, the star changes one row. In the big table 36 bookings carry the old name, so many teams do not repair it: they build it again from the star.">
+  <img src="images/1-07-two-kinds-of-rows.png" srcset="images/1-07-two-kinds-of-rows.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Grain is what one row means. Put bookings and payments into one table, and a booking with two payment rows counts its price twice (a fan-out). The star keeps one fact table per grain.">
+  <img src="images/1-08-not-in-there.png" srcset="images/1-08-not-in-there.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A big table of bookings knows only homes with a booking: 22. The dimension table of the star has all 24, because it does not wait for something to happen.">
+  <img src="images/1-09-both.png" srcset="images/1-09-both.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Many teams do not choose: they do both. The star is the source, and a ready-made table (a data mart), wide or summed up, is the last step for one group of readers.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Start with a star when people ask many questions about more than one kind of row. Add one big table from it for a group that only filters and adds up, or when joins get too slow.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A star schema keeps facts and dimensions in separate tables, one big table joins them in advance. Build the star first, and make big tables from it.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
