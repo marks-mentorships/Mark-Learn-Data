@@ -95,6 +95,27 @@ Fast-forward
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>gh pr merge add-about --squash --delete-branch</code> do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One squashed commit on <code>main</code>, branch deleted everywhere</button>
+      <button type="button" class="choice"><b>b</b> Squashes the commits into one but keeps the branch on GitHub</button>
+      <button type="button" class="choice"><b>c</b> Closes the PR without merging and keeps the commits</button>
+      <button type="button" class="choice"><b>d</b> Rebases the commits and deletes only the remote branch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--squash</code> merges all the branch commits as one commit. <code>--delete-branch</code> removes the branch both remotely and locally. If you were on the branch, <code>gh</code> first switches you to <code>main</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A PR on GitHub shows <code>Merged</code>. You run <code>ls</code> in your clone and <code>about.md</code> is not there. What is the likely reason?</legend>
+      <button type="button" class="choice"><b>a</b> The squash lost the file on the way to <code>main</code> on GitHub</button>
+      <button type="button" class="choice" data-correct><b>b</b> GitHub merged it on its server; your <code>main</code> is behind</button>
+      <button type="button" class="choice"><b>c</b> You must run <code>git push</code> before the file shows up locally</button>
+      <button type="button" class="choice"><b>d</b> The deleted branch must be created again before it shows</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A merge on GitHub changes the remote repo only. Run <code>git switch main</code> and <code>git pull</code> to bring the new commit to your computer.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="first_pr.html"><span>&larr; Previous</span> Open a pull request</a><a rel="next" href="close_issue.html"><span>Next &rarr;</span> Close an issue with a PR</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

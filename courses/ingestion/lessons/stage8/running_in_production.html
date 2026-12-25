@@ -155,6 +155,67 @@ python -c "raise ValueError('boom')" 2&gt;/dev/null; echo $?
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>7 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An's run ends with exit code 0, but Linh sees half as many bookings as usual. What would have caught this?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A row count check</button>
+      <button type="button" class="choice"><b>b</b> A higher retry limit</button>
+      <button type="button" class="choice"><b>c</b> A longer request timeout</button>
+      <button type="button" class="choice"><b>d</b> A second scheduler</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A run can finish without an error and still load too little. Comparing the row count with the source shows it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The newest <code>updated_at</code> in the table is 3 days old. No run has failed. Which check reports this?</legend>
+      <button type="button" class="choice"><b>a</b> <code>unique_id</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>fresh</code></button>
+      <button type="button" class="choice"><b>c</b> <code>listing_id_filled</code></button>
+      <button type="button" class="choice"><b>d</b> No check can see it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Freshness is the age of the newest row. A run that loads nothing raises no error, but the newest row keeps getting older.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. The source has 567 bookings. The warehouse table has 570 rows, and 3 have <code>is_deleted</code> set to true. How should the row count check count?</legend>
+      <button type="button" class="choice"><b>a</b> All 570 rows, since none were removed</button>
+      <button type="button" class="choice"><b>b</b> Only the 3 marked rows</button>
+      <button type="button" class="choice" data-correct><b>c</b> The 567 rows that are not marked</button>
+      <button type="button" class="choice"><b>d</b> Only rows loaded by the last run</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Deleted bookings stay in the table with a mark, but the source no longer has them. Count the rows that are not marked.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. An fixed a bug that wrote wrong amounts for two weeks. An loads those two weeks again. What is this called?</legend>
+      <button type="button" class="choice"><b>a</b> A lookback</button>
+      <button type="button" class="choice"><b>b</b> A quarantine</button>
+      <button type="button" class="choice"><b>c</b> A schema drift</button>
+      <button type="button" class="choice" data-correct><b>d</b> A backfill</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A backfill loads an old period again. A lookback is the small step back that every incremental run takes.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Windows are half-open. One ends at <code>2020-01-03T00:00:00Z</code> and the next starts there. Where is a booking updated at exactly that time?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The later window</button>
+      <button type="button" class="choice"><b>b</b> The earlier window</button>
+      <button type="button" class="choice"><b>c</b> Both windows</button>
+      <button type="button" class="choice"><b>d</b> Neither window</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The start is included and the end is not. So the booking belongs to the window that starts at that time, and to no other.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. The script wraps the whole run in <code>try</code>, prints the error and carries on to the end. Airflow runs it and the API is down. What does Airflow show?</legend>
+      <button type="button" class="choice"><b>a</b> A failed task</button>
+      <button type="button" class="choice" data-correct><b>b</b> A successful task</button>
+      <button type="button" class="choice"><b>c</b> A task that never ends</button>
+      <button type="button" class="choice"><b>d</b> A skipped task</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The error was caught, so the script exits with 0. The scheduler only learns of a failure from the exit code.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. Which order does the final pipeline follow?</legend>
+      <button type="button" class="choice"><b>a</b> Save the watermark, fetch, upsert</button>
+      <button type="button" class="choice"><b>b</b> Fetch ids, fetch changes, save state</button>
+      <button type="button" class="choice" data-correct><b>c</b> Read state, fetch, write in one go</button>
+      <button type="button" class="choice"><b>d</b> Upsert, read state, fetch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It reads the watermark first, fetches changes and then ids, and writes rows, delete marks and the new watermark together.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/dlt_sources_and_contracts.html"><span>&larr; Previous</span> Describe the API, control the shape</a><a rel="next" href="choosing_a_tool.html"><span>Next &rarr;</span> Write it, or use a tool</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

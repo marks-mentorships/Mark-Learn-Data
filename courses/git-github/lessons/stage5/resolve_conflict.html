@@ -129,6 +129,43 @@ Changes to be committed:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. After you edit a conflicted file and remove every marker, what must you do before <code>git commit</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Run <code>git merge --abort</code></button>
+      <button type="button" class="choice"><b>b</b> Delete the other branch first</button>
+      <button type="button" class="choice" data-correct><b>c</b> Run <code>git add</code> on the file</button>
+      <button type="button" class="choice"><b>d</b> Run <code>git push</code> to send the file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git add &lt;file&gt;</code> tells Git the conflict in that file is resolved. Then <code>git commit</code> (or <code>git merge --continue</code>) finishes the merge.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You committed a file that still contains <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>. What happened?</legend>
+      <button type="button" class="choice"><b>a</b> Git refused the commit with an error</button>
+      <button type="button" class="choice"><b>b</b> Git removed the markers for you</button>
+      <button type="button" class="choice"><b>c</b> Git kept only your side of the conflict</button>
+      <button type="button" class="choice" data-correct><b>d</b> Git kept the markers as plain text</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The markers are ordinary text. <code>git add</code> does not check them, so a file with markers can be committed. Search for <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> before you add.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A VS Code conflict shows buttons above it. Which one keeps the branch you are merging in?</legend>
+      <button type="button" class="choice"><b>a</b> Accept Current Change, then save</button>
+      <button type="button" class="choice" data-correct><b>b</b> Accept Incoming Change</button>
+      <button type="button" class="choice"><b>c</b> Accept Both Changes</button>
+      <button type="button" class="choice"><b>d</b> Compare Changes in a side-by-side view</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Current is your side (<code>HEAD</code>). Incoming is the branch you merge. Compare only shows the two sides. After you click, save the file and run <code>git add</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. How many parents does the commit made by finishing a conflicted merge have?</legend>
+      <button type="button" class="choice"><b>a</b> One, because you resolved it by hand</button>
+      <button type="button" class="choice" data-correct><b>b</b> Two, one for each side merged</button>
+      <button type="button" class="choice"><b>c</b> Zero, because it is a fresh start</button>
+      <button type="button" class="choice"><b>d</b> Three, one for each marker</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A merge commit always has two parents, whether Git merged cleanly or you fixed a conflict. <code>git log --graph</code> shows the two lines joining.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="why_conflicts.html"><span>&larr; Previous</span> Why merge conflicts happen</a><a rel="next" href="ours_theirs.html"><span>Next &rarr;</span> Ours, theirs and –abort</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

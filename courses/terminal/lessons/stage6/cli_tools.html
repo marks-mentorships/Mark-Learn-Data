@@ -175,6 +175,19 @@ $ lzop -dc export.csv.lzo | head     # read it without unpacking
 </ul>
 <p>Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You set up zoxide with <code>--cmd cd</code>. You are in <code>~/work/dbt</code> and type <code>cd airflow</code>. There is no <code>airflow</code> folder here, but you often work in <code>~/work/airflow</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> It prints <code>cd: no such file or directory</code> and stays put</button>
+      <button type="button" class="choice"><b>b</b> zoxide creates a new <code>airflow</code> folder inside <code>~/work/dbt</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> zoxide jumps to <code>~/work/airflow</code></button>
+      <button type="button" class="choice"><b>d</b> zoxide searches the whole disk for <code>airflow</code>, which is slow</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="oh_my_zsh.html"><span>&larr; Previous</span> Oh My Zsh: themes and plugins (Mac, optional)</a><a rel="next" href="terminal_apps.html"><span>Next &rarr;</span> Better terminal apps</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

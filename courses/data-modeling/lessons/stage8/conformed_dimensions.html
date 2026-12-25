@@ -130,6 +130,43 @@ ORDER BY city_name;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What makes <code>dim_listing_history</code> a conformed dimension?</legend>
+      <button type="button" class="choice"><b>a</b> It is built from only one source table, with no joins to any other</button>
+      <button type="button" class="choice" data-correct><b>b</b> Several facts use it, with the same keys and meaning</button>
+      <button type="button" class="choice"><b>c</b> It holds one row per listing and no history</button>
+      <button type="button" class="choice"><b>d</b> Every column in it is a surrogate key</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A conformed dimension is shared by several facts and means the same in each. That is why their results can be compared.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A bus matrix has these marks. <code>bookings</code>: date, listing, platform. <code>tickets</code>: date, listing. By which of these can you compare the two?</legend>
+      <button type="button" class="choice"><b>a</b> By platform, date and listing</button>
+      <button type="button" class="choice"><b>b</b> By platform only</button>
+      <button type="button" class="choice" data-correct><b>c</b> By date and listing</button>
+      <button type="button" class="choice"><b>d</b> By nothing, they are two facts</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> You can compare two processes by the dimensions that both have. Only bookings have a platform.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which order of steps drills across bookings and tickets?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Summarize each fact to city and month, then join the results</button>
+      <button type="button" class="choice"><b>b</b> Join the two facts row by row on city, then summarize the joined rows</button>
+      <button type="button" class="choice"><b>c</b> Join the two facts on guest, then divide row by row</button>
+      <button type="button" class="choice"><b>d</b> Summarize bookings, then join every ticket row to it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each fact is summarized on its own first. The two results have one row per city and month, so the join cannot repeat rows.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In one month, Singapore has 2 tickets and no bookings. Which join of the two summaries keeps it, whichever side has the gap?</legend>
+      <button type="button" class="choice"><b>a</b> <code>INNER JOIN</code></button>
+      <button type="button" class="choice"><b>b</b> <code>LEFT JOIN</code> from bookings</button>
+      <button type="button" class="choice"><b>c</b> <code>CROSS JOIN</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>FULL JOIN</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>FULL JOIN</code> keeps the rows of both sides. A left join from bookings would drop Singapore.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/accumulating_snapshots.html"><span>&larr; Previous</span> Accumulating snapshots</a><a rel="next" href="bridge_tables.html"><span>Next &rarr;</span> Bridge tables</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

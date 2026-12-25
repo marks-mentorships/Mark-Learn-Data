@@ -161,6 +161,27 @@ volumes:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A compose file has the services <code>db</code> and <code>load</code>. What should <code>load</code> use as the database host?</legend>
+      <button type="button" class="choice"><b>a</b> The project name from the <code>name:</code> line</button>
+      <button type="button" class="choice"><b>b</b> <code>localhost</code>, since both are in one file</button>
+      <button type="button" class="choice"><b>c</b> The IP address that <code>docker inspect</code> shows</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>db</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Compose makes one network per project, and each service name is a host name on it. An IP address can change.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A service lists <code>pgdata:/var/lib/postgresql/data</code> under its <code>volumes:</code>. What else does the file need?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>pgdata:</code> under a <code>volumes:</code> key at the left edge</button>
+      <button type="button" class="choice"><b>b</b> A folder called <code>pgdata</code> next to compose.yaml</button>
+      <button type="button" class="choice"><b>c</b> A <code>docker volume create pgdata</code> before <code>up</code></button>
+      <button type="button" class="choice"><b>d</b> Nothing else: Compose creates the volume on its own</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A named volume appears twice: in the service that mounts it, and in the top <code>volumes:</code> block. Without the second one Compose says the service refers to an undefined volume.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="networks.html"><span>&larr; Previous</span> Container networks</a><a rel="next" href="env_files.html"><span>Next &rarr;</span> Variables and .env files</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -140,6 +140,19 @@ print(hello("Linh"))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>if __name__ == &quot;__main__&quot;:</code> protect?</legend>
+      <button type="button" class="choice"><b>a</b> Functions, so other files cannot import them</button>
+      <button type="button" class="choice"><b>b</b> The file, so that nobody can edit it by accident</button>
+      <button type="button" class="choice" data-correct><b>c</b> Code that should not run on import</button>
+      <button type="button" class="choice"><b>d</b> Variables, so that their values cannot change</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The condition is true only for the file you started. When another file imports this one, the block under it is skipped. Functions outside the block can still be imported.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="comprehensions_and_sorting.html"><span>&larr; Previous</span> Comprehensions and sorting</a><a rel="next" href="../stage4/files_csv_json.html"><span>Next &rarr;</span> Text, CSV and JSON files</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -110,6 +110,43 @@ uid=501 gid=20(dialout) groups=20(dialout)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You edit <code>load.py</code> often and want the container to see each change. What do you use?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A bind mount of the folder</button>
+      <button type="button" class="choice"><b>b</b> A named volume for the code</button>
+      <button type="button" class="choice"><b>c</b> An <code>EXPOSE</code> line</button>
+      <button type="button" class="choice"><b>d</b> An environment variable</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A bind mount shows your own folder in the container, so changes appear at once. A named volume is storage that Docker manages.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You remove a postgres container with <code>docker rm -v</code>. Its data was in the named volume <code>dlearn-pgdata</code>. What is left?</legend>
+      <button type="button" class="choice"><b>a</b> Nothing, <code>-v</code> deletes all the volumes</button>
+      <button type="button" class="choice" data-correct><b>b</b> The volume and its data</button>
+      <button type="button" class="choice"><b>c</b> The container, stopped</button>
+      <button type="button" class="choice"><b>d</b> An empty volume with that name</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-v</code> removes only unnamed volumes. A named volume stays until you remove it with <code>docker volume rm</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A container runs with <code>-v &quot;$PWD/data:/data:ro&quot;</code> and tries to write in <code>/data</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> The file appears only on your computer</button>
+      <button type="button" class="choice"><b>b</b> The file goes into the named volume</button>
+      <button type="button" class="choice" data-correct><b>c</b> The write fails: read-only</button>
+      <button type="button" class="choice"><b>d</b> Docker asks you to allow the write</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ro</code> means read-only. The program gets the error <code>Read-only file system</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. On WSL, a container without <code>--user</code> writes a report into a bind mount. The image runs as root. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> The report is lost when the container ends</button>
+      <button type="button" class="choice"><b>b</b> The report is owned by your own user</button>
+      <button type="button" class="choice"><b>c</b> The write fails with a read-only error</button>
+      <button type="button" class="choice" data-correct><b>d</b> The report is owned by root</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Linux and WSL keep the owner number, so the file belongs to root. <code>--user &quot;$(id -u):$(id -g)&quot;</code> makes it yours.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="ports_and_env.html"><span>&larr; Previous</span> Ports and environment variables</a><a rel="next" href="../stage4/dockerfile_basics.html"><span>Next &rarr;</span> Your first Dockerfile</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

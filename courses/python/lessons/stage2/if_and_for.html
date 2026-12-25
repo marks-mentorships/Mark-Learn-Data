@@ -150,6 +150,54 @@ kept 3
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is <code>label</code> after this runs?</legend>
+      <pre><code>nights = 10
+if nights &gt; 2:
+    label = &quot;standard&quot;
+elif nights &gt; 6:
+    label = &quot;long&quot;
+else:
+    label = &quot;short&quot;</code></pre>
+      <button type="button" class="choice" data-correct><b>a</b> <code>&quot;standard&quot;</code></button>
+      <button type="button" class="choice"><b>b</b> <code>&quot;long&quot;</code></button>
+      <button type="button" class="choice"><b>c</b> <code>&quot;short&quot;</code></button>
+      <button type="button" class="choice"><b>d</b> It has no value</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Python takes the first branch that is true and skips the rest. <code>10 &gt; 2</code> is true, so the <code>10 &gt; 6</code> line is never checked. Put the narrow case first.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. How does Python know which lines belong to a <code>for</code> loop?</legend>
+      <button type="button" class="choice"><b>a</b> They sit between curly brackets after the colon</button>
+      <button type="button" class="choice" data-correct><b>b</b> They are indented under the <code>for</code> line</button>
+      <button type="button" class="choice"><b>c</b> They go on until the first empty line in the file</button>
+      <button type="button" class="choice"><b>d</b> They end where you write the word <code>end</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The indented lines under <code>for ...:</code> are its block. The first line that is not indented is outside the loop and runs after it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does this print?</legend>
+      <pre><code>for nights in [3, 2, 4]:
+    total = 0
+    total = total + nights
+print(total)</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>9</code></button>
+      <button type="button" class="choice"><b>b</b> <code>0</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>4</code></button>
+      <button type="button" class="choice"><b>d</b> <code>3</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>total = 0</code> is inside the loop, so the total starts again on every turn. Only the last value, 4, is left. Set the total to 0 before the loop to get 9.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In <code>counts[city] = counts.get(city, 0) + 1</code>, what is the <code>0</code> for?</legend>
+      <button type="button" class="choice"><b>a</b> It resets the count for this city before adding one</button>
+      <button type="button" class="choice"><b>b</b> It is the index where counting starts in <code>counts</code></button>
+      <button type="button" class="choice"><b>c</b> It stops the loop when the count reaches zero</button>
+      <button type="button" class="choice" data-correct><b>d</b> It is used the first time a city is seen</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>get</code> gives the count so far. When the city is not a key yet, it gives the default <code>0</code>, so the first count is 1. Later turns use the stored number.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="lists_and_dicts.html"><span>&larr; Previous</span> Lists and dictionaries</a><a rel="next" href="../stage3/functions.html"><span>Next &rarr;</span> Functions</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

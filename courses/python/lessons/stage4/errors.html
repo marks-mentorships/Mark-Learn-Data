@@ -184,6 +184,35 @@ ValueError: nights must be 1 or more, got 0
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>int(row[&quot;nights&quot;])</code> can fail on a value such as <code>&quot;two&quot;</code>. A missing <code>nights</code> column must still stop the script. Which line do you write after <code>try:</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>except:</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>except ValueError:</code></button>
+      <button type="button" class="choice"><b>c</b> <code>except KeyError:</code></button>
+      <button type="button" class="choice"><b>d</b> <code>except (ValueError, KeyError):</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>int(&quot;two&quot;)</code> raises <code>ValueError</code>. A missing column raises <code>KeyError</code>, which <code>except ValueError:</code> does not catch. A bare <code>except:</code> hides both, and so does a line that names both errors.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why is a bare <code>except:</code> with <code>pass</code> dangerous?</legend>
+      <button type="button" class="choice"><b>a</b> It makes every loop around it run much slower</button>
+      <button type="button" class="choice"><b>b</b> It catches only <code>ValueError</code> and lets the rest through</button>
+      <button type="button" class="choice" data-correct><b>c</b> It hides errors you did not expect, such as a typo</button>
+      <button type="button" class="choice"><b>d</b> It stops the script at the first bad value in a file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A bare <code>except:</code> catches every error. A misspelled column name then disappears, and the total is wrong with no message.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A function runs <code>raise ValueError(&quot;no rows&quot;)</code>. The caller has no <code>try</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> The function returns <code>None</code> and the caller goes on</button>
+      <button type="button" class="choice"><b>b</b> The function returns the text <code>no rows</code> to the caller</button>
+      <button type="button" class="choice"><b>c</b> Python prints <code>no rows</code> and then runs the next line</button>
+      <button type="button" class="choice" data-correct><b>d</b> The script stops and shows the error with its text</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>raise</code> leaves the function at once with an error. If nothing catches it, the script stops and prints a traceback that ends with <code>ValueError: no rows</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_csv_json.html"><span>&larr; Previous</span> Text, CSV and JSON files</a><a rel="next" href="../stage5/dataframes.html"><span>Next &rarr;</span> DataFrames</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

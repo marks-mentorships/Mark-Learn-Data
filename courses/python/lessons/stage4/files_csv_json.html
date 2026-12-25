@@ -256,6 +256,51 @@ print(next(csv.reader([line])))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>with open(path, encoding=&quot;utf-8&quot;) as f:</code> promise?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The file is closed after the block, also when an error happens</button>
+      <button type="button" class="choice"><b>b</b> An error inside the block is caught and the script goes on as before</button>
+      <button type="button" class="choice"><b>c</b> The file is created first if there is no file at that path</button>
+      <button type="button" class="choice"><b>d</b> The whole file is loaded into memory before the block starts</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>with</code> closes the file when the block ends, however it ends. It does not catch the error: the script still stops unless you use <code>try</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>notes.txt</code> holds 10 lines. You run <code>open(&quot;notes.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;)</code>. What happens to the 10 lines?</legend>
+      <button type="button" class="choice"><b>a</b> They stay, and new text goes after the last line</button>
+      <button type="button" class="choice" data-correct><b>b</b> They are removed as soon as the file is opened</button>
+      <button type="button" class="choice"><b>c</b> They stay until the first call to <code>f.write()</code></button>
+      <button type="button" class="choice"><b>d</b> Python raises an error because the file exists</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Mode <code>&quot;w&quot;</code> empties an existing file when it opens it, even if you never write. Mode <code>&quot;a&quot;</code> adds to the end.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Why do you pass <code>encoding=&quot;utf-8&quot;</code> when you open a text file?</legend>
+      <button type="button" class="choice"><b>a</b> It makes Python read a large file faster</button>
+      <button type="button" class="choice"><b>b</b> It closes the file when an error happens</button>
+      <button type="button" class="choice" data-correct><b>c</b> Names like Nguyễn read correctly</button>
+      <button type="button" class="choice"><b>d</b> It turns the numbers in the file into Python numbers</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The encoding says how letters are stored as bytes. Without it, Python uses the system's setting, and on some systems that is not UTF-8.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A CSV file has the line <code>B0001,3</code> under the header <code>booking_id,nights</code>. With <code>csv.DictReader</code>, what is <code>row[&quot;nights&quot;]</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The whole number <code>3</code></button>
+      <button type="button" class="choice"><b>b</b> The decimal number <code>3.0</code></button>
+      <button type="button" class="choice"><b>c</b> A list that holds <code>3</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> The text <code>'3'</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Every value from <code>csv.DictReader</code> is text. Use <code>int(row[&quot;nights&quot;])</code> before you add or compare it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A file holds <code>[{&quot;rating&quot;: 5}, {&quot;rating&quot;: 4}]</code>. What does <code>json.load(f)</code> return?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A list of dictionaries</button>
+      <button type="button" class="choice"><b>b</b> A dictionary of lists</button>
+      <button type="button" class="choice"><b>c</b> A list of texts, one per object</button>
+      <button type="button" class="choice"><b>d</b> One text with the whole file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>json.load</code> turns an array <code>[...]</code> into a list and an object <code>{...}</code> into a dictionary, at any depth. Numbers stay numbers.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/modules_and_main.html"><span>&larr; Previous</span> Modules and the main guard</a><a rel="next" href="errors.html"><span>Next &rarr;</span> Errors: catch and raise</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

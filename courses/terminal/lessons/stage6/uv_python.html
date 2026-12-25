@@ -102,6 +102,27 @@
 <p><img alt="A tab opened before the install says zsh: command not found: uv, while a new tab opened after the install prints the uv version. You can also run source ~/.zshrc on Mac or source ~/.bashrc on WSL." src="../../images/stage6/uv_python/05_new_tab.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Is it safe to paste a short <code>curl ... | sh</code> install command from a blog or chat message?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> No, only use one from the tool's official website</button>
+      <button type="button" class="choice"><b>b</b> Yes, if the command is short, because short commands cannot do much damage</button>
+      <button type="button" class="choice"><b>c</b> Yes, if the URL starts with <code>https</code>, because that means the script was checked</button>
+      <button type="button" class="choice"><b>d</b> No, <code>curl ... | sh</code> is never safe, even from the tool's official website</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>curl ... | sh</code> runs a script from the internet with your permissions without you reading it. Only use it with the URL on the tool's official website, such as brew.sh or docs.astral.sh/uv.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which command shows that uv is installed?</legend>
+      <button type="button" class="choice"><b>a</b> <code>uv install --check</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>uv --version</code></button>
+      <button type="button" class="choice"><b>c</b> <code>ls uv</code></button>
+      <button type="button" class="choice"><b>d</b> <code>echo uv</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>uv --version</code> prints something like <code>uv 0.9.5</code>. If you get <code>command not found</code>, open a new tab so your PATH is reloaded.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="wsl_filesystem.html"><span>&larr; Previous</span> WSL and the Windows file system</a><a rel="next" href="../stage7/git_config.html"><span>Next &rarr;</span> Git: tell it who you are</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

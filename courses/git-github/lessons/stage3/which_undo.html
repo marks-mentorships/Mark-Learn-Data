@@ -107,6 +107,27 @@ git push
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which of these commands rewrites history, so you should use it only on commits you have not pushed?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git revert &lt;hash&gt;</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git commit --amend</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git restore --staged &lt;file&gt;</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git restore &lt;file&gt;</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--amend</code> and <code>reset</code> replace commits. <code>restore</code> only changes files and the staging area, and <code>revert</code> only adds a commit. The first two are for local commits. Use revert once a commit is shared.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You ran <code>git reset --hard</code> and then realised you needed one of the commits you removed. Where do you look first?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git log --all</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git status</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git reflog</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git diff HEAD</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The reflog is Git's diary of where <code>HEAD</code> has been. It still lists commits that no branch points to. Stage 9 shows how to get one back.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="revert_commit.html"><span>&larr; Previous</span> git revert: undo a commit safely</a><a rel="next" href="../stage4/what_is_a_branch.html"><span>Next &rarr;</span> What a branch is</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

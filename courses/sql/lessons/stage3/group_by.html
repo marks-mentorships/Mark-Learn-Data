@@ -180,6 +180,43 @@ ORDER BY city_id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You want the guests with at least 9 completed bookings. Where do the two conditions go?</legend>
+      <button type="button" class="choice"><b>a</b> Both conditions in <code>WHERE</code>, joined with <code>AND</code></button>
+      <button type="button" class="choice"><b>b</b> Status in <code>HAVING</code>, the count in <code>WHERE</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> Status in <code>WHERE</code>, the count in <code>HAVING</code></button>
+      <button type="button" class="choice"><b>d</b> Both conditions in <code>HAVING</code>, joined with <code>AND</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The status belongs to one booking, so <code>WHERE</code> filters it before grouping. The count belongs to a group, so it goes in <code>HAVING</code>. <code>WHERE</code> cannot contain <code>COUNT(*)</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A query ends with <code>FROM bookings GROUP BY status</code>. Which <code>SELECT</code> list fails?</legend>
+      <button type="button" class="choice"><b>a</b> <code>status, COUNT(*)</code></button>
+      <button type="button" class="choice"><b>b</b> <code>status, MAX(user_id)</code></button>
+      <button type="button" class="choice"><b>c</b> <code>COUNT(DISTINCT user_id)</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>status, user_id</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each selected column must be in <code>GROUP BY</code> or inside an aggregate. A status group holds many users, so a bare <code>user_id</code> is an error.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A group has 30 bookings and 12 are cancelled. What does <code>COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> 12</button>
+      <button type="button" class="choice" data-correct><b>b</b> 30</button>
+      <button type="button" class="choice"><b>c</b> 18</button>
+      <button type="button" class="choice"><b>d</b> 42</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>COUNT</code> counts every value that is not NULL, and 0 is not NULL. So all 30 rows count. Use <code>SUM</code> with the same <code>CASE</code> to get 12.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In which order do these steps of a query logically run?</legend>
+      <button type="button" class="choice"><b>a</b> SELECT, WHERE, GROUP BY, HAVING</button>
+      <button type="button" class="choice"><b>b</b> GROUP BY, WHERE, HAVING, SELECT</button>
+      <button type="button" class="choice" data-correct><b>c</b> WHERE, GROUP BY, HAVING, SELECT</button>
+      <button type="button" class="choice"><b>d</b> WHERE, HAVING, GROUP BY, SELECT</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rows are filtered, then grouped, then the groups are filtered, then the columns are computed.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="aggregates.html"><span>&larr; Previous</span> COUNT, SUM and AVG</a><a rel="next" href="../stage4/inner_join.html"><span>Next &rarr;</span> INNER JOIN: follow the keys</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

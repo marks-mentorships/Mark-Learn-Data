@@ -111,6 +111,35 @@ Dropped refs/stash@{0} (c7a8bbfbeefd2c2c1c3cc763bf8afc0510a329c9)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You have unfinished edits and must switch branches. Which command puts them aside?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git reset --hard</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git stash</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git revert HEAD</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git checkout .</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git stash</code> saves your uncommitted edits on a shelf and leaves a clean folder. <code>git reset --hard</code> and <code>git checkout .</code> throw the edits away, and <code>git revert</code> is about commits, not edits.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is the difference between <code>git stash pop</code> and <code>git stash apply</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>pop</code> also removes the entry from the stash list, <code>apply</code> keeps it</button>
+      <button type="button" class="choice"><b>b</b> <code>apply</code> also removes the entry from the stash list, <code>pop</code> keeps it</button>
+      <button type="button" class="choice"><b>c</b> <code>pop</code> restores only new files, <code>apply</code> only edited files</button>
+      <button type="button" class="choice"><b>d</b> There is no difference, they are two names for one command</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Both bring the edits back. <code>pop</code> drops the entry after it succeeds. <code>apply</code> leaves it on the shelf, so you can use it again or remove it later with <code>git stash drop</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You created a new file <code>notes.txt</code> and edited <code>search.html</code>. You run <code>git stash</code>. What happens to <code>notes.txt</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It is deleted from the folder</button>
+      <button type="button" class="choice"><b>b</b> It is stashed along with the edit</button>
+      <button type="button" class="choice" data-correct><b>c</b> It stays put, as it is untracked</button>
+      <button type="button" class="choice"><b>d</b> Git refuses to stash anything at all</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Plain <code>git stash</code> takes changes to tracked files only. Add <code>-u</code> (<code>--include-untracked</code>) to put new files on the shelf too.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/merge_buttons.html"><span>&larr; Previous</span> Merge, squash or rebase?</a><a rel="next" href="rebase_branch.html"><span>Next &rarr;</span> git rebase: a straight history</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

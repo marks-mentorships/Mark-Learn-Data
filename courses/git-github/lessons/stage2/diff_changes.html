@@ -173,6 +173,41 @@ git diff f97187f 9a0d659 --stat
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You edited a file and have not run <code>git add</code>. What does <code>git diff</code> compare?</legend>
+      <button type="button" class="choice"><b>a</b> The last commit with the commit before it</button>
+      <button type="button" class="choice" data-correct><b>b</b> The working tree with the staging area</button>
+      <button type="button" class="choice"><b>c</b> The staging area with the last commit</button>
+      <button type="button" class="choice"><b>d</b> Your computer with GitHub</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Plain <code>git diff</code> shows changes that are not staged yet. <code>git diff --staged</code> compares the staging area with the last commit.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You ran <code>git add tax.py</code>, and now <code>git diff</code> prints nothing for that file. Where is the change?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> In the staging area; <code>git diff --staged</code> shows it</button>
+      <button type="button" class="choice"><b>b</b> Gone, because <code>git add</code> already saved it as a commit</button>
+      <button type="button" class="choice"><b>c</b> Still unstaged, so <code>git diff</code> must be broken here</button>
+      <button type="button" class="choice"><b>d</b> In a hidden commit that <code>git log</code> can show you</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git add</code> copies the change to the staging area. <code>git diff</code> only shows what is not staged, so the file looks clean. <code>git diff --staged</code> shows what the next commit will hold.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In a diff hunk, what does a line that starts with <code>-</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> The line is a comment that Git left out of the file</button>
+      <button type="button" class="choice"><b>b</b> The line was added to the new version of the file</button>
+      <button type="button" class="choice"><b>c</b> The line is unchanged and shown only as context</button>
+      <button type="button" class="choice" data-correct><b>d</b> The line was removed from the old version</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-</code> marks a line that was in the old version and is gone. <code>+</code> marks an added line. A line that starts with a space is unchanged context.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>git diff --name-only</code> prints the changed lines of each file.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--name-only</code> prints only the file names. Use <code>git diff</code> for the lines and <code>--stat</code> for a count of changed lines per file.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="log_search.html"><span>&larr; Previous</span> git log: search the history</a><a rel="next" href="blame_show.html"><span>Next &rarr;</span> git blame and git show</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -153,6 +153,43 @@ ORDER BY c.id, l.id;
 <p><strong>Using <code>COUNT(*)</code> for zeros.</strong> Count the <code>id</code> of the right table.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In <code>cities AS c LEFT JOIN listings AS l</code>, what does <code>l.title</code> hold for a city with no listings?</legend>
+      <button type="button" class="choice"><b>a</b> An empty text value, written as two quotes</button>
+      <button type="button" class="choice" data-correct><b>b</b> NULL</button>
+      <button type="button" class="choice"><b>c</b> The title of the nearest listing above it</button>
+      <button type="button" class="choice"><b>d</b> The number 0</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A left join keeps the left row and fills every column of the right table with NULL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>cities AS c LEFT JOIN listings AS l ON l.city_id = c.id WHERE l.price_per_night &gt; 90</code>. Which cities are in the result?</legend>
+      <button type="button" class="choice"><b>a</b> All 8 cities, with NULL where no listing costs that much</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only cities with a listing above 90</button>
+      <button type="button" class="choice"><b>c</b> Only cities that have no listing above 90</button>
+      <button type="button" class="choice"><b>d</b> All cities that have at least one listing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>WHERE</code> runs after the join. A NULL price is not above 90, so those rows are removed. To keep all 8 cities, move the price condition into <code>ON</code>, which gives the result in option a.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You left join <code>cities</code> to <code>listings</code> and group by city. Sa Pa has no listings. What do <code>COUNT(*)</code> and <code>COUNT(l.id)</code> show for Sa Pa?</legend>
+      <button type="button" class="choice"><b>a</b> 0 and 0</button>
+      <button type="button" class="choice"><b>b</b> 0 and 1</button>
+      <button type="button" class="choice" data-correct><b>c</b> 1 and 0</button>
+      <button type="button" class="choice"><b>d</b> 1 and 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Sa Pa still has one row, with NULL on the listing side. <code>COUNT(*)</code> counts that row. <code>COUNT(l.id)</code> skips the NULL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. After <code>listings AS l LEFT JOIN bookings AS b ON b.listing_id = l.id</code>, which line keeps only the listings nobody booked?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>WHERE b.id IS NULL</code></button>
+      <button type="button" class="choice"><b>b</b> <code>WHERE b.id = NULL</code></button>
+      <button type="button" class="choice"><b>c</b> <code>WHERE b.rating IS NULL</code></button>
+      <button type="button" class="choice"><b>d</b> <code>AND b.id IS NULL</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Test the key of the right table in <code>WHERE</code>. <code>= NULL</code> is never true. <code>rating</code> is also NULL on real bookings. A line starting with <code>AND</code> would stay part of <code>ON</code>, so every listing would come back.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="inner_join.html"><span>&larr; Previous</span> INNER JOIN: follow the keys</a><a rel="next" href="../stage5/subqueries.html"><span>Next &rarr;</span> Subqueries</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

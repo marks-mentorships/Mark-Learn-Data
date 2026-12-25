@@ -233,6 +233,27 @@ gh pr view 12 --web     # PR 12, in the browser
 <p>You finished Learn Terminal. Take <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github</a> next.</p>
 <p>This lesson has no exercise. Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You pushed the branch <code>add-list</code> and want GitHub to show a pull request for it. You are on that branch in your repo folder. Which command does it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>gh repo create</code></button>
+      <button type="button" class="choice"><b>b</b> <code>gh pr list --head add-list</code></button>
+      <button type="button" class="choice"><b>c</b> <code>gh browse --settings</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>gh pr create</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh pr create</code> opens a pull request from the branch you are on. Add <code>--fill</code> to take the title and body from your commits. <code>gh pr list</code> only shows PRs that already exist.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>gh pr list</code> prints <code>failed to run git: fatal: not a git repository</code>. What is the usual fix?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>cd</code> into a repo folder, or add <code>--repo OWNER/REPO</code></button>
+      <button type="button" class="choice"><b>b</b> Run <code>gh auth login</code> again, because your login to GitHub has expired</button>
+      <button type="button" class="choice"><b>c</b> Use <code>sudo gh pr list</code></button>
+      <button type="button" class="choice"><b>d</b> Delete <code>~/.ssh</code> and make a new key, because GitHub rejected the old one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh pr list</code> needs to know which repo to ask about. Inside a repo folder it finds out by itself. Elsewhere, name it with <code>--repo OWNER/REPO</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="gh_auth.html"><span>&larr; Previous</span> The GitHub CLI: gh</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

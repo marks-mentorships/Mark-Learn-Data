@@ -120,6 +120,27 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You rebased <code>add-search</code>, which only you use, after pushing it. A plain <code>git push</code> is rejected. What is the safe fix?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push --force</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git push --force-with-lease</code></button>
+      <button type="button" class="choice"><b>c</b> Delete the branch on GitHub and rename it</button>
+      <button type="button" class="choice"><b>d</b> <code>git pull</code>, then merge the old commits back</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Your rewritten branch no longer continues what GitHub has, so a forced push is needed. <code>--force-with-lease</code> refuses if somebody pushed to the branch since you last fetched. Plain <code>--force</code> would erase their work.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which commits are safe to rewrite with amend or rebase?</legend>
+      <button type="button" class="choice"><b>a</b> Any commit on <code>main</code>, once all the tests pass</button>
+      <button type="button" class="choice"><b>b</b> Commits that your teammates have already pulled</button>
+      <button type="button" class="choice" data-correct><b>c</b> Commits only you have, such as unpushed ones</button>
+      <button type="button" class="choice"><b>d</b> Only the very first commit of a whole project</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rewriting makes new commits with new hashes. If nobody else has the old ones, nothing breaks. Once teammates build on them, rewriting forces everyone to untangle two histories.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cherry_pick.html"><span>&larr; Previous</span> git cherry-pick: copy one commit</a><a rel="next" href="../stage9/reflog_rescue.html"><span>Next &rarr;</span> git reflog: get back a lost commit</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

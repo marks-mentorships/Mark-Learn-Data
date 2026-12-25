@@ -159,6 +159,49 @@ dlearn-hello-web-1   nginx:1.30.9-alpine   "/docker-entrypoint.…"   web       
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>docker compose ps</code> shows the database as <code>Up 2 seconds (health: starting)</code>. What do you know?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> No check has passed yet</button>
+      <button type="button" class="choice"><b>b</b> The database is ready for your loader</button>
+      <button type="button" class="choice"><b>c</b> The check failed and Docker will restart it</button>
+      <button type="button" class="choice"><b>d</b> The image is still being downloaded</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>Up</code> only means the main process started. <code>starting</code> means the healthcheck has not passed yet, so do not expect the database to answer.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A service has <code>depends_on: [db]</code> and <code>db</code> has a healthcheck. When does it start?</legend>
+      <button type="button" class="choice"><b>a</b> When <code>db</code> passes its healthcheck</button>
+      <button type="button" class="choice" data-correct><b>b</b> After <code>db</code> has started, ready or not</button>
+      <button type="button" class="choice"><b>c</b> When <code>db</code> has ended with code 0</button>
+      <button type="button" class="choice"><b>d</b> After the interval of the healthcheck has passed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The short form means <code>service_started</code>. It orders the starts only. To wait for the check, use the long form with <code>condition: service_healthy</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>load</code> fills a table and ends. <code>api</code> must start only if the load worked. Which condition goes under <code>api</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>service_started</code> on <code>load</code></button>
+      <button type="button" class="choice"><b>b</b> <code>service_healthy</code> on <code>load</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>service_completed_successfully</code> on <code>load</code></button>
+      <button type="button" class="choice"><b>d</b> <code>service_healthy</code> on <code>db</code>, the database service</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>service_completed_successfully</code> waits for the job <code>load</code> to end with code 0. A job that ends cannot be waited for with <code>service_healthy</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why does a Postgres healthcheck call <code>pg_isready</code> with <code>-h 127.0.0.1</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It makes the check send the password</button>
+      <button type="button" class="choice"><b>b</b> Without it, the check is run on your computer</button>
+      <button type="button" class="choice"><b>c</b> It opens port 5432 to your computer</button>
+      <button type="button" class="choice" data-correct><b>d</b> The temporary server has no network port</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> On first start a temporary server listens only on a socket file. Without <code>-h</code>, <code>pg_isready</code> asks that socket and can say yes too early. With <code>-h 127.0.0.1</code> it says no until the real server listens.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A container with <code>restart: unless-stopped</code> becomes unhealthy while its main process keeps running. Docker restarts it.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A healthcheck only reports. The restart setting acts when the main process ends.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/env_files.html"><span>&larr; Previous</span> Variables and .env files</a><a rel="next" href="operate_a_stack.html"><span>Next &rarr;</span> Run a stack day to day</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

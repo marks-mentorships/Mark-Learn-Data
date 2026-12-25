@@ -139,6 +139,46 @@ print(c)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A list has 5 items: <code>ids = [&quot;B0001&quot;, &quot;B0002&quot;, &quot;B0003&quot;, &quot;B0004&quot;, &quot;B0005&quot;]</code>. Which indexes are the first and the last item?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 0 and 4</button>
+      <button type="button" class="choice"><b>b</b> 1 and 5</button>
+      <button type="button" class="choice"><b>c</b> 0 and 5</button>
+      <button type="button" class="choice"><b>d</b> 1 and 4</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Indexes start at 0, so 5 items have the indexes 0 to 4. <code>ids[5]</code> stops with <code>IndexError</code>. You can also write <code>ids[-1]</code> for the last item.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>items[-3:]</code> give when <code>items = [10, 20, 30, 40, 50]</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>[10, 20]</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>[30, 40, 50]</code></button>
+      <button type="button" class="choice"><b>c</b> <code>[10, 20, 30, 40]</code></button>
+      <button type="button" class="choice"><b>d</b> <code>30</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The slice starts at the third item from the end and goes to the end. A slice gives a list. <code>items[-3]</code> without the colon gives the single value <code>30</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does this print?</legend>
+      <pre><code>ids = [&quot;B0001&quot;]
+ids = ids.append(&quot;B0002&quot;)
+print(ids)</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>['B0001', 'B0002']</code></button>
+      <button type="button" class="choice"><b>b</b> <code>['B0002']</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>None</code></button>
+      <button type="button" class="choice"><b>d</b> <code>['B0001']</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>append</code> changes the list and gives back <code>None</code>. The second line stores that <code>None</code> in <code>ids</code>. Write <code>ids.append(&quot;B0002&quot;)</code> on a line by itself.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. With <code>d = {&quot;city&quot;: &quot;Hue&quot;}</code>, how do <code>d[&quot;x&quot;]</code> and <code>d.get(&quot;x&quot;)</code> differ?</legend>
+      <button type="button" class="choice"><b>a</b> <code>d[&quot;x&quot;]</code> gives <code>None</code>, <code>d.get(&quot;x&quot;)</code> stops with <code>KeyError</code></button>
+      <button type="button" class="choice"><b>b</b> Both of them stop the program with <code>KeyError</code></button>
+      <button type="button" class="choice"><b>c</b> Both give <code>None</code>, and only <code>get</code> adds the key</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>d[&quot;x&quot;]</code> raises <code>KeyError</code>, <code>d.get(&quot;x&quot;)</code> gives <code>None</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Square brackets stop the program when the key is missing. <code>get</code> gives back <code>None</code>, or the default that you pass as a second value. Neither one adds the key.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/strings.html"><span>&larr; Previous</span> Text and f-strings</a><a rel="next" href="if_and_for.html"><span>Next &rarr;</span> Decisions and loops</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

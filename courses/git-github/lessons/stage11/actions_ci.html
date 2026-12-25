@@ -130,6 +130,43 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Where must a GitHub Actions workflow file live?</legend>
+      <button type="button" class="choice"><b>a</b> In a file called <code>actions.yml</code> at the top of the repo</button>
+      <button type="button" class="choice" data-correct><b>b</b> In <code>.github/workflows/</code>, as a <code>.yml</code> file</button>
+      <button type="button" class="choice"><b>c</b> In the <code>.git</code> folder next to <code>config</code></button>
+      <button type="button" class="choice"><b>d</b> In the repo's Settings page on github.com</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> GitHub reads every <code>.yml</code> file in <code>.github/workflows/</code> at the top of the repo. The file name is up to you. Files anywhere else are ignored.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>on: [push, pull_request]</code> do in a workflow?</legend>
+      <button type="button" class="choice"><b>a</b> It makes the workflow run once a day</button>
+      <button type="button" class="choice"><b>b</b> It makes GitHub open a pull request for you</button>
+      <button type="button" class="choice" data-correct><b>c</b> It starts a run on each push and each pull request</button>
+      <button type="button" class="choice"><b>d</b> It stops anyone from pushing straight to the main branch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>on:</code> lists the events that start the workflow. A push to any branch starts a run, and so does opening or updating a pull request.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A run shows <code>X</code>. Which command prints only the log of the steps that failed?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>gh run view --log-failed</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git log --failed-steps</code></button>
+      <button type="button" class="choice"><b>c</b> <code>gh run list --log-failed</code></button>
+      <button type="button" class="choice"><b>d</b> <code>gh run watch --errors-only</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh run view --log-failed</code> prints the log of the failed steps only. Read it from the bottom: the <code>##[error]</code> line says what failed, and the lines above show the command.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A workflow has no <code>actions/checkout</code> step, and its <code>run:</code> step does <code>test -f README.md</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> It passes, because the runner already has your files</button>
+      <button type="button" class="choice"><b>b</b> It passes, because <code>test</code> prints nothing</button>
+      <button type="button" class="choice"><b>c</b> GitHub skips the step</button>
+      <button type="button" class="choice" data-correct><b>d</b> It fails, because the runner starts empty</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A runner is a fresh machine with none of your files. <code>actions/checkout</code> copies your repo onto it. Without it, <code>test -f README.md</code> exits with a non-zero code and the run fails.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage10/git_guis.html"><span>&larr; Previous</span> VS Code and lazygit</a><a rel="next" href="releases.html"><span>Next &rarr;</span> Tags and releases on GitHub</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

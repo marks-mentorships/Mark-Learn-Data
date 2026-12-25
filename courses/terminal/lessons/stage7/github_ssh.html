@@ -102,6 +102,19 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 <p><img alt="A puzzled person facing the message Permission denied (publickey), with a checklist of four things to check." src="../../images/stage7/github_ssh/07_denied.png" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>ssh -T git@github.com</code> prints <code>Hi sam! You've successfully authenticated, but GitHub does not provide shell access.</code> and then the command exits with code 1. What does that mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It worked. GitHub does not give shell access, so exit code 1 is expected</button>
+      <button type="button" class="choice"><b>b</b> It failed: any exit code other than 0 means you must delete the key and do the whole setup again</button>
+      <button type="button" class="choice"><b>c</b> Your key has expired, so you have to make a new pair and add it again</button>
+      <button type="button" class="choice"><b>d</b> It half worked: you need to run it again with <code>sudo</code> to get shell access</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The message <code>successfully authenticated</code> is the success signal. <code>-T</code> skips opening a shell, and GitHub never gives one, so the command ends with exit code 1.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="ssh_keygen.html"><span>&larr; Previous</span> SSH keys: a lock and a key for GitHub</a><a rel="next" href="gh_auth.html"><span>Next &rarr;</span> The GitHub CLI: gh</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

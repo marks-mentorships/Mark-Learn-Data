@@ -126,6 +126,35 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You want to undo your last 2 commits but keep all their changes staged, ready to commit again. Which command?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git reset --hard HEAD~2</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git reset --mixed HEAD~2</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git revert HEAD~2</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git reset --soft HEAD~2</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--soft</code> moves the branch back and leaves the changes staged. <code>--mixed</code> (the default) leaves them unstaged. <code>--hard</code> throws them away. It is the usual way to squash a few commits into one.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>HEAD~2</code> mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The commit two commits before HEAD</button>
+      <button type="button" class="choice"><b>b</b> The second commit ever made in the repo</button>
+      <button type="button" class="choice"><b>c</b> Two files changed in HEAD</button>
+      <button type="button" class="choice"><b>d</b> The commit two commits after HEAD</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>HEAD</code> is the commit you are on. <code>HEAD~1</code> is its parent and <code>HEAD~2</code> is the parent of the parent. You can also give a hash from <code>git log --oneline</code> instead.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You have an uncommitted edit to a tracked file and run <code>git reset --hard HEAD~1</code>. What happens to the edit?</legend>
+      <button type="button" class="choice"><b>a</b> It stays as an unstaged change</button>
+      <button type="button" class="choice"><b>b</b> It stays in your folder, already staged</button>
+      <button type="button" class="choice"><b>c</b> It can be found with git reflog</button>
+      <button type="button" class="choice" data-correct><b>d</b> It is gone and cannot be recovered</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--hard</code> overwrites your files to match the target commit. Git never saved an uncommitted edit, so the reflog has nothing for it. The reflog only lists commits.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="amend_commit.html"><span>&larr; Previous</span> git commit –amend: fix the last commit</a><a rel="next" href="revert_commit.html"><span>Next &rarr;</span> git revert: undo a commit safely</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

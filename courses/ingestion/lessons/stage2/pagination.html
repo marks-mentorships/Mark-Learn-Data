@@ -126,6 +126,43 @@ os.replace(tmp, path)                              # rename in one step
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You have 500 bookings and ask for 50 per page. When should a page-number loop stop?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> After the page where <code>page</code> reaches <code>total_pages</code></button>
+      <button type="button" class="choice"><b>b</b> As soon as you hold as many rows as <code>per_page</code></button>
+      <button type="button" class="choice"><b>c</b> After page 1, because <code>total</code> already shows the count</button>
+      <button type="button" class="choice"><b>d</b> When the API answers with 401 for the next page</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>total_pages</code> says how many pages exist. Here that is page 10. If you stop earlier, you lose the rows of the later pages.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Pages are newest first. You read page 1, then one new booking arrives, then you read page 2. What do you get?</legend>
+      <button type="button" class="choice"><b>a</b> The new booking, at the very top of page 2</button>
+      <button type="button" class="choice" data-correct><b>b</b> The last booking of page 1 a second time</button>
+      <button type="button" class="choice"><b>c</b> An error, because the total changed</button>
+      <button type="button" class="choice"><b>d</b> Page 2 exactly as it would have been</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The new row pushes every row back one place, so the last row of page 1 becomes the first row of page 2. The new booking sits on page 1, which you already read.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An answer holds <code>next_cursor</code>. What should your code do with it?</legend>
+      <button type="button" class="choice"><b>a</b> Add 1 to it and send it as the next page number</button>
+      <button type="button" class="choice"><b>b</b> Decode it and build your own cursor from the last id</button>
+      <button type="button" class="choice" data-correct><b>c</b> Send it back unchanged to get what comes next</button>
+      <button type="button" class="choice"><b>d</b> Save it as the API key for the next request</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A page cursor is a bookmark the API made. Send it back as it is. When it is <code>None</code>, you are on the last page.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>land_rows</code> writes to <code>bookings.jsonl.tmp</code> and renames at the end. The API fails after 10 rows. What is in <code>bookings.jsonl</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The 10 rows that arrived before the API failed</button>
+      <button type="button" class="choice"><b>b</b> An empty file, because the run did not finish</button>
+      <button type="button" class="choice"><b>c</b> The old rows with the 10 new rows added after them</button>
+      <button type="button" class="choice" data-correct><b>d</b> Whatever was there before the run</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The final file is touched only by the rename, and the run never got there. The half-written rows are in the <code>.tmp</code> file.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="http_requests.html"><span>&larr; Previous</span> Requests, answers and status codes</a><a rel="next" href="../stage3/when_requests_fail.html"><span>Next &rarr;</span> When a request fails</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

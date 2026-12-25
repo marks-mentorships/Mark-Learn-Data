@@ -225,6 +225,51 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
 <p>The next three exercises practise these. Edit the file the course shows, run it with <code>python run_sql.py &lt;file&gt;</code>, then press <code>v</code> to check.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which of these metrics can you safely sum over three months?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Paid revenue</button>
+      <button type="button" class="choice"><b>b</b> Average booking value</button>
+      <button type="button" class="choice"><b>c</b> Conversion from visits</button>
+      <button type="button" class="choice"><b>d</b> Distinct active guests</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Revenue is additive. Average booking value and conversion are ratios, and active guests is a distinct count. None of those three can be summed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You have revenue and bookings for each month. How do you get the average booking value for the quarter?</legend>
+      <button type="button" class="choice"><b>a</b> Average the three monthly averages that you already have</button>
+      <button type="button" class="choice" data-correct><b>b</b> Divide the sum of revenue by the sum of bookings</button>
+      <button type="button" class="choice"><b>c</b> Take the median of the three monthly average values</button>
+      <button type="button" class="choice"><b>d</b> Add the three monthly averages and then divide by 90</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Sum the top and the bottom of the ratio, then divide. Averaging the monthly averages gives a quiet month the same weight as a busy one.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A visits row (one per day and channel) is joined to 10 bookings of that day and channel. What does <code>sum(visits)</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> The real number of visits for that day</button>
+      <button type="button" class="choice"><b>b</b> 10, which is one for each joined booking</button>
+      <button type="button" class="choice" data-correct><b>c</b> Ten times the real number of visits</button>
+      <button type="button" class="choice"><b>d</b> An error, because the grains do not match</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The join repeats the visits row once for each booking, so the sum counts it ten times. Group the bookings by day and channel first, then join.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In DuckDB 2.0, what does <code>SELECT 1 / 0</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> An error about division by zero</button>
+      <button type="button" class="choice"><b>b</b> <code>NULL</code>, the same as with <code>nullif</code></button>
+      <button type="button" class="choice"><b>c</b> <code>0</code>, the value of the divisor</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>inf</code>, and no error at all</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB returns <code>inf</code> for <code>1/0</code> and <code>nan</code> for <code>0/0</code>. Write <code>x / nullif(y, 0)</code> when you want <code>NULL</code> instead.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Why is the sum of monthly active guests larger than the guests of the quarter?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Guests who book in two months count twice</button>
+      <button type="button" class="choice"><b>b</b> Cancelled bookings are added back into the sum</button>
+      <button type="button" class="choice"><b>c</b> <code>count(DISTINCT ...)</code> is only an estimate here</button>
+      <button type="button" class="choice"><b>d</b> The quarter query skips the last day of March</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each monthly count is distinct only inside its own month. The quarter needs its own <code>count(DISTINCT user_id)</code> over all the bookings.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/metric_anatomy.html"><span>&larr; Previous</span> The parts of a metric definition</a><a rel="next" href="compare_periods.html"><span>Next &rarr;</span> Compare periods fairly</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

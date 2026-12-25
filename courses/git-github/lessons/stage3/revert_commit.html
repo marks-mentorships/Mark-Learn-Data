@@ -90,6 +90,27 @@ b3a398b Change button color to red
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A bad commit was pushed yesterday and your team has pulled it. Which command removes its effect safely?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git reset --hard HEAD~1</code>, then push</button>
+      <button type="button" class="choice"><b>b</b> <code>git commit --amend</code>, then push</button>
+      <button type="button" class="choice"><b>c</b> <code>git restore --staged .</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git revert &lt;hash&gt;</code>, then push</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>revert</code> adds a new commit that cancels the old one and rewrites nothing, so a normal push and pull work. <code>reset</code> and <code>--amend</code> rewrite history and would make everyone's copy differ.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. After <code>git revert b3a398b</code>, what is true about the history?</legend>
+      <button type="button" class="choice"><b>a</b> <code>b3a398b</code> is deleted</button>
+      <button type="button" class="choice" data-correct><b>b</b> A new commit is added, <code>b3a398b</code> stays</button>
+      <button type="button" class="choice"><b>c</b> The commits after <code>b3a398b</code> are deleted</button>
+      <button type="button" class="choice"><b>d</b> The branch moves back to <code>b3a398b</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Revert never removes anything. It adds a commit that does the opposite of <code>b3a398b</code>, and the later commits stay. The log shows a new <code>Revert &quot;...&quot;</code> commit on top.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="reset_commits.html"><span>&larr; Previous</span> git reset: move the branch back</a><a rel="next" href="which_undo.html"><span>Next &rarr;</span> Which undo do I need?</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

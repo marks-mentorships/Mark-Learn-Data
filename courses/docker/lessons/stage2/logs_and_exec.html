@@ -118,6 +118,51 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A program in a container writes all its messages to <code>/var/log/job.log</code>. It prints nothing. What does <code>docker logs</code> show?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Nothing: it shows only stdout and stderr</button>
+      <button type="button" class="choice"><b>b</b> The last lines of that file, read from inside</button>
+      <button type="button" class="choice"><b>c</b> Every log file under <code>/var/log</code> in the container</button>
+      <button type="button" class="choice"><b>d</b> An error that says the container has no logs</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker logs</code> shows what the main process wrote to stdout and stderr. It does not read files in the container.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A loader container stopped with exit code 1 an hour ago. You have not removed it. How do you see what it printed?</legend>
+      <button type="button" class="choice"><b>a</b> Start it again, because logs exist only while it runs</button>
+      <button type="button" class="choice" data-correct><b>b</b> Run <code>docker logs</code>, the same as for a running one</button>
+      <button type="button" class="choice"><b>c</b> Run <code>docker exec</code> with its name and <code>cat</code> the log</button>
+      <button type="button" class="choice"><b>d</b> You cannot: the log is deleted when it stops</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker logs</code> works on stopped containers. The log goes away when the container is removed. <code>docker exec</code> needs a running container.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You run <code>docker exec dlearn-web ls</code> and <code>dlearn-web</code> is stopped. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> Docker starts the container, runs <code>ls</code> and stops it</button>
+      <button type="button" class="choice"><b>b</b> <code>ls</code> lists the files of the image instead</button>
+      <button type="button" class="choice" data-correct><b>c</b> Docker says that the container is not running</button>
+      <button type="button" class="choice"><b>d</b> <code>ls</code> runs on your computer in the current folder</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker exec</code> starts a second process next to the main process, so the container must be running.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>docker exec dlearn-web echo ok &gt; ok.txt</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> Makes <code>ok.txt</code> inside the container, in its working folder</button>
+      <button type="button" class="choice"><b>b</b> Makes <code>ok.txt</code> both in the container and on your computer</button>
+      <button type="button" class="choice"><b>c</b> Fails, because <code>docker exec</code> does not allow the <code>&gt;</code> sign</button>
+      <button type="button" class="choice" data-correct><b>d</b> Makes <code>ok.txt</code> on your computer, in your current folder</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Your own shell handles <code>&gt;</code> before Docker sees the command. To write inside the container, use <code>sh -c 'echo ok &gt; ok.txt'</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. You fixed a config file with <code>docker exec</code>. Then you run <code>docker rm</code> on the container and start a new one from the same image. What is in the file?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The old content that comes from the image</button>
+      <button type="button" class="choice"><b>b</b> Your fix, because Docker saves it to the image</button>
+      <button type="button" class="choice"><b>c</b> Your fix, if both containers have the same name</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because the file is now empty</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A change made with <code>docker exec</code> lives in that one container. A new container starts from the unchanged image.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/container_lifecycle.html"><span>&larr; Previous</span> The life of a container</a><a rel="next" href="inspect_format.html"><span>Next &rarr;</span> docker inspect and –format</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

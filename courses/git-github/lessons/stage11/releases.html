@@ -101,6 +101,33 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A tag and a release are the same thing.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A tag is a name on one commit and is part of the Git history. A release is a page on GitHub, built on a tag, with notes and downloads. A tag can exist with no release.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You ran <code>git tag -a v1.0.0 -m &quot;First release&quot;</code> and then <code>git push</code>. Why is there no tag on GitHub?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>git push</code> skips tags. Send it: <code>git push origin v1.0.0</code></button>
+      <button type="button" class="choice"><b>b</b> Tags only reach GitHub after you run <code>git commit</code> once more</button>
+      <button type="button" class="choice"><b>c</b> Annotated tags cannot be pushed, only lightweight tags can</button>
+      <button type="button" class="choice"><b>d</b> GitHub removes tags that do not start with a number</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git push</code> sends branches. Tags go only when you name them (<code>git push origin v1.0.0</code>) or send them all with <code>--tags</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Your project is at <code>2.3.1</code>. You fix a bug and change nothing else. Which version comes next under semantic versioning?</legend>
+      <button type="button" class="choice"><b>a</b> <code>3.0.0</code></button>
+      <button type="button" class="choice"><b>b</b> <code>2.4.0</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>2.3.2</code></button>
+      <button type="button" class="choice"><b>d</b> <code>2.3.1.1</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A bug fix raises the PATCH number: <code>2.3.1</code> becomes <code>2.3.2</code>. A new feature that breaks nothing raises MINOR (<code>2.4.0</code>). A change that can break users raises MAJOR (<code>3.0.0</code>).</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="actions_ci.html"><span>&larr; Previous</span> GitHub Actions: a check on every push</a><a rel="next" href="branch_protection.html"><span>Next &rarr;</span> Branch protection and rulesets</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

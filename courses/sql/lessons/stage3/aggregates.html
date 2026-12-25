@@ -201,6 +201,43 @@ FROM listings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>users</code> has 40 rows. In 6 of them <code>email</code> is NULL. What does <code>SELECT COUNT(email) FROM users;</code> return?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 34</button>
+      <button type="button" class="choice"><b>b</b> 40</button>
+      <button type="button" class="choice"><b>c</b> 6</button>
+      <button type="button" class="choice"><b>d</b> NULL</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>COUNT(column)</code> counts the rows where the column is not NULL: 40 minus 6 is 34. <code>COUNT(*)</code> would return 40.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A column holds four values: 5, NULL, 3, NULL. What is <code>AVG</code> of it?</legend>
+      <button type="button" class="choice"><b>a</b> 2</button>
+      <button type="button" class="choice" data-correct><b>b</b> 4</button>
+      <button type="button" class="choice"><b>c</b> 8</button>
+      <button type="button" class="choice"><b>d</b> NULL</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>AVG</code> skips NULL, so it is (5 + 3) / 2 = 4. You would get 2 only if the NULLs were first turned into 0.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>home_city</code> holds: Hue, Hue, NULL, Hanoi. What is <code>COUNT(DISTINCT home_city)</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 2</button>
+      <button type="button" class="choice"><b>b</b> 3</button>
+      <button type="button" class="choice"><b>c</b> 4</button>
+      <button type="button" class="choice"><b>d</b> 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The different values are Hue and Hanoi. Hue counts once and NULL is not counted.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. No row matches the <code>WHERE</code>. What do <code>COUNT(*)</code> and <code>SUM(max_guests)</code> return, without a <code>GROUP BY</code>?</legend>
+      <button type="button" class="choice"><b>a</b> 0 and 0</button>
+      <button type="button" class="choice"><b>b</b> NULL and 0</button>
+      <button type="button" class="choice"><b>c</b> No rows at all</button>
+      <button type="button" class="choice" data-correct><b>d</b> 0 and NULL</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> You still get one row. A count of nothing is 0. A sum of nothing is NULL; <code>COALESCE</code> can turn it into 0.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/case_when.html"><span>&larr; Previous</span> CASE: turn values into labels</a><a rel="next" href="group_by.html"><span>Next &rarr;</span> GROUP BY and HAVING</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

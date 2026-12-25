@@ -135,6 +135,19 @@ Canada
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You run <code>cut -d, -f3 orders.csv | uniq -c</code> and the same country shows up on several different lines. What is the fix?</legend>
+      <button type="button" class="choice"><b>a</b> Use <code>uniq -d</code> instead of <code>uniq -c</code>, so repeated names are merged</button>
+      <button type="button" class="choice"><b>b</b> Add <code>| wc -l</code> at the end, so the counts for each country are added</button>
+      <button type="button" class="choice"><b>c</b> Remove <code>-d,</code> from <code>cut</code>, so it splits on tabs instead and can find the country column inside the file</button>
+      <button type="button" class="choice" data-correct><b>d</b> Add <code>sort</code> before <code>uniq</code>, because <code>uniq</code> only merges duplicates that are next to each other</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>uniq</code> only collapses neighbouring duplicate lines, so you nearly always write <code>sort | uniq</code>. <code>sort | uniq -c | sort -rn</code> is the classic way to count and rank values.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="find.html"><span>&larr; Previous</span> Search for files: find</a><a rel="next" href="../stage4/chmod_run_script.html"><span>Next &rarr;</span> Permissions: chmod and running scripts</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

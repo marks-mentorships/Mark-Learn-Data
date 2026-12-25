@@ -312,6 +312,49 @@ ORDER BY rating;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You build a table named <code>city_revenue</code> in an exercise. Where are the source tables, and where does your table go?</legend>
+      <button type="button" class="choice"><b>a</b> Sources are in the default schema, and yours goes in <code>app</code></button>
+      <button type="button" class="choice"><b>b</b> Both are in the schema <code>app</code>, so yours needs the prefix too</button>
+      <button type="button" class="choice"><b>c</b> Sources are only in CSV files, and yours goes in <code>app</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> Sources are in <code>app</code>, and yours needs no schema prefix</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The source tables are in the schema <code>app</code>, such as <code>app.bookings</code>. Your tables go in the default schema, so you write only the name.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A table <code>t</code> exists with 400 rows. You run <code>CREATE OR REPLACE TABLE t AS SELECT 1 AS x;</code>. What does <code>t</code> hold now?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One row with the column <code>x</code></button>
+      <button type="button" class="choice"><b>b</b> The 400 old rows and one new row</button>
+      <button type="button" class="choice"><b>c</b> The 400 old rows, because <code>t</code> exists</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because the command fails</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>OR REPLACE</code> drops the old table and makes a new one from the query. You can run your file as often as you like.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What happens to your file when you press <code>v</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It runs in the file that <code>play.py</code> made, with your shell changes</button>
+      <button type="button" class="choice" data-correct><b>b</b> It runs in a new database, after the app tables are loaded</button>
+      <button type="button" class="choice"><b>c</b> It runs in the database that the last exercise left behind</button>
+      <button type="button" class="choice"><b>d</b> Its text is compared with the solution file, line by line</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Every check starts with a new database in memory. It loads the app tables, runs your file and checks the tables. Your SQL text is not compared.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A wrong table that you built in an earlier stage can make a later exercise fail.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A later check runs the course's own solutions for the earlier tables it needs, not your files.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Which date counts as today in every exercise?</legend>
+      <button type="button" class="choice"><b>a</b> The date on your computer</button>
+      <button type="button" class="choice"><b>b</b> 2020-01-04</button>
+      <button type="button" class="choice" data-correct><b>c</b> 2020-06-30</button>
+      <button type="button" class="choice"><b>d</b> 2019-11-05</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The copy of the data was taken at the end of 2020-06-30. The course never uses the clock of your computer, so results stay the same.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_modeling.html"><span>&larr; Previous</span> What is dimensional modeling?</a><a rel="next" href="../stage1/grain.html"><span>Next &rarr;</span> What one row means</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

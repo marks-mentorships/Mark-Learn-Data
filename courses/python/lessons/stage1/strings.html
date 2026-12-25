@@ -186,6 +186,62 @@ Da Nang: 2,550,000 VND, 25.6% of the total
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the difference between <code>=</code> and <code>==</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>=</code> stores a value, <code>==</code> compares</button>
+      <button type="button" class="choice"><b>b</b> <code>=</code> compares values, <code>==</code> stores one</button>
+      <button type="button" class="choice"><b>c</b> Both compare, but <code>==</code> also checks types</button>
+      <button type="button" class="choice"><b>d</b> Both store, but <code>==</code> cannot be changed later</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>nights = 3</code> gives a value a name. <code>nights == 3</code> asks a question and gives <code>True</code> or <code>False</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>print(&quot;3&quot; * 2)</code> show?</legend>
+      <button type="button" class="choice"><b>a</b> <code>6</code></button>
+      <button type="button" class="choice"><b>b</b> <code>5</code></button>
+      <button type="button" class="choice"><b>c</b> A <code>TypeError</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>33</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&quot;3&quot;</code> is text, not a number. Text times a number repeats the text. Use <code>int(&quot;3&quot;) * 2</code> to get <code>6</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What do <code>int(&quot;3&quot;)</code> and then <code>int(&quot;3.5&quot;)</code> give?</legend>
+      <button type="button" class="choice"><b>a</b> <code>3</code>, then <code>3</code> by cutting</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>3</code>, then <code>ValueError</code></button>
+      <button type="button" class="choice"><b>c</b> <code>3</code>, then <code>4</code> by rounding</button>
+      <button type="button" class="choice"><b>d</b> <code>3</code>, then <code>3.5</code> unchanged</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>int()</code> reads text that holds a whole number. <code>&quot;3.5&quot;</code> is not one, so Python stops with <code>ValueError</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does this print?</legend>
+      <pre><code>city = &quot;hue&quot;
+city.upper()
+print(city)</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>HUE</code></button>
+      <button type="button" class="choice"><b>b</b> An error</button>
+      <button type="button" class="choice"><b>c</b> <code>Hue</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>hue</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A string method returns a new string. The result was not stored, so <code>city</code> did not change. Write <code>city = city.upper()</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What is an f-string?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A string that fills <code>{...}</code> with values</button>
+      <button type="button" class="choice"><b>b</b> A string that holds only a float number</button>
+      <button type="button" class="choice"><b>c</b> A string that is read from a file on disk</button>
+      <button type="button" class="choice"><b>d</b> A string that cannot be changed after it is made</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With an <code>f</code> before the quotes, Python replaces each <code>{...}</code> with the value inside it. Without the <code>f</code>, the braces are printed as they are.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. What does <code>print(f&quot;{2550000:,} | {0.128:.1%}&quot;)</code> show?</legend>
+      <button type="button" class="choice"><b>a</b> <code>2550000 | 0.1%</code></button>
+      <button type="button" class="choice"><b>b</b> <code>2,550,000 | 0.128%</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>2,550,000 | 12.8%</code></button>
+      <button type="button" class="choice"><b>d</b> <code>2.550.000 | 12.8%</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>:,</code> puts commas between thousands. <code>:.1%</code> multiplies by 100, shows one decimal and adds <code>%</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="names_and_numbers.html"><span>&larr; Previous</span> Variables and numbers</a><a rel="next" href="../stage2/lists_and_dicts.html"><span>Next &rarr;</span> Lists and dictionaries</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

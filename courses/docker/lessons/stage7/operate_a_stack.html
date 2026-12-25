@@ -150,6 +150,35 @@ services:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You edit a file that the Dockerfile copies into the image. Then you run <code>docker compose restart</code>. What runs?</legend>
+      <button type="button" class="choice"><b>a</b> A new image with the new file</button>
+      <button type="button" class="choice" data-correct><b>b</b> The same container with the old file</button>
+      <button type="button" class="choice"><b>c</b> A new container from a new image</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because <code>restart</code> stops the service</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>restart</code> starts the same container again. To get the new file, run <code>docker compose up -d --build</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You run <code>docker compose down</code>, then <code>docker compose up -d</code>. The database has a named volume. What happens to its tables?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> They are still there</button>
+      <button type="button" class="choice"><b>b</b> They are gone, as the container was removed</button>
+      <button type="button" class="choice"><b>c</b> They are gone, as the network was removed</button>
+      <button type="button" class="choice"><b>d</b> They are loaded again from the image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>down</code> removes containers and the network. It keeps named volumes. <code>down -v</code> would remove them.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You change <code>POSTGRES_PASSWORD</code> in <code>compose.yaml</code> and run <code>up -d</code>. The volume already holds a database. Why is the new password refused?</legend>
+      <button type="button" class="choice"><b>a</b> Compose ignores a changed value until you run <code>down</code> first</button>
+      <button type="button" class="choice"><b>b</b> The new password needs <code>--build</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> The variable is read only for an empty data folder</button>
+      <button type="button" class="choice"><b>d</b> <code>down -v</code> was run by <code>up</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The image sets the password only when it creates the database. An old volume keeps the old password.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="healthchecks.html"><span>&larr; Previous</span> Healthchecks and start order</a><a rel="next" href="../stage8/debug_method.html"><span>Next &rarr;</span> A method for broken containers</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

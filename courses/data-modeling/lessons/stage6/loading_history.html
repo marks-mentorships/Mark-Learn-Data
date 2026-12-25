@@ -210,6 +210,43 @@ ORDER BY valid_from;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A type 2 load closes changed rows, then inserts rows for listings with no current row. Why does closing come first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Until closed, a changed listing has a current row</button>
+      <button type="button" class="choice"><b>b</b> <code>INSERT</code> cannot run before <code>UPDATE</code> in the same file</button>
+      <button type="button" class="choice"><b>c</b> Closing creates the new keys that the insert needs</button>
+      <button type="button" class="choice"><b>d</b> The new rows would otherwise start on an earlier day</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Before the close, a changed listing still has a current row, so the insert skips it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The stored <code>room_type</code> is NULL and the export says <code>entire home</code>. What do <code>&lt;&gt;</code> and <code>IS DISTINCT FROM</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> true and true</button>
+      <button type="button" class="choice"><b>b</b> false and true</button>
+      <button type="button" class="choice"><b>c</b> NULL and NULL</button>
+      <button type="button" class="choice" data-correct><b>d</b> NULL and true</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&lt;&gt;</code> gives NULL when a side is NULL, so <code>WHERE</code> drops the row. <code>IS DISTINCT FROM</code> answers true and the change is noticed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which load is idempotent for one export?</legend>
+      <button type="button" class="choice"><b>a</b> Each run adds one more version for every listing</button>
+      <button type="button" class="choice" data-correct><b>b</b> A second run changes nothing in the table</button>
+      <button type="button" class="choice"><b>c</b> Each run gives all the rows new surrogate keys</button>
+      <button type="button" class="choice"><b>d</b> A second run closes the rows the first one added</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Idempotent means that running it again gives the same result as running it once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why must a load never renumber the old rows of a history table?</legend>
+      <button type="button" class="choice"><b>a</b> The <code>valid_from</code> dates would change with the keys</button>
+      <button type="button" class="choice"><b>b</b> DuckDB cannot change a number once it is stored</button>
+      <button type="button" class="choice" data-correct><b>c</b> Facts hold those keys and would point elsewhere</button>
+      <button type="button" class="choice"><b>d</b> Keys must be in the same order as listing ids</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A fact holds <code>listing_key</code>. If the key moves to another row, the fact reads another version, or none.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="as_of_joins.html"><span>&larr; Previous</span> Join a fact to the right version</a><a rel="next" href="../stage7/snapshots.html"><span>Next &rarr;</span> Transactions and periodic snapshots</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -138,6 +138,35 @@ size.txt
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You package a pandas script and want a small image that builds without trouble. Which base do you try first?</legend>
+      <button type="button" class="choice"><b>a</b> The full <code>python</code> image, it is the smallest</button>
+      <button type="button" class="choice" data-correct><b>b</b> The <code>-slim-bookworm</code> python image</button>
+      <button type="button" class="choice"><b>c</b> The <code>-alpine</code> image, every wheel works there</button>
+      <button type="button" class="choice"><b>d</b> <code>alpine:3.25.1</code>, then compile Python</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Slim is much smaller than the full image and uses the same C library. Some packages have no ready-made wheel for Alpine and must be compiled.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A Dockerfile has two <code>FROM</code> lines. Which stage becomes your image?</legend>
+      <button type="button" class="choice"><b>a</b> The first stage, because it runs first</button>
+      <button type="button" class="choice"><b>b</b> Both stages, stacked into one image</button>
+      <button type="button" class="choice" data-correct><b>c</b> The last stage in the Dockerfile</button>
+      <button type="button" class="choice"><b>d</b> The stage with the most <code>RUN</code> lines</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Only the last stage becomes the image. Earlier stages are there to produce files that you copy from them.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>COPY --from=build /app/summary.csv .</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> Copies <code>summary.csv</code> from your folder into <code>build</code></button>
+      <button type="button" class="choice"><b>b</b> Copies everything in the <code>/app</code> folder of the first stage</button>
+      <button type="button" class="choice"><b>c</b> Copies <code>summary.csv</code> from a container named <code>build</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> Copies that one file from the stage named <code>build</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--from=build</code> reads from the stage that <code>AS build</code> named. Only the path you give is copied.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="layers_and_cache.html"><span>&larr; Previous</span> Layers and the build cache</a><a rel="next" href="../stage6/networks.html"><span>Next &rarr;</span> Container networks</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

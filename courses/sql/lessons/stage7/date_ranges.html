@@ -87,6 +87,51 @@ ORDER BY id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>created_at</code> is a TIMESTAMP. In <code>created_at &lt;= '2020-01-31'</code>, which moment does <code>'2020-01-31'</code> stand for?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The very start of January 31, at 00:00:00</button>
+      <button type="button" class="choice"><b>b</b> The last second of January 31, at 23:59:59</button>
+      <button type="button" class="choice"><b>c</b> Every moment of January 31, morning to night</button>
+      <button type="button" class="choice"><b>d</b> Noon on January 31, the middle of that day</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The text is read as <code>2020-01-31 00:00:00</code>. A booking made at 14:29 that day is later than this, so the condition is false for it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The table keeps growing for years, and a booking can be made at any second. Which condition always keeps every booking created in February 2020, and no other?</legend>
+      <button type="button" class="choice"><b>a</b> <code>created_at BETWEEN '2020-02-01' AND '2020-02-29'</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>created_at &gt;= '2020-02-01' AND created_at &lt; '2020-03-01'</code></button>
+      <button type="button" class="choice"><b>c</b> <code>created_at &gt;= '2020-02-01' AND created_at &lt;= '2020-03-01'</code></button>
+      <button type="button" class="choice"><b>d</b> <code>strftime(created_at, '%m') = '02'</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Start at the first day of the month and stop before the first day of the next one. <code>BETWEEN</code> loses bookings made during February 29, <code>&lt;=</code> also takes a booking made at exactly midnight on March 1, and the <code>strftime</code> filter matches February of every year.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>DATE '2020-02-01' - DATE '2020-01-01'</code> return in DuckDB?</legend>
+      <button type="button" class="choice"><b>a</b> The number 1, for one month apart</button>
+      <button type="button" class="choice"><b>b</b> The date 2020-01-01, one month back</button>
+      <button type="button" class="choice" data-correct><b>c</b> The number 31, a count of days</button>
+      <button type="button" class="choice"><b>d</b> An error, dates cannot be subtracted</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A DATE minus a DATE is the number of days between them. January has 31 days.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A booking has <code>created_at</code> <code>2020-01-31 14:29:00</code> and <code>check_in</code> <code>2020-02-28</code>. Which expression gives the number of days from the booking date to check-in?</legend>
+      <button type="button" class="choice"><b>a</b> <code>check_in - created_at</code></button>
+      <button type="button" class="choice"><b>b</b> <code>created_at - check_in</code></button>
+      <button type="button" class="choice"><b>c</b> <code>CAST(created_at AS DATE) - CAST(check_in AS DATE)</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>check_in - CAST(created_at AS DATE)</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Cast the timestamp to a date, then subtract it from the later date. The result is 28. <code>check_in - created_at</code> gives the interval <code>27 days 09:31:00</code>, and subtracting the wrong way round gives a negative number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does this return for booking 84, made at <code>2020-01-31 14:29:00</code>? <code>SELECT CAST(created_at AS DATE) = DATE '2020-01-31', created_at = DATE '2020-01-31' FROM bookings WHERE id = 84;</code></legend>
+      <button type="button" class="choice"><b>a</b> true and true</button>
+      <button type="button" class="choice"><b>b</b> false and false</button>
+      <button type="button" class="choice"><b>c</b> false and true</button>
+      <button type="button" class="choice" data-correct><b>d</b> true and false</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The cast removes the time, so the days match. Without it, the date is compared as midnight at the start of January 31, which is not 14:29.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/grain.html"><span>&larr; Previous</span> Grain: what is one row?</a><a rel="next" href="months_calendar.html"><span>Next &rarr;</span> Months and missing days</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

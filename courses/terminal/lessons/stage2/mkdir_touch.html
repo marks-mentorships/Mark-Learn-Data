@@ -100,6 +100,19 @@ main.py
 <li><strong>Capital letters.</strong> <code>Docs</code> and <code>docs</code> are different folders.</li>
 </ul>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You want to create <code>app/src/utils</code> but neither <code>app</code> nor <code>src</code> exist. Which command works?</legend>
+      <button type="button" class="choice"><b>a</b> <code>mkdir app/src/utils</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>mkdir -p app/src/utils</code></button>
+      <button type="button" class="choice"><b>c</b> <code>touch -p app/src/utils</code></button>
+      <button type="button" class="choice"><b>d</b> <code>cp -r app/src/utils ./app</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>mkdir</code> alone fails if a parent folder is missing. <code>-p</code> creates every missing folder along the path. <code>touch</code> makes files, not folders.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/find_the_secret.html"><span>&larr; Previous</span> Capstone: find the secret</a><a rel="next" href="cp_mv_rm.html"><span>Next &rarr;</span> Copy, move and delete: cp, mv and rm</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

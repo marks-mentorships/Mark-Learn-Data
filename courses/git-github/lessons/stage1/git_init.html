@@ -113,6 +113,27 @@ nothing added to commit but untracked files present (use "git add" to track)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>git init</code> create?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A hidden <code>.git</code> folder right here</button>
+      <button type="button" class="choice"><b>b</b> A backup copy of the project on GitHub</button>
+      <button type="button" class="choice"><b>c</b> A new branch named <code>init</code> in the repo</button>
+      <button type="button" class="choice"><b>d</b> A starter file called <code>.gitignore</code> here</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git init</code> makes the <code>.git</code> folder, which holds the history and settings. It touches nothing on GitHub and does not change your files.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You run <code>git status</code> in a new folder inside a cloned repo and it prints <code>On branch main</code>, although you never ran <code>git init</code>. Why?</legend>
+      <button type="button" class="choice"><b>a</b> Git made a new repo for you the first time you ran any command</button>
+      <button type="button" class="choice" data-correct><b>b</b> Git searches parent folders and found the outer repo's <code>.git</code></button>
+      <button type="button" class="choice"><b>c</b> Every folder on your computer counts as a repo by default</button>
+      <button type="button" class="choice"><b>d</b> <code>git status</code> runs <code>git init</code> quietly when it finds no repo</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git looks for <code>.git</code> in the current folder, then each parent folder. <code>git rev-parse --show-toplevel</code> shows which repo it found.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/ready_check.html"><span>&larr; Previous</span> Ready check</a><a rel="next" href="three_areas.html"><span>Next &rarr;</span> Working tree, staging area, repository</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

@@ -146,6 +146,51 @@ ORDER BY home_city DESC;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>SELECT NULL = NULL;</code> return?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>NULL</code></button>
+      <button type="button" class="choice"><b>b</b> <code>true</code></button>
+      <button type="button" class="choice"><b>c</b> <code>false</code></button>
+      <button type="button" class="choice"><b>d</b> A syntax error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> NULL means unknown. Two unknown values may or may not be equal, so the answer is unknown too, shown as <code>NULL</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A user has no <code>home_city</code>. Why does <code>WHERE home_city &lt;&gt; 'Hanoi'</code> drop that user?</legend>
+      <button type="button" class="choice"><b>a</b> The comparison is false, because NULL counts as equal to any text</button>
+      <button type="button" class="choice" data-correct><b>b</b> The comparison is unknown, and <code>WHERE</code> keeps only true rows</button>
+      <button type="button" class="choice"><b>c</b> <code>&lt;&gt;</code> raises an error on that row, and DuckDB skips the row silently</button>
+      <button type="button" class="choice"><b>d</b> <code>WHERE</code> removes each row that holds a NULL in any of its columns</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A comparison with NULL is unknown. <code>WHERE</code> keeps a row only when the condition is true. Add <code>OR home_city IS NULL</code> to keep those users.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Some users have no email. What does <code>SELECT name FROM users WHERE email = NULL;</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> Each user whose email is missing</button>
+      <button type="button" class="choice"><b>b</b> Each of the 40 users in the table</button>
+      <button type="button" class="choice" data-correct><b>c</b> No rows, and no error message</button>
+      <button type="button" class="choice"><b>d</b> An error that tells you to use <code>IS NULL</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>email = NULL</code> is unknown for every row, so no row is kept. The query runs without an error. Use <code>email IS NULL</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>SELECT COALESCE(NULL, 'phone', 'none');</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> <code>NULL</code></button>
+      <button type="button" class="choice"><b>b</b> <code>'none'</code></button>
+      <button type="button" class="choice"><b>c</b> <code>'phonenone'</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>'phone'</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>COALESCE</code> returns the first value that is not NULL, reading from left to right. Here that is <code>'phone'</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does <code>SELECT 'Lives in ' || NULL;</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> <code>'Lives in '</code></button>
+      <button type="button" class="choice"><b>b</b> <code>'Lives in NULL'</code></button>
+      <button type="button" class="choice"><b>c</b> An empty string, <code>''</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>NULL</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Joining a text to NULL with <code>||</code> gives NULL. Use <code>COALESCE</code> to put a fallback text in place of the missing value.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/where_filters.html"><span>&larr; Previous</span> WHERE: keep the rows you need</a><a rel="next" href="case_when.html"><span>Next &rarr;</span> CASE: turn values into labels</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

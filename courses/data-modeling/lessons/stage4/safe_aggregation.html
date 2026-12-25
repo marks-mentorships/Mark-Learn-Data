@@ -151,6 +151,35 @@ FROM fct_bookings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Stay A is 1 night for 300. Stay B is 3 nights for 300 in total. What is the price per night across both stays?</legend>
+      <button type="button" class="choice"><b>a</b> <code>200</code>, the average of the two nightly rates</button>
+      <button type="button" class="choice"><b>b</b> <code>300</code>, the total divided by the number of stays</button>
+      <button type="button" class="choice"><b>c</b> <code>100</code>, the lowest of the two nightly rates</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>150</code>, the total money divided by total nights</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The money is 600 and the nights are 4, so the rate is 150. Averaging the rates 300 and 100 gives 200, which weighs the 1-night stay too much.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why can you not add up monthly distinct guest counts to get the quarter?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A guest who books in two months is counted twice</button>
+      <button type="button" class="choice"><b>b</b> <code>count(DISTINCT ...)</code> cannot be grouped by a month</button>
+      <button type="button" class="choice"><b>c</b> A quarter has more days than its three months</button>
+      <button type="button" class="choice"><b>d</b> Guests with no booking are missing from each month</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each month counts its own different guests. The same guest can be in several months. Count again from the fact table for the quarter.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In DuckDB, what do <code>10 / 0</code> and <code>10 / nullif(0, 0)</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> An error, and then <code>NULL</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>inf</code>, and then <code>NULL</code></button>
+      <button type="button" class="choice"><b>c</b> <code>NULL</code>, and then <code>inf</code></button>
+      <button type="button" class="choice"><b>d</b> <code>0</code>, and then an error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Dividing by zero gives <code>inf</code> in DuckDB, with no error. <code>nullif(0, 0)</code> returns <code>NULL</code>, and dividing by <code>NULL</code> gives <code>NULL</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="fan_out.html"><span>&larr; Previous</span> Fan-out: when a join repeats your numbers</a><a rel="next" href="../stage5/scd_types.html"><span>Next &rarr;</span> When a dimension changes</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

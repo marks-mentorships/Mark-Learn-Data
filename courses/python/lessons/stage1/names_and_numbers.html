@@ -136,6 +136,27 @@ print(0.1 + 0.2)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What do <code>print(6 / 2)</code> and <code>print(6 // 2)</code> show, in that order?</legend>
+      <button type="button" class="choice"><b>a</b> <code>3</code> and then <code>3</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>3.0</code> and then <code>3</code></button>
+      <button type="button" class="choice"><b>c</b> <code>3</code> and then <code>3.0</code></button>
+      <button type="button" class="choice"><b>d</b> <code>3.0</code> and then <code>3.0</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>/</code> always gives a float, so <code>6 / 2</code> is <code>3.0</code>. <code>//</code> between two whole numbers gives a whole number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is <code>17 % 7</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>2</code></button>
+      <button type="button" class="choice"><b>b</b> <code>10</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>3</code></button>
+      <button type="button" class="choice"><b>d</b> <code>2.43</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>%</code> gives the remainder. 7 fits into 17 two times, and 3 is left over. <code>17 // 7</code> is the <code>2</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/python_and_uv.html"><span>&larr; Previous</span> Python, uv and the virtual environment</a><a rel="next" href="strings.html"><span>Next &rarr;</span> Text and f-strings</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

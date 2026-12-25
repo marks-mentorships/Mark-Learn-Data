@@ -150,6 +150,43 @@ LIMIT 3;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the grain of a table?</legend>
+      <button type="button" class="choice"><b>a</b> The number of rows the table holds today</button>
+      <button type="button" class="choice" data-correct><b>b</b> What one row of the table stands for</button>
+      <button type="button" class="choice"><b>c</b> The column that the table is sorted by</button>
+      <button type="button" class="choice"><b>d</b> The list of all the columns and their types</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Grain is the meaning of one row. Say it as &quot;one row per ...&quot;. The row count can change while the grain stays the same.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>listing_hosts</code> has the columns <code>listing_id, host_id, share_pct</code>. Four of its rows are <code>(2, 2, 100)</code>, <code>(3, 3, 100)</code>, <code>(4, 2, 60)</code> and <code>(4, 5, 40)</code>. What is its grain?</legend>
+      <button type="button" class="choice"><b>a</b> One row per listing</button>
+      <button type="button" class="choice"><b>b</b> One row per host</button>
+      <button type="button" class="choice"><b>c</b> One row per host share percentage</button>
+      <button type="button" class="choice" data-correct><b>d</b> One row per listing and host</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Listing 4 has two rows, one for each host, and host 2 has two listings. So neither column is enough alone. The pair says what a row is.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You claim that <code>app.reviews</code> has one row per <code>booking_id</code>. Which query returns the rows that break the claim?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) &gt; 1</code></button>
+      <button type="button" class="choice"><b>b</b> <code>SELECT DISTINCT booking_id FROM app.reviews WHERE booking_id IS NOT NULL</code></button>
+      <button type="button" class="choice"><b>c</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) = 1 ORDER BY booking_id</code></button>
+      <button type="button" class="choice"><b>d</b> <code>SELECT count(DISTINCT booking_id) AS different_bookings FROM app.reviews</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Group by the claimed key and keep the groups with more than one row. No rows back means the claim holds in this data.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A column has no repeated values in the table today. Why may it still not be the key?</legend>
+      <button type="button" class="choice"><b>a</b> A key must always be the one column that is named <code>id</code></button>
+      <button type="button" class="choice"><b>b</b> A key must always be made of two or more columns</button>
+      <button type="button" class="choice" data-correct><b>c</b> Its meaning may allow the same value on a later row</button>
+      <button type="button" class="choice"><b>d</b> Text columns can never be used to identify a row</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Unique today is evidence, not proof. Two people can have the same full name, even if no two have it yet.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/meet_the_data.html"><span>&larr; Previous</span> The app tables and how checks work</a><a rel="next" href="choosing_grain.html"><span>Next &rarr;</span> Choosing and changing a grain</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

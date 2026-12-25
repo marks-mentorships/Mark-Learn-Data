@@ -114,6 +114,27 @@ fixup 1cf16ea really done
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In the todo list of <code>git rebase -i</code>, which word melts a commit into the one above it and drops its message?</legend>
+      <button type="button" class="choice"><b>a</b> <code>pick</code></button>
+      <button type="button" class="choice"><b>b</b> <code>reword</code></button>
+      <button type="button" class="choice"><b>c</b> <code>drop</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>fixup</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>fixup</code> keeps the changes and throws away the message. <code>squash</code> also melts the commit but lets you edit the combined message. <code>drop</code> deletes the commit's changes entirely.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In <code>git rebase -i HEAD~4</code>, where is the oldest of the four commits in the todo list?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> On the first line</button>
+      <button type="button" class="choice"><b>b</b> On the last line</button>
+      <button type="button" class="choice"><b>c</b> Wherever Git picks, the order is random</button>
+      <button type="button" class="choice"><b>d</b> It is not shown, only the newest three are</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The list runs oldest to newest, from top to bottom, the opposite of <code>git log</code>. That is why <code>squash</code> and <code>fixup</code> melt a line into the line above it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="rebase_branch.html"><span>&larr; Previous</span> git rebase: a straight history</a><a rel="next" href="cherry_pick.html"><span>Next &rarr;</span> git cherry-pick: copy one commit</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

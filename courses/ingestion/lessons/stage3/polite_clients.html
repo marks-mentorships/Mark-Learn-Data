@@ -196,6 +196,27 @@ page 10 200
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A request to book a room is a POST. The connection drops before the answer arrives. Why does your retry rule allow only GET?</legend>
+      <button type="button" class="choice"><b>a</b> A POST is always much slower to send than a GET is</button>
+      <button type="button" class="choice"><b>b</b> A POST cannot carry a <code>Retry-After</code> header</button>
+      <button type="button" class="choice" data-correct><b>c</b> The booking may exist, and a repeat makes two</button>
+      <button type="button" class="choice"><b>d</b> The <code>Session</code> object cannot send a POST</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> You do not know whether the server received the request. Repeating a GET only reads again. Repeating a POST can create a second booking.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>get_json</code> has <code>max_attempts=4</code> and every request gets 503. What should happen after the fourth answer?</legend>
+      <button type="button" class="choice"><b>a</b> Return an empty dict so the run goes on</button>
+      <button type="button" class="choice"><b>b</b> Wait 8 seconds, then start a new round of 4</button>
+      <button type="button" class="choice"><b>c</b> Return the 503 body as if it were the data</button>
+      <button type="button" class="choice" data-correct><b>d</b> Raise the error at once, without waiting</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Give up loudly. An error stops the run and someone looks at it. Empty data would look like a day with no bookings. A wait after the last try helps nobody.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="when_requests_fail.html"><span>&larr; Previous</span> When a request fails</a><a rel="next" href="../stage4/full_or_incremental.html"><span>Next &rarr;</span> All of it, or only the changes</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

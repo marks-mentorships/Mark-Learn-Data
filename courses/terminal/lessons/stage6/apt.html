@@ -98,6 +98,19 @@ sudo apt install tree jq
 <p><img alt="Three apt errors paired with their fixes: Unable to locate package means run sudo apt update, Permission denied means add sudo, and Could not get lock means wait a minute and retry." src="../../images/stage6/apt/05_common_errors.png" loading="lazy"></p>
 <p>Next, press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. On Ubuntu, <code>sudo apt install tree</code> says <code>Unable to locate package tree</code>. What do you try first?</legend>
+      <button type="button" class="choice"><b>a</b> <code>sudo apt remove tree</code>, then install again</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>sudo apt update</code>, then install again</button>
+      <button type="button" class="choice"><b>c</b> <code>brew install tree</code></button>
+      <button type="button" class="choice"><b>d</b> <code>sudo apt upgrade tree</code>, then install again</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>apt update</code> refreshes the list of packages apt knows about. Until then, a fresh Ubuntu may not know where to find <code>tree</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="homebrew.html"><span>&larr; Previous</span> Homebrew: an app store for the terminal (Mac)</a><a rel="next" href="oh_my_zsh.html"><span>Next &rarr;</span> Oh My Zsh: themes and plugins (Mac, optional)</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

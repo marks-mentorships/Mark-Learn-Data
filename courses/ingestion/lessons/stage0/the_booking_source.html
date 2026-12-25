@@ -201,6 +201,35 @@ source .venv/bin/activate
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An answer from <code>/bookings</code> has 50 rows in <code>data</code>, <code>&quot;total&quot;: 540</code> and <code>&quot;total_pages&quot;: 11</code>. What does this tell you?</legend>
+      <button type="button" class="choice"><b>a</b> You have all the bookings, spread over 11 lists inside <code>data</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> You have one page, and there are 11 pages in all</button>
+      <button type="button" class="choice"><b>c</b> The API failed 11 times before it sent this answer</button>
+      <button type="button" class="choice"><b>d</b> Each of the pages holds 540 bookings, newest first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>data</code> holds only the current page. <code>total</code> counts all bookings, and <code>total_pages</code> says how many pages you need: ten full pages of 50 and one page of 40.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A request to <code>/v2/bookings</code> answers with status 401. What should you check first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The API key in the <code>Authorization</code> header</button>
+      <button type="button" class="choice"><b>b</b> Whether the server is too busy to answer right now</button>
+      <button type="button" class="choice"><b>c</b> Whether the path of the request is spelled correctly</button>
+      <button type="button" class="choice"><b>d</b> Whether you sent too many requests in a short time</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 401 means there is no valid key. A wrong path gives 404. Too many requests gives 429, and a server that fails gives a 5xx code.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>/health</code> answers <code>{&quot;status&quot;: &quot;ok&quot;, &quot;day&quot;: 2, &quot;bookings&quot;: 540}</code>. You want the day 1 data. What do you do?</legend>
+      <button type="button" class="choice"><b>a</b> Send the request again with a different API key in the header</button>
+      <button type="button" class="choice"><b>b</b> Delete the folder <code>work/</code> and then send the same request again</button>
+      <button type="button" class="choice"><b>c</b> Ask for page 1 of <code>/bookings</code> instead of the health path</button>
+      <button type="button" class="choice" data-correct><b>d</b> Restart the API without <code>--day</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The day is chosen when the API starts, and day 1 is the default. Stop it with Ctrl + C and run <code>python -m source.api</code>. The folder <code>work/</code> holds your warehouse, not the source.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_ingestion.html"><span>&larr; Previous</span> What data ingestion is</a><a rel="next" href="../stage1/files_as_text.html"><span>Next &rarr;</span> CSV files are only text</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

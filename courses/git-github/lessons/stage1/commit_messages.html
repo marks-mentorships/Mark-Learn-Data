@@ -91,6 +91,25 @@ could be off by one cent. Round once, on the invoice total.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which commit subject follows the usual style?</legend>
+      <button type="button" class="choice"><b>a</b> fixed stuff</button>
+      <button type="button" class="choice" data-correct><b>b</b> Fix tax rounding on invoices</button>
+      <button type="button" class="choice"><b>c</b> Fixed the tax bug!!!</button>
+      <button type="button" class="choice"><b>d</b> changes to the invoice code that round tax per item</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Use the imperative mood, a capital letter, no full stop, and say what changed. Keep it near 50 characters.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A commit message needs a blank line between the subject and the body.</legend>
+      <button type="button" class="choice" data-correct><b>a</b> True</button>
+      <button type="button" class="choice"><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git and GitHub use the blank line to tell the subject from the body. Without it, the whole text counts as the subject.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="add_commit.html"><span>&larr; Previous</span> git add and git commit</a><a rel="next" href="ignore_files.html"><span>Next &rarr;</span> .gitignore</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

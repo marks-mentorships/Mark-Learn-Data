@@ -117,6 +117,27 @@ Aborting
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command creates the branch <code>add-footer</code> and moves you onto it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git branch add-footer main</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git switch add-footer</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git branch --new add-footer</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git switch -c add-footer</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-c</code> means create. <code>git branch add-footer</code> makes the label but leaves you where you are. <code>git switch add-footer</code> fails if the branch does not exist yet.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You switch from <code>add-footer</code> back to <code>main</code>, and <code>footer.html</code> vanishes from your folder. What happened?</legend>
+      <button type="button" class="choice"><b>a</b> Git deleted the file for good, because main never had it</button>
+      <button type="button" class="choice"><b>b</b> The file moved to the trash</button>
+      <button type="button" class="choice"><b>c</b> Git hid it because it is a secret file</button>
+      <button type="button" class="choice" data-correct><b>d</b> Nothing lost: it returns when you switch back</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git swaps the files in your folder to match the branch you switch to. <code>footer.html</code> is committed on <code>add-footer</code>, so it comes back with <code>git switch add-footer</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_a_branch.html"><span>&larr; Previous</span> What a branch is</a><a rel="next" href="merge_fast_forward.html"><span>Next &rarr;</span> Fast-forward merge</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

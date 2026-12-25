@@ -220,6 +220,51 @@ ORDER BY month, status;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Visits times conversion times average booking value gives a number that is not the revenue. What is the likely cause?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Two branches use different filters for their bookings</button>
+      <button type="button" class="choice"><b>b</b> The three branches have three different units of measure</button>
+      <button type="button" class="choice"><b>c</b> A metric tree is only ever a rough estimate of the total</button>
+      <button type="button" class="choice"><b>d</b> Visits went up while conversion went down in that month</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>visits × (bookings / visits) × (revenue / bookings)</code> cancels to <code>revenue</code>. Apart from rounding, it can only fail when the parts are not built from the same rows. A tree that multiplies back can still be wrong, so also check the top number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Conversion goes from 5% to 4%. What is the relative change?</legend>
+      <button type="button" class="choice"><b>a</b> A fall of 1 percent</button>
+      <button type="button" class="choice" data-correct><b>b</b> A fall of 20 percent</button>
+      <button type="button" class="choice"><b>c</b> A fall of 25 percent</button>
+      <button type="button" class="choice"><b>d</b> A fall of 80 percent</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> (4 - 5) / 5 is a fall of 20 percent. In absolute terms it is 1 percentage point.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Visits changed by +2%, conversion by -15% and average booking value by -3%. Which branch do you split next?</legend>
+      <button type="button" class="choice"><b>a</b> Visits, the largest count</button>
+      <button type="button" class="choice"><b>b</b> Booking value, it is money</button>
+      <button type="button" class="choice" data-correct><b>c</b> Conversion, it moved most</button>
+      <button type="button" class="choice"><b>d</b> Revenue, at the top again</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Follow the branch with the largest relative change. Then split it by a dimension.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. The tree shows that social conversion fell. What does this tell you?</legend>
+      <button type="button" class="choice"><b>a</b> The reason social visitors stopped booking</button>
+      <button type="button" class="choice"><b>b</b> That the social campaign should be stopped</button>
+      <button type="button" class="choice"><b>c</b> That other channels caused the social fall</button>
+      <button type="button" class="choice" data-correct><b>d</b> Where to look, but not why it happened</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A tree shows where a number moved. To learn why, you need more data or you need to ask people.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Why split conversion by channel after the tree points to conversion?</legend>
+      <button type="button" class="choice"><b>a</b> To make the three branches add up to the revenue</button>
+      <button type="button" class="choice"><b>b</b> To replace the total with an average of channels</button>
+      <button type="button" class="choice"><b>c</b> To turn conversion into an additive metric again</button>
+      <button type="button" class="choice" data-correct><b>d</b> To see if one channel or all of them moved</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The split can show one channel behind the change, or a change spread across all of them. Both answers are useful.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/compare_periods.html"><span>&larr; Previous</span> Compare periods fairly</a><a rel="next" href="guardrails.html"><span>Next &rarr;</span> Input metrics, output metrics and guardrails</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

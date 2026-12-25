@@ -142,6 +142,35 @@ WHERE id = 1;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is an app database built to do well?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Add and change one record at a time, many times a day</button>
+      <button type="button" class="choice"><b>b</b> Read every row of history to answer one broad question about the business</button>
+      <button type="button" class="choice"><b>c</b> Keep a copy of each name next to each row that uses it</button>
+      <button type="button" class="choice"><b>d</b> Draw dashboards for the people who run the company</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An app makes many small writes, such as one insert for one booking. It stores each fact once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is a dimensional model built to do well?</legend>
+      <button type="button" class="choice"><b>a</b> Save a new booking faster than the app database does it today</button>
+      <button type="button" class="choice" data-correct><b>b</b> Read many rows to answer a business question, with short SQL</button>
+      <button type="button" class="choice"><b>c</b> Replace the app database, so the company only runs one of them</button>
+      <button type="button" class="choice"><b>d</b> Store the data in the smallest space</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It is a copy of the data, arranged so that questions are short to write and hard to get wrong. The app keeps its own tables.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which of these belongs in a fact table?</legend>
+      <button type="button" class="choice"><b>a</b> The name of each city where the company has homes</button>
+      <button type="button" class="choice"><b>b</b> The home country of each user account</button>
+      <button type="button" class="choice" data-correct><b>c</b> Each booking, with its nights and amount</button>
+      <button type="button" class="choice"><b>d</b> Each calendar day and its weekday name</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A fact says what happened, with numbers. Cities, countries and days describe where, who and when. Those are dimensions.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="meet_the_data.html"><span>Next &rarr;</span> The app tables and how checks work</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

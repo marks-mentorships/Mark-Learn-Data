@@ -119,6 +119,27 @@ git merge add-search
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. How many parents does a merge commit have?</legend>
+      <button type="button" class="choice"><b>a</b> None</button>
+      <button type="button" class="choice"><b>b</b> One</button>
+      <button type="button" class="choice" data-correct><b>c</b> Two</button>
+      <button type="button" class="choice"><b>d</b> As many as there are files</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A merge commit points at the tip of each branch it joins. In <code>git log --graph</code> that is the fork you see below it. <code>git log -1 --format=%p</code> prints both parent hashes.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git merge add-search</code> opens your editor with the text <code>Merge branch 'add-search'</code>. What should you do to finish?</legend>
+      <button type="button" class="choice"><b>a</b> Delete all the text, then exit</button>
+      <button type="button" class="choice"><b>b</b> Type a long essay about every file that changed</button>
+      <button type="button" class="choice"><b>c</b> Run <code>git reset</code> in another tab</button>
+      <button type="button" class="choice" data-correct><b>d</b> Save the message and exit</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The first line is the commit message, and it is fine as it is. An empty message aborts the commit. To skip the editor next time, use <code>git merge add-search --no-edit</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_fast_forward.html"><span>&larr; Previous</span> Fast-forward merge</a><a rel="next" href="tidy_branches.html"><span>Next &rarr;</span> Cleaning up branches</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

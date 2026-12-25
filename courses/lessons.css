@@ -18,6 +18,18 @@ li { margin:4px 0; }
 .run h2 { margin:12px 0 4px; font-size:1.5rem; }
 .run pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
 .run pre code { overflow-wrap:anywhere; }
+/* "check yourself" under a lesson (quiz.js): the look of the quiz on markmentorship.com */
+.q { border:0; padding:0; margin:24px 0 0; min-width:0; max-width:62ch; }
+.q legend { padding:0; margin-bottom:8px; font-weight:600; }
+.q pre { margin:0 0 10px; }
+.choice { display:block; width:100%; min-height:44px; margin:0 0 8px; padding:8px 12px; text-align:left; font:inherit; color:var(--ink); background:var(--bg); border:2px solid var(--ink); border-radius:var(--soft); cursor:pointer; overflow-wrap:anywhere; }
+.choice b { margin-right:6px; }
+.choice:hover:enabled { border-color:var(--violet); }
+.choice:disabled { cursor:default; }
+.choice.right { border-color:var(--violet); background:#f5f3ff; box-shadow:inset 4px 0 0 var(--violet); }
+.choice.wrong { color:var(--grey); border-style:dashed; border-color:var(--grey); text-decoration:line-through; }
+.why { margin:4px 0 0; }
+.why:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 .pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin:48px 0 0; border-top:2px dashed var(--ink); padding-top:16px; }
 .pager a { max-width:100%; }
 .pager a[rel=next] { margin-left:auto; text-align:right; }

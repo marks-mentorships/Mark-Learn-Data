@@ -126,6 +126,27 @@ $ find . -name "*.tmp" -delete   # then delete
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command lists every file that ends in <code>.csv</code> in the current folder and all folders inside it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>grep -r &quot;.csv&quot; .</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>find . -name &quot;*.csv&quot;</code></button>
+      <button type="button" class="choice"><b>c</b> <code>ls -a *.csv</code></button>
+      <button type="button" class="choice"><b>d</b> <code>find *.csv -type d -print</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>find WHERE -name &quot;PATTERN&quot;</code> searches by file name, and it goes into sub-folders. Keep the quotes so the shell passes the <code>*</code> to <code>find</code>. <code>grep -r</code> would search inside the files, and <code>ls *.csv</code> only looks in the current folder.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What happens to the files when you run <code>find . -name &quot;*.tmp&quot; -delete</code>?</legend>
+      <button type="button" class="choice"><b>a</b> They move to the Trash, and you can restore them from there</button>
+      <button type="button" class="choice"><b>b</b> They get a <code>.bak</code> ending, and the originals are then hidden</button>
+      <button type="button" class="choice" data-correct><b>c</b> They are deleted for good, with no undo</button>
+      <button type="button" class="choice"><b>d</b> They are only listed, until you confirm each one with <code>y</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-delete</code> removes files permanently. There is no trash and no undo. Run the command without <code>-delete</code> first to see what would be removed.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="grep.html"><span>&larr; Previous</span> Search inside files: grep</a><a rel="next" href="pipes.html"><span>Next &rarr;</span> Pipes: chain commands with |</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

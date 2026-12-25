@@ -200,6 +200,19 @@ with duckdb.connect() as con:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A nightly script ends with exit code 0. What does the scheduler take that to mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The run worked</button>
+      <button type="button" class="choice"><b>b</b> The run failed and must start again</button>
+      <button type="button" class="choice"><b>c</b> The script loaded zero rows</button>
+      <button type="button" class="choice"><b>d</b> The script is still running</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 0 means success and any other number means failure. It says nothing about the number of rows, so a script must return 1 itself when something is wrong.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="uv_projects.html"><span>&larr; Previous</span> A project of your own with uv</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

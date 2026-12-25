@@ -200,6 +200,35 @@ Installed 6 packages in 17ms
 <p>To go on with the course, run <code>cd ~/learn_python &amp;&amp; source .venv/bin/activate</code>.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Where does <code>uv add --dev pytest</code> write pytest in <code>pyproject.toml</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Under <code>dependencies</code>, with the other packages</button>
+      <button type="button" class="choice" data-correct><b>b</b> In the <code>dev</code> group under <code>[dependency-groups]</code></button>
+      <button type="button" class="choice"><b>c</b> Under <code>requires-python</code>, as a version rule</button>
+      <button type="button" class="choice"><b>d</b> Nowhere, it only installs it into <code>.venv/</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>dependencies</code> holds what the script needs to run. The <code>dev</code> group holds tools for the people who work on the code.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is <code>uv.lock</code> for?</legend>
+      <button type="button" class="choice"><b>a</b> It stops two people from editing the project</button>
+      <button type="button" class="choice"><b>b</b> It holds the packages, ready to be copied</button>
+      <button type="button" class="choice" data-correct><b>c</b> It records the exact package versions</button>
+      <button type="button" class="choice"><b>d</b> It stores your password for the package site</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Anyone who runs <code>uv sync</code> with the same lock file gets the same versions. The packages themselves are in <code>.venv/</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You deleted <code>.venv/</code>. What happens when you run <code>uv run main.py</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It fails until you activate a new environment</button>
+      <button type="button" class="choice"><b>b</b> It runs with the system Python and no packages</button>
+      <button type="button" class="choice"><b>c</b> It asks you to run <code>uv add</code> for each package</button>
+      <button type="button" class="choice" data-correct><b>d</b> It makes <code>.venv/</code> again, then runs the script</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Before it starts your script, <code>uv run</code> makes sure the environment has what the lock file lists.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="testing.html"><span>&larr; Previous</span> Tests with pytest</a><a rel="next" href="command_line_scripts.html"><span>Next &rarr;</span> Scripts for the command line</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

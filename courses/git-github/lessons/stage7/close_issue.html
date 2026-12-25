@@ -93,6 +93,27 @@ Resolves #2
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which PR body closes issue 7 when the PR merges into <code>main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>Related to #7</code></button>
+      <button type="button" class="choice"><b>b</b> <code>See issue 7</code></button>
+      <button type="button" class="choice"><b>c</b> <code>Fixes 7</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>Fixes #7</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A closing keyword (<code>Closes</code>, <code>Fixes</code>, <code>Resolves</code>) followed by <code>#</code> and the number links and closes the issue. <code>Related to</code> links nothing, and <code>7</code> without <code>#</code> is not read as an issue.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A PR says <code>Closes #7</code> but merges into a branch called <code>draft</code>, not <code>main</code>. What happens to issue 7?</legend>
+      <button type="button" class="choice"><b>a</b> It closes, because the keyword is in the PR body</button>
+      <button type="button" class="choice" data-correct><b>b</b> It stays open, as keywords need the default branch</button>
+      <button type="button" class="choice"><b>c</b> It closes after the first comment on the issue</button>
+      <button type="button" class="choice"><b>d</b> GitHub rejects the merge until the issue is closed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Closing keywords act only when the PR is merged into the repo's default branch. A merge into any other branch leaves the issue open.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_pr.html"><span>&larr; Previous</span> Merge a pull request</a><a rel="next" href="merge_buttons.html"><span>Next &rarr;</span> Merge, squash or rebase?</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

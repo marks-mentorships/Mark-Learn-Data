@@ -122,6 +122,35 @@ nothing to commit, working tree clean
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A merge is half done and you want to go back to how things were before. Which command?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>git merge --abort</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git reset --soft</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git branch -d</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git restore --staged .</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git merge --abort</code> cancels the merge in progress and restores every file. It only works before the merge is committed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are on <code>main</code> and run <code>git merge redesign</code>. Which branch does <code>--theirs</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> <code>main</code></button>
+      <button type="button" class="choice"><b>b</b> The remote <code>origin/main</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>redesign</code></button>
+      <button type="button" class="choice"><b>d</b> Whichever branch has more commits</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ours is the branch you stand on (<code>main</code>, also <code>HEAD</code>). Theirs is the branch you merge in (<code>redesign</code>).</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>git checkout --ours config.json</code> do during a conflicted merge?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Keeps your branch's whole version of it</button>
+      <button type="button" class="choice"><b>b</b> Replaces the file with the other branch's version</button>
+      <button type="button" class="choice"><b>c</b> Keeps both versions in the file</button>
+      <button type="button" class="choice"><b>d</b> Aborts the merge</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It overwrites the file with the version from your side. It takes the whole file, not one block. You still need <code>git add config.json</code> afterwards.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="resolve_conflict.html"><span>&larr; Previous</span> Resolve a conflict step by step</a><a rel="next" href="../stage6/remotes_explained.html"><span>Next &rarr;</span> Remotes, origin and fetch</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

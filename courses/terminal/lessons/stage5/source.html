@@ -114,6 +114,19 @@ $ which learn-hello
 </ul>
 <p>This lesson has no exercise. Press <code>n</code> to continue to the next stage.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You add <code>alias tl='ls -la'</code> to your rc file. In the window that is already open, <code>tl</code> says <code>command not found</code>. What now?</legend>
+      <button type="button" class="choice"><b>a</b> Run <code>chmod +x ~/.zshrc</code> (Mac) or <code>chmod +x ~/.bashrc</code> (WSL), so the shell can run it</button>
+      <button type="button" class="choice" data-correct><b>b</b> Run <code>source ~/.zshrc</code> (Mac) or <code>source ~/.bashrc</code> (WSL), or open a new window</button>
+      <button type="button" class="choice"><b>c</b> Add the line a second time</button>
+      <button type="button" class="choice"><b>d</b> Run <code>cat ~/.zshrc</code> (Mac) or <code>cat ~/.bashrc</code> (WSL), so the open window reads the file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A shell reads its rc file once, when the window opens. <code>source FILE</code> makes the current window read it again right now.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="path_add.html"><span>&larr; Previous</span> Add a folder to your PATH for good</a><a rel="next" href="../stage6/homebrew.html"><span>Next &rarr;</span> Homebrew: an app store for the terminal (Mac)</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

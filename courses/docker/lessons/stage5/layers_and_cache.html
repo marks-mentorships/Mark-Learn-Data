@@ -119,6 +119,51 @@ exports
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A Dockerfile has <code>FROM</code>, then step A, step B and step C. You change only a file that step B copies. What is built again?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Step B and step C</button>
+      <button type="button" class="choice"><b>b</b> Only step B, because C did not change</button>
+      <button type="button" class="choice"><b>c</b> Step A, step B and step C</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because the text is the same</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Docker reuses layers only up to the first change. Step B has new input, so it and every step below it are built again.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You edit your Python code every day. Where should <code>RUN pip install</code> go so that builds stay fast?</legend>
+      <button type="button" class="choice"><b>a</b> After the line that copies all your code</button>
+      <button type="button" class="choice" data-correct><b>b</b> After the package list, before your code</button>
+      <button type="button" class="choice"><b>c</b> In the <code>CMD</code> line, so it runs at start</button>
+      <button type="button" class="choice"><b>d</b> Before the line that copies the package list</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Option b works because a code edit is below the pip step, so that layer stays cached. pip cannot read the list before it is copied.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A build prints <code>CACHED [3/4] RUN pip install ...</code>. What does it mean?</legend>
+      <button type="button" class="choice"><b>a</b> pip ran and took packages from its own cache</button>
+      <button type="button" class="choice"><b>b</b> The step failed and Docker skipped over it</button>
+      <button type="button" class="choice" data-correct><b>c</b> Docker reused a layer from before</button>
+      <button type="button" class="choice"><b>d</b> The packages will install when you run it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>CACHED</code> means the instruction and its inputs did not change, so Docker did not run the step again.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Your Dockerfile has <code>COPY . .</code> and your folder has a <code>.env</code> file with a password. You list <code>.env</code> in <code>.dockerignore</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> <code>.env</code> is copied but nobody can open it</button>
+      <button type="button" class="choice"><b>b</b> <code>.env</code> is deleted from your folder</button>
+      <button type="button" class="choice"><b>c</b> The build stops with a warning</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>.env</code> is left out of the image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ignored files are not part of the build context, so <code>COPY</code> cannot see them. The file stays on your computer.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. One step copies <code>db.secret</code> into the image. A later step runs <code>rm db.secret</code>. Can someone with the image still get the file?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Yes, the earlier layer still holds it</button>
+      <button type="button" class="choice"><b>b</b> No, <code>rm</code> removes it from every layer</button>
+      <button type="button" class="choice"><b>c</b> No, Docker removes secrets by itself</button>
+      <button type="button" class="choice"><b>d</b> Only while the build cache still exists</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each layer is kept as it was made. The later step only hides the file. The earlier layer ships with the image.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/cmd_and_entrypoint.html"><span>&larr; Previous</span> CMD and ENTRYPOINT</a><a rel="next" href="smaller_images.html"><span>Next &rarr;</span> Small images and multi-stage builds</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

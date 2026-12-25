@@ -108,6 +108,27 @@ index 7d0b592..8e16627 100644
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command shows who last changed each line of <code>cart.py</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git log -1 -- cart.py</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git diff cart.py</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git blame cart.py</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git status cart.py</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git blame</code> tags every line with the commit and author that last changed it. <code>git log -1 -- cart.py</code> names only the last person to touch the file, who may not have written the line you care about.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git blame</code> shows the hash <code>32a402af</code> on a line. Which command opens that whole commit?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>git show 32a402af</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git open 32a402af</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git blame 32a402af</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git diff 32a402af</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git show &lt;hash&gt;</code> prints the author, date, message and the lines the commit changed. <code>git open</code> does not exist, and <code>git diff</code> with one hash compares it with your working tree.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="diff_changes.html"><span>&larr; Previous</span> git diff: see what changed</a><a rel="next" href="read_the_graph.html"><span>Next &rarr;</span> Reading the history graph</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>

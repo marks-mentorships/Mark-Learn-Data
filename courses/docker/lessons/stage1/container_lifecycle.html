@@ -144,6 +144,43 @@ created 127
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A container crashed a minute ago. <code>docker ps</code> does not list it. Why?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>docker ps</code> lists only running containers</button>
+      <button type="button" class="choice"><b>b</b> Docker removes each container that crashes</button>
+      <button type="button" class="choice"><b>c</b> The crash also removed the image it came from</button>
+      <button type="button" class="choice"><b>d</b> Its name went back to Docker for reuse</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The stopped container still exists with its name and logs. <code>docker ps -a</code> lists it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>docker inspect</code> shows exit code 127 for a container. What is the most likely cause?</legend>
+      <button type="button" class="choice"><b>a</b> Somebody ran <code>docker kill</code> on the container</button>
+      <button type="button" class="choice" data-correct><b>b</b> The command was not found inside the image</button>
+      <button type="button" class="choice"><b>c</b> The program finished all its work with success</button>
+      <button type="button" class="choice"><b>d</b> The computer ran out of space for more images</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 127 means that the command was not found. A killed process gives 137, and success gives 0.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You run <code>docker stop</code> on a container whose main process ignores SIGTERM. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> The command fails and the container keeps running</button>
+      <button type="button" class="choice"><b>b</b> Docker removes the container together with its files</button>
+      <button type="button" class="choice" data-correct><b>c</b> Docker kills it after 10 seconds, code 137</button>
+      <button type="button" class="choice"><b>d</b> Docker waits until the program ends by itself</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker stop</code> sends SIGTERM, waits 10 seconds, then sends SIGKILL. 137 is 128 + 9.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>dlearn-db</code> is stopped. You need that same container, with its files, to run again. What do you type?</legend>
+      <button type="button" class="choice"><b>a</b> <code>docker run dlearn-db</code></button>
+      <button type="button" class="choice"><b>b</b> <code>docker create dlearn-db</code></button>
+      <button type="button" class="choice"><b>c</b> <code>docker restore dlearn-db</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>docker start dlearn-db</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker start</code> runs an existing container again. <code>docker run</code> and <code>docker create</code> make a new container from an image.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="images_and_containers.html"><span>&larr; Previous</span> Images and containers</a><a rel="next" href="../stage2/logs_and_exec.html"><span>Next &rarr;</span> docker logs and docker exec</a></nav>
   <aside class="run">
     <h2>Do the exercises in your terminal</h2>
