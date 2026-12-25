@@ -11,6 +11,8 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 - the cheat sheets under `cheatsheets/`: the sheet images, their thumbnails, the scene scripts in
   `cheatsheets/*/src/`, the same entries as text on each sheet's page and `cheatsheets/BRIEF.md`
 - the PDFs in `pdfs/`, which bind those images
+- the drawings in the home page video and its poster (`assets/video/`). Its music is not ours: "Happy Beats /
+  Business Moves Vol. 9" by Sascha Ende (https://ende.app/en), CC BY 4.0, shortened and mixed
 - the prose in `README.md` and `GLOSSARY.md`, and the text of the home page,
   the comics library and the course catalogue (`tools/courses.config.json`)
 

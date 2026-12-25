@@ -16,7 +16,8 @@ linter: what is committed is what is served. Pushing to `main` deploys within ab
   run `node tools/build-cheatsheets-index.mjs`, which writes `cheatsheets/index.html`, one page per sheet
   (`cheatsheets/<slug>/index.html`: the sheet as text) and `cheatsheets/thumbs/`. Then run
   `node tools/build-search.mjs`: the search links to each entry by its place on the page.
-- `pdfs/`: every generated PDF, one per deck, comic or cheat sheet. Nothing else writes PDFs anywhere.
+- `pdfs/`: every generated PDF, one per deck, comic or cheat sheet, plus `comic-covers.pdf` (a poster and every comic cover, no tool here
+  builds it: replace it when a comic is added). Nothing else writes PDFs anywhere.
 - `tools/`: the Node scripts that turn scene scripts into PNGs and PNGs into a PDF.
 
 The analytics stack deck and comic retell The Analytics Setup Guidebook (Holistics) for people
