@@ -20,7 +20,7 @@ const entries = [];
 
 // comics: #pN follows the order of the <img> list in each comic page, as comics/reader.js does
 const series = [...read('comics/reader.js').matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)];
-assert.deepEqual(series.map(m => m[1]).sort(), dirs('comics'), 'SERIES in comics/reader.js must list every comic');
+assert.deepEqual(series.map(m => m[1]).sort(), dirs('comics'), 'SERIES and CONCEPTS in comics/reader.js must list every comic');
 for (const [, slug, title] of series) {
   const images = [...read('comics', slug, 'index.html').matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"/g)].map(m => m[1]);
   assert.ok(images.length, slug + ': no pages');

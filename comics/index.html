@@ -12,9 +12,9 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Comics | Learn Data</title>
-<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time.">
+<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time, and 8 short ones about one choice each.">
 <meta property="og:title" content="Comics | Learn Data">
-<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time.">
+<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time, and 8 short ones about one choice each.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/comics/">
 <meta property="og:image" content="https://marklearndata.com/comics/analytics-stack/social.png">
@@ -32,6 +32,13 @@
 .card p { margin:6px 0; }
 .links { font-family:var(--hand); font-size:1.15rem; }
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } .card h2 { font-size:1.6rem; } }
+#concepts { margin-top:64px; }
+#concepts .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+#concepts .card { gap:12px; padding:12px; margin:0; font-size:.95rem; }
+#concepts .thumb { flex-basis:96px; }
+#concepts h3 { font-size:1.4rem; margin:0 0 4px; }
+#concepts h3 a { text-decoration:none; }
+@media (max-width:700px) { #concepts .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -59,7 +66,7 @@
 <!-- /chrome:top -->
 <main>
   <h1><span class="hi">Comics</span></h1>
-  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time. The main character is a data analyst called an. New here? Start with the first one.</p>
+  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time, and <a href="#concepts">8 short ones</a> about one choice each. The main character is a data analyst called an. New here? Start with the first one.</p>
 
   <article class="card">
     <a class="thumb" href="analytics-stack/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/analytics-stack.webp" width="480" height="640" alt=""></a>
@@ -240,6 +247,92 @@
       <p class="links"><a href="capstone/">read<span class="sr"> The capstone</span></a> · <a href="../pdfs/capstone-comic.pdf" download>PDF<span class="sr"> of The capstone</span></a></p>
     </div>
   </article>
+
+  <section id="concepts">
+  <h2>Short comics</h2>
+  <p class="meta">12 pages each, one choice per comic: which one, and when.</p>
+  <div class="grid">
+  <article class="card">
+    <a class="thumb" href="app-db-vs-warehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/app-db-vs-warehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="app-db-vs-warehouse/">App database vs warehouse</a></h3>
+      <p class="meta">12 pages</p>
+      <p>The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why.</p>
+      <p class="links"><a href="app-db-vs-warehouse/">read<span class="sr"> App database vs warehouse</span></a> · <a href="../pdfs/app-db-vs-warehouse-comic.pdf" download>PDF<span class="sr"> of App database vs warehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="index-vs-partition/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/index-vs-partition.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="index-vs-partition/">Index, partition, cluster</a></h3>
+      <p class="meta">12 pages</p>
+      <p>All three let a query read less: an index finds a few rows, a partition skips pieces you cut yourself, and clustering keeps alike rows together.</p>
+      <p class="links"><a href="index-vs-partition/">read<span class="sr"> Index, partition, cluster</span></a> · <a href="../pdfs/index-vs-partition-comic.pdf" download>PDF<span class="sr"> of Index, partition, cluster</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="single-node-vs-distributed/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/single-node-vs-distributed.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="single-node-vs-distributed/">Single node vs distributed</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail.</p>
+      <p class="links"><a href="single-node-vs-distributed/">read<span class="sr"> Single node vs distributed</span></a> · <a href="../pdfs/single-node-vs-distributed-comic.pdf" download>PDF<span class="sr"> of Single node vs distributed</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="traditional-vs-cloud-warehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/traditional-vs-cloud-warehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="traditional-vs-cloud-warehouse/">Traditional vs cloud warehouse</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A traditional warehouse is bought for its worst day, disks and processors together; a cloud one is rented in parts. Twelve pages to choose between them.</p>
+      <p class="links"><a href="traditional-vs-cloud-warehouse/">read<span class="sr"> Traditional vs cloud warehouse</span></a> · <a href="../pdfs/traditional-vs-cloud-warehouse-comic.pdf" download>PDF<span class="sr"> of Traditional vs cloud warehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="etl-vs-elt/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/etl-vs-elt.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="etl-vs-elt/">ETL vs ELT</a></h3>
+      <p class="meta">12 pages</p>
+      <p>ETL cleans the data before it enters the warehouse. ELT loads it raw and cleans it inside, so you can change a rule and run it again.</p>
+      <p class="links"><a href="etl-vs-elt/">read<span class="sr"> ETL vs ELT</span></a> · <a href="../pdfs/etl-vs-elt-comic.pdf" download>PDF<span class="sr"> of ETL vs ELT</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="normal-forms/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/normal-forms.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="normal-forms/">Normal forms 1, 2, 3</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Why one crowded sheet breaks when something changes, and how 1NF, 2NF and 3NF split it until every fact sits in one place. And when copies are fine.</p>
+      <p class="links"><a href="normal-forms/">read<span class="sr"> Normal forms 1, 2, 3</span></a> · <a href="../pdfs/normal-forms-comic.pdf" download>PDF<span class="sr"> of Normal forms 1, 2, 3</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="kimball-vs-inmon/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/kimball-vs-inmon.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="kimball-vs-inmon/">Kimball vs Inmon</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Inmon builds one tidy warehouse for the whole company first. Kimball builds one star at a time and ties the stars together with shared tables.</p>
+      <p class="links"><a href="kimball-vs-inmon/">read<span class="sr"> Kimball vs Inmon</span></a> · <a href="../pdfs/kimball-vs-inmon-comic.pdf" download>PDF<span class="sr"> of Kimball vs Inmon</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="scd-vs-snapshots/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/scd-vs-snapshots.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="scd-vs-snapshots/">SCD types vs snapshots</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Type 1 forgets, type 3 keeps one old value, type 2 adds a row per change, a daily copy keeps every day. Pick by what people will ask about the past.</p>
+      <p class="links"><a href="scd-vs-snapshots/">read<span class="sr"> SCD types vs snapshots</span></a> · <a href="../pdfs/scd-vs-snapshots-comic.pdf" download>PDF<span class="sr"> of SCD types vs snapshots</span></a></p>
+    </div>
+  </article>
+  </div>
+  </section>
 
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>

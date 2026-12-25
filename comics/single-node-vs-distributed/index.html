@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/single-node-vs-distributed/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Single node vs distributed, the short comic | Learn Data</title>
+<meta name="description" content="Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail.">
+<meta property="og:title" content="Single node vs distributed, the short comic | Learn Data">
+<meta property="og:description" content="Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/single-node-vs-distributed/">
+<meta property="og:image" content="https://marklearndata.com/comics/single-node-vs-distributed/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Single node vs distributed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/single-node-vs-distributed/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="single-node-vs-distributed" data-course="spark">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/single-node-vs-distributed-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Single node vs distributed</span></h1>
+  <p class="lede">Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail. 12 pages: scroll to read, or <a href="../../pdfs/single-node-vs-distributed-comic.pdf" download>download the PDF</a> (3.3 MB). To work with it yourself, take <a href="../../courses/spark/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A single node is one machine that does all the work. A distributed system is many machines that share it.">
+  <img src="images/1-01-we-need-a-cluster.png" srcset="images/1-01-we-need-a-cluster.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A cluster is a group of machines that work as one. Before you ask for one, ask what the single machine ran out of.">
+  <img src="images/1-02-three-walls.png" srcset="images/1-02-three-walls.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A machine can run out of memory, of disk or of time. These are three different problems, and each has its own first fix.">
+  <img src="images/1-03-memory-is-not-the-end.png" srcset="images/1-03-memory-is-not-the-end.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Some engines work in pieces and park what does not fit on disk. This is called a spill, and it lets a job finish with less memory than it needs.">
+  <img src="images/1-04-scale-up.png" srcset="images/1-04-scale-up.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. To scale up is to give one machine more cores, memory or disk. The code stays the same, but 8 cores are usually not 8 times faster.">
+  <img src="images/1-05-scale-out.png" srcset="images/1-05-scale-out.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. To scale out is to add machines. Each one works on its own slice at the same time, and one of them adds up the parts.">
+  <img src="images/1-06-counting-guests.png" srcset="images/1-06-counting-guests.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. To count different guests exactly, everything about one guest must meet on one machine. That move over the network is the shuffle, and it is slow.">
+  <img src="images/1-07-new-ways-to-fail.png" srcset="images/1-07-new-ways-to-fail.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. With many machines one can be slow (a straggler) and one can die. A planner, often called the driver or coordinator, must notice and give the work to another.">
+  <img src="images/1-08-ten-is-not-ten-times.png" srcset="images/1-08-ten-is-not-ten-times.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. The part that cannot be split sets the limit. If it is a tenth of the job, 10 machines are about 5 times faster and 100 about 9 times. This is Amdahl’s law.">
+  <img src="images/1-09-already-distributed.png" srcset="images/1-09-already-distributed.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Snowflake and BigQuery run your SQL on a cluster for you, so distributed does not only mean Spark. Snowflake calls it MPP, massively parallel processing.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Stay on a single node while the work fits its disk and your deadline. Then scale up. Go distributed when one machine is too small or too slow, or too many people ask at once.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Ask what ran out: memory, disk or time. Scale up before you scale out, because many machines also bring a shuffle, a planner and new ways to fail.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
