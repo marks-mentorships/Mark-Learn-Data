@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 13 of 20</nav>
   <article>
 <h1>What a runner does</h1>
 <p>You have three commands: ingest the bookings, load the files, build the models. Somebody has to run them every day. Tuan will not do that by hand. A <strong>runner</strong> is a program that runs the steps for him.</p>
@@ -46,7 +46,7 @@
 <h2>Order</h2>
 <p>The models read the raw tables. So today’s rows must arrive first: <code>ingest</code>, then <code>load</code>, then <code>transform</code>.</p>
 <h2>Stop at the first failure</h2>
-<p><img alt="A good day runs ingest, load and transform, and ops.pipeline_runs gets success. When load fails, transform does not run and the row says failed." src="../../images/stage6/what_a_runner_does/01_stop_at_failure.png" loading="lazy"></p>
+<p><img alt="A good day runs ingest, load and transform, and ops.pipeline_runs gets success. When load fails, transform does not run and the row says failed." src="../../images/stage6/what_a_runner_does/01_stop_at_failure.png" width="2000" height="1000" loading="lazy"></p>
 <p>Here is the trap of this stage. The warehouse has 1 to 7 January. The API is down. Somebody runs the three steps for 8 January, one after the other, and does not look at the errors (in <code>~/learn_capstone/stack</code>):</p>
 <pre><code class="language-bash">uv run python -m pipeline.ingest_bookings --day 2020-01-08
 uv run python -m pipeline.load_snapshots
@@ -133,8 +133,16 @@ ValueError: no milk
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Write down every run</li>
+      <li>Run the day in order</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/one_revenue_number.html"><span>&larr; Previous</span> One revenue number</a><a rel="next" href="reruns_and_backfills.html"><span>Next &rarr;</span> Reruns and backfills</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

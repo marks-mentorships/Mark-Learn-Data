@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 33 of 53</nav>
   <article>
 <h1>Open a pull request</h1>
 <h2>Push the branch first</h2>
@@ -59,7 +59,7 @@ remote:      https://github.com/your-name/git-learn-practice/pull/new/add-about
 branch 'add-about' set up to track 'origin/add-about'.
 </code></pre>
 <p>The first line is GitHub offering you a link to open the PR. The last line confirms <code>-u</code> worked.</p>
-<p><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.png" loading="lazy"></p>
+<p><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.png" width="2000" height="900" loading="lazy"></p>
 <h2>Open the PR with <code>gh</code></h2>
 <p>From the branch, run:</p>
 <pre><code class="language-bash">gh pr create --title "Add about page" --body "Adds about.md with a short description of the repo."
@@ -74,7 +74,7 @@ branch 'add-about' set up to track 'origin/add-about'.
 
 https://github.com/your-name/git-learn-practice/pull/1
 </code></pre>
-<p><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.png" loading="lazy"></p>
+<p><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.png" width="2000" height="900" loading="lazy"></p>
 <p>Without <code>--title</code> and <code>--body</code>, <code>gh</code> asks you for both in the terminal. <code>--fill</code> copies them from your commit message, which suits a one-commit PR. <code>--draft</code> opens the PR as a draft, a PR marked “not ready for review yet”.</p>
 <p>See what you made:</p>
 <pre><code class="language-bash">gh pr list
@@ -89,7 +89,7 @@ ID  TITLE           BRANCH     CREATED AT
 <p><strong>Mac:</strong> run <code>gh browse</code> to open the repo page.</p>
 <p><strong>WSL:</strong> run <code>gh browse -n</code> and open the address it prints in Windows.</p>
 <p>If the banner is gone, go to the <strong>Pull requests</strong> tab and press <strong>New pull request</strong>. Pick <code>add-about</code> as the compare branch.</p>
-<p><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.png" loading="lazy"></p>
+<p><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.png" width="2000" height="900" loading="lazy"></p>
 <p>Both ways give the same PR. Use whichever you prefer.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -100,8 +100,36 @@ ID  TITLE           BRANCH     CREATED AT
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Open a pull request</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You push a brand new branch <code>add-about</code> for the first time. Which command also links it to <code>origin/add-about</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push origin add-about</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git push --force origin add-about</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git push -u origin add-about</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git pull origin add-about</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-u</code> (<code>--set-upstream</code>) sets the link between your local branch and the remote one. After that, plain <code>git push</code> and <code>git pull</code> on that branch know where to go.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In a terminal, you run <code>gh pr create</code> from a branch you never pushed. What does <code>gh</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> It stops and tells you to run <code>git push</code> yourself before trying again</button>
+      <button type="button" class="choice"><b>b</b> It creates the PR first and pushes the branch afterwards on its own</button>
+      <button type="button" class="choice" data-correct><b>c</b> It asks where to push the branch, pushes it, then opens the PR</button>
+      <button type="button" class="choice"><b>d</b> It asks you to pick a new base branch, then opens the PR for you</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> GitHub can only see what is on <code>origin</code>. So <code>gh</code> asks &quot;Where should we push the 'add-about' branch?&quot;, pushes it, and then opens the PR. It prints &quot;you must first push the current branch&quot; only when it cannot ask, for example in a script.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="github_flow.html"><span>&larr; Previous</span> The GitHub flow</a><a rel="next" href="merge_pr.html"><span>Next &rarr;</span> Merge a pull request</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

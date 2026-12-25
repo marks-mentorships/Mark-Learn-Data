@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 3 of 23</nav>
   <article>
 <h1>Tools and MCP</h1>
 <p>Agents act through <strong>tools</strong>. The <strong>Model Context Protocol (MCP)</strong> is a standard way to plug tools into any agent.</p>
-<p><img alt="The agent asks the dbt MCP server for a tool call, the server runs it against the dbt project, and the result comes back into the agent's context." src="../../images/stage0/tools_mcp/tool_round_trip.png" loading="lazy"></p>
+<p><img alt="The agent asks the dbt MCP server for a tool call, the server runs it against the dbt project, and the result comes back into the agent's context." src="../../images/stage0/tools_mcp/tool_round_trip.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Useful MCP servers for data work</h2>
 <table>
 <thead>
@@ -80,7 +80,7 @@
 <p>Give tools the smallest access that works: a read-only Snowflake role for exploring, a dev target for building.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="context_rules.html"><span>&larr; Previous</span> Context, prompts and rules</a><a rel="next" href="agent_dbt_snowflake.html"><span>Next &rarr;</span> Build a dbt model with an agent</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

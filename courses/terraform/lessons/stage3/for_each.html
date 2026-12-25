@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 9 of 19</nav>
   <article>
 <h1>for_each: one block, many resources</h1>
 <p>Tuan copied a resource block three times and changed the city in each copy. In one copy he forgot the file name. Copy and paste is where typos start. <code>for_each</code> lets you write the block once.</p>
@@ -46,7 +46,7 @@
 <p><code>for_each</code> takes a <strong>set</strong> of strings or a <strong>map</strong>. A set is a collection without order and without duplicates. A map holds keys with values. Terraform makes one copy of the resource for each element.</p>
 <p>Inside the block, <code>each.key</code> is the name of the copy and <code>each.value</code> is its value. In a set they are the same.</p>
 <h2>Addresses</h2>
-<p><img alt="On the left, one block with for_each makes local_file.layer bronze, silver and gold, each with its own file. On the right, count numbers three cities 0, 1 and 2. After removing Hue, number 1 is replaced and number 2 is destroyed." src="../../images/stage3/for_each/01_names_or_numbers.png" loading="lazy"></p>
+<p><img alt="On the left, one block with for_each makes local_file.layer bronze, silver and gold, each with its own file. On the right, count numbers three cities 0, 1 and 2. After removing Hue, number 1 is replaced and number 2 is destroyed." src="../../images/stage3/for_each/01_names_or_numbers.png" width="2000" height="1200" loading="lazy"></p>
 <p>Each copy has its own address, with the key in brackets: <code>local_file.layer["bronze"]</code>. In the shell, put the whole address in single quotes:</p>
 <pre><code class="language-bash">terraform state show 'local_file.city["Hue"]'
 </code></pre>
@@ -205,8 +205,16 @@ Plan: 2 to add, 0 to change, 0 to destroy.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>One block, many resources</li>
+      <li>Build resources from a YAML file</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="variables_and_outputs.html"><span>&larr; Previous</span> Inputs, locals and outputs</a><a rel="next" href="../stage4/docker_provider.html"><span>Next &rarr;</span> Containers as resources</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

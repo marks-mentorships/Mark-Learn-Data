@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 23 of 62</nav>
   <article>
 <h1>Dynamic tables</h1>
 <p>A stream and a task give you full control: you write the <code>MERGE</code>, pick the schedule and decide what happens to deletes. For many pipelines that is more than you need. You know what the result should look like as a <code>SELECT</code>, and you want it kept up to date. That is a <strong>dynamic table</strong>.</p>
@@ -123,7 +123,7 @@ SELECT CUSTOMER_ID,
   FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_CHANGES;
 </code></pre>
 <p><code>LEAD</code> takes <code>CHANGED_AT</code> from the customer’s next change. The latest change has no next row, so its <code>VALID_TO</code> is <code>NULL</code> and it is the current version. The 8 changes for 5 customers give 8 rows, 5 of them current. When a new change lands in <code>CUSTOMER_CHANGES</code>, the next refresh closes the old current row and adds the new one, with no <code>MERGE</code> to write.</p>
-<p><img alt="CUSTOMER_ORDER_COUNTS is a SELECT over the 99 rows of RAW_ORDERS with a target lag of 1 hour and holds 62 rows, and CUSTOMER_SCD2 turns customer 1's three emails into versions where only the last one has no VALID_TO." src="../../images/stage6/dynamic_tables/dt_lag.png" loading="lazy"></p>
+<p><img alt="CUSTOMER_ORDER_COUNTS is a SELECT over the 99 rows of RAW_ORDERS with a target lag of 1 hour and holds 62 rows, and CUSTOMER_SCD2 turns customer 1's three emails into versions where only the last one has no VALID_TO." src="../../images/stage6/dynamic_tables/dt_lag.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Why every exercise suspends</h2>
 <pre><code class="language-sql">ALTER DYNAMIC TABLE LEARN_SNOWFLAKE.WORK.CUSTOMER_ORDER_COUNTS SUSPEND;
 </code></pre>
@@ -144,8 +144,16 @@ SELECT CUSTOMER_ID,
 <li>Run <code>SELECT * FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_SCD2 ORDER BY CUSTOMER_ID, VALID_FROM;</code> and follow customer 1 through three emails.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Create a dynamic table</li>
+      <li>Slowly changing dimension with a dynamic table</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="tasks.html"><span>&larr; Previous</span> Tasks and task graphs</a><a rel="next" href="../stage7/dbt_snowflake_setup.html"><span>Next &rarr;</span> dbt on Snowflake: setup</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

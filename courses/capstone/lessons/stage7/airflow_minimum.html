@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 15 of 20</nav>
   <article>
 <h1>The Airflow you need for this project</h1>
 <p><strong>Airflow</strong> is a program that starts other programs on a schedule. This page covers only what <code>homestay_daily</code> needs.</p>
@@ -50,7 +50,7 @@
 <li>It does not show you last month’s runs. Your <code>ops.pipeline_runs</code> table records them, but you have to query it.</li>
 </ul>
 <p>Airflow does these three things.</p>
-<p><img alt="run_daily.py runs ingest, load and transform, started by hand. The DAG runs the same three steps as three tasks with 2 retries each, started by a clock every day at 01:00." src="../../images/stage7/airflow_minimum/01_runner_vs_dag.png" loading="lazy"></p>
+<p><img alt="run_daily.py runs ingest, load and transform, started by hand. The DAG runs the same three steps as three tasks with 2 retries each, started by a clock every day at 01:00." src="../../images/stage7/airflow_minimum/01_runner_vs_dag.png" width="2000" height="1000" loading="lazy"></p>
 <h2>DAG, task, operator, dependency</h2>
 <ul>
 <li>A <strong>task</strong> is one unit of work, such as “load the files”.</li>
@@ -185,8 +185,15 @@ DagRun Finished: dag_id=homestay_daily, logical_date=2020-01-09 00:00:00+00:00, 
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Test the DAG without running Airflow</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/reruns_and_backfills.html"><span>&larr; Previous</span> Reruns and backfills</a><a rel="next" href="which_day.html"><span>Next &rarr;</span> Which day does a run load?</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

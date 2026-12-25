@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 35 of 53</nav>
   <article>
 <h1>Close an issue with a PR</h1>
 <h2>Issues and PRs work together</h2>
@@ -50,7 +50,7 @@
 <li>Open a PR whose body says <code>Closes #N</code>.</li>
 <li>Merge the PR. The issue closes.</li>
 </ol>
-<p><img alt="Four boxes in a row: issue #2 Add a contributing guide, branch add-contributing, pull request with body Closes #2, merge squash and merge. Below, a blue arrow from a box issue #2 Open to a box issue #2 Closed, with the note that the merge closes it for you." src="../../images/stage7/close_issue/01_issue_to_pr.png" loading="lazy"></p>
+<p><img alt="Four boxes in a row: issue #2 Add a contributing guide, branch add-contributing, pull request with body Closes #2, merge squash and merge. Below, a blue arrow from a box issue #2 Open to a box issue #2 Closed, with the note that the merge closes it for you." src="../../images/stage7/close_issue/01_issue_to_pr.png" width="2000" height="900" loading="lazy"></p>
 <h2>Create the issue</h2>
 <pre><code class="language-bash">gh issue create --title "Add a contributing guide" --body "New contributors need to know how to send a change."
 </code></pre>
@@ -70,11 +70,11 @@ Resolves #2
 <li>One keyword per issue. <code>Closes #2, #3</code> only closes <code>#2</code>. Write <code>Closes #2, closes #3</code>.</li>
 <li>A keyword in a commit message works too, once that commit reaches the default branch.</li>
 </ul>
-<p><img alt="A PR page titled Add contributing guide whose body says Adds CONTRIBUTING.md with the steps to send a change, then Closes #2 highlighted, with Fixes #2 and Resolves #2 beside it. A blue arrow points at them from the note write it in the PR body." src="../../images/stage7/close_issue/02_keywords.png" loading="lazy"></p>
+<p><img alt="A PR page titled Add contributing guide whose body says Adds CONTRIBUTING.md with the steps to send a change, then Closes #2 highlighted, with Fixes #2 and Resolves #2 beside it. A blue arrow points at them from the note write it in the PR body." src="../../images/stage7/close_issue/02_keywords.png" width="2000" height="900" loading="lazy"></p>
 <h2>Only the default branch counts</h2>
 <p>The issue closes when the PR merges into the <strong>default branch</strong>. That is <code>main</code> in your repo, the branch GitHub shows first. If a PR with <code>Closes #2</code> merges into another branch, the issue stays open.</p>
 <p>Before you merge, look at the PR page. When the link is set, GitHub writes <em>“Successfully merging this pull request may close issue #2”</em> and lists the issue in the <strong>Development</strong> panel on the right.</p>
-<p><img alt="Two PR boxes that both say Closes #2. The left one merges add-contributing into main, and below it issue #2: Closed is highlighted. The right one merges add-contributing into draft, and below it issue #2: Open is struck through." src="../../images/stage7/close_issue/03_default_branch.png" loading="lazy"></p>
+<p><img alt="Two PR boxes that both say Closes #2. The left one merges add-contributing into main, and below it issue #2: Closed is highlighted. The right one merges add-contributing into draft, and below it issue #2: Open is struck through." src="../../images/stage7/close_issue/03_default_branch.png" width="2000" height="900" loading="lazy"></p>
 <h2>See the result</h2>
 <p>After you merge, check the issue:</p>
 <pre><code class="language-bash">gh issue view 2 --json state,closedByPullRequestsReferences
@@ -93,8 +93,36 @@ Resolves #2
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Close an issue with a PR</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which PR body closes issue 7 when the PR merges into <code>main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>Related to #7</code></button>
+      <button type="button" class="choice"><b>b</b> <code>See issue 7</code></button>
+      <button type="button" class="choice"><b>c</b> <code>Fixes 7</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>Fixes #7</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A closing keyword (<code>Closes</code>, <code>Fixes</code>, <code>Resolves</code>) followed by <code>#</code> and the number links and closes the issue. <code>Related to</code> links nothing, and <code>7</code> without <code>#</code> is not read as an issue.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A PR says <code>Closes #7</code> but merges into a branch called <code>draft</code>, not <code>main</code>. What happens to issue 7?</legend>
+      <button type="button" class="choice"><b>a</b> It closes, because the keyword is in the PR body</button>
+      <button type="button" class="choice" data-correct><b>b</b> It stays open, as keywords need the default branch</button>
+      <button type="button" class="choice"><b>c</b> It closes after the first comment on the issue</button>
+      <button type="button" class="choice"><b>d</b> GitHub rejects the merge until the issue is closed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Closing keywords act only when the PR is merged into the repo's default branch. A merge into any other branch leaves the issue open.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_pr.html"><span>&larr; Previous</span> Merge a pull request</a><a rel="next" href="merge_buttons.html"><span>Next &rarr;</span> Merge, squash or rebase?</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

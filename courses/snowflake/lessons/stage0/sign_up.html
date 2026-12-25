@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 3 of 62</nav>
   <article>
 <h1>Sign up and connect</h1>
 <p>You need your own Snowflake account to do this course. A free trial is enough. This lesson covers the sign-up choices, and then how to connect to the account from your machine.</p>
@@ -49,7 +49,7 @@
 <li>Choose <strong>Enterprise</strong> edition. Masking policies, row access policies and multi-cluster warehouses need it.</li>
 <li>Choose <strong>AWS</strong> as the cloud. The course is written and tested on AWS. Pick the region closest to you.</li>
 </ul>
-<p><img alt="A trial lasts 30 days or $400 on Enterprise and AWS, and snowflake-learn reads the learn block in connections.toml." src="../../images/stage0/sign_up/trial_connection.png" loading="lazy"></p>
+<p><img alt="A trial lasts 30 days or $400 on Enterprise and AWS, and snowflake-learn reads the learn block in connections.toml." src="../../images/stage0/sign_up/trial_connection.png" width="2000" height="1250" loading="lazy"></p>
 <h2>What needs a credit card</h2>
 <p>Most of the course works without a card. Three limits matter:</p>
 <ul>
@@ -131,8 +131,15 @@ with snowflake.connector.connect(connection_name="learn") as conn:
 <li>Open <code>exercises/stage0/connect.sql</code> and press <code>v</code> to check it.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Connect to your account</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="architecture.html"><span>&larr; Previous</span> Snowflake architecture</a><a rel="next" href="workspaces.html"><span>Next &rarr;</span> Workspaces</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

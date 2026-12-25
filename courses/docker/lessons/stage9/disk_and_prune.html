@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 19 of 20</nav>
   <article>
 <h1>Disk space and safe cleanup</h1>
 <p>An’s laptop says the disk is almost full. Docker keeps a lot, and some of it belongs to other projects. This page shows how to remove what is yours and nothing else.</p>
@@ -63,7 +63,7 @@ Build Cache     24        0         1.1GB     1.1GB
 <li><strong>Build cache.</strong> Saved build steps that make the next build fast.</li>
 <li><strong>Volumes nobody uses.</strong> They stay after their containers are gone.</li>
 </ul>
-<p><img alt="A disk with four shelves: images, containers, volumes and build cache. The volumes shelf has a lock and the words your data. Each shelf shows a command that removes one thing and a prune command that removes all unused things." src="../../images/stage9/disk_and_prune/01_four_shelves.png" loading="lazy"></p>
+<p><img alt="A disk with four shelves: images, containers, volumes and build cache. The volumes shelf has a lock and the words your data. Each shelf shows a command that removes one thing and a prune command that removes all unused things." src="../../images/stage9/disk_and_prune/01_four_shelves.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Remove by name first</h2>
 <table>
 <thead>
@@ -161,8 +161,69 @@ Build Cache     24        0         1.1GB     1.1GB
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Clean up only what is yours</li>
+      <li>Down, with and without the data</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>docker system df</code> shows <code>RECLAIMABLE</code> 140MB for Local Volumes. What would getting that space back mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Deleting data in volumes</button>
+      <button type="button" class="choice"><b>b</b> Compressing the volumes, with all files kept</button>
+      <button type="button" class="choice"><b>c</b> Moving the volumes into the build cache</button>
+      <button type="button" class="choice"><b>d</b> Restarting the containers that use them</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Space in a volume comes back only when the volume is deleted, and its files go with it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is a dangling image?</legend>
+      <button type="button" class="choice"><b>a</b> An image that no container has used this week</button>
+      <button type="button" class="choice" data-correct><b>b</b> An image with no name, shown as <code>&lt;none&gt;</code></button>
+      <button type="button" class="choice"><b>c</b> An image whose download stopped halfway</button>
+      <button type="button" class="choice"><b>d</b> An image with the tag <code>latest</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It often appears when you build the same tag again and the old image loses its name.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A stopped project keeps its database in a named volume, and its containers are removed. Which command deletes that data?</legend>
+      <button type="button" class="choice"><b>a</b> <code>docker container prune</code></button>
+      <button type="button" class="choice"><b>b</b> <code>docker builder prune</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>docker volume prune -a</code></button>
+      <button type="button" class="choice"><b>d</b> <code>docker system prune -a -f</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-a</code> on <code>volume prune</code> includes named volumes. <code>system prune -a</code> removes images, not volumes, unless you also ask for volumes, and even then only unnamed ones.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. An wants to remove the containers that match a filter. What should she do first?</legend>
+      <button type="button" class="choice"><b>a</b> Run a prune and read what it removed</button>
+      <button type="button" class="choice"><b>b</b> Stop Docker and start it again</button>
+      <button type="button" class="choice"><b>c</b> Run <code>docker system df</code> and compare all of the totals</button>
+      <button type="button" class="choice" data-correct><b>d</b> List them with <code>docker ps -a</code> and that filter</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The list shows exactly what the same filter will hand to <code>docker rm</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Containers have the label <code>team=finance</code> or <code>team=ops</code>. What does <code>docker ps -a --filter label=team</code> list?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Both groups</button>
+      <button type="button" class="choice"><b>b</b> Only the finance containers</button>
+      <button type="button" class="choice"><b>c</b> Only containers with an empty value</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because a value is needed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A filter on the key alone matches every value. Use <code>label=team=finance</code> for one group.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. You run <code>docker compose -p dlearn-shop down</code>. What is left?</legend>
+      <button type="button" class="choice"><b>a</b> The containers, stopped</button>
+      <button type="button" class="choice" data-correct><b>b</b> The named volumes</button>
+      <button type="button" class="choice"><b>c</b> The project's network</button>
+      <button type="button" class="choice"><b>d</b> Nothing from the project</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>down</code> removes containers and the network. Only <code>down -v</code> also removes the volumes.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/debug_method.html"><span>&larr; Previous</span> A method for broken containers</a><a rel="next" href="read_a_big_compose.html"><span>Next &rarr;</span> Read a big compose file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

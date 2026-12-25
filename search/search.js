@@ -49,8 +49,9 @@
         score += best;
       }
       if (!score) continue;
-      // the title is the query: put it first
-      if (title.length === q.length && q.every(w => match(w, title) === 1)) score += 10;
+      // the title is the query: put it first. Page 1 of a comic stands for the title of the comic
+      const name = e.u.endsWith('#p1') ? words(e.c).filter(w => !filler(w)) : title;
+      if (name.length === q.length && q.every(w => match(w, name) === 1)) score += 10;
       // a filler word can still be a keyword (WHERE, GROUP BY): a title that has it is a little closer
       for (const w of extra) if (title.includes(w)) score += 1;
       found.push({ e, score });
@@ -61,7 +62,7 @@
   if (typeof document === 'undefined') return;
 
   const LABEL = { term: 'glossary', course: 'course', lesson: 'lesson', sheet: 'cheat sheet', line: 'cheat sheet', comic: 'comic', slide: 'slide' };
-  const LIMIT = 50;
+  const LIMIT = 100; // with 50, a search for python shows no comic: its lessons and cheat sheet lines fill the list
   const input = document.getElementById('q'), status = document.getElementById('status'), list = document.getElementById('results');
   let entries = null, failed = false;
   const make = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });

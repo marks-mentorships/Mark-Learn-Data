@@ -24,7 +24,7 @@ const entries = [];
 
 // comics: #pN follows the order of the <img> list in each comic page, as comics/reader.js does
 const series = [...read('comics/reader.js').matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)];
-assert.deepEqual(series.map(m => m[1]).sort(), dirs('comics'), 'SERIES in comics/reader.js must list every comic');
+assert.deepEqual(series.map(m => m[1]).sort(), dirs('comics'), 'SERIES and CONCEPTS in comics/reader.js must list every comic');
 for (const [, slug, title] of series) {
   const images = [...read('comics', slug, 'index.html').matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"/g)].map(m => m[1]);
   assert.ok(images.length, slug + ': no pages');
@@ -119,6 +119,10 @@ assert.equal(search.rank(entries, ' -- ').length, 0);
 assert.ok(top('how do i undo a commit')[0]?.u.startsWith('courses/git-github/lessons/'), 'undo a commit: a Git lesson must come first');
 assert.ok(search.rank(entries, 'date_trunc').some(e => e.t === 'lesson'), 'date_trunc: no lesson found by its text');
 assert.equal(top('sql cheat sheet')[0]?.u, 'cheatsheets/sql/');
+// a comic is found by its title, also when that is one word that hundreds of lines have, or has a filler word
+for (const [q, slug] of [['docker', 'docker'], ['batch vs streaming', 'batch-vs-streaming']]) {
+  assert.ok(top(q).some(e => e.u === `comics/${slug}/#p1`), q + ': the comic of that name is not in the top 5');
+}
 assert.equal(top('brew install tree')[0]?.n, 'brew install tree · sudo apt install tree');
 assert.ok(search.rank(entries, 'coalesce').some(e => e.t === 'line' && e.c === 'SQL'), 'coalesce: the line of the SQL cheat sheet is not found');
 

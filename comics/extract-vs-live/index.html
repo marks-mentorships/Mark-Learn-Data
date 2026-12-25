@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/extract-vs-live/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>BI extract vs live query, the short comic | Learn Data</title>
+<meta name="description" content="An extract is a fast copy, as old as its last refresh. A live query is fresh, but every click asks the warehouse again.">
+<meta property="og:title" content="BI extract vs live query, the short comic | Learn Data">
+<meta property="og:description" content="An extract is a fast copy, as old as its last refresh. A live query is fresh, but every click asks the warehouse again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/extract-vs-live/">
+<meta property="og:image" content="https://marklearndata.com/comics/extract-vs-live/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic BI extract vs live query.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/extract-vs-live/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="extract-vs-live" data-course="dashboards">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/extract-vs-live-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">BI extract vs live query</span></h1>
+  <p class="lede">An extract is a fast copy, as old as its last refresh. A live query is fresh, but every click asks the warehouse again. 12 pages: scroll to read, or <a href="../../pdfs/extract-vs-live-comic.pdf" download>download the PDF</a> (3.3 MB). To work with it yourself, take <a href="../../courses/dashboards/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. The same chart shows two numbers, because one reads a copy from 6:00 and the other asks the warehouse now.">
+  <img src="images/1-01-two-numbers-at-nine.png" srcset="images/1-01-two-numbers-at-nine.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. At 9:00 linh’s dashboard says 241 bookings and tuan’s screen says 243. Nobody is wrong: the two numbers have different ages (data freshness).">
+  <img src="images/1-02-the-extract.png" srcset="images/1-02-the-extract.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. an extract is a copy of the table inside the BI tool. It was made at 6:00, and every chart reads that copy.">
+  <img src="images/1-03-why-it-is-fast.png" srcset="images/1-03-why-it-is-fast.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. an extract is fast because it is near the chart, in memory, and stored by column (columnar). A click does not reach the warehouse.">
+  <img src="images/1-04-why-it-is-old.png" srcset="images/1-04-why-it-is-old.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. The number is as old as the last refresh, and BI tools limit scheduled refreshes: 8 a day in Power BI Pro, 48 in Premium.">
+  <img src="images/1-05-live.png" srcset="images/1-05-live.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. In live mode every chart sends its own SQL at every click, so the number is as new as the warehouse. Tableau calls it a live connection, Power BI calls it DirectQuery.">
+  <img src="images/1-06-count-the-queries.png" srcset="images/1-06-count-the-queries.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Ten people who each open a page with five charts send about 50 queries. Each click on a filter sends about five more.">
+  <img src="images/1-07-monday-at-nine.png" srcset="images/1-07-monday-at-nine.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. When everybody opens the live page at the same time, queries wait in a queue (concurrency), and the warehouse runs, and usually costs money, all morning.">
+  <img src="images/1-08-make-live-cheap.png" srcset="images/1-08-make-live-cheap.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Point the live page at a small summary table (an aggregate) and it is quick again, but only as fresh as that table.">
+  <img src="images/1-09-some-of-each.png" srcset="images/1-09-some-of-each.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Some tools read old days from the extract and today live, in one chart. Power BI calls this a hybrid table.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. A daily decision: extract. A screen people act on within minutes: live. Too big to copy, and totals are enough: live on a summary table.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. an extract is fast and as old as its last refresh. Live is fresh, and every click is a query somebody usually pays for. Ask how old the number may be.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

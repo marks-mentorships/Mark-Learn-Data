@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 3 of 36</nav>
   <article>
 <h1>Windows setup: WSL, Ubuntu and Windows Terminal</h1>
 <p>This lesson is for Windows users. (Mac users: your version is the item called <code>mac_terminal</code>.)</p>
@@ -49,7 +49,7 @@
 <li><strong>Windows Terminal</strong>, a nice window to hold it. It comes with Windows 11. On Windows 10, install it from the Microsoft Store (search “Windows Terminal”).</li>
 </ul>
 <p>You need Windows 10 (version 2004 or newer) or Windows 11. The install takes about 10 minutes plus one restart.</p>
-<p><img alt="A stack of layers: Windows at the bottom, WSL (real Linux) above it, and Ubuntu with bash on top, highlighted, with a blue arrow showing it is shown in a Windows Terminal window that has an Ubuntu tab." src="../../images/stage0/wsl_install/01_wsl_stack.png" loading="lazy"></p>
+<p><img alt="A stack of layers: Windows at the bottom, WSL (real Linux) above it, and Ubuntu with bash on top, highlighted, with a blue arrow showing it is shown in a Windows Terminal window that has an Ubuntu tab." src="../../images/stage0/wsl_install/01_wsl_stack.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Step 1: open PowerShell as administrator</h2>
 <p>PowerShell is Windows’ own terminal. You only need it once, to install WSL.</p>
 <ol>
@@ -59,7 +59,7 @@
 <li>Click <strong>Yes</strong> on the popup.</li>
 </ol>
 <p>The window shows a prompt that starts with <code>PS C:\</code>.</p>
-<p><img alt="Two terminal windows: the PowerShell one with prompt PS C:\Users\sam&gt; is crossed out as not this one, and the Ubuntu one with prompt sam@DESKTOP:~$ is highlighted with a blue arrow saying use this one." src="../../images/stage0/wsl_install/03_powershell_vs_ubuntu.png" loading="lazy"></p>
+<p><img alt="Two terminal windows: the PowerShell one with prompt PS C:\Users\sam&gt; is crossed out as not this one, and the Ubuntu one with prompt sam@DESKTOP:~$ is highlighted with a blue arrow saying use this one." src="../../images/stage0/wsl_install/03_powershell_vs_ubuntu.png" width="2000" height="900" loading="lazy"></p>
 <h2>Step 2: install WSL</h2>
 <p>Type this and press <strong>Enter</strong>:</p>
 <pre><code class="language-powershell">PS&gt; wsl --install
@@ -77,12 +77,12 @@
 <pre><code>sam@DESKTOP-4F2K:~$
 </code></pre>
 <p>That is <strong>bash</strong>, the shell in Ubuntu. The <code>~</code> means you are in your home folder, and the <code>$</code> means it is waiting for you.</p>
-<p><img alt="Four steps in a row: open PowerShell as administrator, run wsl --install, restart the computer, then Ubuntu asks for a username and password, ending at the prompt sam@DESKTOP-4F2K:~$ in bash." src="../../images/stage0/wsl_install/02_install_steps.png" loading="lazy"></p>
+<p><img alt="Four steps in a row: open PowerShell as administrator, run wsl --install, restart the computer, then Ubuntu asks for a username and password, ending at the prompt sam@DESKTOP-4F2K:~$ in bash." src="../../images/stage0/wsl_install/02_install_steps.png" width="2000" height="900" loading="lazy"></p>
 <h2>Step 4: use Windows Terminal</h2>
 <p>Open <strong>Windows Terminal</strong> from the Start menu. At the top is a small down arrow (<strong>v</strong>) next to the plus tab. Click it and choose <strong>Ubuntu</strong>.</p>
 <p>To make Ubuntu open every time, click the arrow, then <strong>Settings</strong>, then set <strong>Default profile</strong> to <strong>Ubuntu</strong> and <strong>Save</strong>.</p>
 <p>From now on, every time this course says “open a terminal”, open <strong>Windows Terminal, Ubuntu tab</strong>. Not PowerShell.</p>
-<p><img alt="A Windows Terminal window with an Ubuntu tab, a plus and a down arrow; a blue arrow says click the arrow, and the dropdown lists PowerShell, Ubuntu and Settings, with notes to pick Ubuntu and make it the default." src="../../images/stage0/wsl_install/04_windows_terminal_tabs.png" loading="lazy"></p>
+<p><img alt="A Windows Terminal window with an Ubuntu tab, a plus and a down arrow; a blue arrow says click the arrow, and the dropdown lists PowerShell, Ubuntu and Settings, with notes to pick Ubuntu and make it the default." src="../../images/stage0/wsl_install/04_windows_terminal_tabs.png" width="2000" height="900" loading="lazy"></p>
 <h2>Step 5: check everything works</h2>
 <p>In the Ubuntu tab:</p>
 <pre><code class="language-bash">$ echo $SHELL
@@ -136,11 +136,11 @@
 <li><strong>You are in PowerShell, not Ubuntu.</strong> If the prompt starts with <code>PS C:\</code>, you are in PowerShell. Switch to the Ubuntu tab, whose prompt looks like <code>sam@DESKTOP:~$</code>.</li>
 <li><strong>Do not work in <code>/mnt/c</code>.</strong> That is your Windows C: drive. It is slow and confusing for now. Stay in your Ubuntu home folder (<code>~</code>).</li>
 </ul>
-<p><img alt="A Linux folder tree: home then sam, highlighted and marked tilde, stay here; and mnt then c, which is the Windows C: drive, marked with a blue no sign and the words slow, confusing." src="../../images/stage0/wsl_install/05_home_vs_mnt_c.png" loading="lazy"></p>
+<p><img alt="A Linux folder tree: home then sam, highlighted and marked tilde, stay here; and mnt then c, which is the Windows C: drive, marked with a blue no sign and the words slow, confusing." src="../../images/stage0/wsl_install/05_home_vs_mnt_c.png" width="2000" height="1000" loading="lazy"></p>
 <p>Done? Press <code>n</code> to continue.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="mac_terminal.html"><span>&larr; Previous</span> Mac setup: Terminal, zsh and Xcode tools</a><a rel="next" href="../stage1/pwd_ls_cd.html"><span>Next &rarr;</span> Navigate: pwd, ls and cd</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

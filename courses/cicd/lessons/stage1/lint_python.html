@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 3 of 20</nav>
   <article>
 <h1>Ruff: check and format</h1>
 <h2>Linter and formatter</h2>
@@ -87,7 +87,7 @@ help: Remove unused import: `os`
 <pre><code>stays/extra.py:1:8: F401 [*] `os` imported but unused
 stays/extra.py:4:23: B006 Do not use mutable data structures for parameter defaults
 </code></pre>
-<p><img alt="One ruff message, stays/extra.py:1:8: F401 [*] os imported but unused, with a label on each part: file, line, column, rule code, fixable mark and reason." src="../../images/stage1/lint_python/ruff_message.png" loading="lazy"></p>
+<p><img alt="One ruff message, stays/extra.py:1:8: F401 [*] os imported but unused, with a label on each part: file, line, column, rule code, fixable mark and reason." src="../../images/stage1/lint_python/ruff_message.png" width="2000" height="900" loading="lazy"></p>
 <p>The <strong>rule code</strong> names the rule. <code>ruff rule F401</code> explains it. The letters name the <strong>rule family</strong>:</p>
 <table>
 <thead>
@@ -209,8 +209,16 @@ select = ["E", "F"]
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Clean a Python file</li>
+      <li>Choose the ruff rules</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/stays_tour.html"><span>&larr; Previous</span> The practice repo and your tools</a><a rel="next" href="lint_sql.html"><span>Next &rarr;</span> SQLFluff: lint SQL that has Jinja in it</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

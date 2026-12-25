@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 41 of 53</nav>
   <article>
 <h1>Rewriting history safely</h1>
 <h2>Three commands, one effect</h2>
@@ -49,12 +49,12 @@
 <li><code>git rebase -i</code> squashes, rewords or drops commits.</li>
 </ul>
 <p>They all do the same thing under the hood. Git never edits a commit. It makes <strong>new commits</strong> with new hashes, moves your branch to them, and leaves the old ones behind.</p>
-<p><img alt="A table with three rows. git commit --amend turns ed259b9 into 4602840. git rebase main turns 5d904fe into dfe149f. git rebase -i HEAD~4 turns four commits into one, 9f01003. The old commits are drawn dashed, the new ones solid." src="../../images/stage8/rewrite_rules/01_new_hashes.png" loading="lazy"></p>
+<p><img alt="A table with three rows. git commit --amend turns ed259b9 into 4602840. git rebase main turns 5d904fe into dfe149f. git rebase -i HEAD~4 turns four commits into one, 9f01003. The old commits are drawn dashed, the new ones solid." src="../../images/stage8/rewrite_rules/01_new_hashes.png" width="2000" height="1000" loading="lazy"></p>
 <p>On your own laptop this is harmless. The danger starts when somebody else has the old commits.</p>
 <h2>The golden rule</h2>
 <p><strong>Never rewrite commits that other people have already pulled.</strong></p>
 <p>Say Sam pushed <code>a1f3c9d</code> and Priya pulled it and wrote her own commit on top of it. Now Sam rebases. His <code>Add search page</code> has a new hash. Priya still has the old one underneath her work.</p>
-<p><img alt="Priya's copy: Add about page, a1f3c9d Add search page, e72b0a4 Priya add styles. Sam's copy after a rebase: Add about page and a new 7be10c3 Add search page, with the old a1f3c9d drawn dashed. Notes: same message, different commits, git cannot tell which one is right." src="../../images/stage8/rewrite_rules/02_shared_history.png" loading="lazy"></p>
+<p><img alt="Priya's copy: Add about page, a1f3c9d Add search page, e72b0a4 Priya add styles. Sam's copy after a rebase: Add about page and a new 7be10c3 Add search page, with the old a1f3c9d drawn dashed. Notes: same message, different commits, git cannot tell which one is right." src="../../images/stage8/rewrite_rules/02_shared_history.png" width="2000" height="1000" loading="lazy"></p>
 <p>Both histories have a commit called “Add search page”, but they are different commits. When they meet again, Git sees two histories that disagree. Merging them brings back duplicate commits, conflicts and a confusing log. Fixing it costs a teammate an hour.</p>
 <p>A simple map:</p>
 <table>
@@ -93,7 +93,7 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 <li><strong><code>--force</code></strong> overwrites the remote branch with yours, no questions asked.</li>
 <li><strong><code>--force-with-lease</code></strong> overwrites it only if the remote branch is still <strong>what you last saw</strong>. If somebody pushed in the meantime, it refuses.</li>
 </ul>
-<p><img alt="Two panels. git push --force: GitHub has Sam rebased and Priya fix typo. Sam, who has not fetched, forces 8c20ab1 and Priya's commit is gone. git push --force-with-lease: same start, but the push is refused with stale info, and Sam must fetch, rebase again and push." src="../../images/stage8/rewrite_rules/03_force.png" loading="lazy"></p>
+<p><img alt="Two panels. git push --force: GitHub has Sam rebased and Priya fix typo. Sam, who has not fetched, forces 8c20ab1 and Priya's commit is gone. git push --force-with-lease: same start, but the push is refused with stale info, and Sam must fetch, rebase again and push." src="../../images/stage8/rewrite_rules/03_force.png" width="2000" height="1200" loading="lazy"></p>
 <p>When the lease fails, you see:</p>
 <pre><code class="language-text"> ! [rejected]        add-search -&gt; add-search (stale info)
 </code></pre>
@@ -105,7 +105,7 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 </ul>
 <h2>The way back</h2>
 <p>A rewrite feels risky because you cannot see the old commits. They are still there.</p>
-<p><img alt="After git rebase main: add-search points at c56796d and dfe149f after Add footer, with HEAD. Below, the old commits 5d904fe and b9964cd drawn dashed, with a label ORIG_HEAD pointing at the old tip. A blue note says git reset --hard ORIG_HEAD puts add-search back." src="../../images/stage8/rewrite_rules/04_way_back.png" loading="lazy"></p>
+<p><img alt="After git rebase main: add-search points at c56796d and dfe149f after Add footer, with HEAD. Below, the old commits 5d904fe and b9964cd drawn dashed, with a label ORIG_HEAD pointing at the old tip. A blue note says git reset --hard ORIG_HEAD puts add-search back." src="../../images/stage8/rewrite_rules/04_way_back.png" width="2000" height="900" loading="lazy"></p>
 <p>Right after a rebase (or a merge, pull or reset), Git saves where <code>HEAD</code> was in a name called <strong><code>ORIG_HEAD</code></strong>. To undo the rebase you just made:</p>
 <pre><code class="language-bash">git reset --hard ORIG_HEAD
 </code></pre>
@@ -120,8 +120,29 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You rebased <code>add-search</code>, which only you use, after pushing it. A plain <code>git push</code> is rejected. What is the safe fix?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push --force</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git push --force-with-lease</code></button>
+      <button type="button" class="choice"><b>c</b> Delete the branch on GitHub and rename it</button>
+      <button type="button" class="choice"><b>d</b> <code>git pull</code>, then merge the old commits back</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Your rewritten branch no longer continues what GitHub has, so a forced push is needed. <code>--force-with-lease</code> refuses if somebody pushed to the branch since you last fetched. Plain <code>--force</code> would erase their work.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which commits are safe to rewrite with amend or rebase?</legend>
+      <button type="button" class="choice"><b>a</b> Any commit on <code>main</code>, once all the tests pass</button>
+      <button type="button" class="choice"><b>b</b> Commits that your teammates have already pulled</button>
+      <button type="button" class="choice" data-correct><b>c</b> Commits only you have, such as unpushed ones</button>
+      <button type="button" class="choice"><b>d</b> Only the very first commit of a whole project</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rewriting makes new commits with new hashes. If nobody else has the old ones, nothing breaks. Once teammates build on them, rewriting forces everyone to untangle two histories.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cherry_pick.html"><span>&larr; Previous</span> git cherry-pick: copy one commit</a><a rel="next" href="../stage9/reflog_rescue.html"><span>Next &rarr;</span> git reflog: get back a lost commit</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

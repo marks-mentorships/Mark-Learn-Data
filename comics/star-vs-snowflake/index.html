@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/star-vs-snowflake/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Star vs snowflake schema, the short comic | Learn Data</title>
+<meta name="description" content="A star keeps everything about a home in one flat table, a snowflake splits it into three. Start with a star, and split only with a reason.">
+<meta property="og:title" content="Star vs snowflake schema, the short comic | Learn Data">
+<meta property="og:description" content="A star keeps everything about a home in one flat table, a snowflake splits it into three. Start with a star, and split only with a reason.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/star-vs-snowflake/">
+<meta property="og:image" content="https://marklearndata.com/comics/star-vs-snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Star vs snowflake schema.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/star-vs-snowflake/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="star-vs-snowflake" data-course="data-modeling">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/star-vs-snowflake-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Star vs snowflake schema</span></h1>
+  <p class="lede">A star keeps everything about a home in one flat table, a snowflake splits it into three. Start with a star, and split only with a reason. 12 pages: scroll to read, or <a href="../../pdfs/star-vs-snowflake-comic.pdf" download>download the PDF</a> (3.0 MB). To work with it yourself, take <a href="../../courses/data-modeling/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A star schema and a snowflake schema hold the same bookings. In the star the country is one step away, in the snowflake it is three.">
+  <img src="images/1-01-two-sketches.png" srcset="images/1-01-two-sketches.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A schema is the plan of your tables. A star schema and a snowflake schema put the same facts in the middle and differ in how they describe a home.">
+  <img src="images/1-02-not-the-product.png" srcset="images/1-02-not-the-product.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A snowflake schema is a shape of tables, not the product Snowflake. You can build a star or a snowflake in almost any warehouse.">
+  <img src="images/1-03-the-star.png" srcset="images/1-03-the-star.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. In a star schema every dimension is one flat table. The home carries its city, region and country on its own row, so one join is enough.">
+  <img src="images/1-04-the-snowflake.png" srcset="images/1-04-the-snowflake.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A snowflake schema normalizes a dimension, up to third normal form (3NF). The home points to a city, the city points to a country, and that takes three joins.">
+  <img src="images/1-05-same-answer.png" srcset="images/1-05-same-answer.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Revenue by country of the home takes one join in the star and three joins in the snowflake. The numbers are the same.">
+  <img src="images/1-06-but-it-repeats.png" srcset="images/1-06-but-it-repeats.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. The star repeats &quot;Hanoi, North, Vietnam&quot; on every Hanoi home. But a column store keeps each word once per block of rows (dictionary encoding), so splitting the table saves little.">
+  <img src="images/1-07-for-the-reader.png" srcset="images/1-07-for-the-reader.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. In the star every fact about the home is a column of one table. In the snowflake the reader must know the path from home to city to country.">
+  <img src="images/1-08-when-a-region-changes.png" srcset="images/1-08-when-a-region-changes.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. When a region changes, one row changes in the snowflake and one row per home in the star. A nightly job usually writes the star again, so nobody edits the copies by hand.">
+  <img src="images/1-09-a-good-reason.png" srcset="images/1-09-a-good-reason.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A target per city has a higher grain than a table with one row per home. It needs a table with one row per city, so here the split earns its place.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Start with a star. Split only when something needs its own level, or when a dimension is huge. Then give readers one flat view.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A star keeps each dimension in one flat table, a snowflake normalizes it into several. Start with a star and split only with a reason.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

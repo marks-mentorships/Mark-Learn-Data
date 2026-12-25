@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 13 of 19</nav>
   <article>
 <h1>Cache the queries</h1>
 <h2>The cost of reruns</h2>
@@ -50,7 +50,7 @@ def load_revenue(city):
     ...
 </code></pre>
 <p>Streamlit stores the result under the function’s arguments (and the function’s code). Call it again with the same arguments and you get the stored result. The function body does not run.</p>
-<p><img alt="Two reruns. In the first, the call load_revenue Hanoi passes through the cache to DuckDB. In the second, the same call stops at the cache, which has a clock that says ttl 600." src="../../images/stage5/caching/01_two_reruns.png" loading="lazy"></p>
+<p><img alt="Two reruns. In the first, the call load_revenue Hanoi passes through the cache to DuckDB. In the second, the same call stops at the cache, which has a clock that says ttl 600." src="../../images/stage5/caching/01_two_reruns.png" width="2000" height="1000" loading="lazy"></p>
 <h2>ttl: how long a result stays valid</h2>
 <p><strong>ttl</strong> means “time to live”. It is the number of seconds a stored result stays valid. After that, the next call runs the query again.</p>
 <pre><code class="language-python">@st.cache_data(ttl=3600)   # one hour
@@ -111,8 +111,44 @@ asking DuckDB for Da Nang
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Stop asking twice</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>query(sql, params)</code> has <code>@st.cache_data</code>. When does a call return the stored result?</legend>
+      <button type="button" class="choice"><b>a</b> When any earlier call came from the same user</button>
+      <button type="button" class="choice"><b>b</b> When the database file has not changed since</button>
+      <button type="button" class="choice" data-correct><b>c</b> When the arguments match an earlier call</button>
+      <button type="button" class="choice"><b>d</b> When the SQL matches, whatever <code>params</code> holds</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The cache looks up the result by the arguments (and the function's code). Other <code>params</code> mean another result. It does not watch the database file.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>ttl=600</code> do in <code>@st.cache_data(ttl=600)</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A stored result stays valid for 600 seconds</button>
+      <button type="button" class="choice"><b>b</b> The cache stores at most 600 results at once</button>
+      <button type="button" class="choice"><b>c</b> A query is stopped after 600 seconds of work</button>
+      <button type="button" class="choice"><b>d</b> The page reloads by itself every 600 seconds</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ttl</code> means time to live. After 600 seconds, the next call runs the query again. It does not reload the page.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Linh opens the app and fills the <code>st.cache_data</code> cache. Hoa then asks for the same data. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> Hoa's session runs the query again for her</button>
+      <button type="button" class="choice"><b>b</b> Hoa sees an error until Linh closes the app</button>
+      <button type="button" class="choice"><b>c</b> Hoa gets the result only if she is Linh's admin</button>
+      <button type="button" class="choice" data-correct><b>d</b> Hoa gets the result that Linh's visit stored</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> By default, all users of the app share the cache. A result that only one user may see needs the user in the function's arguments.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="filters_and_parameters.html"><span>&larr; Previous</span> Filters that reach the query</a><a rel="next" href="../stage6/page_order.html"><span>Next &rarr;</span> Lay out the page</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

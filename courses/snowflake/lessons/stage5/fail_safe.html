@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 19 of 62</nav>
   <article>
 <h1>Fail-safe and retention</h1>
 <p>Time Travel keeps old data for as long as you ask, up to a limit. After that, permanent tables get one more layer, Fail-safe, that you cannot touch yourself. Both cost storage. This lesson is about choosing how much protection each table needs.</p>
@@ -50,7 +50,7 @@
 <li><strong>Fail-safe.</strong> 7 days after Time Travel ends. Only Snowflake can recover from it.</li>
 </ol>
 <p>After Fail-safe the data is gone for good.</p>
-<p><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" loading="lazy"></p>
+<p><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Retention by edition</h2>
 <p><code>DATA_RETENTION_TIME_IN_DAYS</code> sets the Time Travel period. The limits depend on the edition and the table type:</p>
 <table>
@@ -148,8 +148,15 @@
 <li>Try <code>ALTER TABLE LEARN_SNOWFLAKE.WORK.SCRATCH SET DATA_RETENTION_TIME_IN_DAYS = 7;</code> and read the error.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Set retention and use a transient table</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="time_travel.html"><span>&larr; Previous</span> Time Travel</a><a rel="next" href="zero_copy_clone.html"><span>Next &rarr;</span> Zero-copy cloning</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

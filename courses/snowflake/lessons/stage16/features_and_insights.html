@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 57 of 62</nav>
   <article>
 <h1>Feature Store, Classification and Top Insights</h1>
 <blockquote>
@@ -94,7 +94,7 @@ fs.register_feature_view(feature_view=fv, version="1")
 </code></pre>
 <p><code>fs</code> is a <code>FeatureStore</code> object that points at a schema. The docs mention a Snowsight page for searching and discovering features: <strong>Machine learning &gt; Features</strong>.</p>
 <p>Two cautions. A Snowflake-managed feature view is a dynamic table, and it refreshes on a warehouse: it keeps costing credits until you drop it or suspend it. And the docs pages for the Feature Store do not state an edition. Check your account’s edition before you rely on it. A trial account is not the place to find out, so this lesson stays read-along.</p>
-<p><img alt="Classification and Top Insights are ML functions you call with a method, the Feature Store keeps model inputs as entities and feature views, a managed feature view is a dynamic table that keeps costing credits, and all three are read along." src="../../images/stage16/features_and_insights/three_tools.png" loading="lazy"></p>
+<p><img alt="Classification and Top Insights are ML functions you call with a method, the Feature Store keeps model inputs as entities and feature views, a managed feature view is a dynamic table that keeps costing credits, and all three are read along." src="../../images/stage16/features_and_insights/three_tools.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Where this leaves you</h2>
 <table>
 <thead>
@@ -132,7 +132,7 @@ fs.register_feature_view(feature_view=fv, version="1")
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="model_registry_and_experiments.html"><span>&larr; Previous</span> Model Registry and Experiments</a><a rel="next" href="../stage17/snowpark_connect_for_spark.html"><span>Next &rarr;</span> Snowpark Connect: Spark code on Snowflake</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

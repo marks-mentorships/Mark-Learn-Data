@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/timestamps/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Timestamps and time zones, the short comic | Learn Data</title>
+<meta name="description" content="A timestamp is a moment or a clock on a wall, and its type tells you which. Store the moment, remember the place, and decide whose day you count.">
+<meta property="og:title" content="Timestamps and time zones, the short comic | Learn Data">
+<meta property="og:description" content="A timestamp is a moment or a clock on a wall, and its type tells you which. Store the moment, remember the place, and decide whose day you count.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/timestamps/">
+<meta property="og:image" content="https://marklearndata.com/comics/timestamps/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Timestamps and time zones.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/timestamps/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="timestamps" data-course="sql">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/timestamps-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Timestamps and time zones</span></h1>
+  <p class="lede">A timestamp is a moment or a clock on a wall, and its type tells you which. Store the moment, remember the place, and decide whose day you count. 12 pages: scroll to read, or <a href="../../pdfs/timestamps-comic.pdf" download>download the PDF</a> (2.9 MB). To work with it yourself, take <a href="../../courses/sql/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. One booking, four ways to write its time: epoch, UTC, with an offset (TZ), or a bare clock time (NTZ). Three name the moment, the fourth does not.">
+  <img src="images/1-01-two-totals.png" srcset="images/1-01-two-totals.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. One dashboard can show two totals for one day, because it cuts the day in the time zone of whoever looks. an sees 4,500,000 VND for 4 january, linh sees 0.">
+  <img src="images/1-02-one-moment-three-clocks.png" srcset="images/1-02-one-moment-three-clocks.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. One moment has many clock times. 10:30 in Hanoi is 03:30 in UTC, the reference clock, and 22:30 the evening before in New York.">
+  <img src="images/1-03-epoch.png" srcset="images/1-03-epoch.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Epoch time, or Unix time, counts the seconds since 1 january 1970, 00:00 UTC. booking 44 is 1578108600, one number for everybody.">
+  <img src="images/1-04-seconds-or-milliseconds.png" srcset="images/1-04-seconds-or-milliseconds.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Some systems count seconds, others milliseconds. read 1578108600000 as seconds and booking 44 lands in the year 51978. read 1578108600 as milliseconds and it is 1970.">
+  <img src="images/1-05-utc-and-offset.png" srcset="images/1-05-utc-and-offset.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. UTC is the clock everybody agrees on, and an offset says how far a local clock is from it. 10:30+07 and 03:30Z are the same moment.">
+  <img src="images/1-06-ntz.png" srcset="images/1-06-ntz.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. NTZ (no time zone) keeps only what the clock on the wall said, so nobody can say which moment it was. That is right for &quot;check-in from 14:00&quot;.">
+  <img src="images/1-07-ltz-and-tz.png" srcset="images/1-07-ltz-and-tz.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. LTZ (local time zone) keeps the moment and shows it in the time zone of whoever asks. TZ keeps the moment and its offset, such as +07. but +07 is not a place.">
+  <img src="images/1-08-same-word-other-meaning.png" srcset="images/1-08-same-word-other-meaning.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Plain TIMESTAMP is a wall clock in Postgres and a moment in BigQuery. in Postgres, timestamptz means &quot;with time zone&quot;, but it does not keep the zone.">
+  <img src="images/1-09-whose-day.png" srcset="images/1-09-whose-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A date needs a place too. 02:30 on the 4th in Hanoi is still the 3rd in UTC, so convert to the business time zone first, then take the date.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Something happened: store the moment, and the place next to it. a plan on a wall clock: NTZ and the name of the zone. a daily report: one business time zone, converted once, for all reports.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A timestamp is either a moment or a clock on a wall. Store the moment, remember the place, and decide whose day you count.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

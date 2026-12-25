@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 9 of 21</nav>
   <article>
 <h1>Modules and the main guard</h1>
 <h2>A module is a file</h2>
@@ -115,7 +115,7 @@ print(noisy.double(4))
     print(hello("An"))
 </code></pre>
 <p>It is called the <strong>main guard</strong>. Put the code that does things under it. Keep functions outside it, so other files can import them.</p>
-<p><img alt="Two files side by side, price_report.py and price_tools.py. When you start price_report.py, the import, the function and the main block all run. When a test imports it, the function loads and the main block is grey: it does not run." src="../../images/stage3/modules_and_main/01_run_or_import.png" loading="lazy"></p>
+<p><img alt="Two files side by side, price_report.py and price_tools.py. When you start price_report.py, the import, the function and the main block all run. When a test imports it, the function loads and the main block is grey: it does not run." src="../../images/stage3/modules_and_main/01_run_or_import.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Worked example</h2>
 <p><code>greet.py</code>, as above, and a second file <code>welcome.py</code> in the same folder:</p>
 <pre><code class="language-python">from greet import hello
@@ -140,8 +140,28 @@ print(hello("Linh"))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Use another file</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>if __name__ == &quot;__main__&quot;:</code> protect?</legend>
+      <button type="button" class="choice"><b>a</b> Functions, so other files cannot import them</button>
+      <button type="button" class="choice"><b>b</b> The file, so that nobody can edit it by accident</button>
+      <button type="button" class="choice" data-correct><b>c</b> Code that should not run on import</button>
+      <button type="button" class="choice"><b>d</b> Variables, so that their values cannot change</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The condition is true only for the file you started. When another file imports this one, the block under it is skipped. Functions outside the block can still be imported.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="comprehensions_and_sorting.html"><span>&larr; Previous</span> Comprehensions and sorting</a><a rel="next" href="../stage4/files_csv_json.html"><span>Next &rarr;</span> Text, CSV and JSON files</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

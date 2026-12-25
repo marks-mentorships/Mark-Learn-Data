@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 53 of 53</nav>
   <article>
 <h1>Forks and upstream</h1>
 <p>Most open-source projects do not give strangers write access. You still can help. You make your own copy of the project, change that, and ask the owners to take your change. This lesson shows how. It is the last lesson of the course.</p>
@@ -48,7 +48,7 @@
 <li>A <strong>fork</strong> is a copy on GitHub, in your own account. You own it, so you can push to it.</li>
 </ul>
 <p>You usually do both: fork the project, then clone your fork.</p>
-<p><img alt="The original marks-mentorships/learn_terminal on GitHub, an arrow labelled fork to your fork you/learn_terminal (highlighted), and across a vertical line an arrow labelled clone to ~/learn_terminal on your laptop. The caption says you cannot push to the original, so you push to your fork." src="../../images/stage11/forks_upstream/01_fork_vs_clone.png" loading="lazy"></p>
+<p><img alt="The original marks-mentorships/learn_terminal on GitHub, an arrow labelled fork to your fork you/learn_terminal (highlighted), and across a vertical line an arrow labelled clone to ~/learn_terminal on your laptop. The caption says you cannot push to the original, so you push to your fork." src="../../images/stage11/forks_upstream/01_fork_vs_clone.png" width="2000" height="900" loading="lazy"></p>
 <h2>Fork and clone in one command</h2>
 <pre><code class="language-bash">gh repo fork marks-mentorships/learn_terminal --clone
 </code></pre>
@@ -68,7 +68,7 @@ upstream    git@github.com:marks-mentorships/learn_terminal.git (fetch)
 upstream    git@github.com:marks-mentorships/learn_terminal.git (push)
 </code></pre>
 <p>(<code>you</code> is your GitHub name. The URLs start with <code>https://github.com/</code> if your <code>gh</code> uses HTTPS.)</p>
-<p><img alt="The output of git remote -v. Two origin lines point to git@github.com:you/learn_terminal.git and two upstream lines, highlighted, point to the marks-mentorships repo. A black arrow labelled push goes from origin to your fork. A blue arrow labelled fetch goes from upstream to the original." src="../../images/stage11/forks_upstream/02_two_remotes.png" loading="lazy"></p>
+<p><img alt="The output of git remote -v. Two origin lines point to git@github.com:you/learn_terminal.git and two upstream lines, highlighted, point to the marks-mentorships repo. A black arrow labelled push goes from origin to your fork. A blue arrow labelled fetch goes from upstream to the original." src="../../images/stage11/forks_upstream/02_two_remotes.png" width="2000" height="1000" loading="lazy"></p>
 <ul>
 <li><strong><code>origin</code></strong> is your fork. You push here.</li>
 <li><strong><code>upstream</code></strong> is the original project. You fetch from here to stay current.</li>
@@ -92,7 +92,7 @@ git push origin main
 <li><code>git merge upstream/main</code> brings them into your <code>main</code>. When you have no commits of your own on <code>main</code>, this is a fast-forward: your <code>main</code> slides forward.</li>
 <li><code>git push origin main</code> updates your fork on GitHub.</li>
 </ul>
-<p><img alt="Before: a row of four commits, 3f1a9c2 Add lesson 1, 8d20b7e Fix typo, c41e5a9 Add lesson 2, 0b7f6d3 Add lesson 3. The label main (your fork) sits on 8d20b7e and upstream/main on 0b7f6d3. The three commands are listed, with gh repo sync in blue. After: main equals upstream/main equals 0b7f6d3." src="../../images/stage11/forks_upstream/03_sync_fork.png" loading="lazy"></p>
+<p><img alt="Before: a row of four commits, 3f1a9c2 Add lesson 1, 8d20b7e Fix typo, c41e5a9 Add lesson 2, 0b7f6d3 Add lesson 3. The label main (your fork) sits on 8d20b7e and upstream/main on 0b7f6d3. The three commands are listed, with gh repo sync in blue. After: main equals upstream/main equals 0b7f6d3." src="../../images/stage11/forks_upstream/03_sync_fork.png" width="2000" height="1000" loading="lazy"></p>
 <p>One command does the same on GitHub’s side:</p>
 <pre><code class="language-bash">gh repo sync you/learn_terminal
 git pull
@@ -111,7 +111,7 @@ git pull
 gh pr create --fill
 </code></pre>
 <p><code>gh pr create</code> sees that the repo is a fork, so it opens the pull request <strong>against the original</strong>. <code>--fill</code> takes the title and body from your commit. The pull request goes from <code>you:fix-typo</code> to <code>marks-mentorships:main</code>.</p>
-<p><img alt="A stick figure pointing at your fork, which holds a branch fix-typo and main. A blue arrow labelled pull request goes from fix-typo to main in the original repo marks-mentorships/learn_terminal, where main is highlighted. The commands git push -u origin fix-typo and gh pr create --fill are written under it." src="../../images/stage11/forks_upstream/04_pr_from_fork.png" loading="lazy"></p>
+<p><img alt="A stick figure pointing at your fork, which holds a branch fix-typo and main. A blue arrow labelled pull request goes from fix-typo to main in the original repo marks-mentorships/learn_terminal, where main is highlighted. The commands git push -u origin fix-typo and gh pr create --fill are written under it." src="../../images/stage11/forks_upstream/04_pr_from_fork.png" width="2000" height="1000" loading="lazy"></p>
 <p>The owners can then comment, ask for changes, or merge. When you push more commits to <code>fix-typo</code>, the pull request updates by itself.</p>
 <h2>Open-source manners</h2>
 <ul>
@@ -147,8 +147,37 @@ gh pr create --fill
 <p>Finished? You are ready for <strong>learn_dbt</strong>, <strong>learn_airflow</strong> and <strong>learn_spark</strong>. All three keep their code in Git, so the habits from this course will pay off at once.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_protection.html"><span>&larr; Previous</span> Branch protection and rulesets</a></nav>
-  <aside class="run">
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. After <code>gh repo fork owner/repo --clone</code>, which remote is your own fork?</legend>
+      <button type="button" class="choice"><b>a</b> <code>upstream</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>origin</code></button>
+      <button type="button" class="choice"><b>c</b> <code>fork</code></button>
+      <button type="button" class="choice"><b>d</b> <code>main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh</code> names your fork <code>origin</code> and the original project <code>upstream</code>. You push to <code>origin</code> and fetch from <code>upstream</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Your fork's <code>main</code> is behind the original project. Which commands bring it up to date?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git push upstream main</code>, then <code>git pull origin main</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git fetch upstream</code>, then <code>git merge upstream/main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git remote remove origin</code>, then <code>git clone</code> again</button>
+      <button type="button" class="choice"><b>d</b> <code>git pull origin main</code>, then <code>git push upstream main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch upstream</code> downloads the new commits and <code>git merge upstream/main</code> brings them into your <code>main</code>. Then <code>git push origin main</code> updates your fork. <code>git pull origin main</code> only pulls from your own fork, which is just as old.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You want to add a big new feature to an open-source project. What is the polite first step?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Open an issue to ask the owners if they want it</button>
+      <button type="button" class="choice"><b>b</b> Send a pull request with the whole feature at once</button>
+      <button type="button" class="choice"><b>c</b> Push the feature to the project's <code>main</code> branch</button>
+      <button type="button" class="choice"><b>d</b> Fork the project and keep the feature private</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A big change may not fit the project. Open an issue first and agree on it. Then send small pull requests, and read <code>CONTRIBUTING.md</code> before you start.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_protection.html"><span>&larr; Previous</span> Branch protection and rulesets</a><a rel="next" href="../../../sql/index.html"><span>Next course &rarr;</span> SQL</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

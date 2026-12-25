@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 26 of 36</nav>
   <article>
 <h1>Oh My Zsh: themes and plugins (Mac, optional)</h1>
 <p><strong>This lesson is optional.</strong> There is no exercise. Your terminal already works. Oh My Zsh just makes it prettier and a bit friendlier. Skip it if you like your terminal as it is.</p>
@@ -48,13 +48,13 @@
 <li><strong>Themes</strong> change what your prompt looks like (the text before your cursor). Some show the current Git branch.</li>
 <li><strong>Plugins</strong> add shortcuts and features, for example short aliases for Git commands.</li>
 </ul>
-<p><img alt="Before: the plain zsh prompt sam@macbook ~ %. After: the Oh My Zsh prompt with an arrow, the folder name shop and the Git branch main." src="../../images/stage6/oh_my_zsh/01_prompt_before_after.png" loading="lazy"></p>
+<p><img alt="Before: the plain zsh prompt sam@macbook ~ %. After: the Oh My Zsh prompt with an arrow, the folder name shop and the Git branch main." src="../../images/stage6/oh_my_zsh/01_prompt_before_after.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Warning: it rewrites <code>~/.zshrc</code></h2>
 <p>You learned in stage 5 that <code>~/.zshrc</code> holds your aliases, exports and PATH changes. The Oh My Zsh installer <strong>replaces</strong> that file with its own template. Oh My Zsh saves your old one as <code>~/.zshrc.pre-oh-my-zsh</code>, but do not count on it. <strong>Make your own backup first:</strong></p>
 <pre><code class="language-bash">cp ~/.zshrc ~/.zshrc.bak
 </code></pre>
 <p>After the install, open the backup and copy back the lines you still need (your aliases, <code>export</code> lines, PATH lines) to the <strong>bottom</strong> of the new <code>~/.zshrc</code>. Then run <code>source ~/.zshrc</code>.</p>
-<p><img alt="Step 1: cp copies ~/.zshrc to ~/.zshrc.bak. Step 2: the installer replaces ~/.zshrc with its own template. Step 3: you copy your alias and export lines from the backup to the bottom of the new file." src="../../images/stage6/oh_my_zsh/02_zshrc_backup.png" loading="lazy"></p>
+<p><img alt="Step 1: cp copies ~/.zshrc to ~/.zshrc.bak. Step 2: the installer replaces ~/.zshrc with its own template. Step 3: you copy your alias and export lines from the backup to the bottom of the new file." src="../../images/stage6/oh_my_zsh/02_zshrc_backup.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Install</h2>
 <p>Use only the command from the official site, <a href="https://ohmyz.sh">ohmyz.sh</a>:</p>
 <pre><code class="language-bash">sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -68,7 +68,7 @@
 <pre><code class="language-bash">ZSH_THEME="robbyrussell"
 </code></pre>
 <p>Change the name between the quotes, then run <code>source ~/.zshrc</code>. Good starting points: <code>robbyrussell</code> (the default), <code>agnoster</code> (needs a special font), <code>random</code> (a surprise each time you open a terminal). The full list with screenshots is on the Oh My Zsh wiki.</p>
-<p><img alt="The new ~/.zshrc file with ZSH_THEME on top for the prompt theme, the plugins line with names separated by spaces, the source line, and a spot at the bottom for your own aliases. Then run source ~/.zshrc." src="../../images/stage6/oh_my_zsh/03_zshrc_anatomy.png" loading="lazy"></p>
+<p><img alt="The new ~/.zshrc file with ZSH_THEME on top for the prompt theme, the plugins line with names separated by spaces, the source line, and a spot at the bottom for your own aliases. Then run source ~/.zshrc." src="../../images/stage6/oh_my_zsh/03_zshrc_anatomy.png" width="2000" height="1000" loading="lazy"></p>
 <h3>A theme to try: <code>jonathan</code></h3>
 <p><code>jonathan</code> draws a line across the whole window. It shows your folder and Git branch on the first line, plus the time, your user name and your computer name. It needs no special font. The top of your <code>~/.zshrc</code> looks like this:</p>
 <pre><code class="language-bash"># Path to your Oh My Zsh installation.
@@ -82,7 +82,7 @@ source $ZSH/oh-my-zsh.sh
 <pre><code class="language-bash">alias refresh='source ~/.zshrc'
 </code></pre>
 <p>To switch themes later, change the <code>ZSH_THEME</code> value, save, and type <code>refresh</code>.</p>
-<p><img alt="In ~/.zshrc, ZSH_THEME=&quot;jonathan&quot; sets the look and plugins=(git) is where plugins go. Change ZSH_THEME, run refresh, which is source ~/.zshrc, and you get the new prompt." src="../../images/stage6/oh_my_zsh/06_jonathan_theme.png" loading="lazy"></p>
+<p><img alt="In ~/.zshrc, ZSH_THEME=&quot;jonathan&quot; sets the look and plugins=(git) is where plugins go. Change ZSH_THEME, run refresh, which is source ~/.zshrc, and you get the new prompt." src="../../images/stage6/oh_my_zsh/06_jonathan_theme.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Plugins</h2>
 <p>Plugins are listed in <code>~/.zshrc</code>:</p>
 <pre><code class="language-bash">plugins=(git)
@@ -94,12 +94,12 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.
 <p>Then add them to the list (separated by spaces, not commas):</p>
 <pre><code class="language-bash">plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 </code></pre>
-<p><img alt="The folder ~/.oh-my-zsh/custom/plugins holds example, zsh-autosuggestions and zsh-syntax-highlighting. The names in plugins=(...) must match those folders, separated by spaces and not commas." src="../../images/stage6/oh_my_zsh/05_plugin_folders.png" loading="lazy"></p>
+<p><img alt="The folder ~/.oh-my-zsh/custom/plugins holds example, zsh-autosuggestions and zsh-syntax-highlighting. The names in plugins=(...) must match those folders, separated by spaces and not commas." src="../../images/stage6/oh_my_zsh/05_plugin_folders.png" width="2000" height="850" loading="lazy"></p>
 <ul>
 <li><code>zsh-autosuggestions</code> shows a grey hint of a past command as you type. Press the <strong>Right arrow</strong> to accept it.</li>
 <li><code>zsh-syntax-highlighting</code> colors a command green when it is valid and red when it is not.</li>
 </ul>
-<p><img alt="Left: zsh-autosuggestions shows a grey hint, tus, after you type git sta, and the Right arrow accepts it. Right: zsh-syntax-highlighting marks ls as valid and lss as a typo." src="../../images/stage6/oh_my_zsh/04_plugins.png" loading="lazy"></p>
+<p><img alt="Left: zsh-autosuggestions shows a grey hint, tus, after you type git sta, and the Right arrow accepts it. Right: zsh-syntax-highlighting marks ls as valid and lss as a typo." src="../../images/stage6/oh_my_zsh/04_plugins.png" width="2000" height="700" loading="lazy"></p>
 <p>Run <code>source ~/.zshrc</code> to try them.</p>
 <h2>How to undo it</h2>
 <pre><code class="language-bash">uninstall_oh_my_zsh
@@ -114,7 +114,7 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-~/.
 <p>Press <code>n</code> to continue.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="apt.html"><span>&larr; Previous</span> apt: an app store for the terminal (Ubuntu / WSL)</a><a rel="next" href="cli_tools.html"><span>Next &rarr;</span> CLI tools: zoxide, eza, lazygit and lzop</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

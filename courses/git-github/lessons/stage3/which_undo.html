@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 18 of 53</nav>
   <article>
 <h1>Which undo do I need?</h1>
 <h2>Ask where the mistake is</h2>
 <p>You now know five ways to undo something. Pick by <strong>where the mistake is</strong>, not by which command you remember.</p>
-<p><img alt="A decision map. The question what do you want to undo leads to five boxes: edits not staged uses git restore file; staged uses git restore --staged file; last commit not pushed uses git commit --amend or git reset; already pushed or shared uses git revert hash, highlighted; lost something uses git reflog, see Stage 9." src="../../images/stage3/which_undo/01_decision_map.png" loading="lazy"></p>
+<p><img alt="A decision map. The question what do you want to undo leads to five boxes: edits not staged uses git restore file; staged uses git restore --staged file; last commit not pushed uses git commit --amend or git reset; already pushed or shared uses git revert hash, highlighted; lost something uses git reflog, see Stage 9." src="../../images/stage3/which_undo/01_decision_map.png" width="2000" height="1150" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -80,19 +80,19 @@
 </table>
 <h2>Does it rewrite history?</h2>
 <p>This is the question that keeps you safe. <code>restore</code> and <code>revert</code> never change commits that exist. <code>--amend</code> and <code>reset</code> replace them. Replaced commits are fine while only you have them. Once you push, other people have the old ones.</p>
-<p><img alt="A table with five commands and whether they rewrite history. restore file: no. restore --staged: no. commit --amend: yes. reset: yes. revert hash: no. The yes rows are highlighted, with the note to use them only on commits you have not pushed." src="../../images/stage3/which_undo/04_rewrites_history.png" loading="lazy"></p>
+<p><img alt="A table with five commands and whether they rewrite history. restore file: no. restore --staged: no. commit --amend: yes. reset: yes. revert hash: no. The yes rows are highlighted, with the note to use them only on commits you have not pushed." src="../../images/stage3/which_undo/04_rewrites_history.png" width="2000" height="900" loading="lazy"></p>
 <h2>Worked case 1: a typo, not pushed</h2>
 <p>You committed <code>Add contcat page</code> a minute ago and have not pushed. Nobody else has the commit, so replace it:</p>
 <pre><code class="language-bash">git commit --amend -m "Add contact page"
 </code></pre>
-<p><img alt="Before: git log shows ed259b9 Add contcat page. An arrow labelled git commit --amend -m &quot;Add contact page&quot; leads to after: 4602840 Add contact page. Nobody else has the old commit, so replacing it hurts no one." src="../../images/stage3/which_undo/02_case_typo.png" loading="lazy"></p>
+<p><img alt="Before: git log shows ed259b9 Add contcat page. An arrow labelled git commit --amend -m &quot;Add contact page&quot; leads to after: 4602840 Add contact page. Nobody else has the old commit, so replacing it hurts no one." src="../../images/stage3/which_undo/02_case_typo.png" width="2000" height="800" loading="lazy"></p>
 <h2>Worked case 2: already pushed</h2>
 <p><code>Change button color to red</code> went to GitHub. Priya pulled it. Do not rewrite. Add a commit that cancels it:</p>
 <pre><code class="language-bash">git revert b3a398b
 git push
 </code></pre>
 <p>Priya runs a normal <code>git pull</code> and gets the fix.</p>
-<p><img alt="Three boxes: your laptop, GitHub and Priya's laptop. You run git revert b3a398b and git push. GitHub then holds the new commit c999a3a Revert, and Priya gets it with git pull. Nobody throws history away." src="../../images/stage3/which_undo/03_case_pushed.png" loading="lazy"></p>
+<p><img alt="Three boxes: your laptop, GitHub and Priya's laptop. You run git revert b3a398b and git push. GitHub then holds the new commit c999a3a Revert, and Priya gets it with git pull. Nobody throws history away." src="../../images/stage3/which_undo/03_case_pushed.png" width="2000" height="900" loading="lazy"></p>
 <h2>When in doubt</h2>
 <ol>
 <li>Run <code>git status</code>. It says what state you are in and prints a hint.</li>
@@ -107,8 +107,29 @@ git push
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which of these commands rewrites history, so you should use it only on commits you have not pushed?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git revert &lt;hash&gt;</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git commit --amend</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git restore --staged &lt;file&gt;</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git restore &lt;file&gt;</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--amend</code> and <code>reset</code> replace commits. <code>restore</code> only changes files and the staging area, and <code>revert</code> only adds a commit. The first two are for local commits. Use revert once a commit is shared.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You ran <code>git reset --hard</code> and then realised you needed one of the commits you removed. Where do you look first?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git log --all</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git status</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>git reflog</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git diff HEAD</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The reflog is Git's diary of where <code>HEAD</code> has been. It still lists commits that no branch points to. Stage 9 shows how to get one back.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="revert_commit.html"><span>&larr; Previous</span> git revert: undo a commit safely</a><a rel="next" href="../stage4/what_is_a_branch.html"><span>Next &rarr;</span> What a branch is</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

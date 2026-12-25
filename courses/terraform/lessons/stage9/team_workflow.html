@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 18 of 19</nav>
   <article>
 <h1>Review, test, apply</h1>
 <p>Alone, you read the plan and type <code>yes</code>. In a team, someone else must see the change before it happens. This page shows the way from an idea to production.</p>
@@ -50,7 +50,7 @@
 <li>A colleague <strong>reviews</strong> the code and the plan.</li>
 <li>Someone, or a program, <strong>applies</strong> that plan.</li>
 </ol>
-<p><img alt="A conveyor belt with five stations: pull request, checks, plan posted as a comment, a person with a stamp, and apply. A file named tfplan rides the belt from the plan, past the review, to apply." src="../../images/stage9/team_workflow/01_the_belt.png" loading="lazy"></p>
+<p><img alt="A conveyor belt with five stations: pull request, checks, plan posted as a comment, a person with a stamp, and apply. A file named tfplan rides the belt from the plan, past the review, to apply." src="../../images/stage9/team_workflow/01_the_belt.png" width="2000" height="1000" loading="lazy"></p>
 <h2>The checks in CI</h2>
 <p><strong>CI</strong> is a server that runs commands on every pull request. For Terraform it usually runs these, after <code>terraform init</code>:</p>
 <table>
@@ -249,8 +249,17 @@ Success! 2 passed, 0 failed.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Apply exactly the plan that was reviewed</li>
+      <li>Write a test</li>
+      <li>Final exercise: a small data lake</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/import_and_drift.html"><span>&larr; Previous</span> When reality and code disagree</a><a rel="next" href="whats_next.html"><span>Next &rarr;</span> What to learn next</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

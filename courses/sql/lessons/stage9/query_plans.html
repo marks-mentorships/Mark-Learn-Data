@@ -13,6 +13,7 @@
 <script src="../../../../site.js" defer></script>
 <!-- /chrome:head -->
 <link rel="stylesheet" href="../../../lessons.css">
+<script src="../../run.js" defer></script>
 </head>
 <body>
 <!-- chrome:top -->
@@ -38,7 +39,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 19 of 20</nav>
   <article>
 <h1>Reading a query plan</h1>
 <p>Linh says: “This report is slow. Why?” You cannot answer by looking at the SQL alone. You need to see what the database does with it. This page shows how.</p>
@@ -52,7 +53,7 @@
 <p>Type either one in the DuckDB shell in your second tab, with the query and a <code>;</code>.</p>
 <h2>Read from the bottom up</h2>
 <p>A plan is a tree of boxes. The data starts in the bottom boxes, which read the tables. It flows up, step by step, to the top box. So read it from the bottom.</p>
-<p><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.png" loading="lazy"></p>
+<p><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.png" width="2000" height="1180" loading="lazy"></p>
 <h2>Worked example</h2>
 <pre><code class="language-sql">EXPLAIN SELECT b.id, l.title
 FROM bookings AS b
@@ -210,8 +211,87 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Read a plan</li>
+      <li>Find the missing join</li>
+      <li>Give the scan a range</li>
+      <li>The founder's report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In which direction do you read a DuckDB query plan to follow the data?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> From the bottom boxes up to the top</button>
+      <button type="button" class="choice"><b>b</b> From the top box down to the bottom ones</button>
+      <button type="button" class="choice"><b>c</b> From the left box across to the right</button>
+      <button type="button" class="choice"><b>d</b> From the largest box to the smallest one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The bottom boxes scan the tables. Their rows flow up through joins and groups to the top step.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>EXPLAIN ANALYZE</code> do that plain <code>EXPLAIN</code> does not?</legend>
+      <button type="button" class="choice"><b>a</b> It rewrites your query into a faster form and saves it</button>
+      <button type="button" class="choice" data-correct><b>b</b> It runs the query and shows the real row counts</button>
+      <button type="button" class="choice"><b>c</b> It checks the spelling of the query without planning it</button>
+      <button type="button" class="choice"><b>d</b> It adds indexes to the tables that the query reads</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>EXPLAIN</code> shows the plan with estimates, marked with <code>~</code>. <code>EXPLAIN ANALYZE</code> runs the query and reports what really happened.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A plan shows a <code>Cross Product</code> that you did not expect. What is the most likely cause?</legend>
+      <button type="button" class="choice"><b>a</b> The tables are too small for the database to sort</button>
+      <button type="button" class="choice"><b>b</b> A column in <code>SELECT</code> has the same name in two tables</button>
+      <button type="button" class="choice" data-correct><b>c</b> A join condition is missing</button>
+      <button type="button" class="choice"><b>d</b> The query has an <code>ORDER BY</code> but no <code>LIMIT</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A Cross Product puts every row next to every row. It almost always means that two tables have no condition that connects them.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Table <code>a</code> has 24 rows and table <code>b</code> has 8 rows. How many rows does <code>SELECT * FROM a, b;</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> 320</button>
+      <button type="button" class="choice"><b>b</b> 240</button>
+      <button type="button" class="choice"><b>c</b> 128</button>
+      <button type="button" class="choice" data-correct><b>d</b> 192</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With no condition, each of the 24 rows meets each of the 8 rows: 24 times 8 is 192.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A scan box says <code>Projections: id, listing_id</code> and <code>Filters: status = 'confirmed'</code>. What does it tell you?</legend>
+      <button type="button" class="choice"><b>a</b> It reads all columns, then sorts them by <code>status</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> It returns the columns <code>id</code> and <code>listing_id</code>, and tests <code>status</code> while reading</button>
+      <button type="button" class="choice"><b>c</b> It creates a new table with three columns</button>
+      <button type="button" class="choice"><b>d</b> It joins <code>id</code> to <code>listing_id</code> where the two rows both have the <code>status</code> value confirmed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Projections are the columns the scan hands on. Filters are conditions tested while the table is read.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. Why is a range on <code>created_at</code> better than <code>strftime(created_at, '%Y-%m') = '2020-04'</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The range can skip blocks of rows using their smallest and largest values</button>
+      <button type="button" class="choice"><b>b</b> The range returns more rows, so that no booking from April can be missed at all</button>
+      <button type="button" class="choice"><b>c</b> <code>strftime</code> changes the stored dates into text for good</button>
+      <button type="button" class="choice"><b>d</b> The range sorts the table before it reads it</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Both return the same rows. With <code>strftime</code>, the database must turn every value into text before it can test it, so it cannot skip blocks by their dates.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. On <code>bookings</code>, with 240 rows, query A takes 0.002s and query B takes 0.004s. What can you conclude?</legend>
+      <button type="button" class="choice"><b>a</b> B will be twice as slow on any table of any size</button>
+      <button type="button" class="choice" data-correct><b>b</b> Very little: compare the steps and row counts</button>
+      <button type="button" class="choice"><b>c</b> A reads exactly half as much data as B does</button>
+      <button type="button" class="choice"><b>d</b> B has a Cross Product somewhere in its plan</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> On a tiny table, times are almost noise and they change from run to run. The plan steps and row counts tell you more.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>8. A report needs every city with its number of bookings, its paid money (0 for cities without any) and a rank. A booking can have several payments. Which plan is right?</legend>
+      <button type="button" class="choice"><b>a</b> Join all tables with <code>JOIN</code>, then <code>SUM</code> and sort by the total</button>
+      <button type="button" class="choice"><b>b</b> <code>LEFT JOIN</code> the payments directly, then use <code>DISTINCT</code> to remove the repeated rows</button>
+      <button type="button" class="choice" data-correct><b>c</b> Sum payments per booking in a CTE, <code>LEFT JOIN</code> from <code>cities</code>, then <code>RANK()</code></button>
+      <button type="button" class="choice"><b>d</b> Use <code>RANK()</code> on <code>payments</code> and keep rank 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The CTE stops the fan-out that would count bookings twice, the <code>LEFT JOIN</code>s keep cities with nothing, and the window function ranks the totals without removing rows.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/running_lag.html"><span>&larr; Previous</span> Running totals and LAG</a><a rel="next" href="next_steps.html"><span>Next &rarr;</span> Where to go next</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

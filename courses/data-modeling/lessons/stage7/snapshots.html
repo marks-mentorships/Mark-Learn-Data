@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 15 of 20</nav>
   <article>
 <h1>Transactions and periodic snapshots</h1>
 <p>A <strong>fact table</strong> can have three different shapes. This lesson shows two of them. The next lesson shows the third.</p>
@@ -56,7 +56,7 @@
 <h2>Periodic snapshot</h2>
 <p>A <strong>periodic snapshot</strong> has one row per thing per period. Here that is one row per listing and month.</p>
 <p>The row exists <strong>also when nothing happened</strong>. A listing with no booked nights in March still has a row, with 0.</p>
-<p><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" loading="lazy"></p>
+<p><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Build it dense</h2>
 <p>A snapshot with a row for every pair is called <strong>dense</strong>. A plain <code>GROUP BY</code> does not give you that. <code>booking_nights</code> has one row per booked night, so a month without nights has nothing to group:</p>
 <pre><code class="language-sql">SELECT date_trunc('month', night)::DATE AS month_start, listing_id, count(*) AS nights_booked
@@ -161,8 +161,61 @@ WHERE listing_id = 8 AND month_start &lt; DATE '2020-04-01';
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build a monthly snapshot</li>
+      <li>Sum over listings, not over months</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Three questions: (1) How much money came in on May 3? (2) How full was each listing in May? (3) How long from booking to check-in? Which kind of fact table fits each, in order?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Transaction, periodic snapshot, accumulating snapshot</button>
+      <button type="button" class="choice"><b>b</b> Periodic snapshot, transaction fact, accumulating snapshot</button>
+      <button type="button" class="choice"><b>c</b> Transaction, accumulating snapshot, periodic snapshot</button>
+      <button type="button" class="choice"><b>d</b> Accumulating snapshot, periodic snapshot, transaction</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Money coming in is a set of events, so use a transaction fact. How full a listing was in a month needs one row per listing and month. Time between steps needs one row per booking with a date per step.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is the grain of <code>fct_listing_month</code>?</legend>
+      <button type="button" class="choice"><b>a</b> One row per booked night</button>
+      <button type="button" class="choice" data-correct><b>b</b> One row per listing and month</button>
+      <button type="button" class="choice"><b>c</b> One row per booking in each month</button>
+      <button type="button" class="choice"><b>d</b> One row per listing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A periodic snapshot has one row per thing per period. Here the thing is a listing and the period is a month.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A listing has these nights booked: January 0, February 6, March 0. The snapshot has no rows for months with nothing. What does <code>avg(nights_booked)</code> return for this listing?</legend>
+      <button type="button" class="choice"><b>a</b> <code>2.0</code></button>
+      <button type="button" class="choice"><b>b</b> <code>0.0</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>6.0</code></button>
+      <button type="button" class="choice"><b>d</b> <code>3.0</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Only the February row exists, so the average is 6. With a row of 0 for January and March, the average is 2, which is right. That is why the snapshot keeps months with nothing.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Which statement is true for <code>nights_booked</code> and <code>reviews_to_date</code> in the monthly snapshot?</legend>
+      <button type="button" class="choice"><b>a</b> Both can be summed over listings and over months</button>
+      <button type="button" class="choice"><b>b</b> Neither can be summed over listings</button>
+      <button type="button" class="choice"><b>c</b> <code>nights_booked</code> can be summed over listings only</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>reviews_to_date</code> cannot be summed over months</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>reviews_to_date</code> is semi-additive: earlier reviews are still inside later months. <code>nights_booked</code> is additive, because each night is in one month only.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A listing has <code>reviews_to_date</code> of 2 in January, 5 in February and 11 in March. What is the value for quarter 1?</legend>
+      <button type="button" class="choice"><b>a</b> <code>18</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>11</code></button>
+      <button type="button" class="choice"><b>c</b> <code>6</code></button>
+      <button type="button" class="choice"><b>d</b> <code>2</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Take the last value of the period, which is March. Adding the months gives 18, which counts January's reviews three times.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/loading_history.html"><span>&larr; Previous</span> Load new versions every day</a><a rel="next" href="accumulating_snapshots.html"><span>Next &rarr;</span> Accumulating snapshots</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

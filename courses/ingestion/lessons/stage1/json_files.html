@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 4 of 19</nav>
   <article>
 <h1>JSON, JSON Lines and folders of files</h1>
 <p>The payment tool that Linh pays for drops one file per day into <code>data/files</code>. An has three of them, from 2020-01-10 to 2020-01-12.</p>
@@ -112,7 +112,7 @@
 </code></pre>
 <p><code>now()</code> is the current time, so yours will be different. It is a <code>TIMESTAMP WITH TIME ZONE</code>, and the exercise accepts it as it is.</p>
 <h2>Two columns for every load</h2>
-<p><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" loading="lazy"></p>
+<p><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" width="2000" height="1050" loading="lazy"></p>
 <p>Add these two to every table you load:</p>
 <ul>
 <li><strong>source file</strong>: which file the row came from. When a number looks wrong, you know which file to open.</li>
@@ -134,8 +134,53 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load JSON Lines with a nested field</li>
+      <li>Load a folder of daily files</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A program adds one payment at a time to the end of a file. Why is JSON Lines easier for that than a JSON array?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Each line is a whole object, with no closing bracket to move</button>
+      <button type="button" class="choice"><b>b</b> JSON Lines stores every value on a line with its own fixed type</button>
+      <button type="button" class="choice"><b>c</b> A JSON array cannot hold an object nested inside another</button>
+      <button type="button" class="choice"><b>d</b> JSON Lines files are always compressed, so they stay small</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> In JSON Lines you just write one more line. A JSON array ends with <code>]</code>, so a new object has to go before it. Both can hold nested objects.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>method</code> is a STRUCT. A cash payment has no <code>last4</code> key. What does <code>method.last4</code> give for that row?</legend>
+      <button type="button" class="choice"><b>a</b> An error, because the key is missing on that line</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, and the row is still in the result</button>
+      <button type="button" class="choice"><b>c</b> An empty string, as for any missing text value</button>
+      <button type="button" class="choice"><b>d</b> The <code>last4</code> of the card payment on the line above</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB builds one STRUCT shape for the column. A key that a line does not have is <code>NULL</code> in that row.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An's computer is in Hanoi (UTC+7). <code>read_json</code> gave <code>paid_at</code> the type <code>TIMESTAMP WITH TIME ZONE</code>, and one value is <code>2020-01-10T23:59:30Z</code>. What does <code>CAST(paid_at AS TIMESTAMP)</code> give?</legend>
+      <button type="button" class="choice"><b>a</b> <code>2020-01-10 23:59:30</code>, the UTC time</button>
+      <button type="button" class="choice"><b>b</b> <code>2020-01-10 16:59:30</code>, seven hours back</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>2020-01-11 06:59:30</code>, the next day</button>
+      <button type="button" class="choice"><b>d</b> An error, because of the letter <code>Z</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A plain cast gives the local time of the computer, here seven hours ahead of UTC, so the payment lands on the wrong day. <code>paid_at AT TIME ZONE 'UTC'</code> gives <code>2020-01-10 23:59:30</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Linh says one payment amount in the warehouse looks wrong. Three daily files were loaded. What tells An which file to open?</legend>
+      <button type="button" class="choice"><b>a</b> The <code>loaded_at</code> value, which is the same for all three</button>
+      <button type="button" class="choice"><b>b</b> The <code>payment_id</code>, which holds the date of the file</button>
+      <button type="button" class="choice"><b>c</b> The order of the rows, which always follows the files</button>
+      <button type="button" class="choice" data-correct><b>d</b> The <code>source_file</code> column, filled from <code>filename</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>filename = true</code> records the file for each row. <code>loaded_at</code> says when the load ran, not which file a row came from, and a table has no guaranteed row order.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_as_text.html"><span>&larr; Previous</span> CSV files are only text</a><a rel="next" href="../stage2/http_requests.html"><span>Next &rarr;</span> Requests, answers and status codes</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

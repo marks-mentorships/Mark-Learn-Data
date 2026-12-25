@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 5 of 53</nav>
   <article>
 <h1>git init and git status</h1>
 <h2>What is a repository?</h2>
@@ -48,7 +48,7 @@
 <li>The <code>.git</code> folder holds every saved snapshot (commit), the branch names, and the repo’s settings.</li>
 <li>Delete <code>.git</code> and the folder is just a normal folder again. The history is gone, the files stay.</li>
 </ul>
-<p><img alt="A project folder with three files and a highlighted hidden .git folder, with an arrow to a box that lists what .git holds: HEAD, config, objects and refs." src="../../images/stage1/git_init/01_hidden_git.png" loading="lazy"></p>
+<p><img alt="A project folder with three files and a highlighted hidden .git folder, with an arrow to a box that lists what .git holds: HEAD, config, objects and refs." src="../../images/stage1/git_init/01_hidden_git.png" width="2000" height="900" loading="lazy"></p>
 <p>You never edit <code>.git</code> by hand. Git commands do it for you.</p>
 <h2>Turn a folder into a repo</h2>
 <pre><code class="language-bash">git init
@@ -67,7 +67,7 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 </code></pre>
 <p>This is the status of the <strong>course’s own repo</strong>, <code>learn_git_github</code>. Git does not only look in the current folder for <code>.git</code>. It checks the folder, then its parent, then the parent’s parent, until it finds one.</p>
-<p><img alt="Three nested folders: learn_git_github has a .git and is marked found it, playground and git_init have none, and an arrow goes up from git_init to learn_git_github." src="../../images/stage1/git_init/02_walk_up.png" loading="lazy"></p>
+<p><img alt="Three nested folders: learn_git_github has a .git and is marked found it, playground and git_init have none, and an arrow goes up from git_init to learn_git_github." src="../../images/stage1/git_init/02_walk_up.png" width="2000" height="900" loading="lazy"></p>
 <p>Which repo are you in? Ask Git:</p>
 <pre><code class="language-bash">git rev-parse --show-toplevel
 </code></pre>
@@ -103,7 +103,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 <li><code>No commits yet</code>: nothing is saved yet.</li>
 <li><strong>Untracked files</strong>: files Git sees in the folder but does not follow. The next lessons turn them into commits.</li>
 </ul>
-<p><img alt="The git_init folder with a new highlighted .git folder, an arrow to git status output that says On branch main, No commits yet and lists three untracked files." src="../../images/stage1/git_init/03_after_init.png" loading="lazy"></p>
+<p><img alt="The git_init folder with a new highlighted .git folder, an arrow to git status output that says On branch main, No commits yet and lists three untracked files." src="../../images/stage1/git_init/03_after_init.png" width="2000" height="900" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git init</code> in the wrong folder.</strong> Check with <code>pwd</code> first. If you ran it in your home folder, every file below it becomes part of one huge repo. To undo a <code>git init</code> you just ran by mistake, delete the <code>.git</code> folder it made in that folder. Check with <code>pwd</code> before you delete anything.</li>
@@ -113,8 +113,36 @@ nothing added to commit but untracked files present (use "git add" to track)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git init and git status</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>git init</code> create?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A hidden <code>.git</code> folder right here</button>
+      <button type="button" class="choice"><b>b</b> A backup copy of the project on GitHub</button>
+      <button type="button" class="choice"><b>c</b> A new branch named <code>init</code> in the repo</button>
+      <button type="button" class="choice"><b>d</b> A starter file called <code>.gitignore</code> here</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git init</code> makes the <code>.git</code> folder, which holds the history and settings. It touches nothing on GitHub and does not change your files.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You run <code>git status</code> in a new folder inside a cloned repo and it prints <code>On branch main</code>, although you never ran <code>git init</code>. Why?</legend>
+      <button type="button" class="choice"><b>a</b> Git made a new repo for you the first time you ran any command</button>
+      <button type="button" class="choice" data-correct><b>b</b> Git searches parent folders and found the outer repo's <code>.git</code></button>
+      <button type="button" class="choice"><b>c</b> Every folder on your computer counts as a repo by default</button>
+      <button type="button" class="choice"><b>d</b> <code>git status</code> runs <code>git init</code> quietly when it finds no repo</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git looks for <code>.git</code> in the current folder, then each parent folder. <code>git rev-parse --show-toplevel</code> shows which repo it found.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/ready_check.html"><span>&larr; Previous</span> Ready check</a><a rel="next" href="three_areas.html"><span>Next &rarr;</span> Working tree, staging area, repository</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

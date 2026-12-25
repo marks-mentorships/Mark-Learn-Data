@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 9 of 20</nav>
   <article>
 <h1>The parts of a workflow file</h1>
 <p>So far you ran the checks on your own computer. A <strong>workflow</strong> is a YAML file that tells GitHub to run them for you. It lives in <code>.github/workflows/</code>, one file per workflow. The file name ends in <code>.yml</code> or <code>.yaml</code>.</p>
 <h2>Event, workflow, job, step</h2>
-<p><img alt="The workflow file holds on and jobs, the job check holds runs-on and a numbered list of steps, and the empty runner fills up step by step." src="../../images/stage4/workflow_anatomy/nested_boxes.png" loading="lazy"></p>
+<p><img alt="The workflow file holds on and jobs, the job check holds runs-on and a numbered list of steps, and the empty runner fills up step by step." src="../../images/stage4/workflow_anatomy/nested_boxes.png" width="2000" height="1400" loading="lazy"></p>
 <ul>
 <li>An <strong>event</strong> is something that happens in the repo, such as a push or a pull request. <code>on:</code> lists the events that start the workflow.</li>
 <li>A <strong>workflow</strong> is the whole file.</li>
@@ -189,8 +189,16 @@ cd playground/first_workflow
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>A workflow that checks Python</li>
+      <li>Repair a broken workflow</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/tests_for_sql.html"><span>&larr; Previous</span> Test SQL, and choose which tests run</a><a rel="next" href="triggers.html"><span>Next &rarr;</span> Choose when a workflow runs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

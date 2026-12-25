@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 3 of 19</nav>
   <article>
 <h1>Two dashboards, two revenues</h1>
 <h2>The meeting</h2>
 <p>Hoa leads marketing. Her dashboard says revenue for March 2026 is 1.20M.</p>
 <p>Bao leads sales. His dashboard says 1.35M.</p>
 <p>Linh, the founder, asks: “Which one is right?” An has to answer, and you help An.</p>
-<p><img alt="Two dashboards show 1.20M and 1.35M for March 2026. Below them, one bar is split into paid 1.20M and pending 0.15M. Hoa counts paid only. Bao counts paid and pending." src="../../images/stage1/metrics_drift/01_two_dashboards.png" loading="lazy"></p>
+<p><img alt="Two dashboards show 1.20M and 1.35M for March 2026. Below them, one bar is split into paid 1.20M and pending 0.15M. Hoa counts paid only. Bao counts paid and pending." src="../../images/stage1/metrics_drift/01_two_dashboards.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Read both queries</h2>
 <p>Do not guess. Open the query behind each dashboard. Here they are for January 2026. The rules are the same, and the gap is smaller.</p>
 <p>Hoa:</p>
@@ -165,8 +165,53 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
 <p>The two exercises next are <code>.sql</code> files. Run one with <code>python run_sql.py &lt;file&gt;</code>, for example <code>python run_sql.py exercises/stage1/explain_the_gap.sql</code>. Compare the output with the comment at the top of the file. Then check it from the course menu.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Reproduce both numbers</li>
+      <li>Explain the gap</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is metric drift?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One name for a metric, computed in different ways</button>
+      <button type="button" class="choice"><b>b</b> A metric that falls a little more every single month</button>
+      <button type="button" class="choice"><b>c</b> A dashboard that shows data from the wrong day</button>
+      <button type="button" class="choice"><b>d</b> Two metrics with two names that share one table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Metric drift is when teams use one name but different rules, so their numbers differ. A falling metric or stale data is a different problem.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Hoa reports 1.20M and Bao reports 1.35M for March 2026. Why can both queries be correct?</legend>
+      <button type="button" class="choice"><b>a</b> One query rounds each amount up before it adds the rows</button>
+      <button type="button" class="choice" data-correct><b>b</b> Each query adds correctly, but follows its own rule</button>
+      <button type="button" class="choice"><b>c</b> The data changed between the run of one and the other</button>
+      <button type="button" class="choice"><b>d</b> One query reads a copy of the table with more bookings</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Hoa counts paid bookings. Bao counts paid and pending bookings. Each sum is right for its own rule, so the teams must agree on one rule.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Two teams show different totals. What do you do first?</legend>
+      <button type="button" class="choice"><b>a</b> Pick the larger total so no booking is missed</button>
+      <button type="button" class="choice" data-correct><b>b</b> List the rows that explain the gap between them</button>
+      <button type="button" class="choice"><b>c</b> Take the average of the two totals, just for now</button>
+      <button type="button" class="choice"><b>d</b> Ask the founder to choose the total she likes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Reconcile first. When you can name the rows behind the gap, the discussion is about a rule and not about a number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>FILTER (WHERE status = 'paid')</code> after <code>sum(amount)</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> Removes unpaid rows from every column of the query</button>
+      <button type="button" class="choice"><b>b</b> Deletes unpaid bookings from the <code>fct_bookings</code> table</button>
+      <button type="button" class="choice" data-correct><b>c</b> Limits the rows that this one <code>sum</code> adds up</button>
+      <button type="button" class="choice"><b>d</b> Keeps only the groups whose <code>sum</code> is above zero</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>FILTER</code> applies to one aggregate. Other columns still see all the rows that <code>WHERE</code> kept, and the table does not change.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/meet_the_tables.html"><span>&larr; Previous</span> Meet the tables</a><a rel="next" href="metric_anatomy.html"><span>Next &rarr;</span> The parts of a metric definition</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

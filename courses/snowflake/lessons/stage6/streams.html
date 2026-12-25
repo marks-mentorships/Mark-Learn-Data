@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 21 of 62</nav>
   <article>
 <h1>Streams</h1>
 <p>A nightly job that rebuilds a whole table from scratch works until the table gets big. Then you want to process only the rows that changed since the last run. Snowflake tracks those changes for you with a <strong>stream</strong>: an object you query like a table that returns only what changed.</p>
@@ -124,7 +124,7 @@ UPDATE LEARN_SNOWFLAKE.WORK.ORDERS_SRC SET STATUS = 'completed' WHERE ID = 1;
 </tr>
 </tbody>
 </table>
-<p><img alt="ORDERS_STREAM keeps only an offset after the copy of 99 rows; the 3 inserts and the update of order 1 after it come back as 5 rows, with the update as a DELETE and INSERT pair marked ISUPDATE." src="../../images/stage6/streams/stream_rows.png" loading="lazy"></p>
+<p><img alt="ORDERS_STREAM keeps only an offset after the copy of 99 rows; the 3 inserts and the update of order 1 after it come back as 5 rows, with the update as a DELETE and INSERT pair marked ISUPDATE." src="../../images/stage6/streams/stream_rows.png" width="2000" height="1150" loading="lazy"></p>
 <p>A stream shows the net change between its offset and now, not every statement. If you insert a row and then update it, the stream shows one plain insert with the new values. If you insert a row and delete it again, the stream shows nothing for it.</p>
 <h2>When a stream is consumed</h2>
 <p>Reading a stream with <code>SELECT</code> does not move the offset. You can query it as often as you like, and the checker does. The offset moves only when the stream is read inside a DML statement that commits: <code>INSERT ... SELECT FROM stream</code>, <code>MERGE ... USING stream</code>, a <code>CREATE TABLE ... AS SELECT</code> from the stream, or <code>COPY INTO</code> a location. After that commit, the offset jumps to the version the transaction started at, and the stream is empty until the table changes again.</p>
@@ -160,8 +160,15 @@ UPDATE LEARN_SNOWFLAKE.WORK.ORDERS_SRC SET STATUS = 'completed' WHERE ID = 1;
 <li>Run <code>SHOW STREAMS IN SCHEMA LEARN_SNOWFLAKE.WORK;</code> and find <code>stale_after</code>.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Capture changes with a stream</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/zero_copy_clone.html"><span>&larr; Previous</span> Zero-copy cloning</a><a rel="next" href="tasks.html"><span>Next &rarr;</span> Tasks and task graphs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 11 of 62</nav>
   <article>
 <h1>Service users and key pairs</h1>
 <p>Programs connect to Snowflake too: a scheduled load, a dbt job, the AI agent you build later. They should not borrow your login. Each one gets its own user, with its own role, that signs in without a person.</p>
@@ -77,7 +77,7 @@
 <li>The <strong>public key</strong> is stored on the Snowflake user. It is safe to share.</li>
 </ul>
 <p>To log in, the client signs a short token, a JSON Web Token (JWT), with the private key. Snowflake checks the signature with the public key. A stolen copy of the public key lets no one in.</p>
-<p><img alt="The private key learn_svc.p8 stays in ~/.snowflake/keys/ and signs a JWT, and Snowflake checks that signature with the public key stored on the service user LEARN_SVC." src="../../images/stage2/key_pair_auth/key_pair.png" loading="lazy"></p>
+<p><img alt="The private key learn_svc.p8 stays in ~/.snowflake/keys/ and signs a JWT, and Snowflake checks that signature with the public key stored on the service user LEARN_SVC." src="../../images/stage2/key_pair_auth/key_pair.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Make the key pair</h2>
 <p>Make the keys in <code>~/.snowflake/keys/</code>, outside the course folder:</p>
 <pre><code class="language-bash">mkdir -p ~/.snowflake/keys &amp;&amp; chmod 700 ~/.snowflake/keys
@@ -132,8 +132,15 @@ warehouse = "LEARN_WH"
 <li>Add the <code>[learn_svc]</code> block and run <code>snow connection test -c learn_svc</code>.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Create a service user</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="least_privilege.html"><span>&larr; Previous</span> Least privilege</a><a rel="next" href="../stage3/stages_formats.html"><span>Next &rarr;</span> Stages and file formats</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

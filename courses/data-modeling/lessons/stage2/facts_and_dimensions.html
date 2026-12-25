@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 5 of 20</nav>
   <article>
 <h1>Facts and dimensions</h1>
 <p>A dimensional model sorts your data into two kinds of table. To do that, you give every column a role.</p>
@@ -60,7 +60,7 @@
 <li>“Revenue” is the thing you sum. It is the measure.</li>
 <li>The words after “by” and “for” are attributes. “City” goes after <code>GROUP BY</code>. “Entire homes” goes in <code>WHERE</code>.</li>
 </ul>
-<p><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.png" loading="lazy"></p>
+<p><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.png" width="2000" height="1100" loading="lazy"></p>
 <p>In a star, the question becomes this query. <code>fct_bookings</code> and <code>dim_listing</code> are tables that you build in this stage.</p>
 <pre><code class="language-sql">SELECT l.city_name,
        sum(f.amount_vnd) AS revenue_vnd
@@ -170,8 +170,52 @@ ORDER BY id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Sort columns into roles</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A homestay model has four tables. Which one is a fact table?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One row per payment</button>
+      <button type="button" class="choice"><b>b</b> One row per guest account</button>
+      <button type="button" class="choice"><b>c</b> One row per listing</button>
+      <button type="button" class="choice"><b>d</b> One row per calendar day</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A payment is something that happened, with an amount. Guests, listings and days describe who, what and when, so they are dimensions.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In a star with one row per booking, what is <code>adults</code>?</legend>
+      <button type="button" class="choice"><b>a</b> An attribute of the guest account</button>
+      <button type="button" class="choice" data-correct><b>b</b> A measure of the booking</button>
+      <button type="button" class="choice"><b>c</b> A key to a table of adults</button>
+      <button type="button" class="choice"><b>d</b> A degenerate dimension</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>adults</code> is a number about this booking, and you can add it up over many bookings. It can differ between two bookings of the same guest, so it does not describe the account.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>nightly_price_vnd</code> of a listing is a number. Why is it an attribute and not a measure?</legend>
+      <button type="button" class="choice"><b>a</b> It is stored as a whole number of dong</button>
+      <button type="button" class="choice"><b>b</b> It changes from time to time</button>
+      <button type="button" class="choice" data-correct><b>c</b> It describes the listing</button>
+      <button type="button" class="choice"><b>d</b> It is in dong, and money is not a measure</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A price is part of the description of a listing. You filter or group by it, and a sum of prices over listings means nothing. <code>amount_vnd</code>, the money of one booking, is money and is a measure. A column can change over time and be either.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What is a degenerate dimension?</legend>
+      <button type="button" class="choice"><b>a</b> A dimension table that has no rows</button>
+      <button type="button" class="choice"><b>b</b> A dimension that lost its history</button>
+      <button type="button" class="choice"><b>c</b> A measure that you cannot add up</button>
+      <button type="button" class="choice" data-correct><b>d</b> An id in the fact with no table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>booking_id</code> is the example. It identifies the event, but there is nothing else to say about it, so no dimension table is built for it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/choosing_grain.html"><span>&larr; Previous</span> Choosing and changing a grain</a><a rel="next" href="star_schema.html"><span>Next &rarr;</span> The star schema</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

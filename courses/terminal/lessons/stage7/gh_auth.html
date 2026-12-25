@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 35 of 36</nav>
   <article>
 <h1>The GitHub CLI: <code>gh</code></h1>
 <h2>What is <code>gh</code>?</h2>
 <p><code>git</code> works with your code history. <strong><code>gh</code></strong> is a separate tool that talks to the GitHub website for you: create repos, open pull requests, check issues, all from the terminal. It also logs you in once, so Git and GitHub work together smoothly.</p>
-<p><img alt="Two tools side by side: git keeps the history of your code as commits, gh talks to the GitHub website for repos, pull requests and issues. Both are used from your terminal." src="../../images/stage7/gh_auth/01_git_vs_gh.png" loading="lazy"></p>
+<p><img alt="Two tools side by side: git keeps the history of your code as commits, gh talks to the GitHub website for repos, pull requests and issues. Both are used from your terminal." src="../../images/stage7/gh_auth/01_git_vs_gh.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Install</h2>
 <p><strong>Mac:</strong></p>
 <pre><code class="language-bash">brew install gh
@@ -53,7 +53,7 @@
 sudo apt install -y gh
 </code></pre>
 <p>Then check the version: <code>gh --version</code>. Ubuntu’s own package can be <strong>old</strong> (Ubuntu 22.04 ships a very old <code>gh</code>, and <code>gh auth login</code> may be missing features). If the version is older than about 2.40, or <code>gh</code> is not found, use GitHub’s official apt repository instead. These are the steps from <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md">cli.github.com</a>:</p>
-<p><img alt="Install gh on Mac with brew, or on WSL with apt; then run gh --version and, if it is older than 2.40 or missing, use the official apt repository from cli.github.com." src="../../images/stage7/gh_auth/02_install.png" loading="lazy"></p>
+<p><img alt="Install gh on Mac with brew, or on WSL with apt; then run gh --version and, if it is older than 2.40 or missing, use the official apt repository from cli.github.com." src="../../images/stage7/gh_auth/02_install.png" width="2000" height="1150" loading="lazy"></p>
 <pre><code class="language-bash">(type -p wget &gt;/dev/null || (sudo apt update &amp;&amp; sudo apt install wget -y)) \
     &amp;&amp; sudo mkdir -p -m 755 /etc/apt/keyrings \
     &amp;&amp; out=$(mktemp) &amp;&amp; wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
@@ -79,25 +79,45 @@ sudo apt install -y gh
 <li><strong>How would you like to authenticate?</strong> <code>Login with a web browser</code>.</li>
 <li>It shows a <strong>one-time code</strong>. Copy it, press Enter, and the browser opens. Paste the code there and click authorize.</li>
 </ol>
-<p><img alt="The questions gh auth login asks and the answers to pick: GitHub.com, SSH, press Enter for the key title, and Login with a web browser; a one-time code comes next." src="../../images/stage7/gh_auth/03_login_questions.png" loading="lazy"></p>
+<p><img alt="The questions gh auth login asks and the answers to pick: GitHub.com, SSH, press Enter for the key title, and Login with a web browser; a one-time code comes next." src="../../images/stage7/gh_auth/03_login_questions.png" width="2000" height="1000" loading="lazy"></p>
 <p>On WSL the browser may not open by itself. Open the URL it prints (<code>github.com/login/device</code>) in Windows, and enter the code.</p>
-<p><img alt="The one-time code A1B2-C3D4 shown in the terminal is pasted into the github.com/login/device page in the browser, then you click Authorize." src="../../images/stage7/gh_auth/04_device_code.png" loading="lazy"></p>
+<p><img alt="The one-time code A1B2-C3D4 shown in the terminal is pasted into the github.com/login/device page in the browser, then you click Authorize." src="../../images/stage7/gh_auth/04_device_code.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Check</h2>
 <pre><code class="language-bash">gh auth status
 </code></pre>
 <p>You want <code>Logged in to github.com account &lt;your-name&gt;</code>.</p>
-<p><img alt="A happy person next to the output of gh auth status: a check mark and Logged in to github.com account your-name." src="../../images/stage7/gh_auth/05_status.png" loading="lazy"></p>
+<p><img alt="A happy person next to the output of gh auth status: a check mark and Logged in to github.com account your-name." src="../../images/stage7/gh_auth/05_status.png" width="2000" height="900" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Pasted a token into the prompt by mistake.</strong> Use “Login with a web browser”. Never share a token.</li>
 <li><strong>The code expired.</strong> Run <code>gh auth login</code> again. The code lasts a few minutes.</li>
 <li><strong><code>gh: command not found</code> after the install.</strong> Open a new tab.</li>
 </ul>
-<p><img alt="Three common mistakes and their fixes: a pasted token (use the web browser login), an expired code (run gh auth login again), and gh not found (open a new tab)." src="../../images/stage7/gh_auth/06_mistakes.png" loading="lazy"></p>
+<p><img alt="Three common mistakes and their fixes: a pasted token (use the web browser login), an expired code (run gh auth login again), and gh not found (open a new tab)." src="../../images/stage7/gh_auth/06_mistakes.png" width="2000" height="900" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>GitHub CLI login</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command logs the GitHub CLI in to your account?</legend>
+      <button type="button" class="choice"><b>a</b> <code>gh login --github</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>gh auth login</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git auth login</code></button>
+      <button type="button" class="choice"><b>d</b> <code>ssh -T git@github.com</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh auth login</code> starts the guided login. Check it afterwards with <code>gh auth status</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="github_ssh.html"><span>&larr; Previous</span> Give GitHub your public key</a><a rel="next" href="gh_daily.html"><span>Next &rarr;</span> Daily gh commands</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

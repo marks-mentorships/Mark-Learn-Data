@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 53 of 62</nav>
   <article>
 <h1>Event tables, logging and tracing</h1>
 <p>A function that fails in production leaves you a SQL error and little else. <strong>Logging</strong> and <strong>tracing</strong> let your Python (or Java, Scala, JavaScript) code write what it did while it ran. Snowflake collects those records in an <strong>event table</strong>, an ordinary table you read with SQL.</p>
@@ -122,7 +122,7 @@ def size(amount):
 <li><code>add_event(name, attributes)</code> adds a point to the current span. <code>set_span_attribute(key, value)</code> adds a key to the span itself. Attributes are text.</li>
 <li>A scalar function runs its handler once per row, so a call on 1,000 rows writes 1,000 log lines and 1,000 trace events.</li>
 </ul>
-<p><img alt="the Python function LOG_ORDER_SIZE writes a log line and a trace event only because LOG_LEVEL and TRACE_LEVEL are set, the rows land in SNOWFLAKE.TELEMETRY.EVENTS after a short delay, and you filter them by SCOPE name and a UTC time." src="../../images/stage15/event_tables_and_logging/udf_to_events.png" loading="lazy"></p>
+<p><img alt="the Python function LOG_ORDER_SIZE writes a log line and a trace event only because LOG_LEVEL and TRACE_LEVEL are set, the rows land in SNOWFLAKE.TELEMETRY.EVENTS after a short delay, and you filter them by SCOPE name and a UTC time." src="../../images/stage15/event_tables_and_logging/udf_to_events.png" width="2000" height="1400" loading="lazy"></p>
 <h2>Reading the rows</h2>
 <pre><code class="language-sql">SELECT TIMESTAMP, VALUE AS MESSAGE, RECORD['severity_text'] AS SEVERITY
 FROM SNOWFLAKE.TELEMETRY.EVENTS
@@ -197,8 +197,15 @@ ORDER BY TIMESTAMP DESC;
 <li>Troubleshooting: https://docs.snowflake.com/en/developer-guide/logging-tracing/logging-tracing-troubleshooting</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Log and trace from a Python UDF</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="alerts.html"><span>&larr; Previous</span> Alerts</a><a rel="next" href="performance_and_trust.html"><span>Next &rarr;</span> Performance explorer and the Trust Center</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

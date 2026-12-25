@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 10 of 20</nav>
   <article>
 <h1>CMD and ENTRYPOINT</h1>
 <p>Linh wants to ask An’s report about one city at a time, without typing the whole Python command. Two instructions decide what a container runs.</p>
@@ -53,7 +53,7 @@ CMD ["echo", "city:", "Hanoi"]
 <h2>ENTRYPOINT is the fixed part</h2>
 <p><code>ENTRYPOINT</code> is the part that always runs. Words after the image name are <strong>added</strong> to it.</p>
 <p>With both, <code>ENTRYPOINT</code> holds the program and <code>CMD</code> holds the default arguments. Words after the image name replace <code>CMD</code>, so they replace only the defaults.</p>
-<p><img alt="A table. Only CMD: no words runs echo city: Hanoi, the word Hue replaces the command and fails. Only ENTRYPOINT: echo city:, or echo city: Hue. Both: echo city: Hanoi by default, echo city: Hue with the word Hue." src="../../images/stage4/cmd_and_entrypoint/01_three_cases.png" loading="lazy"></p>
+<p><img alt="A table. Only CMD: no words runs echo city: Hanoi, the word Hue replaces the command and fails. Only ENTRYPOINT: echo city:, or echo city: Hue. Both: echo city: Hanoi by default, echo city: Hue with the word Hue." src="../../images/stage4/cmd_and_entrypoint/01_three_cases.png" width="2000" height="1100" loading="lazy"></p>
 <h2>A worked example</h2>
 <p>In an empty folder, write this <code>Dockerfile</code>:</p>
 <pre><code class="language-dockerfile">FROM alpine:3.25.1
@@ -135,8 +135,52 @@ city: Hue
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>An image that takes arguments</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the difference between <code>CMD [&quot;python&quot;, &quot;report.py&quot;]</code> and <code>CMD python report.py</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The list form runs at build time, the plain form at every start</button>
+      <button type="button" class="choice" data-correct><b>b</b> The list form runs python directly, the plain form uses a shell</button>
+      <button type="button" class="choice"><b>c</b> The list form accepts single quotes, the plain form does not</button>
+      <button type="button" class="choice"><b>d</b> The list form can be replaced at run time, the plain form cannot</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The plain form runs the command through <code>/bin/sh -c</code>. The list form starts the program itself.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. An image has <code>CMD [&quot;echo&quot;, &quot;hello&quot;]</code> and no ENTRYPOINT. You run <code>docker run --rm IMAGE date</code>. What runs?</legend>
+      <button type="button" class="choice"><b>a</b> <code>echo hello date</code></button>
+      <button type="button" class="choice"><b>b</b> <code>echo hello</code>, then <code>date</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>date</code></button>
+      <button type="button" class="choice"><b>d</b> <code>echo date</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Words after the image name replace all of <code>CMD</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An image has <code>ENTRYPOINT [&quot;echo&quot;, &quot;city:&quot;]</code> and <code>CMD [&quot;Hanoi&quot;]</code>. You run <code>docker run --rm IMAGE Hue</code>. What is printed?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>city: Hue</code></button>
+      <button type="button" class="choice"><b>b</b> <code>city: Hanoi Hue</code></button>
+      <button type="button" class="choice"><b>c</b> <code>Hue</code></button>
+      <button type="button" class="choice"><b>d</b> <code>city: Hanoi</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>Hue</code> takes the place of <code>CMD</code>, and is added to <code>ENTRYPOINT</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. An image has a list-form ENTRYPOINT that runs a report. How do you open a shell in it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>docker run --rm -it IMAGE sh</code></button>
+      <button type="button" class="choice"><b>b</b> <code>docker run --rm -it IMAGE --entrypoint /bin/sh</code></button>
+      <button type="button" class="choice"><b>c</b> <code>docker build --entrypoint sh IMAGE</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>docker run --rm -it --entrypoint sh IMAGE</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>--entrypoint</code> is an option of <code>docker run</code>, so it goes before the image name. After the image name, words such as <code>sh</code> are only added to the entrypoint.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dockerfile_basics.html"><span>&larr; Previous</span> Your first Dockerfile</a><a rel="next" href="../stage5/layers_and_cache.html"><span>Next &rarr;</span> Layers and the build cache</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

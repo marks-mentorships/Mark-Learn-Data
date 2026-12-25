@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 16 of 20</nav>
   <article>
 <h1>Build only what changed</h1>
 <h2>The problem</h2>
@@ -60,7 +60,7 @@ cp target/manifest.json ../prod-state/
 <p>A comment added to a model file counts as a change.</p>
 <h2>Defer to production</h2>
 <p>CI’s schema starts empty. <code>city_revenue</code> needs <code>fct_bookings</code>, but you did not build it there. <code>--defer</code> tells dbt: when a <code>ref</code> points to a model that is not selected, and it is not in the target schema, use the table named in the state manifest.</p>
-<p><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.png" loading="lazy"></p>
+<p><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.png" width="2000" height="1150" loading="lazy"></p>
 <p>If the target schema already holds an old <code>fct_bookings</code>, dbt reads that one. A fresh CI machine has no such leftover. (<code>--favor-state</code> makes dbt use the production table anyway.)</p>
 <p>In this course <code>ci</code> and <code>prod</code> are two schemas in one DuckDB file, because the CI connection must be able to read the deferred tables. In a cloud warehouse they are two schemas or databases in one account.</p>
 <h2>Worked example</h2>
@@ -117,8 +117,16 @@ gh run download "$run_id" --name prod-state --dir prod-state
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build one changed model</li>
+      <li>Slim CI in a workflow</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_build_in_ci.html"><span>&larr; Previous</span> dbt build as a check</a><a rel="next" href="../stage8/protect_main.html"><span>Next &rarr;</span> Make the checks count</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

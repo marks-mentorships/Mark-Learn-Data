@@ -13,6 +13,7 @@
 <script src="../../../../site.js" defer></script>
 <!-- /chrome:head -->
 <link rel="stylesheet" href="../../../lessons.css">
+<script src="../../run.js" defer></script>
 </head>
 <body>
 <!-- chrome:top -->
@@ -38,7 +39,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 11 of 20</nav>
   <article>
 <h1>Subqueries</h1>
 <p>Some questions need two steps. “Which listing has the highest price?” First find the highest price. Then find the listing with that price. You can write both steps in one query.</p>
@@ -135,7 +136,7 @@ ORDER BY name;
   0 rows
 </code></pre>
 <p>No rows, and no error. <code>NULL</code> means unknown. SQL cannot say that a city is different from an unknown value.</p>
-<p><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.png" loading="lazy"></p>
+<p><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.png" width="2000" height="1100" loading="lazy"></p>
 <pre><code class="language-sql">SELECT 2 NOT IN (1, NULL) AS result;
 </code></pre>
 <pre><code class="language-text">┌─────────┐
@@ -180,8 +181,61 @@ ORDER BY l.title;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Above the average price</li>
+      <li>Users who never referred anybody</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>WHERE city_id IN (SELECT id FROM cities WHERE region = 'North')</code>. What does the subquery stand for here?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> A list of city ids</button>
+      <button type="button" class="choice"><b>b</b> One single city id and nothing more</button>
+      <button type="button" class="choice"><b>c</b> A new table saved in the database</button>
+      <button type="button" class="choice"><b>d</b> A column added to the outer result</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> After <code>IN</code>, the subquery gives a list: one column, any number of rows. Nothing is saved and no column is added.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>SELECT 5 NOT IN (1, 2, NULL);</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> <code>true</code>, because 5 is not listed</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, which means unknown</button>
+      <button type="button" class="choice"><b>c</b> <code>false</code>, as the list has a NULL</button>
+      <button type="button" class="choice"><b>d</b> An error about the NULL value</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>5 &lt;&gt; 1</code> and <code>5 &lt;&gt; 2</code> are true, but <code>5 &lt;&gt; NULL</code> is unknown. The whole test is unknown, so <code>WHERE</code> would drop the row.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>NOT EXISTS (SELECT 1 FROM bookings AS b WHERE b.listing_id = l.id)</code> test for each listing <code>l</code>?</legend>
+      <button type="button" class="choice"><b>a</b> That the listing id is not the number 1</button>
+      <button type="button" class="choice"><b>b</b> That <code>bookings</code> has no NULL <code>listing_id</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> That no booking matches this listing</button>
+      <button type="button" class="choice"><b>d</b> That <code>bookings</code> is an empty table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>NOT EXISTS</code> is true when the subquery returns no rows. The inner query mentions <code>l.id</code>, so it runs for this one listing. The <code>1</code> is only a placeholder.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why does <code>WHERE price_per_night &gt; AVG(price_per_night)</code> fail?</legend>
+      <button type="button" class="choice"><b>a</b> <code>AVG</code> only works on whole numbers, not on prices</button>
+      <button type="button" class="choice"><b>b</b> <code>&gt;</code> cannot compare a price with a decimal number</button>
+      <button type="button" class="choice"><b>c</b> <code>AVG</code> must always be written together with <code>GROUP BY</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>WHERE</code> tests one row at a time, before aggregates</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB says <code>WHERE clause cannot contain aggregates!</code>. Compute the average in a subquery and compare each row with that value.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. <code>users.referred_by</code> holds ids and some NULLs. What does <code>SELECT id FROM users WHERE id NOT IN (SELECT referred_by FROM users);</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> Every user who never referred anybody</button>
+      <button type="button" class="choice"><b>b</b> Every user who was never referred</button>
+      <button type="button" class="choice"><b>c</b> An error, because of the NULLs</button>
+      <button type="button" class="choice" data-correct><b>d</b> No rows at all, and no error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One NULL in the list makes <code>NOT IN</code> false or unknown for every id, never true. Remove the NULLs in the subquery or use <code>NOT EXISTS</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/left_join.html"><span>&larr; Previous</span> LEFT JOIN: keep the rows without a match</a><a rel="next" href="ctes.html"><span>Next &rarr;</span> CTEs: name each step</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

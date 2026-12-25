@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/traditional-vs-cloud-warehouse/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Traditional vs cloud warehouse, the short comic | Learn Data</title>
+<meta name="description" content="A traditional warehouse is bought for its worst day, disks and processors together; a cloud one is rented in parts. Twelve pages to choose between them.">
+<meta property="og:title" content="Traditional vs cloud warehouse, the short comic | Learn Data">
+<meta property="og:description" content="A traditional warehouse is bought for its worst day, disks and processors together; a cloud one is rented in parts. Twelve pages to choose between them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/traditional-vs-cloud-warehouse/">
+<meta property="og:image" content="https://marklearndata.com/comics/traditional-vs-cloud-warehouse/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Traditional vs cloud warehouse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/traditional-vs-cloud-warehouse/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="traditional-vs-cloud-warehouse" data-course="snowflake">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/traditional-vs-cloud-warehouse-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Traditional vs cloud warehouse</span></h1>
+  <p class="lede">A traditional warehouse is bought for its worst day, disks and processors together; a cloud one is rented in parts. Twelve pages to choose between them. 12 pages: scroll to read, or <a href="../../pdfs/traditional-vs-cloud-warehouse-comic.pdf" download>download the PDF</a> (3.6 MB). To work with it yourself, take <a href="../../courses/snowflake/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A traditional warehouse is bought as one block, disks and processors tied together, and a cloud warehouse is rented in parts, with storage apart from compute.">
+  <img src="images/1-01-pick-a-size-today.png" srcset="images/1-01-pick-a-size-today.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A traditional warehouse is bought before the first row is loaded, so its size is a guess about the next years.">
+  <img src="images/1-02-the-worst-day.png" srcset="images/1-02-the-worst-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A bought warehouse is sized for its peak, so most of its machines stand idle in a normal week: this is called overprovisioning.">
+  <img src="images/1-03-inside-the-box.png" srcset="images/1-03-inside-the-box.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Each machine owns a slice of the rows and has its own processor, and all of them work on one query at once: massively parallel processing, MPP.">
+  <img src="images/1-04-glued-together.png" srcset="images/1-04-glued-together.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. In a shared-nothing warehouse, one more disk means one more processor, and the rows must be spread again over all machines.">
+  <img src="images/1-05-one-box-for-everyone.png" srcset="images/1-05-one-box-for-everyone.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. In one box every job shares the same machines, so a big load can slow down a small dashboard: this is called resource contention.">
+  <img src="images/1-06-cut-the-glue.png" srcset="images/1-06-cut-the-glue.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. In the cloud the rows sit in cheap shared storage and compute is rented beside it, so each one grows alone: separation of storage and compute.">
+  <img src="images/1-07-ten-for-one-hour.png" srcset="images/1-07-ten-for-one-hour.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. On rented compute, ten machines for one hour cost the same as one machine for ten hours, and a job that splits well is done nine hours earlier: elasticity.">
+  <img src="images/1-08-what-is-not-new.png" srcset="images/1-08-what-is-not-new.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. SQL, MPP, star schemas and column storage are all older than the cloud warehouse.">
+  <img src="images/1-09-the-bill-changes-shape.png" srcset="images/1-09-the-bill-changes-shape.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A bought box costs about the same whether it works or rests, and a rented one usually follows use, so a dashboard that refreshes all night is on the bill.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Take a traditional warehouse when data must stay in the building or steady, full work runs on machines already paid for; rent in the cloud when the work changes, the team is small or you start new.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Both kinds split a query over many machines; you buy the traditional one for its worst day, and rent the cloud one in parts that grow alone.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

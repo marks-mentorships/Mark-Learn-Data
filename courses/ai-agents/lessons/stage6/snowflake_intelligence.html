@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 19 of 23</nav>
   <article>
 <h1>Snowflake CoWork (formerly Snowflake Intelligence)</h1>
 <blockquote>
@@ -90,7 +90,7 @@ ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT
 </table>
 <p>The tool privileges matter most. CoWork runs as the person who asks. The docs say it “automatically inherits and respects all existing Snowflake data governance controls”, such as row access policies and column-level security. Two people who ask the same agent the same question can get different answers if their roles see different rows.</p>
 <p>Compare this with your hand-built agent. There, you made the safety yourself: <code>LEARN_READER</code>, secondary roles <code>NONE</code> and <code>check_sql</code>. Here, the roles and policies you already set up do that job.</p>
-<p><img alt="A person opens ai.snowflake.com, chooses PAYMENTS_AGENT from the list and asks a question in plain English. The list comes from the object SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT, where an agent shows only after ADD AGENT. The question goes to the same Cortex Agent, whose tools (semantic view, search service, tables) run as the person who asks, so their roles and row access policies apply and two people with the same question can see different rows." src="../../images/stage6/snowflake_intelligence/chat_front_end.png" loading="lazy"></p>
+<p><img alt="A person opens ai.snowflake.com, chooses PAYMENTS_AGENT from the list and asks a question in plain English. The list comes from the object SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT, where an agent shows only after ADD AGENT. The question goes to the same Cortex Agent, whose tools (semantic view, search service, tables) run as the person who asks, so their roles and row access policies apply and two people with the same question can see different rows." src="../../images/stage6/snowflake_intelligence/chat_front_end.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Hand-built or CoWork</h2>
 <table>
 <thead>
@@ -157,7 +157,7 @@ ALTER SNOWFLAKE INTELLIGENCE SNOWFLAKE_INTELLIGENCE_OBJECT_DEFAULT
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cortex_agents.html"><span>&larr; Previous</span> Cortex Agents</a><a rel="next" href="mcp_tools_ai_gateway.html"><span>Next &rarr;</span> MCP &amp; tools and AI Gateway</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

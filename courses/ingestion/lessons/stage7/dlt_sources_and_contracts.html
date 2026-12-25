@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 17 of 19</nav>
   <article>
 <h1>Describe the API, control the shape</h1>
 <p>So far An has written the requests herself. dlt can also read a description of an API and send the requests. It can also refuse data that does not fit.</p>
@@ -110,7 +110,7 @@ print(pipeline.last_trace.last_normalize_info.row_counts["bookings"])
 </tbody>
 </table>
 <p>dlt uses the name <code>cursor_path</code> twice. In <code>paginator</code> it leads to the page cursor. In <code>incremental</code> it names the cursor field, as in <code>dlt.sources.incremental("updated_at")</code>.</p>
-<p><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.png" loading="lazy"></p>
+<p><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.png" width="2000" height="1150" loading="lazy"></p>
 <p>This replaces your page loop, your retries and your state. dlt’s HTTP client retries <code>429</code> and every <code>5xx</code> status, up to 5 attempts in total, and it waits as long as <code>Retry-After</code> says (at most 5 minutes).</p>
 <p>dlt can often guess the paginator and the data field. Write them down anyway. A guess can change when the answer changes.</p>
 <h2>What happens to a surprising value</h2>
@@ -206,8 +206,37 @@ Done. Packages aborted, local state and schemas restored to the point before the
 <p>Write your code, save, and press <code>v</code> to check.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Describe the API to dlt</li>
+      <li>Decide what may change</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An's REST source loads the first 100 bookings and then needs the next 100. What is the paginator for?</legend>
+      <button type="button" class="choice"><b>a</b> Turning the rows into typed columns in DuckDB</button>
+      <button type="button" class="choice"><b>b</b> Saving the watermark between two separate runs</button>
+      <button type="button" class="choice"><b>c</b> Adding the API key to each request header</button>
+      <button type="button" class="choice" data-correct><b>d</b> Telling dlt how to ask for the next page</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A paginator says where the next page cursor or page number is and how to send it. Types, state and the key are other parts of the setup.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The schema contract has <code>&quot;data_type&quot;: &quot;freeze&quot;</code>. A new booking has <code>amount</code> set to <code>&quot;n/a&quot;</code> in a number column. What happens?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The load stops, and nothing from it is loaded</button>
+      <button type="button" class="choice"><b>b</b> The value lands in a new column called <code>amount__v_text</code></button>
+      <button type="button" class="choice"><b>c</b> Only that one row is skipped, and the others are loaded</button>
+      <button type="button" class="choice"><b>d</b> The value is stored as zero, and a warning is printed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>freeze</code> stops the whole load. The default <code>evolve</code> would create <code>amount__v_text</code>, and <code>discard_row</code> would skip only that row.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dlt_cursors.html"><span>&larr; Previous</span> dlt remembers the cursor</a><a rel="next" href="../stage8/running_in_production.html"><span>Next &rarr;</span> A pipeline that runs without you</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

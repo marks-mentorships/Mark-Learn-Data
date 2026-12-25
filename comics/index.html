@@ -12,9 +12,9 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Comics | Learn Data</title>
-<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time.">
+<meta name="description" content="18 hand-drawn comics about data, to read in order or one at a time, and 27 short ones about one choice each.">
 <meta property="og:title" content="Comics | Learn Data">
-<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time.">
+<meta property="og:description" content="18 hand-drawn comics about data, to read in order or one at a time, and 27 short ones about one choice each.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/comics/">
 <meta property="og:image" content="https://marklearndata.com/comics/analytics-stack/social.png">
@@ -32,6 +32,14 @@
 .card p { margin:6px 0; }
 .links { font-family:var(--hand); font-size:1.15rem; }
 @media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:96px; } .card h2 { font-size:1.6rem; } }
+#concepts { margin-top:64px; }
+#concepts .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+#concepts .grid > :first-child:nth-last-child(odd) { grid-column:1 / -1; }
+#concepts .card { gap:12px; padding:12px; margin:0; font-size:.95rem; }
+#concepts .thumb { flex-basis:96px; }
+#concepts h3 { font-size:1.4rem; margin:0 0 4px; }
+#concepts h3 a { text-decoration:none; }
+@media (max-width:700px) { #concepts .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -59,10 +67,10 @@
 <!-- /chrome:top -->
 <main>
   <h1><span class="hi">Comics</span></h1>
-  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time. The main character is a data analyst called an. New here? Start with the first one.</p>
+  <p class="lede">18 hand-drawn comics about data, to read in order or one at a time, and <a href="#concepts">27 short ones</a> about one choice each. The main character is a data analyst called an. New here? Start with the first one.</p>
 
   <article class="card">
-    <a class="thumb" href="analytics-stack/" tabindex="-1" aria-hidden="true"><img class="cover" src="analytics-stack/images/0-01-cover.png" width="1500" height="2000" alt=""></a>
+    <a class="thumb" href="analytics-stack/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/analytics-stack.webp" width="480" height="640" alt=""></a>
     <div>
       <h2><a href="analytics-stack/">The analytics stack</a></h2>
       <p class="meta">48 pages</p>
@@ -72,7 +80,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="terminal/" tabindex="-1" aria-hidden="true"><img class="cover" src="terminal/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="terminal/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="terminal/">The terminal</a></h2>
       <p class="meta">48 pages</p>
@@ -82,7 +90,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="git-github/" tabindex="-1" aria-hidden="true"><img class="cover" src="git-github/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="git-github/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/git-github.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="git-github/">Git and GitHub</a></h2>
       <p class="meta">48 pages</p>
@@ -92,7 +100,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="sql/" tabindex="-1" aria-hidden="true"><img class="cover" src="sql/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="sql/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/sql.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="sql/">SQL</a></h2>
       <p class="meta">48 pages</p>
@@ -102,7 +110,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="python/" tabindex="-1" aria-hidden="true"><img class="cover" src="python/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="python/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/python.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="python/">Python for data</a></h2>
       <p class="meta">48 pages</p>
@@ -112,7 +120,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="docker/" tabindex="-1" aria-hidden="true"><img class="cover" src="docker/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="docker/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/docker.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="docker/">Docker</a></h2>
       <p class="meta">48 pages</p>
@@ -122,7 +130,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="dbt/" tabindex="-1" aria-hidden="true"><img class="cover" src="dbt/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="dbt/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/dbt.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="dbt/">dbt</a></h2>
       <p class="meta">48 pages</p>
@@ -132,7 +140,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="snowflake/" tabindex="-1" aria-hidden="true"><img class="cover" src="snowflake/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="snowflake/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/snowflake.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="snowflake/">Learn Snowflake</a></h2>
       <p class="meta">48 pages</p>
@@ -142,7 +150,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="ingestion/" tabindex="-1" aria-hidden="true"><img class="cover" src="ingestion/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="ingestion/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/ingestion.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="ingestion/">Ingestion</a></h2>
       <p class="meta">48 pages</p>
@@ -152,7 +160,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="data-modeling/" tabindex="-1" aria-hidden="true"><img class="cover" src="data-modeling/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="data-modeling/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/data-modeling.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="data-modeling/">Data modeling</a></h2>
       <p class="meta">48 pages</p>
@@ -162,7 +170,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="dashboards/" tabindex="-1" aria-hidden="true"><img class="cover" src="dashboards/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="dashboards/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/dashboards.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="dashboards/">Dashboards and metrics</a></h2>
       <p class="meta">48 pages</p>
@@ -172,7 +180,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="airflow/" tabindex="-1" aria-hidden="true"><img class="cover" src="airflow/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="airflow/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/airflow.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="airflow/">Learn Airflow</a></h2>
       <p class="meta">48 pages</p>
@@ -182,7 +190,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="spark/" tabindex="-1" aria-hidden="true"><img class="cover" src="spark/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="spark/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/spark.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="spark/">Learn Spark</a></h2>
       <p class="meta">48 pages</p>
@@ -192,7 +200,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="streaming/" tabindex="-1" aria-hidden="true"><img class="cover" src="streaming/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="streaming/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/streaming.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="streaming/">Streaming</a></h2>
       <p class="meta">48 pages</p>
@@ -202,7 +210,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="terraform/" tabindex="-1" aria-hidden="true"><img class="cover" src="terraform/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="terraform/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/terraform.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="terraform/">Terraform</a></h2>
       <p class="meta">48 pages</p>
@@ -212,7 +220,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="cicd/" tabindex="-1" aria-hidden="true"><img class="cover" src="cicd/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="cicd/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/cicd.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="cicd/">CI/CD</a></h2>
       <p class="meta">48 pages</p>
@@ -222,7 +230,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="ai-agents/" tabindex="-1" aria-hidden="true"><img class="cover" src="ai-agents/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="ai-agents/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/ai-agents.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="ai-agents/">AI agents</a></h2>
       <p class="meta">48 pages</p>
@@ -232,7 +240,7 @@
   </article>
 
   <article class="card">
-    <a class="thumb" href="capstone/" tabindex="-1" aria-hidden="true"><img class="cover" src="capstone/images/0-01-cover.png" width="1500" height="2000" loading="lazy" alt=""></a>
+    <a class="thumb" href="capstone/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/capstone.webp" width="480" height="640" loading="lazy" alt=""></a>
     <div>
       <h2><a href="capstone/">The capstone</a></h2>
       <p class="meta">48 pages</p>
@@ -240,6 +248,282 @@
       <p class="links"><a href="capstone/">read<span class="sr"> The capstone</span></a> · <a href="../pdfs/capstone-comic.pdf" download>PDF<span class="sr"> of The capstone</span></a></p>
     </div>
   </article>
+
+  <section id="concepts">
+  <h2>Short comics</h2>
+  <p class="meta">12 pages each, one choice per comic: which one, and when.</p>
+  <div class="grid">
+  <article class="card">
+    <a class="thumb" href="four-data-jobs/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/four-data-jobs.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="four-data-jobs/">Four data jobs, one booking</a></h3>
+      <p class="meta">12 pages</p>
+      <p>The data engineer brings the data in, the analytics engineer cleans it, the analyst answers with it, and the data scientist predicts. One booking visits all four.</p>
+      <p class="links"><a href="four-data-jobs/">read<span class="sr"> Four data jobs, one booking</span></a> · <a href="../pdfs/four-data-jobs-comic.pdf" download>PDF<span class="sr"> of Four data jobs, one booking</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="app-db-vs-warehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/app-db-vs-warehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="app-db-vs-warehouse/">App database vs warehouse</a></h3>
+      <p class="meta">12 pages</p>
+      <p>The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why.</p>
+      <p class="links"><a href="app-db-vs-warehouse/">read<span class="sr"> App database vs warehouse</span></a> · <a href="../pdfs/app-db-vs-warehouse-comic.pdf" download>PDF<span class="sr"> of App database vs warehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="sql-vs-nosql/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/sql-vs-nosql.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="sql-vs-nosql/">SQL vs NoSQL</a></h3>
+      <p class="meta">12 pages</p>
+      <p>SQL keeps each fact once, in tables, and joins them when you ask. A document store keeps what one screen needs together, in one place.</p>
+      <p class="links"><a href="sql-vs-nosql/">read<span class="sr"> SQL vs NoSQL</span></a> · <a href="../pdfs/sql-vs-nosql-comic.pdf" download>PDF<span class="sr"> of SQL vs NoSQL</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="index-vs-partition/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/index-vs-partition.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="index-vs-partition/">Index, partition, cluster</a></h3>
+      <p class="meta">12 pages</p>
+      <p>All three let a query read less: an index finds a few rows, a partition skips pieces you cut yourself, and clustering keeps alike rows together.</p>
+      <p class="links"><a href="index-vs-partition/">read<span class="sr"> Index, partition, cluster</span></a> · <a href="../pdfs/index-vs-partition-comic.pdf" download>PDF<span class="sr"> of Index, partition, cluster</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="acid-vs-eventual/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/acid-vs-eventual.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="acid-vs-eventual/">ACID vs eventual consistency</a></h3>
+      <p class="meta">12 pages</p>
+      <p>With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers.</p>
+      <p class="links"><a href="acid-vs-eventual/">read<span class="sr"> ACID vs eventual consistency</span></a> · <a href="../pdfs/acid-vs-eventual-comic.pdf" download>PDF<span class="sr"> of ACID vs eventual consistency</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="replication-vs-sharding/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/replication-vs-sharding.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="replication-vs-sharding/">Replication vs sharding</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Replication copies all the data to more machines, for more readers and a spare. Sharding splits the data, for more writes and more room.</p>
+      <p class="links"><a href="replication-vs-sharding/">read<span class="sr"> Replication vs sharding</span></a> · <a href="../pdfs/replication-vs-sharding-comic.pdf" download>PDF<span class="sr"> of Replication vs sharding</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="single-node-vs-distributed/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/single-node-vs-distributed.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="single-node-vs-distributed/">Single node vs distributed</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Stay on one machine while the work fits its disk and your deadline. Many machines add speed and space, but also a network, a planner and new ways to fail.</p>
+      <p class="links"><a href="single-node-vs-distributed/">read<span class="sr"> Single node vs distributed</span></a> · <a href="../pdfs/single-node-vs-distributed-comic.pdf" download>PDF<span class="sr"> of Single node vs distributed</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="vm-container-serverless/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/vm-container-serverless.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="vm-container-serverless/">VM, container, serverless</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A VM is a whole computer to look after, a container brings its own libraries, and serverless takes only your code. The less you look after, the less you can change.</p>
+      <p class="links"><a href="vm-container-serverless/">read<span class="sr"> VM, container, serverless</span></a> · <a href="../pdfs/vm-container-serverless-comic.pdf" download>PDF<span class="sr"> of VM, container, serverless</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="traditional-vs-cloud-warehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/traditional-vs-cloud-warehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="traditional-vs-cloud-warehouse/">Traditional vs cloud warehouse</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A traditional warehouse is bought for its worst day, disks and processors together; a cloud one is rented in parts. Twelve pages to choose between them.</p>
+      <p class="links"><a href="traditional-vs-cloud-warehouse/">read<span class="sr"> Traditional vs cloud warehouse</span></a> · <a href="../pdfs/traditional-vs-cloud-warehouse-comic.pdf" download>PDF<span class="sr"> of Traditional vs cloud warehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="csv-vs-parquet/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/csv-vs-parquet.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="csv-vs-parquet/">CSV vs Parquet</a></h3>
+      <p class="meta">12 pages</p>
+      <p>The same bookings, saved twice: a CSV that anyone can read, and a smaller Parquet file that lets a query skip what it does not need. Look inside both, then choose.</p>
+      <p class="links"><a href="csv-vs-parquet/">read<span class="sr"> CSV vs Parquet</span></a> · <a href="../pdfs/csv-vs-parquet-comic.pdf" download>PDF<span class="sr"> of CSV vs Parquet</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="lake-warehouse-lakehouse/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/lake-warehouse-lakehouse.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="lake-warehouse-lakehouse/">Lake, warehouse, lakehouse</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A lake keeps any file, a warehouse keeps tables, a lakehouse puts a list on the lake so its files act like tables. Which one for bookings, logs and photos?</p>
+      <p class="links"><a href="lake-warehouse-lakehouse/">read<span class="sr"> Lake, warehouse, lakehouse</span></a> · <a href="../pdfs/lake-warehouse-lakehouse-comic.pdf" download>PDF<span class="sr"> of Lake, warehouse, lakehouse</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="etl-vs-elt/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/etl-vs-elt.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="etl-vs-elt/">ETL vs ELT</a></h3>
+      <p class="meta">12 pages</p>
+      <p>ETL cleans the data before it enters the warehouse. ELT loads it raw and cleans it inside, so you can change a rule and run it again.</p>
+      <p class="links"><a href="etl-vs-elt/">read<span class="sr"> ETL vs ELT</span></a> · <a href="../pdfs/etl-vs-elt-comic.pdf" download>PDF<span class="sr"> of ETL vs ELT</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="full-incremental-cdc/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/full-incremental-cdc.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="full-incremental-cdc/">Full load, incremental, CDC</a></h3>
+      <p class="meta">12 pages</p>
+      <p>One day in an app, copied to the warehouse in three ways: full load, incremental, CDC. See which changes reach the copy, and which never do.</p>
+      <p class="links"><a href="full-incremental-cdc/">read<span class="sr"> Full load, incremental, CDC</span></a> · <a href="../pdfs/full-incremental-cdc-comic.pdf" download>PDF<span class="sr"> of Full load, incremental, CDC</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="append-overwrite-merge/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/append-overwrite-merge.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="append-overwrite-merge/">Append, overwrite, merge</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Sooner or later, the same job runs twice. Append, overwrite a day, or merge by id: see which ones keep the table right, and when to take each.</p>
+      <p class="links"><a href="append-overwrite-merge/">read<span class="sr"> Append, overwrite, merge</span></a> · <a href="../pdfs/append-overwrite-merge-comic.pdf" download>PDF<span class="sr"> of Append, overwrite, merge</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="batch-vs-streaming/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/batch-vs-streaming.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="batch-vs-streaming/">Batch vs streaming</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Batch works through a pile on a schedule, and a stream handles each event as it comes. Ask who acts on the number, and how fast.</p>
+      <p class="links"><a href="batch-vs-streaming/">read<span class="sr"> Batch vs streaming</span></a> · <a href="../pdfs/batch-vs-streaming-comic.pdf" download>PDF<span class="sr"> of Batch vs streaming</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="timestamps/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/timestamps.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="timestamps/">Timestamps and time zones</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A timestamp is a moment or a clock on a wall, and its type tells you which. Store the moment, remember the place, and decide whose day you count.</p>
+      <p class="links"><a href="timestamps/">read<span class="sr"> Timestamps and time zones</span></a> · <a href="../pdfs/timestamps-comic.pdf" download>PDF<span class="sr"> of Timestamps and time zones</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="normal-forms/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/normal-forms.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="normal-forms/">Normal forms 1, 2, 3</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Why one crowded sheet breaks when something changes, and how 1NF, 2NF and 3NF split it until every fact sits in one place. And when copies are fine.</p>
+      <p class="links"><a href="normal-forms/">read<span class="sr"> Normal forms 1, 2, 3</span></a> · <a href="../pdfs/normal-forms-comic.pdf" download>PDF<span class="sr"> of Normal forms 1, 2, 3</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="star-vs-snowflake/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/star-vs-snowflake.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="star-vs-snowflake/">Star vs snowflake schema</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A star keeps everything about a home in one flat table, a snowflake splits it into three. Start with a star, and split only with a reason.</p>
+      <p class="links"><a href="star-vs-snowflake/">read<span class="sr"> Star vs snowflake schema</span></a> · <a href="../pdfs/star-vs-snowflake-comic.pdf" download>PDF<span class="sr"> of Star vs snowflake schema</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="star-vs-one-big-table/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/star-vs-one-big-table.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="star-vs-one-big-table/">Star schema vs one big table</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A star keeps each home once, one big table writes it on every booking. Build the star first, then make big tables from it for people who only read.</p>
+      <p class="links"><a href="star-vs-one-big-table/">read<span class="sr"> Star schema vs one big table</span></a> · <a href="../pdfs/star-vs-one-big-table-comic.pdf" download>PDF<span class="sr"> of Star schema vs one big table</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="kimball-vs-inmon/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/kimball-vs-inmon.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="kimball-vs-inmon/">Kimball vs Inmon</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Inmon builds one tidy warehouse for the whole company first. Kimball builds one star at a time and ties the stars together with shared tables.</p>
+      <p class="links"><a href="kimball-vs-inmon/">read<span class="sr"> Kimball vs Inmon</span></a> · <a href="../pdfs/kimball-vs-inmon-comic.pdf" download>PDF<span class="sr"> of Kimball vs Inmon</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="scd-vs-snapshots/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/scd-vs-snapshots.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="scd-vs-snapshots/">SCD types vs snapshots</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Type 1 forgets, type 3 keeps one old value, type 2 adds a row per change, a daily copy keeps every day. Pick by what people will ask about the past.</p>
+      <p class="links"><a href="scd-vs-snapshots/">read<span class="sr"> SCD types vs snapshots</span></a> · <a href="../pdfs/scd-vs-snapshots-comic.pdf" download>PDF<span class="sr"> of SCD types vs snapshots</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="bronze-silver-gold/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/bronze-silver-gold.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="bronze-silver-gold/">Bronze, silver, gold</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Two sets of names for one idea: keep it raw, clean it once, shape it for the people who ask. One messy row climbs three shelves and shows where staging belongs.</p>
+      <p class="links"><a href="bronze-silver-gold/">read<span class="sr"> Bronze, silver, gold</span></a> · <a href="../pdfs/bronze-silver-gold-comic.pdf" download>PDF<span class="sr"> of Bronze, silver, gold</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="extract-vs-live/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/extract-vs-live.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="extract-vs-live/">BI extract vs live query</a></h3>
+      <p class="meta">12 pages</p>
+      <p>An extract is a fast copy, as old as its last refresh. A live query is fresh, but every click asks the warehouse again.</p>
+      <p class="links"><a href="extract-vs-live/">read<span class="sr"> BI extract vs live query</span></a> · <a href="../pdfs/extract-vs-live-comic.pdf" download>PDF<span class="sr"> of BI extract vs live query</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="correlation-vs-causation/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/correlation-vs-causation.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="correlation-vs-causation/">Correlation vs causation</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Two numbers that move together do not say which one moves the other. Look for the third thing, and test on half when you can.</p>
+      <p class="links"><a href="correlation-vs-causation/">read<span class="sr"> Correlation vs causation</span></a> · <a href="../pdfs/correlation-vs-causation-comic.pdf" download>PDF<span class="sr"> of Correlation vs causation</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="tests-vs-contracts/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/tests-vs-contracts.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="tests-vs-contracts/">Data tests vs data contracts</a></h3>
+      <p class="meta">12 pages</p>
+      <p>A test finds bad rows after they land. A contract is agreed before the data is sent. Who finds out first, and who has to fix it?</p>
+      <p class="links"><a href="tests-vs-contracts/">read<span class="sr"> Data tests vs data contracts</span></a> · <a href="../pdfs/tests-vs-contracts-comic.pdf" download>PDF<span class="sr"> of Data tests vs data contracts</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="hash-mask-encrypt/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/hash-mask-encrypt.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="hash-mask-encrypt/">Hash, mask, encrypt</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Mask to show a part, hash with a secret to match, encrypt to get the value back. Treat a hashed phone number as personal data.</p>
+      <p class="links"><a href="hash-mask-encrypt/">read<span class="sr"> Hash, mask, encrypt</span></a> · <a href="../pdfs/hash-mask-encrypt-comic.pdf" download>PDF<span class="sr"> of Hash, mask, encrypt</span></a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <a class="thumb" href="prompt-rag-fine-tuning/" tabindex="-1" aria-hidden="true"><img class="cover" src="../courses/covers/prompt-rag-fine-tuning.webp" width="480" height="640" loading="lazy" alt=""></a>
+    <div>
+      <h3><a href="prompt-rag-fine-tuning/">Prompt, RAG, fine-tuning</a></h3>
+      <p class="meta">12 pages</p>
+      <p>Give the chatbot a note, a library, or a school? Start with the prompt, look up facts with RAG, and fine-tune when the tone or the format is still wrong.</p>
+      <p class="links"><a href="prompt-rag-fine-tuning/">read<span class="sr"> Prompt, RAG, fine-tuning</span></a> · <a href="../pdfs/prompt-rag-fine-tuning-comic.pdf" download>PDF<span class="sr"> of Prompt, RAG, fine-tuning</span></a></p>
+    </div>
+  </article>
+  </div>
+  </section>
 
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>

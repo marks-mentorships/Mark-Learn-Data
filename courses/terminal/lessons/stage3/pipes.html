@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 15 of 36</nav>
   <article>
 <h1>Pipes: chain commands with <code>|</code></h1>
 <h2>The idea</h2>
@@ -49,7 +49,7 @@
 26
 </code></pre>
 <p><code>grep</code> finds the lines that say WARN. Instead of printing them, the pipe hands them to <code>wc -l</code>, which counts them.</p>
-<p><img alt="Three boxes joined by pipe bars. The first box is orders.csv, the second is its country column from cut, the third is only the first three lines from head. The output of one becomes the input of the next." src="../../images/stage3/pipes/01_pipe_flow.png" loading="lazy"></p>
+<p><img alt="Three boxes joined by pipe bars. The first box is orders.csv, the second is its country column from cut, the third is only the first three lines from head. The output of one becomes the input of the next." src="../../images/stage3/pipes/01_pipe_flow.png" width="2000" height="900" loading="lazy"></p>
 <p><strong>Where is the <code>|</code> key?</strong> On most keyboards it is <strong>Shift + backslash</strong> (<code>\</code>). On a Mac keyboard it is above the Return key. On some layouts you need <strong>Alt Gr</strong> or <strong>Option</strong>.</p>
 <h2>Four helper commands</h2>
 <p>Our example file is <code>orders.csv</code>. <strong>CSV</strong> means “comma separated values”: a text file where each line is a row and commas split the columns.</p>
@@ -97,7 +97,7 @@ country
 Canada
 Canada
 </code></pre>
-<p><img alt="A table of orders.csv with the country column highlighted. cut -d, -f3 prints only that column: country, Canada, Canada, Vietnam, Japan, Vietnam." src="../../images/stage3/pipes/02_cut_column.png" loading="lazy"></p>
+<p><img alt="A table of orders.csv with the country column highlighted. cut -d, -f3 prints only that column: country, Canada, Canada, Vietnam, Japan, Vietnam." src="../../images/stage3/pipes/02_cut_column.png" width="2000" height="900" loading="lazy"></p>
 <h2><code>sort</code> before <code>uniq</code>: the golden rule</h2>
 <p><code>uniq</code> only removes duplicates that sit <strong>next to each other</strong>. So you nearly always sort first:</p>
 <pre><code class="language-bash">$ cut -d, -f3 orders.csv | sort | uniq
@@ -108,15 +108,15 @@ Canada
   15 Germany
   12 Japan
 </code></pre>
-<p><img alt="Left: uniq alone on an unsorted list of countries leaves duplicates. Right: sorting first puts equal names together, so uniq -c gives 3 Canada, 2 Japan, 3 Vietnam." src="../../images/stage3/pipes/03_sort_uniq.png" loading="lazy"></p>
+<p><img alt="Left: uniq alone on an unsorted list of countries leaves duplicates. Right: sorting first puts equal names together, so uniq -c gives 3 Canada, 2 Japan, 3 Vietnam." src="../../images/stage3/pipes/03_sort_uniq.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Rank the results</h2>
 <p>To see the biggest count first, sort again with <code>-rn</code> (<strong>r</strong>everse, <strong>n</strong>umeric) and take the first line with <code>head</code>:</p>
 <pre><code class="language-bash">$ cut -d, -f3 orders.csv | tail -n +2 | sort | uniq -c | sort -rn | head -1
 </code></pre>
 <p>Read it left to right, one step at a time: pick the country column, drop the header, sort, count the groups, put the biggest first, keep one line.</p>
-<p><img alt="Six boxes for the six steps of a pipeline on the product column, each with a sample of its output. The last one prints 39 webcam, the most ordered product." src="../../images/stage3/pipes/04_full_pipeline.png" loading="lazy"></p>
+<p><img alt="Six boxes for the six steps of a pipeline on the product column, each with a sample of its output. The last one prints 39 webcam, the most ordered product." src="../../images/stage3/pipes/04_full_pipeline.png" width="2000" height="1050" loading="lazy"></p>
 <p><strong>Tip:</strong> build pipes one piece at a time. Run the first command, look at the output, then add <code>| next</code> and run again.</p>
-<p><img alt="A stick figure beside three numbered commands. Each step adds one pipe and shows its output: first the country names, then sorted, then counted with uniq -c." src="../../images/stage3/pipes/05_build_up.png" loading="lazy"></p>
+<p><img alt="A stick figure beside three numbered commands. Each step adds one pipe and shows its output: first the country names, then sorted, then counted with uniq -c." src="../../images/stage3/pipes/05_build_up.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Save the result</h2>
 <p>You can combine pipes with <code>&gt;</code>:</p>
 <pre><code class="language-bash">$ tail -n +2 orders.csv | wc -l &gt; total.txt
@@ -135,8 +135,28 @@ Canada
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Pipes: wc, sort, uniq</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You run <code>cut -d, -f3 orders.csv | uniq -c</code> and the same country shows up on several different lines. What is the fix?</legend>
+      <button type="button" class="choice"><b>a</b> Use <code>uniq -d</code> instead of <code>uniq -c</code>, so repeated names are merged</button>
+      <button type="button" class="choice"><b>b</b> Add <code>| wc -l</code> at the end, so the counts for each country are added</button>
+      <button type="button" class="choice"><b>c</b> Remove <code>-d,</code> from <code>cut</code>, so it splits on tabs instead and can find the country column inside the file</button>
+      <button type="button" class="choice" data-correct><b>d</b> Add <code>sort</code> before <code>uniq</code>, because <code>uniq</code> only merges duplicates that are next to each other</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>uniq</code> only collapses neighbouring duplicate lines, so you nearly always write <code>sort | uniq</code>. <code>sort | uniq -c | sort -rn</code> is the classic way to count and rank values.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="find.html"><span>&larr; Previous</span> Search for files: find</a><a rel="next" href="../stage4/chmod_run_script.html"><span>Next &rarr;</span> Permissions: chmod and running scripts</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

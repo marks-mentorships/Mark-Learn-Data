@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/scd-vs-snapshots/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>SCD types vs snapshots, the short comic | Learn Data</title>
+<meta name="description" content="Type 1 forgets, type 3 keeps one old value, type 2 adds a row per change, a daily copy keeps every day. Pick by what people will ask about the past.">
+<meta property="og:title" content="SCD types vs snapshots, the short comic | Learn Data">
+<meta property="og:description" content="Type 1 forgets, type 3 keeps one old value, type 2 adds a row per change, a daily copy keeps every day. Pick by what people will ask about the past.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/scd-vs-snapshots/">
+<meta property="og:image" content="https://marklearndata.com/comics/scd-vs-snapshots/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic SCD types vs snapshots.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/scd-vs-snapshots/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="scd-vs-snapshots" data-course="data-modeling">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/scd-vs-snapshots-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">SCD types vs snapshots</span></h1>
+  <p class="lede">Type 1 forgets, type 3 keeps one old value, type 2 adds a row per change, a daily copy keeps every day. Pick by what people will ask about the past. 12 pages: scroll to read, or <a href="../../pdfs/scd-vs-snapshots-comic.pdf" download>download the PDF</a> (3.1 MB). To work with it yourself, take <a href="../../courses/data-modeling/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. One home and four ways to remember its price: type 1, type 2 and type 3 of a slowly changing dimension, and a copy a day.">
+  <img src="images/1-01-three-questions.png" srcset="images/1-01-three-questions.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. One home has had three prices, so people ask three questions: what is it now, what was it before, and what was it on 4 January? a table that changes now and then like this is a slowly changing dimension (SCD).">
+  <img src="images/1-02-type-1-forgets.png" srcset="images/1-02-type-1-forgets.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Type 1 overwrites the old value, so there is one row and only one answer. type 0 is the opposite: the first value stays for ever.">
+  <img src="images/1-03-type-3-one-step-back.png" srcset="images/1-03-type-3-one-step-back.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Type 3 adds a column for the value before, so it answers two questions, and everything older is gone.">
+  <img src="images/1-04-type-2-all-three.png" srcset="images/1-04-type-2-all-three.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Type 2 adds a row per version with dates, and answers all three questions, if the join uses the dates.">
+  <img src="images/1-05-a-copy-a-day.png" srcset="images/1-05-a-copy-a-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A daily snapshot copies the whole table every night. each answer is a join on the day, and for &quot;before&quot; you first find the day it changed.">
+  <img src="images/1-06-count-the-rows.png" srcset="images/1-06-count-the-rows.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. The same 24 homes over 268 days take 24 rows with type 1, 40 rows with type 2, and 6,148 rows with a copy a day.">
+  <img src="images/1-07-at-ten-million.png" srcset="images/1-07-at-ten-million.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. With 24 homes nobody cares, but a daily snapshot of ten million guests is 3.65 billion rows a year.">
+  <img src="images/1-08-two-changes-before-lunch.png" srcset="images/1-08-two-changes-before-lunch.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A nightly copy sees only the last value of the day, and so does a type 2 table built from it. a log of every change (log-based change data capture, CDC) keeps both.">
+  <img src="images/1-09-the-home-that-left.png" srcset="images/1-09-the-home-that-left.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. When a row is deleted, the daily copy stops showing it. a type 2 table needs someone to close the row, and a dbt snapshot ignores deletes unless you set hard_deletes.">
+  <img src="images/1-10-three-things-called-snapshot.png" srcset="images/1-10-three-things-called-snapshot.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Three things are called snapshot: a dbt snapshot is a type 2 table, a daily snapshot is a full copy per day, and a periodic snapshot is a fact table with a row per home and period, such as a month.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A typo, or nobody asks about the past: type 1. prices that reports must remember: type 2. one step back: type 3. a small table and simple queries: a copy a day.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 2 of 36</nav>
   <article>
 <h1>Mac setup: Terminal, zsh and Xcode tools</h1>
 <p>This lesson is for Mac users. (Windows users: your version is the next item called <code>wsl_install</code>.)</p>
@@ -49,12 +49,12 @@
 <li>Type <code>Terminal</code>.</li>
 <li>Press <strong>Enter</strong>.</li>
 </ol>
-<p><img alt="Three steps: press the Cmd and Space keys, type Terminal into the Spotlight search box, press Enter, and a new Terminal window opens." src="../../images/stage0/mac_terminal/01_open_spotlight.png" loading="lazy"></p>
+<p><img alt="Three steps: press the Cmd and Space keys, type Terminal into the Spotlight search box, press Enter, and a new Terminal window opens." src="../../images/stage0/mac_terminal/01_open_spotlight.png" width="2000" height="800" loading="lazy"></p>
 <p>A window opens with a short line of text. That line is your <strong>prompt</strong>. It looks something like this:</p>
 <pre><code>sam@MacBook-Pro ~ %
 </code></pre>
 <p>Your name and computer name will be different. The <code>~</code> means you are in your home folder. The <code>%</code> means the shell is waiting for you.</p>
-<p><img alt="A small folder tree with Users, then sam highlighted as the current spot with Desktop and Music inside it, next to the prompt sam@MacBook-Pro ~ % and a blue arrow showing that the tilde means the home folder /Users/sam." src="../../images/stage0/mac_terminal/02_home_tilde.png" loading="lazy"></p>
+<p><img alt="A small folder tree with Users, then sam highlighted as the current spot with Desktop and Music inside it, next to the prompt sam@MacBook-Pro ~ % and a blue arrow showing that the tilde means the home folder /Users/sam." src="../../images/stage0/mac_terminal/02_home_tilde.png" width="2000" height="800" loading="lazy"></p>
 <p><strong>Keep it in the Dock.</strong> You will use Terminal every day. Right-click its icon in the Dock, then choose <strong>Options</strong>, then <strong>Keep in Dock</strong>.</p>
 <h2>Your shell is zsh</h2>
 <p>Since 2019 every new Mac uses a shell called <strong>zsh</strong> (say “zee-shell”). Check it yourself:</p>
@@ -62,7 +62,7 @@
 /bin/zsh
 </code></pre>
 <p><code>echo</code> prints text. <code>$SHELL</code> is a name the shell fills in with the shell you are using. You should see <code>/bin/zsh</code>. If you see <code>/bin/bash</code>, you have an older Mac setup. Nearly everything in this course still works.</p>
-<p><img alt="The command echo $SHELL turns into echo /bin/zsh when the shell fills in the name, and then echo prints /bin/zsh. Notes say a new Mac shows /bin/zsh and an old Mac shows /bin/bash." src="../../images/stage0/mac_terminal/03_echo_shell.png" loading="lazy"></p>
+<p><img alt="The command echo $SHELL turns into echo /bin/zsh when the shell fills in the name, and then echo prints /bin/zsh. Notes say a new Mac shows /bin/zsh and an old Mac shows /bin/bash." src="../../images/stage0/mac_terminal/03_echo_shell.png" width="2000" height="800" loading="lazy"></p>
 <h2>Install the Xcode command line tools</h2>
 <p>Programmers’ tools such as <code>git</code> and <code>make</code> come in a free bundle from Apple called the <strong>Xcode Command Line Tools</strong>. Many things you install later need it.</p>
 <p>Run:</p>
@@ -73,7 +73,7 @@
 <li>Wait. It downloads a few hundred megabytes and can take several minutes. Do not close the window.</li>
 <li>If a popup says the software is not available or you see <code>command line tools are already installed</code>, you are done. Move on.</li>
 </ul>
-<p><img alt="A box called command line tools holding git and make, next to the steps: run xcode-select --install, click Install and Agree, wait, then check with xcode-select -p, which prints /Library/Developer/CommandLineTools, and git --version." src="../../images/stage0/mac_terminal/04_xcode_tools.png" loading="lazy"></p>
+<p><img alt="A box called command line tools holding git and make, next to the steps: run xcode-select --install, click Install and Agree, wait, then check with xcode-select -p, which prints /Library/Developer/CommandLineTools, and git --version." src="../../images/stage0/mac_terminal/04_xcode_tools.png" width="2000" height="1000" loading="lazy"></p>
 <p>When it finishes, check that it worked:</p>
 <pre><code class="language-bash">$ xcode-select -p
 /Library/Developer/CommandLineTools
@@ -120,11 +120,11 @@ git version 2.39.3 (Apple Git-145)
 <li><strong>Typing a password shows nothing.</strong> Some commands ask for your Mac password. While you type, nothing appears, not even dots. That is a security feature. Type it anyway and press Enter.</li>
 <li><strong>The popup never appears.</strong> Look for it behind other windows, or run the command again.</li>
 </ul>
-<p><img alt="A worried stick figure beside a terminal that says Password: with an empty highlighted space and a blue cursor, labeled nothing shows, and the notes no dots, no stars, type it then enter." src="../../images/stage0/mac_terminal/05_password_invisible.png" loading="lazy"></p>
+<p><img alt="A worried stick figure beside a terminal that says Password: with an empty highlighted space and a blue cursor, labeled nothing shows, and the notes no dots, no stars, type it then enter." src="../../images/stage0/mac_terminal/05_password_invisible.png" width="2000" height="900" loading="lazy"></p>
 <p>Done? Press <code>n</code> to continue.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to the terminal</a><a rel="next" href="wsl_install.html"><span>Next &rarr;</span> Windows setup: WSL, Ubuntu and Windows Terminal</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

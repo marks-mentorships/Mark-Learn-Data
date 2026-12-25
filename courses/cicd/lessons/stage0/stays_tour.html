@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 2 of 20</nav>
   <article>
 <h1>The practice repo and your tools</h1>
 <h2>The company</h2>
@@ -77,7 +77,7 @@ Next: cd playground/ready_check
 <li><code>cicd-lab</code> deletes and rebuilds that folder every time. Edit the file in <code>exercises/</code>, not the copy.</li>
 </ul>
 <p>The loop is: edit the file, build the repo, look around, press <code>v</code>.</p>
-<p><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.png" loading="lazy"></p>
+<p><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Exit codes</h2>
 <p>Every command ends with a number, its <strong>exit code</strong>. <code>0</code> means it passed. Any other number means it failed. CI decides green or red from this number, not from the words on the screen.</p>
 <p><code>echo $?</code> prints the exit code of the last command. Run it right away: the next command replaces the number.</p>
@@ -187,8 +187,16 @@ Plugins:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Check your tools</li>
+      <li>Read the exit codes</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Why data repos need automated checks</a><a rel="next" href="../stage1/lint_python.html"><span>Next &rarr;</span> Ruff: check and format</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,17 +38,17 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 4 of 53</nav>
   <article>
 <h1>Ready check</h1>
 <p>Before the first repo, your machine needs a few settings. You will set three of them now. learn_terminal already set the others.</p>
-<p><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.png" loading="lazy"></p>
+<p><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.png" width="2000" height="900" loading="lazy"></p>
 <p>All three commands use <code>--global</code>, so they save to <code>~/.gitconfig</code> and apply to every repo on your computer. Your name and email from learn_terminal are in the same file.</p>
 <h2>1. The editor</h2>
 <pre><code class="language-bash">git config --global core.editor nano
 </code></pre>
 <p>Git opens an <strong>editor</strong> when you need to type a message: a <code>git commit</code> without <code>-m</code>, or a merge. <code>nano</code> is a simple editor that runs inside the terminal. Save with <strong>Ctrl + O</strong> then <strong>Enter</strong>, and exit with <strong>Ctrl + X</strong>.</p>
-<p><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.png" loading="lazy"></p>
+<p><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.png" width="2000" height="900" loading="lazy"></p>
 <p>If you set up VS Code’s <code>code</code> command in learn_terminal, you can use it instead. Test it first:</p>
 <pre><code class="language-bash">code --version
 </code></pre>
@@ -66,7 +66,7 @@
 <pre><code class="language-bash">git config --global pull.rebase false
 </code></pre>
 <p><code>git pull</code> fetches new commits and joins them to yours. When both you and GitHub added commits, the two histories have <strong>diverged</strong>. With <code>pull.rebase false</code>, a plain <code>git pull</code> joins them with a <strong>merge</strong>, which makes one new commit that has both as parents.</p>
-<p><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.png" loading="lazy"></p>
+<p><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.png" width="2000" height="900" loading="lazy"></p>
 <p>If you leave it unset, Git stops and asks you to choose. That is a good question, but not one to answer on day one. Stage 8 shows the other choice, <code>git pull --rebase</code>.</p>
 <h2>Check your tools</h2>
 <p>These two are already done if you finished learn_terminal. Look at them anyway:</p>
@@ -84,7 +84,7 @@ gh auth status
 <pre><code class="language-bash">git config --global --list
 </code></pre>
 <h2>What the check looks at</h2>
-<p><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.png" loading="lazy"></p>
+<p><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.png" width="2000" height="900" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Forgot <code>--global</code>.</strong> The setting then only applies inside one repo. Without a repo, Git prints an error. Run the command again with <code>--global</code>.</li>
@@ -93,8 +93,52 @@ gh auth status
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Ready check</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>core.editor</code> set?</legend>
+      <button type="button" class="choice"><b>a</b> The language that Git prints its messages in</button>
+      <button type="button" class="choice"><b>b</b> The tool that formats your code before a commit</button>
+      <button type="button" class="choice"><b>c</b> The browser that opens when you visit GitHub</button>
+      <button type="button" class="choice" data-correct><b>d</b> The program Git opens when it needs a message</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git commit</code> without <code>-m</code> opens the editor so you can write the message. <code>nano</code> runs inside the terminal. With <code>code --wait</code>, Git waits for you to close the file in VS Code.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. With <code>pull.rebase false</code>, what does a plain <code>git pull</code> do when your branch and GitHub both have new commits?</legend>
+      <button type="button" class="choice"><b>a</b> Throws away your own local commits</button>
+      <button type="button" class="choice" data-correct><b>b</b> Joins the two histories with a merge commit</button>
+      <button type="button" class="choice"><b>c</b> Replays your commits on top of GitHub's commits</button>
+      <button type="button" class="choice"><b>d</b> Does nothing and just prints an error message</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>pull.rebase false</code> means pull is fetch plus merge. Stage 8 shows <code>git pull --rebase</code>, which replays your commits instead.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which Git version fails the ready check?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 2.25.1</button>
+      <button type="button" class="choice"><b>b</b> 2.34.1</button>
+      <button type="button" class="choice"><b>c</b> 2.43.0</button>
+      <button type="button" class="choice"><b>d</b> 3.0.0</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The course needs Git 2.34 or newer for <code>git switch</code>, <code>git restore</code> and <code>git init -b</code>. Ubuntu 20.04 ships 2.25.1, so add the git-core PPA to get a newer one.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why set <code>init.defaultBranch main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Git refuses to make a repo without that setting</button>
+      <button type="button" class="choice"><b>b</b> It makes every commit a bit faster on big repos</button>
+      <button type="button" class="choice" data-correct><b>c</b> New repos start on <code>main</code>, as on GitHub</button>
+      <button type="button" class="choice"><b>d</b> It logs you in to your GitHub account</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git's old default branch name is <code>master</code>. GitHub uses <code>main</code>. Setting <code>main</code> makes your local repos match, so pushes and PRs need no renaming.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_on_wsl.html"><span>&larr; Previous</span> Git on Windows (WSL)</a><a rel="next" href="../stage1/git_init.html"><span>Next &rarr;</span> git init and git status</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

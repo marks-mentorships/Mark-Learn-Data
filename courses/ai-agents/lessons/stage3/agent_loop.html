@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 12 of 23</nav>
   <article>
 <h1>The agent loop</h1>
 <blockquote>
@@ -137,7 +137,7 @@ return {"answer": ..., "turns": max_turns, "stop": "max_turns"}
 </tr>
 </tbody>
 </table>
-<p><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.png" loading="lazy"></p>
+<p><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.png" width="2000" height="1250" loading="lazy"></p>
 <p>Only <code>tool_use</code> keeps going. That one rule handles every other case: whatever the reason, the loop returns it, and the caller decides what to do with an answer that ended early.</p>
 <p>Two of these need care:</p>
 <ul>
@@ -164,8 +164,16 @@ return {"answer": ..., "turns": max_turns, "stop": "max_turns"}
 <li>Open <code>exercises/stage3/stop_conditions.py</code>. The same loop, but now <code>stop</code> must say exactly why it ended, and <code>max_turns</code> returns the last text seen. Fixed tests only.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Loop until Claude is done</li>
+      <li>Know why the loop stopped</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/tool_use_cycle.html"><span>&larr; Previous</span> The tool use cycle</a><a rel="next" href="errors_recovery.html"><span>Next &rarr;</span> Errors and recovery</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

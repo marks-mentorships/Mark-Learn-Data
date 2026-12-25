@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 12 of 36</nav>
   <article>
 <h1>Redirection: <code>&gt;</code> and <code>&gt;&gt;</code></h1>
 <h2>Where does output go?</h2>
@@ -54,7 +54,7 @@ hello
 <pre><code class="language-bash">$ cat greeting.txt
 hello
 </code></pre>
-<p><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.png" loading="lazy"></p>
+<p><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.png" width="2000" height="900" loading="lazy"></p>
 <p><strong>Warning:</strong> <code>&gt;</code> <strong>replaces</strong> everything in the file. If <code>greeting.txt</code> already had 100 lines, they are all gone. If the file does not exist, <code>&gt;</code> creates it.</p>
 <pre><code class="language-bash">$ echo first &gt; a.txt
 $ echo second &gt; a.txt
@@ -91,20 +91,20 @@ second
 </tr>
 </tbody>
 </table>
-<p><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.png" loading="lazy"></p>
+<p><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Other commands work too</h2>
 <p>Any command with output can be redirected:</p>
 <pre><code class="language-bash">$ ls &gt; listing.txt
 $ cat part1.txt part2.txt &gt; combined.txt
 </code></pre>
 <p>The second one is where <code>cat</code> gets its name: it <strong>concatenates</strong> (joins) files. The result is <code>part1.txt</code> followed by <code>part2.txt</code>.</p>
-<p><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.png" loading="lazy"></p>
+<p><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.png" width="2000" height="850" loading="lazy"></p>
 <h2>Quotes</h2>
 <p>Put your text in quotes, especially with spaces or special characters:</p>
 <pre><code class="language-bash">$ echo "Tuesday: learned about redirection" &gt;&gt; diary.txt
 </code></pre>
 <p>Use <strong>single quotes</strong> <code>'like this'</code> if your text contains <code>!</code>. In both zsh and bash, <code>!</code> followed by a letter inside double quotes can make the shell look for an old command (<code>event not found</code>).</p>
-<p><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.png" loading="lazy"></p>
+<p><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.png" width="2000" height="850" loading="lazy"></p>
 <h2>Mac vs WSL</h2>
 <p><code>&gt;</code> and <code>&gt;&gt;</code> behave the same in zsh (Mac) and bash (WSL).</p>
 <h2>Common mistakes</h2>
@@ -114,10 +114,30 @@ $ cat part1.txt part2.txt &gt; combined.txt
 <li><strong><code>zsh: event not found</code> or <code>bash: !: event not found</code>.</strong> The text has a <code>!</code> in double quotes. Use single quotes.</li>
 <li><strong>Nothing appears on screen.</strong> That is expected. The output went into the file. Check it with <code>cat</code>.</li>
 </ul>
-<p><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.png" loading="lazy"></p>
+<p><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.png" width="2000" height="900" loading="lazy"></p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Redirection: &gt; and &gt;&gt;</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>diary.txt</code> has two lines. You run <code>echo &quot;Wednesday&quot; &gt; diary.txt</code>. What does the file contain now?</legend>
+      <button type="button" class="choice"><b>a</b> The two old lines and then <code>Wednesday</code> on a new line</button>
+      <button type="button" class="choice"><b>b</b> The two old lines only, because nothing was changed</button>
+      <button type="button" class="choice" data-correct><b>c</b> Only <code>Wednesday</code>: <code>&gt;</code> replaces the whole file</button>
+      <button type="button" class="choice"><b>d</b> An error, because the file already exists</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&gt;</code> replaces everything in the file. To keep the old lines and add a new one, use <code>&gt;&gt;</code> (append).</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="read_files.html"><span>&larr; Previous</span> Read files: cat, less, head and tail</a><a rel="next" href="../stage3/grep.html"><span>Next &rarr;</span> Search inside files: grep</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

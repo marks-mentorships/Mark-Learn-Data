@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 13 of 19</nav>
   <article>
 <h1>When the shape changes</h1>
 <p>It is 13 January. Tuan ships a new version of the app. Nobody tells An. Her pipeline runs as it did yesterday, but the 20 new bookings, 571 to 590, do not look like the old ones.</p>
 <p><strong>Schema drift</strong> means the source changes its shape: a field is added, removed or renamed, or its type changes. API day 4 has this new shape.</p>
-<p><img alt="Booking 570 and booking 571 as two field lists. Lines join the equal field names, a blue arrow leads from nights to night_count, and the new field channel is highlighted." src="../../images/stage6/schema_drift/01_two_shapes.png" loading="lazy"></p>
+<p><img alt="Booking 570 and booking 571 as two field lists. Lines join the equal field names, a blue arrow leads from nights to night_count, and the new field channel is highlighted." src="../../images/stage6/schema_drift/01_two_shapes.png" width="2000" height="1180" loading="lazy"></p>
 <h2>Four kinds of drift</h2>
 <table>
 <thead>
@@ -218,8 +218,54 @@ EOF
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Compare a row with the expected shape</li>
+      <li>Make room for new fields</li>
+      <li>One column from two names</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Yesterday each booking had <code>nights</code>. Today new bookings have <code>night_count</code> with the same meaning, and no <code>nights</code>. What kind of drift is this?</legend>
+      <button type="button" class="choice"><b>a</b> A change of type in the <code>nights</code> field</button>
+      <button type="button" class="choice" data-correct><b>b</b> A renamed field</button>
+      <button type="button" class="choice"><b>c</b> An added field and nothing else</button>
+      <button type="button" class="choice"><b>d</b> A removed field and nothing else</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The same information arrives under a new name. To a load by column name it looks like one field removed and another added.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A load picks the columns it knows by name and inserts them into the table. <code>amount</code> is a BIGINT column. Which change stops the load with an error?</legend>
+      <button type="button" class="choice"><b>a</b> The source adds a field called <code>channel</code> to each row</button>
+      <button type="button" class="choice"><b>b</b> The source renames the field <code>nights</code> to <code>night_count</code></button>
+      <button type="button" class="choice"><b>c</b> <code>amount</code> arrives as the text <code>&quot;2250000&quot;</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>amount</code> arrives as the text <code>&quot;n/a&quot;</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB cannot turn <code>n/a</code> into a number, so it raises an error. It converts <code>&quot;2250000&quot;</code> without a word. A new field is ignored and a missing one becomes NULL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You add the column <code>channel</code>, with no default, to a table that holds 500 bookings. What do those rows hold in it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> NULL</button>
+      <button type="button" class="choice"><b>b</b> An empty text</button>
+      <button type="button" class="choice"><b>c</b> The value <code>web</code></button>
+      <button type="button" class="choice"><b>d</b> The value of the next row loaded</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ALTER TABLE ... ADD COLUMN</code> without a default leaves old rows NULL. Nobody knows which channel those bookings used.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>raw_bookings</code> has <code>nights</code> filled in old rows and <code>night_count</code> filled in new rows. Analysts want one column. What do you do?</legend>
+      <button type="button" class="choice"><b>a</b> Copy only <code>night_count</code> into staging and drop <code>nights</code> from raw</button>
+      <button type="button" class="choice"><b>b</b> Tell each analyst to read both columns in every query</button>
+      <button type="button" class="choice" data-correct><b>c</b> Use <code>coalesce(night_count, nights)</code> in a staging view</button>
+      <button type="button" class="choice"><b>d</b> Set NULL to 0 in both raw columns, then add them</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Raw keeps what the source sent. The view takes whichever column has a value, so nobody downstream sees the rename.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/late_and_deleted_rows.html"><span>&larr; Previous</span> What the cursor does not see</a><a rel="next" href="contracts_and_quarantine.html"><span>Next &rarr;</span> Decide what may come in</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

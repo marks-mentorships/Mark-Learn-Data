@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 2 of 19</nav>
   <article>
 <h1>Install the tools</h1>
 <p>You need Terraform now. You need Docker later.</p>
@@ -67,7 +67,7 @@ sudo apt update &amp;&amp; sudo apt install -y terraform
 </ul>
 <p><strong>Mac:</strong> open a new tab with Cmd + T.</p>
 <p><strong>WSL:</strong> in Windows Terminal, open a new tab with Ctrl + Shift + D.</p>
-<p><img alt="Two terminal tabs side by side. Tab 1 runs terraform-learn with the keys l, v and n. Tab 2 is in playground/first_file and runs terraform init, plan and apply. An arrow from each tab goes to one shared box named .providers." src="../../images/stage0/install_tools/01_two_tabs.png" loading="lazy"></p>
+<p><img alt="Two terminal tabs side by side. Tab 1 runs terraform-learn with the keys l, v and n. Tab 2 is in playground/first_file and runs terraform init, plan and apply. An arrow from each tab goes to one shared box named .providers." src="../../images/stage0/install_tools/01_two_tabs.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Set up tab 2</h2>
 <p>Run this once in <strong>every</strong> new second tab:</p>
 <pre><code class="language-bash">source ~/learn_terraform/env.sh
@@ -117,8 +117,15 @@ on darwin_arm64
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Download the providers</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_iac.html"><span>&larr; Previous</span> What is infrastructure as code?</a><a rel="next" href="hcl_syntax.html"><span>Next &rarr;</span> Reading and writing HCL</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

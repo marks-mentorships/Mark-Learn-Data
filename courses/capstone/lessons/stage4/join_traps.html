@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 10 of 20</nav>
   <article>
 <h1>Joins that change the total</h1>
 <p>A join can change a total without any error. The query runs, the number looks normal, and it is wrong.</p>
 <h2>Fan-out: one row matches two</h2>
 <p>A <strong>fan-out</strong> happens when one row on the left matches two or more rows on the right. The left row is repeated, once for each match. Every number on it is added again.</p>
 <p>The city sheet has Hanoi three times: <code>Hanoi</code>, <code>Hanio</code> and <code>Hanoi</code>. Clean the spelling but keep all three rows, and each Hanoi listing matches three times:</p>
-<p><img alt="Listing 2 in Hanoi matches three sheet rows and becomes three result rows. Booking 44, revenue 244.26, now adds up to 732.78." src="../../images/stage4/join_traps/01_fan_out.png" loading="lazy"></p>
+<p><img alt="Listing 2 in Hanoi matches three sheet rows and becomes three result rows. Booking 44, revenue 244.26, now adds up to 732.78." src="../../images/stage4/join_traps/01_fan_out.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The fan-out, measured</h2>
 <p>These queries only read. They rebuild the mistake inside the query, so your models stay as they are. Save the first one as <code>try.sql</code> in the <code>stack</code> folder (delete it when you are done) and run <code>uv run python tools/query.py try.sql</code> there. <code>sheet</code> is the city sheet with names cleaned and duplicates kept:</p>
 <pre><code class="language-sql">with sheet as (
@@ -136,8 +136,15 @@ select
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Checkpoint 4: the star is built</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="grain_and_star.html"><span>&larr; Previous</span> Grain, facts and dimensions</a><a rel="next" href="../stage5/data_tests.html"><span>Next &rarr;</span> Data tests</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

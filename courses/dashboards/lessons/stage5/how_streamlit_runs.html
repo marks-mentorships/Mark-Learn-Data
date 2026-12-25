@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 11 of 19</nav>
   <article>
 <h1>How Streamlit runs your script</h1>
 <p>Linh wants a page she can open, not a query result in your terminal. <strong>Streamlit</strong> is a Python library that turns a script into a web page. This stage builds such pages on the practice database.</p>
@@ -50,7 +50,7 @@
 <p>The page opens in your browser. If it does not, go to <code>http://localhost:8501</code>. Press <strong>Ctrl + C</strong> in the terminal to stop the app.</p>
 <h2>Reruns</h2>
 <p>A <strong>widget</strong> is a control on the page, such as a list of choices or a date picker. When the reader changes a widget, Streamlit runs the <strong>whole script again</strong> from the first line. That is called a <strong>rerun</strong>. This time the widget call returns the new value.</p>
-<p><img alt="A loop in four steps: the script runs from top to bottom, the page appears, the reader picks Hanoi in the City list, and the script runs again from the top. The changed value, Hanoi, is highlighted." src="../../images/stage5/how_streamlit_runs/01_rerun_loop.png" loading="lazy"></p>
+<p><img alt="A loop in four steps: the script runs from top to bottom, the page appears, the reader picks Hanoi in the City list, and the script runs again from the top. The changed value, Hanoi, is highlighted." src="../../images/stage5/how_streamlit_runs/01_rerun_loop.png" width="2000" height="900" loading="lazy"></p>
 <p>So a variable in your script does not live on from one run to the next. Every run computes it again.</p>
 <h2>The pieces</h2>
 <table>
@@ -175,8 +175,36 @@ st.dataframe(march, hide_index=True)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>A title, a number and a table</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A reader picks another city in an <code>st.selectbox</code>. What does Streamlit run?</legend>
+      <button type="button" class="choice"><b>a</b> Only the line that draws the selectbox</button>
+      <button type="button" class="choice" data-correct><b>b</b> The whole script, again from the top</button>
+      <button type="button" class="choice"><b>c</b> Only the lines below the selectbox call</button>
+      <button type="button" class="choice"><b>d</b> A callback function that Streamlit writes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Every widget change reruns the whole script from the first line. This time the <code>st.selectbox</code> call returns the new city.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Two apps are reading <code>homestay.duckdb</code> with <code>read_only=True</code>. What can happen?</legend>
+      <button type="button" class="choice"><b>a</b> The second app fails with a lock error</button>
+      <button type="button" class="choice"><b>b</b> Each app gets its own copy of the file</button>
+      <button type="button" class="choice" data-correct><b>c</b> Both can read the file at the same time</button>
+      <button type="button" class="choice"><b>d</b> The first app is closed by the second one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A DuckDB file accepts one writing process, or several reading ones. A lock error appears when one process holds the file open for writing.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/honest_axes.html"><span>&larr; Previous</span> Honest axes and quiet colors</a><a rel="next" href="filters_and_parameters.html"><span>Next &rarr;</span> Filters that reach the query</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 15 of 23</nav>
   <article>
 <h1>Budgets and approval</h1>
 <blockquote>
@@ -63,7 +63,7 @@ if tokens &gt; max_total_tokens:
     return {..., "stop": "budget", "tokens": tokens}
 # run the tools, then loop
 </code></pre>
-<p><img alt="The running total of input_tokens plus output_tokens grows from 2,700 after call 1 to 8,000, 16,100 and 26,500 after call 4, which crosses max_total_tokens = 20,000, so the run returns stop &quot;budget&quot; with tokens 26,500 and runs no tools. Before that, each run_sql goes through check_sql and approve(sql), and a block or a no comes back as an is_error result." src="../../images/stage4/budgets_approval/token_budget.png" loading="lazy"></p>
+<p><img alt="The running total of input_tokens plus output_tokens grows from 2,700 after call 1 to 8,000, 16,100 and 26,500 after call 4, which crosses max_total_tokens = 20,000, so the run returns stop &quot;budget&quot; with tokens 26,500 and runs no tools. Before that, each run_sql goes through check_sql and approve(sql), and a block or a no comes back as an is_error result." src="../../images/stage4/budgets_approval/token_budget.png" width="2000" height="1300" loading="lazy"></p>
 <ul>
 <li><strong>After the call.</strong> You only learn what a call cost once it returns. The call that crosses the line is already paid for, so a budget is a soft cap: a run can end a little over it, by at most one call.</li>
 <li><strong>Before the tools.</strong> A run that is over budget sends no more queries to Snowflake and makes no more calls.</li>
@@ -115,10 +115,18 @@ if tokens &gt; max_total_tokens:
 <li>Open <code>exercises/stage4/token_budget.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code>, <code>describe_table</code> and <code>check_sql</code> are ready-made. Write <code>run_tool</code>, then <code>run_agent</code> with the budget. Press <code>v</code>. The live check expects <code>99</code> in the answer and <code>stop</code> equal to <code>end_turn</code>. If the answer has no 99 in it, Claude worded it differently: press <code>v</code> again.</li>
 <li>Open <code>exercises/stage4/human_approval.py</code>. <code>run_tool</code> is ready-made. Write <code>run_agent</code> with <code>approve</code> before every <code>run_sql</code>. Press <code>v</code>. There is no live check: the fixed check passes in an <code>approve</code> that says yes or no on cue.</li>
 </ol>
-<p><img alt="On stop_reason tool_use, describe_table goes straight to run_tool, while run_sql waits for approve(sql): yes runs it, no sends a tool_result with &quot;The user did not approve this query.&quot; and is_error true. All tool_results go back in one user message for the next turn, and end_turn returns the answer." src="../../images/stage4/human_approval/approve_gate.png" loading="lazy"></p>
+<p><img alt="On stop_reason tool_use, describe_table goes straight to run_tool, while run_sql waits for approve(sql): yes runs it, no sends a tool_result with &quot;The user did not approve this query.&quot; and is_error true. All tool_results go back in one user message for the next turn, and end_turn returns the answer." src="../../images/stage4/human_approval/approve_gate.png" width="2000" height="1250" loading="lazy"></p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Stop at a token budget</li>
+      <li>Ask before running a query</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="defense_in_depth.html"><span>&larr; Previous</span> Defense in depth</a><a rel="next" href="../stage5/mcp_basics.html"><span>Next &rarr;</span> MCP: hosts, clients and servers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

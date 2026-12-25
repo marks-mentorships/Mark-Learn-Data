@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 14 of 20</nav>
   <article>
 <h1>Load new versions every day</h1>
 <p>A history table is only useful if it keeps up with the app. This page adds one day of changes with two statements, and you can run them twice without harm.</p>
@@ -123,7 +123,7 @@ ORDER BY valid_from;
 │          41 │           1250000 │ 2020-07-01 │ 9999-12-31 │ true       │
 └─────────────┴───────────────────┴────────────┴────────────┴────────────┘
 </code></pre>
-<p><img alt="Listing 3 three times. Before: the row with key 6 at 1,150,000 is open until 9999-12-31. After step 1: key 6 ends on 2020-07-01. After step 2: key 6 stays closed and a new open row with key 41 at 1,250,000 starts on 2020-07-01. Running both steps again changes nothing." src="../../images/stage6/loading_history/01_close_then_insert.png" loading="lazy"></p>
+<p><img alt="Listing 3 three times. Before: the row with key 6 at 1,150,000 is open until 9999-12-31. After step 1: key 6 ends on 2020-07-01. After step 2: key 6 stays closed and a new open row with key 41 at 1,250,000 starts on 2020-07-01. Running both steps again changes nothing." src="../../images/stage6/loading_history/01_close_then_insert.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Compare safely</h2>
 <p><code>a &lt;&gt; b</code> gives NULL when either side is NULL, and <code>WHERE</code> drops a row whose test is NULL. So a value that changes from empty to filled goes unnoticed. <code>a IS DISTINCT FROM b</code> treats NULL as a value and always answers true or false.</p>
 <pre><code class="language-sql">SELECT NULL &lt;&gt; 900000 AS with_not_equal,
@@ -210,8 +210,53 @@ ORDER BY valid_from;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load one day of changes</li>
+      <li>Find what is wrong in a history table</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A type 2 load closes changed rows, then inserts rows for listings with no current row. Why does closing come first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Until closed, a changed listing has a current row</button>
+      <button type="button" class="choice"><b>b</b> <code>INSERT</code> cannot run before <code>UPDATE</code> in the same file</button>
+      <button type="button" class="choice"><b>c</b> Closing creates the new keys that the insert needs</button>
+      <button type="button" class="choice"><b>d</b> The new rows would otherwise start on an earlier day</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Before the close, a changed listing still has a current row, so the insert skips it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The stored <code>room_type</code> is NULL and the export says <code>entire home</code>. What do <code>&lt;&gt;</code> and <code>IS DISTINCT FROM</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> true and true</button>
+      <button type="button" class="choice"><b>b</b> false and true</button>
+      <button type="button" class="choice"><b>c</b> NULL and NULL</button>
+      <button type="button" class="choice" data-correct><b>d</b> NULL and true</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>&lt;&gt;</code> gives NULL when a side is NULL, so <code>WHERE</code> drops the row. <code>IS DISTINCT FROM</code> answers true and the change is noticed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which load is idempotent for one export?</legend>
+      <button type="button" class="choice"><b>a</b> Each run adds one more version for every listing</button>
+      <button type="button" class="choice" data-correct><b>b</b> A second run changes nothing in the table</button>
+      <button type="button" class="choice"><b>c</b> Each run gives all the rows new surrogate keys</button>
+      <button type="button" class="choice"><b>d</b> A second run closes the rows the first one added</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Idempotent means that running it again gives the same result as running it once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why must a load never renumber the old rows of a history table?</legend>
+      <button type="button" class="choice"><b>a</b> The <code>valid_from</code> dates would change with the keys</button>
+      <button type="button" class="choice"><b>b</b> DuckDB cannot change a number once it is stored</button>
+      <button type="button" class="choice" data-correct><b>c</b> Facts hold those keys and would point elsewhere</button>
+      <button type="button" class="choice"><b>d</b> Keys must be in the same order as listing ids</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A fact holds <code>listing_key</code>. If the key moves to another row, the fact reads another version, or none.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="as_of_joins.html"><span>&larr; Previous</span> Join a fact to the right version</a><a rel="next" href="../stage7/snapshots.html"><span>Next &rarr;</span> Transactions and periodic snapshots</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

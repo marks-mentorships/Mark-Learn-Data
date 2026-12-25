@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 9 of 20</nav>
   <article>
 <h1>Your first Dockerfile</h1>
 <p>So far you ran images that other people made. Now An makes one, so that Tuan can run An’s report without installing anything.</p>
@@ -51,7 +51,7 @@
 <li><code>-t dlearn-report</code> gives the image a name.</li>
 <li><code>.</code> is the folder to build from. Here: the folder you are in.</li>
 </ul>
-<p><img alt="A folder with Dockerfile, report.py and bookings.csv. docker build turns it into an image made of the instructions FROM, WORKDIR, COPY and CMD. docker run starts a container that prints a table. RUN and COPY happen at build time, CMD at every start." src="../../images/stage4/dockerfile_basics/01_build_and_run.png" loading="lazy"></p>
+<p><img alt="A folder with Dockerfile, report.py and bookings.csv. docker build turns it into an image made of the instructions FROM, WORKDIR, COPY and CMD. docker run starts a container that prints a table. RUN and COPY happen at build time, CMD at every start." src="../../images/stage4/dockerfile_basics/01_build_and_run.png" width="2000" height="1000" loading="lazy"></p>
 <h2>The five instructions</h2>
 <table>
 <thead>
@@ -143,8 +143,53 @@ CMD ["echo", "hello from my image"]
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Write your first Dockerfile</li>
+      <li>Install a Python package in the image</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A Dockerfile has <code>RUN echo build</code> and <code>CMD [&quot;echo&quot;, &quot;start&quot;]</code>. You build once and run the image three times. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> <code>build</code> is printed on each run, and <code>start</code> only during the one build</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>build</code> runs during the build, and <code>start</code> is printed on each run</button>
+      <button type="button" class="choice"><b>c</b> Both lines run during the build, and the three runs print nothing</button>
+      <button type="button" class="choice"><b>d</b> Both lines run again every time a container starts from the image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>RUN</code> happens once, at build time, and its result is saved in the image. <code>CMD</code> happens at every start.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In <code>docker build -t dlearn-report .</code>, what is the dot?</legend>
+      <button type="button" class="choice"><b>a</b> The folder inside the image where the files go</button>
+      <button type="button" class="choice"><b>b</b> The version tag that the new image will get</button>
+      <button type="button" class="choice" data-correct><b>c</b> The folder that COPY can read files from</button>
+      <button type="button" class="choice"><b>d</b> A sign that Docker should build without any cache</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The dot is the build context. <code>COPY</code> can only take files from that folder.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A Dockerfile has <code>WORKDIR /app</code> and then <code>COPY report.py ./</code>. Where does report.py end up?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> At <code>/app/report.py</code> inside the image</button>
+      <button type="button" class="choice"><b>b</b> At <code>/report.py</code>, at the top of the image</button>
+      <button type="button" class="choice"><b>c</b> In an <code>app</code> folder on your own computer</button>
+      <button type="button" class="choice"><b>d</b> Nowhere, until <code>RUN mkdir /app</code> is added</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>WORKDIR</code> makes the folder and works in it, so <code>./</code> means <code>/app</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Your folder has a Dockerfile with <code>COPY ../prices.csv ./</code>, and prices.csv is only in the folder above. What does <code>docker build .</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> It copies the file from the folder above into the image</button>
+      <button type="button" class="choice"><b>b</b> It skips that line and finishes the image without the file</button>
+      <button type="button" class="choice"><b>c</b> It asks you to allow reading outside the folder first</button>
+      <button type="button" class="choice" data-correct><b>d</b> It fails, because COPY cannot read outside the context</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>COPY</code> reads only from the build context. Docker looks for <code>prices.csv</code> inside it, does not find it and stops with <code>not found</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/volumes_and_mounts.html"><span>&larr; Previous</span> Volumes and bind mounts</a><a rel="next" href="cmd_and_entrypoint.html"><span>Next &rarr;</span> CMD and ENTRYPOINT</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

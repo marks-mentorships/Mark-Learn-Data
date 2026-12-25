@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 58 of 62</nav>
   <article>
 <h1>Snowpark Connect: Spark code on Snowflake</h1>
 <p>You know SQL, and you know Snowpark. Plenty of teams also have <strong>PySpark</strong> code: DataFrame jobs written against Apache Spark. <strong>Snowpark Connect for Spark</strong> lets that code run on Snowflake instead. You keep the PySpark API, and Snowflake runs the work in your warehouse. There is no Spark cluster to size, start or pay for.</p>
@@ -72,7 +72,7 @@
 </tbody>
 </table>
 <p>The docs give no cost line for Snowpark Connect and no trial limit. The compute is your warehouse, so the cost is the warehouse’s credits while the queries run.</p>
-<p><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" loading="lazy"></p>
+<p><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" width="2000" height="1300" loading="lazy"></p>
 <h2>Run it from your laptop</h2>
 <p>The package is <code>snowpark-connect</code>. The docs install it with <code>pip install 'snowpark-connect[jdk]'</code> and <code>pip install pyspark==3.5.6</code>.</p>
 <pre><code class="language-python">from snowflake import snowpark_connect  # import this before pyspark
@@ -152,8 +152,15 @@ spark.stop()
 <li>The learn_spark course (private: ask Mark for access)</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Run a PySpark job on Snowflake</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage16/features_and_insights.html"><span>&larr; Previous</span> Feature Store, Classification and Top Insights</a><a rel="next" href="code_bundles.html"><span>Next &rarr;</span> Code bundles: run Python from a bundle</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

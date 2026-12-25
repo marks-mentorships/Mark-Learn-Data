@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 20 of 20</nav>
   <article>
 <h1>A pipeline that survives</h1>
 <p>You have built each part. Now put them in an order that survives a crash at any line.</p>
@@ -80,7 +80,7 @@
 <li>In one transaction, write the events and the windows.</li>
 <li>Commit the offsets.</li>
 </ol>
-<p><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" loading="lazy"></p>
+<p><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" width="2000" height="1100" loading="lazy"></p>
 <p><code>flush()</code> returning does not prove that the broker stored the DLQ message. In a real job, pass <code>on_delivery</code> and do not commit offsets if a DLQ message failed.</p>
 <p>DuckDB has one trap here. <code>executemany</code> with an empty list raises <code>InvalidInputException</code>. A batch of only bad messages has no rows, so guard the call:</p>
 <pre><code class="language-python">if rows:
@@ -176,8 +176,15 @@ demo-pipeline  0          10            0               INVALID_OPERATION: seeki
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="batch_or_stream.html"><span>&larr; Previous</span> When batch is the better answer</a></nav>
-  <aside class="run">
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>The whole pipeline</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="batch_or_stream.html"><span>&larr; Previous</span> When batch is the better answer</a><a rel="next" href="../../../terraform/index.html"><span>Next course &rarr;</span> Terraform</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

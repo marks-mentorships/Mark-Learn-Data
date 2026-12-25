@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 27 of 53</nav>
   <article>
 <h1>Remotes, origin and fetch</h1>
 <h2>A remote is another copy of the repo</h2>
 <p>Until now every repo lived on your laptop. A <strong>remote</strong> is another copy of the same repo, kept somewhere else: on GitHub, on a server, or in another folder. You and your teammates each keep a copy on your own laptop. The remote is the shared copy that everyone sends work to and gets work from.</p>
-<p><img alt="Three boxes in a row: your laptop with commit 4391f05, origin on GitHub with 4391f05 and 312cb5a, and Priya's laptop with both commits. Arrows labelled push and fetch connect each laptop to origin, and a blue push arrow comes from Priya's laptop." src="../../images/stage6/remotes_explained/01_three_copies.png" loading="lazy"></p>
+<p><img alt="Three boxes in a row: your laptop with commit 4391f05, origin on GitHub with 4391f05 and 312cb5a, and Priya's laptop with both commits. Arrows labelled push and fetch connect each laptop to origin, and a blue push arrow comes from Priya's laptop." src="../../images/stage6/remotes_explained/01_three_copies.png" width="2000" height="900" loading="lazy"></p>
 <p>Git does not need a central server. A remote is just a copy that people agree to treat as the shared one. GitHub hosts that copy for you.</p>
 <p><strong>Clone or fork?</strong> To <strong>clone</strong> a repo is to copy it to your laptop. The copy remembers where it came from. A <strong>fork</strong> is a copy of someone else’s repo on GitHub, under your own account. You clone your own repos in this stage. Forks come in Stage 11.</p>
 <h2>origin</h2>
@@ -69,7 +69,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
 <p>The square brackets show which remote-tracking branch <code>main</code> is linked to. That link is called the <strong>upstream</strong>.</p>
 <h2>git fetch downloads, git pull also merges</h2>
 <p><strong><code>git fetch</code></strong> asks the remote for commits you do not have and stores them. It moves <code>origin/main</code>. It does not touch <code>main</code> or your files, so it is always safe.</p>
-<p><img alt="Before git fetch only 4391f05 exists, labelled main and origin/main. After git fetch there is a second commit 312cb5a. main stays on 4391f05 and only origin/main moves to 312cb5a." src="../../images/stage6/remotes_explained/02_tracking.png" loading="lazy"></p>
+<p><img alt="Before git fetch only 4391f05 exists, labelled main and origin/main. After git fetch there is a second commit 312cb5a. main stays on 4391f05 and only origin/main moves to 312cb5a." src="../../images/stage6/remotes_explained/02_tracking.png" width="2000" height="1000" loading="lazy"></p>
 <pre><code class="language-bash">git fetch
 </code></pre>
 <pre><code class="language-text">From https://github.com/sam/git-learn-practice
@@ -77,7 +77,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
 </code></pre>
 <p><code>4391f05..312cb5a</code> says <code>origin/main</code> moved from the first commit to the second.</p>
 <p><strong><code>git pull</code></strong> is <code>git fetch</code> followed by a merge of <code>origin/main</code> into your current branch. You know merges from Stage 4. If your branch can simply move forward, Git does a fast-forward. If both sides have new commits, Git makes a merge commit, and it can stop with a conflict (Stage 5).</p>
-<p><img alt="Two panels. git fetch moves only origin/main to 312cb5a and changes nothing in your files. git pull equals git fetch plus git merge, so main moves too." src="../../images/stage6/remotes_explained/03_fetch_pull.png" loading="lazy"></p>
+<p><img alt="Two panels. git fetch moves only origin/main to 312cb5a and changes nothing in your files. git pull equals git fetch plus git merge, so main moves too." src="../../images/stage6/remotes_explained/03_fetch_pull.png" width="2000" height="1000" loading="lazy"></p>
 <p>Use <code>git fetch</code> when you want to look first. Use <code>git pull</code> when you want the work now.</p>
 <h2>git push</h2>
 <p><strong><code>git push</code></strong> sends your new commits to the remote and moves the remote’s <code>main</code> to match.</p>
@@ -103,7 +103,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
 <li>No brackets means you are in sync.</li>
 </ul>
 <p>The long form of <code>git status</code> says the same in words: <code>Your branch is ahead of 'origin/main' by 1 commit.</code>, <code>Your branch is behind ... by 2 commits</code>, or <code>Your branch and 'origin/main' have diverged</code>.</p>
-<p><img alt="A commit graph where 4391f05 forks into a3f9c1e on main, ahead 1, and 312cb5a then e51d07b on origin/main, behind 2. Beside it, git status -sb shows ahead 1, behind 2." src="../../images/stage6/remotes_explained/04_ahead_behind.png" loading="lazy"></p>
+<p><img alt="A commit graph where 4391f05 forks into a3f9c1e on main, ahead 1, and 312cb5a then e51d07b on origin/main, behind 2. Beside it, git status -sb shows ahead 1, behind 2." src="../../images/stage6/remotes_explained/04_ahead_behind.png" width="2000" height="1000" loading="lazy"></p>
 <p>Remember that these numbers come from your last fetch. Run <code>git fetch</code> first to see the real state of GitHub.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -114,8 +114,61 @@ origin  https://github.com/sam/git-learn-practice.git (push)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is a remote?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Another copy of the repo kept elsewhere</button>
+      <button type="button" class="choice"><b>b</b> A special branch that only exists on GitHub</button>
+      <button type="button" class="choice"><b>c</b> A backup that Git deletes after each push</button>
+      <button type="button" class="choice"><b>d</b> A setting that hides your commits from others</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A remote is another copy of the same repo, on GitHub, a server or even another folder. You send commits to it with <code>git push</code> and get commits from it with <code>git fetch</code> or <code>git pull</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>origin</code> mean in <code>git push origin main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The first commit ever made in the repo</button>
+      <button type="button" class="choice" data-correct><b>b</b> The nickname for the remote you cloned from</button>
+      <button type="button" class="choice"><b>c</b> The oldest branch that the project has</button>
+      <button type="button" class="choice"><b>d</b> The folder where Git keeps all of the history</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin</code> is the default nickname Git gives to the remote you cloned from. It stands for a URL. <code>git remote -v</code> shows which URL.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What is <code>origin/main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> A branch on GitHub that you edit directly</button>
+      <button type="button" class="choice"><b>b</b> A second copy of your whole working tree</button>
+      <button type="button" class="choice" data-correct><b>c</b> Your last-known copy of <code>main</code> on GitHub</button>
+      <button type="button" class="choice"><b>d</b> A tag that marks the newest release on GitHub</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin/main</code> is a remote-tracking branch. Git moves it when you fetch, pull or push, so it is a snapshot of the remote, not a live view. You never commit on it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>git fetch</code> finishes. Which of these changed?</legend>
+      <button type="button" class="choice"><b>a</b> Your <code>main</code> branch and your files</button>
+      <button type="button" class="choice" data-correct><b>b</b> Only <code>origin/main</code></button>
+      <button type="button" class="choice"><b>c</b> Nothing at all, the commits stay on GitHub</button>
+      <button type="button" class="choice"><b>d</b> The remote's <code>main</code> branch</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch</code> downloads commits and moves <code>origin/main</code>. It leaves your <code>main</code> and your working files alone, so it is always safe. <code>git pull</code> adds a merge on top of a fetch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. <code>git pull</code> is the same as which pair of commands?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git fetch</code> then <code>git push</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git clone</code> then <code>git checkout</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git add</code> then <code>git commit</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git fetch</code> then <code>git merge</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git pull</code> fetches the remote's new commits and merges <code>origin/main</code> into your current branch. That merge can be a fast-forward, a merge commit, or a conflict.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. <code>git status -sb</code> prints <code>## main...origin/main [ahead 1, behind 2]</code>. What does it mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 1 commit only you have, 2 commits only GitHub has</button>
+      <button type="button" class="choice"><b>b</b> 2 commits only you have, 1 commit only GitHub has</button>
+      <button type="button" class="choice"><b>c</b> You have 3 commits that are not pushed to GitHub yet</button>
+      <button type="button" class="choice"><b>d</b> Your branch is level with GitHub after three fetches in a row</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ahead counts your commits that the remote does not have. Behind counts the remote's commits that you do not have. The numbers come from your last fetch.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/ours_theirs.html"><span>&larr; Previous</span> Ours, theirs and –abort</a><a rel="next" href="local_remote.html"><span>Next &rarr;</span> Push and pull with a local remote</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

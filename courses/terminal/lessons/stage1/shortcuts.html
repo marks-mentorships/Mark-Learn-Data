@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 7 of 36</nav>
   <article>
 <h1>Command line shortcuts</h1>
 <p><strong>There is no exercise.</strong> Read this once, then practice in your second tab. These keys work on the line where you type commands, in every folder and every project.</p>
 <p>You already know two of them: <strong>Tab</strong> completes a name, and the <strong>Up arrow</strong> brings back the last command. The rest let you fix a long command without the mouse and without retyping it.</p>
-<p><img alt="The command dbt run -s fct_orders --defer with the cursor after fct_orders. Ctrl+W deletes the word fct_orders. Ctrl+U clears everything before the cursor. Ctrl+A jumps to the start and Ctrl+E jumps to the end." src="../../images/stage1/shortcuts/01_cursor_keys.png" loading="lazy"></p>
+<p><img alt="The command dbt run -s fct_orders --defer with the cursor after fct_orders. Ctrl+W deletes the word fct_orders. Ctrl+U clears everything before the cursor. Ctrl+A jumps to the start and Ctrl+E jumps to the end." src="../../images/stage1/shortcuts/01_cursor_keys.png" width="2000" height="900" loading="lazy"></p>
 <h2>Move the cursor</h2>
 <table>
 <thead>
@@ -153,8 +153,21 @@
 </ul>
 <p>Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You ran a long <code>ssh</code> command yesterday. What is the fastest way to run it again?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Press Ctrl + R, type <code>ssh</code>, then press Enter</button>
+      <button type="button" class="choice"><b>b</b> Type the whole command again from memory</button>
+      <button type="button" class="choice"><b>c</b> Press Ctrl + L, type <code>ssh</code>, then press Enter</button>
+      <button type="button" class="choice"><b>d</b> Press Ctrl + A, then type the old command again from memory</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + A only moves the cursor to the start of the line.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="hidden_files.html"><span>&larr; Previous</span> Hidden files: ls -la and dotfiles</a><a rel="next" href="find_the_secret.html"><span>Next &rarr;</span> Capstone: find the secret</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

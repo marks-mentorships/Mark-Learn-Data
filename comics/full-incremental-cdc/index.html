@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/full-incremental-cdc/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Full load, incremental, CDC, the short comic | Learn Data</title>
+<meta name="description" content="One day in an app, copied to the warehouse in three ways: full load, incremental, CDC. See which changes reach the copy, and which never do.">
+<meta property="og:title" content="Full load, incremental, CDC, the short comic | Learn Data">
+<meta property="og:description" content="One day in an app, copied to the warehouse in three ways: full load, incremental, CDC. See which changes reach the copy, and which never do.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/full-incremental-cdc/">
+<meta property="og:image" content="https://marklearndata.com/comics/full-incremental-cdc/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Full load, incremental, CDC.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/full-incremental-cdc/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="full-incremental-cdc" data-course="ingestion">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/full-incremental-cdc-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Full load, incremental, CDC</span></h1>
+  <p class="lede">One day in an app, copied to the warehouse in three ways: full load, incremental, CDC. See which changes reach the copy, and which never do. 12 pages: scroll to read, or <a href="../../pdfs/full-incremental-cdc-comic.pdf" download>download the PDF</a> (3.3 MB). To work with it yourself, take <a href="../../courses/ingestion/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A full load is a photo of the table, an incremental load is a short list of newer rows, and CDC reads the diary of every change.">
+  <img src="images/1-01-one-day.png" srcset="images/1-01-one-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. Rows in an app are added, changed and deleted all day, and the copy in the warehouse only knows what the last load brought.">
+  <img src="images/1-02-copy-it-all.png" srcset="images/1-02-copy-it-all.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A full load copies every row again. The copy is right, deletes included, but it cannot say what happened during the day.">
+  <img src="images/1-03-only-the-new.png" srcset="images/1-03-only-the-new.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. an incremental load asks only for rows with an updated_at after the last load. Here only 2 rows travel.">
+  <img src="images/1-04-two-things-missed.png" srcset="images/1-04-two-things-missed.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. an incremental load misses deleted rows, because a row that is gone has no updated_at. It also misses the steps between two loads, and so does a full load.">
+  <img src="images/1-05-the-diary.png" srcset="images/1-05-the-diary.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A database writes each change to a log before it changes the table files, so it can repair them after a crash. Postgres calls it the write-ahead log, WAL.">
+  <img src="images/1-06-read-the-diary.png" srcset="images/1-06-read-the-diary.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Change data capture, CDC, reads the log and turns it into events in order: insert, update, update, delete.">
+  <img src="images/1-07-inside-one-event.png" srcset="images/1-07-inside-one-event.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. an event says what happened, with the row after it. By default Postgres sends only the key of a deleted row. REPLICA IDENTITY FULL adds the whole old row.">
+  <img src="images/1-08-play-it-back.png" srcset="images/1-08-play-it-back.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Start with one full copy, apply the events in order, and the copy is right, deletes included. Keep the events and you keep the history from that day on.">
+  <img src="images/1-09-the-price.png" srcset="images/1-09-the-price.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Postgres keeps the log until every replication slot has read it. A CDC reader that stops can fill the disk.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Take a full load for a small table, an incremental load for a big table with a good updated_at and no deletes, and CDC when a big table has deletes, or you need every step or fresh data.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A full load gets the result right, an incremental load is light but misses deletes, and CDC reads the log and sees all four changes.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

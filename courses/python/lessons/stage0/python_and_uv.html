@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 2 of 21</nav>
   <article>
 <h1>Python, uv and the virtual environment</h1>
 <h2>Running a file</h2>
@@ -83,7 +83,7 @@ python --version
 </code></pre>
 <p><strong>Activating</strong> puts <code>.venv/bin</code> first on your <code>PATH</code>. <code>PATH</code> is the list of folders where the shell looks for a program. It searches from left to right and takes the first match.</p>
 <p>Activation does this for one tab only. It also adds <code>(python-learn)</code> to the prompt. <code>deactivate</code> undoes it.</p>
-<p><img alt="The shell searches PATH from left to right. First comes ~/learn_python/.venv/bin, which holds python. The environment has pandas 3.1.2, duckdb 2.0.1, requests 2.34.2 and pytest 9.2.0. Further right is /usr/bin with a system python3 with no pandas and no duckdb." src="../../images/stage0/python_and_uv/01_path_search.png" loading="lazy"></p>
+<p><img alt="The shell searches PATH from left to right. First comes ~/learn_python/.venv/bin, which holds python. The environment has pandas 3.1.2, duckdb 2.0.1, requests 2.34.2 and pytest 9.2.0. Further right is /usr/bin with a system python3 with no pandas and no duckdb." src="../../images/stage0/python_and_uv/01_path_search.png" width="2000" height="1100" loading="lazy"></p>
 <p>The same command before and after activation, on a Mac with no other <code>python</code> installed:</p>
 <pre><code class="language-bash">which python
 </code></pre>
@@ -163,8 +163,86 @@ SyntaxError: '(' was never closed
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Check your Python</li>
+      <li>Your first script</li>
+      <li>Read the error, fix the line</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>python run.py</code> do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Runs the lines of the file from top to bottom</button>
+      <button type="button" class="choice"><b>b</b> Opens the file so that you can edit it</button>
+      <button type="button" class="choice"><b>c</b> Opens the <code>&gt;&gt;&gt;</code> prompt and waits for you to type the lines of the file</button>
+      <button type="button" class="choice"><b>d</b> Installs the packages that the file needs and then stops</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>python run.py</code> reads the file and runs each line in order. <code>python</code> without a file name opens the <code>&gt;&gt;&gt;</code> prompt.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is a virtual environment for?</legend>
+      <button type="button" class="choice"><b>a</b> It makes a backup copy of your code every time you run a script</button>
+      <button type="button" class="choice" data-correct><b>b</b> It gives one project its own Python and packages</button>
+      <button type="button" class="choice"><b>c</b> It runs your scripts on another computer</button>
+      <button type="button" class="choice"><b>d</b> It checks your code for mistakes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.venv/</code> holds a Python and the packages of one project, so projects do not disturb each other.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>source .venv/bin/activate</code> change?</legend>
+      <button type="button" class="choice"><b>a</b> The default Python of every tab and every program on your computer</button>
+      <button type="button" class="choice"><b>b</b> The version numbers written in <code>pyproject.toml</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> The <code>PATH</code> of this tab, so <code>.venv/bin</code> comes first</button>
+      <button type="button" class="choice"><b>d</b> The folder that this tab is in</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It puts <code>.venv/bin</code> first on <code>PATH</code> for this tab only, and adds <code>(python-learn)</code> to the prompt. <code>deactivate</code> undoes it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Which command shows the path of the Python that runs when you type <code>python</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>python --version</code></button>
+      <button type="button" class="choice"><b>b</b> <code>python -c &quot;import pandas&quot;</code></button>
+      <button type="button" class="choice"><b>c</b> <code>uv sync</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>which python</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>which python</code> prints the path. <code>python --version</code> prints only the version number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does <code>print(&quot;Rooms:&quot;, 5)</code> show?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>Rooms: 5</code></button>
+      <button type="button" class="choice"><b>b</b> <code>Rooms:5</code></button>
+      <button type="button" class="choice"><b>c</b> <code>Rooms:, 5</code></button>
+      <button type="button" class="choice"><b>d</b> <code>&quot;Rooms:&quot; 5</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>print</code> puts one space between values that you separate with a comma. It does not show the quotes.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A script stops with a long traceback. Which line do you read first?</legend>
+      <button type="button" class="choice"><b>a</b> The first line, <code>Traceback (most recent call last):</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> The last line, with the kind of error</button>
+      <button type="button" class="choice"><b>c</b> The line with the <code>^</code> marks</button>
+      <button type="button" class="choice"><b>d</b> The line that starts with <code>File</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The last line says what went wrong. Then go up to the nearest line that starts with <code>File</code> to find the line number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>7. What does <code>NameError: name 'nigths' is not defined</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> The script file has a name that Python does not allow, so rename it</button>
+      <button type="button" class="choice"><b>b</b> Two variables in the script have the same name</button>
+      <button type="button" class="choice" data-correct><b>c</b> The code uses a name that does not exist</button>
+      <button type="button" class="choice"><b>d</b> A text is missing its closing quote</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Python knows no variable or function called <code>nigths</code>. A typo is the usual cause: here <code>nights</code> was meant.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>8. Line 1 of a script prints <code>Checking</code>. Line 5 has a bracket that is never closed. What happens when you run it?</legend>
+      <button type="button" class="choice"><b>a</b> It prints <code>Checking</code>, then stops at line 5 with a <code>SyntaxError</code></button>
+      <button type="button" class="choice"><b>b</b> It prints <code>Checking</code> and skips line 5 without a message</button>
+      <button type="button" class="choice"><b>c</b> Python adds the missing bracket and runs the whole file</button>
+      <button type="button" class="choice" data-correct><b>d</b> Nothing runs, and you see a <code>SyntaxError</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Python reads the whole file before it runs anything. If it cannot read one line, not even the first line runs.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to Python for data</a><a rel="next" href="../stage1/names_and_numbers.html"><span>Next &rarr;</span> Variables and numbers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

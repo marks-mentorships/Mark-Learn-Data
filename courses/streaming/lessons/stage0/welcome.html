@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 1 of 20</nav>
   <article>
 <h1>What a stream is</h1>
 <p>This course teaches <strong>event streaming</strong>. You are An, the analyst at a small homestay booking app. Until now you got a copy of the bookings table every night. Now the app sends you every booking as it happens. Linh, the founder, asks for numbers in real time. Tuan, the engineer, owns the app.</p>
@@ -62,7 +62,7 @@
 <li>A <strong>consumer</strong> is a program that reads them, such as the analytics job.</li>
 </ul>
 <p>A <strong>message</strong> is what the broker carries. The JSON inside it describes the event. Producers and consumers do not wait for each other. The app keeps writing while a report is stopped. Each consumer keeps its own place.</p>
-<p><img alt="Part of a log: seven booking events, numbered 36 to 42 in the order they arrived. Event evt-0034 arrived late, after evt-0040. The booking app adds events at the end. Two readers, a revenue table and alerts, each point at a different event." src="../../images/stage0/welcome/one_log_two_readers.png" loading="lazy"></p>
+<p><img alt="Part of a log: seven booking events, numbered 36 to 42 in the order they arrived. Event evt-0034 arrived late, after evt-0040. The booking app adds events at the end. Two readers, a revenue table and alerts, each point at a different event." src="../../images/stage0/welcome/one_log_two_readers.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Worked example: one booking</h2>
 <p>The course makes its own booking events. Every computer gets the same ones. You can print them before you start the broker. Open a second terminal tab for your commands (Mac: <strong>Cmd + T</strong>, Windows Terminal: <strong>Ctrl + Shift + D</strong>) and run:</p>
 <pre><code class="language-bash">cd ~/learn_streaming
@@ -127,7 +127,7 @@ python -m lab events | grep '"booking_id": 1020' | wc -l
 </tr>
 </tbody>
 </table>
-<p>Each stage ends with a quiz. Type the letter of your answer, then <strong>Enter</strong>. <strong>Enter</strong> alone skips the question, and skipped questions are not in the score.</p>
+<p>Each stage ends with a quiz. Type the letter of your answer, then <strong>Enter</strong>. To skip a question, type <code>s</code>, then <strong>Enter</strong>. Skipped questions are not in the score. After an empty or mistyped answer, the question is asked again.</p>
 <p>In the second tab, <code>python -m lab run &lt;exercise&gt;</code> runs your file the way <code>v</code> does, without the checks, and shows what your program prints. It needs the broker, so you use it after the next lesson.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -137,8 +137,15 @@ python -m lab events | grep '"booking_id": 1020' | wc -l
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Meet the booking events</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="start_redpanda.html"><span>Next &rarr;</span> Start Redpanda and meet the lab</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

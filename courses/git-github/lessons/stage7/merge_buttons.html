@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 36 of 53</nav>
   <article>
 <h1>Merge, squash or rebase?</h1>
 <h2>Three buttons</h2>
@@ -49,7 +49,7 @@
 <li><strong>Rebase and merge</strong> (<code>gh pr merge --rebase</code>)</li>
 </ul>
 <p>All three put the PR’s changes into <code>main</code>. They differ in what the history of <code>main</code> looks like afterwards. To see it, take one small project. <code>main</code> has three commits. The branch <code>add-search</code> has two more commits, and <code>main</code> also got <code>Add contact page</code> after the branch started. Here is what each button leaves behind. The hashes come from a sample run, yours will differ.</p>
-<p><img alt="A dropdown on a PR page: the Merge pull request button with an arrow, and below it three options: Create a merge commit (keeps every commit plus a join), Squash and merge (many commits become 1, highlighted), Rebase and merge (replays commits, no join). Under each, the matching gh pr merge flag." src="../../images/stage7/merge_buttons/01_three_buttons.png" loading="lazy"></p>
+<p><img alt="A dropdown on a PR page: the Merge pull request button with an arrow, and below it three options: Create a merge commit (keeps every commit plus a join), Squash and merge (many commits become 1, highlighted), Rebase and merge (replays commits, no join). Under each, the matching gh pr merge flag." src="../../images/stage7/merge_buttons/01_three_buttons.png" width="2000" height="1000" loading="lazy"></p>
 <h2>1. Create a merge commit</h2>
 <p>GitHub does a three-way merge, the same as <code>git merge --no-ff</code> on your computer. Every commit of the branch stays, and a new <strong>merge commit</strong> joins the two lines.</p>
 <pre><code class="language-bash">git log --oneline --graph
@@ -64,7 +64,7 @@
 * 1cc74f5 Add home page
 </code></pre>
 <p>The merge commit has two parents. Its message is <code>Merge pull request #3 from sam/add-search</code>.</p>
-<p><img alt="Commit boxes: 42d319a Add about page on the left, e684b94 Add contact page above and a9d7c7b Add search page then 1c352fa Add search styles below, and a highlighted merge commit d455706 Merge pull request #3 with arrows to both e684b94 and 1c352fa, labelled two parents." src="../../images/stage7/merge_buttons/02_merge_commit.png" loading="lazy"></p>
+<p><img alt="Commit boxes: 42d319a Add about page on the left, e684b94 Add contact page above and a9d7c7b Add search page then 1c352fa Add search styles below, and a highlighted merge commit d455706 Merge pull request #3 with arrows to both e684b94 and 1c352fa, labelled two parents." src="../../images/stage7/merge_buttons/02_merge_commit.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li><strong>Good:</strong> nothing is rewritten. You see exactly when the PR landed and every step of the work.</li>
 <li><strong>Bad:</strong> the graph gets busy. Every PR adds a loop and a merge commit.</li>
@@ -77,7 +77,7 @@
 * 1cc74f5 Add home page
 </code></pre>
 <p>The message is the PR title with the PR number added. (If the PR has just one commit, GitHub uses that commit’s message.) You can edit the message before you confirm.</p>
-<p><img alt="Top row: main with 42d319a Add about page, e684b94 Add contact page and a highlighted b71840d Add search (#3), labelled one commit, one parent. Bottom row: the branch add-search with a9d7c7b Add search page and 1c352fa Add search styles, with a note that these two never reach main." src="../../images/stage7/merge_buttons/03_squash.png" loading="lazy"></p>
+<p><img alt="Top row: main with 42d319a Add about page, e684b94 Add contact page and a highlighted b71840d Add search (#3), labelled one commit, one parent. Bottom row: the branch add-search with a9d7c7b Add search page and 1c352fa Add search styles, with a note that these two never reach main." src="../../images/stage7/merge_buttons/03_squash.png" width="2000" height="800" loading="lazy"></p>
 <ul>
 <li><strong>Good:</strong> <code>main</code> is one line, one commit per PR. To undo a PR, you revert one commit. Messy work-in-progress commits like <code>fix typo again</code> disappear.</li>
 <li><strong>Bad:</strong> the detail is gone from <code>main</code>. You cannot cherry-pick a single step of the work. And Git does not see your local branch as merged, so <code>git branch -d</code> may refuse (see Stage 4). It refuses once <code>origin/add-search</code> is gone from your computer (after <code>git fetch --prune</code>). Before that, it deletes the branch with a warning. <code>git branch -D</code> always forces it.</li>
@@ -91,7 +91,7 @@
 * 1cc74f5 Add home page
 </code></pre>
 <p>The graph is a straight line, with every commit of the branch. But those commits are <strong>copies</strong>. They have new hashes (<code>4d9ed6a</code> instead of <code>a9d7c7b</code>), because a commit’s hash depends on its parent, and the parent changed. Stage 8 teaches rebase in full.</p>
-<p><img alt="A straight line of five commits: 42d319a Add about page, e684b94 Add contact page, and two highlighted new commits 4d9ed6a Add search page and 1886287 Add search styles. Below, the old commits a9d7c7b and 1c352fa with arrows up to their copies, labelled copied as new commits." src="../../images/stage7/merge_buttons/04_rebase.png" loading="lazy"></p>
+<p><img alt="A straight line of five commits: 42d319a Add about page, e684b94 Add contact page, and two highlighted new commits 4d9ed6a Add search page and 1886287 Add search styles. Below, the old commits a9d7c7b and 1c352fa with arrows up to their copies, labelled copied as new commits." src="../../images/stage7/merge_buttons/04_rebase.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li><strong>Good:</strong> a straight, readable history with each commit kept.</li>
 <li><strong>Bad:</strong> hashes change, so your local copy of the branch no longer matches <code>main</code>. Delete the branch after the merge and do not reuse it. If the branch cannot be replayed without a conflict, GitHub greys this button out.</li>
@@ -132,8 +132,37 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. After you use &quot;Squash and merge&quot; on a PR with three commits, what does <code>git log --oneline</code> on <code>main</code> show for that PR?</legend>
+      <button type="button" class="choice"><b>a</b> Three commits and a merge commit</button>
+      <button type="button" class="choice"><b>b</b> Three commits in a straight line, no merge commit</button>
+      <button type="button" class="choice" data-correct><b>c</b> One new commit with the PR number in its message</button>
+      <button type="button" class="choice"><b>d</b> No new commit appears until you pull twice</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Squash turns the whole branch into one commit on <code>main</code>, with a message like <code>Add search (#3)</code>. The three original commits stay only on the branch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. After &quot;Rebase and merge&quot;, why do the commits on <code>main</code> have different hashes from the commits on your branch?</legend>
+      <button type="button" class="choice"><b>a</b> GitHub renames the commits to make them look tidy</button>
+      <button type="button" class="choice"><b>b</b> The merge commit changes every hash on the branch</button>
+      <button type="button" class="choice"><b>c</b> Hashes are picked at random each time you push to GitHub</button>
+      <button type="button" class="choice" data-correct><b>d</b> They are copies on a new parent, so the hash changes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rebase replays each commit on top of <code>main</code>. Because the parent is different, the new commit gets a new hash, even though the changes are the same.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A team wants every PR to appear as one commit on <code>main</code>, with messy work-in-progress commits hidden. Which button fits?</legend>
+      <button type="button" class="choice"><b>a</b> Create a merge commit</button>
+      <button type="button" class="choice" data-correct><b>b</b> Squash and merge</button>
+      <button type="button" class="choice"><b>c</b> Rebase and merge</button>
+      <button type="button" class="choice"><b>d</b> Close pull request</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Squash and merge gives one commit per PR and keeps <code>main</code> tidy. Merge commit keeps every commit plus a join, and rebase keeps every commit in a straight line.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="close_issue.html"><span>&larr; Previous</span> Close an issue with a PR</a><a rel="next" href="../stage8/stash_work.html"><span>Next &rarr;</span> git stash: put work aside</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

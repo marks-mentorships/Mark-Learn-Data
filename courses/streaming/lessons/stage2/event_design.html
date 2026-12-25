@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 6 of 20</nav>
   <article>
 <h1>What goes in an event</h1>
 <p>Tuan’s app sends the events. An reads them. Other teams will read them later, and nobody will tell Tuan. A good event can be understood without asking him.</p>
@@ -64,7 +64,7 @@
 </table>
 <p>A command asks somebody to do something. A fact can be read by anyone, for any purpose.</p>
 <h2>The fields every event needs</h2>
-<p><img alt="One JSON event, booking_created for booking 1105, with labels pointing at its fields: event_id to recognise repeats, event_type for what happened, booking_id for which booking, city and amount for the facts, event_time for when it happened, received_at for when the server got it." src="../../images/stage2/event_design/anatomy_of_an_event.png" loading="lazy"></p>
+<p><img alt="One JSON event, booking_created for booking 1105, with labels pointing at its fields: event_id to recognise repeats, event_type for what happened, booking_id for which booking, city and amount for the facts, event_time for when it happened, received_at for when the server got it." src="../../images/stage2/event_design/anatomy_of_an_event.png" width="2000" height="1100" loading="lazy"></p>
 <ul>
 <li><code>event_id</code>: unique for each event. If the same event arrives twice, the id shows it.</li>
 <li><code>event_type</code>: what happened.</li>
@@ -164,8 +164,15 @@ rm demo_headers.py
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Check events before you send them</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="producer.html"><span>&larr; Previous</span> How a producer sends</a><a rel="next" href="../stage3/partitions_and_keys.html"><span>Next &rarr;</span> Partitions, keys and order</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

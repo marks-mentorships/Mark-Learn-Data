@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/hash-mask-encrypt/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Hash, mask, encrypt, the short comic | Learn Data</title>
+<meta name="description" content="Mask to show a part, hash with a secret to match, encrypt to get the value back. Treat a hashed phone number as personal data.">
+<meta property="og:title" content="Hash, mask, encrypt, the short comic | Learn Data">
+<meta property="og:description" content="Mask to show a part, hash with a secret to match, encrypt to get the value back. Treat a hashed phone number as personal data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/hash-mask-encrypt/">
+<meta property="og:image" content="https://marklearndata.com/comics/hash-mask-encrypt/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Hash, mask, encrypt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/hash-mask-encrypt/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="hash-mask-encrypt" data-course="snowflake">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/hash-mask-encrypt-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Hash, mask, encrypt</span></h1>
+  <p class="lede">Mask to show a part, hash with a secret to match, encrypt to get the value back. Treat a hashed phone number as personal data. 12 pages: scroll to read, or <a href="../../pdfs/hash-mask-encrypt-comic.pdf" download>download the PDF</a> (3.2 MB). To work with it yourself, take <a href="../../courses/snowflake/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. One phone number in three disguises. A mask covers a part, a hash turns it into another text, and encryption locks it in a box that a key opens.">
+  <img src="images/1-01-who-needs-it.png" srcset="images/1-01-who-needs-it.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A phone number is personal data. Before you load it, ask what each person needs: the real number to call, a count of the guests, or a match between two lists.">
+  <img src="images/1-02-mask.png" srcset="images/1-02-mask.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A mask covers a part of the value when somebody reads it. The table keeps the full number, and a rule (a masking policy) decides who sees how much.">
+  <img src="images/1-03-hash.png" srcset="images/1-03-hash.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A hash function such as SHA-256 is one-way. The same number always gives the same hash, so two tables still match, and the machine does not run backwards.">
+  <img src="images/1-04-guess-it.png" srcset="images/1-04-guess-it.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. There are only so many phone numbers. A brute-force guess hashes one after the other and compares: the 10 million numbers that start with 012 take a laptop 4.3 seconds.">
+  <img src="images/1-05-add-a-secret.png" srcset="images/1-05-add-a-secret.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A keyed hash (HMAC) mixes a secret into the machine. Without the secret nobody can repeat it. Use one secret for all tables, or they no longer match, and keep it outside the warehouse.">
+  <img src="images/1-06-encrypt.png" srcset="images/1-06-encrypt.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Encryption, for example with AES, works in both directions: whoever has the key gets the number back. The same number usually gives another result each time, so you cannot match on it.">
+  <img src="images/1-07-locked-disk.png" srcset="images/1-07-locked-disk.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Encryption at rest protects the disk, and encryption in transit protects the network. Neither hides the number from a person who may run the query.">
+  <img src="images/1-08-still-a-person.png" srcset="images/1-08-still-a-person.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A hashed number is pseudonymised, not anonymous. We can still link it to one guest, so for us it stays personal data in EU law (GDPR). A count that leads back to nobody is anonymous.">
+  <img src="images/1-09-token.png" srcset="images/1-09-token.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Tokenization swaps the number for a random token, and one list in a safe place knows which number it stands for. Delete one row there, and no table leads to the number any more.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Mask to show a part, hash with a secret to match, encrypt a value that you send or store and only the key holder may read, use a token to keep the real value in one place. And if no question needs the value, do not load it.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A mask only covers the number, a plain hash of a phone number can be guessed, and encryption is as safe as its key. Treat a hashed phone number as personal data.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

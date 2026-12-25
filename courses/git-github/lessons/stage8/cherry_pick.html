@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 40 of 53</nav>
   <article>
 <h1>git cherry-pick: copy one commit</h1>
 <h2>The problem</h2>
 <p>Your team keeps a <code>release-1.0</code> branch with three commits: a version bump, a bug fix, and release notes. <code>main</code> has the same bug. It needs the fix, but not the version bump and not the release notes.</p>
 <p><code>git merge release-1.0</code> would bring all three. You want one.</p>
 <p><strong><code>git cherry-pick</code></strong> copies a single commit onto the branch you are on.</p>
-<p><img alt="A commit graph. main has Add totals, Add search page, and a new highlighted commit 634b440 Fix rounding. release-1.0 branches from Add totals with ec3f7d4 Bump version, 47d4dd8 Fix rounding and e35aa87 Add release notes. A blue arrow copies 47d4dd8 up to main." src="../../images/stage8/cherry_pick/01_copy_one.png" loading="lazy"></p>
+<p><img alt="A commit graph. main has Add totals, Add search page, and a new highlighted commit 634b440 Fix rounding. release-1.0 branches from Add totals with ec3f7d4 Bump version, 47d4dd8 Fix rounding and e35aa87 Add release notes. A blue arrow copies 47d4dd8 up to main." src="../../images/stage8/cherry_pick/01_copy_one.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Find the commit, then pick it</h2>
 <p>List what <code>release-1.0</code> has that <code>main</code> does not:</p>
 <pre><code class="language-bash">git log --oneline main..release-1.0
@@ -68,7 +68,7 @@ git cherry-pick 47d4dd8
 <li><code>git cherry-pick 47d4dd8</code> replays that commit’s change here as a new commit.</li>
 </ul>
 <p>The copy has a <strong>new hash</strong> (<code>634b440</code>). It has the same message and the same change, but a different parent. The original stays on <code>release-1.0</code>. The author stays Priya. You are the committer.</p>
-<p><img alt="Two panels. git cherry-pick 47d4dd8: the Fix rounding commit is copied to main, the others stay on release-1.0, and main gets one commit with no merge commit. git merge release-1.0: all three commits come over plus a merge commit." src="../../images/stage8/cherry_pick/02_what_comes.png" loading="lazy"></p>
+<p><img alt="Two panels. git cherry-pick 47d4dd8: the Fix rounding commit is copied to main, the others stay on release-1.0, and main gets one commit with no merge commit. git merge release-1.0: all three commits come over plus a merge commit." src="../../images/stage8/cherry_pick/02_what_comes.png" width="2000" height="900" loading="lazy"></p>
 <h2>Keep a trail with -x</h2>
 <pre><code class="language-bash">git cherry-pick -x 47d4dd8
 </code></pre>
@@ -78,7 +78,7 @@ git cherry-pick 47d4dd8
 (cherry picked from commit 47d4dd8c5b00fc48b8cc3471c65b6189516115be)
 </code></pre>
 <p>Later, anyone can see where the commit came from. Use <code>-x</code> when you copy between long-lived branches such as <code>release-1.0</code> and <code>main</code>.</p>
-<p><img alt="A commit on release-1.0, 47d4dd8, and its copy on main with a highlighted line that reads cherry picked from commit 47d4dd8. A note says the author stays Priya Shah." src="../../images/stage8/cherry_pick/03_x_trailer.png" loading="lazy"></p>
+<p><img alt="A commit on release-1.0, 47d4dd8, and its copy on main with a highlighted line that reads cherry picked from commit 47d4dd8. A note says the author stays Priya Shah." src="../../images/stage8/cherry_pick/03_x_trailer.png" width="2000" height="800" loading="lazy"></p>
 <h2>More than one commit</h2>
 <ul>
 <li>Several commits: <code>git cherry-pick 47d4dd8 e35aa87</code>.</li>
@@ -102,8 +102,36 @@ git cherry-pick --continue
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git cherry-pick</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>release-1.0</code> has a bug fix that <code>main</code> needs, and two other commits it does not. Which command gets only the fix onto <code>main</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git merge release-1.0 --no-ff</code>, while on <code>main</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>git cherry-pick &lt;fix hash&gt;</code>, while on <code>main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git rebase release-1.0</code>, while on <code>main</code></button>
+      <button type="button" class="choice"><b>d</b> <code>git stash pop stash@{0}</code>, while on <code>main</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Cherry-pick copies one commit onto the branch you are on and makes a new commit with a new hash. Merge and rebase would bring the other release commits too.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does the <code>-x</code> option of <code>git cherry-pick</code> add?</legend>
+      <button type="button" class="choice"><b>a</b> A flag that skips conflicts</button>
+      <button type="button" class="choice"><b>b</b> A second copy on another branch</button>
+      <button type="button" class="choice" data-correct><b>c</b> A line naming the source commit</button>
+      <button type="button" class="choice"><b>d</b> A check that the commit has no tests missing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-x</code> appends <code>(cherry picked from commit &lt;hash&gt;)</code> to the message. It is a trail, so people can find the original later.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="squash_commits.html"><span>&larr; Previous</span> Squash commits with interactive rebase</a><a rel="next" href="rewrite_rules.html"><span>Next &rarr;</span> Rewriting history safely</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 15 of 53</nav>
   <article>
 <h1>git commit –amend: fix the last commit</h1>
 <h2>The problem</h2>
@@ -75,14 +75,14 @@ git commit --amend --no-edit
 <li>The new commit holds everything the old one had, plus <code>hours.md</code>.</li>
 </ul>
 <p>You can change both at once: <code>git add hours.md</code> and <code>git commit --amend -m "Add contact page"</code>.</p>
-<p><img alt="Two panels. Fix the message: git commit --amend -m &quot;Add contact page&quot; changes the subject from Add contcat page to Add contact page. Add the forgotten file: git add hours.md then git commit --amend --no-edit adds hours.md to the last commit." src="../../images/stage3/amend_commit/02_two_fixes.png" loading="lazy"></p>
+<p><img alt="Two panels. Fix the message: git commit --amend -m &quot;Add contact page&quot; changes the subject from Add contcat page to Add contact page. Add the forgotten file: git add hours.md then git commit --amend --no-edit adds hours.md to the last commit." src="../../images/stage3/amend_commit/02_two_fixes.png" width="2000" height="900" loading="lazy"></p>
 <h2>What amend really does</h2>
 <p>A commit cannot be edited. Amend makes a <strong>new commit</strong> with the fixed content and moves <code>main</code> to it. The old commit still exists for a while, but nothing points to it.</p>
-<p><img alt="Before: main points to ed259b9, Add contcat page. After git commit --amend: main points to a new commit 4602840, Add contact page, with contact.md and hours.md. The old ed259b9 sits to the side with a dashed outline, and nothing points to it." src="../../images/stage3/amend_commit/01_amend_replaces.png" loading="lazy"></p>
+<p><img alt="Before: main points to ed259b9, Add contcat page. After git commit --amend: main points to a new commit 4602840, Add contact page, with contact.md and hours.md. The old ed259b9 sits to the side with a dashed outline, and nothing points to it." src="../../images/stage3/amend_commit/01_amend_replaces.png" width="2000" height="1000" loading="lazy"></p>
 <p>That is why the hash changed from <code>ed259b9</code> to <code>4602840</code>.</p>
 <h2>Do not amend what you already pushed</h2>
 <p>Once you push a commit, other people can have it. If you amend it, your copy and the shared copy are two different commits. Git then refuses your next push.</p>
-<p><img alt="The first commit 2229895 splits into two. On GitHub the commit is ed259b9 Add contcat page, and Priya has it. On your laptop it is 4602840 Add contact page. The two are different commits, so git push is rejected." src="../../images/stage3/amend_commit/03_dont_amend_pushed.png" loading="lazy"></p>
+<p><img alt="The first commit 2229895 splits into two. On GitHub the commit is ed259b9 Add contcat page, and Priya has it. On your laptop it is 4602840 Add contact page. The two are different commits, so git push is rejected." src="../../images/stage3/amend_commit/03_dont_amend_pushed.png" width="2000" height="900" loading="lazy"></p>
 <p>Amend only commits that are still local. Stage 8 shows what to do when a push is rejected. If the commit is already shared, use <code>git revert</code> later in this stage.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -93,8 +93,34 @@ git commit --amend --no-edit
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git commit --amend</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You committed, then noticed <code>hours.md</code> is missing from that commit. You have not pushed. Which commands fix it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>git add hours.md</code> then <code>git commit --amend --no-edit</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git add hours.md</code> then <code>git revert HEAD</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git commit --amend</code> alone, which picks up hours.md too</button>
+      <button type="button" class="choice"><b>d</b> <code>git reset --hard</code> then <code>git add hours.md</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Amend only includes what is staged, so stage the file first. <code>--no-edit</code> keeps the old message. Without <code>git add</code>, the untracked file is left out.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git commit --amend</code> edits the old commit in place, so its hash stays the same.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Amend makes a new commit and moves the branch to it, so the hash changes. That is why you must not amend a commit that you already pushed: your copy and the shared copy become two different commits.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="restore_files.html"><span>&larr; Previous</span> git restore: throw away edits, unstage files</a><a rel="next" href="reset_commits.html"><span>Next &rarr;</span> git reset: move the branch back</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

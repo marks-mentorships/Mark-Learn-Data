@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 15 of 19</nav>
   <article>
 <h1>What dlt takes over</h1>
 <p>An has built the pipeline by hand: pages, retries, types, upserts and state. It works. It is also a lot of code to look after.</p>
@@ -64,7 +64,7 @@ pipeline.run(rows, table_name="bookings")
 <p><code>pipeline.run</code> does three steps. It <strong>extracts</strong> your rows. It <strong>normalizes</strong> them: it works out the columns and types. Then it <strong>loads</strong> them.</p>
 <h2>Nested data becomes columns and tables</h2>
 <p>Booking 5 has an object, <code>contact</code>, and a list, <code>extras</code>.</p>
-<p><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.png" loading="lazy"></p>
+<p><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.png" width="2000" height="1050" loading="lazy"></p>
 <ul>
 <li>The object becomes columns: <code>contact__country</code> and <code>contact__language</code>.</li>
 <li>The list becomes its own table, <code>bookings__extras</code>, with one row per entry. This is a <strong>child table</strong>.</li>
@@ -215,8 +215,53 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
 <p>Write your code, save, and press <code>v</code> to check.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Your first pipeline</li>
+      <li>Upsert with dlt</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An passes 500 bookings to <code>pipeline.run</code>. Each has a <code>contact</code> object. What does dlt do that she did by hand before?</legend>
+      <button type="button" class="choice"><b>a</b> It cleans the wrong values so that every row is correct</button>
+      <button type="button" class="choice" data-correct><b>b</b> It creates typed columns such as <code>contact__country</code></button>
+      <button type="button" class="choice"><b>c</b> It starts a new database server to hold the data</button>
+      <button type="button" class="choice"><b>d</b> It writes a dashboard that shows the new bookings</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> dlt works out the columns and types from the rows, and turns the fields of an object into columns. It does not know which values are correct, and it does not build dashboards.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A table holds the 500 bookings of day 1. An runs the day 3 snapshot of 567 bookings with no <code>write_disposition</code>. How many rows are there now?</legend>
+      <button type="button" class="choice"><b>a</b> 567, because the old rows are gone</button>
+      <button type="button" class="choice"><b>b</b> 500, because nothing new is kept</button>
+      <button type="button" class="choice" data-correct><b>c</b> 1067, because both loads stay</button>
+      <button type="button" class="choice"><b>d</b> 570, one row for each booking id</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The default is <code>append</code>, so dlt adds 567 rows below the 500 and you get 1067. <code>replace</code> would give 567.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Booking 401 changed to cancelled. An loads it with <code>write_disposition=&quot;merge&quot;</code>. What does <code>primary_key=&quot;id&quot;</code> let dlt do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Find the old row for 401 and replace it</button>
+      <button type="button" class="choice"><b>b</b> Sort the table by id so queries run in order</button>
+      <button type="button" class="choice"><b>c</b> Reject any booking that has no status value</button>
+      <button type="button" class="choice"><b>d</b> Delete bookings that are gone from the source</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The primary key says which rows are the same booking. Without it, <code>merge</code> adds the rows again like <code>append</code>. It does not find deleted bookings.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Linh asks why there is a second table named <code>bookings__extras</code>. What is the right answer?</legend>
+      <button type="button" class="choice"><b>a</b> A backup copy of <code>bookings</code> that dlt keeps</button>
+      <button type="button" class="choice"><b>b</b> A list of rows that failed to load last time</button>
+      <button type="button" class="choice"><b>c</b> The state of the pipeline, stored as rows</button>
+      <button type="button" class="choice" data-correct><b>d</b> A child table with one row per extra</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>extras</code> is a list inside each booking. dlt puts the entries in a child table and links each one to its booking with <code>_dlt_parent_id</code> and <code>_dlt_id</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/contracts_and_quarantine.html"><span>&larr; Previous</span> Decide what may come in</a><a rel="next" href="dlt_cursors.html"><span>Next &rarr;</span> dlt remembers the cursor</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

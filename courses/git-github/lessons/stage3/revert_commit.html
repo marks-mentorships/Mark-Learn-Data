@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 17 of 53</nav>
   <article>
 <h1>git revert: undo a commit safely</h1>
 <h2>A bad commit in the middle</h2>
@@ -51,7 +51,7 @@ b3a398b Change button color to red
 9977ef5 Add order page
 </code></pre>
 <p>You want the red change gone. You want the footer and the contact link to stay. <code>git reset</code> cannot do that: it would drop every commit after the target.</p>
-<p><img alt="Two rows. git reset --hard 9977ef5 leaves only Add order page: the footer and the contact link are lost too. git revert b3a398b keeps all four commits and adds a fifth that undoes the red change." src="../../images/stage3/revert_commit/03_reset_vs_revert.png" loading="lazy"></p>
+<p><img alt="Two rows. git reset --hard 9977ef5 leaves only Add order page: the footer and the contact link are lost too. git revert b3a398b keeps all four commits and adds a fifth that undoes the red change." src="../../images/stage3/revert_commit/03_reset_vs_revert.png" width="2000" height="950" loading="lazy"></p>
 <h2>Undo one commit: <code>git revert &lt;hash&gt;</code></h2>
 <pre><code class="language-bash">git revert b3a398b
 </code></pre>
@@ -73,9 +73,9 @@ b3a398b Change button color to red
 b3a398b Change button color to red
 9977ef5 Add order page
 </code></pre>
-<p><img alt="Five commits in a row. The last one, c999a3a Revert &quot;Change button color to red&quot;, is highlighted and main points to it. A curved blue arrow labelled undoes goes back to b3a398b. The bad commit stays in the history." src="../../images/stage3/revert_commit/01_revert_adds.png" loading="lazy"></p>
+<p><img alt="Five commits in a row. The last one, c999a3a Revert &quot;Change button color to red&quot;, is highlighted and main points to it. A curved blue arrow labelled undoes goes back to b3a398b. The bad commit stays in the history." src="../../images/stage3/revert_commit/01_revert_adds.png" width="2000" height="900" loading="lazy"></p>
 <p>The old commit stays. The new one cancels its change.</p>
-<p><img alt="Three cards of button.css. After 9977ef5: color blue. After b3a398b: color red. After the revert c999a3a: color blue again." src="../../images/stage3/revert_commit/02_file_content.png" loading="lazy"></p>
+<p><img alt="Three cards of button.css. After 9977ef5: color blue. After b3a398b: color red. After the revert c999a3a: color blue again." src="../../images/stage3/revert_commit/02_file_content.png" width="2000" height="800" loading="lazy"></p>
 <h2>Why revert is safe on shared history</h2>
 <p><code>revert</code> only adds a commit. It never changes or removes an old one. So you can push it, and teammates get it with a normal <code>git pull</code>. <code>reset</code> and <code>--amend</code> rewrite history and break other people’s copies.</p>
 <p>Rule of thumb: <strong>if the commit is already pushed, revert it.</strong></p>
@@ -90,8 +90,36 @@ b3a398b Change button color to red
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git revert</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A bad commit was pushed yesterday and your team has pulled it. Which command removes its effect safely?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git reset --hard HEAD~1</code>, then push</button>
+      <button type="button" class="choice"><b>b</b> <code>git commit --amend</code>, then push</button>
+      <button type="button" class="choice"><b>c</b> <code>git restore --staged .</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git revert &lt;hash&gt;</code>, then push</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>revert</code> adds a new commit that cancels the old one and rewrites nothing, so a normal push and pull work. <code>reset</code> and <code>--amend</code> rewrite history and would make everyone's copy differ.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. After <code>git revert b3a398b</code>, what is true about the history?</legend>
+      <button type="button" class="choice"><b>a</b> <code>b3a398b</code> is deleted</button>
+      <button type="button" class="choice" data-correct><b>b</b> A new commit is added, <code>b3a398b</code> stays</button>
+      <button type="button" class="choice"><b>c</b> The commits after <code>b3a398b</code> are deleted</button>
+      <button type="button" class="choice"><b>d</b> The branch moves back to <code>b3a398b</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Revert never removes anything. It adds a commit that does the opposite of <code>b3a398b</code>, and the later commits stay. The log shows a new <code>Revert &quot;...&quot;</code> commit on top.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="reset_commits.html"><span>&larr; Previous</span> git reset: move the branch back</a><a rel="next" href="which_undo.html"><span>Next &rarr;</span> Which undo do I need?</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

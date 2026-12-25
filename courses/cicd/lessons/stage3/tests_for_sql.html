@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 8 of 20</nav>
   <article>
 <h1>Test SQL, and choose which tests run</h1>
 <p>SQL can run without any error and still give a wrong number. Linh, Hoa and Bao ask for revenue. One of them counts pending bookings and one does not. Is it 150 or 220?</p>
@@ -68,7 +68,7 @@
 </tbody>
 </table>
 <p>Only paid bookings count, so the answer is 150. You decided that before running any code.</p>
-<p><img alt="A table with three bookings, paid 100, paid 50 and pending 70, goes into the query, and one number comes out, 150. A crossed out 220 is the answer of a query that also counts pending rows." src="../../images/stage3/tests_for_sql/revenue_150.png" loading="lazy"></p>
+<p><img alt="A table with three bookings, paid 100, paid 50 and pending 70, goes into the query, and one number comes out, 150. A crossed out 220 is the answer of a query that also counts pending rows." src="../../images/stage3/tests_for_sql/revenue_150.png" width="2000" height="1100" loading="lazy"></p>
 <h2>A fresh database for each test</h2>
 <p><strong>DuckDB</strong> is a database that runs inside Python. <code>duckdb.connect()</code> with no file name makes one in memory. It is gone when the connection closes.</p>
 <p>A pytest <strong>fixture</strong> is a function that prepares something a test needs. A test gets it by naming it as an argument.</p>
@@ -260,8 +260,16 @@ $ echo $?
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Test a revenue query</li>
+      <li>Keep slow tests out of the quick run</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="tests_that_fail.html"><span>&larr; Previous</span> Tests that can fail</a><a rel="next" href="../stage4/workflow_anatomy.html"><span>Next &rarr;</span> The parts of a workflow file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

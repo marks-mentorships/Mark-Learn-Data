@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 14 of 20</nav>
   <article>
 <h1>Docker Compose</h1>
 <p>A <code>docker run</code> line grows fast, and you must type it again each time. <strong>Docker Compose</strong> reads a file, <code>compose.yaml</code>, that says which containers to run. You keep that file in Git.</p>
@@ -58,7 +58,7 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
 </code></pre>
-<p><img alt="On the left, the parts of a docker run command, numbered 1 to 4: name, port, folder and image. On the right, compose.yaml with the same numbers next to the service name, ports, volumes and image." src="../../images/stage6/compose_basics/01_flags_to_keys.png" loading="lazy"></p>
+<p><img alt="On the left, the parts of a docker run command, numbered 1 to 4: name, port, folder and image. On the right, compose.yaml with the same numbers next to the service name, ports, volumes and image." src="../../images/stage6/compose_basics/01_flags_to_keys.png" width="2000" height="1100" loading="lazy"></p>
 <p>A <strong>service</strong> is one entry under <code>services:</code>. A <strong>stack</strong> is all of them together.</p>
 <table>
 <thead>
@@ -161,8 +161,37 @@ volumes:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>From docker run to compose</li>
+      <li>A database and a loader in one stack</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A compose file has the services <code>db</code> and <code>load</code>. What should <code>load</code> use as the database host?</legend>
+      <button type="button" class="choice"><b>a</b> The project name from the <code>name:</code> line</button>
+      <button type="button" class="choice"><b>b</b> <code>localhost</code>, since both are in one file</button>
+      <button type="button" class="choice"><b>c</b> The IP address that <code>docker inspect</code> shows</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>db</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Compose makes one network per project, and each service name is a host name on it. An IP address can change.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A service lists <code>pgdata:/var/lib/postgresql/data</code> under its <code>volumes:</code>. What else does the file need?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>pgdata:</code> under a <code>volumes:</code> key at the left edge</button>
+      <button type="button" class="choice"><b>b</b> A folder called <code>pgdata</code> next to compose.yaml</button>
+      <button type="button" class="choice"><b>c</b> A <code>docker volume create pgdata</code> before <code>up</code></button>
+      <button type="button" class="choice"><b>d</b> Nothing else: Compose creates the volume on its own</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A named volume appears twice: in the service that mounts it, and in the top <code>volumes:</code> block. Without the second one Compose says the service refers to an undefined volume.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="networks.html"><span>&larr; Previous</span> Container networks</a><a rel="next" href="env_files.html"><span>Next &rarr;</span> Variables and .env files</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

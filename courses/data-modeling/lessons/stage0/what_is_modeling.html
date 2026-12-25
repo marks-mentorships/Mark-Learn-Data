@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 1 of 20</nav>
   <article>
 <h1>What is dimensional modeling?</h1>
 <p>A homestay app saves each booking as one small row. That is good for the app. It is slow to work with and easy to get wrong when somebody asks a question about all bookings.</p>
@@ -54,7 +54,7 @@
 <li>A <strong>fact table</strong> says what happened, with numbers. For example, one row per booking.</li>
 <li>A <strong>dimension</strong> says who, what, where or when. For example, one row per guest.</li>
 </ul>
-<p><img alt="On the left, booking 44 is spread over the app tables bookings, users, listings, cities and countries. On the right, the same booking is one row of fct_bookings, joined to dim_guest, dim_listing_history and dim_date." src="../../images/stage0/what_is_modeling/01_app_to_star.png" loading="lazy"></p>
+<p><img alt="On the left, booking 44 is spread over the app tables bookings, users, listings, cities and countries. On the right, the same booking is one row of fct_bookings, joined to dim_guest, dim_listing_history and dim_date." src="../../images/stage0/what_is_modeling/01_app_to_star.png" width="2000" height="1100" loading="lazy"></p>
 <h2>What you will build</h2>
 <p>The picture on the right is a <strong>star schema</strong>: one fact table in the middle and its dimensions around it.</p>
 <ul>
@@ -142,8 +142,44 @@ WHERE id = 1;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Answer a question from the app tables</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is an app database built to do well?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Add and change one record at a time, many times a day</button>
+      <button type="button" class="choice"><b>b</b> Read every row of history to answer one broad question about the business</button>
+      <button type="button" class="choice"><b>c</b> Keep a copy of each name next to each row that uses it</button>
+      <button type="button" class="choice"><b>d</b> Draw dashboards for the people who run the company</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> An app makes many small writes, such as one insert for one booking. It stores each fact once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is a dimensional model built to do well?</legend>
+      <button type="button" class="choice"><b>a</b> Save a new booking faster than the app database does it today</button>
+      <button type="button" class="choice" data-correct><b>b</b> Read many rows to answer a business question, with short SQL</button>
+      <button type="button" class="choice"><b>c</b> Replace the app database, so the company only runs one of them</button>
+      <button type="button" class="choice"><b>d</b> Store the data in the smallest space</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It is a copy of the data, arranged so that questions are short to write and hard to get wrong. The app keeps its own tables.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which of these belongs in a fact table?</legend>
+      <button type="button" class="choice"><b>a</b> The name of each city where the company has homes</button>
+      <button type="button" class="choice"><b>b</b> The home country of each user account</button>
+      <button type="button" class="choice" data-correct><b>c</b> Each booking, with its nights and amount</button>
+      <button type="button" class="choice"><b>d</b> Each calendar day and its weekday name</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A fact says what happened, with numbers. Cities, countries and days describe where, who and when. Those are dimensions.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="meet_the_data.html"><span>Next &rarr;</span> The app tables and how checks work</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 39 of 53</nav>
   <article>
 <h1>Squash commits with interactive rebase</h1>
 <h2>The problem</h2>
@@ -51,7 +51,7 @@
 </code></pre>
 <p>Four commits, one idea. Nobody reviewing your PR needs to read “wip”. You want one commit called “Add footer”, with the same final files.</p>
 <p><strong>Squashing</strong> means melting several commits into one. You do it with <strong>interactive rebase</strong>.</p>
-<p><img alt="Top: a line of five commits, Add about page, wip, wip 2, fix typo, really done. Bottom: Add about page followed by one commit, Add footer. A blue arrow labelled rebase -i HEAD~4 joins them. A note says the diff against the old tip is empty." src="../../images/stage8/squash_commits/01_four_to_one.png" loading="lazy"></p>
+<p><img alt="Top: a line of five commits, Add about page, wip, wip 2, fix typo, really done. Bottom: Add about page followed by one commit, Add footer. A blue arrow labelled rebase -i HEAD~4 joins them. A note says the diff against the old tip is empty." src="../../images/stage8/squash_commits/01_four_to_one.png" width="2000" height="900" loading="lazy"></p>
 <h2>Open the todo list</h2>
 <pre><code class="language-bash">git rebase -i HEAD~4
 </code></pre>
@@ -70,9 +70,9 @@ pick 1cf16ea really done
 </code></pre>
 <p>Newer Git versions write <code># wip</code> with a <code>#</code> before each subject. It does not matter.</p>
 <p>Each line is a command: the word, the commit, its message. Git runs the list from top to bottom. You edit the <strong>first word</strong> of each line.</p>
-<p><img alt="The todo file in nano: four lines starting with pick. A swipe highlights the word pick on each line. Under it, the edited version: reword on wip, then fixup on the other three." src="../../images/stage8/squash_commits/02_todo.png" loading="lazy"></p>
+<p><img alt="The todo file in nano: four lines starting with pick. A swipe highlights the word pick on each line. Under it, the edited version: reword on wip, then fixup on the other three." src="../../images/stage8/squash_commits/02_todo.png" width="2000" height="1200" loading="lazy"></p>
 <h2>The five words</h2>
-<p><img alt="A table of the todo words. pick keeps the commit. reword keeps it and changes the message. squash melds it into the commit above and lets you edit both messages. fixup melds it into the commit above and drops its message. drop deletes the commit." src="../../images/stage8/squash_commits/03_commands.png" loading="lazy"></p>
+<p><img alt="A table of the todo words. pick keeps the commit. reword keeps it and changes the message. squash melds it into the commit above and lets you edit both messages. fixup melds it into the commit above and drops its message. drop deletes the commit." src="../../images/stage8/squash_commits/03_commands.png" width="2000" height="1000" loading="lazy"></p>
 <p>You can type <code>p</code>, <code>r</code>, <code>s</code>, <code>f</code> or <code>d</code> instead of the full word. The list also teaches the rule: <code>squash</code> and <code>fixup</code> always melt a commit into the line <strong>above</strong> it. The top line cannot be <code>squash</code> or <code>fixup</code>.</p>
 <h2>Squash four commits into “Add footer”</h2>
 <p>Keep the top commit, give it a good message, and fixup the rest into it:</p>
@@ -114,8 +114,36 @@ fixup 1cf16ea really done
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Squash with interactive rebase</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In the todo list of <code>git rebase -i</code>, which word melts a commit into the one above it and drops its message?</legend>
+      <button type="button" class="choice"><b>a</b> <code>pick</code></button>
+      <button type="button" class="choice"><b>b</b> <code>reword</code></button>
+      <button type="button" class="choice"><b>c</b> <code>drop</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>fixup</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>fixup</code> keeps the changes and throws away the message. <code>squash</code> also melts the commit but lets you edit the combined message. <code>drop</code> deletes the commit's changes entirely.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. In <code>git rebase -i HEAD~4</code>, where is the oldest of the four commits in the todo list?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> On the first line</button>
+      <button type="button" class="choice"><b>b</b> On the last line</button>
+      <button type="button" class="choice"><b>c</b> Wherever Git picks, the order is random</button>
+      <button type="button" class="choice"><b>d</b> It is not shown, only the newest three are</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The list runs oldest to newest, from top to bottom, the opposite of <code>git log</code>. That is why <code>squash</code> and <code>fixup</code> melt a line into the line above it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="rebase_branch.html"><span>&larr; Previous</span> git rebase: a straight history</a><a rel="next" href="cherry_pick.html"><span>Next &rarr;</span> git cherry-pick: copy one commit</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

@@ -13,6 +13,7 @@
 <script src="../../../../site.js" defer></script>
 <!-- /chrome:head -->
 <link rel="stylesheet" href="../../../lessons.css">
+<script src="../../run.js" defer></script>
 </head>
 <body>
 <!-- chrome:top -->
@@ -38,12 +39,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 3 of 20</nav>
   <article>
 <h1>SELECT, ORDER BY and LIMIT</h1>
 <p>Linh asks: “What do our places cost per week, and which are the most expensive?” You answer with one <strong>query</strong>: a statement that returns rows. In this lesson you choose columns, compute new ones, sort the rows and keep the first few.</p>
 <p>Run the examples in your second tab: <code>duckdb -readonly homestay.duckdb</code>.</p>
-<p><img alt="Four steps on the listings table: all columns, only title and price, rows sorted by price with id deciding between two listings at 75.00, and the first five rows kept." src="../../images/stage1/select_from/01_four_steps.png" loading="lazy"></p>
+<p><img alt="Four steps on the listings table: all columns, only title and price, rows sorted by price with id deciding between two listings at 75.00, and the first five rows kept." src="../../images/stage1/select_from/01_four_steps.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Pick columns</h2>
 <p><code>SELECT</code> names the columns you want. <code>FROM</code> names the table. Commas separate the columns. A <code>;</code> ends the query.</p>
 <pre><code class="language-sql">SELECT title, price_per_night
@@ -158,8 +159,51 @@ LIMIT 3;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Pick and compute columns</li>
+      <li>The five most expensive listings</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Two listings cost 75.00. Why add <code>id</code> in <code>ORDER BY price_per_night DESC, id LIMIT 5</code>?</legend>
+      <button type="button" class="choice"><b>a</b> <code>LIMIT</code> does not work with a single sort column</button>
+      <button type="button" class="choice"><b>b</b> <code>id</code> makes <code>DESC</code> apply to the price as well</button>
+      <button type="button" class="choice"><b>c</b> It removes one of the two listings as a repeat</button>
+      <button type="button" class="choice" data-correct><b>d</b> It fixes which of the two comes first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without a tie-breaker, equal rows can come in any order. If the limit falls between them, the result can change from run to run.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A query without <code>ORDER BY</code> always returns rows in the order they were loaded.</legend>
+      <button type="button" class="choice"><b>a</b> True</button>
+      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A table has no order you can rely on. If the order matters, ask for it with <code>ORDER BY</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>SELECT DISTINCT method, status FROM payments</code> remove?</legend>
+      <button type="button" class="choice"><b>a</b> Every row whose method appears more than once</button>
+      <button type="button" class="choice" data-correct><b>b</b> Repeats of the same method and status pair</button>
+      <button type="button" class="choice"><b>c</b> Rows from the payments table itself, for good</button>
+      <button type="button" class="choice"><b>d</b> Repeats of a method, whatever their status is</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>DISTINCT</code> compares the whole selected row. It changes only the result, never the table.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>SELECT 7 / 2</code> give in DuckDB, and in Postgres?</legend>
+      <button type="button" class="choice"><b>a</b> 3 in DuckDB and 3 in Postgres</button>
+      <button type="button" class="choice"><b>b</b> 3.5 in DuckDB and 3.5 in Postgres</button>
+      <button type="button" class="choice" data-correct><b>c</b> 3.5 in DuckDB and 3 in Postgres</button>
+      <button type="button" class="choice"><b>d</b> 3 in DuckDB and 3.5 in Postgres</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB <code>/</code> always gives a decimal number. Postgres divides two whole numbers into a whole number. DuckDB uses <code>//</code> for that.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/homestay_data.html"><span>&larr; Previous</span> The homestay data and your two tabs</a><a rel="next" href="where_filters.html"><span>Next &rarr;</span> WHERE: keep the rows you need</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

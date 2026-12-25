@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 19 of 19</nav>
   <article>
 <h1>Run a fair trial</h1>
 <p>The team has four tools to try. Their names are made up: Lotus, Bamboo, Pebble and Harbor. A <strong>trial</strong> is a short test of each tool before you pay for one. It is fair when every tool gets the same task and the same rules.</p>
-<p><img alt="A score table for four tools sorted by total: Harbor 22, Pebble 18, Lotus 17, Bamboo 16. The Pebble row is crossed out because it scored 0 on the modeling layer, a must-have." src="../../images/stage9/fair_trial/01_score_table.png" loading="lazy"></p>
+<p><img alt="A score table for four tools sorted by total: Harbor 22, Pebble 18, Lotus 17, Bamboo 16. The Pebble row is crossed out because it scored 0 on the modeling layer, a must-have." src="../../images/stage9/fair_trial/01_score_table.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Write the weights before the demos</h2>
 <p>A <strong>weight</strong> says how much one question counts. The team agrees on the weights first. If you choose them after the demos, you can move them until your favorite wins.</p>
 <p>The weights are in the table <code>tool_weights</code>:</p>
@@ -159,8 +159,52 @@
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="five_questions.html"><span>&larr; Previous</span> Five questions for any BI tool</a></nav>
-  <aside class="run">
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Score the tools</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A tool has the second-best total score but scores 0 on a must-have. What happens to it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It is out of the running</button>
+      <button type="button" class="choice"><b>b</b> It stays second, with a note added</button>
+      <button type="button" class="choice"><b>c</b> Its must-have weight is lowered</button>
+      <button type="button" class="choice"><b>d</b> It gets a second demo to decide</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A must-have is a condition, not a weight. Points on other questions cannot make up for failing it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why should the team write the weights before it sees the demos?</legend>
+      <button type="button" class="choice"><b>a</b> So the vendors can tune the demo to them</button>
+      <button type="button" class="choice"><b>b</b> So each tool can be given a different task</button>
+      <button type="button" class="choice"><b>c</b> So the readers do not need to try the tools</button>
+      <button type="button" class="choice" data-correct><b>d</b> So a favorite demo cannot move the weights</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> If the weights are chosen afterwards, they can be moved until the tool people liked best comes first.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which plan gives a fair trial?</legend>
+      <button type="button" class="choice"><b>a</b> Each vendor shows its best demo</button>
+      <button type="button" class="choice" data-correct><b>b</b> Each tool rebuilds the same page</button>
+      <button type="button" class="choice"><b>c</b> Each builder picks their own task</button>
+      <button type="button" class="choice"><b>d</b> Each tool is tried on new data</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With the same task, such as the Stage 8 page with paid revenue, a city filter and a freshness note, the difference you see comes from the tool.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What should you check to judge the cost of leaving a tool?</legend>
+      <button type="button" class="choice"><b>a</b> If the tool offers a dark color theme for charts</button>
+      <button type="button" class="choice"><b>b</b> If the demo finished ahead of the planned time</button>
+      <button type="button" class="choice" data-correct><b>c</b> If you can export definitions and queries</button>
+      <button type="button" class="choice"><b>d</b> If you can add the company logo to every chart</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> If definitions and queries cannot leave the tool as text, a move means writing them all again.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="five_questions.html"><span>&larr; Previous</span> Five questions for any BI tool</a><a rel="next" href="../../../airflow/index.html"><span>Next course &rarr;</span> Airflow</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
