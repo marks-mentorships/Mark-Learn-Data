@@ -41,6 +41,8 @@
 .covers li { font-family:var(--hand); line-height:1.35; }
 .covers .title { display:block; }
 .covers .pdf { color:var(--grey); }
+.intro { margin:0 0 48px; }
+.intro video { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
 .comics { margin:0 0 48px; }
 .comics h2 { font-size:2.1rem; margin:0 0 4px; }
 </style>
@@ -81,9 +83,16 @@
     <li><a href="glossary/">Glossary</a><span>Data and tooling words in plain English.</span></li>
   </ul>
 
+  <section class="intro">
+    <h2>See how it works</h2>
+    <p class="meta">23 seconds, with music. A new analyst gets a question from the founder, reads the SQL comic, runs a query in the lesson and answers.</p>
+    <video controls playsinline preload="none" poster="assets/video/learn-data.jpg" width="1920" height="1080" aria-label="Video: a new analyst answers a first question with a comic and a lesson"><source src="assets/video/learn-data.mp4" type="video/mp4"><a href="assets/video/learn-data.mp4">Watch the video</a></video>
+    <p class="credit">Music: "Happy Beats / Business Moves Vol. 9" by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed.</p>
+  </section>
+
   <section class="comics">
     <h2>Read a comic</h2>
-    <p class="meta">New to data? Start with the first one. <a href="comics/">All comics, and what each one is about</a>. <a href="comics/#concepts">Short comics, 12 pages each</a></p>
+    <p class="meta">New to data? Start with the first one. <a href="comics/">All comics, and what each one is about</a>. <a href="comics/#concepts">Short comics, 12 pages each</a>. <a href="pdfs/comic-covers.pdf" download>All 45 covers in one PDF</a> (9 MB)</p>
     <ul class="covers">
       <li><a href="comics/analytics-stack/" tabindex="-1" aria-hidden="true"><img src="courses/covers/analytics-stack.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/analytics-stack/">The analytics stack</a> <a class="pdf" href="pdfs/the-analytics-stack-comic.pdf" download>PDF<span class="sr"> of The analytics stack</span></a></li>
       <li><a href="comics/terminal/" tabindex="-1" aria-hidden="true"><img src="courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/terminal/">The terminal</a> <a class="pdf" href="pdfs/terminal-comic.pdf" download>PDF<span class="sr"> of The terminal</span></a></li>
