@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 17 of 19</nav>
   <article>
 <h1>When reality and code disagree</h1>
 <p>Terraform knows three things: your code, the state, and the real world. They do not always agree. Bao made a bucket by hand in 2019. Hoa changed a tag in the web console on a busy evening. This page shows what to do about both.</p>
@@ -159,7 +159,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.
 </code></pre>
 <p>Here the arrow reads: the real bucket has <code>scratch</code>, apply will set <code>reports</code>, which is what the code says.</p>
 <h2>Then you decide</h2>
-<p><img alt="After a plan shows drift, the road splits. If the code is right, you apply and the real bucket goes back. If reality is right, you edit the code. Both roads end at No changes." src="../../images/stage8/import_and_drift/01_two_ways_out_of_drift.png" loading="lazy"></p>
+<p><img alt="After a plan shows drift, the road splits. If the code is right, you apply and the real bucket goes back. If reality is right, you edit the code. Both roads end at No changes." src="../../images/stage8/import_and_drift/01_two_ways_out_of_drift.png" width="2000" height="1150" loading="lazy"></p>
 <ul>
 <li><strong>The change was wrong.</strong> Run <code>terraform apply</code>. The code wins.</li>
 <li><strong>The change was right.</strong> Write it into the code. Then <code>terraform plan</code> has nothing to change.</li>
@@ -232,8 +232,17 @@ echo $?
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Adopt a bucket that already exists</li>
+      <li>Find a change made by hand, and undo it</li>
+      <li>Keep a change made by hand</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="remote_state.html"><span>&larr; Previous</span> State for a team</a><a rel="next" href="../stage9/team_workflow.html"><span>Next &rarr;</span> Review, test, apply</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

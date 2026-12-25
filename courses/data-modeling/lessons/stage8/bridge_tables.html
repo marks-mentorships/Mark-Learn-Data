@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 18 of 20</nav>
   <article>
 <h1>Bridge tables</h1>
 <p>So far each booking points at exactly one row of each dimension. Some relationships are not like that.</p>
@@ -105,7 +105,7 @@ WHERE EXISTS (
 <p><code>count(DISTINCT ...)</code> rescues a count. It does not rescue a sum of money. <code>EXISTS</code> works for both.</p>
 <h2>Weights</h2>
 <p>Sometimes the money must be shared. Then give each bridge row a <strong>weight</strong>: the part that belongs to that row. The weights of one listing must add up to 1. <code>sum(amount_vnd * weight)</code> then adds up to the total.</p>
-<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" loading="lazy"></p>
+<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></p>
 <p>Here are the hosts of listing 14. <code>share_pct</code> is a percentage.</p>
 <pre><code class="language-sql">SELECT * FROM app.listing_hosts WHERE listing_id = 14 ORDER BY share_pct DESC;
 </code></pre>
@@ -171,8 +171,53 @@ ORDER BY x.weight DESC;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Revenue by amenity</li>
+      <li>Share revenue between hosts</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which relationship needs a bridge?</legend>
+      <button type="button" class="choice"><b>a</b> Each booking has one guest, and a guest has many bookings</button>
+      <button type="button" class="choice" data-correct><b>b</b> A listing has many amenities, and each is in many listings</button>
+      <button type="button" class="choice"><b>c</b> Each listing is in exactly one city, and a city has many listings in it</button>
+      <button type="button" class="choice"><b>d</b> Each booking has one booking date</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> That relationship is many-to-many. A bridge holds one row per pair.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Revenue by amenity adds up to more than the total revenue. Why?</legend>
+      <button type="button" class="choice"><b>a</b> Cancelled bookings are counted again, once for every amenity row</button>
+      <button type="button" class="choice"><b>b</b> The amenity names are not unique</button>
+      <button type="button" class="choice" data-correct><b>c</b> A booking appears once for each amenity of its listing</button>
+      <button type="button" class="choice"><b>d</b> The weights add up to more than 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The join to the bridge repeats a booking once per amenity. Each line is right, but the lines overlap.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Three hosts share a listing with <code>share_pct</code> 50, 30 and 20. What must their weights add up to?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 1</button>
+      <button type="button" class="choice"><b>b</b> 100</button>
+      <button type="button" class="choice"><b>c</b> 3</button>
+      <button type="button" class="choice"><b>d</b> It depends on the amount</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A weight is a fraction of the whole: 0.5, 0.3 and 0.2. Together they make 1, so weighted amounts add up to the real total.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A listing has wifi and a pool. It has 3 bookings. A query joins them to the amenity bridge, keeps <code>wifi</code> and <code>pool</code>, and runs <code>count(*)</code>. What does it return, and what would <code>EXISTS</code> count?</legend>
+      <button type="button" class="choice"><b>a</b> 3, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice"><b>b</b> 3, and <code>EXISTS</code> counts 6</button>
+      <button type="button" class="choice"><b>c</b> 6, and <code>EXISTS</code> counts 6</button>
+      <button type="button" class="choice" data-correct><b>d</b> 6, and <code>EXISTS</code> counts 3</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The join gives one row per booking and amenity: 3 times 2 is 6. <code>EXISTS</code> adds no rows, so it counts each booking once.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="conformed_dimensions.html"><span>&larr; Previous</span> Conformed dimensions</a><a rel="next" href="../stage9/one_big_table.html"><span>Next &rarr;</span> When one big table is fine</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

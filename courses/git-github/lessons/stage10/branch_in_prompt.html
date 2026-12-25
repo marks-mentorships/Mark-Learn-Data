@@ -38,15 +38,15 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 48 of 53</nav>
   <article>
 <h1>Show the branch in your prompt</h1>
 <p>Many mistakes come from one question: which branch am I on? You can ask <code>git status</code>. Or you can make your <strong>prompt</strong> (the text before your cursor) answer it on every line.</p>
-<p><img alt="Two terminal boxes. Before: the prompt app %. After: the prompt app (add-hours*) % with the branch name in brackets highlighted, and a blue arrow labelled branch plus changes." src="../../images/stage10/branch_in_prompt/01_before_after.png" loading="lazy"></p>
+<p><img alt="Two terminal boxes. Before: the prompt app %. After: the prompt app (add-hours*) % with the branch name in brackets highlighted, and a blue arrow labelled branch plus changes." src="../../images/stage10/branch_in_prompt/01_before_after.png" width="2000" height="900" loading="lazy"></p>
 <p>The prompt shows the branch inside a repo and nothing outside one. A small sign after the name shows the state of your files:</p>
-<p><img alt="Four prompts. app (main) % means clean. app (add-hours*) % means edited files not staged yet. app (add-hours+) % means staged files ready to commit. app % with no brackets means you are not in a repo. A note says bash prints a space before the sign." src="../../images/stage10/branch_in_prompt/02_prompt_parts.png" loading="lazy"></p>
+<p><img alt="Four prompts. app (main) % means clean. app (add-hours*) % means edited files not staged yet. app (add-hours+) % means staged files ready to commit. app % with no brackets means you are not in a repo. A note says bash prints a space before the sign." src="../../images/stage10/branch_in_prompt/02_prompt_parts.png" width="2000" height="900" loading="lazy"></p>
 <p>Mac uses zsh and WSL uses bash. The setup differs, so each has its own section. Do the one for your system.</p>
-<p><img alt="Two boxes. Mac (zsh): file ~/.zshrc, option 1 an Oh My Zsh theme, option 2 vcs_info with a PROMPT line, then source ~/.zshrc. WSL (bash): file ~/.bashrc, source git-sh-prompt, PS1 with __git_ps1, then source ~/.bashrc. A note says Starship works on both." src="../../images/stage10/branch_in_prompt/03_mac_wsl.png" loading="lazy"></p>
+<p><img alt="Two boxes. Mac (zsh): file ~/.zshrc, option 1 an Oh My Zsh theme, option 2 vcs_info with a PROMPT line, then source ~/.zshrc. WSL (bash): file ~/.bashrc, source git-sh-prompt, PS1 with __git_ps1, then source ~/.bashrc. A note says Starship works on both." src="../../images/stage10/branch_in_prompt/03_mac_wsl.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Mac (zsh)</h2>
 <p><strong>Option 1: Oh My Zsh.</strong> If you installed Oh My Zsh in learn_terminal, you may already have it. The default theme, <code>robbyrussell</code>, shows the branch like this:</p>
 <pre><code>➜  app git:(add-hours) ✗
@@ -118,8 +118,29 @@ PS1='\W$(__git_ps1 " (%s)") \$ '
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Your zsh prompt shows <code>app (add-hours*) %</code>. What does the <code>*</code> mean?</legend>
+      <button type="button" class="choice"><b>a</b> The branch has not been pushed to GitHub yet</button>
+      <button type="button" class="choice"><b>b</b> You are in the middle of a merge</button>
+      <button type="button" class="choice"><b>c</b> You have staged files that are ready to commit</button>
+      <button type="button" class="choice" data-correct><b>d</b> Edited files are not staged yet</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With the <code>vcs_info</code> setup from the lesson, <code>*</code> marks unstaged changes and <code>+</code> marks staged changes. No sign means the working tree is clean.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You put <code>PS1=&quot;\W$(__git_ps1 ' (%s)') \$ &quot;</code> in <code>~/.bashrc</code>, with double quotes. The branch shows once and never changes when you switch branches. Why?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Double quotes run <code>__git_ps1</code> once. Use single quotes</button>
+      <button type="button" class="choice"><b>b</b> <code>__git_ps1</code> is a zsh function and does not run in bash</button>
+      <button type="button" class="choice"><b>c</b> bash only reads <code>PS1</code> again after you restart the computer</button>
+      <button type="button" class="choice"><b>d</b> Git caches the branch name until the next <code>git fetch</code> runs</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Double quotes expand <code>$(...)</code> immediately, so the branch name is baked into the prompt text. Single quotes keep <code>$(__git_ps1 ...)</code> as text, and bash runs it before every prompt.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="worktrees.html"><span>&larr; Previous</span> git worktree</a><a rel="next" href="git_guis.html"><span>Next &rarr;</span> VS Code and lazygit</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

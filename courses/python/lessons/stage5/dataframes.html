@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 12 of 21</nav>
   <article>
 <h1>DataFrames</h1>
 <h2>A table in one variable</h2>
@@ -103,7 +103,7 @@ print(first[["check_in", "nights", "check_out"]])
 </code></pre>
 <h2>Filter and sort</h2>
 <p>A comparison on a column gives one <code>True</code> or <code>False</code> per row. Put that column inside the brackets and you keep the <code>True</code> rows. It is the <code>WHERE</code> of pandas.</p>
-<p><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" loading="lazy"></p>
+<p><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" width="2000" height="1100" loading="lazy"></p>
 <p>For two conditions, use <code>&amp;</code> (and) or <code>|</code> (or). Put parentheses around <strong>each</strong> condition:</p>
 <pre><code class="language-python">long_stays = bookings[(bookings["status"] == "confirmed") &amp; (bookings["nights"] &gt;= 10)]
 print(len(long_stays))
@@ -173,8 +173,62 @@ print(three.reset_index(drop=True)[["booking_id", "nights"]])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load the bookings</li>
+      <li>The biggest stays</li>
+      <li>The change that does nothing</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In pandas, what is a Series?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One column of values with one type</button>
+      <button type="button" class="choice"><b>b</b> One row of a table, with mixed types</button>
+      <button type="button" class="choice"><b>c</b> A list of several DataFrames read from files</button>
+      <button type="button" class="choice"><b>d</b> A CSV file on disk</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A DataFrame is a table. Each of its columns is a Series: a list of values with one type.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>parse_dates=[&quot;check_in&quot;]</code> change in <code>pd.read_csv</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It sorts the rows by <code>check_in</code>, oldest first</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>check_in</code> is read as dates instead of text</button>
+      <button type="button" class="choice"><b>c</b> It removes rows with a bad <code>check_in</code></button>
+      <button type="button" class="choice"><b>d</b> It rewrites the dates in the CSV file on disk</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without it, <code>check_in</code> has the type <code>str</code>. With it, the type is a <code>datetime64</code> type, so you can add days to it. The file does not change.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Why does <code>df[(df[&quot;status&quot;] == &quot;confirmed&quot;) &amp; (df[&quot;nights&quot;] &gt;= 3)]</code> use <code>&amp;</code> and parentheses?</legend>
+      <button type="button" class="choice"><b>a</b> <code>and</code> works too, but it is much slower on big tables</button>
+      <button type="button" class="choice"><b>b</b> The parentheses only make the line easier to read</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>&amp;</code> works row by row, and it binds tighter than <code>==</code></button>
+      <button type="button" class="choice"><b>d</b> <code>&amp;</code> means OR, so each side needs its own group</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>and</code> needs a single True or False, so it raises <code>ValueError</code> on a column. <code>&amp;</code> compares row by row. Python runs <code>&amp;</code> before <code>==</code> and <code>&gt;=</code>, so each condition needs parentheses.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In pandas 3, what does <code>df[df[&quot;status&quot;] == &quot;cancelled&quot;][&quot;amount_vnd&quot;] = 0</code> do to <code>df</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It sets the amount to 0 in the cancelled rows</button>
+      <button type="button" class="choice"><b>b</b> It sets every amount in the table to 0</button>
+      <button type="button" class="choice"><b>c</b> It stops the program with an exception</button>
+      <button type="button" class="choice" data-correct><b>d</b> Nothing: it changes a temporary copy</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The first step makes a temporary copy, and the second step changes only that copy. pandas prints a <code>ChainedAssignmentError</code> warning and the program goes on.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. You want to change <code>amount_vnd</code> only in the rows of <code>df</code> where <code>nights</code> is 1. Which line does it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>df.loc[df[&quot;nights&quot;] == 1, &quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice"><b>b</b> <code>df[df[&quot;nights&quot;] == 1][&quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice"><b>c</b> <code>df[&quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice"><b>d</b> <code>df.loc[df[&quot;nights&quot;] == 1].loc[:, &quot;amount_vnd&quot;] = 0</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.loc[rows, &quot;column&quot;]</code> names rows and column in one step. Code that selects the rows and then the column in two steps changes a temporary copy. Without the row condition, every row changes.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/errors.html"><span>&larr; Previous</span> Errors: catch and raise</a><a rel="next" href="joins_and_groups.html"><span>Next &rarr;</span> Joins and groups</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

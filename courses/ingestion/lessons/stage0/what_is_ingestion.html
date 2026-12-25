@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 1 of 19</nav>
   <article>
 <h1>What data ingestion is</h1>
 <p>Linh, the founder, asks: “How many bookings did we have yesterday?”</p>
 <p>An, the analyst, knows where the answer is. The bookings are rows in the database of the app that Tuan built. But that database runs the app. A heavy question there makes the app slow for guests.</p>
 <p>So An needs a copy in a second database, made for questions. That database is the <strong>warehouse</strong>. In this course it is a DuckDB file on your computer.</p>
 <p><strong>Ingestion</strong> is how the data gets there. It has two steps, extract and load.</p>
-<p><img alt="Tuan's app database behind the booking API, a CSV sheet and a payments file are extracted, then loaded into raw_bookings in the DuckDB warehouse. After that come stg_bookings and Linh's chart." src="../../images/stage0/what_is_ingestion/01_extract_and_load.png" loading="lazy"></p>
+<p><img alt="Tuan's app database behind the booking API, a CSV sheet and a payments file are extracted, then loaded into raw_bookings in the DuckDB warehouse. After that come stg_bookings and Linh's chart." src="../../images/stage0/what_is_ingestion/01_extract_and_load.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Extract</h2>
 <p><strong>Extract</strong> means: get a copy of the data out of its <strong>source</strong>, the system it comes from.</p>
 <p>An has three sources:</p>
@@ -134,8 +134,60 @@ PASS  `curl` is on your PATH
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Load three bookings into DuckDB</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An's script has fetched all bookings from the API into a Python list, then stops. Which step is still missing?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Loading: put the rows into the warehouse</button>
+      <button type="button" class="choice"><b>b</b> Extracting: get a copy of the rows out of the source</button>
+      <button type="button" class="choice"><b>c</b> Charting: draw the number of bookings per day for Linh</button>
+      <button type="button" class="choice"><b>d</b> Deleting: remove the rows from Tuan's app database</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Fetching the rows is the extract step. The load step puts the copy into the warehouse. A list in memory is gone when the script ends.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A pipeline copies bookings into <code>raw_bookings</code> as the API sent them. SQL in the warehouse then builds <code>stg_bookings</code>. What is this order called?</legend>
+      <button type="button" class="choice"><b>a</b> ETL, transform before the load</button>
+      <button type="button" class="choice" data-correct><b>b</b> ELT, load first and then transform</button>
+      <button type="button" class="choice"><b>c</b> Backfill, loading an old period again</button>
+      <button type="button" class="choice"><b>d</b> Upsert, update or insert by key</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The rows are loaded first and transformed inside the warehouse. That is ELT. In ETL, the data is changed before it reaches the warehouse.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You find a mistake in the SQL that builds <code>stg_bookings</code>. You kept <code>raw_bookings</code>. What can you do?</legend>
+      <button type="button" class="choice"><b>a</b> Ask Tuan to change the app so that it matches your SQL</button>
+      <button type="button" class="choice"><b>b</b> Fetch every booking from the API again before any fix</button>
+      <button type="button" class="choice" data-correct><b>c</b> Fix the SQL and run it again on the raw rows</button>
+      <button type="button" class="choice"><b>d</b> Nothing, because a transformation cannot run twice</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The raw table holds the data as the source sent it. You redo the transformation from it, without asking the source again. The source may no longer hold the old values.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Linh wants a query that reads every booking ever made. Why run it in the warehouse and not in the app database?</legend>
+      <button type="button" class="choice"><b>a</b> The app database cannot run a query that uses <code>GROUP BY</code> or a join</button>
+      <button type="button" class="choice"><b>b</b> The warehouse is always newer than the database of the app</button>
+      <button type="button" class="choice"><b>c</b> The warehouse stores every value as text, which is faster to read</button>
+      <button type="button" class="choice" data-correct><b>d</b> A heavy query there can slow the app</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The app database serves the guests. The warehouse is a separate database for questions, so a heavy query does not slow the app. The warehouse holds a copy, so it is not newer than the source.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A load script starts with a plain <code>CREATE TABLE raw_bookings (...)</code>. It worked yesterday. What happens when it runs again on the same database file?</legend>
+      <button type="button" class="choice"><b>a</b> DuckDB empties the table and then fills it with the new rows</button>
+      <button type="button" class="choice"><b>b</b> DuckDB skips the statement and the script continues as before</button>
+      <button type="button" class="choice" data-correct><b>c</b> It fails: the table already exists</button>
+      <button type="button" class="choice"><b>d</b> DuckDB makes a second table with a number after its name</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A plain <code>CREATE TABLE</code> raises an error when the table is there. With <code>IF NOT EXISTS</code>, DuckDB keeps the table and its rows and goes on.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="the_booking_source.html"><span>Next &rarr;</span> The booking API and its four days</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

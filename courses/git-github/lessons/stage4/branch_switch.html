@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 20 of 53</nav>
   <article>
 <h1>git branch and git switch</h1>
 <h2>The workflow</h2>
@@ -63,7 +63,7 @@ nothing to commit, working tree clean
 <li><code>-c</code> creates the branch.</li>
 <li>The new label sits on the same commit as <code>main</code> for now.</li>
 </ul>
-<p><img alt="Before: HEAD -&gt; main on commit 14f373a. After git switch -c add-footer: main stays on 14f373a and a second label HEAD -&gt; add-footer sits on the same commit." src="../../images/stage4/branch_switch/01_switch_c.png" loading="lazy"></p>
+<p><img alt="Before: HEAD -&gt; main on commit 14f373a. After git switch -c add-footer: main stays on 14f373a and a second label HEAD -&gt; add-footer sits on the same commit." src="../../images/stage4/branch_switch/01_switch_c.png" width="2000" height="900" loading="lazy"></p>
 <p>Two commands do the same in two steps: <code>git branch add-footer</code> makes the label, <code>git switch add-footer</code> moves onto it. The one-liner is shorter.</p>
 <h2>Commit on the branch</h2>
 <p>Make a file, add it, commit it, as you did in Stage 1:</p>
@@ -93,7 +93,7 @@ ls
 <p>To hop back to the branch you were on before, use a dash:</p>
 <pre><code class="language-bash">git switch -
 </code></pre>
-<p><img alt="Two boxes, HEAD -&gt; main and HEAD -&gt; add-footer. One arrow labelled git switch add-footer goes right, another labelled git switch - goes back left." src="../../images/stage4/branch_switch/02_switch_dash.png" loading="lazy"></p>
+<p><img alt="Two boxes, HEAD -&gt; main and HEAD -&gt; add-footer. One arrow labelled git switch add-footer goes right, another labelled git switch - goes back left." src="../../images/stage4/branch_switch/02_switch_dash.png" width="2000" height="800" loading="lazy"></p>
 <p><code>-</code> means “the branch I was on before”. Run it twice and you are back where you started.</p>
 <h2>Switching with unsaved edits</h2>
 <p>Say you edit a file and do not commit. Then you switch.</p>
@@ -107,7 +107,7 @@ Please commit your changes or stash them before you switch branches.
 Aborting
 </code></pre>
 <p>Fix it by committing your edit first, then switch.</p>
-<p><img alt="Two cards. Left: style.css is the same on both branches, so an uncommitted edit travels with you. Right: about.html differs between branches, so git switch is refused until you commit." src="../../images/stage4/branch_switch/03_dirty_switch.png" loading="lazy"></p>
+<p><img alt="Two cards. Left: style.css is the same on both branches, so an uncommitted edit travels with you. Right: about.html differs between branches, so git switch is refused until you commit." src="../../images/stage4/branch_switch/03_dirty_switch.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Committing on <code>main</code> by accident.</strong> Check <code>git status</code> before you commit. The first line names the branch.</li>
@@ -117,8 +117,36 @@ Aborting
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git branch and git switch</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which command creates the branch <code>add-footer</code> and moves you onto it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git branch add-footer main</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git switch add-footer</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git branch --new add-footer</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git switch -c add-footer</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-c</code> means create. <code>git branch add-footer</code> makes the label but leaves you where you are. <code>git switch add-footer</code> fails if the branch does not exist yet.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You switch from <code>add-footer</code> back to <code>main</code>, and <code>footer.html</code> vanishes from your folder. What happened?</legend>
+      <button type="button" class="choice"><b>a</b> Git deleted the file for good, because main never had it</button>
+      <button type="button" class="choice"><b>b</b> The file moved to the trash</button>
+      <button type="button" class="choice"><b>c</b> Git hid it because it is a secret file</button>
+      <button type="button" class="choice" data-correct><b>d</b> Nothing lost: it returns when you switch back</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Git swaps the files in your folder to match the branch you switch to. <code>footer.html</code> is committed on <code>add-footer</code>, so it comes back with <code>git switch add-footer</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_a_branch.html"><span>&larr; Previous</span> What a branch is</a><a rel="next" href="merge_fast_forward.html"><span>Next &rarr;</span> Fast-forward merge</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

@@ -7,7 +7,7 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 - the drawings under `decks/`: the images, the scene scripts in `decks/*/src/`
   that produce them, and each deck's `slides.js` (titles, alt text, notes)
 - the comics under `comics/`: the page images, the scene scripts in
-  `comics/*/src/`, each comic's `BRIEF.md` and the link previews (`comics/*/social.png`)
+  `comics/*/src/`, each comic's `BRIEF.md`, `comics/BRIEF.md` and the link previews (`comics/*/social.png`)
 - the cheat sheets under `cheatsheets/`: the sheet images, their thumbnails, the scene scripts in
   `cheatsheets/*/src/` and `cheatsheets/BRIEF.md`
 - the PDFs in `pdfs/`, which bind those images

@@ -143,6 +143,7 @@
     button.addEventListener('click', async () => {
       if (button.ariaDisabled) return; // it runs already. Not `disabled`: that takes the focus away from the keyboard
       button.ariaDisabled = 'true';
+      out.style.minHeight = out.offsetHeight + 'px'; // the page keeps its length: a shorter one would count as read to its end (site.js)
       out.replaceChildren();
       status.textContent = loading || 'Running…';
       let slow;
@@ -161,6 +162,7 @@
         status.textContent = `DuckDB did not load. Check your connection, reload the page and press run again. (${e.message ?? e.type})`;
       }
       clearTimeout(slow);
+      out.style.minHeight = '';
       if (document.activeElement === stop) button.focus(); // before stop goes away
       stop.hidden = true;
       button.ariaDisabled = null;

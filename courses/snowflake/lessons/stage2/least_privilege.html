@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 10 of 62</nav>
   <article>
 <h1>Least privilege</h1>
 <p>Least privilege means each role gets only the access its job needs. A dashboard or an AI agent that only reads data should run as a role that only reads data. If it is misused, it can do little harm.</p>
@@ -76,7 +76,7 @@
 <pre><code class="language-sql">GRANT USAGE ON WAREHOUSE LEARN_WH TO ROLE LEARN_READER;
 </code></pre>
 <p>Always write the full name, <code>LEARN_SNOWFLAKE.RAW</code>. A plain <code>RAW</code> means whatever database the session happens to be in.</p>
-<p><img alt="LEARN_READER needs USAGE on the database LEARN_SNOWFLAKE, USAGE on the schema LEARN_SNOWFLAKE.RAW, SELECT on future tables in it, and USAGE on the warehouse LEARN_WH." src="../../images/stage2/least_privilege/usage_chain.png" loading="lazy"></p>
+<p><img alt="LEARN_READER needs USAGE on the database LEARN_SNOWFLAKE, USAGE on the schema LEARN_SNOWFLAKE.RAW, SELECT on future tables in it, and USAGE on the warehouse LEARN_WH." src="../../images/stage2/least_privilege/usage_chain.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Future grants</h2>
 <p><code>RAW</code> is empty now. Stage 3 loads tables into it. A grant on a table only works once the table exists, so you would have to grant again after every load.</p>
 <p>A future grant solves this. It applies to each new object of a type in a schema:</p>
@@ -111,8 +111,15 @@
 <li>Press <code>v</code> to verify.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Grant read access to a schema</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="roles_grants.html"><span>&larr; Previous</span> Roles and grants</a><a rel="next" href="key_pair_auth.html"><span>Next &rarr;</span> Service users and key pairs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

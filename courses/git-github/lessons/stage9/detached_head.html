@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 44 of 53</nav>
   <article>
 <h1>Detached HEAD</h1>
 <h2>What HEAD points at</h2>
 <p><code>HEAD</code> is the pointer for “where you are now”. Normally it points at a <strong>branch</strong>, and the branch points at a commit. When you commit, the branch moves forward and <code>HEAD</code> goes with it.</p>
 <p>A <strong>detached HEAD</strong> means <code>HEAD</code> points straight at a commit, with no branch in between.</p>
-<p><img alt="Two pictures. Normal: HEAD points at main, and main points at commit 0f9ae69 Start 1.1 work. Detached: HEAD, highlighted, points straight at commit 8a66ff9 Add login, while main stays at 0f9ae69." src="../../images/stage9/detached_head/01_head_two_ways.png" loading="lazy"></p>
+<p><img alt="Two pictures. Normal: HEAD points at main, and main points at commit 0f9ae69 Start 1.1 work. Detached: HEAD, highlighted, points straight at commit 8a66ff9 Add login, while main stays at 0f9ae69." src="../../images/stage9/detached_head/01_head_two_ways.png" width="2000" height="1000" loading="lazy"></p>
 <h2>How you get there</h2>
 <p>You detach on purpose to look at an old commit:</p>
 <pre><code class="language-bash">git switch --detach 8a66ff9
@@ -81,7 +81,7 @@ Turn off this advice by setting config variable advice.detachedHead to false
 </code></pre>
 <p>Read the middle part. Commits you make here belong to no branch. Switch away and they are easy to lose.</p>
 <p><strong>Other ways to land here.</strong> <code>git bisect</code> checks out each commit it tests, so you are detached during a bisect. <code>git rebase</code> and merge conflicts in a rebase also detach <code>HEAD</code> for a while. In every case Git puts you back on the branch when it finishes.</p>
-<p><img alt="Three boxes. git switch --detach hash looks at an old commit. git checkout v1.0.0 checks out a tag. git bisect start has bisect move HEAD for you. Each leads to HEAD detached at. The way back is git switch main, or git bisect reset for bisect." src="../../images/stage9/detached_head/03_three_ways.png" loading="lazy"></p>
+<p><img alt="Three boxes. git switch --detach hash looks at an old commit. git checkout v1.0.0 checks out a tag. git bisect start has bisect move HEAD for you. Each leads to HEAD detached at. The way back is git switch main, or git bisect reset for bisect." src="../../images/stage9/detached_head/03_three_ways.png" width="2000" height="900" loading="lazy"></p>
 <h2>Commits made while detached</h2>
 <p>You can commit on a detached <code>HEAD</code>. It works, but the new commit has no branch name:</p>
 <pre><code class="language-bash">git switch --detach 8a66ff9
@@ -111,7 +111,7 @@ Switched to branch 'main'
 <p>If you already left, the warning printed the hash, and the reflog from the last lesson lists it too:</p>
 <pre><code class="language-bash">git branch dark-mode b332a2d
 </code></pre>
-<p><img alt="A commit b332a2d Try dark mode, dashed and highlighted, hangs off 8a66ff9 Add login while main sits at 0f9ae69. After git switch main no name points at b332a2d. A blue branch dark-mode, made with git switch -c dark-mode, points at it." src="../../images/stage9/detached_head/02_lost_commit.png" loading="lazy"></p>
+<p><img alt="A commit b332a2d Try dark mode, dashed and highlighted, hangs off 8a66ff9 Add login while main sits at 0f9ae69. After git switch main no name points at b332a2d. A blue branch dark-mode, made with git switch -c dark-mode, points at it." src="../../images/stage9/detached_head/02_lost_commit.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Get back</h2>
 <pre><code class="language-bash">git switch main
 </code></pre>
@@ -126,8 +126,37 @@ Switched to branch 'main'
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>git status</code> prints <code>HEAD detached at 8a66ff9</code>. What does it mean?</legend>
+      <button type="button" class="choice"><b>a</b> The repository is damaged and needs repair</button>
+      <button type="button" class="choice" data-correct><b>b</b> HEAD points at a commit, not at a branch</button>
+      <button type="button" class="choice"><b>c</b> Your last commit failed and was not saved</button>
+      <button type="button" class="choice"><b>d</b> You have merge conflicts to resolve first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Detached means <code>HEAD</code> points straight at a commit instead of a branch name. It happens when you check out a hash or a tag, and during a bisect. It is not an error.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You are on a detached HEAD and made a commit you want to keep. What do you run before you leave?</legend>
+      <button type="button" class="choice"><b>a</b> <code>git commit --amend --no-edit</code></button>
+      <button type="button" class="choice"><b>b</b> <code>git switch main</code></button>
+      <button type="button" class="choice"><b>c</b> <code>git push origin HEAD</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>git switch -c my-work</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>git switch -c my-work</code> makes a branch at the current commit and attaches <code>HEAD</code> to it. If you switch to <code>main</code> first, no name points at the commit and it is easy to lose.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You checked out the tag <code>v1.0.0</code> to run the old release. You never made a branch. Is it safe to do <code>git switch main</code> afterwards?</legend>
+      <button type="button" class="choice"><b>a</b> No, switching away deletes the tag v1.0.0</button>
+      <button type="button" class="choice"><b>b</b> No, git deletes the release files for good</button>
+      <button type="button" class="choice" data-correct><b>c</b> Yes, you made no commits, so nothing is lost</button>
+      <button type="button" class="choice"><b>d</b> Yes, but only after running git bisect reset</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Looking around on a detached HEAD changes nothing. The tag stays, and <code>git switch main</code> takes you back. Git only warns you when you leave commits behind.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="bisect_bug.html"><span>&larr; Previous</span> git bisect: find the commit that broke it</a><a rel="next" href="tag_versions.html"><span>Next &rarr;</span> Tags: name a version</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

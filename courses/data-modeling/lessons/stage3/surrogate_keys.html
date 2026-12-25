@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 7 of 20</nav>
   <article>
 <h1>Surrogate keys and the unknown member</h1>
 <p>So far your dimensions use the ids from the app. Now a dimension gets its own key, and every fact gets a row to point at.</p>
@@ -83,7 +83,7 @@ SELECT * FROM dim_city ORDER BY city_key;
 <h2>The unknown member</h2>
 <p>The extra row with key <code>-1</code> and the text <code>Unknown</code> is the <strong>unknown member</strong>. A fact with no match gets <code>-1</code>, never NULL.</p>
 <p>In this app, 9 bookings have no <code>user_id</code>. Another 15 point at a user who was deleted (ids 81 to 83).</p>
-<p><img alt="Three bookings. Booking 44 with user 5 points at the guest row for Jia Koh. Booking 35 with an empty user_id and booking 19 with deleted user 81 both point at the row with guest_key -1, Unknown." src="../../images/stage3/surrogate_keys/01_unknown_member.png" loading="lazy"></p>
+<p><img alt="Three bookings. Booking 44 with user 5 points at the guest row for Jia Koh. Booking 35 with an empty user_id and booking 19 with deleted user 81 both point at the row with guest_key -1, Unknown." src="../../images/stage3/surrogate_keys/01_unknown_member.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Why not NULL</h2>
 <p>An inner join drops a row when the key is NULL, or when it matches nothing. So the total of a report changes with the join. Here is the total through an inner join on the app’s ids:</p>
 <pre><code class="language-sql">SELECT count(*) AS n, sum(b.amount_vnd) AS total
@@ -128,8 +128,53 @@ JOIN dim_guest g USING (guest_key);
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Add a surrogate key and an unknown guest</li>
+      <li>Look up keys while loading the fact</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which column is a surrogate key?</legend>
+      <button type="button" class="choice"><b>a</b> <code>users.id</code>, which the app assigns</button>
+      <button type="button" class="choice"><b>b</b> <code>users.email</code>, typed in by the user</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>dim_guest.guest_key</code>, made by your model</button>
+      <button type="button" class="choice"><b>d</b> <code>bookings.user_id</code>, copied over from the app</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A surrogate key is a number your model makes up. The other columns come from the app.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. You want several rows for listing 8 in <code>dim_listing</code>, one per version. Why is <code>listing_id</code> not enough as the key?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It repeats, so it no longer points at one row</button>
+      <button type="button" class="choice"><b>b</b> It is a number, and a dimension key must be text</button>
+      <button type="button" class="choice"><b>c</b> DuckDB cannot join on a column from the app</button>
+      <button type="button" class="choice"><b>d</b> It changes each time the price of a listing changes</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With one row per version, <code>listing_id</code> is the same on several rows. A surrogate key gives each row its own number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What is the <code>dim_guest</code> row with <code>guest_key = -1</code> for?</legend>
+      <button type="button" class="choice"><b>a</b> It stores the guests who never made a booking</button>
+      <button type="button" class="choice"><b>b</b> It marks cancelled bookings so reports skip them</button>
+      <button type="button" class="choice" data-correct><b>c</b> It gives facts with no matching guest a row to join</button>
+      <button type="button" class="choice"><b>d</b> It counts how many guests are stored in the whole table</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A booking with no user, or with a deleted user, gets <code>guest_key = -1</code> and still finds a row.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A fact has 10 rows and 2 of them have a NULL <code>guest_key</code>. The other 8 all match. How many rows does an inner join to <code>dim_guest</code> on <code>guest_key</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> 10, with NULL names on 2 rows</button>
+      <button type="button" class="choice"><b>b</b> 12, with the 2 rows repeated</button>
+      <button type="button" class="choice"><b>c</b> 0, because one NULL fails the join</button>
+      <button type="button" class="choice" data-correct><b>d</b> 8, without the 2 NULL rows</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> NULL is equal to nothing, so an inner join drops those 2 rows. Their amounts vanish from the total.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/star_schema.html"><span>&larr; Previous</span> The star schema</a><a rel="next" href="date_dimension.html"><span>Next &rarr;</span> The date dimension</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

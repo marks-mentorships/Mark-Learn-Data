@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 13 of 23</nav>
   <article>
 <h1>Errors and recovery</h1>
 <blockquote>
@@ -121,7 +121,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="In turn 1 Claude queries RAW_ORDER and gets back a tool_result with is_error true, reads the error, lists the tables with SHOW TABLES in turn 2, counts RAW_ORDERS in turn 3 and gets 99, and answers in turn 4 with stop_reason end_turn." src="../../images/stage3/errors_recovery/retry_turns.png" loading="lazy"></p>
+<p><img alt="In turn 1 Claude queries RAW_ORDER and gets back a tool_result with is_error true, reads the error, lists the tables with SHOW TABLES in turn 2, counts RAW_ORDERS in turn 3 and gets 99, and answers in turn 4 with stop_reason end_turn." src="../../images/stage3/errors_recovery/retry_turns.png" width="2000" height="1250" loading="lazy"></p>
 <p>Claude may also guess <code>RAW_ORDERS</code> straight away after the error and finish in three turns. Either way the loop ends on <code>end_turn</code> with 99 in the answer.</p>
 <h2>Retries cost turns</h2>
 <p>Claude may call a failing tool again with a new <code>tool_use</code> block, and again. The docs say to limit how many retries your loop allows. You already do: <code>max_turns</code> caps every call, retries included. If a run ends with <code>stop: "max_turns"</code> after a string of errors, the answer is not finished and the caller should know.</p>
@@ -135,15 +135,22 @@
 <li><strong>Hiding the error from yourself.</strong> The error goes to Claude, and it stays in <code>messages</code>. When a run goes wrong, print the conversation and read the error results.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="run_tool turns three tool_use blocks into tool_result blocks: a working run_sql call returns the rows as JSON, a wrong input key returns KeyError 'sql' with is_error true, and the unknown tool list_tables returns a message listing run_sql and describe_table with is_error true." src="../../images/stage3/tool_errors/run_tool_paths.png" loading="lazy"></p>
+<p><img alt="run_tool turns three tool_use blocks into tool_result blocks: a working run_sql call returns the rows as JSON, a wrong input key returns KeyError 'sql' with is_error true, and the unknown tool list_tables returns a message listing run_sql and describe_table with is_error true." src="../../images/stage3/tool_errors/run_tool_paths.png" width="2000" height="1200" loading="lazy"></p>
 <ol>
 <li>Open <code>exercises/stage3/tool_errors.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code> and <code>describe_table</code> are ready-made.</li>
 <li>Write <code>run_tool</code>, then <code>run_agent</code> using it. Press <code>v</code>.</li>
 <li>The live check asks about <code>RAW_ORDER</code>, a table that does not exist, and expects <code>stop</code> equal to <code>end_turn</code> and <code>99</code> in the answer. If the answer has no 99 in it, Claude took a different path through the errors: press <code>v</code> again.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Turn tool errors into results</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="agent_loop.html"><span>&larr; Previous</span> The agent loop</a><a rel="next" href="../stage4/defense_in_depth.html"><span>Next &rarr;</span> Defense in depth</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 18 of 36</nav>
   <article>
 <h1>Processes: <code>ps</code>, <code>kill</code>, Ctrl-C and <code>top</code></h1>
 <h2>What is a process?</h2>
@@ -52,14 +52,14 @@
 </code></pre>
 <p><code>sleep 300</code> just waits for 300 seconds. The prompt disappears. Press <strong>Ctrl + C</strong>. The prompt returns.</p>
 <p>On a Mac this is the <strong>Control</strong> key, not <strong>Cmd</strong>. (Cmd + C copies text, as normal.)</p>
-<p><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.png" loading="lazy"></p>
+<p><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.png" width="2000" height="900" loading="lazy"></p>
 <h2>See processes: <code>ps</code></h2>
 <pre><code class="language-bash">$ ps
   PID TTY           TIME CMD
  4210 ttys001    0:00.05 -zsh
  4488 ttys001    0:00.00 ps
 </code></pre>
-<p><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.png" loading="lazy"></p>
+<p><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.png" width="2000" height="900" loading="lazy"></p>
 <p>By itself <code>ps</code> only shows the processes in your current window. To see everything running on the computer:</p>
 <pre><code class="language-bash">$ ps aux
 </code></pre>
@@ -73,7 +73,7 @@ sam  5133  0.0  0.0  ... grep sleep
 <pre><code class="language-bash">$ pgrep sleep
 5120
 </code></pre>
-<p><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.png" loading="lazy"></p>
+<p><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.png" width="2000" height="950" loading="lazy"></p>
 <h2>Stop a process by PID: <code>kill</code></h2>
 <p>Open a <strong>second</strong> terminal window. In the first one run <code>sleep 300</code> again. In the second:</p>
 <pre><code class="language-bash">$ pgrep sleep
@@ -81,7 +81,7 @@ sam  5133  0.0  0.0  ... grep sleep
 $ kill 5120
 </code></pre>
 <p>Back in the first window: it prints <code>Terminated</code> and the prompt returns.</p>
-<p><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.png" loading="lazy"></p>
+<p><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>kill</code> sends a polite “please stop” (signal <strong>TERM</strong>). A stuck program may ignore it. The forceful version cannot be ignored:</p>
 <pre><code class="language-bash">$ kill -9 5120
 </code></pre>
@@ -95,7 +95,7 @@ $ kill 5120
 [1] 5201
 </code></pre>
 <p><code>5201</code> is the PID. You can now keep typing. <code>jobs</code> lists background jobs in this window. <code>kill %1</code> stops job number 1.</p>
-<p><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.png" loading="lazy"></p>
+<p><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Watch live: <code>top</code></h2>
 <pre><code class="language-bash">$ top
 </code></pre>
@@ -131,7 +131,7 @@ $ kill 5120
 </tr>
 </tbody>
 </table>
-<p><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.png" loading="lazy"></p>
+<p><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.png" width="2000" height="900" loading="lazy"></p>
 <p>On WSL, <code>top</code> only shows Linux processes. Windows programs are not in the list. Use Task Manager (Ctrl + Shift + Esc) for those.</p>
 <h2>Cheat sheet</h2>
 <table>
@@ -178,8 +178,21 @@ $ kill 5120
 </ul>
 <p>This lesson has no exercise. Press <code>n</code> to continue.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A command is stuck and your prompt will not come back. What do you try first?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Ctrl + C</button>
+      <button type="button" class="choice"><b>b</b> Esc</button>
+      <button type="button" class="choice"><b>c</b> <code>clear</code>, then Enter</button>
+      <button type="button" class="choice"><b>d</b> Restart the computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with <code>pgrep NAME</code> or <code>ps aux | grep NAME</code>, and <code>kill PID</code>. Use <code>kill -9</code> only when a plain <code>kill</code> fails.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="which_path.html"><span>&larr; Previous</span> which, $PATH and “command not found”</a><a rel="next" href="../stage5/rc_file.html"><span>Next &rarr;</span> Your shell’s settings file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

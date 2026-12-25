@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 9 of 20</nav>
   <article>
 <h1>Fan-out: when a join repeats your numbers</h1>
 <p>A join can return more rows than the table you started with. Each extra row carries a copy of your numbers. <code>sum</code> adds every copy.</p>
@@ -83,7 +83,7 @@ WHERE b.id = 2;
 └───────┴────────────┴─────────┴──────────┘
 </code></pre>
 <p>The booking now fills two rows. <code>amount_vnd</code> is on both. <code>sum(b.amount_vnd)</code> gives 6,000,000. The real number is 3,000,000. This is <strong>fan-out</strong>.</p>
-<p><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.png" loading="lazy"></p>
+<p><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The rule</h2>
 <p>Look at the join column in the table you join <strong>to</strong>.</p>
 <ul>
@@ -210,8 +210,61 @@ ORDER BY booking_id, ticket_id;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Fix a report that counts twice</li>
+      <li>Two facts in one report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>bookings</code> has one row per booking. You join one of these tables to it. Which join can repeat booking rows?</legend>
+      <button type="button" class="choice"><b>a</b> <code>guests</code>, one row per guest, on <code>guest_id</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>payments</code>, many per booking, on <code>booking_id</code></button>
+      <button type="button" class="choice"><b>c</b> <code>listings</code>, one row per listing, on <code>listing_id</code></button>
+      <button type="button" class="choice"><b>d</b> <code>dates</code>, one row per day, on the check-in date</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A join repeats fact rows when the join column repeats in the table you join to. In option b, <code>booking_id</code> can appear many times. The other columns are unique in their tables.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Booking 1 costs 100 and has two payments. Booking 2 costs 50 and has none. You inner join bookings to payments and run <code>sum(amount)</code> on the booking amount. What do you get?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>200</code></button>
+      <button type="button" class="choice"><b>b</b> <code>150</code></button>
+      <button type="button" class="choice"><b>c</b> <code>250</code></button>
+      <button type="button" class="choice"><b>d</b> <code>100</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Booking 1 fills two rows, so 100 is added twice. Booking 2 has no payment, so the inner join drops it. The result is 200. The real total is 150.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Why is <code>sum(DISTINCT amount_vnd)</code> a wrong fix for fan-out?</legend>
+      <button type="button" class="choice"><b>a</b> DuckDB does not allow <code>DISTINCT</code> inside <code>sum</code> at all</button>
+      <button type="button" class="choice"><b>b</b> It adds the repeated rows twice instead of once</button>
+      <button type="button" class="choice"><b>c</b> It returns the number of bookings, not their money</button>
+      <button type="button" class="choice" data-correct><b>d</b> It adds equal amounts of different bookings once</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>DISTINCT</code> looks at values, not at bookings. Two bookings of 3,000,000 count as one value, so money disappears.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A listing has 5 bookings and 3 tickets. You join both tables to the listing in one query. How many rows does this listing give before <code>GROUP BY</code>?</legend>
+      <button type="button" class="choice"><b>a</b> 5</button>
+      <button type="button" class="choice"><b>b</b> 8</button>
+      <button type="button" class="choice" data-correct><b>c</b> 15</button>
+      <button type="button" class="choice"><b>d</b> 30</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Every booking meets every ticket of the listing: 5 x 3 = 15 rows.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A report needs revenue and ticket count per listing. Which plan gives correct numbers?</legend>
+      <button type="button" class="choice"><b>a</b> Join both facts to the listing, then <code>sum</code> and <code>count</code></button>
+      <button type="button" class="choice"><b>b</b> Join both facts, then add <code>DISTINCT</code> to every aggregate</button>
+      <button type="button" class="choice" data-correct><b>c</b> Group each fact by listing, then join the two results</button>
+      <button type="button" class="choice"><b>d</b> Join bookings to tickets on listing, then group them</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Aggregate first. After that each side has one row per listing, so the join cannot repeat anything.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/date_dimension.html"><span>&larr; Previous</span> The date dimension</a><a rel="next" href="safe_aggregation.html"><span>Next &rarr;</span> Numbers you can add, and numbers you cannot</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

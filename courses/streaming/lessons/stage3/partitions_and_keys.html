@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 7 of 20</nav>
   <article>
 <h1>Partitions, keys and order</h1>
 <p>A topic is split into <strong>partitions</strong>. Each partition is a log of its own, with its own offsets. This page is about which message goes to which partition.</p>
@@ -51,7 +51,7 @@
 <h2>The key decides the partition</h2>
 <p>A message can have a <strong>key</strong>. The producer turns the key into a partition number. The same key always gives the same partition, as long as the number of partitions and the producer’s settings stay the same.</p>
 <p>So if the key is the booking id, all events of one booking are in one partition, in the order they were sent.</p>
-<p><img alt="Six events of bookings 1006, 1005 and 1007 go into three partitions. Booking 1006 is in partition 0, 1007 in partition 1 and 1005 in partition 2, each in the order sent. A second panel shows key = city: partition 0 holds 88 messages, partition 1 none, partition 2 holds 285." src="../../images/stage3/partitions_and_keys/keys_and_partitions.png" loading="lazy"></p>
+<p><img alt="Six events of bookings 1006, 1005 and 1007 go into three partitions. Booking 1006 is in partition 0, 1007 in partition 1 and 1005 in partition 2, each in the order sent. A second panel shows key = city: partition 0 holds 88 messages, partition 1 none, partition 2 holds 285." src="../../images/stage3/partitions_and_keys/keys_and_partitions.png" width="2000" height="1150" loading="lazy"></p>
 <p>In Python the key is an argument of <code>produce()</code>, next to the value:</p>
 <pre><code class="language-python">producer.produce(topic, key=event["city"].encode(), value=json.dumps(event).encode())
 </code></pre>
@@ -145,8 +145,16 @@ EOF
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Keep each booking in order</li>
+      <li>Fix a hot partition</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/event_design.html"><span>&larr; Previous</span> What goes in an event</a><a rel="next" href="partitioners.html"><span>Next &rarr;</span> How a key finds its partition</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

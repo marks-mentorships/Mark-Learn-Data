@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 14 of 62</nav>
   <article>
 <h1>Snowpipe</h1>
 <p><code>COPY INTO</code> loads when you run it. Snowpipe loads files as they arrive. This lesson has no exercise: the setup it needs is outside a trial account’s reach, and the course data is already loaded.</p>
@@ -53,7 +53,7 @@
     MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
 </code></pre>
 <p>You cannot edit a pipe’s definition. To change it, you recreate the pipe.</p>
-<p><img alt="COPY INTO loads a batch of files when you run it on the warehouse LEARN_WH_LOAD, while a pipe loads each file as it lands on serverless compute billed per GB loaded." src="../../images/stage3/snowpipe/pipe_vs_copy.png" loading="lazy"></p>
+<p><img alt="COPY INTO loads a batch of files when you run it on the warehouse LEARN_WH_LOAD, while a pipe loads each file as it lands on serverless compute billed per GB loaded." src="../../images/stage3/snowpipe/pipe_vs_copy.png" width="2000" height="1150" loading="lazy"></p>
 <h2>How Snowpipe hears about a file</h2>
 <p>A pipe loads a file only after it learns the file is there. There are two ways:</p>
 <table>
@@ -120,7 +120,7 @@
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="copy_into.html"><span>&larr; Previous</span> COPY INTO</a><a rel="next" href="../stage4/variant_json.html"><span>Next &rarr;</span> VARIANT and JSON</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

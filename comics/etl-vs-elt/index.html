@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/etl-vs-elt/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>ETL vs ELT, the short comic | Learn Data</title>
+<meta name="description" content="ETL cleans the data before it enters the warehouse. ELT loads it raw and cleans it inside, so you can change a rule and run it again.">
+<meta property="og:title" content="ETL vs ELT, the short comic | Learn Data">
+<meta property="og:description" content="ETL cleans the data before it enters the warehouse. ELT loads it raw and cleans it inside, so you can change a rule and run it again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/etl-vs-elt/">
+<meta property="og:image" content="https://marklearndata.com/comics/etl-vs-elt/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic ETL vs ELT.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/etl-vs-elt/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="etl-vs-elt" data-course="dbt">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/etl-vs-elt-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">ETL vs ELT</span></h1>
+  <p class="lede">ETL cleans the data before it enters the warehouse. ELT loads it raw and cleans it inside, so you can change a rule and run it again. 12 pages: scroll to read, or <a href="../../pdfs/etl-vs-elt-comic.pdf" download>download the PDF</a> (3.1 MB). To work with it yourself, take <a href="../../courses/dbt/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. ETL changes the data in front of the warehouse door. ELT loads it raw and changes it behind the door.">
+  <img src="images/1-01-same-letters.png" srcset="images/1-01-same-letters.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. ETL and ELT are both extract, transform and load. The argument is where the T happens: before the load, or after it.">
+  <img src="images/1-02-load-then-dbt.png" srcset="images/1-02-load-then-dbt.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. In ELT the raw tables land in the warehouse as they came, and dbt cleans them there with SQL.">
+  <img src="images/1-03-spark-then-dbt.png" srcset="images/1-03-spark-then-dbt.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. In ETL the data is cleaned on other machines, here with Spark. Only the clean table is loaded, and dbt starts from there.">
+  <img src="images/1-04-the-rule-changes.png" srcset="images/1-04-the-rule-changes.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A business rule can change. Finished stays are 993,750,000. With confirmed and checked-in stays, revenue is 1,102,400,000.">
+  <img src="images/1-05-who-can-answer.png" srcset="images/1-05-who-can-answer.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. ELT changes one line and runs it again over the raw rows. The ETL path dropped those rows and must go back to the source, if it still has them.">
+  <img src="images/1-06-must-not-land.png" srcset="images/1-06-must-not-land.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Personal data (PII) such as passport numbers are often not allowed in the warehouse. Then a small T has to drop or mask it before the load.">
+  <img src="images/1-07-not-a-job-for-sql.png" srcset="images/1-07-not-a-job-for-sql.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Photos, odd formats and huge logs are hard work for SQL. Many teams parse them or make them smaller before the load, for example with Spark.">
+  <img src="images/1-08-a-bit-of-both.png" srcset="images/1-08-a-bit-of-both.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Many teams do a small T before the load and the big T after it. Some call this ETLT.">
+  <img src="images/1-09-tools-are-not-letters.png" srcset="images/1-09-tools-are-not-letters.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A tool is not a letter. Spark can run before the load or after it, and dbt can run on Spark. Ask if the work happens before the load or after it.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Most teams can start with ELT. Add a small T first for privacy, size or strange formats. Do the full T first when only checked data is allowed in, or the warehouse is too weak.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Ask where the T runs. ETL transforms before the load, ELT after it. Keep the raw rows, and add a small T first only when you must.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

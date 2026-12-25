@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/vm-container-serverless/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>VM, container, serverless, the short comic | Learn Data</title>
+<meta name="description" content="A VM is a whole computer to look after, a container brings its own libraries, and serverless takes only your code. The less you look after, the less you can change.">
+<meta property="og:title" content="VM, container, serverless, the short comic | Learn Data">
+<meta property="og:description" content="A VM is a whole computer to look after, a container brings its own libraries, and serverless takes only your code. The less you look after, the less you can change.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/vm-container-serverless/">
+<meta property="og:image" content="https://marklearndata.com/comics/vm-container-serverless/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic VM, container, serverless.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/vm-container-serverless/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="vm-container-serverless" data-course="docker">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/vm-container-serverless-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">VM, container, serverless</span></h1>
+  <p class="lede">A VM is a whole computer to look after, a container brings its own libraries, and serverless takes only your code. The less you look after, the less you can change. 12 pages: scroll to read, or <a href="../../pdfs/vm-container-serverless-comic.pdf" download>download the PDF</a> (3.5 MB). To work with it yourself, take <a href="../../courses/docker/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A VM is a whole computer to look after, a container shares one, and serverless takes only your code.">
+  <img src="images/1-01-on-a-laptop.png" srcset="images/1-01-on-a-laptop.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A job that runs on one person’s laptop stops when that laptop is closed, so it needs a computer that is always there.">
+  <img src="images/1-02-the-vm.png" srcset="images/1-02-the-vm.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A virtual machine (VM) is a rented slice of a big computer that behaves like a whole one, with its own operating system. You may change everything, and you update everything.">
+  <img src="images/1-03-ten-minutes-a-day.png" srcset="images/1-03-ten-minutes-a-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A VM costs money while it is on, also when it waits (idle time). A job of ten minutes leaves it idle for 23 hours and 50 minutes a day.">
+  <img src="images/1-04-the-container.png" srcset="images/1-04-the-container.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A container is your program with its libraries, started from a package called an image. It brings no kernel, the core of the operating system: it shares the one of the computer it runs on.">
+  <img src="images/1-05-what-starts.png" srcset="images/1-05-what-starts.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A VM starts a whole operating system before your program (boot). A container starts on one that already runs, so there is less to start.">
+  <img src="images/1-06-who-runs-the-boxes.png" srcset="images/1-06-who-runs-the-boxes.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Many containers on many computers need somebody who finds room for them and starts them again: container orchestration. Kubernetes does this, or a service of the cloud.">
+  <img src="images/1-07-serverless.png" srcset="images/1-07-serverless.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. With serverless functions you hand over only code and its libraries. An event starts it, and between two runs there is mostly nothing to pay.">
+  <img src="images/1-08-the-catch.png" srcset="images/1-08-the-catch.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A function may start slowly after a pause (cold start), it has a time limit, and you cannot count on anything it leaves behind (stateless).">
+  <img src="images/1-09-who-looks-after-what.png" srcset="images/1-09-who-looks-after-what.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. From VM to container to serverless, more chores move to the cloud. A VM is infrastructure as a service (IaaS), a function is often counted as platform as a service (PaaS).">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Take a VM for software that needs a whole computer, a container for a program that must run the same in many places or for hours, and serverless for short work that an event starts.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Ask what you want to look after. A VM gives you the whole computer, a container the program and its libraries, serverless only the code.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

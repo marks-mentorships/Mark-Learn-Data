@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 7 of 21</nav>
   <article>
 <h1>Functions</h1>
 <h2>Why functions</h2>
@@ -62,7 +62,7 @@
 </code></pre>
 <pre><code class="language-text">2700000
 </code></pre>
-<p><img alt="A box labelled stay_cost. Arrows go in with 850_000 for price and 3 for nights, and a dashed arrow with cleaning_fee=150_000. One arrow labelled return comes out with 2_700_000. Below, show_cost, which only prints, writes 1000000 to the screen, and result is None." src="../../images/stage3/functions/01_in_and_out.png" loading="lazy"></p>
+<p><img alt="A box labelled stay_cost. Arrows go in with 850_000 for price and 3 for nights, and a dashed arrow with cleaning_fee=150_000. One arrow labelled return comes out with 2_700_000. Below, show_cost, which only prints, writes 1000000 to the screen, and result is None." src="../../images/stage3/functions/01_in_and_out.png" width="2000" height="1150" loading="lazy"></p>
 <h2><code>return</code> is not <code>print</code></h2>
 <p><code>return</code> hands a value back to the <strong>caller</strong>, the line that called the function. The caller can store it and use it again. <code>print</code> only shows text on the screen.</p>
 <p>A function without <code>return</code> gives back <code>None</code>:</p>
@@ -153,8 +153,62 @@ print(total([2, 10, 8]))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Price a stay</li>
+      <li>Text to amount</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does this code print?</legend>
+      <pre><code>def double(x):
+    print(x * 2)
+
+result = double(4)
+print(result)</code></pre>
+      <button type="button" class="choice" data-correct><b>a</b> <code>8</code> and then <code>None</code></button>
+      <button type="button" class="choice"><b>b</b> <code>8</code> and then <code>8</code></button>
+      <button type="button" class="choice"><b>c</b> Only <code>8</code></button>
+      <button type="button" class="choice"><b>d</b> <code>None</code> and then <code>None</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>print</code> inside the function shows <code>8</code> on the screen. The function has no <code>return</code>, so <code>result</code> holds <code>None</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A function reaches the end of its body without a <code>return</code>. What does the caller get?</legend>
+      <button type="button" class="choice"><b>a</b> <code>0</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>None</code></button>
+      <button type="button" class="choice"><b>c</b> <code>False</code></button>
+      <button type="button" class="choice"><b>d</b> An error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>return</code>, a function gives back <code>None</code>. It is not an error, so the mistake often shows up later.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does this code print?</legend>
+      <pre><code>def stay_cost(price, nights, fee=100):
+    return price * nights + fee
+
+print(stay_cost(10, 2), stay_cost(10, 2, fee=0))</code></pre>
+      <button type="button" class="choice"><b>a</b> <code>20 20</code></button>
+      <button type="button" class="choice"><b>b</b> <code>120 120</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>120 20</code></button>
+      <button type="button" class="choice"><b>d</b> <code>20 120</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The first call leaves <code>fee</code> out, so the default <code>100</code> is used. The second call passes <code>fee=0</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>amount</code> is <code>None</code> when there is no value, and <code>0</code> is a real amount. Which test is true only when there is no value?</legend>
+      <button type="button" class="choice"><b>a</b> <code>if not amount:</code></button>
+      <button type="button" class="choice"><b>b</b> <code>if amount == 0:</code></button>
+      <button type="button" class="choice"><b>c</b> <code>if amount == False:</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>if amount is None:</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>not amount</code> is also true for <code>0</code> and <code>&quot;&quot;</code>. <code>is None</code> is true only for <code>None</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/if_and_for.html"><span>&larr; Previous</span> Decisions and loops</a><a rel="next" href="comprehensions_and_sorting.html"><span>Next &rarr;</span> Comprehensions and sorting</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

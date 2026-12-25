@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 50 of 62</nav>
   <article>
 <h1>Deploys with the snow CLI</h1>
 <p>Everything so far ran from Snowsight or from <code>snowflake-learn</code>. The <strong>Snowflake CLI</strong>, the <code>snow</code> command, does the same work from a terminal or a CI job, so a deploy becomes one line you can put in a script. Stage 14 has no exercises and no checks, and this course never calls <code>snow</code>. The commands below are read-along, and every example comes from the CLI docs.</p>
@@ -71,7 +71,7 @@ entities:
 </code></pre>
 <p>The command uploads the files and creates the app in the database and schema of your connection. <code>--replace</code> is how you update an app that already exists: the docs say to re-run with it. <code>--prune</code> also removes files from the stage that are gone locally.</p>
 <p>The <code>runtime_name</code> line matters. The course rule is that every <code>CREATE STREAMLIT</code> sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>, as the Stage 11 exercise does, because an app without it can land on the container runtime, which needs a compute pool that a trial lacks. The Snowflake CLI release notes say that since version 3.27.0, <code>snow streamlit deploy</code> copies <code>runtime_name</code> from <code>snowflake.yml</code> into the <code>CREATE STREAMLIT</code> it generates, and that the supported values are <code>SYSTEM$ST_CONTAINER_RUNTIME_PY3_11</code> and <code>SYSTEM$WAREHOUSE_RUNTIME</code>. Use CLI 3.27.0 or later. The <code>snowflake.yml</code> reference page does not list the key yet, so the release notes are the source. After a deploy, run <code>DESCRIBE STREAMLIT</code> to check the runtime.</p>
-<p><img alt="the snow CLI runs a SQL file, deploys the Streamlit app ORDERS_APP and deploys the dbt project LEARN_DBT in one command each, and snowflake.yml must carry runtime_name SYSTEM$WAREHOUSE_RUNTIME, which needs CLI 3.27.0 or later." src="../../images/stage14/snow_cli_deploys/snow_deploys.png" loading="lazy"></p>
+<p><img alt="the snow CLI runs a SQL file, deploys the Streamlit app ORDERS_APP and deploys the dbt project LEARN_DBT in one command each, and snowflake.yml must carry runtime_name SYSTEM$WAREHOUSE_RUNTIME, which needs CLI 3.27.0 or later." src="../../images/stage14/snow_cli_deploys/snow_deploys.png" width="2000" height="1500" loading="lazy"></p>
 <h2>Deploy a dbt project: <code>snow dbt deploy</code></h2>
 <p>Stage 7 made the dbt project object <code>LEARN_SNOWFLAKE.WORK.LEARN_DBT</code> with <code>PUT</code> and <code>CREATE DBT PROJECT</code>. The CLI does it in one command:</p>
 <pre><code class="language-bash">snow dbt deploy LEARN_DBT --source exercises/stage7/learn_dbt \
@@ -128,7 +128,7 @@ entities:
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_workspaces.html"><span>&larr; Previous</span> Git-synced workspaces</a><a rel="next" href="dcm_projects.html"><span>Next &rarr;</span> DCM Projects</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

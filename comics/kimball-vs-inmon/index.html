@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/kimball-vs-inmon/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Kimball vs Inmon, the short comic | Learn Data</title>
+<meta name="description" content="Inmon builds one tidy warehouse for the whole company first. Kimball builds one star at a time and ties the stars together with shared tables.">
+<meta property="og:title" content="Kimball vs Inmon, the short comic | Learn Data">
+<meta property="og:description" content="Inmon builds one tidy warehouse for the whole company first. Kimball builds one star at a time and ties the stars together with shared tables.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/kimball-vs-inmon/">
+<meta property="og:image" content="https://marklearndata.com/comics/kimball-vs-inmon/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Kimball vs Inmon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/kimball-vs-inmon/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="kimball-vs-inmon" data-course="data-modeling">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/kimball-vs-inmon-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Kimball vs Inmon</span></h1>
+  <p class="lede">Inmon builds one tidy warehouse for the whole company first. Kimball builds one star at a time and ties the stars together with shared tables. 12 pages: scroll to read, or <a href="../../pdfs/kimball-vs-inmon-comic.pdf" download>download the PDF</a> (3.2 MB). To work with it yourself, take <a href="../../courses/data-modeling/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. Inmon and Kimball are two plans for one data warehouse: the middle first, or star by star.">
+  <img src="images/1-01-two-books.png" srcset="images/1-01-two-books.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A company that wants one data warehouse for every team can follow one of two classic books, Inmon’s from 1992 or Kimball’s from 1996.">
+  <img src="images/1-02-same-goal.png" srcset="images/1-02-same-goal.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Inmon and Kimball want the same thing, one answer per question for the whole company; they differ in what you build first and which tables people query.">
+  <img src="images/1-03-inmon-the-middle-first.png" srcset="images/1-03-inmon-the-middle-first.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Inmon first brings every source into one central warehouse in third normal form (3NF): each guest, home and booking is stored once for the whole company.">
+  <img src="images/1-04-inmon-then-marts.png" srcset="images/1-04-inmon-then-marts.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. In Inmon’s plan each team gets a data mart made from the central warehouse, and that mart may well be a star schema.">
+  <img src="images/1-05-inmon-good-and-hard.png" srcset="images/1-05-inmon-good-and-hard.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Every mart agrees because all of them share one source, the single version of the truth, but the first mart usually waits until the teams agree on the middle.">
+  <img src="images/1-06-kimball-one-process.png" srcset="images/1-06-kimball-one-process.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Kimball starts with one business process, such as bookings, as one star schema that people can use right away; then the next process, then the next.">
+  <img src="images/1-07-kimball-the-glue.png" srcset="images/1-07-kimball-the-glue.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. Conformed dimensions, one shared listing table and one shared date table for every star, make the stars agree; Kimball calls the whole plan the bus architecture.">
+  <img src="images/1-08-booking-44-twice.png" srcset="images/1-08-booking-44-twice.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. The normal form of the central warehouse spreads one question over four tables, so people usually ask a mart made from it; a star needs two tables, and both plans give the same answer. Inmon keeps the detail rows in the central warehouse, Kimball in the star.">
+  <img src="images/1-09-the-third-plan.png" srcset="images/1-09-the-third-plan.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A data vault keeps keys in hubs, relations in links and history in satellites, and people still read marts on top of it.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. With many sources that must agree, and time, build the central warehouse (Inmon) first; a small team that needs answers soon starts with stars (Kimball); many dbt projects take a piece of each.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Inmon builds one central warehouse first and marts from it, Kimball builds one star per process, and shared (conformed) dimensions keep the stars together.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

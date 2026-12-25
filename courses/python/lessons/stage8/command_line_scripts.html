@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 21 of 21</nav>
   <article>
 <h1>Scripts for the command line</h1>
 <p>A script that runs at night has nobody watching. It must take its input from the command, report problems, and tell the caller whether it worked.</p>
@@ -149,7 +149,7 @@ cat workspace/result.txt
 Hue: 5 listings
 </code></pre>
 <p>The first line appeared on the screen when the script ran. The second is all that <code>result.txt</code> holds.</p>
-<p><img alt="A script as a box. The arguments go in on the left. Three things come out on the right: the result on standard output, the log on standard error, and the exit code 0 or 1, which goes to a clock labelled scheduler." src="../../images/stage8/command_line_scripts/01_three_outputs.png" loading="lazy"></p>
+<p><img alt="A script as a box. The arguments go in on the left. Three things come out on the right: the result on standard output, the log on standard error, and the exit code 0 or 1, which goes to a clock labelled scheduler." src="../../images/stage8/command_line_scripts/01_three_outputs.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Logging</h2>
 <p>Call <code>logging.basicConfig(level=logging.INFO)</code> once, where the script starts. Then:</p>
 <ul>
@@ -200,8 +200,29 @@ with duckdb.connect() as con:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="uv_projects.html"><span>&larr; Previous</span> A project of your own with uv</a></nav>
-  <aside class="run">
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>A script for the terminal</li>
+      <li>The nightly load</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A nightly script ends with exit code 0. What does the scheduler take that to mean?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The run worked</button>
+      <button type="button" class="choice"><b>b</b> The run failed and must start again</button>
+      <button type="button" class="choice"><b>c</b> The script loaded zero rows</button>
+      <button type="button" class="choice"><b>d</b> The script is still running</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 0 means success and any other number means failure. It says nothing about the number of rows, so a script must return 1 itself when something is wrong.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="uv_projects.html"><span>&larr; Previous</span> A project of your own with uv</a><a rel="next" href="../../../docker/index.html"><span>Next course &rarr;</span> Docker</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 17 of 20</nav>
   <article>
 <h1>Event time and tumbling windows</h1>
 <p>Linh asks: “How busy were we between 9:30 and 10:00?” To answer, you group events into fixed stretches of time. First you must choose which time.</p>
@@ -72,7 +72,7 @@
 </tbody>
 </table>
 <p>The last group is large delays: for example, a phone that was offline and sent its events later.</p>
-<p><img alt="A time line from 9:00 to 10:00 cut into four 15-minute windows. One event happened at 9:14, in the first window, and was received at 9:31, in the third window." src="../../images/stage8/event_time/two_clocks.png" loading="lazy"></p>
+<p><img alt="A time line from 9:00 to 10:00 cut into four 15-minute windows. One event happened at 9:14, in the first window, and was received at 9:31, in the third window." src="../../images/stage8/event_time/two_clocks.png" width="2000" height="900" loading="lazy"></p>
 <h2>Which clock gives a stable answer</h2>
 <p>Processing time is the clock of the computer that runs the job. Run the job again tomorrow over the same messages, and every message gets a new processing time. The windows come out differently.</p>
 <p>Event time is written inside the event. It never changes, so every run gives the same answer.</p>
@@ -156,8 +156,16 @@ print(dict(counts))
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Which window does it belong to?</li>
+      <li>Two clocks, two answers</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/exactly_once.html"><span>&larr; Previous</span> What exactly once means</a><a rel="next" href="late_data.html"><span>Next &rarr;</span> Watermarks and late data</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

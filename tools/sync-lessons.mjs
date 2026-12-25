@@ -7,9 +7,11 @@
 // learn_spark publish no lessons and must not appear in ALLOWED.
 // One exception to the rule below: from learn_sql it also copies data/load.sql and the CSV files it names.
 //
-// Only the lesson pages named by curriculum.yaml and the images they show are read. Exercises,
-// solutions, originals/, answers/ and hints are never opened. Everything is built and checked in
-// memory first: if one check fails, nothing is written.
+// Only the lesson pages named by curriculum.yaml and the images they show are read, and for a course
+// with an open repo the quiz files it names: their questions go under the lessons (courses/quiz.js).
+// Exercises, solutions, originals/, answers/ and hints are never opened: a lesson and the course page name
+// an exercise by its title in curriculum.yaml, and that is all. Everything is built and checked in memory
+// first: if one check fails, nothing is written.
 import assert from 'node:assert/strict';
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -41,7 +43,7 @@ const ALLOWED = new Map([
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // home folders the lessons use as examples (an is the learner in the comics); any other name looks like somebody's real machine
-const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME']);
+const EXAMPLE_USERS = new Set(['', 'an', 'sam', 'you', 'YOUR_NAME', 'yourname']); // yourname: the terminal quiz
 const FORBIDDEN = [
   [new RegExp(String.raw`(?:github[\w.]*(?::\d+)?[/:\\]+[^\s<>"']*?|marks-mentorships(?:\.github\.io)?[/\\]+)${PRIVATE}\b`, 'i'), 'link to a private repo'],
   [/\/var\/folders\/|\/private\/(tmp|var)\//, 'local temp path'],
@@ -146,9 +148,11 @@ function rewrite(page, source, pages, readImage) {
       assert.ok(src, `${source}: <img> without src`);
       const target = posix.join(posix.dirname(source), src.value);
       assert.ok(!src.value.startsWith('/') && /^images\/[\w./-]+$/.test(target), `${source}: image outside images/: ${src.value}`);
-      readImage(target);
+      const png = readImage(target);
       src.value = relative(source, target);
-      node.attrs.push({ name: 'loading', value: 'lazy' });
+      // with its size, the browser keeps the room free and the text does not jump when the picture arrives
+      node.attrs.push({ name: 'width', value: String(png.readUInt32BE(16)) }, { name: 'height', value: String(png.readUInt32BE(20)) },
+        { name: 'loading', value: 'lazy' });
     }
     const href = node.attrs.find(a => a.name === 'href');
     if (!href) return;
@@ -221,7 +225,8 @@ function cleanPng(path, bytes) {
 
 // self-check: the nightly job publishes without review, so prove that every check still bites
 {
-  const page = (html, read = () => {}) => rewrite(`<!doctype html><html><head><title>x</title></head><body><h1>T</h1>${html}</body></html>`,
+  const size = Buffer.from([0, 0, 4, 0, 0, 0, 2, 0]); // 1024 by 512, where a PNG has them
+  const page = (html, read = () => Buffer.concat([Buffer.alloc(16), size])) => rewrite(`<!doctype html><html><head><title>x</title></head><body><h1>T</h1>${html}</body></html>`,
     'lessons/s/a.html', new Set(['lessons/s/b.html']), read);
   const fails = (html, why) => assert.throws(() => page(html), why, 'sanitizer missed ' + html);
 
@@ -229,7 +234,7 @@ function cleanPng(path, bytes) {
     + '<p><a href="b.md#q">b</a> <a href="/etc/x">c <em>d</em></a> <img alt="&gt;&quot;" src="../../images/a.png"></p>'), {
     title: 'T',
     html: '<h1>T</h1><p>a &lt;b&gt; &amp; "c" x (private: ask Mark for access)</p>'
-      + '<p><a href="b.html#q">b</a> c <em>d</em> <img alt="&gt;&quot;" src="../../images/a.png" loading="lazy"></p>',
+      + '<p><a href="b.html#q">b</a> c <em>d</em> <img alt="&gt;&quot;" src="../../images/a.png" width="1024" height="512" loading="lazy"></p>',
   });
   for (const tag of ['script', 'iframe', 'style', 'svg', 'math', 'object', 'form', 'template', 'noscript', 'div']) fails(`<${tag}></${tag}>`, new RegExp(`unexpected <${tag}>`));
   for (const tag of ['embed', 'base', 'link', 'meta', 'input']) fails(`<${tag}>`, new RegExp(`unexpected <${tag}>`));
@@ -319,6 +324,52 @@ ${footer()}
 `;
 };
 
+// "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`
+// and **bold**. What follows the first paragraph of a prompt (code, a table) is shown as typed, like in
+// the terminal. The options keep their letters: some explanations say "option b".
+const inline = s => String(s).trim().split(/(`[^`]+`)/).map((part, i) => i % 2
+  ? `<code>${esc(part.slice(1, -1))}</code>`
+  : esc(part).replace(/\*\*(\S(?:.*?\S)?)\*\*/g, '<strong>$1</strong>')).join('');
+function quizBlock(questions, script) {
+  if (!questions) return '';
+  const sets = questions.map((q, i) => {
+    const [ask, ...rest] = String(q.prompt).trim().split(/\n\s*\n/);
+    const lines = rest.join('\n\n').split('\n');
+    const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.search(/\S/)));
+    const typed = rest.length ? `\n      <pre><code>${esc(lines.map(l => l.slice(indent)).join('\n'))}</code></pre>` : '';
+    const choices = Object.entries(q.options).map(([letter, text]) =>
+      `      <button type="button" class="choice"${letter === String(q.answer) ? ' data-correct' : ''}><b>${esc(letter)}</b> ${inline(text)}</button>`);
+    return `    <fieldset class="q">
+      <legend>${i + 1}. ${inline(ask)}</legend>${typed}
+${choices.join('\n')}
+      <p class="why" tabindex="-1" hidden><strong></strong> ${inline(q.explanation ?? '')}</p>
+    </fieldset>`;
+  });
+  // hidden until quiz.js runs: without it the choices would do nothing
+  return `  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>${sets.length} question${sets.length === 1 ? '' : 's'} on this lesson. Pick an answer to see why.</p>
+${sets.join('\n')}
+    <script src="${script}" defer></script>
+  </section>
+`;
+}
+
+// Under a lesson: the exercises that go with it, by title. The course page shows the same titles.
+const system = item => ({ __proto__: null, mac: 'Mac', wsl: 'Windows (WSL)' })[item.platform];
+function exerciseBlock(exercises) {
+  if (!exercises.length) return '';
+  const one = exercises.length === 1;
+  return `  <section>
+    <h2>${one ? 'Exercise' : 'Exercises'} for this lesson</h2>
+    <ul>
+${exercises.map(item => `      <li>${titleHtml(item.title)}${system(item) ? ` <span class="tag">${system(item)}</span>` : ''}</li>`).join('\n')}
+    </ul>
+    <p>You do ${one ? 'it' : 'them'} in your terminal. <a href="#start">How to start</a></p>
+  </section>
+`;
+}
+
 function build(sources, repo, config) {
   const slug = ALLOWED.get(repo);
   const course = config.find(c => c.repo === repo);
@@ -334,32 +385,56 @@ function build(sources, repo, config) {
   for (const p of pages) assert.match(p, /^lessons\/[\w/-]+\.html$/, `${repo}: unexpected lesson path ${p}`);
 
   const files = new Map();
-  const readImage = path => files.set(path, files.get(path) ?? cleanPng(`${repo}/${path}`, read(path)));
+  const readImage = path => files.set(path, files.get(path) ?? cleanPng(`${repo}/${path}`, read(path))).get(path);
   const lessons = [...pages].map(path => {
     return { path, ...rewrite(read(path).toString(), path, pages, readImage) }; // title is escaped HTML text
   });
 
   const home = (from) => relative(from, 'index.html');
   // under every lesson: where the exercises are
-  const install = course.public ? `  <aside class="run">
+  const install = course.public ? `  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>${esc(INSTALL + repo)}
 cd ${repo}
 uv run ${esc(course.command)}</code></pre>
     <p>The code is in <a href="${GITHUB}${repo}">${repo} on GitHub</a>.</p>
-  </aside>` : `  <aside class="run">
+  </aside>` : `  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="${ASK}">ask Mark for access</a>.</p>
   </aside>`;
 
+  // An open repo shows its quiz answers to everybody already, so its questions go on the site, each
+  // under the lesson that its related_item names. A private course keeps its quiz in the repo.
+  const quiz = new Map(); // lesson page -> its questions
+  let asked = 0, placed = 0;
+  const items = stages.flatMap(s => s.items ?? []);
+  for (const file of course.public ? new Set(items.map(item => item.quiz).filter(Boolean)) : []) {
+    assert.match(file, /^quiz\/[\w-]+\.ya?ml$/, `${repo}: unexpected quiz path ${file}`);
+    for (const q of parse(read(file).toString()).questions ?? []) {
+      assert.ok(Object.keys(q.options ?? {}).includes(String(q.answer)), `${repo}/${file}: ${q.id}: the answer is not one of the options`);
+      asked++;
+      const item = items.find(item => item.id === q.related_item);
+      const page = item && pageOf(item);
+      if (!page) continue;
+      quiz.set(page, [...(quiz.get(page) ?? []), q]);
+      placed++;
+    }
+  }
+
+  // after the last lesson: the next course of the catalogue, and after the last course the catalogue
+  const after = config[config.indexOf(course) + 1];
+  const end = after ? { path: `../${after.slug}/index.html`, title: esc(after.title), label: 'Next course &rarr;' } : { path: '../index.html', title: 'All courses' };
+  // The place in the course: "lesson 9 of 20", as the course card counts. In Terminal and Git the exercises have lesson
+  // pages of their own, which the card does not count: there it is "page 9 of 36".
+  const unit = items.filter(item => item.type === 'lesson').length === lessons.length ? 'lesson' : 'page';
   lessons.forEach((lesson, i) => {
-    const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${label}</span> ${other.title}</a>` : '';
-    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a>`;
+    const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${other.label ?? label}</span> ${other.title}</a>` : '';
+    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
     files.set(lesson.path, shell(slug, lesson.path, lesson.title, crumbs, `  <article>
 ${lesson.html}
   </article>
-  <nav class="pager" aria-label="Lessons">${link(lessons[i - 1], 'prev', '&larr; Previous')}${link(lessons[i + 1], 'next', 'Next &rarr;')}</nav>
+${exerciseBlock(items.filter(item => item.type !== 'lesson' && pageOf(item) === lesson.path))}${quizBlock(quiz.get(lesson.path), relative(lesson.path, '../quiz.js'))}  <nav class="pager" aria-label="Lessons">${link(lessons[i - 1], 'prev', '&larr; Previous')}${link(lessons[i + 1] ?? end, 'next', 'Next &rarr;')}</nav>
 ${install}`));
   });
 
@@ -372,7 +447,7 @@ ${install}`));
       const name = linked ? `<a href="${path}">${title}</a>` : title;
       if (path) listed.add(path);
       const tags = [
-        item.platform && { __proto__: null, mac: 'Mac', wsl: 'Windows (WSL)' }[item.platform],
+        system(item),
         item.type !== 'lesson' && (linked ? 'lesson, then exercise in the terminal' : 'exercise: in the terminal'),
       ].filter(Boolean);
       return `      <li>${name}${tags.map(t => ` <span class="tag">${t}</span>`).join('')}</li>`;
@@ -388,7 +463,7 @@ ${sections.join('\n')}`));
     scan(path, repo);
     if (typeof content === 'string') scanPage(content, `${repo}/${path}`);
   }
-  return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1 };
+  return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1, asked, placed };
 }
 
 // self-check of a whole course
@@ -406,6 +481,49 @@ ${sections.join('\n')}`));
       assert.deepEqual([...files.keys()], ['lessons/a.html', 'index.html']);
       assert.equal(files.get('index.html').includes('class="tag"'), platform === 'mac', platform);
     }
+    // a quiz: under the lesson its question names, as text and never as markup, and for an open course only
+    const quizFile = questions => writeFileSync(join(tmp, repo, 'quiz/s.yaml'), JSON.stringify({ questions }));
+    mkdirSync(join(tmp, repo, 'quiz'));
+    writeFileSync(curriculum, item(', id: l, quiz: quiz/s.yaml'));
+    quizFile([
+      { id: 'q1', prompt: 'Is `a<b **c` **so**, 2 ** 3 ** 4?\n\n    x = "1"\n\n      y\n', options: { a: '<i>no</i>', b: '`**k` or `**v`' }, answer: 'b', explanation: 'Why.\n', related_item: 'l' },
+      { id: 'q2', prompt: 'Lost?', options: { a: 'x', b: 'y' }, answer: 'a', related_item: 'gone' },
+    ]);
+    const open = build(tmp, repo, config);
+    assert.deepEqual([open.asked, open.placed], [2, 1]);
+    assert.ok(open.files.get('lessons/a.html').includes(`  </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Is <code>a&lt;b **c</code> <strong>so</strong>, 2 ** 3 ** 4?</legend>
+      <pre><code>x = &quot;1&quot;
+
+  y</code></pre>
+      <button type="button" class="choice"><b>a</b> &lt;i&gt;no&lt;/i&gt;</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>**k</code> or <code>**v</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Why.</p>
+    </fieldset>
+    <script src="../../quiz.js" defer></script>
+  </section>
+  <nav class="pager"`), 'the quiz block changed: courses/quiz.js and lessons.css read this markup');
+    const closed = build(tmp, repo, [{ ...config[0], public: false }]);
+    assert.ok(!closed.asked && !closed.files.get('lessons/a.html').includes('quiz'), 'a private course keeps its quiz');
+    for (const answer of ['c', 'constructor']) {
+      quizFile([{ id: 'q1', prompt: 'P', options: { a: 'x', b: 'y' }, answer, related_item: 'l' }]);
+      assert.throws(() => build(tmp, repo, config), /not one of the options/);
+    }
+    // around a lesson: its place, the exercises that name it (a private course too), and after the last one the next course
+    writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: [{ type: 'lesson', title: 'L', file: 'lessons/a.html' },
+      { type: 'exercise', title: 'Use `a<b`', platform: 'mac', lesson: 'lessons/a.html', exercise: 'exercises/not_here.sql' }] }] }));
+    const course = { ...config[0], public: false }, end = next => build(tmp, repo, [course, ...next]).files.get('lessons/a.html');
+    for (const part of [' / lesson 1 of 1</nav>', '<h2>Exercise for this lesson</h2>', '<li>Use <code>a&lt;b</code> <span class="tag">Mac</span></li>', '<aside class="run" id="start">',
+      '<a rel="next" href="../../dbt/index.html"><span>Next course &rarr;</span> A &amp; B</a>']) {
+      assert.ok(end([{ slug: 'dbt', title: 'A & B' }]).includes(part), 'not on the lesson page: ' + part);
+    }
+    assert.ok(end([]).includes('<a rel="next" href="../../index.html"><span>Next &rarr;</span> All courses</a>'), 'the last course ends at the catalogue');
+    writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: [{ type: 'exercise', title: 'E', lesson: 'lessons/a.html' }] }] }));
+    assert.ok(end([]).includes(' / page 1 of 1</nav>'), 'the page of an exercise is not a lesson on the course card');
     symlinkSync(join(tmp, repo), join(tmp, 'learn_snowflake'));
     assert.throws(() => build(tmp, 'learn_snowflake', [{ ...config[0], repo: 'learn_snowflake' }]), /is a symlink/);
     writeFileSync(curriculum, 'stages: []');
@@ -440,12 +558,12 @@ for (const { files } of built.filter(b => b.slug === 'sql')) {
   }
 }
 
-for (const { slug, files, lessons, images } of built) {
+for (const { slug, files, lessons, images, asked, placed } of built) {
   const out = join(ROOT, 'courses', slug);
   rmSync(out, { recursive: true, force: true }); // removed lessons must disappear
   for (const [path, content] of files) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), content);
   }
-  console.log(`courses/${slug}: ${lessons} lessons, ${images} images`);
+  console.log(`courses/${slug}: ${lessons} lessons, ${images} images${asked ? `, ${placed} of ${asked} quiz questions under their lesson` : ''}`);
 }

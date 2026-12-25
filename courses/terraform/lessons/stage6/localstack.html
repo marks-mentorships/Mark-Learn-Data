@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 13 of 19</nav>
   <article>
 <h1>A pretend AWS on your computer</h1>
 <p>Until now your resources were files and containers. Real data teams also keep data in a cloud. The most used one is AWS. In this stage you build a <strong>data lake</strong>: a store for data files. You do not need an AWS account.</p>
@@ -52,7 +52,7 @@
 <p>S3 has no real folders. <code>bronze/bookings/</code> is only the start of the key. Tools show it as a folder so that you can read the keys.</p>
 <h2>LocalStack answers like AWS</h2>
 <p><strong>LocalStack</strong> is a program that answers the same requests as AWS. It runs in one container on your computer, on port 4566. It is not AWS. It covers a part of AWS, it forgets its data when it stops, and it does not check permissions.</p>
-<p><img alt="main.tf has fake keys and an s3 endpoint on localhost port 4566. plan and apply go to a LocalStack container on your computer, which holds the bucket homestay-demo. The line to real AWS is crossed out: no call goes there." src="../../images/stage6/localstack/01_your_computer_not_aws.png" loading="lazy"></p>
+<p><img alt="main.tf has fake keys and an s3 endpoint on localhost port 4566. plan and apply go to a LocalStack container on your computer, which holds the bucket homestay-demo. The line to real AWS is crossed out: no call goes there." src="../../images/stage6/localstack/01_your_computer_not_aws.png" width="2000" height="1000" loading="lazy"></p>
 <p>Start it in your second tab:</p>
 <pre><code class="language-bash">source ~/learn_terraform/env.sh
 docker compose -f ~/learn_terraform/setup/compose.yaml up -d
@@ -192,8 +192,16 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Start a pretend AWS</li>
+      <li>Your first bucket</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/modules.html"><span>&larr; Previous</span> Modules: your own building blocks</a><a rel="next" href="lake_settings.html"><span>Next &rarr;</span> Settings and files of a data lake</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

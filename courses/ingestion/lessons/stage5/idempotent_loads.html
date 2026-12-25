@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 11 of 19</nav>
   <article>
 <h1>Running twice must be safe</h1>
 <p>Every pipeline runs twice one day. A request times out and the job retries. An reruns yesterday after a bug. Linh asks for last week again, so you load old days once more. That last one is called a <strong>backfill</strong>.</p>
 <p>A load is <strong>idempotent</strong> when the second run changes nothing. Running it twice gives the same tables as running it once.</p>
-<p><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.png" loading="lazy"></p>
+<p><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Try the examples</h2>
 <p>Each example on this page is a small Python program. It uses its own database in memory, so it touches none of your files. To run one, stay in the course folder with the environment active, type <code>python - &lt;&lt;'EOF'</code>, paste the program, then type <code>EOF</code> on its own line.</p>
 <h2>What appending does</h2>
@@ -204,8 +204,71 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Keep the latest version</li>
+      <li>Merge a batch into a table</li>
+      <li>Reload one day</li>
+      <li>Rows and state together</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An's daily load is idempotent. The job runs, then someone runs it again on the same input. What do the tables hold?</legend>
+      <button type="button" class="choice"><b>a</b> Every row two times, one per run</button>
+      <button type="button" class="choice"><b>b</b> Nothing, since run two empties them</button>
+      <button type="button" class="choice" data-correct><b>c</b> The same as after the first run</button>
+      <button type="button" class="choice"><b>d</b> Only the rows that the second run added</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Idempotent means that the second run changes nothing. It does not skip, empty or double the data.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. An appends the 500 bookings of day 1, and a retry appends them again. The table has no primary key. What happens to <code>sum(amount)</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It doubles, and no error is raised</button>
+      <button type="button" class="choice"><b>b</b> It stays the same, as DuckDB skips copies</button>
+      <button type="button" class="choice"><b>c</b> The second insert fails on the <code>id</code></button>
+      <button type="button" class="choice"><b>d</b> It doubles, and DuckDB prints a warning</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The table has no key constraint, so both copies are stored and both are summed. Nothing warns you.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An merges a batch into <code>bookings</code> with <code>ON t.status = s.status</code> instead of <code>ON t.id = s.id</code>. What is wrong?</legend>
+      <button type="button" class="choice"><b>a</b> <code>ON</code> accepts only number columns</button>
+      <button type="button" class="choice" data-correct><b>b</b> A status does not identify one booking</button>
+      <button type="button" class="choice"><b>c</b> The merge can no longer insert new rows at all</button>
+      <button type="button" class="choice"><b>d</b> Nothing, a merge works on any column</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The merge needs a key, a column that identifies one row. Many bookings share a status, so the wrong rows are matched.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A raw log holds several versions of many bookings. Which query step keeps the latest version of each booking?</legend>
+      <button type="button" class="choice"><b>a</b> <code>GROUP BY id</code> with <code>max()</code> on each column</button>
+      <button type="button" class="choice"><b>b</b> <code>SELECT DISTINCT id</code> over the whole log table</button>
+      <button type="button" class="choice"><b>c</b> <code>ORDER BY updated_at DESC LIMIT 1</code> on the log</button>
+      <button type="button" class="choice" data-correct><b>d</b> Number by <code>updated_at DESC</code> per id, keep 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>row_number()</code> per id with the newest first, filtered with <code>QUALIFY</code>, keeps one whole row. <code>max()</code> per column can mix versions, and <code>LIMIT 1</code> keeps one row for the whole table.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Tuan sends a corrected payment file for one day, with one wrong payment taken out. Which load removes it from the warehouse?</legend>
+      <button type="button" class="choice"><b>a</b> Append the corrected file to the table</button>
+      <button type="button" class="choice"><b>b</b> Merge the file on <code>payment_id</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> Delete that day, then insert the file</button>
+      <button type="button" class="choice"><b>d</b> Insert only the ids not seen before</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The file is the whole day. A merge or an append never removes a row that is missing from the batch.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A load saves the watermark, then crashes before the rows are saved. There is no transaction. What happens on the next run?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It starts after rows you never saved</button>
+      <button type="button" class="choice"><b>b</b> It fetches the same rows one more time</button>
+      <button type="button" class="choice"><b>c</b> It fails until you reset the state by hand</button>
+      <button type="button" class="choice"><b>d</b> It runs a full load to repair the gap</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The next run trusts the watermark, so those rows are skipped. One transaction saves both or neither.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/cursors_and_state.html"><span>&larr; Previous</span> Remember where you stopped</a><a rel="next" href="late_and_deleted_rows.html"><span>Next &rarr;</span> What the cursor does not see</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

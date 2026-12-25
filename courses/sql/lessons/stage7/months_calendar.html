@@ -39,7 +39,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 15 of 20</nav>
   <article>
 <h1>Months and missing days</h1>
 <p>Linh wants a chart of bookings per month, and then one per day. This page shows how to group by month, and how to show the days on which nothing happened.</p>
@@ -91,7 +91,7 @@ ORDER BY 1;
 </code></pre>
 <p>In <code>GROUP BY 1</code> and <code>ORDER BY 1</code>, the <code>1</code> means the first selected column, here <code>day</code>.</p>
 <p>January 2 is missing. A chart made from this result jumps over it.</p>
-<p><img alt="Five January days as bars: without a calendar January 2 is missing and the bars close up, with a calendar it shows as 0" src="../../images/stage7/months_calendar/01_missing_day.png" loading="lazy"></p>
+<p><img alt="Five January days as bars: without a calendar January 2 is missing and the bars close up, with a calendar it shows as 0" src="../../images/stage7/months_calendar/01_missing_day.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Make a calendar</h2>
 <p>A <strong>calendar</strong> here is a table with one row for every day. <code>generate_series</code> builds one:</p>
 <pre><code class="language-sql">SELECT *
@@ -138,8 +138,45 @@ ORDER BY t.day;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Bookings per month</li>
+      <li>Every day of January, zeros included</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. The bookings run from December 2019 to May 2020. You group by <code>month(created_at)</code> and sort by it. What happens?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> December comes last, after May, and the year is lost</button>
+      <button type="button" class="choice"><b>b</b> December comes first, because DuckDB remembers that its year is 2019</button>
+      <button type="button" class="choice"><b>c</b> You get an error, because <code>month</code> returns text that cannot be sorted</button>
+      <button type="button" class="choice"><b>d</b> Every booking lands in one group, because the day is ignored</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>month</code> returns only a number from 1 to 12, so December is 12. <code>date_trunc('month', created_at)</code> keeps the year and sorts by time.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. No booking was made on January 2. You group the bookings by their date. What does the result show for January 2?</legend>
+      <button type="button" class="choice"><b>a</b> A row where the count is NULL</button>
+      <button type="button" class="choice" data-correct><b>b</b> No row at all for that day</button>
+      <button type="button" class="choice"><b>c</b> A row with a count of 0</button>
+      <button type="button" class="choice"><b>d</b> A row with a count of 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>GROUP BY</code> builds groups only from rows that exist. To show the day with 0, start from a calendar and <code>LEFT JOIN</code> the bookings.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A calendar is <code>LEFT JOIN</code>ed to <code>bookings</code>. For a day with no bookings, what do <code>COUNT(*)</code> and <code>COUNT(b.id)</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> Both return 0</button>
+      <button type="button" class="choice"><b>b</b> <code>COUNT(*)</code> gives 0, but <code>COUNT(b.id)</code> gives 1</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>COUNT(*)</code> gives 1, <code>COUNT(b.id)</code> gives 0</button>
+      <button type="button" class="choice"><b>d</b> Both return 1</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The <code>LEFT JOIN</code> keeps one row for the empty day, with NULL in the booking columns. <code>COUNT(*)</code> counts that row. <code>COUNT(b.id)</code> skips the NULL.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="date_ranges.html"><span>&larr; Previous</span> Dates, timestamps and safe ranges</a><a rel="next" href="../stage8/window_basics.html"><span>Next &rarr;</span> OVER and PARTITION BY</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

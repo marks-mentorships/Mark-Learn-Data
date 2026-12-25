@@ -39,7 +39,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 17 of 20</nav>
   <article>
 <h1>ROW_NUMBER, RANK and top N per group</h1>
 <h2>Number the rows in each group</h2>
@@ -52,7 +52,7 @@
 <li><code>RANK</code> gives 1, 2, 2, 4. Tied rows share a number, then one number is skipped.</li>
 <li><code>DENSE_RANK</code> gives 1, 2, 2, 3. Tied rows share a number and nothing is skipped.</li>
 </ul>
-<p><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.png" loading="lazy"></p>
+<p><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.png" width="2000" height="900" loading="lazy"></p>
 <pre><code class="language-sql">SELECT title, price_per_night,
        ROW_NUMBER() OVER (ORDER BY price_per_night DESC, id) AS row_number,
        RANK() OVER (ORDER BY price_per_night DESC) AS rank,
@@ -153,8 +153,53 @@ LINE 3: WHERE ROW_NUMBER() OVER (ORDER BY id) = 1;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>The two most expensive listings per city</li>
+      <li>Each guest's latest booking</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Prices sorted from high to low are 55, 38, 38, 12. What do <code>RANK</code> and <code>DENSE_RANK</code> give the row priced 12?</legend>
+      <button type="button" class="choice"><b>a</b> <code>RANK</code> gives 3 and <code>DENSE_RANK</code> gives 4</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>RANK</code> gives 4 and <code>DENSE_RANK</code> gives 3</button>
+      <button type="button" class="choice"><b>c</b> <code>RANK</code> gives 4 and <code>DENSE_RANK</code> gives 4</button>
+      <button type="button" class="choice"><b>d</b> <code>RANK</code> and <code>DENSE_RANK</code> both give that row a 3</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The two rows at 38 both get 2. <code>RANK</code> then skips 3 and gives 4. <code>DENSE_RANK</code> skips nothing and gives 3.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why does <code>WHERE ROW_NUMBER() OVER (ORDER BY id) = 1</code> fail?</legend>
+      <button type="button" class="choice"><b>a</b> <code>ROW_NUMBER</code> only works together with <code>PARTITION BY</code></button>
+      <button type="button" class="choice"><b>b</b> <code>WHERE</code> can compare text values, but it cannot compare numbers</button>
+      <button type="button" class="choice"><b>c</b> <code>ROW_NUMBER</code> starts counting at 0, so no row equals 1</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>WHERE</code> runs before the window function is calculated</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>WHERE</code> picks the rows that the window will see, so it runs first. Put the numbering in a CTE and filter outside it, or use <code>QUALIFY</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Bookings 239 and 240 have the same user and the same <code>created_at</code>. You number each user's bookings with <code>ORDER BY created_at DESC</code> only, and keep number 1. What can go wrong?</legend>
+      <button type="button" class="choice"><b>a</b> Both bookings get number 1, so that user appears twice in the result</button>
+      <button type="button" class="choice" data-correct><b>b</b> Which of the two you get is not guaranteed</button>
+      <button type="button" class="choice"><b>c</b> Neither booking gets a number, so the user disappears</button>
+      <button type="button" class="choice"><b>d</b> The query stops with an error about the tie</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>ROW_NUMBER</code> gives tied rows different numbers, but nothing says which row is first. Add a tie-breaker: <code>ORDER BY created_at DESC, id DESC</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. In which of these databases does <code>QUALIFY</code> NOT work?</legend>
+      <button type="button" class="choice"><b>a</b> DuckDB</button>
+      <button type="button" class="choice"><b>b</b> Snowflake</button>
+      <button type="button" class="choice"><b>c</b> BigQuery</button>
+      <button type="button" class="choice" data-correct><b>d</b> Postgres</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB, Snowflake and BigQuery have <code>QUALIFY</code>. Postgres does not, so there you number the rows in a CTE and filter outside it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="window_basics.html"><span>&larr; Previous</span> OVER and PARTITION BY</a><a rel="next" href="running_lag.html"><span>Next &rarr;</span> Running totals and LAG</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

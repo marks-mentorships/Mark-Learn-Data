@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 20 of 23</nav>
   <article>
 <h1>MCP &amp; tools and AI Gateway</h1>
 <blockquote>
@@ -78,7 +78,7 @@
 </tbody>
 </table>
 <p>The docs say it plainly: to put the data in your account in front of an AI client, use the Snowflake-managed MCP server. The MCP &amp; tools page connects your clients outward.</p>
-<p><img alt="Two arrows through Snowflake. On the left, an outside client such as Claude or Cursor calls a Snowflake-managed MCP server, created with CREATE MCP SERVER, which exposes a Cortex Agent over LEARN_SNOWFLAKE tables; the role needs GRANT USAGE ON MCP SERVER and privileges on each tool. On the right, CoCo and Cortex Agents go out through the MCP &amp; tools page to third-party servers such as GitHub and Slack. The AI Gateway named SNOWFLAKE sits underneath: USAGE lets a role send requests, MONITOR lets it read usage and all traces." src="../../images/stage6/mcp_tools_ai_gateway/two_directions.png" loading="lazy"></p>
+<p><img alt="Two arrows through Snowflake. On the left, an outside client such as Claude or Cursor calls a Snowflake-managed MCP server, created with CREATE MCP SERVER, which exposes a Cortex Agent over LEARN_SNOWFLAKE tables; the role needs GRANT USAGE ON MCP SERVER and privileges on each tool. On the right, CoCo and Cortex Agents go out through the MCP &amp; tools page to third-party servers such as GitHub and Slack. The AI Gateway named SNOWFLAKE sits underneath: USAGE lets a role send requests, MONITOR lets it read usage and all traces." src="../../images/stage6/mcp_tools_ai_gateway/two_directions.png" width="2000" height="900" loading="lazy"></p>
 <h2>The Snowflake-managed MCP server</h2>
 <p>The server is an object in a schema. You write a specification that lists its tools. The names below are made up. The course does not create an agent, so you cannot run this as it is:</p>
 <pre><code class="language-sql">CREATE MCP SERVER LEARN_SNOWFLAKE.WORK.PAYMENTS_MCP
@@ -202,7 +202,7 @@ REVOKE USAGE ON AI GATEWAY SNOWFLAKE FROM ROLE my_role;
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowflake_intelligence.html"><span>&larr; Previous</span> Snowflake CoWork (formerly Snowflake Intelligence)</a><a rel="next" href="../stage7/why_evals.html"><span>Next &rarr;</span> Why evals</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

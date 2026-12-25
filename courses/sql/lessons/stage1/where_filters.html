@@ -39,7 +39,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 4 of 20</nav>
   <article>
 <h1>WHERE: keep the rows you need</h1>
 <p>A guest does not want all 24 listings. She wants the cheap ones in one city. <code>WHERE</code> tests each row and keeps the rows where the test is true. It comes after <code>FROM</code> and before <code>ORDER BY</code>.</p>
@@ -83,7 +83,7 @@ ORDER BY id;
 └───────┴────────────────────────┴─────────┴─────────────────┘
 </code></pre>
 <p>West Lake Family House costs 88.00 and is still there. The price test belongs to city 2 only.</p>
-<p><img alt="Without parentheses, Hanoi listings skip the price test and the listing at 88.00 is kept. With parentheses, both cities go through the price test." src="../../images/stage1/where_filters/01_and_before_or.png" loading="lazy"></p>
+<p><img alt="Without parentheses, Hanoi listings skip the price test and the listing at 88.00 is kept. With parentheses, both cities go through the price test." src="../../images/stage1/where_filters/01_and_before_or.png" width="2000" height="1200" loading="lazy"></p>
 <p>Put parentheses around the <code>OR</code>:</p>
 <pre><code class="language-sql">SELECT id, title, city_id, price_per_night
 FROM listings
@@ -177,8 +177,53 @@ LINE 1: SELECT id FROM cities WHERE name = "Hanoi";
 </code></pre>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Combine AND and OR</li>
+      <li>Search text in any case</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>WHERE city_id = 1 OR city_id = 2 AND price_per_night &lt; 50</code> keeps which of these listings?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> City 1 at 88.00 per night</button>
+      <button type="button" class="choice"><b>b</b> City 2 at 75.00 per night</button>
+      <button type="button" class="choice"><b>c</b> City 3 at 30.00 per night</button>
+      <button type="button" class="choice"><b>d</b> City 4 at 20.00 per night</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>AND</code> is read before <code>OR</code>, so this means city 1 at any price, or city 2 under 50. Put the <code>OR</code> in parentheses to test the price for both cities.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Listings cost 35, 38, 38, 42 and 48. Which prices does <code>WHERE price_per_night BETWEEN 38 AND 42</code> keep?</legend>
+      <button type="button" class="choice"><b>a</b> No prices, since both ends are left out</button>
+      <button type="button" class="choice" data-correct><b>b</b> 38, 38 and 42</button>
+      <button type="button" class="choice"><b>c</b> 38 and 38, but not the upper end</button>
+      <button type="button" class="choice"><b>d</b> 35, 38, 38, 42 and 48, all of them</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>BETWEEN</code> includes both ends. It means <code>&gt;= 38 AND &lt;= 42</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. The cities include Hanoi, Hoi An, Hue and Hai Phong. What does <code>WHERE name LIKE 'H_e'</code> return?</legend>
+      <button type="button" class="choice"><b>a</b> Every city that starts with H</button>
+      <button type="button" class="choice"><b>b</b> Hanoi and Hai Phong</button>
+      <button type="button" class="choice" data-correct><b>c</b> Hue</button>
+      <button type="button" class="choice"><b>d</b> No rows at all</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>_</code> stands for exactly one character, so the pattern is H, one character, e. <code>%</code> would stand for any number of characters.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>SELECT id FROM cities WHERE name = &quot;Hanoi&quot;;</code> do in DuckDB?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> It fails: there is no column named Hanoi</button>
+      <button type="button" class="choice"><b>b</b> It returns the id of Hanoi, as single quotes would</button>
+      <button type="button" class="choice"><b>c</b> It returns every id, because the test is skipped</button>
+      <button type="button" class="choice"><b>d</b> It returns no rows, because the case differs</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Double quotes mean a column or table name. Text goes in single quotes: <code>'Hanoi'</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="select_from.html"><span>&larr; Previous</span> SELECT, ORDER BY and LIMIT</a><a rel="next" href="../stage2/null_logic.html"><span>Next &rarr;</span> NULL means unknown</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

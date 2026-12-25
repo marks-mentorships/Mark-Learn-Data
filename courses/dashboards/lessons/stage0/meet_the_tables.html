@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 2 of 19</nav>
   <article>
 <h1>Meet the tables</h1>
 <h2>Grain</h2>
 <p>The <strong>grain</strong> of a table is what one row stands for. Ask “one row is one what?” before you count or add anything. If you get the grain wrong, the metric is wrong.</p>
 <h2>The three main tables</h2>
-<p><img alt="Three tables. In dim_listings one row is one homestay. In fct_bookings one row is one booking. In fct_visits one row is one channel on one day. listing_id joins bookings to listings. Channel and day join many bookings to one visits row: direct on 2025-01-01 has 141 visits and 12 bookings." src="../../images/stage0/meet_the_tables/01_three_tables.png" loading="lazy"></p>
+<p><img alt="Three tables. In dim_listings one row is one homestay. In fct_bookings one row is one booking. In fct_visits one row is one channel on one day. listing_id joins bookings to listings. Channel and day join many bookings to one visits row: direct on 2025-01-01 has 141 visits and 12 bookings." src="../../images/stage0/meet_the_tables/01_three_tables.png" width="2000" height="1050" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -158,8 +158,68 @@ with duckdb.connect("data/homestay.duckdb", read_only=True) as con:
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your first Streamlit page</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is one row of <code>fct_bookings</code>?</legend>
+      <button type="button" class="choice"><b>a</b> One homestay with its price</button>
+      <button type="button" class="choice"><b>b</b> One guest with all their trips</button>
+      <button type="button" class="choice"><b>c</b> One day with its total revenue</button>
+      <button type="button" class="choice" data-correct><b>d</b> One booking made by a guest</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The grain of <code>fct_bookings</code> is one booking. Guests, homestays and days can each appear on many rows.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What is one row of <code>fct_visits</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> One channel on one day, with a count</button>
+      <button type="button" class="choice"><b>b</b> One visit by one person to the website</button>
+      <button type="button" class="choice"><b>c</b> One day, with all the channels added up</button>
+      <button type="button" class="choice"><b>d</b> One homestay page view by one visitor</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each day has one row for each channel, and the <code>visits</code> column holds the count. To get total visits, use <code>sum(visits)</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Which of these is a dimension table?</legend>
+      <button type="button" class="choice"><b>a</b> <code>fct_bookings</code></button>
+      <button type="button" class="choice"><b>b</b> <code>fct_visits</code></button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>dim_listings</code></button>
+      <button type="button" class="choice"><b>d</b> <code>dash_daily_revenue</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>dim_listings</code> describes the homestays that bookings point to. <code>fct_bookings</code> and <code>fct_visits</code> hold events and counts. <code>dash_daily_revenue</code> holds saved daily numbers.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Which values can the <code>status</code> column of a booking have?</legend>
+      <button type="button" class="choice"><b>a</b> open, closed, refunded</button>
+      <button type="button" class="choice" data-correct><b>b</b> paid, pending, cancelled</button>
+      <button type="button" class="choice"><b>c</b> new, confirmed, completed</button>
+      <button type="button" class="choice"><b>d</b> paid, unpaid, failed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A booking is <code>paid</code>, <code>pending</code> or <code>cancelled</code>. Whether pending money counts as revenue is the argument of Stage 1.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. What does <code>streamlit run app.py</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> Runs the script once and prints the page as plain text in the terminal</button>
+      <button type="button" class="choice"><b>b</b> Publishes the script on a public website that anyone can open</button>
+      <button type="button" class="choice"><b>c</b> Checks the script for errors and then exits without showing anything</button>
+      <button type="button" class="choice" data-correct><b>d</b> Starts a local web server that shows the script as a page</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> It starts a server on your computer and prints its address, usually <code>http://localhost:8501</code>. The server keeps running until you stop it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A Streamlit app is running in your terminal. How do you stop it?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Press Ctrl + C in that terminal</button>
+      <button type="button" class="choice"><b>b</b> Close the browser tab with the page</button>
+      <button type="button" class="choice"><b>c</b> Press <code>q</code> in the course tab</button>
+      <button type="button" class="choice"><b>d</b> Save the app file one more time</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C stops the server. Closing the browser tab leaves it running, and <code>q</code> only quits the course.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome: from a table to a dashboard people trust</a><a rel="next" href="../stage1/metrics_drift.html"><span>Next &rarr;</span> Two dashboards, two revenues</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

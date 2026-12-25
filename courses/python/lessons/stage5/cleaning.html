@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 14 of 21</nav>
   <article>
 <h1>Cleaning a raw file</h1>
 <p><code>data/bookings_raw.csv</code> holds the same bookings as <code>data/bookings.csv</code>, but damaged. There are five usual problems. You find them first, then repair them one by one.</p>
@@ -153,7 +153,7 @@ print(len(df), df["nights"].dtype)
 <p><code>.astype("int64")</code> changes the type to whole numbers. Do it after you remove the missing values. A missing value cannot be a whole number of this type, so pandas raises an error.</p>
 <h2>Count what you drop</h2>
 <p>Print the row count after each step. Then you can say where every row went.</p>
-<p><img alt="A funnel for bookings_raw.csv: 620 rows, minus 20 repeated rows leaves 600, minus 15 without nights leaves 585, minus 8 without a date leaves 577 clean rows." src="../../images/stage5/cleaning/01_row_funnel.png" loading="lazy"></p>
+<p><img alt="A funnel for bookings_raw.csv: 620 rows, minus 20 repeated rows leaves 600, minus 15 without nights leaves 585, minus 8 without a date leaves 577 clean rows." src="../../images/stage5/cleaning/01_row_funnel.png" width="2000" height="1150" loading="lazy"></p>
 <p><code>errors="coerce"</code> without a count hides problems. Count the missing values right after you use it.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -164,8 +164,28 @@ print(len(df), df["nights"].dtype)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Clean the raw bookings</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>pd.to_numeric(pd.Series([&quot;830000&quot;, &quot;6,500,000&quot;]), errors=&quot;coerce&quot;)</code> do with <code>&quot;6,500,000&quot;</code>?</legend>
+      <button type="button" class="choice"><b>a</b> It removes the commas and returns 6500000</button>
+      <button type="button" class="choice"><b>b</b> It raises <code>ValueError</code> and stops</button>
+      <button type="button" class="choice"><b>c</b> It keeps the text as it is</button>
+      <button type="button" class="choice" data-correct><b>d</b> It puts a missing value (<code>NaN</code>) there</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>errors=&quot;coerce&quot;</code> turns a value that is not a number into <code>NaN</code>, with no warning. A comma makes the text not a number, so remove the commas first and count the missing values after.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="joins_and_groups.html"><span>&larr; Previous</span> Joins and groups</a><a rel="next" href="../stage6/duckdb_in_python.html"><span>Next &rarr;</span> SQL inside Python</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

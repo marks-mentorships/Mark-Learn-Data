@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 17 of 21</nav>
   <article>
 <h1>Requests and answers</h1>
 <p>The practice API runs on your own computer. Open a third tab (<strong>Mac:</strong> <strong>Cmd + T</strong>, <strong>WSL:</strong> <strong>Ctrl + Shift + D</strong>), run these three lines, and leave it running. The checks start their own copy.</p>
@@ -88,7 +88,7 @@ python tools/stub_api.py
 </tr>
 </tbody>
 </table>
-<p><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" loading="lazy"></p>
+<p><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Look at one first</h2>
 <p><code>curl</code> sends a request from the terminal. <code>-i</code> also prints the status line and the headers.</p>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8642/listings/L01
@@ -192,8 +192,61 @@ print(response.status_code, response.json()["payouts"][0])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Ask the API for one listing</li>
+      <li>A request with a token</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. In <code>http://127.0.0.1:8642/bookings?page=2</code>, which part is <code>/bookings</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The port</button>
+      <button type="button" class="choice" data-correct><b>b</b> The path</button>
+      <button type="button" class="choice"><b>c</b> The host, or computer</button>
+      <button type="button" class="choice"><b>d</b> The parameters</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The path says what you ask for. <code>127.0.0.1</code> is the host, <code>8642</code> is the port, and <code>?page=2</code> holds the parameters.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. An API answers with status 401. What does it tell you?</legend>
+      <button type="button" class="choice"><b>a</b> The server is too busy to answer right now</button>
+      <button type="button" class="choice"><b>b</b> The thing you asked for does not exist</button>
+      <button type="button" class="choice" data-correct><b>c</b> The token is missing or wrong</button>
+      <button type="button" class="choice"><b>d</b> The request worked</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 401 means the server does not accept who you are. 404 means &quot;not found&quot;, 503 means the server cannot answer right now, and 200 means it worked.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. Why do you pass <code>timeout=10</code> to <code>requests.get</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> So the script cannot wait for ever</button>
+      <button type="button" class="choice"><b>b</b> So the request is sent again after 10 seconds</button>
+      <button type="button" class="choice"><b>c</b> So the server has to answer faster than usual</button>
+      <button type="button" class="choice"><b>d</b> So the script pauses 10 seconds before it sends</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without a timeout, <code>requests</code> can wait for ever. With one, you get an error that you can see. It does not send the request again.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. What does <code>response.raise_for_status()</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> Sends the request again when the server is busy</button>
+      <button type="button" class="choice"><b>b</b> Returns the status code as a number</button>
+      <button type="button" class="choice"><b>c</b> Raises an error for any status, also 200</button>
+      <button type="button" class="choice" data-correct><b>d</b> Raises <code>HTTPError</code> for a 4xx or 5xx status</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> For 200 it does nothing. For 4xx and 5xx it raises <code>HTTPError</code>, so an error body is not treated as data. The number is in <code>response.status_code</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. Where should a script get its API token?</legend>
+      <button type="button" class="choice"><b>a</b> From a string at the top of the script</button>
+      <button type="button" class="choice"><b>b</b> From the URL, as a parameter that everyone can read</button>
+      <button type="button" class="choice" data-correct><b>c</b> From an environment variable</button>
+      <button type="button" class="choice"><b>d</b> From a comment in the file</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Code goes into git, so a token in the file is shared with everyone who reads the repo. A token in a URL often ends up in server logs. Read it with <code>os.environ</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/database_files.html"><span>&larr; Previous</span> Keeping tables in a file</a><a rel="next" href="pages_and_retries.html"><span>Next &rarr;</span> Pages and retries</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

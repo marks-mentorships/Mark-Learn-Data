@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 20 of 20</nav>
   <article>
 <h1>Make it your own repo</h1>
 <h2>Why a repo of its own</h2>
 <p>Your project is in <code>~/learn_capstone/stack</code>, inside the course repo. GitHub reads workflows only from <code>.github/workflows</code> at the <strong>top</strong> of a repo, so your <code>ci.yml</code> does nothing there. The course repo also is not yours to show. You copy <code>stack/</code> out and make it a new repo. <code>stack/</code> never points outside itself, so the copy works.</p>
-<p><img alt="The course clone with stack inside it. An arrow copies stack to a new folder, homestay-stack. A highlighted fresh clone of it passes the checks, and an optional arrow goes to GitHub." src="../../images/stage9/ship_it/01_own_repo.png" loading="lazy"></p>
+<p><img alt="The course clone with stack inside it. An arrow copies stack to a new folder, homestay-stack. A highlighted fresh clone of it passes the checks, and an optional arrow goes to GitHub." src="../../images/stage9/ship_it/01_own_repo.png" width="2000" height="900" loading="lazy"></p>
 <h2>What goes in, and what stays out</h2>
 <p><strong>In:</strong> code, SQL, the DAG, the tests, the workflow, <code>requirements.txt</code>, the files in <code>source/</code> and the README.</p>
 <p><strong>Out:</strong> <code>warehouse/</code> (your data, rebuilt by the pipeline), <code>.venv/</code> (installed packages), logs and caches.</p>
@@ -126,8 +126,15 @@ Changes to be committed:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="ci_minimum.html"><span>&larr; Previous</span> Tests on every push</a></nav>
-  <aside class="run">
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Final checkpoint: a fresh clone works</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="ci_minimum.html"><span>&larr; Previous</span> Tests on every push</a><a rel="next" href="../../../index.html"><span>Next &rarr;</span> All courses</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

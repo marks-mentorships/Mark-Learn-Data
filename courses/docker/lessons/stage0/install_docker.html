@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 2 of 20</nav>
   <article>
 <h1>Install Docker and check it</h1>
 <h2>Install</h2>
@@ -56,7 +56,7 @@
 <p>Docker Desktop is free for personal use, education and small companies. For the current rule, read <a href="https://www.docker.com/pricing/">Docker’s pricing page</a>.</p>
 <h2>Client and server</h2>
 <p>Docker has two parts. The <strong>client</strong> is the <code>docker</code> command you type. The <strong>server</strong> is the program in the background that downloads images and runs containers. The client sends your request to the server.</p>
-<p><img alt="Your terminal runs the docker client. It sends a request to the Docker server. On Mac and Windows the server and its containers run inside a small Linux virtual machine. On plain Linux there is no virtual machine." src="../../images/stage0/install_docker/01_client_server.png" loading="lazy"></p>
+<p><img alt="Your terminal runs the docker client. It sends a request to the Docker server. On Mac and Windows the server and its containers run inside a small Linux virtual machine. On plain Linux there is no virtual machine." src="../../images/stage0/install_docker/01_client_server.png" width="2000" height="1050" loading="lazy"></p>
 <p>Ask both for their version:</p>
 <pre><code class="language-bash">docker version --format '{{.Client.Version}} {{.Server.Version}} {{.Server.Os}}'
 </code></pre>
@@ -129,8 +129,61 @@ dlearn-demo
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Get Docker ready</li>
+      <li>Where does a container run?</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. <code>docker version</code> prints a Client section, no Server section, and an error. What do you check first?</legend>
+      <button type="button" class="choice"><b>a</b> Whether you have downloaded at least one image from Docker Hub</button>
+      <button type="button" class="choice"><b>b</b> Whether your course folder has a compose.yaml file in it</button>
+      <button type="button" class="choice" data-correct><b>c</b> Whether Docker is started and your terminal can reach it</button>
+      <button type="button" class="choice"><b>d</b> Whether some container is running</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The client is the command you type. It answers on its own. The server section is missing when the client cannot reach the server, most often because Docker is not started.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. On a Mac, <code>docker version</code> shows that the server's operating system is <code>linux</code>. Why?</legend>
+      <button type="button" class="choice"><b>a</b> The download was the wrong version of Docker for a Mac</button>
+      <button type="button" class="choice"><b>b</b> macOS is a kind of Linux, so Docker reports it that way</button>
+      <button type="button" class="choice"><b>c</b> Docker Hub runs on Linux, and the value describes Docker Hub</button>
+      <button type="button" class="choice" data-correct><b>d</b> The server runs in a small Linux virtual machine</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Containers run Linux programs. On a Mac or Windows, Docker runs the server inside a small Linux virtual machine.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An old guide says to type <code>docker-compose up</code>. What do you type in this course?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>docker compose up</code>, with a space</button>
+      <button type="button" class="choice"><b>b</b> <code>docker-compose up</code>, exactly as the guide says</button>
+      <button type="button" class="choice"><b>c</b> <code>compose docker up</code>, with the words swapped</button>
+      <button type="button" class="choice"><b>d</b> <code>docker run compose up</code>, to start it in a container</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker compose</code> with a space is the current command. The dash spelling comes from version 1, which is no longer supported.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. An uses WSL. Where should she keep the course folder?</legend>
+      <button type="button" class="choice"><b>a</b> On the Windows disk under /mnt/c, so that file access is fastest</button>
+      <button type="button" class="choice" data-correct><b>b</b> In her Linux home folder, because file access there is faster</button>
+      <button type="button" class="choice"><b>c</b> Inside a container, so that Windows cannot change the files</button>
+      <button type="button" class="choice"><b>d</b> In any folder, since it makes no difference</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>/mnt/c</code> is the Windows disk seen from Linux, and file access to it is much slower. Keep the folder in the Linux home folder.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. You run <code>docker pull nginx:1.30.9-alpine</code>. What is true afterwards?</legend>
+      <button type="button" class="choice"><b>a</b> A web server from that image is now running in the background</button>
+      <button type="button" class="choice"><b>b</b> A stopped container with a random name is waiting to be started</button>
+      <button type="button" class="choice" data-correct><b>c</b> The image is on your computer and nothing was started</button>
+      <button type="button" class="choice"><b>d</b> The image ran once and was then removed</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker pull</code> only downloads. <code>docker run</code> is what makes a container and starts it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> What Docker is for</a><a rel="next" href="../stage1/images_and_containers.html"><span>Next &rarr;</span> Images and containers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 7 of 20</nav>
   <article>
 <h1>Ports and environment variables</h1>
 <p>An wants to open a web server from her browser and to set up a database with her own password. Both are settings you give <code>docker run</code>.</p>
@@ -55,7 +55,7 @@
 <li><code>18089</code>: the port on your computer</li>
 <li><code>8000</code>: the port in the container</li>
 </ul>
-<p><img alt="A browser on your computer connects to 127.0.0.1:18089. An arrow goes through to port 8000 in the container dlearn-demo. A second container has no published port and its door is closed." src="../../images/stage3/ports_and_env/01_published_port.png" loading="lazy"></p>
+<p><img alt="A browser on your computer connects to 127.0.0.1:18089. An arrow goes through to port 8000 in the container dlearn-demo. A second container has no published port and its door is closed." src="../../images/stage3/ports_and_env/01_published_port.png" width="2000" height="1050" loading="lazy"></p>
 <p>Ask the server for its page. It answers with a list of the container’s files. These are the first lines:</p>
 <pre><code>$ curl -s http://localhost:18089 | head -8
 &lt;!DOCTYPE HTML&gt;
@@ -122,8 +122,53 @@ $ docker inspect --format '{{json .Config.Env}}' dlearn-env
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Open a port to your browser</li>
+      <li>Configure Postgres with variables</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You run <code>docker run -d -p 127.0.0.1:18089:8000 ...</code>. Which address opens the program?</legend>
+      <button type="button" class="choice"><b>a</b> <code>http://localhost:8000</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>http://localhost:18089</code></button>
+      <button type="button" class="choice"><b>c</b> <code>http://localhost:80</code></button>
+      <button type="button" class="choice"><b>d</b> None until you add EXPOSE</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-p</code> reads address, port on your computer, port in the container. Your browser uses 18089, and Docker passes it to 8000.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. An starts a database with <code>-p 127.0.0.1:15432:5432</code> on cafe Wi-Fi. What does <code>127.0.0.1</code> do?</legend>
+      <button type="button" class="choice"><b>a</b> It encrypts the traffic to the database</button>
+      <button type="button" class="choice"><b>b</b> It asks for a password on every login</button>
+      <button type="button" class="choice" data-correct><b>c</b> It lets only her own computer connect</button>
+      <button type="button" class="choice"><b>d</b> It hides the container from <code>docker ps</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>127.0.0.1</code> accepts connections from your own computer only. Without it, Docker listens on every network interface.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. An image says <code>EXPOSE 80</code>. You run it without <code>-p</code>. Can your browser reach it on <code>localhost</code>?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> No, it is a note</button>
+      <button type="button" class="choice"><b>b</b> Yes, on port 80</button>
+      <button type="button" class="choice"><b>c</b> Yes, on a random free port</button>
+      <button type="button" class="choice"><b>d</b> Only on Linux, on port 8080</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>EXPOSE</code> documents the port and publishes nothing. Use <code>-p</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A volume already holds a Postgres database. You start postgres on it with a new <code>POSTGRES_PASSWORD</code>. What is the result?</legend>
+      <button type="button" class="choice"><b>a</b> The new password replaces the old one</button>
+      <button type="button" class="choice"><b>b</b> Postgres deletes the data and starts over</button>
+      <button type="button" class="choice"><b>c</b> The container stops with an error at once</button>
+      <button type="button" class="choice" data-correct><b>d</b> The old password stays in use</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The image reads these variables only when its data folder is empty. Its log says it is skipping initialization.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/inspect_format.html"><span>&larr; Previous</span> docker inspect and –format</a><a rel="next" href="volumes_and_mounts.html"><span>Next &rarr;</span> Volumes and bind mounts</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

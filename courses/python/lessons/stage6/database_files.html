@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 16 of 21</nav>
   <article>
 <h1>Keeping tables in a file</h1>
 <h2>Memory or file</h2>
@@ -86,7 +86,7 @@ with duckdb.connect("workspace/demo.duckdb") as con:
 <p>Finish every query with <code>.fetchall()</code> or <code>.df()</code>. If you take one row with <code>.fetchone()</code> and stop, the connection is still busy with that result. The next <code>con.sql(...)</code> then raises <code>ResourceInUseException</code>.</p>
 <h2>Scripts run twice</h2>
 <p>A load script runs again tomorrow, or after a failure. <code>INSERT</code> alone adds the same rows again. <code>CREATE OR REPLACE TABLE ... AS SELECT</code> builds the table new each time.</p>
-<p><img alt="The same load script run twice. With INSERT INTO the bookings table grows from 600 rows to 1200. With CREATE OR REPLACE TABLE it stays at 600 rows." src="../../images/stage6/database_files/01_run_twice.png" loading="lazy"></p>
+<p><img alt="The same load script run twice. With INSERT INTO the bookings table grows from 600 rows to 1200. With CREATE OR REPLACE TABLE it stays at 600 rows." src="../../images/stage6/database_files/01_run_twice.png" width="2000" height="1150" loading="lazy"></p>
 <pre><code class="language-python">import duckdb
 
 with duckdb.connect() as con:
@@ -160,8 +160,53 @@ with duckdb.connect() as con:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load a table you can load again</li>
+      <li>Export one month to Parquet</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A script creates a table with <code>duckdb.sql(&quot;CREATE TABLE t AS SELECT 1&quot;)</code> and ends. You run a second script. Where is <code>t</code>?</legend>
+      <button type="button" class="choice"><b>a</b> In a file in the course folder</button>
+      <button type="button" class="choice" data-correct><b>b</b> Gone, it lived only in memory</button>
+      <button type="button" class="choice"><b>c</b> In a hidden file in your home folder</button>
+      <button type="button" class="choice"><b>d</b> In memory, until you restart the computer</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>duckdb.sql</code> works in memory, and everything is gone when the script ends. Use <code>duckdb.connect(&quot;workspace/homestay.duckdb&quot;)</code> to keep tables in a file.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A CSV has 600 rows. A script runs <code>CREATE OR REPLACE TABLE bookings AS SELECT * FROM 'data/bookings.csv'</code>. You run the script twice. How many rows does the table have?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 600</button>
+      <button type="button" class="choice"><b>b</b> 1200</button>
+      <button type="button" class="choice"><b>c</b> 0</button>
+      <button type="button" class="choice"><b>d</b> The second run fails</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The second run replaces the table with a new one, so it holds 600 rows again. <code>INSERT</code> would have added the rows a second time.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>with duckdb.connect(path) as con:</code> close when the block ends?</legend>
+      <button type="button" class="choice"><b>a</b> The Python script</button>
+      <button type="button" class="choice"><b>b</b> The terminal window</button>
+      <button type="button" class="choice" data-correct><b>c</b> The database connection</button>
+      <button type="button" class="choice"><b>d</b> Every CSV file in the <code>data/</code> folder</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The block closes the connection <code>con</code>, also when an error stops it. The script goes on with the next line, and the database file stays on disk.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. Why export a table to Parquet and not to CSV?</legend>
+      <button type="button" class="choice"><b>a</b> You can read and edit it in any text editor</button>
+      <button type="button" class="choice"><b>b</b> It runs the query again each time you read it</button>
+      <button type="button" class="choice"><b>c</b> It needs DuckDB, so no other tool can read it</button>
+      <button type="button" class="choice" data-correct><b>d</b> It stores the type of each column</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Parquet stores columns together with their types, so a date stays a date. A CSV holds only text. pandas, Spark and cloud warehouses also read Parquet.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="duckdb_in_python.html"><span>&larr; Previous</span> SQL inside Python</a><a rel="next" href="../stage7/http_requests.html"><span>Next &rarr;</span> Requests and answers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 14 of 19</nav>
   <article>
 <h1>Decide what may come in</h1>
 <p>Now An can see that the shape changed. Next she must decide what to do about it, and she should decide before the next surprise.</p>
@@ -86,7 +86,7 @@
 <p>A usual choice for raw tables: new columns evolve, because an extra column rarely breaks a query. A wrong type either stops the load or goes to quarantine.</p>
 <h2>Quarantine</h2>
 <p><strong>Quarantine</strong> is a separate place for rows that break a rule. Each one is stored with a reason. The good rows still load.</p>
-<p><img alt="Twenty new rows reach a gate that asks whether amount is a number and listing_id is filled. Seventeen go to the bookings table. Three, highlighted, go to quarantine with their reasons." src="../../images/stage6/contracts_and_quarantine/01_the_gate.png" loading="lazy"></p>
+<p><img alt="Twenty new rows reach a gate that asks whether amount is a number and listing_id is filled. Seventeen go to the bookings table. Three, highlighted, go to quarantine with their reasons." src="../../images/stage6/contracts_and_quarantine/01_the_gate.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Three rows at the gate</h2>
 <p>Run this in the course folder.</p>
 <pre><code class="language-bash">python - &lt;&lt;'EOF'
@@ -128,8 +128,52 @@ invalid literal for int() with base 10: 'n/a'
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Set bad rows aside</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Tuan and An want to write a data contract for bookings. What belongs in it?</legend>
+      <button type="button" class="choice"><b>a</b> The SQL of every chart that Linh reads each week</button>
+      <button type="button" class="choice" data-correct><b>b</b> Fields, types, required values, and what happens if not</button>
+      <button type="button" class="choice"><b>c</b> The secret API key that the pipeline sends with each request</button>
+      <button type="button" class="choice"><b>d</b> The time of day when the warehouse is backed up</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A contract says what must arrive and what happens when it does not. The sender and the receiver both agree on it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The policy says that new columns <strong>evolve</strong>. Tomorrow the app adds a field called <code>coupon</code>. What should the pipeline do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Add the column and go on loading</button>
+      <button type="button" class="choice"><b>b</b> Stop the whole load until someone approves the field</button>
+      <button type="button" class="choice"><b>c</b> Send each row that has the field to quarantine</button>
+      <button type="button" class="choice"><b>d</b> Throw the field away and tell no one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Evolve accepts the change and adds it. Freeze is the policy that stops the load.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In a batch of 20 bookings, one has the amount <code>n/a</code>. The other 19 are fine and Linh needs them today. What do you do?</legend>
+      <button type="button" class="choice"><b>a</b> Change <code>n/a</code> to 0 and load all 20 rows</button>
+      <button type="button" class="choice"><b>b</b> Stop the load and wait until the app is fixed</button>
+      <button type="button" class="choice"><b>c</b> Delete that row and load the other 19</button>
+      <button type="button" class="choice" data-correct><b>d</b> Load 19 and quarantine the other one</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Quarantine lets the good rows load and keeps the bad one with its reason. A 0 would be an invented number.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A batch had 20 rows. Your code reports 17 good and 2 quarantined, with no error. Why is this a problem?</legend>
+      <button type="button" class="choice"><b>a</b> Quarantine must never hold more than one row</button>
+      <button type="button" class="choice"><b>b</b> 17 rows are too few to load as one batch</button>
+      <button type="button" class="choice" data-correct><b>c</b> One row vanished, and no record says why</button>
+      <button type="button" class="choice"><b>d</b> Each bad row should have raised an error</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Rows in must equal good plus bad. A row that is dropped without being counted makes totals short, and no one can find the cause.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="schema_drift.html"><span>&larr; Previous</span> When the shape changes</a><a rel="next" href="../stage7/dlt_basics.html"><span>Next &rarr;</span> What dlt takes over</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

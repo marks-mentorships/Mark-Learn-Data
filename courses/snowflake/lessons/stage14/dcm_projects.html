@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 51 of 62</nav>
   <article>
 <h1>DCM Projects</h1>
 <p>The last two lessons moved files into Git and deployed them with a command. A <strong>DCM Project</strong> (Database Change Management) goes a step further. You do not write the steps that create an object. You write what should exist, and Snowflake works out the changes. Stage 14 has no exercises and no checks, so this is read-along. The docs call DCM Projects “a declarative approach to managing Snowflake objects as code”, with a plan-then-deploy workflow like the infrastructure-as-code tools.</p>
@@ -101,7 +101,7 @@ FROM 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/live/course_dcm';
 </code></pre>
 <p>The <code>snow dcm</code> commands need Snowflake CLI 3.24.0 or later. <code>PLAN DELTA</code> is a faster plan that checks only what changed since the last deployment. The docs say to run a full <code>PLAN</code> before a deploy, because the delta cannot see changes someone made outside DCM.</p>
 <p>Run a plan against an account that someone changed by hand and it shows <strong>drift</strong>: the difference between your files and what is there. Deploy again and the account matches the files. Every deployment is stored in the project as an immutable record, so you can see who deployed what, and <code>EXECUTE DCM PROJECT ... DEPLOY FROM DEPLOYMENT</code> can restore an earlier state, though not the data.</p>
-<p><img alt="a DCM Project takes files that say what should exist, a PLAN lists the CREATE, ALTER and DROP it would run without changing anything, and a DEPLOY applies them and is stored in the project object LEARN_SNOWFLAKE.WORK.COURSE_DCM." src="../../images/stage14/dcm_projects/dcm_plan_deploy.png" loading="lazy"></p>
+<p><img alt="a DCM Project takes files that say what should exist, a PLAN lists the CREATE, ALTER and DROP it would run without changing anything, and a DEPLOY applies them and is stored in the project object LEARN_SNOWFLAKE.WORK.COURSE_DCM." src="../../images/stage14/dcm_projects/dcm_plan_deploy.png" width="2000" height="1250" loading="lazy"></p>
 <p><code>EXECUTE DCM PROJECT ... PURGE</code> drops everything a project manages. The docs: “PURGE is destructive by design. Use it with caution and only for non-production projects.” The course database drop in <code>reset</code> is the same idea, with less ceremony.</p>
 <h2>What it costs, and what it covers</h2>
 <p>The docs say there are no DCM-specific costs. Plan and deploy are mostly metadata operations that use Cloud Services compute, like running DDL, and a warehouse can be billed too, for example when it renders templates. An X-Small warehouse is enough. A project can hold up to 10,000 entities, grants and attachments. It covers databases, schemas, tables, views, dynamic tables, warehouses, roles and grants, and more. Semantic views and, in preview, Streamlit apps can be deployed in the same project as the tables they use.</p>
@@ -165,7 +165,7 @@ FROM 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/live/course_dcm';
 </ul>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snow_cli_deploys.html"><span>&larr; Previous</span> Deploys with the snow CLI</a><a rel="next" href="../stage15/alerts.html"><span>Next &rarr;</span> Alerts</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

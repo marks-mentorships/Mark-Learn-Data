@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 18 of 20</nav>
   <article>
 <h1>Watermarks and late data</h1>
 <p>The 9:00 window covers 9:00 to 9:15. When can you publish it?</p>
@@ -59,7 +59,7 @@
 <p>This is not the <strong>high watermark</strong> from the first stages. The high watermark is the offset of the next message in a partition. This watermark is a time.</p>
 <h2>Which events are late</h2>
 <p>An event is <strong>late</strong> when its window has already closed. Being older than the watermark is not enough: if its window is still open, the event is counted.</p>
-<p><img alt="A chart with event time going up and order of arrival going right. A staircase shows the watermark. The event 09:14 is below the staircase after window 09:00 closed, so it is circled as late. The event 09:17 is also below the staircase, but its window is still open, so it is counted." src="../../images/stage8/late_data/watermark_staircase.png" loading="lazy"></p>
+<p><img alt="A chart with event time going up and order of arrival going right. A staircase shows the watermark. The event 09:14 is below the staircase after window 09:00 closed, so it is circled as late. The event 09:17 is also below the staircase, but its window is still open, so it is counted." src="../../images/stage8/late_data/watermark_staircase.png" width="2000" height="1200" loading="lazy"></p>
 <p>The picture uses 0 minutes of allowed lateness. It adds a fifth event, 09:17, after the four in the tables below.</p>
 <h2>Four events, step by step</h2>
 <p>15-minute windows. Events arrive in this order: 09:01, 09:16, 09:14, 09:20.</p>
@@ -232,8 +232,16 @@ python -m lab again window_sink
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>When is a window finished?</li>
+      <li>Windows that correct themselves</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="event_time.html"><span>&larr; Previous</span> Event time and tumbling windows</a><a rel="next" href="../stage9/batch_or_stream.html"><span>Next &rarr;</span> When batch is the better answer</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

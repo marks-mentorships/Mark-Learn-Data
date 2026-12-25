@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 16 of 19</nav>
   <article>
 <h1>State for a team</h1>
 <p>Until now, the state of each folder sat in a file next to your code. That is fine while you are the only person. The homestay company now has two people on the same setup: Linh and An.</p>
@@ -78,7 +78,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 <li><code>region</code> is the region of the bucket.</li>
 <li><code>use_lockfile = true</code> turns on the lock. More on that below.</li>
 </ul>
-<p><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.png" loading="lazy"></p>
+<p><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.png" width="2000" height="1100" loading="lazy"></p>
 <h2>No variables in a backend</h2>
 <p>Terraform reads the backend block before it reads anything else. So the block cannot use variables:</p>
 <pre><code>Error: Variables not allowed
@@ -230,8 +230,15 @@ from_the_other_team = "homestay-bookings-giving-locust"
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Share the state</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/iam_policies.html"><span>&larr; Previous</span> Roles, policies and least privilege</a><a rel="next" href="import_and_drift.html"><span>Next &rarr;</span> When reality and code disagree</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

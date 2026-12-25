@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 33 of 62</nav>
   <article>
 <h1>Result cache, warehouse cache and metadata</h1>
 <p>Snowflake can answer a query without doing all the work three ways: it returns a result it already has, it reads table data a running warehouse already holds, or it answers from the statistics it keeps about every micro-partition. Each one has its own rules, and knowing them explains why the same query is fast one minute and slow the next.</p>
@@ -102,7 +102,7 @@ WHERE QUERY_ID = $second_qid;
 </tr>
 </tbody>
 </table>
-<p><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" loading="lazy"></p>
+<p><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Benchmarking with the cache on.</strong> The second run looks instant, and you learn nothing. Turn <code>USE_CACHED_RESULT</code> off while you measure.</li>
@@ -127,8 +127,15 @@ WHERE QUERY_ID = $second_qid;
 <li><code>RESULT_SCAN</code>: https://docs.snowflake.com/en/sql-reference/functions/result_scan</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Reuse a cached result</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="query_profile.html"><span>&larr; Previous</span> Reading a query profile</a><a rel="next" href="clustering.html"><span>Next &rarr;</span> Micro-partitions and clustering</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 14 of 20</nav>
   <article>
 <h1>At most once, at least once</h1>
 <p>A program can die at any line. This page shows what that does to a sink, and which order of steps you can repair.</p>
@@ -49,7 +49,7 @@
 <li><strong>Save the offset</strong>: commit it to the consumer group, on the broker.</li>
 </ol>
 <p>The two go to two different systems. Neither knows about the other. So a crash can fall between them, and then one step is done and the other is not.</p>
-<p><img alt="Two timelines. Top, at most once: commit the offset, then a crash, and write rows never happens, so the batch is lost. Bottom, at least once: write rows, then a crash before the commit, so after the restart the rows are written again." src="../../images/stage7/delivery_guarantees/two_orders.png" loading="lazy"></p>
+<p><img alt="Two timelines. Top, at most once: commit the offset, then a crash, and write rows never happens, so the batch is lost. Bottom, at least once: write rows, then a crash before the commit, so after the restart the rows are written again." src="../../images/stage7/delivery_guarantees/two_orders.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The order decides what a crash does</h2>
 <table>
 <thead>
@@ -125,8 +125,15 @@ commit-order  0          392             0                 392             0
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Lose nothing</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/duckdb_sink.html"><span>&larr; Previous</span> From topic to table</a><a rel="next" href="idempotent_consumers.html"><span>Next &rarr;</span> Idempotent consumers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

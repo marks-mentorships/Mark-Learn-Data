@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 1 of 36</nav>
   <article>
 <h1>Welcome to the terminal</h1>
 <h2>Why this course exists</h2>
@@ -48,7 +48,7 @@
 <h2>Three words you need</h2>
 <p><strong>Terminal.</strong> The app that gives you the text window. On a Mac it is called <em>Terminal</em>. On Windows we use <em>Windows Terminal</em>. It is just a window: it does nothing on its own.</p>
 <p><strong>Shell.</strong> The program running inside the window. It reads what you type, runs it, and prints the answer. Think of the terminal as the <em>screen</em> and the shell as the <em>brain</em> behind it.</p>
-<p><img alt="A hand-drawn terminal window labeled the screen, with an arrow labeled you type going to a shell box labeled the brain, and a blue arrow labeled answer coming back." src="../../images/stage0/welcome/01_terminal_vs_shell.png" loading="lazy"></p>
+<p><img alt="A hand-drawn terminal window labeled the screen, with an arrow labeled you type going to a shell box labeled the brain, and a blue arrow labeled answer coming back." src="../../images/stage0/welcome/01_terminal_vs_shell.png" width="2000" height="800" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -71,13 +71,13 @@
 </tbody>
 </table>
 <p>zsh and bash are very close cousins. Almost every command in this course works the same in both. Where something differs, the lesson will show both versions.</p>
-<p><img alt="Side by side columns: on Mac the app is Terminal, the shell is zsh and the prompt ends with a percent sign; on Windows the app is Windows Terminal, the shell is bash in Ubuntu and the prompt ends with a dollar sign. A blue arrow labeled same commands joins them." src="../../images/stage0/welcome/02_mac_vs_windows.png" loading="lazy"></p>
+<p><img alt="Side by side columns: on Mac the app is Terminal, the shell is zsh and the prompt ends with a percent sign; on Windows the app is Windows Terminal, the shell is bash in Ubuntu and the prompt ends with a dollar sign. A blue arrow labeled same commands joins them." src="../../images/stage0/welcome/02_mac_vs_windows.png" width="2000" height="900" loading="lazy"></p>
 <p><strong>Prompt.</strong> The short piece of text at the start of the line that says “I am ready, type something”. It usually shows your user name, your computer name and the folder you are in, and ends with <code>%</code> (zsh) or <code>$</code> (bash):</p>
 <pre><code>sam@MacBook-Pro ~ %
 </code></pre>
 <pre><code>sam@DESKTOP-4F2K:~$
 </code></pre>
-<p><img alt="A Mac prompt broken into parts: sam is you, MacBook-Pro is your computer, the tilde is your folder, and the percent sign means ready. Below it a Windows bash prompt that ends with a dollar sign." src="../../images/stage0/welcome/03_prompt_parts.png" loading="lazy"></p>
+<p><img alt="A Mac prompt broken into parts: sam is you, MacBook-Pro is your computer, the tilde is your folder, and the percent sign means ready. Below it a Windows bash prompt that ends with a dollar sign." src="../../images/stage0/welcome/03_prompt_parts.png" width="2000" height="900" loading="lazy"></p>
 <h2>Windows students: what is WSL?</h2>
 <p>Windows has its own terminal language, but most tools in the data world expect a Linux-style terminal, the same style a Mac uses. <strong>WSL</strong> (Windows Subsystem for Linux) gives you a real Linux inside Windows. You install it once, and from then on you use the <strong>Ubuntu</strong> terminal. After setup, Windows and Mac students follow the same lessons.</p>
 <h2>How to read the examples</h2>
@@ -86,7 +86,7 @@
 hello
 </code></pre>
 <p>Press <strong>Enter</strong> after every command to run it. A command that works usually prints nothing. That is normal. The terminal speaks up when something goes wrong.</p>
-<p><img alt="A stick figure points at a terminal where the dollar sign is crossed out and only echo hello is highlighted as what you type, followed by an enter key, with the answer hello printed below." src="../../images/stage0/welcome/04_dont_type_dollar.png" loading="lazy"></p>
+<p><img alt="A stick figure points at a terminal where the dollar sign is crossed out and only echo hello is highlighted as what you type, followed by an enter key, with the answer hello printed below." src="../../images/stage0/welcome/04_dont_type_dollar.png" width="2000" height="900" loading="lazy"></p>
 <h2>The keys that differ</h2>
 <table>
 <thead>
@@ -134,12 +134,49 @@ hello
 <li>Stuck? Press <strong>h</strong> for a hint. There are three hints, each a little more helpful. Press <strong>x</strong> to reset the exercise and start fresh.</li>
 <li>Press <strong>n</strong> for the next item.</li>
 </ol>
-<p><img alt="A row of four boxes: read lesson, do exercise in a second tab, press v to check, press n for the next item, with a blue arrow looping back from check to the exercise if it fails, and small notes that h gives a hint and x resets." src="../../images/stage0/welcome/05_course_loop.png" loading="lazy"></p>
+<p><img alt="A row of four boxes: read lesson, do exercise in a second tab, press v to check, press n for the next item, with a blue arrow looping back from check to the exercise if it fails, and small notes that h gives a hint and x resets." src="../../images/stage0/welcome/05_course_loop.png" width="2000" height="800" loading="lazy"></p>
 <p>Tip: <strong>everyone gets stuck in the terminal</strong>, including people who have used it for twenty years. Making mistakes is how you learn it.</p>
 <p>Ready? Press <code>n</code>.</p>
   </article>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What is the difference between a terminal and a shell?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The terminal is the window; the shell is the program inside it that reads and runs your commands</button>
+      <button type="button" class="choice"><b>b</b> They are two names for the same thing</button>
+      <button type="button" class="choice"><b>c</b> The shell is the window you open; the terminal is the program inside it that reads and runs your commands</button>
+      <button type="button" class="choice"><b>d</b> The terminal is the program that Mac computers use; the shell is the one that Windows computers use instead</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The terminal is the app that gives you a text window. The shell (zsh on Mac, bash in Ubuntu on WSL) is the program inside that window that understands your commands.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Which shell does a current Mac use by default, and which does Ubuntu on WSL use?</legend>
+      <button type="button" class="choice"><b>a</b> Mac: bash. WSL: zsh, the newer shell</button>
+      <button type="button" class="choice"><b>b</b> Both use zsh</button>
+      <button type="button" class="choice" data-correct><b>c</b> Mac: zsh. WSL: bash</button>
+      <button type="button" class="choice"><b>d</b> Mac: zsh. WSL: PowerShell, as on Windows</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Macs have used zsh as the default since 2019. Ubuntu (the Linux you install with <code>wsl --install</code>) uses bash. They are close cousins, and almost every command in this course works in both.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. In a lesson you see <code>$ ls -la</code>. What do you type?</legend>
+      <button type="button" class="choice"><b>a</b> <code>$ ls -la</code>, with the <code>$</code> and the space</button>
+      <button type="button" class="choice"><b>b</b> <code>$ls -la</code>, with no space after the <code>$</code></button>
+      <button type="button" class="choice"><b>c</b> <code>ls</code> only</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>ls -la</code>, without the <code>$</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The <code>$</code> (or <code>%</code> in zsh) is the prompt. The terminal shows it for you. Only type what comes after it, then press Enter.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. A command is running and you want to stop it. What do you press?</legend>
+      <button type="button" class="choice"><b>a</b> Cmd + C on Mac, Ctrl + Shift + C on Windows Terminal</button>
+      <button type="button" class="choice" data-correct><b>b</b> Ctrl + C on both Mac and Windows Terminal</button>
+      <button type="button" class="choice"><b>c</b> Cmd + Q on Mac, Ctrl + V on Windows Terminal</button>
+      <button type="button" class="choice"><b>d</b> Esc on both Mac and Windows Terminal</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C means &quot;stop&quot; on both platforms. On a Mac, copying text uses Cmd + C, so there is no clash. In Windows Terminal, copying uses Ctrl + Shift + C so that Ctrl + C can still stop programs.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="mac_terminal.html"><span>Next &rarr;</span> Mac setup: Terminal, zsh and Xcode tools</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

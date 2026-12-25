@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 15 of 21</nav>
   <article>
 <h1>SQL inside Python</h1>
 <h2>A database inside your script</h2>
@@ -55,7 +55,7 @@ print(duckdb.sql("SELECT 2 + 3 AS total"))
 └───────┘
 </code></pre>
 <p><code>duckdb.sql(...)</code> takes SQL as text. <code>print</code> shows the result as a small table, with the type of each column under its name.</p>
-<p><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.png" loading="lazy"></p>
+<p><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.png" width="2000" height="1200" loading="lazy"></p>
 <p>To try the code on this page, save it in a file such as <code>workspace/try.py</code>. Run it from the course folder:</p>
 <pre><code class="language-bash">mkdir -p workspace
 python workspace/try.py
@@ -208,8 +208,53 @@ print(result.df())
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>SQL on CSV files</li>
+      <li>SQL on a DataFrame</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What do you need before <code>duckdb.sql(&quot;SELECT 1&quot;)</code> works in your script?</legend>
+      <button type="button" class="choice"><b>a</b> A DuckDB server running on your machine</button>
+      <button type="button" class="choice" data-correct><b>b</b> The library installed and imported</button>
+      <button type="button" class="choice"><b>c</b> A user name and a password</button>
+      <button type="button" class="choice"><b>d</b> A database file made in advance</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB is a library that runs inside your program. <code>import duckdb</code> is enough: no server, no password, and no file unless you want to keep tables.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A variable <code>guests</code> holds a pandas DataFrame. How does <code>duckdb.sql</code> count its rows?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>SELECT COUNT(*) FROM guests</code></button>
+      <button type="button" class="choice"><b>b</b> <code>SELECT COUNT(*) FROM 'guests.csv'</code></button>
+      <button type="button" class="choice"><b>c</b> <code>SELECT COUNT(*) FROM $guests</code></button>
+      <button type="button" class="choice"><b>d</b> <code>SELECT COUNT(*) FROM {guests}</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB reads a DataFrame by the name of the Python variable. A name that ends in <code>.csv</code> makes DuckDB look for a file, and <code>$</code> is for values, not for tables.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A user types a city name. Why pass it in <code>params</code> instead of putting it into the SQL with an f-string?</legend>
+      <button type="button" class="choice"><b>a</b> An f-string cannot hold text over several lines</button>
+      <button type="button" class="choice"><b>b</b> <code>params</code> makes DuckDB skip the <code>WHERE</code> clause</button>
+      <button type="button" class="choice" data-correct><b>c</b> The text can change the query</button>
+      <button type="button" class="choice"><b>d</b> <code>params</code> turns the city name into capital letters</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With an f-string the text becomes part of the SQL. A quote breaks the query, and <code>x' OR '1'='1</code> matches every row. This is SQL injection. A parameter is always treated as a value.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. <code>result = duckdb.sql(&quot;SELECT city FROM 'data/listings.csv'&quot;)</code>. What does <code>result.fetchall()</code> give you?</legend>
+      <button type="button" class="choice"><b>a</b> A pandas DataFrame with one column</button>
+      <button type="button" class="choice"><b>b</b> A list of city names as plain text</button>
+      <button type="button" class="choice"><b>c</b> A printed table and nothing else</button>
+      <button type="button" class="choice" data-correct><b>d</b> A list with one tuple per row</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.fetchall()</code> returns a list of tuples, also when there is only one column: <code>[('Hanoi',), ...]</code>. <code>.df()</code> returns a DataFrame.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/cleaning.html"><span>&larr; Previous</span> Cleaning a raw file</a><a rel="next" href="database_files.html"><span>Next &rarr;</span> Keeping tables in a file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

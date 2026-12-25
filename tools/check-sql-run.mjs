@@ -7,9 +7,9 @@
 //   1. At 1280 and 390 px, on stage1/select_from.html: the first query gives the 4 rows of the lesson, LIMIT 2
 //      gives 2, a wrong column gives DuckDB's error, several statements run once each and in order, and a
 //      7-column result scrolls inside the page. A statement that changes the tables says that all boxes share
-//      them. A query that never ends gets a stop button: with the keyboard alone it stops that query and one that
-//      waits behind it, no box goes on asking for a reload, and the next run has fresh tables. With jsDelivr or only
-//      its wasm file blocked, the page says that DuckDB did not load.
+//      them. A second run does not tick the lesson as read. A query that never ends gets a stop button: with the
+//      keyboard alone it stops that query and one that waits behind it, no box goes on asking for a reload, and the
+//      next run has fresh tables. With jsDelivr or only its wasm file blocked, the page says that DuckDB did not load.
 //   2. Every query of every lesson gives what the lesson prints under it: the same rows (in the same order when
 //      the query has ORDER BY), or the same error. A query with nothing comparable under it (a plan, no result)
 //      only has to run. None of them says that it changed the tables.
@@ -72,6 +72,14 @@ for (const width of [1280, 390]) {
   await said(star, /^3 rows$/);
   const [fits, scrolls] = await star.locator('table').evaluate(t => [document.documentElement.scrollWidth <= innerWidth, t.scrollWidth > t.clientWidth]);
   assert.ok(fits && (scrolls || width > 390), `${width} px: the page is no wider than the screen, and on a phone the 7 columns scroll in their box`);
+  // run a long result again from its last row: were the page shorter for a moment, site.js would count the lesson as read to its end
+  await box.fill('SELECT * FROM bookings;');
+  await run.click();
+  await said(first, /^240 rows$/);
+  await first.locator('.sql-out').evaluate(out => out.scrollIntoView({ block: 'end' }));
+  await page.keyboard.press('Enter'); // the focus is still on run
+  await said(first, /^240 rows$/);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.lessons).read), {}, `${width} px: a second run ticked the lesson`);
   await page.close();
 
   // one box changes the tables, the next run never ends, a third box waits behind it, and there is only a keyboard

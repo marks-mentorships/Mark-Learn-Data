@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 28 of 36</nav>
   <article>
 <h1>Better terminal apps</h1>
 <p><strong>This lesson is optional.</strong> There is no exercise. The terminal app that came with your computer works fine. This lesson shows the popular upgrades.</p>
 <p>A <strong>terminal app</strong> (or <em>terminal emulator</em>) is the window you type in. The shell (zsh or bash) is the program running inside it. You can change the window without changing the shell, so everything you learned still works.</p>
-<p><img alt="Three terminal windows, Terminal.app, iTerm2 and Warp, each running the same zsh shell inside. You can change the window without changing the shell." src="../../images/stage6/terminal_apps/01_window_vs_shell.png" loading="lazy"></p>
+<p><img alt="Three terminal windows, Terminal.app, iTerm2 and Warp, each running the same zsh shell inside. You can change the window without changing the shell." src="../../images/stage6/terminal_apps/01_window_vs_shell.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Mac</h2>
 <p>Your Mac ships with <strong>Terminal.app</strong>. Two popular replacements:</p>
 <table>
@@ -68,11 +68,11 @@
 </tbody>
 </table>
 <p><code>--cask</code> is how Homebrew installs normal apps (the ones with windows), not just command line tools. Or download them from <a href="https://iterm2.com">iterm2.com</a> and <a href="https://www.warp.dev">warp.dev</a>.</p>
-<p><img alt="Left: brew install tree installs a command line tool with no window. Right: brew install --cask iterm2 installs a normal app with its own window." src="../../images/stage6/terminal_apps/05_cask_vs_tool.png" loading="lazy"></p>
+<p><img alt="Left: brew install tree installs a command line tool with no window. Right: brew install --cask iterm2 installs a normal app with its own window." src="../../images/stage6/terminal_apps/05_cask_vs_tool.png" width="2000" height="1000" loading="lazy"></p>
 <p><strong>iTerm2 tips:</strong>
 - <strong>Cmd + D</strong> splits the window side by side. <strong>Cmd + Shift + D</strong> splits it top and bottom.
 - Settings, then Profiles, then Colors lets you pick a color preset.</p>
-<p><img alt="iTerm2 splits: Cmd plus D puts two panes side by side, and Cmd plus Shift plus D puts two panes top and bottom." src="../../images/stage6/terminal_apps/02_iterm_split.png" loading="lazy"></p>
+<p><img alt="iTerm2 splits: Cmd plus D puts two panes side by side, and Cmd plus Shift plus D puts two panes top and bottom." src="../../images/stage6/terminal_apps/02_iterm_split.png" width="2000" height="1000" loading="lazy"></p>
 <p>Nothing to migrate. iTerm2 and Warp both run your zsh and read your <code>~/.zshrc</code>.</p>
 <h2>Windows</h2>
 <p>Use <strong>Windows Terminal</strong>. It is the app from the WSL install stage. If you do not have it, install it free from the Microsoft Store.</p>
@@ -83,14 +83,14 @@
 <li><strong>Copy and paste:</strong> <strong>Ctrl + Shift + C</strong> and <strong>Ctrl + Shift + V</strong> work. Right-click also pastes.</li>
 <li>Settings, then Appearance and Color schemes change the look.</li>
 </ul>
-<p><img alt="A Windows Terminal window with an Ubuntu tab, a plus button and a drop-down list of PowerShell, Command Prompt and Ubuntu. Pick Ubuntu. Ctrl plus Shift plus T opens a new tab." src="../../images/stage6/terminal_apps/03_windows_terminal_tabs.png" loading="lazy"></p>
+<p><img alt="A Windows Terminal window with an Ubuntu tab, a plus button and a drop-down list of PowerShell, Command Prompt and Ubuntu. Pick Ubuntu. Ctrl plus Shift plus T opens a new tab." src="../../images/stage6/terminal_apps/03_windows_terminal_tabs.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Which one?</h2>
 <p>Do not spend long on this. Pick one, keep it for a few weeks, then decide if you want something else. A new terminal app will never fix a typo in a command.</p>
-<p><img alt="Keyboard shortcuts side by side. Mac iTerm2: Cmd D for another terminal, Cmd C to copy, Cmd V to paste. Windows Terminal with Ubuntu: Ctrl Shift D, Ctrl Shift C and Ctrl Shift V." src="../../images/stage6/terminal_apps/04_keys_mac_vs_windows.png" loading="lazy"></p>
+<p><img alt="Keyboard shortcuts side by side. Mac iTerm2: Cmd D for another terminal, Cmd C to copy, Cmd V to paste. Windows Terminal with Ubuntu: Ctrl Shift D, Ctrl Shift C and Ctrl Shift V." src="../../images/stage6/terminal_apps/04_keys_mac_vs_windows.png" width="2000" height="1000" loading="lazy"></p>
 <p>Press <code>n</code> to continue.</p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="cli_tools.html"><span>&larr; Previous</span> CLI tools: zoxide, eza, lazygit and lzop</a><a rel="next" href="vscode_code_cmd.html"><span>Next &rarr;</span> VS Code and the code command</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

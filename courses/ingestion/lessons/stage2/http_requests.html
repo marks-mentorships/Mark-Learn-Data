@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 5 of 19</nav>
   <article>
 <h1>Requests, answers and status codes</h1>
 <p>In stage 0 you asked the booking API with <code>curl</code>. Now An asks it from Python. A pipeline has to notice a bad answer without you watching.</p>
 <h2>A request and an answer</h2>
-<p><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.png" loading="lazy"></p>
+<p><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
 <p>A <strong>request</strong> has four parts:</p>
 <ul>
 <li><strong>Method:</strong> what you want to do. <code>GET</code> means “give me”.</li>
@@ -172,8 +172,53 @@ if token is None:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Fetch one page</li>
+      <li>Send a key without writing it down</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You call <code>requests.get(url, params={&quot;page&quot;: 3, &quot;per_page&quot;: 10}, timeout=10)</code>. Where do <code>page</code> and <code>per_page</code> go?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> In the address, after a <code>?</code>, joined with <code>&amp;</code></button>
+      <button type="button" class="choice"><b>b</b> In the headers of the request, one header for each value</button>
+      <button type="button" class="choice"><b>c</b> In the body of the answer, next to the data list</button>
+      <button type="button" class="choice"><b>d</b> In environment variables that the server reads later</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>params=</code> builds the query part of the address: <code>?page=3&amp;per_page=10</code>. Headers are set with <code>headers=</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The API accepts your connection and then never answers. Your <code>requests.get</code> call has no <code>timeout=</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> requests gives up after its default of 10 seconds</button>
+      <button type="button" class="choice" data-correct><b>b</b> The call can wait forever, and the run hangs</button>
+      <button type="button" class="choice"><b>c</b> requests returns an empty answer with status 200</button>
+      <button type="button" class="choice"><b>d</b> The call is sent again until the server replies</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> requests has no timeout of its own. With <code>timeout=10</code> the call raises an error after 10 silent seconds.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. The API answers 500. Your code calls <code>response.raise_for_status()</code>. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> It sends the request again and returns the new answer</button>
+      <button type="button" class="choice"><b>b</b> It returns <code>False</code>, and your code continues on the next line</button>
+      <button type="button" class="choice" data-correct><b>c</b> It raises <code>requests.HTTPError</code></button>
+      <button type="button" class="choice"><b>d</b> It replaces the body with an empty list</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>raise_for_status()</code> raises for 4xx and 5xx codes and does nothing for 200. It never retries.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. An gets a real API key from Tuan. Where should it go?</legend>
+      <button type="button" class="choice"><b>a</b> In a variable at the top of the pipeline file, so it is easy to find</button>
+      <button type="button" class="choice"><b>b</b> In a comment in the code, so the next person can use it</button>
+      <button type="button" class="choice"><b>c</b> In the address, so it shows up in every server log</button>
+      <button type="button" class="choice" data-correct><b>d</b> In an environment variable that the code reads</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A key in code goes into git and stays in its history. Read it from the environment and send it in the <code>Authorization</code> header.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/json_files.html"><span>&larr; Previous</span> JSON, JSON Lines and folders of files</a><a rel="next" href="pagination.html"><span>Next &rarr;</span> Getting all the pages</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

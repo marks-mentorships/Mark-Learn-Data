@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 3 of 20</nav>
   <article>
 <h1>Images and containers</h1>
 <p>Two words carry most of Docker. An <strong>image</strong> is a packaged set of files: a small Linux system, a program and its packages. A <strong>container</strong> is one run of an image.</p>
 <h2>One image, many containers</h2>
 <p>An image does not change when you run it. Each container gets its own name, its own files and its own state. When a container writes a file, it writes into its own thin layer on top of the image. The other containers do not see that file.</p>
 <p>So An can start three containers from one <code>python</code> image, break one, remove it and start again. The image stays as it was.</p>
-<p><img alt="One nginx image on the left. Three containers made from it on the right, named dlearn-a, dlearn-b and dlearn-c, each with its own thin layer of changes on top of the same image." src="../../images/stage1/images_and_containers/01_one_image_three_containers.png" loading="lazy"></p>
+<p><img alt="One nginx image on the left. Three containers made from it on the right, named dlearn-a, dlearn-b and dlearn-c, each with its own thin layer of changes on top of the same image." src="../../images/stage1/images_and_containers/01_one_image_three_containers.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Read an image name</h2>
 <pre><code class="language-text">python:3.13.18-slim-bookworm
 </code></pre>
@@ -122,8 +122,53 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Run one command and leave nothing behind</li>
+      <li>Keep a web server running</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An starts a container from the <code>nginx:1.30.9-alpine</code> image. Tuan wants two more from the same image on the same computer. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> Docker refuses until the first container is removed</button>
+      <button type="button" class="choice" data-correct><b>b</b> Both start, if each gets a name that is not taken</button>
+      <button type="button" class="choice"><b>c</b> Docker downloads one more copy of the image for each</button>
+      <button type="button" class="choice"><b>d</b> All three containers share one set of changed files</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> One image can start many containers. Each has its own name and its own files, so option b is right. The image is stored once.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A script runs <code>docker run python python --version</code>, with no tag. Why is that a risk?</legend>
+      <button type="button" class="choice"><b>a</b> Docker stops with an error because the tag is missing</button>
+      <button type="button" class="choice"><b>b</b> Docker picks the oldest Python image that it can find</button>
+      <button type="button" class="choice" data-correct><b>c</b> It means <code>latest</code>, which can change later</button>
+      <button type="button" class="choice"><b>d</b> The container is removed before Python prints anything</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> No tag means <code>latest</code>. The publisher can move that name to a newer image, so write the full tag.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. What does <code>docker run --name dlearn-q alpine:3.25.1 echo --rm</code> do?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Prints <code>--rm</code> and keeps the stopped container</button>
+      <button type="button" class="choice"><b>b</b> Prints nothing and removes the container at once</button>
+      <button type="button" class="choice"><b>c</b> Prints <code>--rm</code> and then removes the container</button>
+      <button type="button" class="choice"><b>d</b> Fails because <code>--rm</code> is in the wrong place</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Words after the image go to the container. <code>echo</code> only prints <code>--rm</code>, and Docker never reads it as its own flag.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. You want nginx to keep running while you type other commands in the same terminal. Which flag of <code>docker run</code> does that?</legend>
+      <button type="button" class="choice"><b>a</b> <code>--rm</code></button>
+      <button type="button" class="choice"><b>b</b> <code>-it</code></button>
+      <button type="button" class="choice"><b>c</b> <code>--name</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>-d</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>-d</code> runs the container in the background and prints its id. <code>--rm</code> only removes the container after it ends.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/install_docker.html"><span>&larr; Previous</span> Install Docker and check it</a><a rel="next" href="container_lifecycle.html"><span>Next &rarr;</span> The life of a container</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

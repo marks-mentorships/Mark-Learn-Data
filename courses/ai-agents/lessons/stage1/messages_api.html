@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 8 of 23</nav>
   <article>
 <h1>The Messages API</h1>
 <p>Every agent in this course is built on one call: <code>client.messages.create</code>. You send a list of messages. Claude sends back one reply. Everything else, tools and loops included, is built on top of this call.</p>
@@ -63,7 +63,7 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 </code></pre>
-<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" loading="lazy"></p>
+<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" width="2000" height="1100" loading="lazy"></p>
 <p>Three arguments are required:</p>
 <ul>
 <li><code>model</code> is the model to use. The course reads it from <code>AGENT_MODEL</code> so you can change it in one place. The default is <code>claude-haiku-5-5</code>, which is fast and cheap.</li>
@@ -122,8 +122,16 @@ reply = client.messages.create(
 </ol>
 <p>The checker first runs your function with a fake client, which costs nothing. Only when that passes does it make one real call to Claude.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Your first call</li>
+      <li>A system prompt for SQL</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/cortex_code.html"><span>&larr; Previous</span> Cortex Code in Snowflake</a><a rel="next" href="structured_output.html"><span>Next &rarr;</span> Structured output with a forced tool</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

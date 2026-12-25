@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 13 of 21</nav>
   <article>
 <h1>Joins and groups</h1>
 <h2>From SQL to pandas</h2>
@@ -114,7 +114,7 @@ print(totals)
 1    Hue      2         1500
 </code></pre>
 <p>Each part of <code>agg</code> reads <code>new_name=("column", "function")</code>. So <code>revenue_vnd=("amount_vnd", "sum")</code> is <code>SUM(amount_vnd) AS revenue_vnd</code>.</p>
-<p><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.png" loading="lazy"></p>
+<p><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.png" width="2000" height="1200" loading="lazy"></p>
 <p>The groups come out in alphabetical order. For another order, sort the result and number the rows again:</p>
 <pre><code class="language-python">print(totals.sort_values("revenue_vnd", ascending=False).reset_index(drop=True))
 </code></pre>
@@ -131,8 +131,36 @@ print(totals)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Revenue per city</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>bookings.merge(listings, on=&quot;listing_id&quot;, how=&quot;left&quot;)</code> keep?</legend>
+      <button type="button" class="choice"><b>a</b> Only the bookings that have a listing</button>
+      <button type="button" class="choice" data-correct><b>b</b> Every booking, matched or not</button>
+      <button type="button" class="choice"><b>c</b> Every listing, even one without bookings</button>
+      <button type="button" class="choice"><b>d</b> Only the bookings without a listing</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>how=&quot;left&quot;</code> keeps every row of the left table. A booking without a match gets no value in the listing columns. The default, <code>how=&quot;inner&quot;</code>, drops it.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. What does <code>validate=&quot;many_to_one&quot;</code> in <code>merge</code> protect you from?</legend>
+      <button type="button" class="choice"><b>a</b> Bookings that have no matching listing in the table</button>
+      <button type="button" class="choice"><b>b</b> Two bookings that point at the same listing</button>
+      <button type="button" class="choice" data-correct><b>c</b> A repeated listing that counts bookings twice</button>
+      <button type="button" class="choice"><b>d</b> Amounts that are stored as text</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Each <code>listing_id</code> must be only once in the right table. If one is repeated, pandas raises <code>MergeError</code> instead of doubling rows. Many bookings for one listing are fine.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dataframes.html"><span>&larr; Previous</span> DataFrames</a><a rel="next" href="cleaning.html"><span>Next &rarr;</span> Cleaning a raw file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

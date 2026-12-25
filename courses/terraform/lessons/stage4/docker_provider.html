@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 10 of 19</nav>
   <article>
 <h1>Containers as resources</h1>
 <p>Linh wants a small warehouse on every analyst’s laptop. You know <code>docker run</code>. Here Terraform runs the containers, so the setup is written down and can be repeated.</p>
@@ -72,7 +72,7 @@
 <li><code>env</code> sets environment variables, as a list: <code>env = ["TEAM=data"]</code>.</li>
 <li><code>upload</code> is a block too. It writes a text into a file in the container, with <code>file</code> and <code>content</code>.</li>
 </ul>
-<p><img alt="Terraform at the top creates three resources. The lesson-db container and the lesson-loader container are dashed boxes. The loader reaches lesson-db by its name over the network. The volume lesson-data under lesson-db stays." src="../../images/stage4/docker_provider/01_what_stays.png" loading="lazy"></p>
+<p><img alt="Terraform at the top creates three resources. The lesson-db container and the lesson-loader container are dashed boxes. The loader reaches lesson-db by its name over the network. The volume lesson-data under lesson-db stays." src="../../images/stage4/docker_provider/01_what_stays.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Worked example</h2>
 <p>The two blocks above are the whole <code>main.tf</code>, with a <code>providers.tf</code> next to it. Do the same in a scratch folder of your own if you want to follow along. After <code>terraform init</code>:</p>
 <pre><code class="language-bash">terraform plan -no-color
@@ -179,8 +179,17 @@ Plan: 1 to add, 0 to change, 1 to destroy.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Run a container with Terraform</li>
+      <li>Keep the data when the container goes</li>
+      <li>Two containers on one network</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/for_each.html"><span>&larr; Previous</span> for_each: one block, many resources</a><a rel="next" href="lifecycle.html"><span>Next &rarr;</span> Lifecycle rules</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

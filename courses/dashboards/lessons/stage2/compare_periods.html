@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 6 of 19</nav>
   <article>
 <h1>Compare periods fairly</h1>
 <p>Linh reads “paid revenue: 1,200,000 dollars in March 2026”. Is that good? A number alone cannot say. It needs something to compare with.</p>
@@ -139,7 +139,7 @@ ORDER BY day;
 └────────────┴───────────────┘
 </code></pre>
 <p>January 5 is missing. A line chart then draws straight from the 4th to the 6th, and the reader never sees the empty day. Hue, the smallest city, has many such days:</p>
-<p><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.png" loading="lazy"></p>
+<p><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.png" width="2000" height="1200" loading="lazy"></p>
 <p>The fix has two parts. First, make a list of all days. <code>generate_series</code> builds the list and <code>unnest</code> turns it into rows. Then <code>LEFT JOIN</code> the data to that list.</p>
 <pre><code class="language-sql">WITH days AS (
     SELECT unnest(generate_series(DATE '2026-01-04', DATE '2026-01-06', INTERVAL 1 DAY))::DATE AS day
@@ -176,8 +176,45 @@ ORDER BY days.day;
 <p>The next two exercises practise these. Run your file with <code>python run_sql.py &lt;file&gt;</code>, then press <code>v</code> to check.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Month over month</li>
+      <li>Show the days with nothing</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. What does <code>lag(revenue) OVER (ORDER BY month)</code> return on the first month?</legend>
+      <button type="button" class="choice"><b>a</b> <code>0</code>, as no revenue came before it</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, as there is no row before it</button>
+      <button type="button" class="choice"><b>c</b> The revenue of that same first month</button>
+      <button type="button" class="choice"><b>d</b> The revenue of the very last month</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> There is no earlier row, so <code>lag</code> returns <code>NULL</code>. The change is then <code>NULL</code> too. A 0 would claim that nothing changed.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. March revenue is 17.6% above February. What should you check before you call March a much better month?</legend>
+      <button type="button" class="choice"><b>a</b> Whether February was sorted before March</button>
+      <button type="button" class="choice"><b>b</b> Whether both months start on a Monday</button>
+      <button type="button" class="choice" data-correct><b>c</b> Revenue per day, as March has more days</button>
+      <button type="button" class="choice"><b>d</b> Whether the change was rounded up or down</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> March has 31 days and February 2026 has 28. Per day, March is up about 6%.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A query uses <code>GROUP BY created_at</code>. A day with no bookings is not in the result. Why?</legend>
+      <button type="button" class="choice"><b>a</b> <code>sum</code> of nothing is 0, and 0 rows are hidden</button>
+      <button type="button" class="choice"><b>b</b> <code>ORDER BY</code> drops the rows that hold <code>NULL</code></button>
+      <button type="button" class="choice"><b>c</b> DuckDB removes days that are on a weekend</button>
+      <button type="button" class="choice" data-correct><b>d</b> Groups are made only from rows that exist</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> There is no row for that day, so there is no group. Make a list of all days with <code>generate_series</code> and <code>LEFT JOIN</code> the data to it.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="additive_or_not.html"><span>&larr; Previous</span> Three kinds of metric</a><a rel="next" href="../stage3/metric_trees.html"><span>Next &rarr;</span> Break a metric into branches</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

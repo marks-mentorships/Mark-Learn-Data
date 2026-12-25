@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 19 of 21</nav>
   <article>
 <h1>Tests with pytest</h1>
 <p>You ran code and looked at the output. That works once. A <strong>test</strong> is code that checks your code, so you can check it again after every change.</p>
@@ -110,7 +110,7 @@ FAILED workspace/test_nights.py::test_a_week_gets_the_discount - assert 0 == 10
 </ul>
 <p>A test with 30 nights would still pass with <code>&gt; 7</code>. It cannot see the mistake.</p>
 <p>The refund rule in your exercise has two edges. Each one needs a value on both sides.</p>
-<p><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.png" loading="lazy"></p>
+<p><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Expect an error</h2>
 <p>Sometimes the right behaviour is an error. <code>pytest.raises</code> passes only when the code inside the block raises that error. Save this as <code>workspace/test_more.py</code>:</p>
 <pre><code class="language-python">import pytest
@@ -158,8 +158,52 @@ def test_file_has_two_bookings(tmp_path):
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Write the tests</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You run <code>pytest</code> in a folder. Which file and function does it collect by default?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> <code>test_price.py</code> with <code>def test_total():</code></button>
+      <button type="button" class="choice"><b>b</b> <code>price_test_cases.py</code> with <code>def test_total():</code></button>
+      <button type="button" class="choice"><b>c</b> <code>test_price.py</code> with <code>def check_total():</code></button>
+      <button type="button" class="choice"><b>d</b> <code>price.py</code> with <code>def test_total():</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> By default pytest reads files named <code>test_*.py</code> or <code>*_test.py</code>, and runs the functions whose names start with <code>test</code>.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>discount_percent(7)</code> returns <code>0</code>. What does pytest show for <code>assert discount_percent(7) == 10</code>?</legend>
+      <button type="button" class="choice"><b>a</b> Nothing, and the test counts as passed</button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>E assert 0 == 10</code>, and the test fails</button>
+      <button type="button" class="choice"><b>c</b> A warning, and the test is skipped</button>
+      <button type="button" class="choice"><b>d</b> <code>0</code>, and pytest stops all other tests</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A false <code>assert</code> fails the test. pytest shows both values on lines that start with <code>E</code>, then goes on with the other tests.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A guest gets everything back from 14 days before check-in. Why test 13 and 14 days, not only 30?</legend>
+      <button type="button" class="choice"><b>a</b> pytest needs two or more values per function</button>
+      <button type="button" class="choice"><b>b</b> Small numbers make the tests run much faster</button>
+      <button type="button" class="choice" data-correct><b>c</b> A wrong <code>&gt;</code> or <code>&gt;=</code> shows only at the edge</button>
+      <button type="button" class="choice"><b>d</b> 30 days is not a valid input for the rule</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> With 30 days, <code>&gt; 14</code> and <code>&gt;= 14</code> give the same answer. Only day 14 tells them apart.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. When does a test with <code>with pytest.raises(ValueError):</code> pass?</legend>
+      <button type="button" class="choice"><b>a</b> When the block finishes without any error</button>
+      <button type="button" class="choice"><b>b</b> When the block raises any error at all</button>
+      <button type="button" class="choice"><b>c</b> When the block returns the text <code>ValueError</code></button>
+      <button type="button" class="choice" data-correct><b>d</b> When the block raises a <code>ValueError</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The test expects that error. No error fails the test, and a different kind of error fails it too.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/pages_and_retries.html"><span>&larr; Previous</span> Pages and retries</a><a rel="next" href="uv_projects.html"><span>Next &rarr;</span> A project of your own with uv</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

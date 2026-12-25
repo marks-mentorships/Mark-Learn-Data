@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 19 of 19</nav>
   <article>
 <h1>Write it, or use a tool</h1>
 <p>You have written a pipeline by hand, and again with dlt. At work, the first question is which way to go.</p>
 <h2>Four options</h2>
-<p><img alt="A scale from more control and more work to less work and more cost: your own script, a library such as dlt, a platform you host such as Airbyte, and a paid service such as Fivetran." src="../../images/stage8/choosing_a_tool/01_control_and_cost.png" loading="lazy"></p>
+<p><img alt="A scale from more control and more work to less work and more cost: your own script, a library such as dlt, a platform you host such as Airbyte, and a paid service such as Fivetran." src="../../images/stage8/choosing_a_tool/01_control_and_cost.png" width="2000" height="900" loading="lazy"></p>
 <p>A <strong>connector</strong> is ready code that reads one kind of source.</p>
 <ul>
 <li><strong>Your own script.</strong> You control every line. You also repair every line.</li>
@@ -137,8 +137,21 @@ quarantined 588 amount is not a number: 'n/a'
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="running_in_production.html"><span>&larr; Previous</span> A pipeline that runs without you</a></nav>
-  <aside class="run">
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. One analyst must load twelve well-known SaaS tools and has no time to repair code. Which choice fits best?</legend>
+      <button type="button" class="choice"><b>a</b> Twelve scripts by hand</button>
+      <button type="button" class="choice"><b>b</b> One large script</button>
+      <button type="button" class="choice"><b>c</b> A new library of their own</button>
+      <button type="button" class="choice" data-correct><b>d</b> A paid connector service</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Ready connectors exist for well-known tools, and the service repairs them. The analyst still chooses keys and checks.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="running_in_production.html"><span>&larr; Previous</span> A pipeline that runs without you</a><a rel="next" href="../../../data-modeling/index.html"><span>Next course &rarr;</span> Data modeling</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 7 of 19</nav>
   <article>
 <h1>When a request fails</h1>
 <p>An runs the pipeline every day. One day Tuan’s API is busy, and a request comes back without rows. The pipeline must decide: try again, or stop?</p>
@@ -144,7 +144,7 @@ Retry-After: 1
 <p>Press <strong>Ctrl + C</strong> in the API tab to stop it.</p>
 <h2>Backoff: wait longer each time</h2>
 <p><strong>Backoff</strong> means waiting before the next try, longer after each failure. <strong>Exponential backoff</strong> doubles the wait: 1, 2, 4, 8 seconds.</p>
-<p><img alt="A time line. A request gets 503, the client waits 1 second, the next request gets 503, the client waits 2 seconds, and the third request gets 200." src="../../images/stage3/when_requests_fail/01_growing_waits.png" loading="lazy"></p>
+<p><img alt="A time line. A request gets 503, the client waits 1 second, the next request gets 503, the client waits 2 seconds, and the third request gets 200." src="../../images/stage3/when_requests_fail/01_growing_waits.png" width="2000" height="900" loading="lazy"></p>
 <p>Doubling grows fast. The tenth wait would be 512 seconds. So set a <strong>cap</strong>, the longest wait you allow. With a cap of 30 the waits are 1, 2, 4, 8, 16, 30, 30.</p>
 <p>In Python, <code>**</code> is “to the power of”, and <code>min</code> keeps a number under a limit:</p>
 <pre><code class="language-bash">python -c "print([min(2 ** (n - 1), 30) for n in range(1, 8)])"
@@ -171,8 +171,69 @@ Retry-After: 1
 <p>The next two exercises cover this page: which status to retry (<code>should_retry</code>) and how long to wait (<code>wait_time</code>).</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Is it worth a second try?</li>
+      <li>How long to wait</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. An's run gets four answers: 401, 404, 503 and 400. Which one is worth sending again unchanged?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> 503</button>
+      <button type="button" class="choice"><b>b</b> 401</button>
+      <button type="button" class="choice"><b>c</b> 404</button>
+      <button type="button" class="choice"><b>d</b> 400</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> 503 means the server cannot answer right now. A moment later it may. The other three say something is wrong in the request itself: the key, the path or a parameter.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. The pipeline sends a wrong API key and gets 401. Its code retries every failure 5 times with backoff. What happens?</legend>
+      <button type="button" class="choice"><b>a</b> The second try succeeds, because the key is only checked once</button>
+      <button type="button" class="choice" data-correct><b>b</b> Every try fails the same way, and the error comes late</button>
+      <button type="button" class="choice"><b>c</b> The server sends a new key in the <code>Retry-After</code> header</button>
+      <button type="button" class="choice"><b>d</b> The API turns the 401 into a 429 after the third try</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Nothing about the request changes between tries, so the answer stays 401. The retries only add load and delay the message that the key is wrong. A 400 is the same case.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A client uses exponential backoff and starts at 1 second. It has failed three times. What were the three waits?</legend>
+      <button type="button" class="choice"><b>a</b> 1, 1 and 1 seconds</button>
+      <button type="button" class="choice"><b>b</b> 1, 2 and 3 seconds</button>
+      <button type="button" class="choice" data-correct><b>c</b> 1, 2 and 4 seconds</button>
+      <button type="button" class="choice"><b>d</b> 2, 4 and 8 seconds</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Exponential backoff doubles the wait after each failure: 1, then 2, then 4.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. The API answers 429 with <code>Retry-After: 45</code>. Your cap is 30 seconds. How long do you wait?</legend>
+      <button type="button" class="choice"><b>a</b> 30 seconds, the cap</button>
+      <button type="button" class="choice"><b>b</b> 1 second, the first step</button>
+      <button type="button" class="choice"><b>c</b> No wait, then try again</button>
+      <button type="button" class="choice" data-correct><b>d</b> 45 seconds</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>Retry-After</code> is the server's own number of seconds. Coming back after 30 seconds is still too early. The cap is for the waits you compute yourself.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>5. A client doubles its wait with no cap, and the API stays down. Why is that a problem?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> The waits grow to many minutes and stall the run</button>
+      <button type="button" class="choice"><b>b</b> The waits shrink to zero and then flood the busy server</button>
+      <button type="button" class="choice"><b>c</b> Python cannot sleep for more than 60 seconds</button>
+      <button type="button" class="choice"><b>d</b> The server rejects a client that waits too long</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Doubling grows fast: the tenth wait is 512 seconds. A cap keeps each wait reasonable, and a limit on tries makes the run end.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>6. A hundred copies of a job get 503 at the same second and all use waits of 1, 2 and 4 seconds. What does jitter change?</legend>
+      <button type="button" class="choice"><b>a</b> It doubles each wait, so all the jobs come back much later</button>
+      <button type="button" class="choice" data-correct><b>b</b> It adds a random part, so the jobs come back apart</button>
+      <button type="button" class="choice"><b>c</b> It lets one job retry and cancels the other copies</button>
+      <button type="button" class="choice"><b>d</b> It skips the wait for the job that asked first</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Without jitter all jobs return in the same second and can knock the server over again. A small random addition spreads them out.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/pagination.html"><span>&larr; Previous</span> Getting all the pages</a><a rel="next" href="polite_clients.html"><span>Next &rarr;</span> A client that keeps going</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 8 of 20</nav>
   <article>
 <h1>How a key finds its partition</h1>
 <p>The producer picks the partition of a keyed message with one rule:</p>
@@ -46,7 +46,7 @@
 </code></pre>
 <p>A <strong>hash</strong> is a function that turns bytes into a number. <code>%</code> is the remainder after a division. The part of the producer that applies the rule is the <strong>partitioner</strong>.</p>
 <p>The rule has two parts, so there are two ways to get another partition: another hash, or another number of partitions.</p>
-<p><img alt="Key 1006 goes through murmur2 % 3 to partition 2 and through murmur2 % 6 to partition 5. With 6 partitions, murmur2 gives partition 5 and CRC32 gives partition 0." src="../../images/stage3/partitioners/hash_and_count.png" loading="lazy"></p>
+<p><img alt="Key 1006 goes through murmur2 % 3 to partition 2 and through murmur2 % 6 to partition 5. With 6 partitions, murmur2 gives partition 5 and CRC32 gives partition 0." src="../../images/stage3/partitioners/hash_and_count.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Different hashes</h2>
 <table>
 <thead>
@@ -144,8 +144,16 @@ echo "1006 created" | ./rpk topic produce demo-grow -f '%k %v\n'
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Two teams, one partitioner</li>
+      <li>What happens when a topic grows</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="partitions_and_keys.html"><span>&larr; Previous</span> Partitions, keys and order</a><a rel="next" href="../stage4/poll_loop.html"><span>Next &rarr;</span> The poll loop</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

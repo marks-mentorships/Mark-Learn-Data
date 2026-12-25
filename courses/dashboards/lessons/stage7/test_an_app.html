@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 16 of 19</nav>
   <article>
 <h1>Test an app without a browser</h1>
 <h2>AppTest</h2>
 <p>You can test a query with <code>assert</code>. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped.</p>
 <p><strong>AppTest</strong> is a part of Streamlit that runs an app in memory. No server starts and no browser opens. Your code reads the page and changes the widgets.</p>
-<p><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" loading="lazy"></p>
+<p><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" width="2000" height="1000" loading="lazy"></p>
 <pre><code class="language-python">from streamlit.testing.v1 import AppTest
 
 at = AppTest.from_file("app.py", default_timeout=30).run()
@@ -161,8 +161,44 @@ def test_with_the_check():
 <p>In the next exercise, each test receives the path of the app as <code>app_path</code>. The course passes it in, so plain <code>pytest</code> stops with <code>fixture 'app_path' not found</code>. Check that file through the course.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Test the revenue app</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which of these can AppTest NOT tell you?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Whether two chart labels overlap</button>
+      <button type="button" class="choice"><b>b</b> Which value the first metric shows</button>
+      <button type="button" class="choice"><b>c</b> Whether the app raised an exception</button>
+      <button type="button" class="choice"><b>d</b> Which choices a select box offers</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> AppTest runs the app in memory and does not draw the page. You have to look at the chart yourself.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why do you write <code>assert not at.exception</code> after a run?</legend>
+      <button type="button" class="choice"><b>a</b> Without it, AppTest does not run the app at all</button>
+      <button type="button" class="choice"><b>b</b> It clears the earlier error before the next run of the app</button>
+      <button type="button" class="choice" data-correct><b>c</b> An app error does not raise in your test by itself</button>
+      <button type="button" class="choice"><b>d</b> It makes the app stop at the first warning</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The error is stored in <code>at.exception</code>. Elements drawn before the crash are still there, so checks on them can pass on a broken app.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. You call <code>at.selectbox(key=&quot;city&quot;).select(&quot;Hue&quot;)</code> and nothing else. What does <code>at.metric[0].value</code> show?</legend>
+      <button type="button" class="choice"><b>a</b> The revenue for Hue</button>
+      <button type="button" class="choice"><b>b</b> An empty piece of text</button>
+      <button type="button" class="choice"><b>c</b> An error from AppTest</button>
+      <button type="button" class="choice" data-correct><b>d</b> The value from before</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>.select()</code> only sets the value of the widget. The app runs again when you call <code>.run()</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="how_dashboards_break.html"><span>&larr; Previous</span> How dashboards break</a><a rel="next" href="../stage8/trust_signals.html"><span>Next &rarr;</span> What readers need to see</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

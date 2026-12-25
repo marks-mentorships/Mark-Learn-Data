@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -108,6 +109,9 @@ body{margin:0} svg{display:block;background:#fff} text{font-family:hand}</style>
     const p = join(ROOT, out);
     mkdirSync(dirname(p), { recursive: true });
     await page.screenshot({ path: p });
+    // a comic page also gets a lossless WebP: the same pixels at under half the bytes, loaded through srcset.
+    // Needs cwebp on the PATH (brew install webp).
+    if (/^comics\/[\w-]+\/images\//.test(out)) execFileSync('cwebp', ['-quiet', '-lossless', '-z', '9', p, '-o', p.replace(/\.png$/, '.webp')]);
     console.log('saved', out);
   }
   await page.close();

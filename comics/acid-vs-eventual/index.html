@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/acid-vs-eventual/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>ACID vs eventual consistency, the short comic | Learn Data</title>
+<meta name="description" content="With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers.">
+<meta property="og:title" content="ACID vs eventual consistency, the short comic | Learn Data">
+<meta property="og:description" content="With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/acid-vs-eventual/">
+<meta property="og:image" content="https://marklearndata.com/comics/acid-vs-eventual/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic ACID vs eventual consistency.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/acid-vs-eventual/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="acid-vs-eventual" data-course="sql">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/acid-vs-eventual-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">ACID vs eventual consistency</span></h1>
+  <p class="lede">With ACID, a booking happens completely or not at all. With eventual consistency, copies catch up a moment later, so two guests can see two answers. 12 pages: scroll to read, or <a href="../../pdfs/acid-vs-eventual-comic.pdf" download>download the PDF</a> (4.0 MB). To work with it yourself, take <a href="../../courses/sql/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. One booking, two screens, two answers. ACID protects the booking, and eventual consistency lets a copy show it a moment later.">
+  <img src="images/1-01-two-screens.png" srcset="images/1-01-two-screens.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. What if a guest books the night of 9 july, and one second later another guest still sees it as free?">
+  <img src="images/1-02-two-writes.png" srcset="images/1-02-two-writes.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A booking is two writes, the booking itself and the night on the calendar, and the app can die between them.">
+  <img src="images/1-03-all-or-none.png" srcset="images/1-03-all-or-none.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Atomic, the A in ACID: a transaction is a group of writes that happens completely or not at all, so there is no booking without its night.">
+  <img src="images/1-04-rules-and-turns.png" srcset="images/1-04-rules-and-turns.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. Consistent, the C: a rule such as &quot;one night, one booking&quot; holds after each change, once it is set in the database (a unique constraint). isolated, the I: two guests in the same second do not see each other’s half-done work.">
+  <img src="images/1-05-it-stays.png" srcset="images/1-05-it-stays.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Durable, the D: once the app says &quot;booked&quot;, a crash does not lose it, because the change is already in a log on disk, the write-ahead log (WAL).">
+  <img src="images/1-06-copies-for-readers.png" srcset="images/1-06-copies-for-readers.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. One database gets busy with readers, so tuan adds read replicas: copies that only answer readers. each change still goes to the main database.">
+  <img src="images/1-07-the-copy-is-late.png" srcset="images/1-07-the-copy-is-late.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A change reaches the copy a moment later. until then the copy gives the old answer. this is eventual consistency, and it is not the C in ACID.">
+  <img src="images/1-08-wait-or-answer.png" srcset="images/1-08-wait-or-answer.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. With copies you choose. synchronous: a write waits until the copy shows it too (remote_apply in Postgres). asynchronous: the app answers now, and a reader can get an old number.">
+  <img src="images/1-09-what-can-wait.png" srcset="images/1-09-what-can-wait.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Payments and bookings cannot wait, so they go to the main database. view counts, search results and dashboards can come from a copy that is a little late.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Money, stock and seats: ACID on the main database. counts, feeds and reports: a copy that catches up. many apps use both.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. ACID: a change happens completely or not at all, and it stays. eventual consistency: a copy agrees a moment later. use the copy where a late answer is fine.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

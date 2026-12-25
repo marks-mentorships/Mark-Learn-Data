@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 24 of 36</nav>
   <article>
 <h1>Homebrew: an app store for the terminal (Mac)</h1>
 <h2>What is a package manager?</h2>
 <p>On your phone you install apps from an app store. A <strong>package manager</strong> is the same idea for the terminal: one command downloads a tool, puts it in the right place, and keeps it up to date. (A <strong>package</strong> is just a tool that someone bundled so it is easy to install.)</p>
 <p>On Mac the package manager is <strong>Homebrew</strong>. Its command is <code>brew</code>.</p>
-<p><img alt="Left: a phone with an app store and get buttons that install an app. Right: a terminal running brew install tree, which installs the tree tool. Same idea, different place." src="../../images/stage6/homebrew/01_app_store.png" loading="lazy"></p>
+<p><img alt="Left: a phone with an app store and get buttons that install an app. Right: a terminal running brew install tree, which installs the tree tool. Same idea, different place." src="../../images/stage6/homebrew/01_app_store.png" width="2000" height="900" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -80,7 +80,7 @@
 <li><strong><code>tree</code></strong> draws a folder as a tree, so you see everything inside it at once.</li>
 <li><strong><code>jq</code></strong> reads and filters JSON, a common format for data. You will meet it again in the data courses.</li>
 </ul>
-<p><img alt="Left: tree notes prints a folder as a tree with archive, ideas.txt and todo.txt. Right: jq .name user.json picks the value &quot;sam&quot; out of a JSON file." src="../../images/stage6/homebrew/05_tree_jq.png" loading="lazy"></p>
+<p><img alt="Left: tree notes prints a folder as a tree with archive, ideas.txt and todo.txt. Right: jq .name user.json picks the value &quot;sam&quot; out of a JSON file." src="../../images/stage6/homebrew/05_tree_jq.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Install Homebrew</h2>
 <p>Use only the command from the official site, <a href="https://brew.sh">brew.sh</a>. It looks like this:</p>
 <pre><code class="language-bash">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -99,11 +99,11 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 <li>The first two lines append (<code>&gt;&gt;</code>) the setup line to the file <code>~/.zprofile</code>, which zsh reads every time you open a terminal.</li>
 <li>The third line applies it to the terminal you are in right now.</li>
 </ul>
-<p><img alt="A new terminal opens, zsh reads the file ~/.zprofile, runs the brew shellenv line, and the PATH list gets /opt/homebrew/bin at the front." src="../../images/stage6/homebrew/04_zprofile_load.png" loading="lazy"></p>
+<p><img alt="A new terminal opens, zsh reads the file ~/.zprofile, runs the brew shellenv line, and the PATH list gets /opt/homebrew/bin at the front." src="../../images/stage6/homebrew/04_zprofile_load.png" width="2000" height="900" loading="lazy"></p>
 <p>If your Mac has an Intel chip, Homebrew lives in <code>/usr/local</code> and already works. Skip this step. Not sure which chip you have? Run <code>uname -m</code>: <code>arm64</code> means Apple chip, <code>x86_64</code> means Intel.</p>
-<p><img alt="Running uname -m prints arm64 on Apple chips, which means Homebrew lives in /opt/homebrew and is not on PATH yet, or x86_64 on Intel, which means /usr/local and it already works." src="../../images/stage6/homebrew/02_chip_check.png" loading="lazy"></p>
+<p><img alt="Running uname -m prints arm64 on Apple chips, which means Homebrew lives in /opt/homebrew and is not on PATH yet, or x86_64 on Intel, which means /usr/local and it already works." src="../../images/stage6/homebrew/02_chip_check.png" width="2000" height="900" loading="lazy"></p>
 <p>Prefer to copy the exact lines the installer printed. They are always correct for your machine.</p>
-<p><img alt="Two rows of PATH folders. Before: brew is not found in any of them and zsh says command not found. After: /opt/homebrew/bin is first in the list, so brew is found." src="../../images/stage6/homebrew/03_path_fix.png" loading="lazy"></p>
+<p><img alt="Two rows of PATH folders. Before: brew is not found in any of them and zsh says command not found. After: /opt/homebrew/bin is first in the list, so brew is found." src="../../images/stage6/homebrew/03_path_fix.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Check it works</h2>
 <pre><code class="language-bash">brew --version
 </code></pre>
@@ -116,8 +116,28 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 </ul>
 <p>Next, press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Homebrew <span class="tag">Mac</span></li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. You just installed Homebrew, but <code>brew</code> says <code>command not found</code>. What most likely went wrong?</legend>
+      <button type="button" class="choice"><b>a</b> Homebrew only works as admin, so every command has to start with <code>sudo brew</code></button>
+      <button type="button" class="choice"><b>b</b> Homebrew does not work until you restart your Mac at least once after installing</button>
+      <button type="button" class="choice" data-correct><b>c</b> <code>/opt/homebrew/bin</code> is not on your PATH yet. Add the <code>brew shellenv</code> line to <code>~/.zprofile</code> and open a new tab</button>
+      <button type="button" class="choice"><b>d</b> Homebrew only works inside Terminal.app, so other terminal apps, such as iTerm2 or VS Code, cannot find the <code>brew</code> command</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> On Apple chip Macs Homebrew installs into <code>/opt/homebrew</code>, which is not on the default PATH. The installer prints a <code>brew shellenv</code> line that adds it. Homebrew refuses to run with <code>sudo</code> on purpose.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/source.html"><span>&larr; Previous</span> source: apply changes right now</a><a rel="next" href="apt.html"><span>Next &rarr;</span> apt: an app store for the terminal (Ubuntu / WSL)</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

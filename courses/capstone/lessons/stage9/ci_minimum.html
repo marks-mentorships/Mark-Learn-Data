@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 19 of 20</nav>
   <article>
 <h1>Tests on every push</h1>
 <h2>“It works on my laptop”</h2>
@@ -139,7 +139,7 @@ jobs:
 <li>test.</li>
 </ol>
 <p>Each step needs the ones before it. If a step fails, the steps after it do not run.</p>
-<p><img alt="A pull request starts a clean machine that runs six steps. Step 6, the tests, has a highlighted cross, so the pull request shows a red cross." src="../../images/stage9/ci_minimum/01_clean_machine.png" loading="lazy"></p>
+<p><img alt="A pull request starts a clean machine that runs six steps. Step 6, the tests, has a highlighted cross, so the pull request shows a red cross." src="../../images/stage9/ci_minimum/01_clean_machine.png" width="2000" height="1100" loading="lazy"></p>
 <p>A failed job puts a red cross on the pull request. A cross alone does not block the merge. To block it, the repo needs a rule on <code>main</code> that requires this check.</p>
 <h2>Why versions are pinned</h2>
 <p><code>requirements.txt</code> says <code>duckdb==2.0.1</code>, not <code>duckdb</code>. The <code>==</code> <strong>pins</strong> the version. Without it, the machine installs whatever is newest that day, and a run can fail although you changed nothing. Only the packages you list are fixed: the packages they depend on can still move.</p>
@@ -174,8 +174,16 @@ FAILED tests/test_pipeline.py::test_only_paid_bookings_count - AssertionError...
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Test the pipeline from end to end</li>
+      <li>Run the tests on every push</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/trust_the_number.html"><span>&larr; Previous</span> A number people can trust</a><a rel="next" href="ship_it.html"><span>Next &rarr;</span> Make it your own repo</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

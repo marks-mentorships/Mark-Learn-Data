@@ -1,4 +1,4 @@
-// Shared comic reader. Progressive enhancement: without it the page is still 48 images in a column.
+// Shared comic reader. Progressive enhancement: without it the page is still a column of images.
 (() => {
   // series order; tools/build-comics-index.mjs reads this list, so keep one ['slug', 'title'] per line
   const SERIES = [
@@ -20,6 +20,36 @@
     ['cicd', 'CI/CD'],
     ['ai-agents', 'AI agents'],
     ['capstone', 'The capstone'],
+  ];
+  // the short comics, in the same format; the <body> of each one names its course in data-course
+  const CONCEPTS = [
+    ['four-data-jobs', 'Four data jobs, one booking'],
+    ['app-db-vs-warehouse', 'App database vs warehouse'],
+    ['sql-vs-nosql', 'SQL vs NoSQL'],
+    ['index-vs-partition', 'Index, partition, cluster'],
+    ['acid-vs-eventual', 'ACID vs eventual consistency'],
+    ['replication-vs-sharding', 'Replication vs sharding'],
+    ['single-node-vs-distributed', 'Single node vs distributed'],
+    ['vm-container-serverless', 'VM, container, serverless'],
+    ['traditional-vs-cloud-warehouse', 'Traditional vs cloud warehouse'],
+    ['csv-vs-parquet', 'CSV vs Parquet'],
+    ['lake-warehouse-lakehouse', 'Lake, warehouse, lakehouse'],
+    ['etl-vs-elt', 'ETL vs ELT'],
+    ['full-incremental-cdc', 'Full load, incremental, CDC'],
+    ['append-overwrite-merge', 'Append, overwrite, merge'],
+    ['batch-vs-streaming', 'Batch vs streaming'],
+    ['timestamps', 'Timestamps and time zones'],
+    ['normal-forms', 'Normal forms 1, 2, 3'],
+    ['star-vs-snowflake', 'Star vs snowflake schema'],
+    ['star-vs-one-big-table', 'Star schema vs one big table'],
+    ['kimball-vs-inmon', 'Kimball vs Inmon'],
+    ['scd-vs-snapshots', 'SCD types vs snapshots'],
+    ['bronze-silver-gold', 'Bronze, silver, gold'],
+    ['extract-vs-live', 'BI extract vs live query'],
+    ['correlation-vs-causation', 'Correlation vs causation'],
+    ['tests-vs-contracts', 'Data tests vs data contracts'],
+    ['hash-mask-encrypt', 'Hash, mask, encrypt'],
+    ['prompt-rag-fine-tuning', 'Prompt, RAG, fine-tuning'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;
@@ -107,15 +137,23 @@
 
   const nav = make('nav', { className: 'series' });
   nav.setAttribute('aria-label', 'More comics');
-  const at = SERIES.findIndex(([s]) => s === slug);
+  const list = CONCEPTS.some(([s]) => s === slug) ? CONCEPTS : SERIES;
+  const at = list.findIndex(([s]) => s === slug);
   const link = (entry, rel, before, after) => entry
     ? make('a', { href: '../' + entry[0] + '/', rel, textContent: before + entry[1] + after })
     : make('span');
   nav.append(
-    link(SERIES[at - 1], 'prev', '← previous: ', ''),
-    make('a', { href: '../', textContent: 'all comics' }),
-    link(SERIES[at + 1], 'next', 'next: ', ' →'));
-  pagesBox.after(nav);
+    link(list[at - 1], 'prev', '← previous: ', ''),
+    make('a', { href: list === CONCEPTS ? '../#concepts' : '../', textContent: 'all comics' }),
+    link(list[at + 1], 'next', 'next: ', ' →'));
+  // a long comic and its course share a slug, a short one has data-course (tools/build-comics-index.mjs checks both);
+  // the first comic has no course
+  const first = slug === SERIES[0][0];
+  const course = make('p', { className: 'resume' }, make('a', {
+    href: '../../courses/' + (first ? '' : (document.body.dataset.course ?? slug) + '/'),
+    textContent: first ? 'now try it: pick a course →' : 'now try it: take the course →',
+  }));
+  pagesBox.after(course, nav);
 
   // the pN ids did not exist while the page was parsed, so the browser could not scroll to them
   const hash = location.hash && document.getElementById(location.hash.slice(1));

@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 22 of 53</nav>
   <article>
 <h1>Merge commits</h1>
 <h2>When both branches moved</h2>
 <p>In the last page, only the branch had new commits. Real teams are busier. While <code>add-search</code> was being built, someone also added a contact page to <code>main</code>. Now both lines have commits the other lacks.</p>
-<p><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.png" loading="lazy"></p>
+<p><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>main</code> cannot slide forward: it has its own commit. So Git makes a new commit whose job is to join the two lines. This is a <strong>merge commit</strong>. It has <strong>two parents</strong>: the tip of <code>main</code> and the tip of <code>add-search</code>.</p>
 <h2>Run the merge</h2>
 <p>Stand on <code>main</code>, then merge:</p>
@@ -64,7 +64,7 @@ git merge add-search
 <li><strong>Exit:</strong> press <strong>Ctrl + X</strong>.</li>
 </ul>
 <p>This works the same on Mac and WSL. If your editor is VS Code (<code>code --wait</code>), save the tab and close it.</p>
-<p><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.png" loading="lazy"></p>
+<p><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.png" width="2000" height="1000" loading="lazy"></p>
 <p>To skip the editor and accept the ready message, add <code>--no-edit</code>:</p>
 <pre><code class="language-bash">git merge add-search --no-edit
 </code></pre>
@@ -97,7 +97,7 @@ git merge add-search
 <li>The left column is <code>main</code>. The right column is <code>add-search</code>.</li>
 <li><code>|/</code> is where the two lines <strong>start from</strong> the same commit.</li>
 </ul>
-<p><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.png" loading="lazy"></p>
+<p><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.png" width="2000" height="1000" loading="lazy"></p>
 <p>Check the parents yourself:</p>
 <pre><code class="language-bash">git log -1 --format=%p
 </code></pre>
@@ -109,7 +109,7 @@ git merge add-search
 </code></pre>
 <pre><code>about.html  contact.html  index.html  search.css  search.html
 </code></pre>
-<p><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.png" loading="lazy"></p>
+<p><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.png" width="2000" height="900" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Closing the editor with an empty message.</strong> Git aborts the commit. The merge is half done. Run <code>git merge --continue</code>, or give up with <code>git merge --abort</code>.</li>
@@ -119,8 +119,36 @@ git merge add-search
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Merge commits</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. How many parents does a merge commit have?</legend>
+      <button type="button" class="choice"><b>a</b> None</button>
+      <button type="button" class="choice"><b>b</b> One</button>
+      <button type="button" class="choice" data-correct><b>c</b> Two</button>
+      <button type="button" class="choice"><b>d</b> As many as there are files</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A merge commit points at the tip of each branch it joins. In <code>git log --graph</code> that is the fork you see below it. <code>git log -1 --format=%p</code> prints both parent hashes.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. <code>git merge add-search</code> opens your editor with the text <code>Merge branch 'add-search'</code>. What should you do to finish?</legend>
+      <button type="button" class="choice"><b>a</b> Delete all the text, then exit</button>
+      <button type="button" class="choice"><b>b</b> Type a long essay about every file that changed</button>
+      <button type="button" class="choice"><b>c</b> Run <code>git reset</code> in another tab</button>
+      <button type="button" class="choice" data-correct><b>d</b> Save the message and exit</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The first line is the commit message, and it is fine as it is. An empty message aborts the commit. To skip the editor next time, use <code>git merge add-search --no-edit</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_fast_forward.html"><span>&larr; Previous</span> Fast-forward merge</a><a rel="next" href="tidy_branches.html"><span>Next &rarr;</span> Cleaning up branches</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

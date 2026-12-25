@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 2 of 20</nav>
   <article>
 <h1>Start Redpanda and meet the lab</h1>
 <p><strong>Redpanda</strong> is one program that speaks the Kafka protocol. It runs in one Docker container, with no Java and no ZooKeeper. The Python code you write in this course also talks to Apache Kafka. The <code>rpk</code> command-line tool belongs to Redpanda.</p>
@@ -98,7 +98,7 @@ ID    HOST      PORT
 <pre><code>NAME  PARTITIONS  REPLICAS
 </code></pre>
 <h2>Two addresses</h2>
-<p><img alt="Your computer holds a terminal with Python and the container streaming-redpanda with rpk inside. Python connects to 127.0.0.1:19092. rpk uses redpanda:9092. Both reach the same broker." src="../../images/stage0/start_redpanda/two_addresses.png" loading="lazy"></p>
+<p><img alt="Your computer holds a terminal with Python and the container streaming-redpanda with rpk inside. Python connects to 127.0.0.1:19092. rpk uses redpanda:9092. Both reach the same broker." src="../../images/stage0/start_redpanda/two_addresses.png" width="2000" height="1100" loading="lazy"></p>
 <ul>
 <li>A program on your computer uses <code>127.0.0.1:19092</code>.</li>
 <li>A program inside a container uses <code>redpanda:9092</code>.</li>
@@ -185,8 +185,15 @@ demo-hello  OK
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Your first topic</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> What a stream is</a><a rel="next" href="../stage1/the_log.html"><span>Next &rarr;</span> Topics, offsets and the log</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

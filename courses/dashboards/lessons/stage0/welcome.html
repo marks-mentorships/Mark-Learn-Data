@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 1 of 19</nav>
   <article>
 <h1>Welcome: from a table to a dashboard people trust</h1>
 <h2>The last mile</h2>
 <p>A warehouse full of clean tables helps nobody until someone can read a number from it. A <strong>dashboard</strong> is a page that shows those numbers. This course takes you from a table to a dashboard.</p>
-<p><img alt="A path leads from three rows of fct_bookings through definition, query, chart, app, test and owner to a dashboard that shows paid revenue of 1,200,000 dollars for March 2026." src="../../images/stage0/welcome/01_table_to_dashboard.png" loading="lazy"></p>
+<p><img alt="A path leads from three rows of fct_bookings through definition, query, chart, app, test and owner to a dashboard that shows paid revenue of 1,200,000 dollars for March 2026." src="../../images/stage0/welcome/01_table_to_dashboard.png" width="2000" height="900" loading="lazy"></p>
 <h2>What makes people trust a dashboard</h2>
 <p>A number on a screen is easy to make and hard to trust. A trusted dashboard has these:</p>
 <table>
@@ -193,8 +193,36 @@ source .venv/bin/activate
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Build the practice database</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Which change does most to help people trust a revenue number on a dashboard?</legend>
+      <button type="button" class="choice"><b>a</b> Add more charts and colors around the revenue number on the page</button>
+      <button type="button" class="choice" data-correct><b>b</b> Say what it counts, how fresh it is, who owns it, and test it</button>
+      <button type="button" class="choice"><b>c</b> Show the number with more decimal places so that it looks exact</button>
+      <button type="button" class="choice"><b>d</b> Let each team change the query until the number suits that team</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> Trust comes from one clear definition, a tested query, a freshness note and an owner. More charts or decimals do not make a number correct.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. Why does <code>data/build.py</code> build the database on your computer instead of you downloading it?</legend>
+      <button type="button" class="choice"><b>a</b> A downloaded DuckDB file cannot be opened on a Mac or on Linux</button>
+      <button type="button" class="choice"><b>b</b> Each learner gets different random rows, so answers cannot be copied</button>
+      <button type="button" class="choice" data-correct><b>c</b> The script gives everyone the same rows and can rebuild them</button>
+      <button type="button" class="choice"><b>d</b> DuckDB deletes its file every time the computer restarts</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The script uses a fixed seed, so everyone gets the same rows and the same numbers as the lessons. If you break the data, you run it again.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="meet_the_tables.html"><span>Next &rarr;</span> Meet the tables</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

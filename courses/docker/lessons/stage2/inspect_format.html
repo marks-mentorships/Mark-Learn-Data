@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 6 of 20</nav>
   <article>
 <h1>docker inspect and –format</h1>
 <p>Docker stores many facts about each container: its state, its settings, its network. <code>docker inspect</code> shows all of them. <code>--format</code> picks out one.</p>
-<p><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" loading="lazy"></p>
+<p><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Everything, as JSON</h2>
 <p>Start a web server with a memory limit:</p>
 <pre><code class="language-bash">docker run -d --name dlearn-web --memory 256m nginx:1.30.9-alpine
@@ -151,8 +151,45 @@ rm nginx.conf hello.html index.html
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Ask Docker three exact questions</li>
+      <li>Rescue a file from a stopped container</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. A container was started with <code>--memory 128m</code>. In which block of <code>docker inspect</code> is that limit?</legend>
+      <button type="button" class="choice"><b>a</b> <code>Config</code></button>
+      <button type="button" class="choice" data-correct><b>b</b> <code>HostConfig</code></button>
+      <button type="button" class="choice"><b>c</b> <code>State</code></button>
+      <button type="button" class="choice"><b>d</b> <code>NetworkSettings</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>HostConfig</code> holds how your computer runs the container, limits included. The path is <code>.HostConfig.Memory</code>, in bytes.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A container wrote a report and then stopped. What can <code>docker cp</code> do here that <code>docker exec</code> cannot?</legend>
+      <button type="button" class="choice"><b>a</b> Start the container again and keep it running</button>
+      <button type="button" class="choice"><b>b</b> Print the log that the main process wrote</button>
+      <button type="button" class="choice" data-correct><b>c</b> Copy the report out without starting it</button>
+      <button type="button" class="choice"><b>d</b> Turn the report file into a new image</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker cp</code> works on running and stopped containers. <code>docker exec</code> only works on running ones.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. <code>docker inspect --format '{{.State.status}}' dlearn-web</code> fails. What is wrong?</legend>
+      <button type="button" class="choice"><b>a</b> The template needs double quotes around it</button>
+      <button type="button" class="choice"><b>b</b> <code>--format</code> only works on stopped containers</button>
+      <button type="button" class="choice"><b>c</b> The path must not start with a dot</button>
+      <button type="button" class="choice" data-correct><b>d</b> Names are case-sensitive: it is <code>Status</code></button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The names in the path must match the JSON exactly, capitals included: <code>{{.State.Status}}</code>.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="logs_and_exec.html"><span>&larr; Previous</span> docker logs and docker exec</a><a rel="next" href="../stage3/ports_and_env.html"><span>Next &rarr;</span> Ports and environment variables</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

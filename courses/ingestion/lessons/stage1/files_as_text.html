@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 3 of 19</nav>
   <article>
 <h1>CSV files are only text</h1>
 <p>Linh wants the bookings broken down by city and commission. The list of homestays is not in the app. Someone types it by hand into a sheet, and An gets it as a CSV file: <code>data/files/listings.csv</code>.</p>
@@ -100,7 +100,7 @@
 </ul>
 <p>An empty field, such as the commission of listing 12, loads as <code>NULL</code>.</p>
 <h2>Two steps: raw, then staging</h2>
-<p><img alt="The listings file with Hanio, 002 and 12,5 is copied unchanged into raw_listings. From raw_listings, stg_listings keeps 002 as text and turns 12,5 into the number 12.50." src="../../images/stage1/files_as_text/01_raw_then_staging.png" loading="lazy"></p>
+<p><img alt="The listings file with Hanio, 002 and 12,5 is copied unchanged into raw_listings. From raw_listings, stg_listings keeps 002 as text and turns 12,5 into the number 12.50." src="../../images/stage1/files_as_text/01_raw_then_staging.png" width="2000" height="1050" loading="lazy"></p>
 <ul>
 <li>The <strong>raw</strong> table, <code>raw_listings</code>, is the file as it is. Mistakes included.</li>
 <li>The <strong>staging</strong> table, <code>stg_listings</code>, is built from the raw table. This is where columns get types.</li>
@@ -154,8 +154,53 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load a CSV as it is</li>
+      <li>Give the listings real types</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
+  <section class="quiz" hidden>
+    <h2>Check yourself</h2>
+    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <fieldset class="q">
+      <legend>1. Tuan asks why <code>raw_listings</code> keeps <code>commission_pct</code> as text when it should be a number. What is the best answer?</legend>
+      <button type="button" class="choice" data-correct><b>a</b> Raw keeps the file as it is, so types can be redone later</button>
+      <button type="button" class="choice"><b>b</b> DuckDB cannot store any number that has a decimal point in it</button>
+      <button type="button" class="choice"><b>c</b> Text columns are the only ones that a later query can change</button>
+      <button type="button" class="choice"><b>d</b> A CSV file marks each of its columns as text in the header</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> The raw table is a copy of the file. Types go into the staging table. If a rule is wrong, you rebuild staging from raw and nothing is lost. A CSV header holds only names, not types.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>2. A column holds <code>10</code>, <code>n/a</code> and <code>7</code>. You run a query with <code>TRY_CAST(column AS INTEGER)</code>. What happens to the <code>n/a</code> row?</legend>
+      <button type="button" class="choice"><b>a</b> The query stops and shows a conversion error for that value</button>
+      <button type="button" class="choice" data-correct><b>b</b> The row stays, and the value in it becomes <code>NULL</code></button>
+      <button type="button" class="choice"><b>c</b> The row is removed from the result without any message</button>
+      <button type="button" class="choice"><b>d</b> The value becomes <code>0</code>, and the query goes on as normal</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> <code>TRY_CAST</code> returns <code>NULL</code> for a value it cannot read and keeps the row. <code>CAST</code> would stop the query. Count the <code>NULL</code> values afterwards, because nothing warns you.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>3. A tool loads <code>district_code</code> as a number. What happens to listing 11, whose code is <code>088</code>?</legend>
+      <button type="button" class="choice"><b>a</b> The load stops with an error, as no number can start with zero</button>
+      <button type="button" class="choice"><b>b</b> It stays <code>088</code>, because numbers remember their width</button>
+      <button type="button" class="choice" data-correct><b>c</b> It becomes <code>88</code>, and the code no longer matches the file</button>
+      <button type="button" class="choice"><b>d</b> It becomes <code>NULL</code>, because the value is not a number</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> A number has no leading zeros, so <code>088</code> becomes <code>88</code> without any error. A code that you never do math with should stay text.</p>
+    </fieldset>
+    <fieldset class="q">
+      <legend>4. The sheet has <code>8,5</code> for one commission. What does <code>TRY_CAST(commission_pct AS DECIMAL(5, 2))</code> give for it?</legend>
+      <button type="button" class="choice"><b>a</b> <code>8.50</code>, since the comma is read as a point</button>
+      <button type="button" class="choice"><b>b</b> <code>85.00</code>, since the comma is skipped over</button>
+      <button type="button" class="choice"><b>c</b> <code>8.00</code>, since the cast stops at the comma</button>
+      <button type="button" class="choice" data-correct><b>d</b> <code>NULL</code>, until the comma becomes a point</button>
+      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB does not read <code>8,5</code> as a number. Swap the comma first with <code>replace(commission_pct, ',', '.')</code>, then cast.</p>
+    </fieldset>
+    <script src="../../../quiz.js" defer></script>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/the_booking_source.html"><span>&larr; Previous</span> The booking API and its four days</a><a rel="next" href="json_files.html"><span>Next &rarr;</span> JSON, JSON Lines and folders of files</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

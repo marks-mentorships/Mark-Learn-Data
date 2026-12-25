@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 6 of 20</nav>
   <article>
 <h1>Hooks from other repos, and their limits</h1>
 <h2>repo, rev, hooks</h2>
@@ -74,7 +74,7 @@
 <h2>Pin rev to a tag</h2>
 <p>A <strong>tag</strong> is a fixed name for one version. A branch such as <code>main</code> moves whenever somebody pushes to it, so two people with the same config could run different checks. To <strong>pin</strong> is to write the exact version.</p>
 <p>Each project names its tags its own way. ruff-pre-commit writes <code>v0.17.8</code>. sqlfluff writes <code>4.6.1</code>, with no <code>v</code>. Check the project’s tag list.</p>
-<p><img alt="A pre-commit config with three repo blocks, each rev pointing to a tag in that project's tag list: v6.0.0, v0.17.8 and 4.6.1." src="../../images/stage2/hook_repos/rev_to_tag.png" loading="lazy"></p>
+<p><img alt="A pre-commit config with three repo blocks, each rev pointing to a tag in that project's tag list: v6.0.0, v0.17.8 and 4.6.1." src="../../images/stage2/hook_repos/rev_to_tag.png" width="2000" height="1150" loading="lazy"></p>
 <p>With <code>rev: v4.6.1</code> for sqlfluff, the run stops with an error. It contains this line:</p>
 <pre><code>error: pathspec 'v4.6.1' did not match any file(s) known to git
 </code></pre>
@@ -139,8 +139,15 @@ seeds_big.csv (701 KB) exceeds 500 KB.
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Pin hooks from other repos</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="hook_basics.html"><span>&larr; Previous</span> What a pre-commit hook does</a><a rel="next" href="../stage3/tests_that_fail.html"><span>Next &rarr;</span> Tests that can fail</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

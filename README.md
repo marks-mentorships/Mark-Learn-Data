@@ -17,7 +17,12 @@ ecosystem bar and the font (`eco.css`).
 
 `consent.js` asks before counting visits. Nothing is requested from Google Tag Manager or Microsoft
 Clarity until the visitor says yes. It links visits across both domains and sends `mentor_click` for
-links to the note form. `site.js` runs the phone "sections" drawer.
+links to the note form.
+
+`site.js` runs the phone "sections" drawer, the copy buttons on commands, and the keys `n` and `p` in a lesson. It
+also remembers which lessons a reader has read, for the ticks and the "continue" link. That list stays in the
+reader's browser (`localStorage`). After a change to it, serve the site (see "View locally") and run
+`node tools/check-lessons.mjs http://localhost:8000`.
 
 ## Site map
 
@@ -26,7 +31,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `index.html` | The home page | by hand |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
 | `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
-| `courses/covers/` | The small comic cover on each course card | by hand, see below |
+| `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
 | `decks/analytics-stack/` | The slide deck | by hand |
@@ -51,6 +56,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | [dbt](comics/dbt/) | 48 | Loose SQL scripts become a tested dbt project. [PDF](pdfs/dbt-comic.pdf). |
 | [Learn Airflow](comics/airflow/) | 48 | Cron scripts become Airflow pipelines. [PDF](pdfs/airflow-comic.pdf). |
 | [Learn Spark](comics/spark/) | 48 | A log too big for one laptop. [PDF](pdfs/spark-comic.pdf). |
+| [Short comics](comics/#concepts) | 12 each | One choice per comic: which one, and when. Each has its own PDF. |
 
 ## Layout
 
@@ -59,9 +65,9 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. `courses/quiz.js` runs the questions under a lesson. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
-| `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
+| `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting; the phone drawer, copy buttons and read lessons; fonts and logo. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
 | `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (the markup every page shares) and the page builders. `courses.config.json` holds the course list. |
@@ -120,14 +126,20 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
-| `courses/sql/run.js`, which runs the queries of the SQL lessons in the page | `check-sql-run.mjs` |
+| `courses/sql/run.js`, which runs the queries of the SQL lessons in the page | serve the site (see [View locally](#view-locally)), then `check-sql-run.mjs http://localhost:8000` and `check-lessons.mjs http://localhost:8000` |
 
-A course card shows `courses/covers/<slug>.webp`, a small copy of the comic cover. `build-catalogue.mjs` stops
-if one is missing. Make it once, and again when the cover changes:
+A course card, the home page and the comics library show `courses/covers/<slug>.webp`, a small copy of the comic
+cover. `build-catalogue.mjs` and `build-comics-index.mjs` stop if one is missing. Make it once, and again when the
+cover changes. The second line is the deck cover on the home page:
 
 ```sh
 cwebp -q 80 -resize 480 640 comics/<slug>/images/0-01-cover.png -o courses/covers/<slug>.webp
+cwebp -q 80 -resize 1480 0 decks/analytics-stack/images/01-cover.png -o decks/analytics-stack/cover.webp
 ```
+
+A comic page is also stored as a lossless WebP beside its PNG: the same pixels at under half the bytes. `render.mjs`
+writes it (it needs `cwebp`: `brew install webp`), and the reader page loads it through `srcset`. The PNG stays
+as `src`, for the PDF and the search index.
 
 Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull them first. A course
 that is missing there silently gives no glossary terms.
@@ -143,6 +155,14 @@ repo of one of them into a link to its course page, and stops if it finds anothe
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
 
+For a course with an open repo, `sync-lessons.mjs` also reads the quiz files that `curriculum.yaml` names and
+puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
+questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a
+course with a private repo stays in the repo.
+
+From `learn_sql` it also copies `data/load.sql` and the CSV files that file names into `courses/sql/data/`.
+`courses/sql/run.js`, which runs the queries, is written by hand: the script reads it back before it empties the folder.
+
 ## Add a deck
 
 1. Make `decks/<slug>/` with `src/NN-*.js` (one scene script per slide), `images/` and `slides.js`.
@@ -157,10 +177,10 @@ also strips image metadata).
      [the analytics stack brief](comics/analytics-stack/BRIEF.md).
    - `src/<chapter>-<NN>-<slug>.js`: one scene script per page, with `// size: 1500x2000`,
      `// out: comics/<slug>/images/<same name>.png` and `// kit: tools/comic-kit.js` headers.
-   - `images/`: the rendered pages, and nothing else.
+   - `images/`: the rendered pages (a PNG and its WebP copy each), and nothing else.
    - `index.html`: the reader. Copy it from an existing comic, then update the title, description,
-     og tags, text, links and the `<img>` list (one per page, in file-name order, with alt text from
-     the page's "Reader gets" line).
+     og tags, text, links and the `<img>` list (one per page, in file-name order, with the PNG as `src`,
+     the WebP as `srcset` and alt text from the page's "Reader gets" line).
 2. Render the pages and build the PDF, with Node 22 (see `.nvmrc`):
 
    ```sh
@@ -170,8 +190,19 @@ also strips image metadata).
    ```
 
 3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
-4. Add its cover to the root `index.html` and a row to the Comics table above.
+4. Make its small cover (`courses/covers/<slug>.webp`, see above). To show it on the home page, add it to the root
+   `index.html`. Add a row to the Comics table above.
 5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
+
+A short comic is 12 pages about one choice: which one, and when. The steps are the same, except:
+
+- [comics/BRIEF.md](comics/BRIEF.md) holds the rules all short comics share. There is no cast page and there are no
+  chapters, so `index.html` has no chapter links.
+- `<body data-comic="<slug>" data-course="<course>">` names the folder in `courses/` that the last link opens.
+- The comic goes in `CONCEPTS` in `comics/reader.js`, not in `SERIES`, and not in `ABOUT`: its card on `/comics/` shows
+  the `<meta name="description">` of its own page.
+- It gets no row in the Comics table, because one row stands for all of them. Keep their number even: the cards stand
+  in two columns.
 
 Rules:
 

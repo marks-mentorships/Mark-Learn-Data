@@ -94,9 +94,15 @@ for speech bubbles (`cBubble`), narration (`cCaption`), name labels (`cLabel`) a
 (`cChapter`). `comics/<slug>/BRIEF.md` holds the cast, the story arc, the file naming
 (`<chapter>-<NN>-<slug>.js`) and the page rules. Read it before you draw or edit a page.
 
-The PDF binds `images/*.png` in file-name order, so `images/` must hold only pages. The `<img>` list
+The PDF binds `images/*.png` in file-name order, so `images/` must hold only pages: each PNG and the lossless
+WebP copy that `render.mjs` writes beside it (the reader loads the WebP through `srcset`). The `<img>` list
 in the comic's `index.html` is written by hand, with alt text taken from each page's
 "Reader gets" line. After adding or removing a page, update that list and rebuild the PDF.
+
+A short comic is 12 pages about one choice (which one, and when), with no cast page and no chapters.
+`comics/BRIEF.md` holds the rules all short comics share. `data-course` on the `<body>` names the course it links to,
+its line goes in `CONCEPTS` in `comics/reader.js`, not in `SERIES`, and its card on `/comics/` shows the description
+of its own page.
 
 Both PDFs live in `pdfs/` and are committed through the `.gitignore` exception `!pdfs/*.pdf`. Every
 other `*.pdf` stays ignored, so the book PDF at the root can never be committed by accident. Rebuild
