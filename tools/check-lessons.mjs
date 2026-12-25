@@ -126,9 +126,10 @@ for (const width of [1280, 390]) {
   await stays('p', 'before the first lesson');
   await goes('n', lessons[1]);
   for (const key of ['Shift', 'Control', 'Alt', 'Meta']) await stays(key + '+n', 'with a modifier key');
-  await page.evaluate(() => { const box = document.createElement('textarea'); document.querySelector('main').prepend(box); box.focus(); });
-  for (const key of ['n', 'p']) await stays(key, 'in a field');
-  assert.equal(await page.locator('textarea').inputValue(), 'np');
+  const box = page.locator('.sql-box').first(), sql = await box.inputValue(); // courses/sql/run.js
+  await box.focus();
+  for (const key of ['n', 'p']) await stays(key, 'in a SQL box');
+  assert.equal((await box.inputValue()).length, sql.length + 2);
   const questions = await page.locator('.q').all();
   assert.ok(questions.length > 1, 'this check needs a lesson with a quiz');
   for (const question of questions) {

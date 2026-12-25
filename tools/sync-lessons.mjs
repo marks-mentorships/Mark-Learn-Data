@@ -5,6 +5,7 @@
 // it is in ALLOWED and in webLessons of courses.config.json. Some of those repos are private: their
 // lessons are free to read, and the exercises stay in the repo. learn_dbt, learn_airflow and
 // learn_spark publish no lessons and must not appear in ALLOWED.
+// One exception to the rule below: from learn_sql it also copies data/load.sql and the CSV files it names.
 //
 // Only the lesson pages named by curriculum.yaml and the images they show are read, and for a course
 // with an open repo the quiz files it names: their questions go under the lessons (courses/quiz.js).
@@ -540,6 +541,23 @@ for (const repo of repos) assert.ok(webLessons.includes(ALLOWED.get(repo)), `${r
 const config = courses;
 
 const built = repos.map(repo => build(sources, repo, config));
+
+// The SQL lessons run their queries in the page. courses/sql/run.js is hand-written, so it is read back
+// before the folder is emptied. Beside it goes the data it loads, from the open learn_sql repo only:
+// load.sql and the CSV files that load.sql names. Every lesson with a SQL block loads the script.
+for (const { files } of built.filter(b => b.slug === 'sql')) {
+  const read = reader(join(sources, 'learn_sql')), load = read('data/load.sql').toString();
+  const extra = new Map([['run.js', readFileSync(join(ROOT, 'courses/sql/run.js'), 'utf8')], ['data/load.sql', load]]);
+  for (const [, csv] of load.matchAll(/'(data\/[\w-]+\.csv)'/g)) extra.set(csv, read(csv).toString());
+  const pages = [...files].filter(([path, page]) => path.startsWith('lessons/') && page.includes('class="language-sql"'));
+  assert.ok(pages.length, 'learn_sql: no lesson has a SQL block for run.js');
+  for (const [path, page] of pages) extra.set(path, page.replace('</head>', `<script src="${relative(path, 'run.js')}" defer></script>\n</head>`));
+  for (const [path, text] of extra) {
+    scan(text, `learn_sql/${path}`);
+    files.set(path, text);
+  }
+}
+
 for (const { slug, files, lessons, images, asked, placed } of built) {
   const out = join(ROOT, 'courses', slug);
   rmSync(out, { recursive: true, force: true }); // removed lessons must disappear

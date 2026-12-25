@@ -30,7 +30,7 @@ and anything else not listed here.
 
 ## Lessons and glossary terms from the courses
 
-The pages and images under `courses/<slug>/` are copied from the course repos, and
+The pages, images and data under `courses/<slug>/` are copied from the course repos, and
 `glossary/` also quotes the `GLOSSARY.md` of those repos and of learn_engine. They keep the licence
 of the repo they come from. Copyright (c) 2026 Mark Pham.
 

@@ -126,6 +126,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
+| `courses/sql/run.js`, which runs the queries of the SQL lessons in the page | serve the site (see [View locally](#view-locally)), then `check-sql-run.mjs http://localhost:8000` and `check-lessons.mjs http://localhost:8000` |
 
 A course card, the home page and the comics library show `courses/covers/<slug>.webp`, a small copy of the comic
 cover. `build-catalogue.mjs` and `build-comics-index.mjs` stop if one is missing. Make it once, and again when the
@@ -158,6 +159,9 @@ For a course with an open repo, `sync-lessons.mjs` also reads the quiz files tha
 puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
 questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a
 course with a private repo stays in the repo.
+
+From `learn_sql` it also copies `data/load.sql` and the CSV files that file names into `courses/sql/data/`.
+`courses/sql/run.js`, which runs the queries, is written by hand: the script reads it back before it empties the folder.
 
 ## Add a deck
 
