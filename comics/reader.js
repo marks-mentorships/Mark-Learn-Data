@@ -37,6 +37,8 @@
     ['scd-vs-snapshots', 'SCD types vs snapshots'],
     ['bronze-silver-gold', 'Bronze, silver, gold'],
     ['extract-vs-live', 'BI extract vs live query'],
+    ['acid-vs-eventual', 'ACID vs eventual consistency'],
+    ['tests-vs-contracts', 'Data tests vs data contracts'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/tests-vs-contracts/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Data tests vs data contracts, the short comic | Learn Data</title>
+<meta name="description" content="A test finds bad rows after they land. A contract is agreed before the data is sent. Who finds out first, and who has to fix it?">
+<meta property="og:title" content="Data tests vs data contracts, the short comic | Learn Data">
+<meta property="og:description" content="A test finds bad rows after they land. A contract is agreed before the data is sent. Who finds out first, and who has to fix it?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/tests-vs-contracts/">
+<meta property="og:image" content="https://marklearndata.com/comics/tests-vs-contracts/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Data tests vs data contracts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/tests-vs-contracts/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="tests-vs-contracts" data-course="dbt">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/tests-vs-contracts-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Data tests vs data contracts</span></h1>
+  <p class="lede">A test finds bad rows after they land. A contract is agreed before the data is sent. Who finds out first, and who has to fix it? 12 pages: scroll to read, or <a href="../../pdfs/tests-vs-contracts-comic.pdf" download>download the PDF</a> (3.1 MB). To work with it yourself, take <a href="../../courses/dbt/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A data test looks at rows after they came in, a data contract is agreed before they are sent.">
+  <img src="images/1-01-empty-on-monday.png" srcset="images/1-01-empty-on-monday.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. When the app renames a column, nothing breaks loudly. the dashboard only stops showing the new bookings.">
+  <img src="images/1-02-the-test-finds-it.png" srcset="images/1-02-the-test-finds-it.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A data test on the landed table fails before linh looks, but by then the bad rows are already in the warehouse.">
+  <img src="images/1-03-what-a-test-is.png" srcset="images/1-03-what-a-test-is.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A data test is a query that looks for bad rows, so no rows back means that it passes.">
+  <img src="images/1-04-what-a-test-cannot-do.png" srcset="images/1-04-what-a-test-cannot-do.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A test runs after the change, so it cannot warn the producer, the team that sends the data.">
+  <img src="images/1-05-the-contract.png" srcset="images/1-05-the-contract.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A data contract is a page that the producer and the consumer of the data agree on: columns, types, meaning, owner, and how a change is announced.">
+  <img src="images/1-06-stopped-at-the-source.png" srcset="images/1-06-stopped-at-the-source.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A contract check runs on the pull request in the app, so the rename stops before any data is sent and the bookings keep coming in.">
+  <img src="images/1-07-shape-or-content.png" srcset="images/1-07-shape-or-content.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. A contract check looks at the shape, the columns and types. a data test looks at the content, the rows.">
+  <img src="images/1-08-dbt-has-both.png" srcset="images/1-08-dbt-has-both.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. A dbt model contract stops the build when columns or types differ, and dbt data tests look at the rows after the build. the contract guards the tables that dbt builds, not the table of the app.">
+  <img src="images/1-09-the-price.png" srcset="images/1-09-the-price.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. A contract costs a talk and slower changes (first add the new column, later remove the old one: a parallel change), so two people in one room may not need one.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Tests for your own tables, a contract with the people who send you data, and a contract of your own when others build on your table.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A contract check catches a renamed column or a wrong type before the data is sent, a test catches a zero price or a double row after it landed.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
