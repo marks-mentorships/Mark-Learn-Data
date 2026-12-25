@@ -7,7 +7,7 @@ csSheet({title:'SQL',slug:'sql',sub:'DuckDB 2.0.1 on your own computer. tables: 
     ["duckdb homestay.duckdb -f data/load.sql","build the database. replaces its tables"],
     ["duckdb -readonly homestay.duckdb","open the shell. no query can change data"],
     [["duckdb -readonly homestay.duckdb \\","  -f exercises/stage1/pick_columns.sql"],"run the query in a file"],
-    [".tables   .quit","in the shell: list tables, leave"],
+    [".tables   .quit","in the shell: list tables, leave","apart"],
     [["SELECT title, price_per_night * 7","  AS week_price FROM listings;"],"compute a column and name it"],
     ["WHERE city_id IN (1, 2) AND is_active","both tests must be true. IN takes a list"],
     ["WHERE lower(title) LIKE '%lake%'","search text in any letter case"],

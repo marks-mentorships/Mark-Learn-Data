@@ -9,7 +9,7 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 - the comics under `comics/`: the page images, the scene scripts in
   `comics/*/src/`, each comic's `BRIEF.md`, `comics/BRIEF.md` and the link previews (`comics/*/social.png`)
 - the cheat sheets under `cheatsheets/`: the sheet images, their thumbnails, the scene scripts in
-  `cheatsheets/*/src/` and `cheatsheets/BRIEF.md`
+  `cheatsheets/*/src/`, the same entries as text on each sheet's page and `cheatsheets/BRIEF.md`
 - the PDFs in `pdfs/`, which bind those images
 - the prose in `README.md` and `GLOSSARY.md`, and the text of the home page,
   the comics library and the course catalogue (`tools/courses.config.json`)

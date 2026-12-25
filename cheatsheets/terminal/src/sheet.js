@@ -9,7 +9,7 @@ csSheet({title:'Terminal',slug:'terminal',sub:'zsh on Mac, bash on Windows (WSL)
     ['cd documents/school','go into a folder'],
     ['cd ..','go up one folder'],
     ['cd ~','go to your home folder'],
-    ['Tab   Up arrow   Ctrl + R','finish a name, last command, search history'],
+    ['Tab   Up arrow   Ctrl + R','finish a name, last command, search history','keys'],
   ]},
   {title:'make, copy, delete',items:[
     ['mkdir -p app/src','make a folder, and its parents'],
@@ -44,7 +44,7 @@ csSheet({title:'Terminal',slug:'terminal',sub:'zsh on Mac, bash on Windows (WSL)
     ["alias ll='ls -la'",'a shortcut. save it in your rc file'],
     ['export PATH="$HOME/tl-bin:$PATH"','run programs from your own folder'],
     ['source ~/.zshrc','reload settings. WSL: ~/.bashrc'],
-    [['brew install tree','sudo apt install tree'],'install a tool: Mac, then WSL'],
+    [['brew install tree','sudo apt install tree'],'install a tool: Mac, then WSL','apart'],
     ['ssh-keygen -t ed25519 -C "you@example.com"','make a key pair. share only the .pub file'],
     ['ssh -T git@github.com','test your GitHub key'],
     ['gh auth login','log in to GitHub from the terminal'],

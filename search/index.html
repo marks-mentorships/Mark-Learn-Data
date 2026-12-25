@@ -11,7 +11,7 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Search | Learn Data</title>
-<meta name="description" content="Search the Learn Data comics, slides, glossary and courses.">
+<meta name="description" content="Search the Learn Data lessons, cheat sheets, comics, slides, glossary and courses.">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
 label, #results a { font-family:var(--hand); }
@@ -19,6 +19,7 @@ input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0
 #results { list-style:none; padding:0; }
 #results li { margin:0 0 18px; }
 #results a { font-size:1.25rem; }
+#results .line a { text-underline-offset:.4em; } /* a cheat sheet line: keep the underline off its underscores */
 #results p { margin:2px 0; color:var(--grey); }
 </style>
 </head>
@@ -49,7 +50,7 @@ input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0
   <h1><span class="hi">Search</span></h1>
   <noscript><style>form { display:none; }</style><p>Search needs JavaScript. Browse the <a href="../comics/">comics</a>, <a href="../courses/">courses</a> or <a href="../glossary/">glossary</a> instead.</p></noscript>
   <form role="search">
-    <label for="q">Comics, slides, lessons, courses and terms</label>
+    <label for="q">Lessons, cheat sheets, comics, slides, courses and terms</label>
     <input id="q" name="q" type="search" autocomplete="off" autofocus>
   </form>
   <p id="status" role="status"></p>

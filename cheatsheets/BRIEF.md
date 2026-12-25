@@ -50,6 +50,12 @@ The example shows the shape only. Take your own lines from the course.
 
 - An entry is `[code, what it does]`. Code is a string, or an array for several lines. Leading spaces
   are kept.
+- Each sheet is also a page of text with copy buttons (`cheatsheets/<slug>/`). When the commands of one entry are not
+  run together (one for Mac and one for WSL, look and then delete, two flags to choose from), add `'apart'`:
+  `[['brew install tree','sudo apt install tree'],'install a tool: Mac, then WSL','apart']`. The drawing stays the same,
+  and on the page each command gets its own box and copy button. A line indented deeper than the first belongs to the
+  command above it. On a single line, put two spaces or more between the commands. An entry of keys to press gets
+  `'keys'`: no copy button.
 - Boxes fill the left column, then the right one. The kit picks the split, numbers the boxes and
   spreads the spare space, so both columns end level. You cannot place a box by hand.
 - Only the last box may have `wide:true`. It spans the page: use it for one long line or a worked example.

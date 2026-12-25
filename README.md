@@ -34,6 +34,8 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
+| `cheatsheets/` | The cheat sheets, one per course | `tools/build-cheatsheets-index.mjs` |
+| `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` (on top of `courses/lessons.css`) by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
 | `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
 | `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
@@ -65,7 +67,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. `courses/quiz.js` runs the questions under a lesson. |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. `courses/quiz.js` runs the questions under a lesson. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting; the phone drawer, copy buttons and read lessons; fonts and logo. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
@@ -112,6 +114,7 @@ SRC=..                                    # the folder that holds up-to-date cou
 node tools/nav.mjs                        # header, footer and banner in the pages made by hand
 node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
+node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
 node tools/build-search.mjs               # search/index.json
@@ -124,6 +127,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | The header, footer or banner (`tools/nav.mjs`) | everything |
 | A page added or removed | `build-sitemap.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
+| A cheat sheet (`cheatsheets/<slug>/src/sheet.js`) | `build-cheatsheets-index.mjs`, `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
 | A `GLOSSARY.md` | `build-glossary.mjs`, `build-search.mjs` |
 | `courses/sql/run.js`, which runs the queries of the SQL lessons in the page | serve the site (see [View locally](#view-locally)), then `check-sql-run.mjs http://localhost:8000` and `check-lessons.mjs http://localhost:8000` |

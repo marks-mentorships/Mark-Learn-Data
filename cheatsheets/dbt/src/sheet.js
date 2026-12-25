@@ -27,7 +27,7 @@ csSheet({title:'dbt',slug:'dbt',sub:'dbt Core 1.11 with DuckDB. run the commands
     ['tests: [unique, not_null]','under a column in a .yml file'],
     [['- accepted_values:','    values: [placed, shipped, completed,','      return_pending, returned]'],'under tests: only these values'],
     [['- relationships:',"    to: ref('dim_customers')",'    field: customer_id'],'under tests: every key exists there'],
-    [['dbt test --select staging','dbt test --select test_type:singular'],'a folder; your .sql in tests/ (0 rows: pass)'],
+    [['dbt test --select staging','dbt test --select test_type:singular'],'a folder; your .sql in tests/ (0 rows: pass)','apart'],
   ]},
   {title:'materializations and history',items:[
     ["{{ config(materialized='table') }}",'or view, ephemeral, incremental'],

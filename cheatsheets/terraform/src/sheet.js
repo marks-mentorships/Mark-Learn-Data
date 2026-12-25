@@ -29,7 +29,7 @@ csSheet({title:'Terraform',slug:'terraform',sub:'Terraform 1.11 or newer (below 
   ]},
   {title:'data lake on S3 (LocalStack)',items:[
     [['resource "aws_s3_object" "fees" {','  bucket = aws_s3_bucket.demo.id','  key    = "bronze/config/fees.csv"','  source = "config/fees.csv"','  etag   = filemd5("config/fees.csv")','}'],'upload a file. etag notices edits'],
-    [['arn:aws:s3:::homestay-lake','arn:aws:s3:::homestay-lake/gold/*'],'s3:ListBucket needs line 1, GetObject line 2'],
+    [['arn:aws:s3:::homestay-lake','arn:aws:s3:::homestay-lake/gold/*'],'s3:ListBucket needs line 1, GetObject line 2','apart'],
   ]},
   {title:'import, drift, shared state',items:[
     [['import {','  to = aws_s3_bucket.reports','  id = "homestay-lesson8-reports"','}'],'adopt a real thing. write its resource too'],
@@ -39,6 +39,6 @@ csSheet({title:'Terraform',slug:'terraform',sub:'Terraform 1.11 or newer (below 
     ['terraform force-unlock LOCK_ID','only when nobody is still working'],
   ]},
   {title:'put it together: check, save the plan, review it, apply it',wide:true,items:[
-    [['terraform fmt -check -recursive && terraform validate && terraform test','terraform plan -out=release.tfplan && terraform show release.tfplan','terraform apply release.tfplan   # exactly that file, no question asked'],'run init first. a plan file can hold secrets: never commit it'],
+    [['terraform fmt -check -recursive && terraform validate && terraform test','terraform plan -out=release.tfplan && terraform show release.tfplan','terraform apply release.tfplan   # exactly that file, no question asked'],'run init first. a plan file can hold secrets: never commit it','apart'],
   ]},
 ]});

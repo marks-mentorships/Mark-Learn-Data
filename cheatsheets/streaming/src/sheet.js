@@ -21,7 +21,7 @@ csSheet({title:'Streaming',slug:'streaming',sub:'Redpanda 26.3.2, confluent-kafk
     [['p = Producer({','  "bootstrap.servers": "127.0.0.1:19092",','  "partitioner": "murmur2_random"})'],'the setting gives the same partitions as Java'],
     [['p.produce("orders", key=key.encode(),','  value=json.dumps(event).encode(),','  on_delivery=on_delivery)'],'same key, same partition, order kept'],
     [['def on_delivery(err, msg):','    if err: print(f"refused: {err}")'],'runs once per message: did it arrive?'],
-    [['p.poll(0)    # inside the loop','p.flush()    # once, at the end'],'no flush(): messages can be lost'],
+    [['p.poll(0)    # inside the loop','p.flush()    # once, at the end'],'no flush(): messages can be lost','apart'],
   ]},
   {title:'consume in Python',items:[
     [['c = Consumer({"group.id": "billing",','  "bootstrap.servers": "127.0.0.1:19092",','  "auto.offset.reset": "earliest",','  "enable.auto.commit": False})','c.subscribe(["orders"])'],'a new group starts at the oldest message'],
