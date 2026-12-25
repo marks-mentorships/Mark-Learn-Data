@@ -8,6 +8,8 @@
   <url><loc>https://marklearndata.com/comics/airflow/</loc></url>
   <url><loc>https://marklearndata.com/comics/analytics-stack/</loc></url>
   <url><loc>https://marklearndata.com/comics/app-db-vs-warehouse/</loc></url>
+  <url><loc>https://marklearndata.com/comics/append-overwrite-merge/</loc></url>
+  <url><loc>https://marklearndata.com/comics/batch-vs-streaming/</loc></url>
   <url><loc>https://marklearndata.com/comics/bronze-silver-gold/</loc></url>
   <url><loc>https://marklearndata.com/comics/capstone/</loc></url>
   <url><loc>https://marklearndata.com/comics/cicd/</loc></url>
@@ -18,25 +20,31 @@
   <url><loc>https://marklearndata.com/comics/docker/</loc></url>
   <url><loc>https://marklearndata.com/comics/etl-vs-elt/</loc></url>
   <url><loc>https://marklearndata.com/comics/extract-vs-live/</loc></url>
+  <url><loc>https://marklearndata.com/comics/four-data-jobs/</loc></url>
   <url><loc>https://marklearndata.com/comics/full-incremental-cdc/</loc></url>
   <url><loc>https://marklearndata.com/comics/git-github/</loc></url>
+  <url><loc>https://marklearndata.com/comics/hash-mask-encrypt/</loc></url>
   <url><loc>https://marklearndata.com/comics/index-vs-partition/</loc></url>
   <url><loc>https://marklearndata.com/comics/ingestion/</loc></url>
   <url><loc>https://marklearndata.com/comics/kimball-vs-inmon/</loc></url>
   <url><loc>https://marklearndata.com/comics/lake-warehouse-lakehouse/</loc></url>
   <url><loc>https://marklearndata.com/comics/normal-forms/</loc></url>
+  <url><loc>https://marklearndata.com/comics/prompt-rag-fine-tuning/</loc></url>
   <url><loc>https://marklearndata.com/comics/python/</loc></url>
   <url><loc>https://marklearndata.com/comics/scd-vs-snapshots/</loc></url>
   <url><loc>https://marklearndata.com/comics/single-node-vs-distributed/</loc></url>
   <url><loc>https://marklearndata.com/comics/snowflake/</loc></url>
   <url><loc>https://marklearndata.com/comics/spark/</loc></url>
+  <url><loc>https://marklearndata.com/comics/sql-vs-nosql/</loc></url>
   <url><loc>https://marklearndata.com/comics/sql/</loc></url>
   <url><loc>https://marklearndata.com/comics/star-vs-snowflake/</loc></url>
   <url><loc>https://marklearndata.com/comics/streaming/</loc></url>
   <url><loc>https://marklearndata.com/comics/terminal/</loc></url>
   <url><loc>https://marklearndata.com/comics/terraform/</loc></url>
   <url><loc>https://marklearndata.com/comics/tests-vs-contracts/</loc></url>
+  <url><loc>https://marklearndata.com/comics/timestamps/</loc></url>
   <url><loc>https://marklearndata.com/comics/traditional-vs-cloud-warehouse/</loc></url>
+  <url><loc>https://marklearndata.com/comics/vm-container-serverless/</loc></url>
   <url><loc>https://marklearndata.com/courses/</loc></url>
   <url><loc>https://marklearndata.com/courses/ai-agents/</loc></url>
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage0/agent_dbt_snowflake.html</loc></url>

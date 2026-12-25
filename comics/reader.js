@@ -23,22 +23,30 @@
   ];
   // the short comics, in the same format; the <body> of each one names its course in data-course
   const CONCEPTS = [
+    ['four-data-jobs', 'Four data jobs, one booking'],
     ['app-db-vs-warehouse', 'App database vs warehouse'],
+    ['sql-vs-nosql', 'SQL vs NoSQL'],
     ['index-vs-partition', 'Index, partition, cluster'],
+    ['acid-vs-eventual', 'ACID vs eventual consistency'],
     ['single-node-vs-distributed', 'Single node vs distributed'],
+    ['vm-container-serverless', 'VM, container, serverless'],
     ['traditional-vs-cloud-warehouse', 'Traditional vs cloud warehouse'],
     ['csv-vs-parquet', 'CSV vs Parquet'],
     ['lake-warehouse-lakehouse', 'Lake, warehouse, lakehouse'],
     ['etl-vs-elt', 'ETL vs ELT'],
     ['full-incremental-cdc', 'Full load, incremental, CDC'],
+    ['append-overwrite-merge', 'Append, overwrite, merge'],
+    ['batch-vs-streaming', 'Batch vs streaming'],
+    ['timestamps', 'Timestamps and time zones'],
     ['normal-forms', 'Normal forms 1, 2, 3'],
     ['star-vs-snowflake', 'Star vs snowflake schema'],
     ['kimball-vs-inmon', 'Kimball vs Inmon'],
     ['scd-vs-snapshots', 'SCD types vs snapshots'],
     ['bronze-silver-gold', 'Bronze, silver, gold'],
     ['extract-vs-live', 'BI extract vs live query'],
-    ['acid-vs-eventual', 'ACID vs eventual consistency'],
     ['tests-vs-contracts', 'Data tests vs data contracts'],
+    ['hash-mask-encrypt', 'Hash, mask, encrypt'],
+    ['prompt-rag-fine-tuning', 'Prompt, RAG, fine-tuning'],
   ];
   const pagesBox = document.querySelector('.pages');
   if (!pagesBox) return;
