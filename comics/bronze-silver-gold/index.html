@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/bronze-silver-gold/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Bronze, silver, gold, the short comic | Learn Data</title>
+<meta name="description" content="Two sets of names for one idea: keep it raw, clean it once, shape it for the people who ask. One messy row climbs three shelves and shows where staging belongs.">
+<meta property="og:title" content="Bronze, silver, gold, the short comic | Learn Data">
+<meta property="og:description" content="Two sets of names for one idea: keep it raw, clean it once, shape it for the people who ask. One messy row climbs three shelves and shows where staging belongs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/bronze-silver-gold/">
+<meta property="og:image" content="https://marklearndata.com/comics/bronze-silver-gold/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Bronze, silver, gold.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/bronze-silver-gold/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="bronze-silver-gold" data-course="dbt">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/bronze-silver-gold-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Bronze, silver, gold</span></h1>
+  <p class="lede">Two sets of names for one idea: keep it raw, clean it once, shape it for the people who ask. One messy row climbs three shelves and shows where staging belongs. 12 pages: scroll to read, or <a href="../../pdfs/bronze-silver-gold-comic.pdf" download>download the PDF</a> (3.3 MB). To work with it yourself, take <a href="../../courses/dbt/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. Bronze keeps a row as it came, silver cleans it, and gold turns it into a number people can use.">
+  <img src="images/1-01-which-table.png" srcset="images/1-01-which-table.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. Table names like new, clean and final do not tell you what is inside. Layers give every table a known place.">
+  <img src="images/1-02-one-messy-row.png" srcset="images/1-02-one-messy-row.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. Raw data is messy. This one row has a typo in the city, a number typed as text with commas, and a second copy.">
+  <img src="images/1-03-bronze-is-raw.png" srcset="images/1-03-bronze-is-raw.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. Bronze, or raw, keeps the data as it came, with the file name and the load time. Never edit it, so you can always build the rest again.">
+  <img src="images/1-04-staging.png" srcset="images/1-04-staging.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. A staging model belongs to one source table. It gives new names and the right types, and as a rule it has no joins.">
+  <img src="images/1-05-silver.png" srcset="images/1-05-silver.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. Silver is cleaned, deduplicated and matched across sources: one row per real thing, here one row per ad.">
+  <img src="images/1-06-gold-is-marts.png" srcset="images/1-06-gold-is-marts.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. Gold, or marts, holds facts, dimensions and totals, shaped for the people who ask.">
+  <img src="images/1-07-side-by-side.png" srcset="images/1-07-side-by-side.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. In the medallion architecture the layers are bronze, silver and gold. In dbt they are the raw tables, staging and intermediate, and marts. dbt staging is roughly silver, not bronze.">
+  <img src="images/1-08-three-promises.png" srcset="images/1-08-three-promises.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Bronze promises that nothing is lost, silver one row per thing with the right types, gold numbers that the business agreed on.">
+  <img src="images/1-09-who-reads-what.png" srcset="images/1-09-who-reads-what.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Dashboards read gold, analysts also work in silver, and engineers look after bronze. Nobody puts a chart on bronze.">
+  <img src="images/1-10-how-many.png" srcset="images/1-10-how-many.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Three layers are a habit, not a law. A layer that only copies a table under a new name is one more thing to run. Use the names of your team’s tool.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. Keep the raw rows, clean them once in the middle, and let people read the top. Raw is bronze. In dbt, staging is not.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>

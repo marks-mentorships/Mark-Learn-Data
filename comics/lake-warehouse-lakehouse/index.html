@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- chrome:head -->
+<link rel="canonical" href="https://marklearndata.com/comics/lake-warehouse-lakehouse/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../site.css">
+<script src="../../consent.js"></script>
+<script src="../../site.js" defer></script>
+<!-- /chrome:head -->
+<title>Lake, warehouse, lakehouse, the short comic | Learn Data</title>
+<meta name="description" content="A lake keeps any file, a warehouse keeps tables, a lakehouse puts a list on the lake so its files act like tables. Which one for bookings, logs and photos?">
+<meta property="og:title" content="Lake, warehouse, lakehouse, the short comic | Learn Data">
+<meta property="og:description" content="A lake keeps any file, a warehouse keeps tables, a lakehouse puts a list on the lake so its files act like tables. Which one for bookings, logs and photos?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/comics/lake-warehouse-lakehouse/">
+<meta property="og:image" content="https://marklearndata.com/comics/lake-warehouse-lakehouse/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the short comic Lake, warehouse, lakehouse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marklearndata.com/comics/lake-warehouse-lakehouse/social.png">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head>
+<body data-comic="lake-warehouse-lakehouse" data-course="snowflake">
+<!-- chrome:top -->
+<a class="skip-link" href="#content">skip to content</a>
+<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<header class="site-header">
+  <a class="brand" href="../../">
+    <img src="../../assets/img/logo.png" alt="" width="44" height="44">
+    <span class="hand">Mark Learn Data</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a href="../../courses/">courses</a>
+    <a href="../../comics/" aria-current="true">comics</a>
+    <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../glossary/">glossary</a>
+    <a href="../../search/">search</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+  </div>
+</header>
+<span id="content"></span>
+<!-- /chrome:top -->
+<div class="bar">
+  <a href="../../">&larr; Learn Data</a>
+  <span class="title">Data modeling, the comic</span>
+  <a href="../../pdfs/lake-warehouse-lakehouse-comic.pdf" download>download PDF</a>
+</div>
+<main>
+  <h1><span class="hi">Lake, warehouse, lakehouse</span></h1>
+  <p class="lede">A lake keeps any file, a warehouse keeps tables, a lakehouse puts a list on the lake so its files act like tables. Which one for bookings, logs and photos? 12 pages: scroll to read, or <a href="../../pdfs/lake-warehouse-lakehouse-comic.pdf" download>download the PDF</a> (3.3 MB). To work with it yourself, take <a href="../../courses/snowflake/">the course</a>.</p>
+  <div class="pages">
+  <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. A warehouse keeps tidy tables, a lake keeps loose files, and a lakehouse is built on the files of the lake. this comic helps you choose.">
+  <img src="images/1-01-three-things-to-keep.png" srcset="images/1-01-three-things-to-keep.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. Data comes in different shapes: a table with columns, a log with lines of text, and photos. first ask what you want to keep, then where.">
+  <img src="images/1-02-the-warehouse-asks-first.png" srcset="images/1-02-the-warehouse-asks-first.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 3. A warehouse usually wants the columns and their types before the first row comes in. this is called schema-on-write.">
+  <img src="images/1-03-the-lake-asks-later.png" srcset="images/1-03-the-lake-asks-later.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 4. A lake is cheap storage that takes any file as it is, and somebody decides what it means when they read it. this is called schema-on-read.">
+  <img src="images/1-04-the-swamp.png" srcset="images/1-04-the-swamp.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 5. When nobody writes down what the files are, who owns them and which one is right, a lake turns into a data swamp: cheap to fill, hard to use.">
+  <img src="images/1-05-half-a-day.png" srcset="images/1-05-half-a-day.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 6. A folder has no &quot;all or nothing&quot;. when a job stops after three of five files, a reader counts half a day.">
+  <img src="images/1-06-the-list.png" srcset="images/1-06-the-list.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 7. A table format, such as Iceberg, Delta Lake or Hudi, keeps a list of the files that are the table now. a write swaps the list in one step (atomic), so readers see all of it or none. in Iceberg one such list is a snapshot.">
+  <img src="images/1-07-old-lists-stay.png" srcset="images/1-07-old-lists-stay.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 8. The old lists stay for a while, so you can read the table as it was yesterday. this is called time travel.">
+  <img src="images/1-08-the-chores.png" srcset="images/1-08-the-chores.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 9. Files on a lake need care: someone joins the small ones (compaction), removes old lists and files, and runs the catalog that knows which list is the table now.">
+  <img src="images/1-09-the-names-blur.png" srcset="images/1-09-the-names-blur.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 10. Warehouses read open tables and lakes have tables too. so do not ask for the name: ask who manages the files and which engines need them.">
+  <img src="images/1-10-which-one-when.png" srcset="images/1-10-which-one-when.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 11. Mostly tables, SQL and a small team: warehouse. photos, logs and raw files: lake. very big tables that several engines share: lakehouse. many teams use a lake and a warehouse together.">
+  <img src="images/1-11-what-an-learned.png" srcset="images/1-11-what-an-learned.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 12. A lake stores any file, a warehouse manages tables, and a lakehouse adds a table format, so the files of the lake act like tables.">
+  </div>
+<!-- chrome:mentor -->
+<aside class="mentor-call card hand">
+  <p>stuck? work on it with Mark</p>
+  <a class="btn" href="https://markmentorship.com/#note">write your note</a>
+</aside>
+<!-- /chrome:mentor -->
+  <footer>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<!-- chrome:bottom -->
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+<!-- /chrome:bottom -->
+</body>
+</html>
