@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 3 of 20</nav>
   <article>
 <h1>The raw layer</h1>
 <p>Tuan gave you three files. In this stage you copy them into the warehouse.</p>
 <p>The first copy is called the <strong>raw layer</strong>: the data exactly as it arrived, typos included. You clean it later.</p>
-<p><img alt="city_sheet.csv on the left and raw.city_sheet on the right hold the same six rows, including Hanio and 12,5. The table has one extra column, _loaded_at." src="../../images/stage1/raw_layer/01_as_it_arrived.png" loading="lazy"></p>
+<p><img alt="city_sheet.csv on the left and raw.city_sheet on the right hold the same six rows, including Hanio and 12,5. The table has one extra column, _loaded_at." src="../../images/stage1/raw_layer/01_as_it_arrived.png" width="2000" height="1000" loading="lazy"></p>
 <h2>DuckDB is one file</h2>
 <p>The warehouse is one DuckDB file, <code>stack/warehouse/homestay.duckdb</code>. There is no server to start. Python opens the file:</p>
 <pre><code class="language-python">from pipeline.warehouse import connect
@@ -143,8 +143,16 @@ from ...
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Load a CSV file into the raw layer</li>
+      <li>Stop when a file has changed shape</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/stack_tour.html"><span>&larr; Previous</span> A tour of the stack folder</a><a rel="next" href="safe_reloads.html"><span>Next &rarr;</span> Loading again without breaking anything</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

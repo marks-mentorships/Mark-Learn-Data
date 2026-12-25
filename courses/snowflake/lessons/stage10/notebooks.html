@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 38 of 62</nav>
   <article>
 <h1>Notebooks in Workspaces</h1>
 <p>A notebook mixes code, results and charts in one file you run a cell at a time. Snowflake’s notebooks live in <strong>Workspaces</strong>, the same place as the <code>COURSE_WS</code> workspace you made in Stage 0. They are standard Jupyter <code>.ipynb</code> files, so a notebook you write on your laptop opens there unchanged.</p>
@@ -92,7 +92,7 @@ PUT file://exercises/stage10/explore_orders.ipynb 'snow://workspace/LEARN_SNOWFL
 ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 </code></pre>
 <p>The same three steps as Stage 0: a live version to take the upload, the <code>PUT</code>, and the <code>COMMIT</code> that publishes the file and ends the live version. The file lands at <code>notebooks/explore_orders.ipynb</code>. <code>AUTO_COMPRESS = FALSE</code> keeps it a plain <code>.ipynb</code>, and <code>OVERWRITE = TRUE</code> lets you push it again after an edit. The Stage 7 dbt project used the same form for its folders.</p>
-<p><img alt="The graded step puts explore_orders.ipynb into COURSE_WS under notebooks/ with ADD LIVE VERSION, PUT and COMMIT; running it is optional, needs a notebook service on the container runtime that may not start on a trial, and charts 67 completed, 13 shipped, 13 placed, 4 returned and 2 return_pending orders." src="../../images/stage10/notebooks/notebook_flow.png" loading="lazy"></p>
+<p><img alt="The graded step puts explore_orders.ipynb into COURSE_WS under notebooks/ with ADD LIVE VERSION, PUT and COMMIT; running it is optional, needs a notebook service on the container runtime that may not start on a trial, and charts 67 completed, 13 shipped, 13 placed, 4 returned and 2 return_pending orders." src="../../images/stage10/notebooks/notebook_flow.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>No live version.</strong> A <code>PUT</code> into a workspace without <code>ADD LIVE VERSION</code> fails.</li>
@@ -118,8 +118,15 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 <li>Set up external access for Snowflake Notebooks: https://docs.snowflake.com/en/user-guide/ui-snowsight/notebooks-external-access</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Push a notebook to the course workspace</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowpark.html"><span>&larr; Previous</span> Snowpark DataFrames and stored procedures</a><a rel="next" href="../stage11/snowflake_dashboards.html"><span>Next &rarr;</span> Snowflake Dashboards</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

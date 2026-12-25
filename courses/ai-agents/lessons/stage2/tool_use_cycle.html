@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 11 of 23</nav>
   <article>
 <h1>The tool use cycle</h1>
 <blockquote>
@@ -120,7 +120,7 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
 </tr>
 </tbody>
 </table>
-<p><img alt="The assistant reply holds a tool_use block with id toolu_01A, the next user message holds a tool_result with the same tool_use_id and the rows [[99]], and Claude then answers that there are 99 rows with stop_reason end_turn." src="../../images/stage2/tool_use_cycle/message_cycle.png" loading="lazy"></p>
+<p><img alt="The assistant reply holds a tool_use block with id toolu_01A, the next user message holds a tool_result with the same tool_use_id and the rows [[99]], and Claude then answers that there are 99 rows with stop_reason end_turn." src="../../images/stage2/tool_use_cycle/message_cycle.png" width="2000" height="1350" loading="lazy"></p>
 <p>The API is strict about this shape (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">handling tool calls</a>). The results must come straight after the assistant message that asked for them, with nothing in between. Every <code>tool_use</code> block needs its <code>tool_result</code>, even when the tool failed. In the user message, the <code>tool_result</code> blocks come first; any text you add goes after them.</p>
 <p>Send the same <code>tools</code> and <code>system</code> on the second call. Claude may want to call another tool after seeing the results. In this exercise you stop after one round trip anyway and return whatever text came back. Stage 3 turns the round trip into a loop that keeps going until Claude is done.</p>
 <h2>What the check costs</h2>
@@ -134,7 +134,7 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
 <li><strong>Forcing a tool here.</strong> With <code>tool_choice={"type": "any"}</code> on the second call, Claude must call a tool again and never answers in text. Leave it out.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="In answer, call 1 asks for a tool, your code runs run_sql on Snowflake and gets the rows [[99]], call 2 sends the question, the first reply and the results back, and Claude answers with 99, with no third call; if call 1 has no tool_use you return its text." src="../../images/stage2/tool_round_trip/two_calls.png" loading="lazy"></p>
+<p><img alt="In answer, call 1 asks for a tool, your code runs run_sql on Snowflake and gets the rows [[99]], call 2 sends the question, the first reply and the results back, and Claude answers with 99, with no third call; if call 1 has no tool_use you return its text." src="../../images/stage2/tool_round_trip/two_calls.png" width="2000" height="1150" loading="lazy"></p>
 <ol>
 <li>Open <code>exercises/stage2/tool_round_trip.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code> and <code>describe_table</code> are ready-made.</li>
 <li>Write <code>answer</code>: the first call, run the tools, the second call, return the text. Press <code>v</code>.</li>
@@ -142,8 +142,15 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
 </ol>
 <p>If the fixed tests pass but the live answer has no 99, Claude probably spent its one round trip on <code>describe_table</code> and answered without counting. Press <code>v</code> again. Stage 3 removes the one-round-trip limit.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>One tool round trip</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="tool_schemas.html"><span>&larr; Previous</span> Tools Claude can call</a><a rel="next" href="../stage3/agent_loop.html"><span>Next &rarr;</span> The agent loop</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 8 of 19</nav>
   <article>
 <h1>Input metrics, output metrics and guardrails</h1>
 <h2>Output metrics</h2>
@@ -48,7 +48,7 @@
 <h2>Guardrails</h2>
 <p>A <strong>guardrail</strong> is a metric that must not get worse while you push another one.</p>
 <p>Say Bao’s team pushes paid bookings up with an offer that people book and then cancel. Bookings go up, and so does the <strong>cancellation rate</strong>. That is not a win.</p>
-<p><img alt="A blue arrow pushes paid bookings up. Beside it, a rail marks the 8 percent limit for the cancellation rate. January 2026 at 7.8 percent and March at 7.2 percent are under the rail. February at 8.7 percent is above it and highlighted." src="../../images/stage3/guardrails/01_guardrail_rail.png" loading="lazy"></p>
+<p><img alt="A blue arrow pushes paid bookings up. Beside it, a rail marks the 8 percent limit for the cancellation rate. January 2026 at 7.8 percent and March at 7.2 percent are under the rail. February at 8.7 percent is above it and highlighted." src="../../images/stage3/guardrails/01_guardrail_rail.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Choose a small set</h2>
 <ul>
 <li><strong>One output metric</strong>: paid revenue</li>
@@ -114,6 +114,13 @@ ORDER BY status;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>A guardrail metric</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -144,7 +151,7 @@ ORDER BY status;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="metric_trees.html"><span>&larr; Previous</span> Break a metric into branches</a><a rel="next" href="../stage4/question_to_chart.html"><span>Next &rarr;</span> From question to chart</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 44 of 53</nav>
   <article>
 <h1>Detached HEAD</h1>
 <h2>What HEAD points at</h2>
 <p><code>HEAD</code> is the pointer for “where you are now”. Normally it points at a <strong>branch</strong>, and the branch points at a commit. When you commit, the branch moves forward and <code>HEAD</code> goes with it.</p>
 <p>A <strong>detached HEAD</strong> means <code>HEAD</code> points straight at a commit, with no branch in between.</p>
-<p><img alt="Two pictures. Normal: HEAD points at main, and main points at commit 0f9ae69 Start 1.1 work. Detached: HEAD, highlighted, points straight at commit 8a66ff9 Add login, while main stays at 0f9ae69." src="../../images/stage9/detached_head/01_head_two_ways.png" loading="lazy"></p>
+<p><img alt="Two pictures. Normal: HEAD points at main, and main points at commit 0f9ae69 Start 1.1 work. Detached: HEAD, highlighted, points straight at commit 8a66ff9 Add login, while main stays at 0f9ae69." src="../../images/stage9/detached_head/01_head_two_ways.png" width="2000" height="1000" loading="lazy"></p>
 <h2>How you get there</h2>
 <p>You detach on purpose to look at an old commit:</p>
 <pre><code class="language-bash">git switch --detach 8a66ff9
@@ -81,7 +81,7 @@ Turn off this advice by setting config variable advice.detachedHead to false
 </code></pre>
 <p>Read the middle part. Commits you make here belong to no branch. Switch away and they are easy to lose.</p>
 <p><strong>Other ways to land here.</strong> <code>git bisect</code> checks out each commit it tests, so you are detached during a bisect. <code>git rebase</code> and merge conflicts in a rebase also detach <code>HEAD</code> for a while. In every case Git puts you back on the branch when it finishes.</p>
-<p><img alt="Three boxes. git switch --detach hash looks at an old commit. git checkout v1.0.0 checks out a tag. git bisect start has bisect move HEAD for you. Each leads to HEAD detached at. The way back is git switch main, or git bisect reset for bisect." src="../../images/stage9/detached_head/03_three_ways.png" loading="lazy"></p>
+<p><img alt="Three boxes. git switch --detach hash looks at an old commit. git checkout v1.0.0 checks out a tag. git bisect start has bisect move HEAD for you. Each leads to HEAD detached at. The way back is git switch main, or git bisect reset for bisect." src="../../images/stage9/detached_head/03_three_ways.png" width="2000" height="900" loading="lazy"></p>
 <h2>Commits made while detached</h2>
 <p>You can commit on a detached <code>HEAD</code>. It works, but the new commit has no branch name:</p>
 <pre><code class="language-bash">git switch --detach 8a66ff9
@@ -111,7 +111,7 @@ Switched to branch 'main'
 <p>If you already left, the warning printed the hash, and the reflog from the last lesson lists it too:</p>
 <pre><code class="language-bash">git branch dark-mode b332a2d
 </code></pre>
-<p><img alt="A commit b332a2d Try dark mode, dashed and highlighted, hangs off 8a66ff9 Add login while main sits at 0f9ae69. After git switch main no name points at b332a2d. A blue branch dark-mode, made with git switch -c dark-mode, points at it." src="../../images/stage9/detached_head/02_lost_commit.png" loading="lazy"></p>
+<p><img alt="A commit b332a2d Try dark mode, dashed and highlighted, hangs off 8a66ff9 Add login while main sits at 0f9ae69. After git switch main no name points at b332a2d. A blue branch dark-mode, made with git switch -c dark-mode, points at it." src="../../images/stage9/detached_head/02_lost_commit.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Get back</h2>
 <pre><code class="language-bash">git switch main
 </code></pre>
@@ -156,7 +156,7 @@ Switched to branch 'main'
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="bisect_bug.html"><span>&larr; Previous</span> git bisect: find the commit that broke it</a><a rel="next" href="tag_versions.html"><span>Next &rarr;</span> Tags: name a version</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

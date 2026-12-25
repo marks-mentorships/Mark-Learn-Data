@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 3 of 19</nav>
   <article>
 <h1>Reading and writing HCL</h1>
 <p>Terraform files end in <code>.tf</code>. Their language is called <strong>HCL</strong>.</p>
 <h2>Blocks</h2>
 <p>A <strong>block</strong> has a type, some labels and a body between <code>{</code> and <code>}</code>.</p>
-<p><img alt="A block in main.tf: resource is the block type, local_file is the resource type, readme is your own name, and filename = &quot;lake/README.md&quot; is an argument. local_file and readme join into the address local_file.readme." src="../../images/stage0/hcl_syntax/01_parts_of_a_block.png" loading="lazy"></p>
+<p><img alt="A block in main.tf: resource is the block type, local_file is the resource type, readme is your own name, and filename = &quot;lake/README.md&quot; is an argument. local_file and readme join into the address local_file.readme." src="../../images/stage0/hcl_syntax/01_parts_of_a_block.png" width="2000" height="1100" loading="lazy"></p>
 <p>In a <code>resource</code> block, the first label is the <strong>resource type</strong>. The provider decides which types exist. The second label is <strong>your name</strong> for this resource. Together they make its <strong>address</strong>: <code>local_file.readme</code>.</p>
 <h2>Arguments</h2>
 <p>An <strong>argument</strong> is <code>name = value</code>, inside a block.</p>
@@ -122,8 +122,15 @@ access, specifying the resource name.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Fix the HCL</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="install_tools.html"><span>&larr; Previous</span> Install the tools</a><a rel="next" href="../stage1/plan_and_apply.html"><span>Next &rarr;</span> Write, plan, apply</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

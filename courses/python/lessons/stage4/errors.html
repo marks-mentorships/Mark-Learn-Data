@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 11 of 21</nav>
   <article>
 <h1>Errors: catch and raise</h1>
 <p>Real files have bad values in them. This page shows how to handle the errors you expect, and how to stop your script on the ones you do not.</p>
@@ -115,7 +115,7 @@ good: 2 bad: 1
 <li><code>as error</code> gives the error a name, so you can print its message.</li>
 </ul>
 <p>The picture adds two rows to this example. <code>B4</code> is one more good row. <code>B5</code> has no <code>nights</code> key at all. That is not a bad value but a broken file, so <code>except ValueError</code> does not catch it and the script stops.</p>
-<p><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.png" loading="lazy"></p>
+<p><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Raise your own</h2>
 <p><code>raise</code> makes an error yourself. Use it when the input is wrong and the script must not go on.</p>
 <pre><code class="language-python">def nightly_price(amount, nights):
@@ -184,6 +184,14 @@ ValueError: nights must be 1 or more, got 0
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Keep the good rows, collect the bad ones</li>
+      <li>Refuse a bad file</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -214,7 +222,7 @@ ValueError: nights must be 1 or more, got 0
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_csv_json.html"><span>&larr; Previous</span> Text, CSV and JSON files</a><a rel="next" href="../stage5/dataframes.html"><span>Next &rarr;</span> DataFrames</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

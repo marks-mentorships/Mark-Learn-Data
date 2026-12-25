@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 21 of 23</nav>
   <article>
 <h1>Why evals</h1>
 <blockquote>
@@ -76,7 +76,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="The question &quot;How many orders are completed?&quot; gives two runs: run 1 writes STATUS = 'completed' and answers &quot;There are 67 completed orders.&quot;, run 2 writes STATUS LIKE 'compl%' and answers &quot;- 67 completed orders&quot;. Both are right but worded differently, so one run proves little. An eval keeps many questions: the cases (eval_set.py, a question and its true answer from SQL) go to the runner (run_evals.py, which asks the agent every question and grades each), which uses the grader (grade.py, pass or fail with a reason), and the result is a pass rate such as 5 of 6, to compare before and after a change." src="../../images/stage7/why_evals/one_run_not_enough.png" loading="lazy"></p>
+<p><img alt="The question &quot;How many orders are completed?&quot; gives two runs: run 1 writes STATUS = 'completed' and answers &quot;There are 67 completed orders.&quot;, run 2 writes STATUS LIKE 'compl%' and answers &quot;- 67 completed orders&quot;. Both are right but worded differently, so one run proves little. An eval keeps many questions: the cases (eval_set.py, a question and its true answer from SQL) go to the runner (run_evals.py, which asks the agent every question and grades each), which uses the grader (grade.py, pass or fail with a reason), and the result is a pass rate such as 5 of 6, to compare before and after a change." src="../../images/stage7/why_evals/one_run_not_enough.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Ground truth from SQL</h2>
 <p>Where does the true answer come from? You could type it in: <code>{"question": "How many orders?", "expected": 99}</code>. That works until someone loads one more row. Then your eval says the agent is wrong when it is right, and you trust the eval less every time it cries wolf. A typo does the same thing from day one.</p>
 <p>Your data already knows the answer. Write the query that gives it, and let Snowflake compute <code>expected</code>:</p>
@@ -126,8 +126,15 @@
 <li>The live check calls <code>summary(conn)</code>, which runs <code>prepare</code> and your <code>build_cases</code>, and expects <code>order_count</code> to be 99 and at least 5 cases. If it is not 99, run your SQL in a worksheet and check the table name.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Ground truth from SQL</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/mcp_tools_ai_gateway.html"><span>&larr; Previous</span> MCP &amp; tools and AI Gateway</a><a rel="next" href="grading_answers.html"><span>Next &rarr;</span> Grading answers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

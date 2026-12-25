@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 19 of 20</nav>
   <article>
 <h1>Deploy without breaking what works</h1>
 <p>The checks passed and the change is merged. Nobody sees it yet. To <strong>deploy</strong> is to put the new version where people use it.</p>
@@ -49,7 +49,7 @@
 <li><code>site/current</code> is a <strong>link</strong> that points at one of those folders. Readers always open <code>site/current/stays.duckdb</code>.</li>
 </ul>
 <p>A link (a symbolic link) is a small file that says “look over there”. In your job, production may be a warehouse schema, a bucket or a server. The idea is the same.</p>
-<p><img alt="Readers open site/current. The link current moves from release 1.3.0 to 1.4.0 after the smoke test passes, and a dashed arrow shows the way back to 1.3.0." src="../../images/stage9/safe_deploys/releases.png" loading="lazy"></p>
+<p><img alt="Readers open site/current. The link current moves from release 1.3.0 to 1.4.0 after the smoke test passes, and a dashed arrow shows the way back to 1.3.0." src="../../images/stage9/safe_deploys/releases.png" width="2000" height="1100" loading="lazy"></p>
 <h2>The five moves</h2>
 <ol>
 <li><strong>Build aside.</strong> Build the new version away from the file that readers use.</li>
@@ -176,8 +176,15 @@ echo $?
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Write a deploy that can fail safely</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/versions_and_releases.html"><span>&larr; Previous</span> Versions, tags and releases</a><a rel="next" href="deploy_from_ci.html"><span>Next &rarr;</span> Let CI do the deploy</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

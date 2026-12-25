@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 6 of 19</nav>
   <article>
 <h1>What the state is for</h1>
 <h2>One line between your code and a real thing</h2>
 <p>Your code has an <strong>address</strong> for each resource, such as <code>local_file.todo</code>. The real thing has an <strong>id</strong>. Terraform writes both down in the <strong>state</strong>, a file in the folder called <code>terraform.tfstate</code>.</p>
-<p><img alt="Three columns. Code: resource local_file.todo in main.tf. State: the address local_file.todo tied to the id c6f32a79... in terraform.tfstate. Real world: the file out/todo.txt on disk." src="../../images/stage2/what_is_state/01_state_ties.png" loading="lazy"></p>
+<p><img alt="Three columns. Code: resource local_file.todo in main.tf. State: the address local_file.todo tied to the id c6f32a79... in terraform.tfstate. Real world: the file out/todo.txt on disk." src="../../images/stage2/what_is_state/01_state_ties.png" width="2000" height="950" loading="lazy"></p>
 <h2>Why Terraform needs it</h2>
 <p>The code says what must exist. It does not say what Terraform already made. Without the state:</p>
 <ul>
@@ -197,8 +197,16 @@ resource "random_password" "api" {
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Look inside the state</li>
+      <li>Find the secret</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/dependencies.html"><span>&larr; Previous</span> How Terraform finds the order</a><a rel="next" href="refactoring.html"><span>Next &rarr;</span> Change the code, keep the resource</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

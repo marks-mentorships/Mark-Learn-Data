@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 3 of 20</nav>
   <article>
 <h1>Images and containers</h1>
 <p>Two words carry most of Docker. An <strong>image</strong> is a packaged set of files: a small Linux system, a program and its packages. A <strong>container</strong> is one run of an image.</p>
 <h2>One image, many containers</h2>
 <p>An image does not change when you run it. Each container gets its own name, its own files and its own state. When a container writes a file, it writes into its own thin layer on top of the image. The other containers do not see that file.</p>
 <p>So An can start three containers from one <code>python</code> image, break one, remove it and start again. The image stays as it was.</p>
-<p><img alt="One nginx image on the left. Three containers made from it on the right, named dlearn-a, dlearn-b and dlearn-c, each with its own thin layer of changes on top of the same image." src="../../images/stage1/images_and_containers/01_one_image_three_containers.png" loading="lazy"></p>
+<p><img alt="One nginx image on the left. Three containers made from it on the right, named dlearn-a, dlearn-b and dlearn-c, each with its own thin layer of changes on top of the same image." src="../../images/stage1/images_and_containers/01_one_image_three_containers.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Read an image name</h2>
 <pre><code class="language-text">python:3.13.18-slim-bookworm
 </code></pre>
@@ -122,6 +122,14 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Run one command and leave nothing behind</li>
+      <li>Keep a web server running</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -160,7 +168,7 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/install_docker.html"><span>&larr; Previous</span> Install Docker and check it</a><a rel="next" href="container_lifecycle.html"><span>Next &rarr;</span> The life of a container</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

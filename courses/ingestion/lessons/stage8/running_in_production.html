@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 18 of 19</nav>
   <article>
 <h1>A pipeline that runs without you</h1>
 <p>Linh wants yesterday’s bookings every morning. An does not want to run the script by hand every morning. So the script has to run alone, and tell someone when it goes wrong.</p>
@@ -56,7 +56,7 @@ python -c "raise ValueError('boom')" 2&gt;/dev/null; echo $?
 <li><code>2&gt;/dev/null</code> hides the error text, so only the number shows.</li>
 </ul>
 <p>Airflow marks a task as failed when the exit code says so. cron only starts the command and mails you what it prints, if mail is set up on that computer. Either way, <strong>never swallow an error</strong>. A <code>try</code> that only prints and carries on ends with exit code 0, and everyone thinks the load worked.</p>
-<p><img alt="Seven days of runs. The Wednesday run failed, so the watermark stays at Tuesday. The Thursday run reads it and loads Wednesday and Thursday." src="../../images/stage8/running_in_production/01_missed_day.png" loading="lazy"></p>
+<p><img alt="Seven days of runs. The Wednesday run failed, so the watermark stays at Tuesday. The Thursday run reads it and loads Wednesday and Thursday." src="../../images/stage8/running_in_production/01_missed_day.png" width="2000" height="1000" loading="lazy"></p>
 <p>A failed run is not a lost day. It saved no new watermark, so the next run starts from the old one.</p>
 <h2>Check every load</h2>
 <p>A run can succeed and still load bad data. Check the table after each load:</p>
@@ -155,6 +155,15 @@ python -c "raise ValueError('boom')" 2&gt;/dev/null; echo $?
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Check a load</li>
+      <li>Cut a backfill into windows</li>
+      <li>The whole pipeline</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>7 questions on this lesson. Pick an answer to see why.</p>
@@ -217,7 +226,7 @@ python -c "raise ValueError('boom')" 2&gt;/dev/null; echo $?
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/dlt_sources_and_contracts.html"><span>&larr; Previous</span> Describe the API, control the shape</a><a rel="next" href="choosing_a_tool.html"><span>Next &rarr;</span> Write it, or use a tool</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 9 of 19</nav>
   <article>
 <h1>From question to chart</h1>
 <h2>Say the question first</h2>
@@ -85,7 +85,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Six small charts, each with its question: a line of daily visits in March, bars of March bookings by channel, stacked bars of bookings by city for five quarters, a scatter of daily visits and bookings, a histogram of daily visits, and a single number, 1,989 guests in March 2026." src="../../images/stage4/question_to_chart/01_six_questions.png" loading="lazy"></p>
+<p><img alt="Six small charts, each with its question: a line of daily visits in March, bars of March bookings by channel, stacked bars of bookings by city for five quarters, a scatter of daily visits and bookings, a histogram of daily visits, and a single number, 1,989 guests in March 2026." src="../../images/stage4/question_to_chart/01_six_questions.png" width="2070" height="1200" loading="lazy"></p>
 <h2>Altair in one paragraph</h2>
 <p>This course draws charts with <strong>Altair</strong>, a Python library. You give it <strong>data</strong> (a DataFrame), a <strong>mark</strong> (the shape: <code>mark_line</code>, <code>mark_bar</code>) and <strong>encodings</strong> that connect columns to what you see: <code>x</code>, <code>y</code> and <code>color</code>. Each column has a type, written after a colon:</p>
 <ul>
@@ -145,6 +145,14 @@ st.altair_chart(chart)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Match questions to charts</li>
+      <li>Draw a trend</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -175,7 +183,7 @@ st.altair_chart(chart)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/guardrails.html"><span>&larr; Previous</span> Input metrics, output metrics and guardrails</a><a rel="next" href="honest_axes.html"><span>Next &rarr;</span> Honest axes and quiet colors</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

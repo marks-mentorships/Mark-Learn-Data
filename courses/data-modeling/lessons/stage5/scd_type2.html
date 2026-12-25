@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 12 of 20</nav>
   <article>
 <h1>Type 2: rows with a lifetime</h1>
 <h2>New columns</h2>
@@ -64,7 +64,7 @@ ORDER BY valid_from;
 │          15 │          8 │ entire home  │            900000 │ 2020-05-20 │ 9999-12-31 │ true       │
 └─────────────┴────────────┴──────────────┴───────────────────┴────────────┴────────────┴────────────┘
 </code></pre>
-<p><img alt="A timeline for listing 8 with three bars: 600,000 private room from 2019-10-26, 700,000 entire home from 2020-02-01, and 900,000 entire home from 2020-05-20 with an arrow to 9999-12-31. Each bar has a filled dot at its start. The first two bars have an open dot at their end, and the last one ends in an arrow." src="../../images/stage5/scd_type2/01_listing_8_timeline.png" loading="lazy"></p>
+<p><img alt="A timeline for listing 8 with three bars: 600,000 private room from 2019-10-26, 700,000 entire home from 2020-02-01, and 900,000 entire home from 2020-05-20 with an arrow to 9999-12-31. Each bar has a filled dot at its start. The first two bars have an open dot at their end, and the last one ends in an arrow." src="../../images/stage5/scd_type2/01_listing_8_timeline.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Half-open ranges</h2>
 <p>A version is valid from <code>valid_from</code> up to, but not including, <code>valid_to</code>. This is a <strong>half-open range</strong>. The next version starts on exactly that day, so there is no gap and no overlap.</p>
 <p>The test for one day <code>d</code> is:</p>
@@ -146,6 +146,14 @@ ORDER BY changed_on;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Build a history table</li>
+      <li>A history table with NULL ends</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -200,7 +208,7 @@ ORDER BY changed_on;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="scd_types.html"><span>&larr; Previous</span> When a dimension changes</a><a rel="next" href="../stage6/as_of_joins.html"><span>Next &rarr;</span> Join a fact to the right version</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

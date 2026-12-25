@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 36 of 36</nav>
   <article>
 <h1>Daily <code>gh</code> commands</h1>
 <h2>The idea</h2>
@@ -50,7 +50,7 @@
 <li><code>gh pr create</code> to ask for your change to be merged.</li>
 <li><code>gh pr list</code> and <code>gh issue list</code> to see what is waiting.</li>
 </ol>
-<p><img alt="The daily loop as five boxes joined by arrows: gh repo clone, git switch -c and edit, git push, gh pr create, then gh pr list." src="../../images/stage7/gh_daily/01_daily_loop.png" loading="lazy"></p>
+<p><img alt="The daily loop as five boxes joined by arrows: gh repo clone, git switch -c and edit, git push, gh pr create, then gh pr list." src="../../images/stage7/gh_daily/01_daily_loop.png" width="2000" height="900" loading="lazy"></p>
 <p>In every example below, <code>your-name</code> is your GitHub account and <code>my-notes</code> is a repo. Use your own names.</p>
 <h2>1. Get a repo: <code>gh repo clone</code></h2>
 <pre><code class="language-bash">gh repo clone your-name/my-notes
@@ -63,7 +63,7 @@
 <p>How is it different from <code>git clone</code>? You do not need the long URL. And <code>gh</code> uses the protocol you picked in <code>gh auth login</code>. If you chose SSH, it clones over SSH. See what it uses with:</p>
 <pre><code class="language-bash">gh config get git_protocol
 </code></pre>
-<p><img alt="Two ways to clone: git clone needs the full address git@github.com:your-name/my-notes.git, while gh repo clone only needs your-name/my-notes and fills in the rest using SSH." src="../../images/stage7/gh_daily/02_clone_compare.png" loading="lazy"></p>
+<p><img alt="Two ways to clone: git clone needs the full address git@github.com:your-name/my-notes.git, while gh repo clone only needs your-name/my-notes and fills in the rest using SSH." src="../../images/stage7/gh_daily/02_clone_compare.png" width="2000" height="900" loading="lazy"></p>
 <h2>2. Share a folder: <code>gh repo create</code></h2>
 <p>You have a local folder with a Git history, and you want it on GitHub. Go into the folder and run:</p>
 <pre><code class="language-bash">cd ~/my-notes
@@ -82,7 +82,7 @@ gh repo create my-notes --private --source=. --push
 ✓ Pushed commits to git@github.com:your-name/my-notes.git
 </code></pre>
 <p>The folder must already be a Git repo with at least one commit. If not, run <code>git init</code>, <code>git add .</code> and <code>git commit -m "first commit"</code> first.</p>
-<p><img alt="A local folder my-notes with two commits, an arrow labelled gh repo create --private --source=. --push, and the same two commits now on GitHub as your-name/my-notes." src="../../images/stage7/gh_daily/03_repo_create.png" loading="lazy"></p>
+<p><img alt="A local folder my-notes with two commits, an arrow labelled gh repo create --private --source=. --push, and the same two commits now on GitHub as your-name/my-notes." src="../../images/stage7/gh_daily/03_repo_create.png" width="2000" height="900" loading="lazy"></p>
 <p>Not sure about the flags? Run it with nothing after it:</p>
 <pre><code class="language-bash">gh repo create
 </code></pre>
@@ -109,7 +109,7 @@ https://github.com/your-name/my-notes/pull/12
 <li><code>gh pr create --draft</code> opens it as a draft, so people know it is not ready.</li>
 <li><code>gh pr create --web</code> opens the browser to write the PR there.</li>
 </ul>
-<p><img alt="The branch add-list branching off main with two commits; gh pr create turns that branch into pull request number 12 asking to merge into main." src="../../images/stage7/gh_daily/04_branch_to_pr.png" loading="lazy"></p>
+<p><img alt="The branch add-list branching off main with two commits; gh pr create turns that branch into pull request number 12 asking to merge into main." src="../../images/stage7/gh_daily/04_branch_to_pr.png" width="2000" height="1000" loading="lazy"></p>
 <h2>4. Look at pull requests: <code>gh pr list</code></h2>
 <pre><code class="language-bash">gh pr list
 </code></pre>
@@ -130,7 +130,7 @@ gh pr checkout 12
 <li><code>gh pr view</code> with no number shows the PR for the branch you are on.</li>
 </ul>
 <p>Want older ones? <code>gh pr list --state all</code> shows open, closed and merged. Use <code>--limit 5</code> to show fewer.</p>
-<p><img alt="gh pr list output as two rows of real data, with the PR number #12 circled and arrows showing gh pr view 12 and gh pr checkout 12 using that number." src="../../images/stage7/gh_daily/05_pr_list.png" loading="lazy"></p>
+<p><img alt="gh pr list output as two rows of real data, with the PR number #12 circled and arrows showing gh pr view 12 and gh pr checkout 12 using that number." src="../../images/stage7/gh_daily/05_pr_list.png" width="2000" height="800" loading="lazy"></p>
 <h2>5. Look at issues: <code>gh issue list</code></h2>
 <p>An <strong>issue</strong> is a note on GitHub: a bug, a question, or a to-do. It works like pull requests.</p>
 <pre><code class="language-bash">gh issue list
@@ -164,7 +164,7 @@ gh pr view 12 --web     # PR 12, in the browser
 </code></pre>
 <pre><code>https://github.com/your-name/my-notes
 </code></pre>
-<p><img alt="A terminal window with gh browse typed in it, an arrow to a browser window showing github.com/your-name/my-notes, and a note that gh browse -n prints the address instead." src="../../images/stage7/gh_daily/06_browse.png" loading="lazy"></p>
+<p><img alt="A terminal window with gh browse typed in it, an arrow to a browser window showing github.com/your-name/my-notes, and a note that gh browse -n prints the address instead." src="../../images/stage7/gh_daily/06_browse.png" width="2000" height="900" loading="lazy"></p>
 <h2>Cheat sheet</h2>
 <table>
 <thead>
@@ -254,8 +254,8 @@ gh pr view 12 --web     # PR 12, in the browser
     </fieldset>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="gh_auth.html"><span>&larr; Previous</span> The GitHub CLI: gh</a></nav>
-  <aside class="run">
+  <nav class="pager" aria-label="Lessons"><a rel="prev" href="gh_auth.html"><span>&larr; Previous</span> The GitHub CLI: gh</a><a rel="next" href="../../../git-github/index.html"><span>Next course &rarr;</span> Git and GitHub</a></nav>
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

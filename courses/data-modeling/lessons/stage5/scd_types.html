@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 11 of 20</nav>
   <article>
 <h1>When a dimension changes</h1>
 <h2>Things change</h2>
@@ -58,7 +58,7 @@ ORDER BY changed_on;
 └────────────┴──────────────┴───────────────────┘
 </code></pre>
 <p>A <strong>slowly changing dimension</strong> (SCD) is a dimension with values that change now and then. You must decide what the table remembers. There are two common answers.</p>
-<p><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.png" loading="lazy"></p>
+<p><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Type 1: overwrite</h2>
 <p><strong>Type 1</strong> writes the new value over the old one. The dimension has one row per listing and shows only today.</p>
 <p>Old bookings are then reported under the new value. Booking 43 was made on 2020-01-04, when listing 8 was a private room: 5 nights at 600,000. Today’s listing table says something else:</p>
@@ -132,6 +132,13 @@ WHEN NOT MATCHED THEN INSERT;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Type 1: overwrite and add</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -162,7 +169,7 @@ WHEN NOT MATCHED THEN INSERT;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/safe_aggregation.html"><span>&larr; Previous</span> Numbers you can add, and numbers you cannot</a><a rel="next" href="scd_type2.html"><span>Next &rarr;</span> Type 2: rows with a lifetime</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 12 of 20</nav>
   <article>
 <h1>Small images and multi-stage builds</h1>
 <p>Tuan’s server downloads An’s image at every release. A big image makes that slow.</p>
@@ -127,7 +127,7 @@ size.txt
 </code></pre>
 <p>The first line is the output of the container. The second shows that <code>/app</code> holds one file. <code>big.bin</code> is not in the image.</p>
 <p>To run <code>ls</code> in an image that has an <code>ENTRYPOINT</code>, replace it: <code>docker run --rm --entrypoint ls IMAGE -lh /app</code>. This also works on an image without one. <code>-lh</code> shows file sizes.</p>
-<p><img alt="A greyed build stage holds raw.csv, two scripts and summary.csv. An arrow carries only summary.csv into the final stage, which is the image." src="../../images/stage5/smaller_images/01_two_stages.png" loading="lazy"></p>
+<p><img alt="A greyed build stage holds raw.csv, two scripts and summary.csv. An arrow carries only summary.csv into the final stage, which is the image." src="../../images/stage5/smaller_images/01_two_stages.png" width="2000" height="1050" loading="lazy"></p>
 <p>Data people use this to compile a package, to keep a small extract of a big download, or to build a dbt docs site and serve it with nginx.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -138,6 +138,13 @@ size.txt
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Leave the raw data behind</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -168,7 +175,7 @@ size.txt
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="layers_and_cache.html"><span>&larr; Previous</span> Layers and the build cache</a><a rel="next" href="../stage6/networks.html"><span>Next &rarr;</span> Container networks</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

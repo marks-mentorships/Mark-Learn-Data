@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 10 of 53</nav>
   <article>
 <h1>git log: search the history</h1>
 <h2>What git log shows</h2>
@@ -51,7 +51,7 @@ Date:   Wed Jan 14 10:00:00 2026 +0000
     Round tax to two decimals
 </code></pre>
 <p>Git prints all 40 characters of a hash. People use the first 7.</p>
-<p><img alt="One git log entry in a box: the commit hash, the author Mei Chen with her email, the date, and the subject &quot;Round tax to two decimals&quot;, each with an arrow and a short label." src="../../images/stage2/log_search/01_log_anatomy.png" loading="lazy"></p>
+<p><img alt="One git log entry in a box: the commit hash, the author Mei Chen with her email, the date, and the subject &quot;Round tax to two decimals&quot;, each with an arrow and a short label." src="../../images/stage2/log_search/01_log_anatomy.png" width="2000" height="800" loading="lazy"></p>
 <p><strong>If the output fills the screen</strong>, Git opens a pager and shows <code>:</code> at the bottom. Press <code>q</code> to quit. Press the space bar to see the next page.</p>
 <h2>Short output and limits</h2>
 <pre><code class="language-bash">git log --oneline
@@ -108,7 +108,7 @@ eb8fee9 Add README
 </code></pre>
 <pre><code>0aa9014 Round tax to two decimals
 </code></pre>
-<p><img alt="Three boxes in a row. &quot;git log&quot; holds 12 commits. After --author=Mei the box holds 3 commits. After --grep=tax the last box holds 1 commit, &quot;Round tax to two decimals&quot;, highlighted." src="../../images/stage2/log_search/02_filters_stack.png" loading="lazy"></p>
+<p><img alt="Three boxes in a row. &quot;git log&quot; holds 12 commits. After --author=Mei the box holds 3 commits. After --grep=tax the last box holds 1 commit, &quot;Round tax to two decimals&quot;, highlighted." src="../../images/stage2/log_search/02_filters_stack.png" width="2000" height="900" loading="lazy"></p>
 <h2>Filter by file</h2>
 <p>Two dashes <code>--</code> end the flags. Everything after them is a path.</p>
 <pre><code class="language-bash">git log --oneline -- prices.csv
@@ -124,7 +124,7 @@ cf9e3f9 Add price list
 </code></pre>
 <pre><code>Priya Shah
 </code></pre>
-<p><img alt="A table of git log flags with what each does: --oneline, -n 5, --since with a date, -p, and -- prices.csv, which is highlighted. A blue arrow points at the two dashes with the note &quot;two dashes: a path comes next&quot;." src="../../images/stage2/log_search/03_flag_table.png" loading="lazy"></p>
+<p><img alt="A table of git log flags with what each does: --oneline, -n 5, --since with a date, -p, and -- prices.csv, which is highlighted. A blue arrow points at the two dashes with the note &quot;two dashes: a path comes next&quot;." src="../../images/stage2/log_search/03_flag_table.png" width="2000" height="1000" loading="lazy"></p>
 <h2>See the change itself</h2>
 <pre><code class="language-bash">git log -p -n 1 -- prices.csv
 </code></pre>
@@ -152,7 +152,7 @@ a90277a Sam Lee: Add tea to price list
 <li><code>%h</code> is the short hash, <code>%an</code> is the author name, <code>%s</code> is the subject.</li>
 <li><code>--format=%s</code> alone prints just the subjects. That is handy when you need to copy one exactly.</li>
 </ul>
-<p><img alt="The command git log --format=&quot;%h %an: %s&quot; with three arrows: %h gives the short hash 0aa9014, %an gives Mei Chen, %s gives the subject &quot;Round tax to two decimals&quot;, which is highlighted." src="../../images/stage2/log_search/04_format_codes.png" loading="lazy"></p>
+<p><img alt="The command git log --format=&quot;%h %an: %s&quot; with three arrows: %h gives the short hash 0aa9014, %an gives Mei Chen, %s gives the subject &quot;Round tax to two decimals&quot;, which is highlighted." src="../../images/stage2/log_search/04_format_codes.png" width="2000" height="800" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Forgot <code>q</code> in the pager.</strong> The terminal looks stuck. Press <code>q</code>.</li>
@@ -163,6 +163,13 @@ a90277a Sam Lee: Add tea to price list
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git log: search the history</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -201,7 +208,7 @@ a90277a Sam Lee: Add tea to price list
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/ignore_files.html"><span>&larr; Previous</span> .gitignore</a><a rel="next" href="diff_changes.html"><span>Next &rarr;</span> git diff: see what changed</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

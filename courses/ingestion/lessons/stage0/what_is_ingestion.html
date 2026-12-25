@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 1 of 19</nav>
   <article>
 <h1>What data ingestion is</h1>
 <p>Linh, the founder, asks: “How many bookings did we have yesterday?”</p>
 <p>An, the analyst, knows where the answer is. The bookings are rows in the database of the app that Tuan built. But that database runs the app. A heavy question there makes the app slow for guests.</p>
 <p>So An needs a copy in a second database, made for questions. That database is the <strong>warehouse</strong>. In this course it is a DuckDB file on your computer.</p>
 <p><strong>Ingestion</strong> is how the data gets there. It has two steps, extract and load.</p>
-<p><img alt="Tuan's app database behind the booking API, a CSV sheet and a payments file are extracted, then loaded into raw_bookings in the DuckDB warehouse. After that come stg_bookings and Linh's chart." src="../../images/stage0/what_is_ingestion/01_extract_and_load.png" loading="lazy"></p>
+<p><img alt="Tuan's app database behind the booking API, a CSV sheet and a payments file are extracted, then loaded into raw_bookings in the DuckDB warehouse. After that come stg_bookings and Linh's chart." src="../../images/stage0/what_is_ingestion/01_extract_and_load.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Extract</h2>
 <p><strong>Extract</strong> means: get a copy of the data out of its <strong>source</strong>, the system it comes from.</p>
 <p>An has three sources:</p>
@@ -134,6 +134,13 @@ PASS  `curl` is on your PATH
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Load three bookings into DuckDB</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -180,7 +187,7 @@ PASS  `curl` is on your PATH
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="next" href="the_booking_source.html"><span>Next &rarr;</span> The booking API and its four days</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

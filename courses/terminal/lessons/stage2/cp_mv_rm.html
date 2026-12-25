@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 10 of 36</nav>
   <article>
 <h1>Copy, move and delete: <code>cp</code>, <code>mv</code> and <code>rm</code></h1>
 <h2><code>cp</code>: copy</h2>
@@ -46,7 +46,7 @@
 <pre><code class="language-bash">$ cp report.txt report_backup.txt
 </code></pre>
 <p>Now there are two files. The original is untouched.</p>
-<p><img alt="Before: one file, report.txt. After cp report.txt report_backup.txt: two files with the same text, report.txt and report_backup.txt." src="../../images/stage2/cp_mv_rm/01_cp_copy.png" loading="lazy"></p>
+<p><img alt="Before: one file, report.txt. After cp report.txt report_backup.txt: two files with the same text, report.txt and report_backup.txt." src="../../images/stage2/cp_mv_rm/01_cp_copy.png" width="2000" height="850" loading="lazy"></p>
 <p>To copy a file <strong>into a folder</strong>, give the folder as the destination:</p>
 <pre><code class="language-bash">$ cp report.txt archive/
 </code></pre>
@@ -57,18 +57,18 @@
 <p><code>mv</code> has the same pattern: <strong><code>mv</code> source destination</strong>. It <strong>moves</strong> the file, so the original is gone from its old place.</p>
 <pre><code class="language-bash">$ mv todo.txt archive/
 </code></pre>
-<p><img alt="Three boxes. Before: todo.txt next to an archive folder. After cp: todo.txt is still there and a copy is inside archive. After mv: todo.txt is crossed out and gone, the only file is inside archive." src="../../images/stage2/cp_mv_rm/02_cp_vs_mv.png" loading="lazy"></p>
+<p><img alt="Three boxes. Before: todo.txt next to an archive folder. After cp: todo.txt is still there and a copy is inside archive. After mv: todo.txt is crossed out and gone, the only file is inside archive." src="../../images/stage2/cp_mv_rm/02_cp_vs_mv.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>mv</code> is also how you <strong>rename</strong> a file. Renaming is just “moving it to a new name”:</p>
 <pre><code class="language-bash">$ mv teh_notes.txt the_notes.txt
 </code></pre>
 <p>Folders can be moved and renamed the same way, and you do not need <code>-r</code>.</p>
-<p><img alt="A stick figure points at a file named teh_notes.txt. After mv teh_notes.txt the_notes.txt the same file with the same text has the new name the_notes.txt." src="../../images/stage2/cp_mv_rm/03_rename.png" loading="lazy"></p>
+<p><img alt="A stick figure points at a file named teh_notes.txt. After mv teh_notes.txt the_notes.txt the same file with the same text has the new name the_notes.txt." src="../../images/stage2/cp_mv_rm/03_rename.png" width="2000" height="850" loading="lazy"></p>
 <h2><code>rm</code>: delete</h2>
 <p><code>rm</code> means “remove”. It deletes a file:</p>
 <pre><code class="language-bash">$ rm junk.tmp
 </code></pre>
 <p><strong>There is no trash can and no undo.</strong> The file is gone for good. Be careful.</p>
-<p><img alt="Left: rm junk.tmp sends the file into nothing, gone for good with no undo. Right: dragging a file to the Finder Trash keeps it in a trash can where you can get it back." src="../../images/stage2/cp_mv_rm/04_rm_gone.png" loading="lazy"></p>
+<p><img alt="Left: rm junk.tmp sends the file into nothing, gone for good with no undo. Right: dragging a file to the Finder Trash keeps it in a trash can where you can get it back." src="../../images/stage2/cp_mv_rm/04_rm_gone.png" width="2000" height="850" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -109,7 +109,7 @@ junk1.tmp  junk2.tmp
 $ rm *.tmp
 </code></pre>
 <p>Always run <code>ls *.tmp</code> first, to see what will match before you <code>rm</code> it.</p>
-<p><img alt="A list of five files. Only junk1.tmp and junk2.tmp match the pattern *.tmp, so ls *.tmp prints just those two. report.txt, teh_notes.txt and todo.txt do not match." src="../../images/stage2/cp_mv_rm/05_wildcard.png" loading="lazy"></p>
+<p><img alt="A list of five files. Only junk1.tmp and junk2.tmp match the pattern *.tmp, so ls *.tmp prints just those two. report.txt, teh_notes.txt and todo.txt do not match." src="../../images/stage2/cp_mv_rm/05_wildcard.png" width="2000" height="850" loading="lazy"></p>
 <h2>Mac vs WSL</h2>
 <p><code>cp</code>, <code>mv</code> and <code>rm</code> work the same on Mac (zsh) and WSL (bash). One difference: if you delete in Finder, files go to the Trash. In the terminal, they go nowhere.</p>
 <h2>Common mistakes</h2>
@@ -120,6 +120,13 @@ $ rm *.tmp
 <li><strong>A typo in a rename.</strong> <code>mv a b</code> with an unknown folder <code>b</code> just renames <code>a</code> to <code>b</code>. Check with <code>ls</code> afterwards.</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>cp, mv and rm</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -142,7 +149,7 @@ $ rm *.tmp
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="mkdir_touch.html"><span>&larr; Previous</span> Make things: mkdir and touch</a><a rel="next" href="read_files.html"><span>Next &rarr;</span> Read files: cat, less, head and tail</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

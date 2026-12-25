@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 3 of 19</nav>
   <article>
 <h1>Two dashboards, two revenues</h1>
 <h2>The meeting</h2>
 <p>Hoa leads marketing. Her dashboard says revenue for March 2026 is 1.20M.</p>
 <p>Bao leads sales. His dashboard says 1.35M.</p>
 <p>Linh, the founder, asks: “Which one is right?” An has to answer, and you help An.</p>
-<p><img alt="Two dashboards show 1.20M and 1.35M for March 2026. Below them, one bar is split into paid 1.20M and pending 0.15M. Hoa counts paid only. Bao counts paid and pending." src="../../images/stage1/metrics_drift/01_two_dashboards.png" loading="lazy"></p>
+<p><img alt="Two dashboards show 1.20M and 1.35M for March 2026. Below them, one bar is split into paid 1.20M and pending 0.15M. Hoa counts paid only. Bao counts paid and pending." src="../../images/stage1/metrics_drift/01_two_dashboards.png" width="2000" height="1150" loading="lazy"></p>
 <h2>Read both queries</h2>
 <p>Do not guess. Open the query behind each dashboard. Here they are for January 2026. The rules are the same, and the gap is smaller.</p>
 <p>Hoa:</p>
@@ -165,6 +165,14 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
 <p>The two exercises next are <code>.sql</code> files. Run one with <code>python run_sql.py &lt;file&gt;</code>, for example <code>python run_sql.py exercises/stage1/explain_the_gap.sql</code>. Compare the output with the comment at the top of the file. Then check it from the course menu.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Reproduce both numbers</li>
+      <li>Explain the gap</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -203,7 +211,7 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/meet_the_tables.html"><span>&larr; Previous</span> Meet the tables</a><a rel="next" href="metric_anatomy.html"><span>Next &rarr;</span> The parts of a metric definition</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

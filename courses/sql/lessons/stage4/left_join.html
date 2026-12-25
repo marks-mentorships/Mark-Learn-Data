@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 10 of 20</nav>
   <article>
 <h1>LEFT JOIN: keep the rows without a match</h1>
 <h2>Keep every row on the left</h2>
@@ -62,7 +62,7 @@ ORDER BY c.id, l.id;
 │ Sa Pa     │  NULL │ NULL                   │
 └───────────┴───────┴────────────────────────┘
 </code></pre>
-<p><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.png" loading="lazy"></p>
+<p><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Find what is missing</h2>
 <p>To see only the rows without a match, keep the rows where the right table’s <code>id</code> is NULL. This is called an <strong>anti-join</strong>.</p>
 <pre><code class="language-sql">SELECT c.name AS city
@@ -153,6 +153,14 @@ ORDER BY c.id, l.id;
 <p><strong>Using <code>COUNT(*)</code> for zeros.</strong> Count the <code>id</code> of the right table.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Listings nobody booked</li>
+      <li>Completed bookings per city, zeros included</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -191,7 +199,7 @@ ORDER BY c.id, l.id;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="inner_join.html"><span>&larr; Previous</span> INNER JOIN: follow the keys</a><a rel="next" href="../stage5/subqueries.html"><span>Next &rarr;</span> Subqueries</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

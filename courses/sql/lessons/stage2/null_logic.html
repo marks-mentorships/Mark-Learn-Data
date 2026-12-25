@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 5 of 20</nav>
   <article>
 <h1>NULL means unknown</h1>
 <p>Some users never told us their home city. The database still needs something in that cell. This page shows what it holds and how it behaves in a query.</p>
@@ -64,7 +64,7 @@ ORDER BY id;
 <p><code>WHERE</code> keeps a row only when the condition is <code>true</code>. Rows with <code>false</code> are dropped, and rows with unknown are dropped too.</p>
 <h2>The silent loss</h2>
 <p>There are 40 users. 8 of them live in Hanoi. You might expect <code>WHERE home_city &lt;&gt; 'Hanoi'</code> to return the other 32. It returns 24. The 8 users with no home city are gone, and there is no error or warning.</p>
-<p><img alt="40 users go through the filter home_city is not Hanoi and land in three groups: true 24 users, kept; false 8 users, dropped; unknown 8 users, also dropped." src="../../images/stage2/null_logic/01_three_buckets.png" loading="lazy"></p>
+<p><img alt="40 users go through the filter home_city is not Hanoi and land in three groups: true 24 users, kept; false 8 users, dropped; unknown 8 users, also dropped." src="../../images/stage2/null_logic/01_three_buckets.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Test for NULL with IS NULL</h2>
 <p>Use <code>IS NULL</code> to find missing values, and <code>IS NOT NULL</code> to find filled ones.</p>
 <pre><code class="language-sql">SELECT name, home_city
@@ -146,6 +146,14 @@ ORDER BY home_city DESC;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Users outside Hanoi</li>
+      <li>A contact for every user</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -192,7 +200,7 @@ ORDER BY home_city DESC;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/where_filters.html"><span>&larr; Previous</span> WHERE: keep the rows you need</a><a rel="next" href="case_when.html"><span>Next &rarr;</span> CASE: turn values into labels</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 8 of 20</nav>
   <article>
 <h1>What a staging model does</h1>
 <p>A <strong>staging model</strong> is a view over one raw table. It gives every column a good name, a real type and clean values. Later models read staging, never raw.</p>
@@ -149,7 +149,7 @@ select
 <h2>Clean first, then distinct</h2>
 <p><code>distinct</code> removes rows that are equal in every selected column. <code>Hanio</code> with <code>12,5</code> is not equal to <code>Hanoi</code> with <code>12.5</code>. They become equal only after the fix.</p>
 <p>So the <code>select distinct</code> must compare the <strong>fixed</strong> values. If Hanoi stays twice, every Hanoi listing matches two rows in a join, and Hanoi revenue counts twice. There is no error message.</p>
-<p><img alt="Six rows of raw.city_sheet on the left and four rows of stg_cities on the right. The three highlighted rows, Hanoi, Hanio and Hanoi, merge into one Hanoi row." src="../../images/stage3/staging_rules/01_six_to_four.png" loading="lazy"></p>
+<p><img alt="Six rows of raw.city_sheet on the left and four rows of stg_cities on the right. The three highlighted rows, Hanoi, Hanio and Hanoi, merge into one Hanoi row." src="../../images/stage3/staging_rules/01_six_to_four.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>select *</code>.</strong> It keeps the text types and <code>_loaded_at</code>.</li>
@@ -160,8 +160,18 @@ select
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>stg_listings: text to types</li>
+      <li>stg_cities: clean a hand-made sheet</li>
+      <li>stg_bookings: money and time</li>
+      <li>Checkpoint 3: staging is built</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_minimum.html"><span>&larr; Previous</span> The dbt you need for this project</a><a rel="next" href="../stage4/grain_and_star.html"><span>Next &rarr;</span> Grain, facts and dimensions</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 10 of 20</nav>
   <article>
 <h1>Choose when a workflow runs</h1>
 <p>A workflow that runs for every change wastes time. <strong>Filters</strong> under <code>on:</code> say which events count. The GitHub behaviour on this page was checked in its documentation on 22 December 2026.</p>
@@ -87,7 +87,7 @@
 <p>A pattern that starts with <code>!</code> removes files that an earlier pattern let in. <strong>Order matters.</strong> A <code>!</code> line above the line that lets the file in does nothing, because the later match adds it back. Put quotes around a pattern that starts with <code>!</code> or <code>*</code>. YAML gives both characters its own meaning, and without quotes the file does not load.</p>
 <h2>Filters combine</h2>
 <p><code>branches</code> and <code>paths</code> on the same event must <strong>both</strong> match.</p>
-<p><img alt="The changed files of a pull request fall through two sieves, branches and then paths, and only the model file comes out at the bottom to start the workflow." src="../../images/stage4/triggers/two_sieves.png" loading="lazy"></p>
+<p><img alt="The changed files of a pull request fall through two sieves, branches and then paths, and only the model file comes out at the bottom to start the workflow." src="../../images/stage4/triggers/two_sieves.png" width="2000" height="1450" loading="lazy"></p>
 <h2>Worked example</h2>
 <p><code>python.yml</code> tests the Python code:</p>
 <pre><code class="language-yaml">on:
@@ -156,8 +156,15 @@
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Run only when it matters</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="workflow_anatomy.html"><span>&larr; Previous</span> The parts of a workflow file</a><a rel="next" href="honest_failures.html"><span>Next &rarr;</span> Read a red run, and keep red runs red</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

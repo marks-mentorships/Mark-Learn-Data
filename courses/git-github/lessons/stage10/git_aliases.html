@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 46 of 53</nav>
   <article>
 <h1>Git aliases and handy config</h1>
 <p>You type the same few Git commands all day. An <strong>alias</strong> gives a long command a short name. You set it once, and it stays.</p>
-<p><img alt="The command git lg on the left, an arrow into the file ~/.gitconfig where the line lg = log --oneline --graph --all is highlighted under [alias], and below it the long command git log --oneline --graph --all that Git runs." src="../../images/stage10/git_aliases/01_alias_expands.png" loading="lazy"></p>
+<p><img alt="The command git lg on the left, an arrow into the file ~/.gitconfig where the line lg = log --oneline --graph --all is highlighted under [alias], and below it the long command git log --oneline --graph --all that Git runs." src="../../images/stage10/git_aliases/01_alias_expands.png" width="2000" height="900" loading="lazy"></p>
 <h2>Make a Git alias</h2>
 <pre><code class="language-bash">git config --global alias.lg "log --oneline --graph --all"
 git config --global alias.st "status -sb"
@@ -67,7 +67,7 @@ git st
 * 6ca027d Add menu page
 * 0b8b711 Add home page
 </code></pre>
-<p><img alt="A vertical commit graph with the newest commit on top: b9b0da2 on branch add-hours, the merge commit 1f31d69 at HEAD of main highlighted in violet, a side line with 1cb28ce and 97c8993 on add-search, then 9a32d68, 6ca027d and 0b8b711 on main." src="../../images/stage10/git_aliases/03_lg_graph.png" loading="lazy"></p>
+<p><img alt="A vertical commit graph with the newest commit on top: b9b0da2 on branch add-hours, the merge commit 1f31d69 at HEAD of main highlighted in violet, a side line with 1cb28ce and 97c8993 on add-search, then 9a32d68, 6ca027d and 0b8b711 on main." src="../../images/stage10/git_aliases/03_lg_graph.png" width="2000" height="900" loading="lazy"></p>
 <p><code>--all</code> is why <code>add-hours</code> shows up. Without it, Git only draws the branch you are on.</p>
 <p><code>git st</code> is <code>git status -sb</code>. <code>-s</code> is the short format and <code>-b</code> adds the branch line:</p>
 <pre><code>## main
@@ -80,7 +80,7 @@ git config --global --unset alias.lg
 <p>An alias that starts with <code>!</code> runs a shell command instead of a Git command. You will rarely need it.</p>
 <h2>Git alias or shell alias?</h2>
 <p>learn_terminal taught shell aliases such as <code>alias gs='git status'</code>. Both save typing. They live in different places.</p>
-<p><img alt="Two boxes side by side. Left: git alias, lives in ~/.gitconfig, you type git st, works in zsh, bash and lazygit. Right: shell alias, lives in ~/.zshrc or ~/.bashrc, you type gs, works in that shell only." src="../../images/stage10/git_aliases/02_git_vs_shell.png" loading="lazy"></p>
+<p><img alt="Two boxes side by side. Left: git alias, lives in ~/.gitconfig, you type git st, works in zsh, bash and lazygit. Right: shell alias, lives in ~/.zshrc or ~/.bashrc, you type gs, works in that shell only." src="../../images/stage10/git_aliases/02_git_vs_shell.png" width="2000" height="1000" loading="lazy"></p>
 <ul>
 <li>A <strong>Git alias</strong> needs the word <code>git</code> before it (<code>git st</code>). It lives in <code>~/.gitconfig</code> and works wherever Git runs, even inside lazygit or a script.</li>
 <li>A <strong>shell alias</strong> is shorter (<code>gs</code>) but only exists in the shell whose file holds it. Mac uses <code>~/.zshrc</code>. WSL uses <code>~/.bashrc</code>.</li>
@@ -91,7 +91,7 @@ git config --global --unset alias.lg
 <p>The first push of a new branch needs <code>-u</code>, so Git remembers where it goes. One setting removes that:</p>
 <pre><code class="language-bash">git config --global push.autoSetupRemote true
 </code></pre>
-<p><img alt="Two boxes. Before: git push fails because the branch has no upstream, so you must run git push -u origin add-about. After setting push.autoSetupRemote true, a plain git push works and sets up tracking." src="../../images/stage10/git_aliases/04_first_push.png" loading="lazy"></p>
+<p><img alt="Two boxes. Before: git push fails because the branch has no upstream, so you must run git push -u origin add-about. After setting push.autoSetupRemote true, a plain git push works and sets up tracking." src="../../images/stage10/git_aliases/04_first_push.png" width="2000" height="1000" loading="lazy"></p>
 <p>With this on, the first plain <code>git push</code> of a new branch creates it on GitHub and links the two. It needs Git 2.37 or newer. Check with <code>git --version</code>. Older Git ignores the setting.</p>
 <h2>Three more settings, one line each</h2>
 <p>These are optional. Each one is a single command.</p>
@@ -115,6 +115,13 @@ git config --global diff.colorMoved default
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Git aliases and handy config</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -159,7 +166,7 @@ git config --global diff.colorMoved default
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage9/tag_versions.html"><span>&larr; Previous</span> Tags: name a version</a><a rel="next" href="worktrees.html"><span>Next &rarr;</span> git worktree</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

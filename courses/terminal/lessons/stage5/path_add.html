@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 22 of 36</nav>
   <article>
 <h1>Add a folder to your PATH for good</h1>
 <h2>The problem</h2>
@@ -54,15 +54,15 @@
 <pre><code class="language-bash">export PATH="$HOME/tl-bin:$PATH"
 </code></pre>
 <p>Read it: “set PATH to my <code>tl-bin</code> folder, a colon, then everything PATH already had”. The new folder goes <strong>first</strong>, so the shell searches it first.</p>
-<p><img alt="The export PATH line is split into my folder $HOME/tl-bin, a colon, and the old $PATH, producing a new PATH where tl-bin is searched first." src="../../images/stage5/path_add/01_path_formula.png" loading="lazy"></p>
+<p><img alt="The export PATH line is split into my folder $HOME/tl-bin, a colon, and the old $PATH, producing a new PATH where tl-bin is searched first." src="../../images/stage5/path_add/01_path_formula.png" width="2000" height="1000" loading="lazy"></p>
 <p>Three rules:</p>
 <ol>
 <li><strong>Always keep <code>:$PATH</code> at the end.</strong> Without it you throw away the whole list and <code>ls</code> stops working.</li>
 <li><strong>Use <code>$HOME</code>, not <code>~</code>, inside quotes.</strong> Inside quotes the shell does not expand <code>~</code>, so PATH would contain a literal <code>~</code>, and zsh will not find programs there. <code>$HOME</code> works every time.</li>
 <li><strong>Quote the value.</strong> It protects you from folder names with spaces.</li>
 </ol>
-<p><img alt="Inside quotes $HOME expands to a real folder on Mac and WSL, but a ~ stays a plain tilde and the folder is not found." src="../../images/stage5/path_add/02_home_vs_tilde.png" loading="lazy"></p>
-<p><img alt="Forgetting :$PATH leaves only tl-bin on PATH, so ls fails with command not found. Closing the window or restoring the backup fixes it." src="../../images/stage5/path_add/05_forgot_path.png" loading="lazy"></p>
+<p><img alt="Inside quotes $HOME expands to a real folder on Mac and WSL, but a ~ stays a plain tilde and the folder is not found." src="../../images/stage5/path_add/02_home_vs_tilde.png" width="2000" height="900" loading="lazy"></p>
+<p><img alt="Forgetting :$PATH leaves only tl-bin on PATH, so ls fails with command not found. Closing the window or restoring the backup fixes it." src="../../images/stage5/path_add/05_forgot_path.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Step 1: back up (always first)</h2>
 <table>
 <thead>
@@ -94,7 +94,7 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 $ echo 'export PATH="$HOME/tl-bin:$PATH"' &gt;&gt; ~/.bashrc     # WSL
 </code></pre>
 <p><strong>Single</strong> quotes on the outside are important here. They stop the shell from filling in <code>$HOME</code> and <code>$PATH</code> right now. You want the file to contain the words <code>$HOME</code> and <code>$PATH</code>, so they get filled in each time a window opens.</p>
-<p><img alt="Single quotes write the words $HOME and $PATH into the file as typed, while double quotes fill them in right away and write one giant fixed line." src="../../images/stage5/path_add/03_single_vs_double.png" loading="lazy"></p>
+<p><img alt="Single quotes write the words $HOME and $PATH into the file as typed, while double quotes fill them in right away and write one giant fixed line." src="../../images/stage5/path_add/03_single_vs_double.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Step 3: load it and test it</h2>
 <pre><code class="language-bash">$ source ~/.zshrc      # Mac
 $ source ~/.bashrc     # WSL
@@ -104,7 +104,7 @@ $ echo $PATH | tr ':' '\n' | head -3
 <pre><code class="language-bash">$ cp some-script ~/tl-bin/
 $ some-script
 </code></pre>
-<p><img alt="A folder tree with tl-bin under the home folder holding learn-hello. From the home folder, typing learn-hello runs it, and which shows its path on Mac and WSL." src="../../images/stage5/path_add/04_run_from_home.png" loading="lazy"></p>
+<p><img alt="A folder tree with tl-bin under the home folder holding learn-hello. From the home folder, typing learn-hello runs it, and which shows its path on Mac and WSL." src="../../images/stage5/path_add/04_run_from_home.png" width="2000" height="1000" loading="lazy"></p>
 <p>(The program needs the <code>x</code> permission, from the <code>chmod</code> lesson.)</p>
 <h2>If you added the same folder twice</h2>
 <p>Running the <code>echo ... &gt;&gt; file</code> command twice adds the line twice. It is harmless: PATH just has the folder twice. Clean it up with <code>nano</code>.</p>
@@ -119,6 +119,13 @@ $ some-script
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Add a folder to PATH</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -133,7 +140,7 @@ $ some-script
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="export_env.html"><span>&larr; Previous</span> Environment variables: export</a><a rel="next" href="source.html"><span>Next &rarr;</span> source: apply changes right now</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

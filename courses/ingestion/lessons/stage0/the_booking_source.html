@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 2 of 19</nav>
   <article>
 <h1>The booking API and its four days</h1>
 <p>Tuan gives An an <strong>API</strong>: a way for one program to ask another for data. You send an HTTP request and get JSON back. In this course the API is a small program in the repo. It runs on your computer and needs no internet.</p>
@@ -55,7 +55,7 @@
 <pre><code class="language-bash">cd ~/learn_ingestion
 source .venv/bin/activate
 </code></pre>
-<p><img alt="Three terminal windows: the course, the API started with python -m source.api, and your commands. An HTTP request goes from the third window to the API, and SQL goes from it to the file work/warehouse.duckdb." src="../../images/stage0/the_booking_source/01_three_terminals.png" loading="lazy"></p>
+<p><img alt="Three terminal windows: the course, the API started with python -m source.api, and your commands. An HTTP request goes from the third window to the API, and SQL goes from it to the file work/warehouse.duckdb." src="../../images/stage0/the_booking_source/01_three_terminals.png" width="2000" height="1050" loading="lazy"></p>
 <h2>Start it and ask</h2>
 <p>In tab 2:</p>
 <pre><code class="language-bash">python -m source.api
@@ -201,6 +201,13 @@ source .venv/bin/activate
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Ask the API your first questions</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -231,7 +238,7 @@ source .venv/bin/activate
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_ingestion.html"><span>&larr; Previous</span> What data ingestion is</a><a rel="next" href="../stage1/files_as_text.html"><span>Next &rarr;</span> CSV files are only text</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

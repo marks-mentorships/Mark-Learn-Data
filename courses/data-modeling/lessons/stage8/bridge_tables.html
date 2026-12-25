@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 18 of 20</nav>
   <article>
 <h1>Bridge tables</h1>
 <p>So far each booking points at exactly one row of each dimension. Some relationships are not like that.</p>
@@ -105,7 +105,7 @@ WHERE EXISTS (
 <p><code>count(DISTINCT ...)</code> rescues a count. It does not rescue a sum of money. <code>EXISTS</code> works for both.</p>
 <h2>Weights</h2>
 <p>Sometimes the money must be shared. Then give each bridge row a <strong>weight</strong>: the part that belongs to that row. The weights of one listing must add up to 1. <code>sum(amount_vnd * weight)</code> then adds up to the total.</p>
-<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" loading="lazy"></p>
+<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></p>
 <p>Here are the hosts of listing 14. <code>share_pct</code> is a percentage.</p>
 <pre><code class="language-sql">SELECT * FROM app.listing_hosts WHERE listing_id = 14 ORDER BY share_pct DESC;
 </code></pre>
@@ -171,6 +171,14 @@ ORDER BY x.weight DESC;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Revenue by amenity</li>
+      <li>Share revenue between hosts</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -209,7 +217,7 @@ ORDER BY x.weight DESC;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="conformed_dimensions.html"><span>&larr; Previous</span> Conformed dimensions</a><a rel="next" href="../stage9/one_big_table.html"><span>Next &rarr;</span> When one big table is fine</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

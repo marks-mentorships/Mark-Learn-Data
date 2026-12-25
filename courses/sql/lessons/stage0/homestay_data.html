@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 2 of 20</nav>
   <article>
 <h1>The homestay data and your two tabs</h1>
 <p>You build the database in the next item, <strong>Build the database</strong>. The queries on this page work after that.</p>
 <h2>The five tables</h2>
-<p><img alt="Five tables with their columns. bookings.user_id points to users.id, bookings.listing_id to listings.id, listings.city_id to cities.id, and payments.booking_id to bookings.id." src="../../images/stage0/homestay_data/01_five_tables.png" loading="lazy"></p>
+<p><img alt="Five tables with their columns. bookings.user_id points to users.id, bookings.listing_id to listings.id, listings.city_id to cities.id, and payments.booking_id to bookings.id." src="../../images/stage0/homestay_data/01_five_tables.png" width="2000" height="1200" loading="lazy"></p>
 <p>Each query below shows three rows of one table. <code>*</code> means every column. <code>LIMIT 3</code> means at most three rows; Stage 1 teaches it. <code>NULL</code> means there is no value; Stage 2 teaches it.</p>
 <p><code>cities</code>: one row is one city.</p>
 <pre><code class="language-sql">SELECT * FROM cities LIMIT 3;
@@ -159,6 +159,13 @@ duckdb --version
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Build the database</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
@@ -213,7 +220,7 @@ duckdb --version
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to SQL</a><a rel="next" href="../stage1/select_from.html"><span>Next &rarr;</span> SELECT, ORDER BY and LIMIT</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

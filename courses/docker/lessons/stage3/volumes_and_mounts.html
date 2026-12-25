@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 8 of 20</nav>
   <article>
 <h1>Volumes and bind mounts</h1>
 <p>An loads bookings into a database, removes the container, and the bookings are gone. This page shows where to keep files so that they stay.</p>
@@ -50,7 +50,7 @@ $ docker run --rm alpine:3.25.1 ls /x
 ls: /x: No such file or directory
 </code></pre>
 <p><code>--rm</code> removes each container when it ends, and the file goes with it.</p>
-<p><img alt="A container with three storage places. Its own layer is crossed out: removed by docker rm. A bind mount points to a folder on your computer. A named volume sits in a box that Docker manages." src="../../images/stage3/volumes_and_mounts/01_three_places.png" loading="lazy"></p>
+<p><img alt="A container with three storage places. Its own layer is crossed out: removed by docker rm. A bind mount points to a folder on your computer. A named volume sits in a box that Docker manages." src="../../images/stage3/volumes_and_mounts/01_three_places.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Bind mount: your folder in the container</h2>
 <p>A <strong>bind mount</strong> makes a folder of yours appear inside the container. Use it for code and input files. The flag is <code>-v YOUR_FOLDER:CONTAINER_FOLDER</code>. A third part, <code>ro</code>, makes it read-only. Here <code>scripts/</code> holds one file, <code>hello.py</code>:</p>
 <pre><code>$ docker run --rm -v "$PWD/scripts:/work:ro" python:3.13.18-slim-bookworm python /work/hello.py
@@ -110,6 +110,15 @@ uid=501 gid=20(dialout) groups=20(dialout)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Let a container read your files</li>
+      <li>Keep the data when the container is gone</li>
+      <li>Write files you own</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -148,7 +157,7 @@ uid=501 gid=20(dialout) groups=20(dialout)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="ports_and_env.html"><span>&larr; Previous</span> Ports and environment variables</a><a rel="next" href="../stage4/dockerfile_basics.html"><span>Next &rarr;</span> Your first Dockerfile</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

@@ -38,14 +38,14 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 37 of 53</nav>
   <article>
 <h1>git stash: put work aside</h1>
 <h2>The problem</h2>
 <p>You are halfway through a feature on <code>add-search</code>. The files are edited but not ready to commit. Then Diego messages you: there is a typo on the home page, and it must be fixed on <code>main</code> now.</p>
 <p>You cannot switch branches with a messy folder. Git either refuses, or carries your edits along to the wrong branch. You also do not want a commit that says “half done”.</p>
 <p><strong><code>git stash</code></strong> solves this. It puts your uncommitted work on a shelf and gives you a clean folder. Later you take the work off the shelf.</p>
-<p><img alt="Three folders in a row. Left: add-search with search.html edited, labelled dirty. Middle, after git stash: the folder is clean and a shelf holds stash@{0} WIP. Right, after git stash pop: the edit is back and the shelf is empty." src="../../images/stage8/stash_work/01_shelf.png" loading="lazy"></p>
+<p><img alt="Three folders in a row. Left: add-search with search.html edited, labelled dirty. Middle, after git stash: the folder is clean and a shelf holds stash@{0} WIP. Right, after git stash pop: the edit is back and the shelf is empty." src="../../images/stage8/stash_work/01_shelf.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Stash, switch, fix, come back</h2>
 <p>Check what you have:</p>
 <pre><code class="language-bash">git status --short
@@ -89,7 +89,7 @@ Dropped refs/stash@{0} (c7a8bbfbeefd2c2c1c3cc763bf8afc0510a329c9)
 </code></pre>
 <p><code>git stash show</code> lists the files in the top stash. <code>git stash show -p</code> shows the full change.</p>
 <h2>pop or apply</h2>
-<p><img alt="Two panels. git stash pop: the edits come back and the stash list is empty. git stash apply: the edits come back and stash@{0} stays in the list." src="../../images/stage8/stash_work/02_pop_apply.png" loading="lazy"></p>
+<p><img alt="Two panels. git stash pop: the edits come back and the stash list is empty. git stash apply: the edits come back and stash@{0} stays in the list." src="../../images/stage8/stash_work/02_pop_apply.png" width="2000" height="900" loading="lazy"></p>
 <ul>
 <li><strong><code>git stash pop</code></strong> restores the work and <strong>removes</strong> the entry from the shelf.</li>
 <li><strong><code>git stash apply</code></strong> restores the work and <strong>keeps</strong> the entry. Use it to put the same work on two branches. Remove the entry later with <code>git stash drop</code>.</li>
@@ -97,7 +97,7 @@ Dropped refs/stash@{0} (c7a8bbfbeefd2c2c1c3cc763bf8afc0510a329c9)
 </ul>
 <p>If the pop hits a conflict (the branch changed the same lines), Git keeps the entry on the shelf, puts conflict markers in the file, and you fix it like a merge conflict from Stage 5.</p>
 <h2>What a stash does not take</h2>
-<p><img alt="A table of three files. search.html, modified and tracked: taken by git stash and by git stash -u. notes.txt, new and untracked: left behind by plain git stash, taken by git stash -u. debug.log, ignored: left behind by both." src="../../images/stage8/stash_work/03_what_it_takes.png" loading="lazy"></p>
+<p><img alt="A table of three files. search.html, modified and tracked: taken by git stash and by git stash -u. notes.txt, new and untracked: left behind by plain git stash, taken by git stash -u. debug.log, ignored: left behind by both." src="../../images/stage8/stash_work/03_what_it_takes.png" width="2000" height="1000" loading="lazy"></p>
 <p>Plain <code>git stash</code> takes edits to files Git already tracks. A brand new file stays in your folder. Add <strong><code>-u</code></strong> (short for <code>--include-untracked</code>) to take new files too:</p>
 <pre><code class="language-bash">git stash -u
 </code></pre>
@@ -111,6 +111,13 @@ Dropped refs/stash@{0} (c7a8bbfbeefd2c2c1c3cc763bf8afc0510a329c9)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git stash</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -141,7 +148,7 @@ Dropped refs/stash@{0} (c7a8bbfbeefd2c2c1c3cc763bf8afc0510a329c9)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/merge_buttons.html"><span>&larr; Previous</span> Merge, squash or rebase?</a><a rel="next" href="rebase_branch.html"><span>Next &rarr;</span> git rebase: a straight history</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

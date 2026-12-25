@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 5 of 23</nav>
   <article>
 <h1>Verify what the agent made</h1>
 <p>Agents sound confident even when they are wrong. Trust the checks, not the message.</p>
@@ -52,10 +52,10 @@
 <pre><code class="language-sql">-- quick fan-out check
 select count(*), count(distinct order_id) from {{ ref('fct_orders') }};
 </code></pre>
-<p><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" loading="lazy"></p>
+<p><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" width="2000" height="1100" loading="lazy"></p>
   </article>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="agent_dbt_snowflake.html"><span>&larr; Previous</span> Build a dbt model with an agent</a><a rel="next" href="safety.html"><span>Next &rarr;</span> Safety and good habits</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

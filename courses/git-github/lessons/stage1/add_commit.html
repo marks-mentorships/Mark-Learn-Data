@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 7 of 53</nav>
   <article>
 <h1>git add and git commit</h1>
 <h2>The routine</h2>
@@ -99,13 +99,13 @@ Untracked files:
 <pre><code>a3f9c1e (HEAD -&gt; main) Add homepage
 </code></pre>
 <p><code>git log --oneline</code> prints one line per commit, newest first: the short hash, then the subject. <code>HEAD -&gt; main</code> marks the commit you are on.</p>
-<p><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.png" loading="lazy"></p>
-<p><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.png" loading="lazy"></p>
+<p><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.png" width="2000" height="900" loading="lazy"></p>
+<p><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.png" width="2000" height="900" loading="lazy"></p>
 <h2>git add . and why to check first</h2>
 <pre><code class="language-bash">git add .
 </code></pre>
 <p>The dot means “this folder and everything in it”. It stages every new and changed file. That is fast, and it is how private notes, logs and secrets get committed by accident.</p>
-<p><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.png" loading="lazy"></p>
+<p><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.png" width="2000" height="900" loading="lazy"></p>
 <p>The safe habit:</p>
 <ol>
 <li>Run <code>git status</code> and read the list.</li>
@@ -125,6 +125,13 @@ Untracked files:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>git add and git commit</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -139,7 +146,7 @@ Untracked files:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="three_areas.html"><span>&larr; Previous</span> Working tree, staging area, repository</a><a rel="next" href="commit_messages.html"><span>Next &rarr;</span> Writing good commit messages</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

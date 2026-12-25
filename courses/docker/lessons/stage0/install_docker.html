@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 2 of 20</nav>
   <article>
 <h1>Install Docker and check it</h1>
 <h2>Install</h2>
@@ -56,7 +56,7 @@
 <p>Docker Desktop is free for personal use, education and small companies. For the current rule, read <a href="https://www.docker.com/pricing/">Docker’s pricing page</a>.</p>
 <h2>Client and server</h2>
 <p>Docker has two parts. The <strong>client</strong> is the <code>docker</code> command you type. The <strong>server</strong> is the program in the background that downloads images and runs containers. The client sends your request to the server.</p>
-<p><img alt="Your terminal runs the docker client. It sends a request to the Docker server. On Mac and Windows the server and its containers run inside a small Linux virtual machine. On plain Linux there is no virtual machine." src="../../images/stage0/install_docker/01_client_server.png" loading="lazy"></p>
+<p><img alt="Your terminal runs the docker client. It sends a request to the Docker server. On Mac and Windows the server and its containers run inside a small Linux virtual machine. On plain Linux there is no virtual machine." src="../../images/stage0/install_docker/01_client_server.png" width="2000" height="1050" loading="lazy"></p>
 <p>Ask both for their version:</p>
 <pre><code class="language-bash">docker version --format '{{.Client.Version}} {{.Server.Version}} {{.Server.Os}}'
 </code></pre>
@@ -129,6 +129,14 @@ dlearn-demo
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Get Docker ready</li>
+      <li>Where does a container run?</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -175,7 +183,7 @@ dlearn-demo
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> What Docker is for</a><a rel="next" href="../stage1/images_and_containers.html"><span>Next &rarr;</span> Images and containers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

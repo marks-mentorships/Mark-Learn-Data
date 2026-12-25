@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 4 of 20</nav>
   <article>
 <h1>Retention and compaction</h1>
 <p>A log cannot grow forever. Each topic has a rule for what to throw away. The rule is the setting <code>cleanup.policy</code>.</p>
-<p><img alt="The same kind of log twice. Top, delete: offsets 0 to 4 are crossed out by age, offsets 5, 6 and 7 remain. Bottom, compact: messages with keys A, B, A, C, A, where the two older A messages are crossed out and B, C and the newest A remain." src="../../images/stage1/retention/delete_or_compact.png" loading="lazy"></p>
+<p><img alt="The same kind of log twice. Top, delete: offsets 0 to 4 are crossed out by age, offsets 5, 6 and 7 remain. Bottom, compact: messages with keys A, B, A, C, A, where the two older A messages are crossed out and B, C and the newest A remain." src="../../images/stage1/retention/delete_or_compact.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Delete: drop the old</h2>
 <p><code>cleanup.policy=delete</code> drops old data:</p>
 <ul>
@@ -121,8 +121,15 @@ retention.ms                          -1             DYNAMIC_TOPIC_CONFIG
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Change how long a topic remembers</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="the_log.html"><span>&larr; Previous</span> Topics, offsets and the log</a><a rel="next" href="../stage2/producer.html"><span>Next &rarr;</span> How a producer sends</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

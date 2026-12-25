@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 10 of 20</nav>
   <article>
 <h1>Read from any place or time</h1>
 <p>Sometimes you do not want to go on where you stopped. You want one exact message, or everything since an incident began.</p>
@@ -94,7 +94,7 @@ consumer.assign([TopicPartition("demo-orders", 0, OFFSET_END)])        # only ne
 <h2>Find an offset by time</h2>
 <p><code>offsets_for_times()</code> answers one question per partition: what is the first offset with a timestamp at or after this moment?</p>
 <p>You ask with <code>TopicPartition</code> objects, and you put the <strong>timestamp in milliseconds where the offset goes</strong>. The answer is a list of <code>TopicPartition</code> objects with real offsets.</p>
-<p><img alt="Three partitions of start-from-time drawn as rows of offset boxes. A dashed line marked 11:00 UTC crosses all three. The first offset after the line is 118 in partition 0, 117 in partition 1 and 117 in partition 2." src="../../images/stage4/offsets_and_time/eleven_oclock.png" loading="lazy"></p>
+<p><img alt="Three partitions of start-from-time drawn as rows of offset boxes. A dashed line marked 11:00 UTC crosses all three. The first offset after the line is 118 in partition 0, 117 in partition 1 and 117 in partition 2." src="../../images/stage4/offsets_and_time/eleven_oclock.png" width="2000" height="1050" loading="lazy"></p>
 <h2>A worked example</h2>
 <p>Where does 11:00 UTC start in each partition? And 12:00, after the last message? Save this as <code>demo_time.py</code> in the course folder:</p>
 <pre><code class="language-python">from datetime import datetime, timezone
@@ -150,8 +150,16 @@ consumer.close()
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Read from an exact place</li>
+      <li>Everything since ten o'clock</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="poll_loop.html"><span>&larr; Previous</span> The poll loop</a><a rel="next" href="../stage5/consumer_groups.html"><span>Next &rarr;</span> Consumer groups</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

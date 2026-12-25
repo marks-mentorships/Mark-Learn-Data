@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 8 of 21</nav>
   <article>
 <h1>Comprehensions and sorting</h1>
 <h2>From loop to comprehension</h2>
@@ -86,7 +86,7 @@ print(long_ids)
 </tbody>
 </table>
 <p>The <code>if</code> part is optional. Without it you get one value per row.</p>
-<p><img alt="The comprehension with its three parts underlined. The value b[&quot;booking_id&quot;] points to SELECT, for b in bookings points to FROM, and if b[&quot;nights&quot;] &gt; 3 points to WHERE. The result is B1 and B3." src="../../images/stage3/comprehensions_and_sorting/01_select_from_where.png" loading="lazy"></p>
+<p><img alt="The comprehension with its three parts underlined. The value b[&quot;booking_id&quot;] points to SELECT, for b in bookings points to FROM, and if b[&quot;nights&quot;] &gt; 3 points to WHERE. The result is B1 and B3." src="../../images/stage3/comprehensions_and_sorting/01_select_from_where.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Dictionary comprehension</h2>
 <p>Use <code>{key: value for ...}</code> to build a dictionary, for example to look up an amount by booking id:</p>
 <pre><code class="language-python">bookings = [
@@ -164,6 +164,14 @@ print([b["booking_id"] for b in sorted(bookings, key=lambda b: (-b["amount_vnd"]
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Three comprehensions</li>
+      <li>The most expensive listings</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -198,7 +206,7 @@ print(sorted(set(cities)))</code></pre>
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="functions.html"><span>&larr; Previous</span> Functions</a><a rel="next" href="modules_and_main.html"><span>Next &rarr;</span> Modules and the main guard</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

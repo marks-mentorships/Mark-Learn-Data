@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 11 of 20</nav>
   <article>
 <h1>Layers and the build cache</h1>
 <p>An changes one line in <code>report.py</code> and builds again. Some builds take seconds. Others install every package again. The order of the Dockerfile decides which.</p>
@@ -90,7 +90,7 @@ CMD ["python", "report.py"]
 <li>Your code and data. They change every day.</li>
 </ol>
 <p>To follow this order, use two <code>COPY</code> lines. The first copies only what the install step reads. The second comes after the install.</p>
-<p><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.png" loading="lazy"></p>
+<p><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Keep files out with .dockerignore</h2>
 <p><code>docker build .</code> sends the folder to Docker as the build context. <code>COPY . .</code> then copies all of it: <code>.env</code>, <code>.git</code>, <code>.venv</code> and every export.</p>
 <p>A file named <code>.dockerignore</code>, next to the Dockerfile, lists what to leave out:</p>
@@ -119,6 +119,14 @@ exports
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Make rebuilds fast</li>
+      <li>Keep files out of the image</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -165,7 +173,7 @@ exports
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/cmd_and_entrypoint.html"><span>&larr; Previous</span> CMD and ENTRYPOINT</a><a rel="next" href="smaller_images.html"><span>Next &rarr;</span> Small images and multi-stage builds</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

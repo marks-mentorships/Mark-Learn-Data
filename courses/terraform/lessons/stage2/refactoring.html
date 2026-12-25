@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 7 of 19</nav>
   <article>
 <h1>Change the code, keep the resource</h1>
 <h2>A new name looks like a new thing</h2>
@@ -69,7 +69,7 @@
 Plan: 1 to add, 0 to change, 1 to destroy.
 </code></pre>
 <p>For a random number this only means a new number. For a warehouse it means the old one is deleted with its data, and you get an empty one.</p>
-<p><img alt="Top, rename without moved: the box random_integer.port with value 8028 is crossed out, and a new box random_integer.warehouse_port with an unknown value appears. Bottom, with a moved block: a has moved to arrow joins random_integer.port to random_integer.warehouse_port, and both hold the same value 8028." src="../../images/stage2/refactoring/01_moved_or_not.png" loading="lazy"></p>
+<p><img alt="Top, rename without moved: the box random_integer.port with value 8028 is crossed out, and a new box random_integer.warehouse_port with an unknown value appears. Bottom, with a moved block: a has moved to arrow joins random_integer.port to random_integer.warehouse_port, and both hold the same value 8028." src="../../images/stage2/refactoring/01_moved_or_not.png" width="2000" height="1150" loading="lazy"></p>
 <h2><code>moved</code>: same thing, new address</h2>
 <p>Add this block next to the renamed resource:</p>
 <pre><code class="language-hcl">moved {
@@ -150,8 +150,16 @@ Warning: Some objects will no longer be managed by Terraform
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Rename without rebuilding</li>
+      <li>Stop managing a file, but keep it</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_state.html"><span>&larr; Previous</span> What the state is for</a><a rel="next" href="../stage3/variables_and_outputs.html"><span>Next &rarr;</span> Inputs, locals and outputs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

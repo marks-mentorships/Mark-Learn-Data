@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 11 of 20</nav>
   <article>
 <h1>Read a red run, and keep red runs red</h1>
 <p>A check is useful only if it turns red when the code is broken.</p>
@@ -76,7 +76,7 @@ FAILED tests/test_clean.py::test_parse_price_reads_decimal_comma - ValueError...
 <pre><code class="language-text">uv run pytest | tee test-report.txt
 </code></pre>
 <p>A pipe returns the exit code of its <strong>last</strong> command. That is <code>tee</code>, and <code>tee</code> succeeds. The option <strong>pipefail</strong> changes this: the pipe fails if any command in it fails.</p>
-<p><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" loading="lazy"></p>
+<p><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" width="2000" height="1150" loading="lazy"></p>
 <p>GitHub runs a <code>run:</code> step on Linux like this:</p>
 <table>
 <thead>
@@ -159,8 +159,15 @@ bash -eo pipefail pipe.sh; echo $?
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Find the checks that cannot fail</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="triggers.html"><span>&larr; Previous</span> Choose when a workflow runs</a><a rel="next" href="../stage5/jobs_and_matrix.html"><span>Next &rarr;</span> Many jobs, many versions</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

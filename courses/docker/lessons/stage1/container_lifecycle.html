@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 4 of 20</nav>
   <article>
 <h1>The life of a container</h1>
 <p>A container is created, runs, and ends. When it ends it is still there until somebody removes it.</p>
@@ -49,7 +49,7 @@
 <li><strong>Exited:</strong> its program has ended.</li>
 </ul>
 <p><strong>Stopped is not removed.</strong> A stopped container keeps its name, its files and its logs until you run <code>docker rm</code>. <code>docker ps</code> hides it. <code>docker ps -a</code> shows it.</p>
-<p><img alt="State diagram. docker create makes a created container, docker start makes it running, docker stop or docker kill makes it exited, and docker start runs an exited one again. docker rm removes a created or exited container. The exited container still exists." src="../../images/stage1/container_lifecycle/01_states.png" loading="lazy"></p>
+<p><img alt="State diagram. docker create makes a created container, docker start makes it running, docker stop or docker kill makes it exited, and docker start runs an exited one again. docker rm removes a created or exited container. The exited container still exists." src="../../images/stage1/container_lifecycle/01_states.png" width="2000" height="1000" loading="lazy"></p>
 <p><code>docker run</code> does two steps in one: <code>docker create</code>, then <code>docker start</code>.</p>
 <h2>The main process</h2>
 <p>The <strong>main process</strong> is the program that the container was started to run. A container lives as long as its main process. When that process ends, the container stops.</p>
@@ -144,6 +144,14 @@ created 127
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Read four exit codes</li>
+      <li>Stop one, remove one, start one</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -182,7 +190,7 @@ created 127
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="images_and_containers.html"><span>&larr; Previous</span> Images and containers</a><a rel="next" href="../stage2/logs_and_exec.html"><span>Next &rarr;</span> docker logs and docker exec</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

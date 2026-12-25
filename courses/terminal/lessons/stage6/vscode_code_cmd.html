@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 29 of 36</nav>
   <article>
 <h1>VS Code and the <code>code</code> command</h1>
 <h2>Why a code editor?</h2>
 <p>Terminal tools like <code>nano</code> are fine for small edits. For real projects you want a proper editor. <strong>Visual Studio Code</strong> (VS Code) is free and used by most data and software engineers. The other learn_* courses use it too.</p>
 <p>The magic trick is the <strong><code>code</code> command</strong>. In a terminal, <code>code .</code> opens the current folder (<code>.</code> means “here”) in VS Code. No clicking through menus.</p>
-<p><img alt="In a terminal, cd into ~/projects/shop and run code dot. VS Code opens showing the same folder, with README.md, app.py and data.csv in the sidebar." src="../../images/stage6/vscode_code_cmd/01_code_dot.png" loading="lazy"></p>
+<p><img alt="In a terminal, cd into ~/projects/shop and run code dot. VS Code opens showing the same folder, with README.md, app.py and data.csv in the sidebar." src="../../images/stage6/vscode_code_cmd/01_code_dot.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Mac</h2>
 <p>VS Code does not add <code>code</code> to your PATH on its own. You do it once from inside VS Code.</p>
 <ol>
@@ -54,10 +54,10 @@
 <li>Type <code>shell command</code> and pick <strong>Shell Command: Install ‘code’ command in PATH</strong>. (Newer versions word it as <em>Install ‘code’ and optionally ‘copilot’ commands in PATH</em>. Pick that one. You can answer No if it asks about Copilot.)</li>
 <li>Open a <strong>new</strong> terminal tab and run <code>code --version</code>.</li>
 </ol>
-<p><img alt="Three steps on Mac. Press Cmd Shift P in VS Code, type shell command and pick Shell Command: Install code command in PATH, then open a new terminal tab and run code --version." src="../../images/stage6/vscode_code_cmd/02_mac_palette.png" loading="lazy"></p>
+<p><img alt="Three steps on Mac. Press Cmd Shift P in VS Code, type shell command and pick Shell Command: Install code command in PATH, then open a new terminal tab and run code --version." src="../../images/stage6/vscode_code_cmd/02_mac_palette.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Windows with WSL</h2>
 <p>The rule: <strong>VS Code is installed on Windows, not inside Ubuntu.</strong> Then a small extension connects the two.</p>
-<p><img alt="Two boxes. VS Code is installed on the Windows side. Your project files live on the Ubuntu side. The WSL extension connects them so you can edit, save and run. Installing VS Code inside Ubuntu is crossed out." src="../../images/stage6/vscode_code_cmd/03_wsl_two_sides.png" loading="lazy"></p>
+<p><img alt="Two boxes. VS Code is installed on the Windows side. Your project files live on the Ubuntu side. The WSL extension connects them so you can edit, save and run. Installing VS Code inside Ubuntu is crossed out." src="../../images/stage6/vscode_code_cmd/03_wsl_two_sides.png" width="2000" height="1000" loading="lazy"></p>
 <ol>
 <li>Download VS Code for Windows from <a href="https://code.visualstudio.com">code.visualstudio.com</a>. In the installer, keep <strong>Add to PATH</strong> ticked.</li>
 <li>Open VS Code on Windows. Click the <strong>Extensions</strong> icon in the left bar (four squares). Search for <strong>WSL</strong> (by Microsoft, id <code>ms-vscode-remote.remote-wsl</code>) and click Install.</li>
@@ -66,7 +66,7 @@
 <pre><code class="language-bash">code .
 </code></pre>
 <p>The first time, VS Code downloads a small helper into Ubuntu. Wait a few seconds. VS Code opens, and the bottom-left corner shows a green box that says <strong>WSL: Ubuntu</strong>. That means VS Code is editing your Linux files, and its built-in terminal (Ctrl + `) is an Ubuntu terminal too.</p>
-<p><img alt="A VS Code window with a file sidebar, an editor, a terminal showing sam@pc:~/projects/shop$ and a WSL: Ubuntu box in the bottom-left corner." src="../../images/stage6/vscode_code_cmd/04_green_badge.png" loading="lazy"></p>
+<p><img alt="A VS Code window with a file sidebar, an editor, a terminal showing sam@pc:~/projects/shop$ and a WSL: Ubuntu box in the bottom-left corner." src="../../images/stage6/vscode_code_cmd/04_green_badge.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Check it works</h2>
 <pre><code class="language-bash">code --version
 </code></pre>
@@ -76,11 +76,18 @@
 <li><strong><code>command not found: code</code> in Ubuntu.</strong> VS Code is not installed on Windows yet, or “Add to PATH” was not ticked. Reinstall it with the box ticked, then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu.</li>
 <li><strong>Installed VS Code inside Ubuntu.</strong> Do not. Use the Windows version.</li>
 </ul>
-<p><img alt="Two fix paths for command not found: code. On Mac, install the code command from the palette, then open a new tab. On Windows with WSL, install VS Code on Windows with Add to PATH ticked, run wsl --shutdown in PowerShell, then reopen Ubuntu." src="../../images/stage6/vscode_code_cmd/05_command_not_found.png" loading="lazy"></p>
+<p><img alt="Two fix paths for command not found: code. On Mac, install the code command from the palette, then open a new tab. On Windows with WSL, install VS Code on Windows with Add to PATH ticked, run wsl --shutdown in PowerShell, then reopen Ubuntu." src="../../images/stage6/vscode_code_cmd/05_command_not_found.png" width="2000" height="1000" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>The VS Code code command</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="terminal_apps.html"><span>&larr; Previous</span> Better terminal apps</a><a rel="next" href="wsl_filesystem.html"><span>Next &rarr;</span> WSL and the Windows file system</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

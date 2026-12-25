@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 37 of 62</nav>
   <article>
 <h1>Snowpark DataFrames and stored procedures</h1>
 <p>A UDF adds Python to one expression inside a query. <strong>Snowpark</strong> goes further: it is a Python library for building whole queries as DataFrames, and it runs in two places. On your laptop, it connects like the Python connector and sends each DataFrame to Snowflake as SQL. Inside Snowflake, it is the API a Python <strong>stored procedure</strong> uses to read and write tables.</p>
@@ -87,7 +87,7 @@ CALL LEARN_SNOWFLAKE.WORK.BUILD_PAYMENT_TOTALS();
 <li>The return value is what <code>CALL</code> shows. Here: <code>PAYMENT_TOTALS has 4 rows</code>, with <code>credit_card</code> totalling 87100.</li>
 <li>A failing handler shows the Python traceback in the error. In Snowsight, Query History holds it with the <code>CALL</code>.</li>
 </ul>
-<p><img alt="Inside BUILD_PAYMENT_TOTALS, session.table and group_by().agg() send no SQL; save_as_table is the action that sends one statement to LEARN_WH, which writes PAYMENT_TOTALS with 4 rows, credit_card 87100." src="../../images/stage10/snowpark/lazy_dataframe.png" loading="lazy"></p>
+<p><img alt="Inside BUILD_PAYMENT_TOTALS, session.table and group_by().agg() send no SQL; save_as_table is the action that sends one statement to LEARN_WH, which writes PAYMENT_TOTALS with 4 rows, credit_card 87100." src="../../images/stage10/snowpark/lazy_dataframe.png" width="2000" height="1250" loading="lazy"></p>
 <table>
 <thead>
 <tr>
@@ -156,7 +156,7 @@ finally:
 uv run exercises/stage10/customer_ltv.py
 </code></pre>
 <p><code>uv</code> builds a separate environment for the script from that block and ignores the course’s <code>pyproject.toml</code>. The first run downloads Snowpark and its dependencies into uv’s cache, so it needs the network; later runs reuse the cache. <code>uv run python exercises/stage10/customer_ltv.py</code> uses the course environment instead and fails with <code>ModuleNotFoundError: snowflake.snowpark</code>. The checker runs <code>uv run --script</code> for you when you press <code>v</code>.</p>
-<p><img alt="customer_ltv.py runs on your laptop in its own uv environment with Snowpark and connector 4.x; its DataFrames go to LEARN_WH as SQL, which builds CUSTOMER_LTV with 62 rows and a largest value of 9900, and only the count comes back." src="../../images/stage10/customer_ltv/customer_ltv.png" loading="lazy"></p>
+<p><img alt="customer_ltv.py runs on your laptop in its own uv environment with Snowpark and connector 4.x; its DataFrames go to LEARN_WH as SQL, which builds CUSTOMER_LTV with 62 rows and a largest value of 9900, and only the count comes back." src="../../images/stage10/customer_ltv/customer_ltv.png" width="2000" height="1250" loading="lazy"></p>
 <h3>MFA in the script’s environment</h3>
 <p>The script’s environment has connector 4, and connector 4 caches the MFA token differently from the connector 5 the rest of the course uses:</p>
 <ul>
@@ -191,8 +191,16 @@ uv run exercises/stage10/customer_ltv.py
 <li>Running scripts with uv: https://docs.astral.sh/uv/guides/scripts/</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>A Python stored procedure with Snowpark</li>
+      <li>Run Snowpark from your laptop</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="python_udfs.html"><span>&larr; Previous</span> Python UDFs</a><a rel="next" href="notebooks.html"><span>Next &rarr;</span> Notebooks in Workspaces</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

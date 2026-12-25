@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 19 of 20</nav>
   <article>
 <h1>Reading a query plan</h1>
 <p>Linh says: “This report is slow. Why?” You cannot answer by looking at the SQL alone. You need to see what the database does with it. This page shows how.</p>
@@ -52,7 +52,7 @@
 <p>Type either one in the DuckDB shell in your second tab, with the query and a <code>;</code>.</p>
 <h2>Read from the bottom up</h2>
 <p>A plan is a tree of boxes. The data starts in the bottom boxes, which read the tables. It flows up, step by step, to the top box. So read it from the bottom.</p>
-<p><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.png" loading="lazy"></p>
+<p><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.png" width="2000" height="1180" loading="lazy"></p>
 <h2>Worked example</h2>
 <pre><code class="language-sql">EXPLAIN SELECT b.id, l.title
 FROM bookings AS b
@@ -210,6 +210,16 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Read a plan</li>
+      <li>Find the missing join</li>
+      <li>Give the scan a range</li>
+      <li>The founder's report</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>8 questions on this lesson. Pick an answer to see why.</p>
@@ -280,7 +290,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/running_lag.html"><span>&larr; Previous</span> Running totals and LAG</a><a rel="next" href="next_steps.html"><span>Next &rarr;</span> Where to go next</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

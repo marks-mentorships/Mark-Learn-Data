@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 15 of 21</nav>
   <article>
 <h1>SQL inside Python</h1>
 <h2>A database inside your script</h2>
@@ -55,7 +55,7 @@ print(duckdb.sql("SELECT 2 + 3 AS total"))
 └───────┘
 </code></pre>
 <p><code>duckdb.sql(...)</code> takes SQL as text. <code>print</code> shows the result as a small table, with the type of each column under its name.</p>
-<p><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.png" loading="lazy"></p>
+<p><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.png" width="2000" height="1200" loading="lazy"></p>
 <p>To try the code on this page, save it in a file such as <code>workspace/try.py</code>. Run it from the course folder:</p>
 <pre><code class="language-bash">mkdir -p workspace
 python workspace/try.py
@@ -208,6 +208,14 @@ print(result.df())
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>SQL on CSV files</li>
+      <li>SQL on a DataFrame</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -246,7 +254,7 @@ print(result.df())
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/cleaning.html"><span>&larr; Previous</span> Cleaning a raw file</a><a rel="next" href="database_files.html"><span>Next &rarr;</span> Keeping tables in a file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

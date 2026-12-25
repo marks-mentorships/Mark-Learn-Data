@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 17 of 20</nav>
   <article>
 <h1>Run a stack day to day</h1>
 <h2>Daily commands</h2>
@@ -79,7 +79,7 @@
 </table>
 <p><code>docker compose run --rm SERVICE COMMAND</code> starts a <strong>one-time container</strong> from a service, runs your command and removes it. Use it for a load by hand or a SQL shell.</p>
 <h2>What picks up a change?</h2>
-<p><img alt="A decision tree. Code copied into the image needs up -d --build. Settings in compose.yaml need up -d. Code in a bind mount needs a restart of the service, or nothing." src="../../images/stage7/operate_a_stack/01_what_did_you_change.png" loading="lazy"></p>
+<p><img alt="A decision tree. Code copied into the image needs up -d --build. Settings in compose.yaml need up -d. Code in a bind mount needs a restart of the service, or nothing." src="../../images/stage7/operate_a_stack/01_what_did_you_change.png" width="2000" height="1100" loading="lazy"></p>
 <ul>
 <li><strong>Code copied into an image:</strong> <code>docker compose up -d --build</code>. The image holds the copy from build time.</li>
 <li><strong>Settings in <code>compose.yaml</code>:</strong> <code>docker compose up -d</code>. Compose sees the difference and makes a new container.</li>
@@ -150,6 +150,13 @@ services:
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Why does my change not show up?</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -180,7 +187,7 @@ services:
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="healthchecks.html"><span>&larr; Previous</span> Healthchecks and start order</a><a rel="next" href="../stage8/debug_method.html"><span>Next &rarr;</span> A method for broken containers</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

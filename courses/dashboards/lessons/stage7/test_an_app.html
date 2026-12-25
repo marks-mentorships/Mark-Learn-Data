@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 16 of 19</nav>
   <article>
 <h1>Test an app without a browser</h1>
 <h2>AppTest</h2>
 <p>You can test a query with <code>assert</code>. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped.</p>
 <p><strong>AppTest</strong> is a part of Streamlit that runs an app in memory. No server starts and no browser opens. Your code reads the page and changes the widgets.</p>
-<p><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" loading="lazy"></p>
+<p><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" width="2000" height="1000" loading="lazy"></p>
 <pre><code class="language-python">from streamlit.testing.v1 import AppTest
 
 at = AppTest.from_file("app.py", default_timeout=30).run()
@@ -161,6 +161,13 @@ def test_with_the_check():
 <p>In the next exercise, each test receives the path of the app as <code>app_path</code>. The course passes it in, so plain <code>pytest</code> stops with <code>fixture 'app_path' not found</code>. Check that file through the course.</p>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Test the revenue app</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -191,7 +198,7 @@ def test_with_the_check():
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="how_dashboards_break.html"><span>&larr; Previous</span> How dashboards break</a><a rel="next" href="../stage8/trust_signals.html"><span>Next &rarr;</span> What readers need to see</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards

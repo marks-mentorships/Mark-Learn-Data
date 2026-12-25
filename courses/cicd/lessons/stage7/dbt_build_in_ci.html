@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 15 of 20</nav>
   <article>
 <h1>dbt build as a check</h1>
 <p>An changes a model on Monday. On Tuesday Hoa’s dashboard shows a wrong number. CI should have built the warehouse before the merge. The tool for that is dbt.</p>
@@ -133,7 +133,7 @@ dbt build
 <pre><code class="language-bash">dbt build
 </code></pre>
 <p><code>dbt build</code> loads seeds, builds models and runs tests, in the order set by <code>ref</code>. When a test fails, dbt skips everything that depends on the tested model.</p>
-<p><img alt="dbt build goes from left to right: the test on stg_listings fails on Sapa Town, so fct_bookings and city_revenue are skipped." src="../../images/stage7/dbt_build_in_ci/skip_after_fail.png" loading="lazy"></p>
+<p><img alt="dbt build goes from left to right: the test on stg_listings fails on Sapa Town, so fct_bookings and city_revenue are skipped." src="../../images/stage7/dbt_build_in_ci/skip_after_fail.png" width="2000" height="950" loading="lazy"></p>
 <p>So a green <code>dbt build</code> proves three things for this data: the SQL runs, the models fit together and every test passes. It does not prove that the numbers are right where no test looks.</p>
 <h2>Exit codes</h2>
 <p>CI reads only the exit code.</p>
@@ -240,8 +240,17 @@ Done. PASS=21 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=21
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Add a CI target</li>
+      <li>Tests that guard the data</li>
+      <li>Build the warehouse in CI</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/run_with_act.html"><span>&larr; Previous</span> A real run on your own computer</a><a rel="next" href="slim_ci.html"><span>Next &rarr;</span> Build only what changed</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

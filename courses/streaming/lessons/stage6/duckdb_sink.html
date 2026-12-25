@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 13 of 20</nav>
   <article>
 <h1>From topic to table</h1>
 <p>A topic is good for moving events. It is bad for asking questions. An cannot run SQL on it. So a program reads the topic and writes a table.</p>
@@ -49,7 +49,7 @@
 <li><strong>Views on top.</strong> A <strong>view</strong> is a saved query. People use the views, not the raw table.</li>
 </ul>
 <p>If a view is wrong, you fix the query and nothing is lost. The raw rows are still there. This is the same split as raw tables and models in dbt.</p>
-<p><img alt="Three partitions of the topic micro-batch go through a batch of 100 into the table raw_events. Each row has event_id, amount, kafka_partition and kafka_offset. The event evt-0005 has two rows, at offsets 1 and 2 of partition 2. Two views, booking_status and city_revenue, sit on the table." src="../../images/stage6/duckdb_sink/topic_to_table.png" loading="lazy"></p>
+<p><img alt="Three partitions of the topic micro-batch go through a batch of 100 into the table raw_events. Each row has event_id, amount, kafka_partition and kafka_offset. The event evt-0005 has two rows, at offsets 1 and 2 of partition 2. Two views, booking_status and city_revenue, sit on the table." src="../../images/stage6/duckdb_sink/topic_to_table.png" width="2000" height="1150" loading="lazy"></p>
 <h2>One row or one batch</h2>
 <p>Outside a transaction, each <code>INSERT</code> is its own transaction. DuckDB must save every one of them. That is slow.</p>
 <p>So collect a <strong>batch</strong> of rows and write it in one transaction: <code>BEGIN</code>, the inserts, <code>COMMIT</code>. Save this as <code>data/demo_speed.py</code>:</p>
@@ -305,8 +305,17 @@ rm data/demo_sink.duckdb data/demo_speed.duckdb data/demo_speed.py
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>One row per message</li>
+      <li>Load in batches, and keep the address</li>
+      <li>From events to a table people can use</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/committed_offsets.html"><span>&larr; Previous</span> Committed offsets and lag</a><a rel="next" href="../stage7/delivery_guarantees.html"><span>Next &rarr;</span> At most once, at least once</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

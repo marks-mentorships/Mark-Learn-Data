@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 3 of 20</nav>
   <article>
 <h1>What one row means</h1>
 <p>Before you use a table, ask one question: what does one row stand for?</p>
@@ -49,7 +49,7 @@
 <li><code>app.listing_hosts</code>: one row per listing and host.</li>
 <li><code>app.listing_changes</code>: one row per change to a listing.</li>
 </ul>
-<p><img alt="Three tables with one row circled in each. In bookings the circled row is one booking. In listing_hosts it is one listing plus one host. In listing_changes it is one change to one listing." src="../../images/stage1/grain/01_one_row_means.png" loading="lazy"></p>
+<p><img alt="Three tables with one row circled in each. In bookings the circled row is one booking. In listing_hosts it is one listing plus one host. In listing_changes it is one change to one listing." src="../../images/stage1/grain/01_one_row_means.png" width="2000" height="900" loading="lazy"></p>
 <h2>Grain and key</h2>
 <p>The columns that make a row unique are the grain written as columns. That set of columns is the <strong>key</strong>.</p>
 <p>Sometimes it is one column. <code>app.users</code> has one row per account, and <code>email</code> is its key.</p>
@@ -150,6 +150,14 @@ LIMIT 3;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Find the grain of five tables</li>
+      <li>Test three claims about grain</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -188,7 +196,7 @@ LIMIT 3;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/meet_the_data.html"><span>&larr; Previous</span> The app tables and how checks work</a><a rel="next" href="choosing_grain.html"><span>Next &rarr;</span> Choosing and changing a grain</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

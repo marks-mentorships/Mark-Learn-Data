@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 7 of 62</nav>
   <article>
 <h1>Multi-cluster warehouses</h1>
 <p>A normal warehouse is one cluster of compute. If more queries arrive than that cluster can run, the extra queries wait in a queue.</p>
@@ -71,7 +71,7 @@
 <h2>What it costs</h2>
 <p>Credits are the size multiplied by the number of clusters that run.</p>
 <p>A Medium warehouse (4 credits per hour) with a maximum of 3 clusters can use up to 12 credits per hour. If only one cluster runs for the hour, it uses 4.</p>
-<p><img alt="Queued queries run on three Medium clusters at once, which can use up to 12 credits per hour." src="../../images/stage1/multi_cluster/clusters_queue.png" loading="lazy"></p>
+<p><img alt="Queued queries run on three Medium clusters at once, which can use up to 12 credits per hour." src="../../images/stage1/multi_cluster/clusters_queue.png" width="2000" height="1250" loading="lazy"></p>
 <p>Auto-suspend works on the whole warehouse. It happens only when the minimum number of clusters is running and the warehouse has been idle. Auto-resume works when the whole warehouse is suspended.</p>
 <h2>Scaling policy</h2>
 <p>The scaling policy decides when Snowflake starts and stops extra clusters in auto-scale mode.</p>
@@ -119,8 +119,15 @@
 <li>Press <code>v</code> to verify.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Make the warehouse multi-cluster</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="warehouses_credits.html"><span>&larr; Previous</span> Warehouses and credits</a><a rel="next" href="query_history.html"><span>Next &rarr;</span> Query history</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

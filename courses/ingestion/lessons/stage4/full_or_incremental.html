@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 9 of 19</nav>
   <article>
 <h1>All of it, or only the changes</h1>
 <p>Linh asks for yesterday’s bookings every morning. An must copy the bookings into the warehouse again each day. She can copy all of them, or only the ones that changed.</p>
@@ -65,7 +65,7 @@
 <p>A full load grows with the table. Say the app has 100 million bookings and gets 10,000 new ones a day. A full load moves 10,000 times more rows than changed.</p>
 <h2>Incremental load</h2>
 <p>An <strong>incremental load</strong> fetches only what is new or changed since the last run.</p>
-<p><img alt="Two trucks on day 2. The full load truck carries 540 rows and replaces the table. The incremental truck carries 68 rows and adds to the table." src="../../images/stage4/full_or_incremental/01_two_trucks.png" loading="lazy"></p>
+<p><img alt="Two trucks on day 2. The full load truck carries 540 rows and replaces the table. The incremental truck carries 68 rows and adds to the table." src="../../images/stage4/full_or_incremental/01_two_trucks.png" width="2000" height="1050" loading="lazy"></p>
 <p>On day 2 of this course’s source, a full load moves 540 rows and takes 6 requests of up to 100 rows. An incremental load moves 68 rows in 1 request. Those 68 rows cover the 65 bookings that are new or changed (40 new, 25 changed). The other 3 you already had. The next lesson explains why they come again.</p>
 <p>It is cheap, but it costs you something else:</p>
 <ul>
@@ -132,6 +132,13 @@ conn.execute("COMMIT")
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Replace a table safely</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -154,7 +161,7 @@ conn.execute("COMMIT")
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/polite_clients.html"><span>&larr; Previous</span> A client that keeps going</a><a rel="next" href="cursors_and_state.html"><span>Next &rarr;</span> Remember where you stopped</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

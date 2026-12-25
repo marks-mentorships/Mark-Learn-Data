@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 7 of 20</nav>
   <article>
 <h1>COUNT, SUM and AVG</h1>
 <h2>Many rows into one value</h2>
@@ -147,7 +147,7 @@ ORDER BY id;
 │   104 │   NULL │
 └───────┴────────┘
 </code></pre>
-<p><img alt="Six bookings with ratings 4, 5, 1, 5, NULL, NULL. COUNT(*) covers all six rows and is 6. COUNT(rating) covers the four numbers and is 4. AVG is 15 divided by 4, which is 3.75." src="../../images/stage3/aggregates/01_three_counts.png" loading="lazy"></p>
+<p><img alt="Six bookings with ratings 4, 5, 1, 5, NULL, NULL. COUNT(*) covers all six rows and is 6. COUNT(rating) covers the four numbers and is 4. AVG is 15 divided by 4, which is 3.75." src="../../images/stage3/aggregates/01_three_counts.png" width="2000" height="1150" loading="lazy"></p>
 <pre><code class="language-sql">SELECT COUNT(*) AS bookings,
        COUNT(rating) AS rated,
        SUM(rating) AS total,
@@ -201,6 +201,13 @@ FROM listings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Four numbers about bookings</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -239,7 +246,7 @@ FROM listings;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/case_when.html"><span>&larr; Previous</span> CASE: turn values into labels</a><a rel="next" href="group_by.html"><span>Next &rarr;</span> GROUP BY and HAVING</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql

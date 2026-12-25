@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 31 of 53</nav>
   <article>
 <h1>When a push is rejected</h1>
 <h2>Two people, one branch</h2>
 <p>Sooner or later you will push and Git will say no. It happens when GitHub’s <code>main</code> has a commit that your laptop does not have. A teammate pushed first. Or you edited a file on github.com. Now your laptop and GitHub each have a commit the other lacks.</p>
-<p><img alt="A commit graph. 5af03c1 Add todo list forks into 8e21f4c Update notes on origin/main, edited on github.com, and 2b7d9a3 Update todo list on main, made on your laptop. A note says each side has a commit the other lacks, and Git refuses to guess how to combine them. The status is ahead 1, behind 1." src="../../images/stage6/rejected_push/01_race.png" loading="lazy"></p>
+<p><img alt="A commit graph. 5af03c1 Add todo list forks into 8e21f4c Update notes on origin/main, edited on github.com, and 2b7d9a3 Update todo list on main, made on your laptop. A note says each side has a commit the other lacks, and Git refuses to guess how to combine them. The status is ahead 1, behind 1." src="../../images/stage6/rejected_push/01_race.png" width="2000" height="1000" loading="lazy"></p>
 <p>Pushing your commit would overwrite the other one, because GitHub’s <code>main</code> can only move forward. Git refuses.</p>
 <h2>Read the rejection</h2>
 <pre><code class="language-bash">git push
@@ -64,7 +64,7 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 <li>If you had already run <code>git fetch</code>, the reason reads <code>(non-fast-forward)</code>. It means the same: the remote has moved on, so combine the work first.</li>
 </ul>
 <p>The rejection is not an error in your work. Nothing was sent, and your commit is safe on your laptop.</p>
-<p><img alt="A terminal showing git push printing the line rejected, main -&gt; main (fetch first), with fetch first circled in blue. Below, nothing was sent and the commit is safe on your laptop. A side note says fetch first means pull first." src="../../images/stage6/rejected_push/02_rejected.png" loading="lazy"></p>
+<p><img alt="A terminal showing git push printing the line rejected, main -&gt; main (fetch first), with fetch first circled in blue. Below, nothing was sent and the commit is safe on your laptop. A side note says fetch first means pull first." src="../../images/stage6/rejected_push/02_rejected.png" width="2000" height="1000" loading="lazy"></p>
 <h2>The fix: pull, then push</h2>
 <p><code>git pull</code> fetches GitHub’s commit and merges it into yours. Your setup has <code>pull.rebase false</code>, so Git merges.</p>
 <pre><code class="language-bash">git pull
@@ -83,7 +83,7 @@ Merge made by the 'ort' strategy.
 <pre><code class="language-text">To https://github.com/sam/git-learn-practice.git
    8e21f4c..f6c01d4  main -&gt; main
 </code></pre>
-<p><img alt="Top, git pull: 5af03c1 forks into 8e21f4c on origin/main and 2b7d9a3, which meet in the merge commit f6c01d4 on main, ahead 2, behind 0. Bottom, git push: 8e21f4c..f6c01d4 main -&gt; main, origin/main equals main, and GitHub keeps your commit, the edit and the merge." src="../../images/stage6/rejected_push/03_pull_then_push.png" loading="lazy"></p>
+<p><img alt="Top, git pull: 5af03c1 forks into 8e21f4c on origin/main and 2b7d9a3, which meet in the merge commit f6c01d4 on main, ahead 2, behind 0. Bottom, git push: 8e21f4c..f6c01d4 main -&gt; main, origin/main equals main, and GitHub keeps your commit, the edit and the merge." src="../../images/stage6/rejected_push/03_pull_then_push.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Never force it</h2>
 <p>Git offers <code>git push --force</code>, which overwrites GitHub’s <code>main</code> with yours. It deletes the other person’s commit from GitHub. Do not use it on a shared branch to get past a rejection. Pull and merge instead.</p>
 <h2>Common mistakes</h2>
@@ -95,6 +95,13 @@ Merge made by the 'ort' strategy.
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>When a push is rejected</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -117,7 +124,7 @@ Merge made by the 'ort' strategy.
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="push_pull.html"><span>&larr; Previous</span> git push and git pull</a><a rel="next" href="../stage7/github_flow.html"><span>Next &rarr;</span> The GitHub flow</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

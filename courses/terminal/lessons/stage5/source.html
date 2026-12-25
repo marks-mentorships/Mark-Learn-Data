@@ -38,13 +38,13 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 23 of 36</nav>
   <article>
 <h1><code>source</code>: apply changes right now</h1>
 <h2>The puzzle</h2>
 <p>You edit your rc file. You go back to your window. Nothing changed. Why?</p>
 <p>Your shell read the rc file <strong>once</strong>, when the window opened. Editing the file afterwards does not make an open window reread it. It is like changing a recipe after the cake is in the oven.</p>
-<p><img alt="A window opened earlier cannot see a new alias line that was added to the rc file afterwards, because the file was read only once at the start." src="../../images/stage5/source/01_read_once.png" loading="lazy"></p>
+<p><img alt="A window opened earlier cannot see a new alias line that was added to the rc file afterwards, because the file was read only once at the start." src="../../images/stage5/source/01_read_once.png" width="2000" height="900" loading="lazy"></p>
 <h2>Two ways to fix it</h2>
 <h3>1. Open a new window</h3>
 <p>Every new window reads the file from the top. This always works.</p>
@@ -57,7 +57,7 @@ $ source ~/.bashrc     # WSL (bash)
 <p>A shorter form with a dot does the same thing:</p>
 <pre><code class="language-bash">$ . ~/.zshrc
 </code></pre>
-<p><img alt="Two fixes after editing the rc file: open a new window, or run source on the file in the current window." src="../../images/stage5/source/02_two_fixes.png" loading="lazy"></p>
+<p><img alt="Two fixes after editing the rc file: open a new window, or run source on the file in the current window." src="../../images/stage5/source/02_two_fixes.png" width="2000" height="1000" loading="lazy"></p>
 <p>(There is a space between the dot and the <code>~</code>.)</p>
 <p>Before you edit your rc file, make a backup: <code>cp ~/.zshrc ~/.zshrc.bak</code> on Mac, or <code>cp ~/.bashrc ~/.bashrc.bak</code> on WSL.</p>
 <h2>What <code>source</code> does and does not do</h2>
@@ -68,7 +68,7 @@ $ source ~/.bashrc     # WSL (bash)
 </ul>
 <h2>The <code>source</code> mistake that surprises people</h2>
 <p><code>source</code> works only on the window you typed it in. Other windows that are already open do not change. They need their own <code>source</code>, or must be closed and reopened.</p>
-<p><img alt="Only window A, where source was typed, knows the alias. Windows B and C still say command not found." src="../../images/stage5/source/03_only_this_window.png" loading="lazy"></p>
+<p><img alt="Only window A, where source was typed, knows the alias. Windows B and C still say command not found." src="../../images/stage5/source/03_only_this_window.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Mac vs Windows (WSL): how the files are read</h2>
 <table>
 <thead>
@@ -96,7 +96,7 @@ $ source ~/.bashrc     # WSL (bash)
 </tr>
 </tbody>
 </table>
-<p><img alt="Which files each system reads: Mac reads ~/.zprofile once per login and ~/.zshrc for each new window; WSL reads ~/.profile, which runs ~/.bashrc, for each new window." src="../../images/stage5/source/04_files.png" loading="lazy"></p>
+<p><img alt="Which files each system reads: Mac reads ~/.zprofile once per login and ~/.zshrc for each new window; WSL reads ~/.profile, which runs ~/.bashrc, for each new window." src="../../images/stage5/source/04_files.png" width="2000" height="1000" loading="lazy"></p>
 <p>On Ubuntu, <code>~/.profile</code> runs <code>~/.bashrc</code> for you, so putting your settings in <code>~/.bashrc</code> is right. Installers sometimes tell you to edit <code>~/.zprofile</code> (Mac) or <code>~/.profile</code> (WSL). That also works. For this course, stick to the files in the table above.</p>
 <h2>Check your work</h2>
 <p>After <code>source</code>, ask the shell what it knows:</p>
@@ -105,7 +105,7 @@ $ echo $LEARN_TERMINAL_NAME
 $ echo $PATH | tr ':' '\n' | head -3
 $ which learn-hello
 </code></pre>
-<p><img alt="A terminal showing the checks after source: alias tl, echo $LEARN_TERMINAL_NAME, the first PATH lines with tl-bin first, and which learn-hello." src="../../images/stage5/source/05_check_work.png" loading="lazy"></p>
+<p><img alt="A terminal showing the checks after source: alias tl, echo $LEARN_TERMINAL_NAME, the first PATH lines with tl-bin first, and which learn-hello." src="../../images/stage5/source/05_check_work.png" width="2000" height="1000" loading="lazy"></p>
 <h2>If something goes wrong</h2>
 <ul>
 <li><strong>The terminal prints errors on startup:</strong> you have a typo in the rc file. Fix it with <code>nano</code>, or restore the backup (<code>cp ~/.zshrc.bak ~/.zshrc</code> on Mac, <code>cp ~/.bashrc.bak ~/.bashrc</code> on WSL), then open a new window.</li>
@@ -128,7 +128,7 @@ $ which learn-hello
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="path_add.html"><span>&larr; Previous</span> Add a folder to your PATH for good</a><a rel="next" href="../stage6/homebrew.html"><span>Next &rarr;</span> Homebrew: an app store for the terminal (Mac)</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

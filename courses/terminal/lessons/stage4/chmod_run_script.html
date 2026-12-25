@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 16 of 36</nav>
   <article>
 <h1>Permissions: <code>chmod</code> and running scripts</h1>
 <h2>What is a script?</h2>
@@ -84,7 +84,7 @@
   owner (you): read and write
 </code></pre>
 <p>A dash <code>-</code> means “not allowed”. Here nobody has an <code>x</code>, so nobody can run the file.</p>
-<p><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.png" loading="lazy"></p>
+<p><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.png" width="2000" height="900" loading="lazy"></p>
 <h2>Turn on <code>x</code>: <code>chmod</code></h2>
 <p><code>chmod</code> means “change mode”.</p>
 <pre><code class="language-bash">$ chmod +x script.sh
@@ -92,7 +92,7 @@ $ ls -l script.sh
 -rwxr-xr-x  1 sam  staff  170 Dec  1 10:00 script.sh
 </code></pre>
 <p>Now there are <code>x</code> letters. The file can run.</p>
-<p><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.png" loading="lazy"></p>
+<p><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.png" width="2000" height="900" loading="lazy"></p>
 <h3>The number version</h3>
 <p>You will also see <code>chmod 755 script.sh</code>. Each digit is one group (owner, group, others). Add up: read = 4, write = 2, execute = 1.</p>
 <table>
@@ -127,12 +127,12 @@ $ ls -l script.sh
 </tbody>
 </table>
 <p>So <code>755</code> means: owner can do everything, everyone else can read and run. <code>644</code> is a normal text file. For this course, <code>chmod +x</code> and <code>chmod 755</code> give the same result.</p>
-<p><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.png" loading="lazy"></p>
+<p><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Run a script: <code>./</code></h2>
 <pre><code class="language-bash">$ ./script.sh
 </code></pre>
 <p>Why the <code>./</code>? The <code>.</code> means “this folder”. Typing just <code>script.sh</code> would make the terminal search its list of known programs (you will learn about it in the next lesson) and it will not find your file. <code>./script.sh</code> says “the file called script.sh, in this exact folder”.</p>
-<p><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.png" loading="lazy"></p>
+<p><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Error messages: Mac vs Windows (WSL)</h2>
 <p>If you forget <code>chmod</code>, the error differs on each system. Both mean the same thing:</p>
 <table>
@@ -172,7 +172,7 @@ $ ls -l script.sh
 </tr>
 </tbody>
 </table>
-<p><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.png" loading="lazy"></p>
+<p><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Check the mode with a number</h2>
 <p>The number form is handy for checking. The command differs:</p>
 <pre><code class="language-bash"># Mac
@@ -194,6 +194,13 @@ $ stat -c "%a" script.sh
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>chmod and running scripts</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -216,7 +223,7 @@ $ stat -c "%a" script.sh
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/pipes.html"><span>&larr; Previous</span> Pipes: chain commands with |</a><a rel="next" href="which_path.html"><span>Next &rarr;</span> which, $PATH and “command not found”</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

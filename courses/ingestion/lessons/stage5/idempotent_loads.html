@@ -38,12 +38,12 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 11 of 19</nav>
   <article>
 <h1>Running twice must be safe</h1>
 <p>Every pipeline runs twice one day. A request times out and the job retries. An reruns yesterday after a bug. Linh asks for last week again, so you load old days once more. That last one is called a <strong>backfill</strong>.</p>
 <p>A load is <strong>idempotent</strong> when the second run changes nothing. Running it twice gives the same tables as running it once.</p>
-<p><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.png" loading="lazy"></p>
+<p><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Try the examples</h2>
 <p>Each example on this page is a small Python program. It uses its own database in memory, so it touches none of your files. To run one, stay in the course folder with the environment active, type <code>python - &lt;&lt;'EOF'</code>, paste the program, then type <code>EOF</code> on its own line.</p>
 <h2>What appending does</h2>
@@ -204,6 +204,16 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Keep the latest version</li>
+      <li>Merge a batch into a table</li>
+      <li>Reload one day</li>
+      <li>Rows and state together</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
@@ -258,7 +268,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/cursors_and_state.html"><span>&larr; Previous</span> Remember where you stopped</a><a rel="next" href="late_and_deleted_rows.html"><span>Next &rarr;</span> What the cursor does not see</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

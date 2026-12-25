@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 9 of 36</nav>
   <article>
 <h1>Make things: <code>mkdir</code> and <code>touch</code></h1>
 <h2>Create folders with <code>mkdir</code></h2>
@@ -47,7 +47,7 @@
 $ ls
 projects
 </code></pre>
-<p><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.png" loading="lazy"></p>
+<p><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.png" width="2000" height="800" loading="lazy"></p>
 <p>You can make several at once:</p>
 <pre><code class="language-bash">$ mkdir src docs tests
 </code></pre>
@@ -60,7 +60,7 @@ mkdir: app: No such file or directory
 <pre><code class="language-bash">$ mkdir -p app/src
 </code></pre>
 <p><code>-p</code> is also safe to run twice. If the folder is already there, nothing happens and there is no error.</p>
-<p><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.png" loading="lazy"></p>
+<p><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.png" width="2000" height="900" loading="lazy"></p>
 <h2>Create empty files with <code>touch</code></h2>
 <p><code>touch</code> makes an empty file. If the file already exists, it only updates the “last changed” time.</p>
 <pre><code class="language-bash">$ touch notes.txt
@@ -74,14 +74,14 @@ notes.txt
 <pre><code class="language-bash">$ touch app/src/main.py
 </code></pre>
 <p>The folder in the path must already exist. <code>touch</code> makes files, never folders.</p>
-<p><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.png" loading="lazy"></p>
+<p><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.png" width="2000" height="850" loading="lazy"></p>
 <h2>Spaces in names</h2>
 <p>The shell uses spaces to separate things. <code>mkdir my project</code> makes <strong>two</strong> folders called <code>my</code> and <code>project</code>. Two fixes:</p>
 <ul>
 <li>Use quotes: <code>mkdir "my project"</code>.</li>
 <li>Better: avoid spaces. Use <code>my_project</code> or <code>my-project</code>. Programmers do this everywhere.</li>
 </ul>
-<p><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.png" loading="lazy"></p>
+<p><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.png" width="2000" height="850" loading="lazy"></p>
 <h2>Check your work</h2>
 <p><code>ls</code> shows what you made. <code>ls -R</code> shows folders and everything inside them, going down all the levels:</p>
 <pre><code class="language-bash">$ ls -R app
@@ -89,7 +89,7 @@ src
 app/src:
 main.py
 </code></pre>
-<p><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.png" loading="lazy"></p>
+<p><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.png" width="2000" height="900" loading="lazy"></p>
 <h2>Mac vs WSL</h2>
 <p>These commands work the same in zsh and bash. To see the result in a window, run <code>open .</code> on a Mac or <code>explorer.exe .</code> on WSL.</p>
 <h2>Common mistakes</h2>
@@ -100,6 +100,13 @@ main.py
 <li><strong>Capital letters.</strong> <code>Docs</code> and <code>docs</code> are different folders.</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>mkdir and touch</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
@@ -114,7 +121,7 @@ main.py
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/find_the_secret.html"><span>&larr; Previous</span> Capstone: find the secret</a><a rel="next" href="cp_mv_rm.html"><span>Next &rarr;</span> Copy, move and delete: cp, mv and rm</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 21 of 53</nav>
   <article>
 <h1>Fast-forward merge</h1>
 <h2>Merging brings a branch home</h2>
@@ -54,7 +54,7 @@ git merge fix-typo
 <h2>When main has not moved</h2>
 <p>Here <code>fix-typo</code> has two new commits. <code>main</code> has none since the branch was made. So <code>fix-typo</code> is just <code>main</code> plus a straight line of extra commits.</p>
 <p>Git does not need to build anything. It slides the <code>main</code> label forward to the same commit as <code>fix-typo</code>. This is a <strong>fast-forward</strong>.</p>
-<p><img alt="Before git merge fix-typo: main on 68226c4, fix-typo two commits ahead on 86b1355. After: both labels sit on 86b1355. No new commit was made." src="../../images/stage4/merge_fast_forward/01_before_after.png" loading="lazy"></p>
+<p><img alt="Before git merge fix-typo: main on 68226c4, fix-typo two commits ahead on 86b1355. After: both labels sit on 86b1355. No new commit was made." src="../../images/stage4/merge_fast_forward/01_before_after.png" width="2000" height="1000" loading="lazy"></p>
 <p>Git prints:</p>
 <pre><code>Updating 68226c4..86b1355
 Fast-forward
@@ -75,11 +75,11 @@ Fast-forward
 * 68226c4 Add about page
 * c6c33db Add home page
 </code></pre>
-<p><img alt="The git log graph after the merge: one column of stars, four commits, HEAD -&gt; main and fix-typo on the top one." src="../../images/stage4/merge_fast_forward/02_log_straight.png" loading="lazy"></p>
+<p><img alt="The git log graph after the merge: one column of stars, four commits, HEAD -&gt; main and fix-typo on the top one." src="../../images/stage4/merge_fast_forward/02_log_straight.png" width="2000" height="800" loading="lazy"></p>
 <p>The branch label <code>fix-typo</code> is still there. It points at the same commit as <code>main</code>. You can delete it later (a later page shows how).</p>
 <h2>When a fast-forward is not possible</h2>
 <p>If <code>main</code> got its own new commit while the branch was being worked on, <code>main</code> is no longer behind. The two lines have split. The label cannot just slide. Git then makes a merge commit instead. That is the next exercise.</p>
-<p><img alt="A fork: commit 15b7505 is the parent of bb23581 on main and of 5d904fe on add-search. main has a commit that add-search does not have, so the main label cannot just slide." src="../../images/stage4/merge_fast_forward/03_cannot_slide.png" loading="lazy"></p>
+<p><img alt="A fork: commit 15b7505 is the parent of bb23581 on main and of 5d904fe on add-search. main has a commit that add-search does not have, so the main label cannot just slide." src="../../images/stage4/merge_fast_forward/03_cannot_slide.png" width="2000" height="900" loading="lazy"></p>
 <p>You can also force a merge commit even when a fast-forward is possible, with <code>git merge --no-ff fix-typo</code>. Some teams do this to keep a visible bump in the history. This course uses the default.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -89,6 +89,13 @@ Fast-forward
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Fast-forward merge</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -111,7 +118,7 @@ Fast-forward
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_switch.html"><span>&larr; Previous</span> git branch and git switch</a><a rel="next" href="merge_three_way.html"><span>Next &rarr;</span> Merge commits</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github

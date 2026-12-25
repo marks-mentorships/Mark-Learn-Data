@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 17 of 36</nav>
   <article>
 <h1><code>which</code>, <code>$PATH</code> and “command not found”</h1>
 <h2>How does the terminal find <code>ls</code>?</h2>
@@ -60,7 +60,7 @@
 /usr/sbin
 /sbin
 </code></pre>
-<p><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.png" loading="lazy"></p>
+<p><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.png" width="2000" height="1000" loading="lazy"></p>
 <p>Your list will look longer and a bit different. The two systems differ:</p>
 <table>
 <thead>
@@ -82,7 +82,7 @@
 </table>
 <h2>How the search works</h2>
 <p>You type <code>ls</code>. The terminal checks the folders <strong>in order</strong>, from left to right. In each one, it looks for a file named <code>ls</code>. The <strong>first one found wins</strong>, and the search stops.</p>
-<p><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.png" loading="lazy"></p>
+<p><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.png" width="2000" height="900" loading="lazy"></p>
 <h2>Where is a program? <code>which</code></h2>
 <pre><code class="language-bash">$ which ls
 /bin/ls
@@ -130,7 +130,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.png" loading="lazy"></p>
+<p><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.png" width="2000" height="1150" loading="lazy"></p>
 <h2>“command not found”</h2>
 <pre><code>zsh: command not found: hello-tl         (Mac)
 hello-tl: command not found             (WSL)
@@ -140,14 +140,14 @@ hello-tl: command not found             (WSL)
 <li><strong>The program is not installed.</strong> You typo’d the name or still need to install it.</li>
 <li><strong>It is installed, but in a folder that is not on your PATH.</strong> The terminal cannot see it.</li>
 </ol>
-<p><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.png" loading="lazy"></p>
+<p><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.png" width="2000" height="1000" loading="lazy"></p>
 <p>You can run a program that is not on PATH by typing its full path: <code>/home/sam/tools/hello-tl</code>. Or from inside its folder: <code>./hello-tl</code>.</p>
 <h2>Add a folder to PATH, for now</h2>
 <p>You can add a folder to PATH <strong>for the current terminal window only</strong>:</p>
 <pre><code class="language-bash">$ export PATH="/home/sam/tools:$PATH"
 </code></pre>
 <p>Read it as: “set PATH to the tools folder, then a colon, then whatever PATH was before”. Putting the new folder first means it is searched first. If you forget to add <code>:$PATH</code> at the end, you wipe the old list and even <code>ls</code> stops working. If that happens, close the window and open a new one: it comes back.</p>
-<p><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.png" loading="lazy"></p>
+<p><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.png" width="2000" height="1100" loading="lazy"></p>
 <p>Close the window and the change is gone. Making it permanent is stage 5.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -158,6 +158,13 @@ hello-tl: command not found             (WSL)
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>which and PATH</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -180,7 +187,7 @@ hello-tl: command not found             (WSL)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="chmod_run_script.html"><span>&larr; Previous</span> Permissions: chmod and running scripts</a><a rel="next" href="processes.html"><span>Next &rarr;</span> Processes: ps, kill, Ctrl-C and top</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

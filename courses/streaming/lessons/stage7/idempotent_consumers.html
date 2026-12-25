@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 15 of 20</nav>
   <article>
 <h1>Idempotent consumers</h1>
 <p>With at least once, a message can reach your sink twice. This page shows three ways to get the same result anyway.</p>
@@ -70,7 +70,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="The same message arrives twice at three doors. Door 1 checks a list of ids and skips the second copy. Door 2 compares two times and changes nothing. Door 3 keeps the bookmark in the same box as the rows." src="../../images/stage7/idempotent_consumers/three_doors.png" loading="lazy"></p>
+<p><img alt="The same message arrives twice at three doors. Door 1 checks a list of ids and skips the second copy. Door 2 compares two times and changes nothing. Door 3 keeps the bookmark in the same box as the rows." src="../../images/stage7/idempotent_consumers/three_doors.png" width="2000" height="1100" loading="lazy"></p>
 <p>The examples below use a list of extras and prices, in DuckDB in memory. To run them, put these two lines at the top of a file such as <code>demo.py</code>, add the blocks below in order, and run <code>python demo.py</code>:</p>
 <pre><code class="language-python">import duckdb
 
@@ -132,7 +132,7 @@ print("after ROLLBACK:", con.execute("SELECT count(*) FROM plain").fetchone()[0]
 after ROLLBACK: 6
 </code></pre>
 <p><code>COMMIT</code> keeps the changes. <code>ROLLBACK</code>, or a crash before <code>COMMIT</code>, undoes all of them.</p>
-<p><img alt="One DuckDB transaction holds two tables, deliveries and kafka_offsets. A crash before COMMIT undoes both. At start the consumer reads kafka_offsets and assigns itself to those positions." src="../../images/stage7/idempotent_consumers/one_box.png" loading="lazy"></p>
+<p><img alt="One DuckDB transaction holds two tables, deliveries and kafka_offsets. A crash before COMMIT undoes both. At start the consumer reads kafka_offsets and assigns itself to those positions." src="../../images/stage7/idempotent_consumers/one_box.png" width="2000" height="900" loading="lazy"></p>
 <p><code>fetchall()</code> returns a list of pairs, and <code>dict()</code> turns pairs into a dict:</p>
 <pre><code class="language-python">print(dict(con.execute("SELECT * FROM (VALUES (0, 12), (1, 9))").fetchall()))
 </code></pre>
@@ -189,8 +189,17 @@ after ROLLBACK: 6
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Write twice, store once</li>
+      <li>Old news must not win</li>
+      <li>One transaction for rows and offsets</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="delivery_guarantees.html"><span>&larr; Previous</span> At most once, at least once</a><a rel="next" href="exactly_once.html"><span>Next &rarr;</span> What exactly once means</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

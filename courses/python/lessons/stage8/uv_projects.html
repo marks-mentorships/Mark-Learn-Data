@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 20 of 21</nav>
   <article>
 <h1>A project of your own with uv</h1>
 <p>The course came with its packages ready. Now you make a project of your own, with packages that install the same way on every computer.</p>
@@ -137,7 +137,7 @@ dev = [
 </code></pre>
 <p><code>uv add</code> did three things. It wrote the package to <code>pyproject.toml</code>, it recorded exact versions in <code>uv.lock</code>, and it installed them in <code>.venv/</code>. Your version numbers may be newer.</p>
 <p><code>pyproject.toml</code> says which versions are <strong>allowed</strong>: 2.0.1 or newer. <code>uv.lock</code> says which version you <strong>got</strong>: exactly 2.0.1.</p>
-<p><img alt="pyproject.toml says duckdb 2.0.1 or newer. It points to uv.lock, which says duckdb is exactly 2.0.1. uv.lock points to the .venv folder on two laptops, and both have duckdb 2.0.1." src="../../images/stage8/uv_projects/01_lock_file.png" loading="lazy"></p>
+<p><img alt="pyproject.toml says duckdb 2.0.1 or newer. It points to uv.lock, which says duckdb is exactly 2.0.1. uv.lock points to the .venv folder on two laptops, and both have duckdb 2.0.1." src="../../images/stage8/uv_projects/01_lock_file.png" width="2000" height="1100" loading="lazy"></p>
 <pre><code class="language-bash">uv tree
 </code></pre>
 <pre><code class="language-text">Resolved 8 packages in 7ms
@@ -200,6 +200,13 @@ Installed 6 packages in 17ms
 <p>To go on with the course, run <code>cd ~/learn_python &amp;&amp; source .venv/bin/activate</code>.</p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Start your own project</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -230,7 +237,7 @@ Installed 6 packages in 17ms
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="testing.html"><span>&larr; Previous</span> Tests with pytest</a><a rel="next" href="command_line_scripts.html"><span>Next &rarr;</span> Scripts for the command line</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

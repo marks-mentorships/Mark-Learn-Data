@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 10 of 20</nav>
   <article>
 <h1>Numbers you can add, and numbers you cannot</h1>
 <p>You often sum a number that is already a result of a query. Some numbers survive that. Others do not.</p>
@@ -72,7 +72,7 @@ WHERE id IN (55, 109);
 └──────────────────┴───────────┘
 </code></pre>
 <p>The guests paid 3,750,000 for 5 nights. That is 750,000 per night. <code>avg</code> of the rates gives the 1-night stay the same weight as the 4-night stay.</p>
-<p><img alt="A 1-night stay at 1,950,000 per night and a 4-night stay at 450,000 per night. The average of the rates, 1,200,000, is crossed out. The true rate is 750,000." src="../../images/stage4/safe_aggregation/01_average_of_rates.png" loading="lazy"></p>
+<p><img alt="A 1-night stay at 1,950,000 per night and a 4-night stay at 450,000 per night. The average of the rates, 1,200,000, is crossed out. The true rate is 750,000." src="../../images/stage4/safe_aggregation/01_average_of_rates.png" width="2000" height="1100" loading="lazy"></p>
 <p>The rule: keep the top and the bottom. Sum each one. Divide at the end.</p>
 <h2>Distinct counts are not additive</h2>
 <p><code>count(DISTINCT ...)</code> counts each value once. A guest who books in January and in March counts once in each month. In the quarter, the same guest counts once, not twice.</p>
@@ -151,6 +151,13 @@ FROM fct_bookings;
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>An average that is right</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -181,7 +188,7 @@ FROM fct_bookings;
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="fan_out.html"><span>&larr; Previous</span> Fan-out: when a join repeats your numbers</a><a rel="next" href="../stage5/scd_types.html"><span>Next &rarr;</span> When a dimension changes</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling

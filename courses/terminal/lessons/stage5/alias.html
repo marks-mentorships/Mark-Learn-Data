@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 20 of 36</nav>
   <article>
 <h1>Aliases: your own shortcuts</h1>
 <h2>What is an alias?</h2>
@@ -47,9 +47,9 @@
 $ tl
 </code></pre>
 <p>Now <code>tl</code> runs <code>ls -la</code>. No spaces around the <code>=</code>. The long command goes in single quotes.</p>
-<p><img alt="A stick figure types tl, the shell swaps it for ls -la, and the long listing appears." src="../../images/stage5/alias/01_alias_swap.png" loading="lazy"></p>
+<p><img alt="A stick figure types tl, the shell swaps it for ls -la, and the long listing appears." src="../../images/stage5/alias/01_alias_swap.png" width="2000" height="1000" loading="lazy"></p>
 <p>This only lasts until you close the window. To keep it, write it in your rc file.</p>
-<p><img alt="An alias typed in one window is gone in a new window, but an alias saved in the rc file works in every new window." src="../../images/stage5/alias/03_window_vs_file.png" loading="lazy"></p>
+<p><img alt="An alias typed in one window is gone in a new window, but an alias saved in the rc file works in every new window." src="../../images/stage5/alias/03_window_vs_file.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Step 1: back up (always first)</h2>
 <p>Which file is yours? Check with <code>echo $SHELL</code>.</p>
 <table>
@@ -82,7 +82,7 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 $ echo "alias tl='ls -la'" &gt;&gt; ~/.bashrc     # WSL
 </code></pre>
 <p>The outer quotes are double <code>"</code>, the inner ones are single <code>'</code>. This way the single quotes end up in the file. Two arrows <code>&gt;&gt;</code> add to the end.</p>
-<p><img alt="The echo command with double quotes outside and single quotes inside appends alias tl='ls -la' to the end of the rc file." src="../../images/stage5/alias/04_quotes.png" loading="lazy"></p>
+<p><img alt="The echo command with double quotes outside and single quotes inside appends alias tl='ls -la' to the end of the rc file." src="../../images/stage5/alias/04_quotes.png" width="2000" height="900" loading="lazy"></p>
 <p>Or open the file with <code>nano ~/.zshrc</code> or <code>nano ~/.bashrc</code> and type the line. Save with <strong>Ctrl + O</strong>, <strong>Enter</strong>, exit with <strong>Ctrl + X</strong>.</p>
 <h2>Step 3: use it</h2>
 <p>A new window reads the file. In the same window, run:</p>
@@ -111,13 +111,13 @@ $ source ~/.bashrc     # WSL
 </tbody>
 </table>
 <p>Both mean the same. zsh leaves off the word <code>alias</code>.</p>
-<p><img alt="The output of alias tl on Mac and WSL, and a wrong alias with spaces around the equals sign next to the right one without spaces." src="../../images/stage5/alias/05_check_alias.png" loading="lazy"></p>
+<p><img alt="The output of alias tl on Mac and WSL, and a wrong alias with spaces around the equals sign next to the right one without spaces." src="../../images/stage5/alias/05_check_alias.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Handy aliases people use</h2>
 <pre><code class="language-bash">alias ll='ls -la'
 alias gs='git status'
 alias ..='cd ..'
 </code></pre>
-<p><img alt="A table of nicknames and their full commands: tl and ll for ls -la, gs for git status and .. for cd .." src="../../images/stage5/alias/02_nickname_table.png" loading="lazy"></p>
+<p><img alt="A table of nicknames and their full commands: tl and ll for ls -la, gs for git status and .. for cd .." src="../../images/stage5/alias/02_nickname_table.png" width="2000" height="800" loading="lazy"></p>
 <p>Be careful when you pick a name. If you reuse the name of a real command, your alias hides it. Ubuntu already comes with <code>ll</code>, and some Mac setups (like Oh My Zsh) have it too. That is why this exercise uses <code>tl</code>, which clashes with nothing.</p>
 <h2>See and remove aliases</h2>
 <pre><code class="language-bash">$ alias           # list every alias
@@ -135,8 +135,15 @@ $ unalias tl      # remove it from this window only
 </ul>
 <p>Ready? Press <code>n</code> and open the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Aliases</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="rc_file.html"><span>&larr; Previous</span> Your shell’s settings file</a><a rel="next" href="export_env.html"><span>Next &rarr;</span> Environment variables: export</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

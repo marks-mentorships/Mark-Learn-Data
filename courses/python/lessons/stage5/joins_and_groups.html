@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 13 of 21</nav>
   <article>
 <h1>Joins and groups</h1>
 <h2>From SQL to pandas</h2>
@@ -114,7 +114,7 @@ print(totals)
 1    Hue      2         1500
 </code></pre>
 <p>Each part of <code>agg</code> reads <code>new_name=("column", "function")</code>. So <code>revenue_vnd=("amount_vnd", "sum")</code> is <code>SUM(amount_vnd) AS revenue_vnd</code>.</p>
-<p><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.png" loading="lazy"></p>
+<p><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.png" width="2000" height="1200" loading="lazy"></p>
 <p>The groups come out in alphabetical order. For another order, sort the result and number the rows again:</p>
 <pre><code class="language-python">print(totals.sort_values("revenue_vnd", ascending=False).reset_index(drop=True))
 </code></pre>
@@ -131,6 +131,13 @@ print(totals)
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Revenue per city</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -153,7 +160,7 @@ print(totals)
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="dataframes.html"><span>&larr; Previous</span> DataFrames</a><a rel="next" href="cleaning.html"><span>Next &rarr;</span> Cleaning a raw file</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

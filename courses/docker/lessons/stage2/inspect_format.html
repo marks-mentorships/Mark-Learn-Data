@@ -38,11 +38,11 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 6 of 20</nav>
   <article>
 <h1>docker inspect and –format</h1>
 <p>Docker stores many facts about each container: its state, its settings, its network. <code>docker inspect</code> shows all of them. <code>--format</code> picks out one.</p>
-<p><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" loading="lazy"></p>
+<p><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Everything, as JSON</h2>
 <p>Start a web server with a memory limit:</p>
 <pre><code class="language-bash">docker run -d --name dlearn-web --memory 256m nginx:1.30.9-alpine
@@ -151,6 +151,14 @@ rm nginx.conf hello.html index.html
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Ask Docker three exact questions</li>
+      <li>Rescue a file from a stopped container</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -181,7 +189,7 @@ rm nginx.conf hello.html index.html
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="logs_and_exec.html"><span>&larr; Previous</span> docker logs and docker exec</a><a rel="next" href="../stage3/ports_and_env.html"><span>Next &rarr;</span> Ports and environment variables</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 18 of 21</nav>
   <article>
 <h1>Pages and retries</h1>
 <p>The practice API runs on your own computer. Open a third tab, run <code>cd ~/learn_python</code>, <code>source .venv/bin/activate</code> and <code>python tools/stub_api.py</code>, and leave it running. The checks start their own copy.</p>
@@ -103,7 +103,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
 </code></pre>
 <pre><code class="language-text">[1, 2, 4, 8]
 </code></pre>
-<p><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.png" loading="lazy"></p>
+<p><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Give up in the end</h2>
 <p>Set a highest number of tries. After the last one, do not wait again. Call <code>response.raise_for_status()</code>, so that the script stops and somebody sees the problem. A loop that retries for ever hides it.</p>
 <h2>Common mistakes</h2>
@@ -116,6 +116,14 @@ print([pause * 2 ** attempt for attempt in range(4)])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Collect every page</li>
+      <li>Try again, but not for ever</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
@@ -146,7 +154,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="http_requests.html"><span>&larr; Previous</span> Requests and answers</a><a rel="next" href="../stage8/testing.html"><span>Next &rarr;</span> Tests with pytest</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

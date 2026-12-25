@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 39 of 62</nav>
   <article>
 <h1>Snowflake Dashboards</h1>
 <p>A dashboard shows a few numbers and charts that answer one question, and reads live from the tables. In Snowflake a dashboard is a single file with the extension <code>.dash</code>. You open it in Snowsight, in a <strong>Workspace</strong>, the same place as <code>COURSE_WS</code> from Stage 0. Snowflake Dashboards are a Preview Feature, available to all accounts, and you can build one by hand without Cortex Code.</p>
@@ -100,7 +100,7 @@
 <li><code>ds-orders-by-month</code>: <code>ORDER_MONTH</code>, from <code>DATE_TRUNC('month', ORDER_DATE)</code>, and <code>ORDERS</code>, the count. The four months of 2018 hold 29, 27, 35 and 8 orders.</li>
 <li><code>ds-orders-by-status</code>: <code>STATUS</code>, <code>ORDERS</code> and <code>CUSTOMERS</code>, the number of distinct customers from <code>DBT_PROD.CUSTOMER_ORDERS</code>, joined to <code>ORDERS</code> on <code>CUSTOMER_ID</code>. <code>completed</code> has 67 orders from 48 customers, <code>shipped</code> and <code>placed</code> have 13 from 13 each, <code>returned</code> 4 from 4 and <code>return_pending</code> 2 from 2.</li>
 </ul>
-<p><img alt="the three chart and table tiles of orders.dash name datasources by id, the &quot;datasources&quot; object is empty in the exercise file and you write its three SQL entries, which read DBT_PROD.ORDERS (99 rows) and DBT_PROD.CUSTOMER_ORDERS (100 rows)." src="../../images/stage11/snowflake_dashboards/orders_dash.png" loading="lazy"></p>
+<p><img alt="the three chart and table tiles of orders.dash name datasources by id, the &quot;datasources&quot; object is empty in the exercise file and you write its three SQL entries, which read DBT_PROD.ORDERS (99 rows) and DBT_PROD.CUSTOMER_ORDERS (100 rows)." src="../../images/stage11/snowflake_dashboards/orders_dash.png" width="2000" height="1300" loading="lazy"></p>
 <p>A trailing comma after the last entry makes the file invalid JSON. The check then names the line and column where it stopped reading.</p>
 <h2>Building one: by hand or with Cortex Code</h2>
 <p>You can write the JSON in the workspace editor, as this exercise does. Snowsight’s tile editor does the same without typing JSON: in <strong>Workspaces</strong>, choose <strong>Create &gt; Dashboard</strong>, add a tile, write its SQL, pick a chart type. Cortex Code builds a dashboard from a sentence: use the <code>/dashboard</code> skill, describe what you want, and it writes the <code>.dash</code> file and each tile’s SQL. Read what it writes, as you read any SQL. Chart actions, which let a click on one tile filter another, can be added only with Cortex Code today. The course file needs neither tool.</p>
@@ -122,7 +122,7 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 </ol>
 <p>Dashboards run with <strong>caller’s rights</strong>: each viewer’s tile queries run with that viewer’s own privileges. A role that cannot read <code>DBT_PROD</code> sees an error in the tile, not the owner’s data. The link grants nothing: a viewer signs in to the same account and needs a grant. Each tile runs live on the viewer’s warehouse, with no shared cache between viewers, so a busy dashboard uses warehouse credits for every viewer. The course role <code>LEARN_READER</code> has no grants on <code>DBT_PROD</code>, and this stage adds none.</p>
 <p>Deleting, renaming or moving the source <code>.dash</code> file can break the artifact’s link.</p>
-<p><img alt="orders.dash is the source file in COURSE_WS; Publish artifact makes a read-only copy, and each viewer's tiles run with the viewer's own privileges, so a role with no grant on DBT_PROD sees an error in the tile." src="../../images/stage11/snowflake_dashboards/dashboard_artifact.png" loading="lazy"></p>
+<p><img alt="orders.dash is the source file in COURSE_WS; Publish artifact makes a read-only copy, and each viewer's tiles run with the viewer's own privileges, so a role with no grant on DBT_PROD sees an error in the tile." src="../../images/stage11/snowflake_dashboards/dashboard_artifact.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Artifacts in Workspaces</h2>
 <p>In the Snowsight menu, published dashboards, charts and reports are under <strong>Workspaces &gt; Artifacts</strong> (marked <code>PREVIEW</code>; the docs call this group Projects). An artifact has a type: <code>DASHBOARD</code>, <code>CHART</code>, <code>REPORT</code>, <code>FILE</code> or <code>THREAD</code>. Artifacts have SQL commands:</p>
 <pre><code class="language-sql">SHOW ARTIFACTS;
@@ -162,8 +162,15 @@ REVOKE READ ON ARTIFACT "&lt;uuid&gt;" FROM ROLE &lt;role&gt;;
 <li>Work with files in a workspace using SQL: https://docs.snowflake.com/en/user-guide/ui-snowsight/workspaces-sql</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Write the datasources of a dashboard</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage10/notebooks.html"><span>&larr; Previous</span> Notebooks in Workspaces</a><a rel="next" href="streamlit_in_snowflake.html"><span>Next &rarr;</span> Streamlit in Snowflake</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

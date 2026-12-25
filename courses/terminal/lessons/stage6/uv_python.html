@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 31 of 36</nav>
   <article>
 <h1>uv: Python without the pain</h1>
 <h2>What is uv?</h2>
@@ -71,19 +71,19 @@
 </tbody>
 </table>
 <p>You already installed uv in the README to set up this course. This stage makes sure it works, then gets Python.</p>
-<p><img alt="uv in the middle with three arms: uv python install gives you a Python, uv venv makes a .venv folder, and uv pip install requests adds libraries. None of it needs sudo." src="../../images/stage6/uv_python/01_uv_does_all.png" loading="lazy"></p>
+<p><img alt="uv in the middle with three arms: uv python install gives you a Python, uv venv makes a .venv folder, and uv pip install requests adds libraries. None of it needs sudo." src="../../images/stage6/uv_python/01_uv_does_all.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Install uv</h2>
 <p>The official command from <a href="https://docs.astral.sh/uv/getting-started/installation/">docs.astral.sh/uv</a>, the same on Mac and WSL:</p>
 <pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
 </code></pre>
 <p>How to read it: <code>curl</code> downloads the script (<code>-LsSf</code> means: follow redirects, stay quiet, fail loudly). The <code>|</code> pipe feeds it straight into <code>sh</code>, which runs it.</p>
-<p><img alt="The command curl -LsSf with the astral.sh URL piped into sh. curl downloads the script as text, the pipe feeds it to sh, and sh runs it. Only use a URL from the official site." src="../../images/stage6/uv_python/03_curl_pipe.png" loading="lazy"></p>
+<p><img alt="The command curl -LsSf with the astral.sh URL piped into sh. curl downloads the script as text, the pipe feeds it to sh, and sh runs it. Only use a URL from the official site." src="../../images/stage6/uv_python/03_curl_pipe.png" width="2000" height="1000" loading="lazy"></p>
 <blockquote>
 <p><strong>Security note.</strong> <code>curl ... | sh</code> runs a script from the internet without you reading it first. Only do this with a URL from the tool’s <strong>official</strong> site. Never use one from a random post, chat or video. If you want to read it first, open <code>https://astral.sh/uv/install.sh</code> in a browser.</p>
 </blockquote>
 <p>No <code>curl</code> on a fresh WSL Ubuntu? Run <code>sudo apt install -y curl</code> first.</p>
 <p>The installer puts uv in <code>~/.local/bin</code> and adds that folder to your PATH in your shell config. <strong>Open a new terminal tab</strong> after it finishes.</p>
-<p><img alt="PATH is searched left to right and starts with ~/.local/bin, where the uv program lives. uv keeps its own Python in ~/.local/share/uv/python and leaves the system Python in /usr/bin untouched." src="../../images/stage6/uv_python/04_where_it_lives.png" loading="lazy"></p>
+<p><img alt="PATH is searched left to right and starts with ~/.local/bin, where the uv program lives. uv keeps its own Python in ~/.local/share/uv/python and leaves the system Python in /usr/bin untouched." src="../../images/stage6/uv_python/04_where_it_lives.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Install Python with uv</h2>
 <pre><code class="language-bash">uv python install
 </code></pre>
@@ -92,16 +92,23 @@
 </code></pre>
 <h2>What comes next</h2>
 <p>uv is the first thing the other courses ask for. When you start <strong>learn_dbt</strong>, <strong>learn_airflow</strong> or <strong>learn_spark</strong>, you will run <code>uv venv</code> and <code>uv pip install ...</code> right away.</p>
-<p><img alt="Two project folders, learn_dbt and learn_airflow, each with its own .venv folder holding different libraries: dbt-core in one and apache-airflow in the other." src="../../images/stage6/uv_python/02_venv_per_project.png" loading="lazy"></p>
+<p><img alt="Two project folders, learn_dbt and learn_airflow, each with its own .venv folder holding different libraries: dbt-core in one and apache-airflow in the other." src="../../images/stage6/uv_python/02_venv_per_project.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>command not found: uv</code>.</strong> The terminal was open before the install. Open a new tab, or run <code>source ~/.zshrc</code> (Mac) or <code>source ~/.bashrc</code> (WSL).</li>
 <li><strong><code>curl: command not found</code> (WSL).</strong> <code>sudo apt install -y curl</code>.</li>
 <li><strong>Using <code>sudo</code> with the installer.</strong> Do not. uv installs into your home folder.</li>
 </ul>
-<p><img alt="A tab opened before the install says zsh: command not found: uv, while a new tab opened after the install prints the uv version. You can also run source ~/.zshrc on Mac or source ~/.bashrc on WSL." src="../../images/stage6/uv_python/05_new_tab.png" loading="lazy"></p>
+<p><img alt="A tab opened before the install says zsh: command not found: uv, while a new tab opened after the install prints the uv version. You can also run source ~/.zshrc on Mac or source ~/.bashrc on WSL." src="../../images/stage6/uv_python/05_new_tab.png" width="2000" height="1000" loading="lazy"></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>uv and Python</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
@@ -124,7 +131,7 @@
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="wsl_filesystem.html"><span>&larr; Previous</span> WSL and the Windows file system</a><a rel="next" href="../stage7/git_config.html"><span>Next &rarr;</span> Git: tell it who you are</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

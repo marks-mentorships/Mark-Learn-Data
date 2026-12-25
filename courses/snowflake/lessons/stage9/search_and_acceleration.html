@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 35 of 62</nav>
   <article>
 <h1>Search optimization and query acceleration</h1>
 <p>Clustering helps queries that filter on a range of the key, such as a month of orders. Two more services cover other shapes of slow query. <strong>Search optimization</strong> finds a few rows in a large table, such as the orders of one customer. <strong>Query acceleration</strong> lends a warehouse extra compute for the large scan inside a query. Both need Enterprise Edition or higher; the course’s trial is Enterprise. Both bill serverless credits, apart from the warehouse.</p>
@@ -172,7 +172,7 @@ FROM (SELECT PARSE_JSON(SYSTEM$ESTIMATE_QUERY_ACCELERATION($qid)) AS est);
 </tbody>
 </table>
 <p>Search optimization and query acceleration work together: search optimization prunes the partitions first, and acceleration takes on part of the rest.</p>
-<p><img alt="Search optimization on O_CUSTKEY lets WHERE O_CUSTKEY = 60001 skip most micro-partitions and, on a table that never changes, costs only storage after the build; query acceleration is only estimated on a LINEITEM scan, often ineligible, and never enabled." src="../../images/stage9/search_and_acceleration/search_vs_acceleration.png" loading="lazy"></p>
+<p><img alt="Search optimization on O_CUSTKEY lets WHERE O_CUSTKEY = 60001 skip most micro-partitions and, on a table that never changes, costs only storage after the build; query acceleration is only estimated on a LINEITEM scan, often ineligible, and never enabled." src="../../images/stage9/search_and_acceleration/search_vs_acceleration.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Adding search optimization without <code>ON</code>.</strong> It builds paths for every column.</li>
@@ -200,8 +200,16 @@ FROM (SELECT PARSE_JSON(SYSTEM$ESTIMATE_QUERY_ACCELERATION($qid)) AS est);
 <li><code>SYSTEM$ESTIMATE_QUERY_ACCELERATION</code>: https://docs.snowflake.com/en/sql-reference/functions/system_estimate_query_acceleration</li>
 </ul>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Add search optimization</li>
+      <li>Estimate query acceleration</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="clustering.html"><span>&larr; Previous</span> Micro-partitions and clustering</a><a rel="next" href="../stage10/python_udfs.html"><span>Next &rarr;</span> Python UDFs</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

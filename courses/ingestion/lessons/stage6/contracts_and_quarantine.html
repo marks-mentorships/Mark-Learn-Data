@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 14 of 19</nav>
   <article>
 <h1>Decide what may come in</h1>
 <p>Now An can see that the shape changed. Next she must decide what to do about it, and she should decide before the next surprise.</p>
@@ -86,7 +86,7 @@
 <p>A usual choice for raw tables: new columns evolve, because an extra column rarely breaks a query. A wrong type either stops the load or goes to quarantine.</p>
 <h2>Quarantine</h2>
 <p><strong>Quarantine</strong> is a separate place for rows that break a rule. Each one is stored with a reason. The good rows still load.</p>
-<p><img alt="Twenty new rows reach a gate that asks whether amount is a number and listing_id is filled. Seventeen go to the bookings table. Three, highlighted, go to quarantine with their reasons." src="../../images/stage6/contracts_and_quarantine/01_the_gate.png" loading="lazy"></p>
+<p><img alt="Twenty new rows reach a gate that asks whether amount is a number and listing_id is filled. Seventeen go to the bookings table. Three, highlighted, go to quarantine with their reasons." src="../../images/stage6/contracts_and_quarantine/01_the_gate.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Three rows at the gate</h2>
 <p>Run this in the course folder.</p>
 <pre><code class="language-bash">python - &lt;&lt;'EOF'
@@ -128,6 +128,13 @@ invalid literal for int() with base 10: 'n/a'
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Set bad rows aside</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
@@ -166,7 +173,7 @@ invalid literal for int() with base 10: 'n/a'
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="schema_drift.html"><span>&larr; Previous</span> When the shape changes</a><a rel="next" href="../stage7/dlt_basics.html"><span>Next &rarr;</span> What dlt takes over</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion

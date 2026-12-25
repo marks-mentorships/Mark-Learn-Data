@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 10 of 23</nav>
   <article>
 <h1>Tools Claude can call</h1>
 <blockquote>
@@ -50,7 +50,7 @@
 <li><strong>A definition Claude reads</strong>: a name, a description and a JSON schema for the input. Claude never sees your code, only this.</li>
 </ul>
 <p>Claude picks a tool and writes its input. Your code runs the function. This lesson builds both halves. The next lesson sends the result back.</p>
-<p><img alt="Your code holds run_sql and describe_table, which Claude never sees, while Claude reads only the definition with its name, description and input_schema, picks describe_table in a tool_use block, and your code runs it." src="../../images/stage2/tool_schemas/two_halves.png" loading="lazy"></p>
+<p><img alt="Your code holds run_sql and describe_table, which Claude never sees, while Claude reads only the definition with its name, description and input_schema, picks describe_table in a tool_use block, and your code runs it." src="../../images/stage2/tool_schemas/two_halves.png" width="2000" height="1250" loading="lazy"></p>
 <h2>Two Snowflake tools</h2>
 <p>An analyst agent needs two things: to look at a table’s columns, and to run a query. Both are short functions on a DB-API cursor:</p>
 <pre><code class="language-python">def run_sql(conn, sql: str, limit: int = 50) -&gt; dict:
@@ -163,8 +163,16 @@ block.input  # {"table": "LEARN_SNOWFLAKE.RAW.RAW_ORDERS"}
 <li>Open <code>exercises/stage2/tool_specs.py</code>. Finish <code>TOOLS</code>, then write <code>pick_tool</code>. Press <code>v</code>. The live check asks about columns and expects <code>describe_table</code>.</li>
 </ol>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Two Snowflake tools</li>
+      <li>Describe the tools to Claude</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/structured_output.html"><span>&larr; Previous</span> Structured output with a forced tool</a><a rel="next" href="tool_use_cycle.html"><span>Next &rarr;</span> The tool use cycle</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>

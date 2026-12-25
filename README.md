@@ -17,7 +17,12 @@ ecosystem bar and the font (`eco.css`).
 
 `consent.js` asks before counting visits. Nothing is requested from Google Tag Manager or Microsoft
 Clarity until the visitor says yes. It links visits across both domains and sends `mentor_click` for
-links to the note form. `site.js` runs the phone "sections" drawer.
+links to the note form.
+
+`site.js` runs the phone "sections" drawer, the copy buttons on commands, and the keys `n` and `p` in a lesson. It
+also remembers which lessons a reader has read, for the ticks and the "continue" link. That list stays in the
+reader's browser (`localStorage`). After a change to it, serve the site (see "View locally") and run
+`node tools/check-lessons.mjs http://localhost:8000`.
 
 ## Site map
 
@@ -62,7 +67,7 @@ links to the note form. `site.js` runs the phone "sections" drawer.
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
 | `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary and search pages. `courses/quiz.js` runs the questions under a lesson. |
 | `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
-| `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting, the phone drawer, fonts and logo. |
+| `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting; the phone drawer, copy buttons and read lessons; fonts and logo. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
 | `tools/` | `render.mjs` (scene scripts to PNG), `pdf.mjs` (PNGs to one PDF), `comic-kit.js` (speech bubbles, captions), `nav.mjs` (the markup every page shares) and the page builders. `courses.config.json` holds the course list. |

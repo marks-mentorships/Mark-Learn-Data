@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 17 of 21</nav>
   <article>
 <h1>Requests and answers</h1>
 <p>The practice API runs on your own computer. Open a third tab (<strong>Mac:</strong> <strong>Cmd + T</strong>, <strong>WSL:</strong> <strong>Ctrl + Shift + D</strong>), run these three lines, and leave it running. The checks start their own copy.</p>
@@ -88,7 +88,7 @@ python tools/stub_api.py
 </tr>
 </tbody>
 </table>
-<p><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" loading="lazy"></p>
+<p><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Look at one first</h2>
 <p><code>curl</code> sends a request from the terminal. <code>-i</code> also prints the status line and the headers.</p>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8642/listings/L01
@@ -192,6 +192,14 @@ print(response.status_code, response.json()["payouts"][0])
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercises for this lesson</h2>
+    <ul>
+      <li>Ask the API for one listing</li>
+      <li>A request with a token</li>
+    </ul>
+    <p>You do them in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
@@ -238,7 +246,7 @@ print(response.status_code, response.json()["payouts"][0])
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/database_files.html"><span>&larr; Previous</span> Keeping tables in a file</a><a rel="next" href="pages_and_retries.html"><span>Next &rarr;</span> Pages and retries</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python

@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 30 of 36</nav>
   <article>
 <h1>WSL and the Windows file system</h1>
 <p>There is no exercise here. Read it once. It saves you hours of pain later.</p>
@@ -71,22 +71,22 @@
 </tbody>
 </table>
 <p>Your C: drive shows up inside Ubuntu at <code>/mnt/c</code>. (<code>mnt</code> is short for <em>mounted</em>: plugged in.) So <code>cd /mnt/c/Users</code> takes you into Windows folders.</p>
-<p><img alt="Two sets of files on one PC. Windows files at C:\Users\sam\Documents appear in Ubuntu as /mnt/c/Users/sam/Documents and are slow. Ubuntu files at /home/sam/projects appear as ~/projects and are fast." src="../../images/stage6/wsl_filesystem/01_two_filesystems.png" loading="lazy"></p>
+<p><img alt="Two sets of files on one PC. Windows files at C:\Users\sam\Documents appear in Ubuntu as /mnt/c/Users/sam/Documents and are slow. Ubuntu files at /home/sam/projects appear as ~/projects and are fast." src="../../images/stage6/wsl_filesystem/01_two_filesystems.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Rule: keep your projects in <code>~</code></h2>
 <p>Tools like Git, dbt, Python and Airflow open thousands of tiny files. Reading Windows files from Ubuntu is <strong>much slower</strong> than reading Ubuntu’s own files. Git commands that take a second in <code>~</code> can take half a minute in <code>/mnt/c</code>. Some tools also break on file permissions there.</p>
-<p><img alt="The same git status command takes about one second in ~/projects/shop and up to half a minute in /mnt/c/Users/sam/shop. The takeaway is to keep projects in the home folder." src="../../images/stage6/wsl_filesystem/02_speed.png" loading="lazy"></p>
+<p><img alt="The same git status command takes about one second in ~/projects/shop and up to half a minute in /mnt/c/Users/sam/shop. The takeaway is to keep projects in the home folder." src="../../images/stage6/wsl_filesystem/02_speed.png" width="2000" height="900" loading="lazy"></p>
 <p>So:</p>
 <pre><code class="language-bash">mkdir -p ~/projects
 cd ~/projects
 </code></pre>
 <p>Clone and create every project under <code>~/projects</code>. Do <strong>not</strong> put them in <code>/mnt/c/Users/...</code> or in your Windows Documents or Desktop folder.</p>
-<p><img alt="A folder tree from the root. The left branch home, sam, projects is highlighted as the fast place to keep projects. The right branch mnt, c, Users, sam, Documents is the slow Windows drive." src="../../images/stage6/wsl_filesystem/03_path_tree.png" loading="lazy"></p>
+<p><img alt="A folder tree from the root. The left branch home, sam, projects is highlighted as the fast place to keep projects. The right branch mnt, c, Users, sam, Documents is the slow Windows drive." src="../../images/stage6/wsl_filesystem/03_path_tree.png" width="2000" height="1200" loading="lazy"></p>
 <h2>Open your Ubuntu files in Windows File Explorer</h2>
 <pre><code class="language-bash">explorer.exe .
 </code></pre>
 <p>The <code>.</code> means “this folder”. The <code>.exe</code> ending is on purpose: you are starting a Windows program from Ubuntu. You can also type <code>\\wsl$</code> in the File Explorer address bar to browse all your Ubuntu files.</p>
 <p>For code, do not edit through <code>\\wsl$</code> paths with random Windows programs. Use VS Code with the WSL extension (next section).</p>
-<p><img alt="Running explorer.exe dot in an Ubuntu terminal opens a Windows File Explorer window at \wsl$\Ubuntu\home\sam\projects showing the shop and notes folders and report.txt." src="../../images/stage6/wsl_filesystem/04_explorer.png" loading="lazy"></p>
+<p><img alt="Running explorer.exe dot in an Ubuntu terminal opens a Windows File Explorer window at \wsl$\Ubuntu\home\sam\projects showing the shop and notes folders and report.txt." src="../../images/stage6/wsl_filesystem/04_explorer.png" width="2000" height="1000" loading="lazy"></p>
 <h2>Remote-WSL: the editor on Windows, the files on Ubuntu</h2>
 <p>From an Ubuntu terminal, in a project folder:</p>
 <pre><code class="language-bash">code .
@@ -97,7 +97,7 @@ cd ~/projects
 cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/      # Ubuntu to Windows
 </code></pre>
 <p>Find your Windows username with <code>ls /mnt/c/Users</code>. Windows file names are case-insensitive and Linux ones are case-sensitive. <code>Data.csv</code> and <code>data.csv</code> are two files in Ubuntu.</p>
-<p><img alt="Copying between the two sides. cp /mnt/c/Users/sam/Downloads/data.csv ~/projects/ brings a file from Windows to Ubuntu, and cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/ sends one back." src="../../images/stage6/wsl_filesystem/05_copy_between.png" loading="lazy"></p>
+<p><img alt="Copying between the two sides. cp /mnt/c/Users/sam/Downloads/data.csv ~/projects/ brings a file from Windows to Ubuntu, and cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/ sends one back." src="../../images/stage6/wsl_filesystem/05_copy_between.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Cloning into <code>/mnt/c/...</code></strong> because that is where the terminal started. Always <code>cd ~</code> first.</li>
@@ -120,7 +120,7 @@ cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/      # Ubuntu to Windows
     <script src="../../../quiz.js" defer></script>
   </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="vscode_code_cmd.html"><span>&larr; Previous</span> VS Code and the code command</a><a rel="next" href="uv_python.html"><span>Next &rarr;</span> uv: Python without the pain</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal

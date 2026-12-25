@@ -38,7 +38,7 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 16 of 20</nav>
   <article>
 <h1>What exactly once means</h1>
 <p>You will hear “exactly once”. This page shows what a Kafka transaction covers, and where it stops.</p>
@@ -74,7 +74,7 @@
 </tbody>
 </table>
 <p>The producer needs a <code>transactional.id</code> in its config: a fixed name for this program.</p>
-<p><img alt="A box labelled Kafka transaction around two topics, with a commit stamp. Outside the box, a DuckDB table and an email, labelled not covered." src="../../images/stage7/exactly_once/transaction_edge.png" loading="lazy"></p>
+<p><img alt="A box labelled Kafka transaction around two topics, with a commit stamp. Outside the box, a DuckDB table and an email, labelled not covered." src="../../images/stage7/exactly_once/transaction_edge.png" width="2000" height="1100" loading="lazy"></p>
 <h2>Commit one, abort one</h2>
 <p>Make two demo topics:</p>
 <pre><code class="language-bash">./rpk topic create demo-tx-a demo-tx-b
@@ -152,8 +152,15 @@ read_uncommitted ['room 1 booked', 'room 2 booked']
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
+  <section>
+    <h2>Exercise for this lesson</h2>
+    <ul>
+      <li>Both topics or neither</li>
+    </ul>
+    <p>You do it in your terminal. <a href="#start">How to start</a></p>
+  </section>
   <nav class="pager" aria-label="Lessons"><a rel="prev" href="idempotent_consumers.html"><span>&larr; Previous</span> Idempotent consumers</a><a rel="next" href="../stage8/event_time.html"><span>Next &rarr;</span> Event time and tumbling windows</a></nav>
-  <aside class="run">
+  <aside class="run" id="start">
     <h2>Do the exercises in your terminal</h2>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
   </aside>
