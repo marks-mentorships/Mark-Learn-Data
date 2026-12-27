@@ -114,7 +114,8 @@ async function visit(ctx, base, path, width, png, full) {
   // check 3. A failed request also logs "Failed to load resource" or "Not allowed to load local resource":
   // report it once, as the request
   page.on('console', m => m.type() === 'error' && !/^(Failed to load|Not allowed to load local) resource/.test(m.text()) && add('console error', m.text()));
-  page.on('pageerror', e => add('console error', e.message));
+  // the browser drops the fade between two pages when it is busy and reports that as an error; the page itself is fine
+  page.on('pageerror', e => e.message.startsWith('Transition was aborted') || add('console error', e.message));
   page.on('response', r => r.status() >= 400 && add('failed request', `${r.status()} ${r.url()}`));
   page.on('requestfailed', r => add('failed request', `${r.url().startsWith('file:') ? 'blocked local file' : r.failure()?.errorText} ${r.url()}`));
   await page.goto(base + path, { waitUntil: 'networkidle' });
