@@ -85,7 +85,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Nested boxes showing folders inside folders: Users contains sam, which contains projects, which holds photos, documents, music and notes.txt. A blue arrow marks projects as you are here, and captions say pwd shows where I am, ls shows what is here, cd goes there." src="../../images/stage1/pwd_ls_cd/01_folders_inside.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/01_folders_inside.png"><img alt="Nested boxes showing folders inside folders: Users contains sam, which contains projects, which holds photos, documents, music and notes.txt. A blue arrow marks projects as you are here, and captions say pwd shows where I am, ls shows what is here, cd goes there." src="../../images/stage1/pwd_ls_cd/01_folders_inside.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>How to read the examples</h2>
 <p>Lines that start with <code>$</code> show something you type. <strong>Do not type the <code>$</code></strong>, it is just the prompt. The lines under it are what the terminal prints back.</p>
 <p>Press <strong>Enter</strong> after every command to run it.</p>
@@ -95,13 +95,13 @@
 </code></pre>
 <p>The answer is a <strong>path</strong>: a list of folders separated by <code>/</code>. Read it from left to right: start at the top (<code>/</code>), go into <code>Users</code>, then <code>sam</code>, then <code>projects</code>.</p>
 <p>On Windows with WSL the path looks like <code>/home/sam/projects</code>. Same idea.</p>
-<p><img alt="The path /Users/sam/projects drawn as boxes from the root slash down through Users, sam and projects with a blue you are here arrow, and the WSL version /home/sam/projects below it." src="../../images/stage1/pwd_ls_cd/02_pwd_path.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/02_pwd_path.png"><img alt="The path /Users/sam/projects drawn as boxes from the root slash down through Users, sam and projects with a blue you are here arrow, and the WSL version /home/sam/projects below it." src="../../images/stage1/pwd_ls_cd/02_pwd_path.png" width="2000" height="900" loading="lazy"></a></p>
 <h2><code>ls</code> — what is here?</h2>
 <pre><code class="language-bash">$ ls
 photos    documents    music    notes.txt
 </code></pre>
 <p>You see the names of the files and folders inside the current folder. <code>ls</code> only looks. It never changes anything.</p>
-<p><img alt="A terminal running ls whose output photos, documents and music is circled as folders and notes.txt is circled in blue as a file, with a note that ls only looks and changes nothing." src="../../images/stage1/pwd_ls_cd/03_ls_output.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/03_ls_output.png"><img alt="A terminal running ls whose output photos, documents and music is circled as folders and notes.txt is circled in blue as a file, with a note that ls only looks and changes nothing." src="../../images/stage1/pwd_ls_cd/03_ls_output.png" width="2000" height="800" loading="lazy"></a></p>
 <h2><code>cd</code> — go into a folder</h2>
 <pre><code class="language-bash">$ cd documents
 $ pwd
@@ -119,7 +119,7 @@ $ cd ..
 $ pwd
 /Users/sam/projects/documents
 </code></pre>
-<p><img alt="Three paths stacked: /Users/sam/projects, then after cd documents the path gains documents, then after cd school it gains school; a blue arrow labeled cd dot dot climbs back up to the documents path." src="../../images/stage1/pwd_ls_cd/04_cd_down_up.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/04_cd_down_up.png"><img alt="Three paths stacked: /Users/sam/projects, then after cd documents the path gains documents, then after cd school it gains school; a blue arrow labeled cd dot dot climbs back up to the documents path." src="../../images/stage1/pwd_ls_cd/04_cd_down_up.png" width="2000" height="950" loading="lazy"></a></p>
 <p>Three more shortcuts to remember:</p>
 <table>
 <thead>
@@ -143,13 +143,13 @@ $ pwd
 </tr>
 </tbody>
 </table>
-<p><img alt="A vertical chain sam, projects, documents, school with school highlighted as you are here. A blue arrow labeled cd dot dot goes up one level, and a long arrow labeled cd tilde, or just cd, goes all the way to sam, the home folder." src="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.png"><img alt="A vertical chain sam, projects, documents, school with school highlighted as you are here. A blue arrow labeled cd dot dot goes up one level, and a long arrow labeled cd tilde, or just cd, goes all the way to sam, the home folder." src="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>Two tricks that save lots of typing</h2>
 <ul>
 <li><strong>Tab completion.</strong> Type the first few letters of a name and press <strong>Tab</strong>. The terminal finishes the name for you. Press Tab twice to see all the options.</li>
 <li><strong>Up arrow.</strong> Press the <strong>Up arrow</strong> key to bring back the previous command. Press it again to go further back.</li>
 </ul>
-<p><img alt="A happy stick figure beside two examples: typing cd doc then pressing Tab gives cd documents/, and pressing the up arrow key brings back the last command, cd documents." src="../../images/stage1/pwd_ls_cd/06_tab_up.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/06_tab_up.png"><img alt="A happy stick figure beside two examples: typing cd doc then pressing Tab gives cd documents/, and pressing the up arrow key brings back the last command, cd documents." src="../../images/stage1/pwd_ls_cd/06_tab_up.png" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>cd: no such file or directory</code></strong>: you misspelled the name, or the folder is not inside the current folder. Run <code>ls</code> to see what is really there.</li>
@@ -167,15 +167,22 @@ $ pwd
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/wsl_install.html"><span>&larr; Previous</span> Windows setup: WSL, Ubuntu and Windows Terminal</a><a rel="next" href="paths.html"><span>Next &rarr;</span> Paths: absolute, relative and the shortcuts ~ . ..</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/pwd_ls_cd.html" class="here"></i><i data-page="stage1/paths.html"></i><i data-page="stage1/hidden_files.html"></i><i data-page="stage1/shortcuts.html"></i><i data-page="stage1/find_the_secret.html"></i></span> <span>Stage 1 — Navigate<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/wsl_install.html">&larr; previous<span class="sr">: Windows setup: WSL, Ubuntu and Windows Terminal</span></a>
+    <a class="btn-quiet" rel="prev" href="../stage0/mac_terminal.html" hidden>&larr; previous<span class="sr">: Mac setup: Terminal, zsh and Xcode tools</span></a>
+    <a class="btn-quiet" rel="prev" href="../stage0/welcome.html" hidden>&larr; previous<span class="sr">: Welcome to the terminal</span></a>
+    <a class="btn hand" rel="next" href="paths.html"><span>next:</span> Paths: absolute, relative and the shortcuts ~ . ..</a>
+  </nav>
+  <link rel="prefetch" href="paths.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -110,7 +110,7 @@ WHERE b.id = 36;
 </code></pre>
 <p><code>amount</code> is right: each payment is there once. <code>guests</code> is wrong: 3 guests became 6. You get no error, only a number that is too high.</p>
 <p>The order in which you write the two tables does not change this. What matters is whose column you add up.</p>
-<p><img alt="Booking 36 joined to its two payments shows 3 guests twice, so the sum is 6. With the payments first collapsed to one row of 110.00, the sum of guests is 3." src="../../images/stage6/grain/01_fan_out.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/grain/01_fan_out.png"><img alt="Booking 36 joined to its two payments shows 3 guests twice, so the sum is 6. With the payments first collapsed to one row of 110.00, the sum of guests is 3." src="../../images/stage6/grain/01_fan_out.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Check it with two counts</h2>
 <p>After a join, count the rows and count the different bookings:</p>
 <pre><code class="language-sql">SELECT COUNT(*) AS joined_rows, COUNT(DISTINCT b.id) AS bookings
@@ -227,81 +227,87 @@ WHERE c.name = 'Hanoi';
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>8 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_01">
       <legend>1. What is the grain of the <code>payments</code> table?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> One row for each payment try</button>
-      <button type="button" class="choice"><b>b</b> One row for each booking made</button>
-      <button type="button" class="choice"><b>c</b> One row for each paying guest</button>
-      <button type="button" class="choice"><b>d</b> One row for each successful payment</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> One row for each paying guest</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> One row for each successful payment</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> One row for each booking made</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> One row for each payment try</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Grain is what one row stands for. A row in <code>payments</code> is one try, whether it was paid, failed, pending or refunded. One booking can have two.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_02">
       <legend>2. You join <code>bookings</code> and <code>payments</code> on the booking id. Which sum can be too high because of repeated rows?</legend>
-      <button type="button" class="choice"><b>a</b> <code>SUM(p.amount)</code>, a column of <code>payments</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>SUM(b.guests)</code>, a column of <code>bookings</code></button>
-      <button type="button" class="choice"><b>c</b> Both sums, because every row is repeated</button>
-      <button type="button" class="choice"><b>d</b> Neither sum, because the join is on an id</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> <code>SUM(p.amount)</code>, a column of <code>payments</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Neither sum, because the join is on an id</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>SUM(b.guests)</code>, a column of <code>bookings</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> Both sums, because every row is repeated</button>
       <p class="why" tabindex="-1" hidden><strong></strong> One booking matches several payments, so booking columns repeat. Each payment still appears once, so the sum of amounts is right.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_03">
       <legend>3. After a join, <code>COUNT(*)</code> returns 321 and <code>COUNT(DISTINCT b.id)</code> returns 215. What does this tell you?</legend>
-      <button type="button" class="choice"><b>a</b> 106 bookings were lost in the join</button>
-      <button type="button" class="choice"><b>b</b> 215 payments have no booking at all</button>
-      <button type="button" class="choice" data-correct><b>c</b> Some bookings are on more than one row</button>
-      <button type="button" class="choice"><b>d</b> The join condition uses the wrong column</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The join condition uses the wrong column</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Some bookings are on more than one row</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> 106 bookings were lost in the join</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> 215 payments have no booking at all</button>
       <p class="why" tabindex="-1" hidden><strong></strong> There are more rows than different bookings, so some bookings repeat. A sum of a booking column over these rows is too high.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_04">
       <legend>4. A fan-out makes <code>SUM(b.guests)</code> too high. What does the database report?</legend>
-      <button type="button" class="choice"><b>a</b> An error that names the repeated rows</button>
-      <button type="button" class="choice"><b>b</b> A warning printed below the result</button>
-      <button type="button" class="choice"><b>c</b> NULL in place of the wrong sum</button>
-      <button type="button" class="choice" data-correct><b>d</b> Nothing, it returns the number</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> An error that names the repeated rows</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> NULL in place of the wrong sum</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> A warning printed below the result</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> Nothing, it returns the number</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The query is valid SQL. The database adds up the rows it was given. You have to check the grain yourself.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_05">
       <legend>5. Three bookings have 2, 2 and 3 guests. What does <code>SUM(DISTINCT guests)</code> return for them?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> 5</button>
-      <button type="button" class="choice"><b>b</b> 7</button>
-      <button type="button" class="choice"><b>c</b> 3</button>
-      <button type="button" class="choice"><b>d</b> 2</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> 5</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> 3</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> 7</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> 2</button>
       <p class="why" tabindex="-1" hidden><strong></strong> It adds each different value once: 2 + 3 = 5. The true total is 7. Equal values that belong to different bookings are dropped, so it cannot repair a fan-out.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_06">
       <legend>6. You need guests and paid money per listing. Bookings can have two paid rows. What do you do?</legend>
-      <button type="button" class="choice"><b>a</b> Add <code>DISTINCT</code> after <code>SELECT</code> in the outer query</button>
-      <button type="button" class="choice" data-correct><b>b</b> Sum payments per booking in a CTE, then join</button>
-      <button type="button" class="choice"><b>c</b> Divide the sum of guests by two after the join</button>
-      <button type="button" class="choice"><b>d</b> Write <code>payments</code> before <code>bookings</code> in the join</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Write <code>payments</code> before <code>bookings</code> in the join</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> Sum payments per booking in a CTE, then join</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Divide the sum of guests by two after the join</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Add <code>DISTINCT</code> after <code>SELECT</code> in the outer query</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The CTE has one row per booking, so the join repeats nothing. The order of the tables does not matter, and only some bookings have two rows.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_07">
       <legend>7. A booking has a paid row of 39.00 and a pending row of 91.00. Hoa counts paid money. Bao counts paid and pending. What do they report for it?</legend>
-      <button type="button" class="choice"><b>a</b> Hoa 130.00 and Bao 130.00</button>
-      <button type="button" class="choice"><b>b</b> Hoa 91.00 and Bao 130.00</button>
-      <button type="button" class="choice" data-correct><b>c</b> Hoa 39.00 and Bao 130.00</button>
-      <button type="button" class="choice"><b>d</b> Hoa 39.00 and Bao 91.00</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Hoa 39.00 and Bao 130.00</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Hoa 130.00 and Bao 130.00</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Hoa 39.00 and Bao 91.00</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Hoa 91.00 and Bao 130.00</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Hoa adds only the paid 39.00. Bao adds 39.00 and 91.00. Both are right for their definition, so name each column after its definition.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_08">
       <legend>8. A city has 5 listings and 8 users. You join <code>cities</code> to <code>listings</code> and to <code>users</code> in one query. How many rows does this city give?</legend>
-      <button type="button" class="choice"><b>a</b> 13</button>
-      <button type="button" class="choice"><b>b</b> 8</button>
-      <button type="button" class="choice"><b>c</b> 5</button>
-      <button type="button" class="choice" data-correct><b>d</b> 40</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> 13</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> 40</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> 8</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> 5</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Each listing is paired with each user: 5 times 8 is 40. Count each one in its own CTE first.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/ctes.html"><span>&larr; Previous</span> CTEs: name each step</a><a rel="next" href="../stage7/date_ranges.html"><span>Next &rarr;</span> Dates, timestamps and safe ranges</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/grain.html" class="here"></i></span> <span>Stage 6 — Joins that fan out<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage5/ctes.html">&larr; previous<span class="sr">: CTEs: name each step</span></a>
+    <a class="btn hand" rel="next" href="../stage7/date_ranges.html"><span>next:</span> Dates, timestamps and safe ranges</a>
+  </nav>
+  <link rel="prefetch" href="../stage7/date_ranges.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

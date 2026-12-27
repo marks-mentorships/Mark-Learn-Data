@@ -128,7 +128,7 @@ FAILED tests/test_demo.py::test_sharp - assert 6 == 5
 <pre><code class="language-bash">git restore stays/clean.py
 </code></pre>
 <p><code>git restore</code> throws away your edits to that file and brings back the committed version.</p>
-<p><img alt="One function, count_nights, has two bugs. The weak test is a net with big holes and both bugs fall through. The sharp tests are a fine net and catch both." src="../../images/stage3/tests_that_fail/two_nets.png" width="2000" height="1300" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/tests_that_fail/two_nets.png"><img alt="One function, count_nights, has two bugs. The weak test is a net with big holes and both bugs fall through. The sharp tests are a fine net and catch both." src="../../images/stage3/tests_that_fail/two_nets.png" width="2000" height="1300" loading="lazy"></a></p>
 <p>The picture shows a second bug: the function accepts a check-out on the same day. <code>== 5</code> does not catch that one. You need a test that calls the function with that input, which is what <code>pytest.raises</code> is for.</p>
 <h2>Edge cases in data code</h2>
 <p>An <strong>edge case</strong> is an input at the border of what the code expects. Data is full of them.</p>
@@ -261,11 +261,16 @@ tests/test_price.py::test_negative_price_is_refused PASSED               [100%]
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/hook_repos.html"><span>&larr; Previous</span> Hooks from other repos, and their limits</a><a rel="next" href="tests_for_sql.html"><span>Next &rarr;</span> Test SQL, and choose which tests run</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/tests_that_fail.html" class="here"></i><i data-page="stage3/tests_for_sql.html"></i></span> <span>Stage 3 — Tests for data code<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage2/hook_repos.html">&larr; previous<span class="sr">: Hooks from other repos, and their limits</span></a>
+    <a class="btn hand" rel="next" href="tests_for_sql.html"><span>next:</span> Test SQL, and choose which tests run</a>
+  </nav>
+  <link rel="prefetch" href="tests_for_sql.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

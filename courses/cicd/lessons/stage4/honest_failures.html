@@ -90,7 +90,7 @@ FAILED tests/test_clean.py::test_parse_price_reads_decimal_comma - ValueError...
 <pre><code class="language-text">uv run pytest | tee test-report.txt
 </code></pre>
 <p>A pipe returns the exit code of its <strong>last</strong> command. That is <code>tee</code>, and <code>tee</code> succeeds. The option <strong>pipefail</strong> changes this: the pipe fails if any command in it fails.</p>
-<p><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/honest_failures/two_pipes.png"><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" width="2000" height="1150" loading="lazy"></a></p>
 <p>GitHub runs a <code>run:</code> step on Linux like this:</p>
 <table>
 <thead>
@@ -180,11 +180,16 @@ bash -eo pipefail pipe.sh; echo $?
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="triggers.html"><span>&larr; Previous</span> Choose when a workflow runs</a><a rel="next" href="../stage5/jobs_and_matrix.html"><span>Next &rarr;</span> Many jobs, many versions</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/workflow_anatomy.html"></i><i data-page="stage4/triggers.html"></i><i data-page="stage4/honest_failures.html" class="here"></i></span> <span>Stage 4 — Anatomy of a workflow<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="triggers.html">&larr; previous<span class="sr">: Choose when a workflow runs</span></a>
+    <a class="btn hand" rel="next" href="../stage5/jobs_and_matrix.html"><span>next:</span> Many jobs, many versions</a>
+  </nav>
+  <link rel="prefetch" href="../stage5/jobs_and_matrix.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

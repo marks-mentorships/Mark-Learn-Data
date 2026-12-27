@@ -77,7 +77,7 @@ ORDER BY c.id, l.id;
 │ Sa Pa     │  NULL │ NULL                   │
 └───────────┴───────┴────────────────────────┘
 </code></pre>
-<p><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/left_join/01_keep_left.png"><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Find what is missing</h2>
 <p>To see only the rows without a match, keep the rows where the right table’s <code>id</code> is NULL. This is called an <strong>anti-join</strong>.</p>
 <pre><code class="language-sql">SELECT c.name AS city
@@ -179,49 +179,55 @@ ORDER BY c.id, l.id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_02">
       <legend>1. In <code>cities AS c LEFT JOIN listings AS l</code>, what does <code>l.title</code> hold for a city with no listings?</legend>
-      <button type="button" class="choice"><b>a</b> An empty text value, written as two quotes</button>
-      <button type="button" class="choice" data-correct><b>b</b> NULL</button>
-      <button type="button" class="choice"><b>c</b> The title of the nearest listing above it</button>
-      <button type="button" class="choice"><b>d</b> The number 0</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> An empty text value, written as two quotes</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The title of the nearest listing above it</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> NULL</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The number 0</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A left join keeps the left row and fills every column of the right table with NULL.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_05">
       <legend>2. <code>cities AS c LEFT JOIN listings AS l ON l.city_id = c.id WHERE l.price_per_night &gt; 90</code>. Which cities are in the result?</legend>
-      <button type="button" class="choice"><b>a</b> All 8 cities, with NULL where no listing costs that much</button>
-      <button type="button" class="choice" data-correct><b>b</b> Only cities with a listing above 90</button>
-      <button type="button" class="choice"><b>c</b> Only cities that have no listing above 90</button>
-      <button type="button" class="choice"><b>d</b> All cities that have at least one listing</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> All 8 cities, with NULL where no listing costs that much</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> Only cities with a listing above 90</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Only cities that have no listing above 90</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> All cities that have at least one listing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>WHERE</code> runs after the join. A NULL price is not above 90, so those rows are removed. To keep all 8 cities, move the price condition into <code>ON</code>, which gives the result in option a.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_06">
       <legend>3. You left join <code>cities</code> to <code>listings</code> and group by city. Sa Pa has no listings. What do <code>COUNT(*)</code> and <code>COUNT(l.id)</code> show for Sa Pa?</legend>
-      <button type="button" class="choice"><b>a</b> 0 and 0</button>
-      <button type="button" class="choice"><b>b</b> 0 and 1</button>
-      <button type="button" class="choice" data-correct><b>c</b> 1 and 0</button>
-      <button type="button" class="choice"><b>d</b> 1 and 1</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> 1 and 0</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> 1 and 1</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> 0 and 0</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> 0 and 1</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Sa Pa still has one row, with NULL on the listing side. <code>COUNT(*)</code> counts that row. <code>COUNT(l.id)</code> skips the NULL.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_07">
       <legend>4. After <code>listings AS l LEFT JOIN bookings AS b ON b.listing_id = l.id</code>, which line keeps only the listings nobody booked?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>WHERE b.id IS NULL</code></button>
-      <button type="button" class="choice"><b>b</b> <code>WHERE b.id = NULL</code></button>
-      <button type="button" class="choice"><b>c</b> <code>WHERE b.rating IS NULL</code></button>
-      <button type="button" class="choice"><b>d</b> <code>AND b.id IS NULL</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> <code>WHERE b.id = NULL</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>WHERE b.rating IS NULL</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>AND b.id IS NULL</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>WHERE b.id IS NULL</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Test the key of the right table in <code>WHERE</code>. <code>= NULL</code> is never true. <code>rating</code> is also NULL on real bookings. A line starting with <code>AND</code> would stay part of <code>ON</code>, so every listing would come back.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="inner_join.html"><span>&larr; Previous</span> INNER JOIN: follow the keys</a><a rel="next" href="../stage5/subqueries.html"><span>Next &rarr;</span> Subqueries</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/inner_join.html"></i><i data-page="stage4/left_join.html" class="here"></i></span> <span>Stage 4 — Joins<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="inner_join.html">&larr; previous<span class="sr">: INNER JOIN: follow the keys</span></a>
+    <a class="btn hand" rel="next" href="../stage5/subqueries.html"><span>next:</span> Subqueries</a>
+  </nav>
+  <link rel="prefetch" href="../stage5/subqueries.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

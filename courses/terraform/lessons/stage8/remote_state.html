@@ -92,7 +92,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 <li><code>region</code> is the region of the bucket.</li>
 <li><code>use_lockfile = true</code> turns on the lock. More on that below.</li>
 </ul>
-<p><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/remote_state/01_one_state_one_lock.png"><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>No variables in a backend</h2>
 <p>Terraform reads the backend block before it reads anything else. So the block cannot use variables:</p>
 <pre><code>Error: Variables not allowed
@@ -251,11 +251,16 @@ from_the_other_team = "homestay-bookings-giving-locust"
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/iam_policies.html"><span>&larr; Previous</span> Roles, policies and least privilege</a><a rel="next" href="import_and_drift.html"><span>Next &rarr;</span> When reality and code disagree</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/remote_state.html" class="here"></i><i data-page="stage8/import_and_drift.html"></i></span> <span>Stage 8 — Shared state, import and drift<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage7/iam_policies.html">&larr; previous<span class="sr">: Roles, policies and least privilege</span></a>
+    <a class="btn hand" rel="next" href="import_and_drift.html"><span>next:</span> When reality and code disagree</a>
+  </nav>
+  <link rel="prefetch" href="import_and_drift.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

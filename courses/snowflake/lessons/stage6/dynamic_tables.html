@@ -137,7 +137,7 @@ SELECT CUSTOMER_ID,
   FROM LEARN_SNOWFLAKE.WORK.CUSTOMER_CHANGES;
 </code></pre>
 <p><code>LEAD</code> takes <code>CHANGED_AT</code> from the customer’s next change. The latest change has no next row, so its <code>VALID_TO</code> is <code>NULL</code> and it is the current version. The 8 changes for 5 customers give 8 rows, 5 of them current. When a new change lands in <code>CUSTOMER_CHANGES</code>, the next refresh closes the old current row and adds the new one, with no <code>MERGE</code> to write.</p>
-<p><img alt="CUSTOMER_ORDER_COUNTS is a SELECT over the 99 rows of RAW_ORDERS with a target lag of 1 hour and holds 62 rows, and CUSTOMER_SCD2 turns customer 1's three emails into versions where only the last one has no VALID_TO." src="../../images/stage6/dynamic_tables/dt_lag.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/dynamic_tables/dt_lag.png"><img alt="CUSTOMER_ORDER_COUNTS is a SELECT over the 99 rows of RAW_ORDERS with a target lag of 1 hour and holds 62 rows, and CUSTOMER_SCD2 turns customer 1's three emails into versions where only the last one has no VALID_TO." src="../../images/stage6/dynamic_tables/dt_lag.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Why every exercise suspends</h2>
 <pre><code class="language-sql">ALTER DYNAMIC TABLE LEARN_SNOWFLAKE.WORK.CUSTOMER_ORDER_COUNTS SUSPEND;
 </code></pre>
@@ -166,11 +166,16 @@ SELECT CUSTOMER_ID,
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="tasks.html"><span>&larr; Previous</span> Tasks and task graphs</a><a rel="next" href="../stage7/dbt_snowflake_setup.html"><span>Next &rarr;</span> dbt on Snowflake: setup</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/streams.html"></i><i data-page="stage6/tasks.html"></i><i data-page="stage6/dynamic_tables.html" class="here"></i></span> <span>Stage 6 — Pipelines inside Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="tasks.html">&larr; previous<span class="sr">: Tasks and task graphs</span></a>
+    <a class="btn hand" rel="next" href="../stage7/dbt_snowflake_setup.html"><span>next:</span> dbt on Snowflake: setup</a>
+  </nav>
+  <link rel="prefetch" href="../stage7/dbt_snowflake_setup.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

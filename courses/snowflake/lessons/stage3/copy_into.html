@@ -99,7 +99,7 @@
 <p>The result has one row per file, with <code>status</code> <code>LOADED</code>, <code>rows_parsed</code> and <code>rows_loaded</code>.</p>
 <h2>Load metadata</h2>
 <p>Each table keeps load metadata: a record of which files were loaded into it, kept for 64 days. A second <code>COPY</code> of an unchanged file into the same table skips it and loads 0 rows. This is what stops a re-run from doubling the data.</p>
-<p><img alt="The first COPY of raw_orders.csv.gz loads 99 rows into RAW_ORDERS, and the second COPY skips the file and loads 0 rows because the load metadata already lists it." src="../../images/stage3/copy_into/load_metadata.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/copy_into/load_metadata.png"><img alt="The first COPY of raw_orders.csv.gz loads 99 rows into RAW_ORDERS, and the second COPY skips the file and loads 0 rows because the load metadata already lists it." src="../../images/stage3/copy_into/load_metadata.png" width="2000" height="1150" loading="lazy"></a></p>
 <p>To load the same file again on purpose:</p>
 <table>
 <thead>
@@ -233,11 +233,16 @@ FROM TABLE(LEARN_SNOWFLAKE.INFORMATION_SCHEMA.COPY_HISTORY(
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="stages_formats.html"><span>&larr; Previous</span> Stages and file formats</a><a rel="next" href="snowpipe.html"><span>Next &rarr;</span> Snowpipe</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/stages_formats.html"></i><i data-page="stage3/copy_into.html" class="here"></i><i data-page="stage3/snowpipe.html"></i></span> <span>Stage 3 — Loading data<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="stages_formats.html">&larr; previous<span class="sr">: Stages and file formats</span></a>
+    <a class="btn hand" rel="next" href="snowpipe.html"><span>next:</span> Snowpipe</a>
+  </nav>
+  <link rel="prefetch" href="snowpipe.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

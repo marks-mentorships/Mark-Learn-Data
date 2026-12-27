@@ -68,7 +68,7 @@ git merge fix-typo
 <h2>When main has not moved</h2>
 <p>Here <code>fix-typo</code> has two new commits. <code>main</code> has none since the branch was made. So <code>fix-typo</code> is just <code>main</code> plus a straight line of extra commits.</p>
 <p>Git does not need to build anything. It slides the <code>main</code> label forward to the same commit as <code>fix-typo</code>. This is a <strong>fast-forward</strong>.</p>
-<p><img alt="Before git merge fix-typo: main on 68226c4, fix-typo two commits ahead on 86b1355. After: both labels sit on 86b1355. No new commit was made." src="../../images/stage4/merge_fast_forward/01_before_after.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_fast_forward/01_before_after.png"><img alt="Before git merge fix-typo: main on 68226c4, fix-typo two commits ahead on 86b1355. After: both labels sit on 86b1355. No new commit was made." src="../../images/stage4/merge_fast_forward/01_before_after.png" width="2000" height="1000" loading="lazy"></a></p>
 <p>Git prints:</p>
 <pre><code>Updating 68226c4..86b1355
 Fast-forward
@@ -89,11 +89,11 @@ Fast-forward
 * 68226c4 Add about page
 * c6c33db Add home page
 </code></pre>
-<p><img alt="The git log graph after the merge: one column of stars, four commits, HEAD -&gt; main and fix-typo on the top one." src="../../images/stage4/merge_fast_forward/02_log_straight.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_fast_forward/02_log_straight.png"><img alt="The git log graph after the merge: one column of stars, four commits, HEAD -&gt; main and fix-typo on the top one." src="../../images/stage4/merge_fast_forward/02_log_straight.png" width="2000" height="800" loading="lazy"></a></p>
 <p>The branch label <code>fix-typo</code> is still there. It points at the same commit as <code>main</code>. You can delete it later (a later page shows how).</p>
 <h2>When a fast-forward is not possible</h2>
 <p>If <code>main</code> got its own new commit while the branch was being worked on, <code>main</code> is no longer behind. The two lines have split. The label cannot just slide. Git then makes a merge commit instead. That is the next exercise.</p>
-<p><img alt="A fork: commit 15b7505 is the parent of bb23581 on main and of 5d904fe on add-search. main has a commit that add-search does not have, so the main label cannot just slide." src="../../images/stage4/merge_fast_forward/03_cannot_slide.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_fast_forward/03_cannot_slide.png"><img alt="A fork: commit 15b7505 is the parent of bb23581 on main and of 5d904fe on add-search. main has a commit that add-search does not have, so the main label cannot just slide." src="../../images/stage4/merge_fast_forward/03_cannot_slide.png" width="2000" height="900" loading="lazy"></a></p>
 <p>You can also force a merge commit even when a fast-forward is possible, with <code>git merge --no-ff fix-typo</code>. Some teams do this to keep a visible bump in the history. This course uses the default.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -113,33 +113,39 @@ Fast-forward
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_06">
       <legend>1. You are on <code>fix-typo</code> and run <code>git merge main</code>. Git says <code>Already up to date.</code> Why?</legend>
-      <button type="button" class="choice"><b>a</b> The merge failed and nothing was changed</button>
-      <button type="button" class="choice" data-correct><b>b</b> main has no commits that fix-typo lacks</button>
-      <button type="button" class="choice"><b>c</b> You must be on main to merge anything</button>
-      <button type="button" class="choice"><b>d</b> fix-typo was already merged and deleted</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> You must be on main to merge anything</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> fix-typo was already merged and deleted</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The merge failed and nothing was changed</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> main has no commits that fix-typo lacks</button>
       <p class="why" tabindex="-1" hidden><strong></strong> You merge into the branch you stand on. Here <code>fix-typo</code> is the receiver, and <code>main</code> has nothing new for it. To bring <code>fix-typo</code> into <code>main</code>, switch to <code>main</code> first.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_07">
       <legend>2. When can Git do a fast-forward merge?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> When main has no new commits of its own</button>
-      <button type="button" class="choice"><b>b</b> Only when both branches changed the same file at once</button>
-      <button type="button" class="choice"><b>c</b> Whenever you pass <code>--no-edit</code></button>
-      <button type="button" class="choice"><b>d</b> Never, it needs a merge commit</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Only when both branches changed the same file at once</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Whenever you pass <code>--no-edit</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Never, it needs a merge commit</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> When main has no new commits of its own</button>
       <p class="why" tabindex="-1" hidden><strong></strong> If the branch you are on is simply behind the other one, Git slides its label forward. No new commit is made. If both branches have new commits, Git builds a merge commit.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="branch_switch.html"><span>&larr; Previous</span> git branch and git switch</a><a rel="next" href="merge_three_way.html"><span>Next &rarr;</span> Merge commits</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/what_is_a_branch.html"></i><i data-page="stage4/branch_switch.html"></i><i data-page="stage4/merge_fast_forward.html" class="here"></i><i data-page="stage4/merge_three_way.html"></i><i data-page="stage4/tidy_branches.html"></i></span> <span>Stage 4 — Branches<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="branch_switch.html">&larr; previous<span class="sr">: git branch and git switch</span></a>
+    <a class="btn hand" rel="next" href="merge_three_way.html"><span>next:</span> Merge commits</a>
+  </nav>
+  <link rel="prefetch" href="merge_three_way.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

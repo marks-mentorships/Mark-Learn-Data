@@ -85,7 +85,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="the Catalog page of Horizon Catalog has four tabs, only Explorer is something you can use on a trial with read-only SQL, and the other three need an external catalog, a preview feature or an ORGADMIN." src="../../images/stage12/horizon_catalog/catalog_tabs.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage12/horizon_catalog/catalog_tabs.png"><img alt="the Catalog page of Horizon Catalog has four tabs, only Explorer is something you can use on a trial with read-only SQL, and the other three need an external catalog, a preview feature or an ORGADMIN." src="../../images/stage12/horizon_catalog/catalog_tabs.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Explorer</h2>
 <p><strong>Catalog &gt; Explorer</strong> is where you browse objects: databases, schemas, tables, views and the rest. The docs call it the Horizon Catalog Explorer. It is in public preview and, since 2026-09-15, it replaces Database Explorer as the default way to browse. If you open a table in it you get the columns, descriptions, tags and contacts in one layout, and you can preview data, review access and check copy history without leaving the page.</p>
 <p>Two rules are the same as in the old explorer:</p>
@@ -225,11 +225,16 @@ WHERE "distribution" = 'ORGANIZATION';
 <li>Intra-company data sharing with the Internal Marketplace (Snowflake quickstart): https://www.snowflake.com/en/developers/guides/internal-marketplace-intra-org-sharing/</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="iceberg_tables.html"><span>&larr; Previous</span> Apache Iceberg tables</a><a rel="next" href="../stage13/ai_sql_functions.html"><span>Next &rarr;</span> AI SQL functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage12/secure_sharing.html"></i><i data-page="stage12/marketplace.html"></i><i data-page="stage12/iceberg_tables.html"></i><i data-page="stage12/horizon_catalog.html" class="here"></i></span> <span>Stage 12 — Sharing and open formats<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="iceberg_tables.html">&larr; previous<span class="sr">: Apache Iceberg tables</span></a>
+    <a class="btn hand" rel="next" href="../stage13/ai_sql_functions.html"><span>next:</span> AI SQL functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT</a>
+  </nav>
+  <link rel="prefetch" href="../stage13/ai_sql_functions.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

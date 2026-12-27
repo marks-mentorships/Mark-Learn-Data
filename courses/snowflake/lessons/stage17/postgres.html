@@ -63,7 +63,7 @@
 <p>In Snowsight the page is <strong>Manage &gt; Postgres</strong>.</p>
 <h2>What you gain</h2>
 <p>Your application’s database and your analytics sit in one platform: one account, one set of roles and one bill. The Postgres tables stay Postgres tables. They are not Snowflake tables, so you still load their data into Snowflake to analyze it with the tools from the earlier stages.</p>
-<p><img alt="an application that reads and writes single rows all day uses a Snowflake Postgres instance, analytics over many rows uses a Snowflake table and a warehouse, the Postgres data must be loaded into Snowflake to analyze it, and an instance bills per hour even when idle, so the course has no exercise for it." src="../../images/stage17/postgres/oltp_vs_analytics.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage17/postgres/oltp_vs_analytics.png"><img alt="an application that reads and writes single rows all day uses a Snowflake Postgres instance, analytics over many rows uses a Snowflake table and a warehouse, the Postgres data must be loaded into Snowflake to analyze it, and an instance bills per hour even when idle, so the course has no exercise for it." src="../../images/stage17/postgres/oltp_vs_analytics.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>What it costs</h2>
 <p>An instance is billed per instance, in credits per hour of compute plus allocated storage, not per query. That is the reason this stage has no Postgres exercise. A trial account has a fixed credit balance, and an always-on instance spends it while you read.</p>
 <table>
@@ -133,11 +133,16 @@
 <li>CREATE POSTGRES INSTANCE: https://docs.snowflake.com/en/sql-reference/sql/create-postgres-instance</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="code_bundles.html"><span>&larr; Previous</span> Code bundles: run Python from a bundle</a><a rel="next" href="ingestion_beyond_copy.html"><span>Next &rarr;</span> Ingestion beyond COPY</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage17/snowpark_connect_for_spark.html"></i><i data-page="stage17/code_bundles.html"></i><i data-page="stage17/postgres.html" class="here"></i><i data-page="stage17/ingestion_beyond_copy.html"></i><i data-page="stage17/apps_and_containers.html"></i></span> <span>Stage 17 — Beyond SQL<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="code_bundles.html">&larr; previous<span class="sr">: Code bundles: run Python from a bundle</span></a>
+    <a class="btn hand" rel="next" href="ingestion_beyond_copy.html"><span>next:</span> Ingestion beyond COPY</a>
+  </nav>
+  <link rel="prefetch" href="ingestion_beyond_copy.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

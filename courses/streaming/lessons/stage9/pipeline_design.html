@@ -94,7 +94,7 @@
 <li>In one transaction, write the events and the windows.</li>
 <li>Commit the offsets.</li>
 </ol>
-<p><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/pipeline_design/whole_pipeline.png"><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" width="2000" height="1100" loading="lazy"></a></p>
 <p><code>flush()</code> returning does not prove that the broker stored the DLQ message. In a real job, pass <code>on_delivery</code> and do not commit offsets if a DLQ message failed.</p>
 <p>DuckDB has one trap here. <code>executemany</code> with an empty list raises <code>InvalidInputException</code>. A batch of only bad messages has no rows, so guard the call:</p>
 <pre><code class="language-python">if rows:
@@ -197,11 +197,15 @@ demo-pipeline  0          10            0               INVALID_OPERATION: seeki
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="batch_or_stream.html"><span>&larr; Previous</span> When batch is the better answer</a><a rel="next" href="../../../terraform/index.html"><span>Next course &rarr;</span> Terraform</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/batch_or_stream.html"></i><i data-page="stage9/pipeline_design.html" class="here"></i></span> <span>Stage 9 — Batch or stream<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="batch_or_stream.html">&larr; previous<span class="sr">: When batch is the better answer</span></a>
+    <a class="btn hand" rel="next" href="../../../terraform/index.html"><span>next course:</span> Terraform</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

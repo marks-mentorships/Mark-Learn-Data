@@ -82,7 +82,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Cloud services, compute and storage are stacked layers, and compute is billed in credits per second while it runs." src="../../images/stage0/architecture/three_layers.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/architecture/three_layers.png"><img alt="Cloud services, compute and storage are stacked layers, and compute is billed in credits per second while it runs." src="../../images/stage0/architecture/three_layers.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Micro-partitions and pruning</h2>
 <p>Each table is split into micro-partitions of 50 to 500 MB uncompressed. Snowflake stores the minimum and maximum of every column for each partition.</p>
 <p>A filter like <code>WHERE order_date = '2026-01-01'</code> skips every partition whose range cannot match. This is called pruning. It is the main reason a well-filtered query is cheap.</p>
@@ -140,7 +140,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="The course creates LEARN_MONITOR, LEARN_WH, LEARN_ROLE and LEARN_SNOWFLAKE with schema WORK, and the monitor is attached to the warehouse." src="../../images/stage0/course_setup/course_objects.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/course_setup/course_objects.png"><img alt="The course creates LEARN_MONITOR, LEARN_WH, LEARN_ROLE and LEARN_SNOWFLAKE with schema WORK, and the monitor is attached to the warehouse." src="../../images/stage0/course_setup/course_objects.png" width="2000" height="1250" loading="lazy"></a></p>
 <p>Creating a resource monitor needs the <code>ACCOUNTADMIN</code> role or the <code>CREATE RESOURCE MONITOR</code> privilege. Create it, then attach it to the warehouse:</p>
 <pre><code class="language-sql">USE ROLE ACCOUNTADMIN;
 
@@ -191,11 +191,16 @@ ORDER BY 2 DESC;
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_is_snowflake.html"><span>&larr; Previous</span> What is Snowflake?</a><a rel="next" href="sign_up.html"><span>Next &rarr;</span> Sign up and connect</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/what_is_snowflake.html"></i><i data-page="stage0/architecture.html" class="here"></i><i data-page="stage0/sign_up.html"></i><i data-page="stage0/workspaces.html"></i><i data-page="stage0/snowsight_map.html"></i></span> <span>Stage 0 — Orientation<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="what_is_snowflake.html">&larr; previous<span class="sr">: What is Snowflake?</span></a>
+    <a class="btn hand" rel="next" href="sign_up.html"><span>next:</span> Sign up and connect</a>
+  </nav>
+  <link rel="prefetch" href="sign_up.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

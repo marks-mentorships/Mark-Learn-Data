@@ -63,7 +63,7 @@
 <li><code>site/current</code> is a <strong>link</strong> that points at one of those folders. Readers always open <code>site/current/stays.duckdb</code>.</li>
 </ul>
 <p>A link (a symbolic link) is a small file that says “look over there”. In your job, production may be a warehouse schema, a bucket or a server. The idea is the same.</p>
-<p><img alt="Readers open site/current. The link current moves from release 1.3.0 to 1.4.0 after the smoke test passes, and a dashed arrow shows the way back to 1.3.0." src="../../images/stage9/safe_deploys/releases.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/safe_deploys/releases.png"><img alt="Readers open site/current. The link current moves from release 1.3.0 to 1.4.0 after the smoke test passes, and a dashed arrow shows the way back to 1.3.0." src="../../images/stage9/safe_deploys/releases.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The five moves</h2>
 <ol>
 <li><strong>Build aside.</strong> Build the new version away from the file that readers use.</li>
@@ -197,11 +197,16 @@ echo $?
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/versions_and_releases.html"><span>&larr; Previous</span> Versions, tags and releases</a><a rel="next" href="deploy_from_ci.html"><span>Next &rarr;</span> Let CI do the deploy</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/safe_deploys.html" class="here"></i><i data-page="stage9/deploy_from_ci.html"></i></span> <span>Stage 9 — Deploy<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage8/versions_and_releases.html">&larr; previous<span class="sr">: Versions, tags and releases</span></a>
+    <a class="btn hand" rel="next" href="deploy_from_ci.html"><span>next:</span> Let CI do the deploy</a>
+  </nav>
+  <link rel="prefetch" href="deploy_from_ci.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

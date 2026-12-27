@@ -110,7 +110,7 @@ source .venv/bin/activate
 <li>Run the file yourself in tab 2.</li>
 <li>Press <code>v</code> in tab 1.</li>
 </ol>
-<p><img alt="A loop. In your editor you change first_script.py and save it. In tab 2 you run it and it prints &quot;Hello, data&quot;. In tab 1, the course window, you press v. If the exercise has not passed yet, you edit the file again." src="../../images/stage0/welcome/01_exercise_loop.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/welcome/01_exercise_loop.png"><img alt="A loop. In your editor you change first_script.py and save it. In tab 2 you run it and it prints &quot;Hello, data&quot;. In tab 1, the course window, you press v. If the exercise has not passed yet, you edit the file again." src="../../images/stage0/welcome/01_exercise_loop.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>What the check does</h2>
 <p>The check runs your code. It often runs it with values that are not in the file. So an answer that you typed in by hand fails.</p>
 <h2>One round, as an example</h2>
@@ -146,15 +146,19 @@ FAIL: 2/3 test(s) failed. Fix and press v to retry.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="next" href="python_and_uv.html"><span>Next &rarr;</span> Python, uv and the virtual environment</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html" class="here"></i><i data-page="stage0/python_and_uv.html"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn hand" rel="next" href="python_and_uv.html"><span>next:</span> Python, uv and the virtual environment</a>
+  </nav>
+  <link rel="prefetch" href="python_and_uv.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

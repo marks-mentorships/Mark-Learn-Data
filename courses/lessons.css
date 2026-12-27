@@ -5,14 +5,19 @@ h1 { font-size:2.6rem; margin:16px 0; }
 h2 { font-size:1.8rem; margin:40px 0 8px; }
 h3 { font-size:1.35rem; margin:28px 0 4px; }
 main article img { display:block; max-width:100%; height:auto; margin:16px auto; border:2px solid var(--ink); border-radius:var(--soft); }
+main article .zoom { position:relative; display:block; width:fit-content; max-width:100%; margin:16px auto; cursor:zoom-in; }
+main article .zoom img { margin:0; }
 code { font-size:.9em; background:#f4f4f4; border-radius:4px; padding:1px 4px; overflow-wrap:anywhere; }
 pre { overflow-x:auto; border:2px solid var(--ink); border-radius:var(--soft); padding:12px 14px; font-size:.9rem; }
 pre code { font-size:inherit; background:none; padding:0; overflow-wrap:normal; }
+/* a grey edge on the right while there is more to scroll to: the white part moves with the text and covers it at the end */
+pre, table { background:linear-gradient(to left, var(--bg) 40%, transparent) right / 56px 100% no-repeat local, linear-gradient(to left, rgba(17,17,17,.28), transparent) right / 22px 100% no-repeat scroll; }
 table { display:block; overflow-x:auto; max-width:100%; border-collapse:collapse; margin:16px 0; }
 th, td { border:2px solid var(--ink); padding:6px 10px; text-align:left; vertical-align:top; }
 td code, th code { overflow-wrap:normal; }
 blockquote { margin:16px 0; padding:2px 16px; border-left:4px solid var(--blue); color:var(--grey); }
 li { margin:4px 0; }
+article li { max-width:62ch; }
 .tag { display:inline-block; font-size:.85rem; color:var(--grey); border:2px solid var(--ink); border-radius:var(--soft); padding:0 8px; }
 /* a course page: what the course is, then a <details> per stage with one row per lesson, then how to run the exercises */
 .hero { display:grid; grid-template-columns:1fr 210px; grid-template-rows:auto 1fr; gap:0 32px; align-items:start; margin:8px 0 28px; }
@@ -46,6 +51,11 @@ details.run { padding-block:4px; }
 @media (prefers-reduced-motion:no-preference) {
   .just-read::after { animation:tick var(--dur-slow) var(--ease-out) 200ms backwards; }
   @keyframes tick { from { opacity:0; transform:scale(.4); } 60% { opacity:1; transform:scale(1.4); } }
+  .picked.right { animation:pop var(--dur-base) var(--ease-out); }
+  .picked.wrong { animation:shake var(--dur-base) var(--ease-out); }
+  .picked ~ .why { animation:base-rise var(--dur-base) var(--ease-out); }
+  @keyframes pop { 50% { transform:scale(1.04); } }
+  @keyframes shake { 20%, 60% { transform:translateX(-5px); } 40%, 80% { transform:translateX(5px); } }
 }
 .run pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
 .run pre code { overflow-wrap:anywhere; }
@@ -60,11 +70,22 @@ details.run { padding-block:4px; }
 .choice.right { border-color:var(--violet); background:#f5f3ff; box-shadow:inset 4px 0 0 var(--violet); }
 .choice.wrong { color:var(--grey); border-style:dashed; border-color:var(--grey); text-decoration:line-through; }
 .why { margin:4px 0 0; }
+.score { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin:16px 0 0; font-size:var(--fs-lead); }
+.quiz h2 { scroll-margin-top:90px; }
 .why:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
-.pager { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin:48px 0 0; border-top:2px dashed var(--ink); padding-top:16px; }
-.pager a { max-width:100%; }
-.pager a[rel=next] { margin-left:auto; text-align:right; }
-.pager span { display:block; font-size:.95rem; color:var(--grey); }
+/* the card at the end of a lesson: a box per page of the stage, ticked when read, then the way back and the way on */
+.pager { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; margin:48px 0 0; padding:16px 20px 20px; border:2px solid var(--ink); border-radius:var(--sketch); }
+.pager .marks { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; max-width:none; margin:0; color:var(--grey); }
+.marks > :first-child { display:flex; gap:6px; }
+.marks > :last-child { flex:1 1 200px; }
+.marks i { width:24px; height:24px; border:2px solid var(--grey); border-radius:var(--soft); font-style:normal; line-height:20px; text-align:center; }
+.marks .read { border-color:var(--violet); }
+.marks .read::after { margin:0; }
+.marks .here { border-color:var(--ink); box-shadow:0 4px 0 -1px var(--bg), 0 7px 0 -1px var(--ink); } /* underlined: this page */
+.pager .btn-quiet { margin-left:-8px; }
+.pager .btn { flex:0 1 auto; min-width:0; min-height:48px; margin-left:auto; padding:10px 18px; font-size:20px; }
+.pager .btn span { color:var(--grey); }
+.pager .btn::after { content:"\a0\2192"; content:"\a0\2192" / ""; }
 @media (max-width:899px) { .phone-only { display:block; margin:0 0 8px; } }
 @media (max-width:560px) {
   .hero { grid-template-columns:1fr 96px; gap:0 14px; margin-bottom:12px; }
@@ -78,3 +99,21 @@ details.run { padding-block:4px; }
   .stage a .tag { margin-left:calc(1.5rem + 10px); }
 }
 @media (max-width:560px) { h1 { font-size:2.1rem; } h2 { font-size:1.55rem; } .run { padding:6px 14px 10px; } }
+@media (max-width:560px) { /* a phone */
+  article :is(th, td) { min-width:11ch; padding:4px 6px; font-size:.9rem; }
+  .sql-out :is(th, td) { min-width:0; font-size:inherit; } /* the result of a query (sql/run.js) */
+  main article .zoom::after { content:"enlarge"; content:"enlarge" / ""; position:absolute; right:14px; bottom:0; transform:translateY(50%); padding:0 6px; background:var(--bg); color:var(--ink); font-family:var(--hand); font-size:15px; line-height:1.4; } /* on the line of the box, like the copy button */
+  .pager { padding:14px 14px 10px; }
+  .pager .btn { flex:1 0 100%; text-align:center; }
+  .pager .btn-quiet { order:1; }
+}
+/* in a lesson the line under the header shows how far down the page is */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll()) {
+    body:has(.pager) .site-header::after { height:3px; opacity:1; background:var(--violet); transform-origin:left; animation:how-far linear both; animation-timeline:scroll(root); }
+    @keyframes how-far { from { transform:scaleX(0); } }
+  }
+}
+@media print {
+  .pager, .score button, main article .zoom::after { display:none; }
+}

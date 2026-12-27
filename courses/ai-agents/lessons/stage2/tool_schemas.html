@@ -64,7 +64,7 @@
 <li><strong>A definition Claude reads</strong>: a name, a description and a JSON schema for the input. Claude never sees your code, only this.</li>
 </ul>
 <p>Claude picks a tool and writes its input. Your code runs the function. This lesson builds both halves. The next lesson sends the result back.</p>
-<p><img alt="Your code holds run_sql and describe_table, which Claude never sees, while Claude reads only the definition with its name, description and input_schema, picks describe_table in a tool_use block, and your code runs it." src="../../images/stage2/tool_schemas/two_halves.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/tool_schemas/two_halves.png"><img alt="Your code holds run_sql and describe_table, which Claude never sees, while Claude reads only the definition with its name, description and input_schema, picks describe_table in a tool_use block, and your code runs it." src="../../images/stage2/tool_schemas/two_halves.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Two Snowflake tools</h2>
 <p>An analyst agent needs two things: to look at a table’s columns, and to run a query. Both are short functions on a DB-API cursor:</p>
 <pre><code class="language-python">def run_sql(conn, sql: str, limit: int = 50) -&gt; dict:
@@ -185,11 +185,16 @@ block.input  # {"table": "LEARN_SNOWFLAKE.RAW.RAW_ORDERS"}
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/structured_output.html"><span>&larr; Previous</span> Structured output with a forced tool</a><a rel="next" href="tool_use_cycle.html"><span>Next &rarr;</span> The tool use cycle</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/tool_schemas.html" class="here"></i><i data-page="stage2/tool_use_cycle.html"></i></span> <span>Stage 2 — Tools<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/structured_output.html">&larr; previous<span class="sr">: Structured output with a forced tool</span></a>
+    <a class="btn hand" rel="next" href="tool_use_cycle.html"><span>next:</span> The tool use cycle</a>
+  </nav>
+  <link rel="prefetch" href="tool_use_cycle.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

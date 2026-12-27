@@ -76,7 +76,7 @@
 <li>A <strong>consumer</strong> is a program that reads them, such as the analytics job.</li>
 </ul>
 <p>A <strong>message</strong> is what the broker carries. The JSON inside it describes the event. Producers and consumers do not wait for each other. The app keeps writing while a report is stopped. Each consumer keeps its own place.</p>
-<p><img alt="Part of a log: seven booking events, numbered 36 to 42 in the order they arrived. Event evt-0034 arrived late, after evt-0040. The booking app adds events at the end. Two readers, a revenue table and alerts, each point at a different event." src="../../images/stage0/welcome/one_log_two_readers.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/welcome/one_log_two_readers.png"><img alt="Part of a log: seven booking events, numbered 36 to 42 in the order they arrived. Event evt-0034 arrived late, after evt-0040. The booking app adds events at the end. Two readers, a revenue table and alerts, each point at a different event." src="../../images/stage0/welcome/one_log_two_readers.png" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Worked example: one booking</h2>
 <p>The course makes its own booking events. Every computer gets the same ones. You can print them before you start the broker. Open a second terminal tab for your commands (Mac: <strong>Cmd + T</strong>, Windows Terminal: <strong>Ctrl + Shift + D</strong>) and run:</p>
 <pre><code class="language-bash">cd ~/learn_streaming
@@ -158,11 +158,15 @@ python -m lab events | grep '"booking_id": 1020' | wc -l
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="next" href="start_redpanda.html"><span>Next &rarr;</span> Start Redpanda and meet the lab</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html" class="here"></i><i data-page="stage0/start_redpanda.html"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn hand" rel="next" href="start_redpanda.html"><span>next:</span> Start Redpanda and meet the lab</a>
+  </nav>
+  <link rel="prefetch" href="start_redpanda.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

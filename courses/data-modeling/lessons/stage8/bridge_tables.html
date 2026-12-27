@@ -119,7 +119,7 @@ WHERE EXISTS (
 <p><code>count(DISTINCT ...)</code> rescues a count. It does not rescue a sum of money. <code>EXISTS</code> works for both.</p>
 <h2>Weights</h2>
 <p>Sometimes the money must be shared. Then give each bridge row a <strong>weight</strong>: the part that belongs to that row. The weights of one listing must add up to 1. <code>sum(amount_vnd * weight)</code> then adds up to the total.</p>
-<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/bridge_tables/01_shared_listing.png"><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></a></p>
 <p>Here are the hosts of listing 14. <code>share_pct</code> is a percentage.</p>
 <pre><code class="language-sql">SELECT * FROM app.listing_hosts WHERE listing_id = 14 ORDER BY share_pct DESC;
 </code></pre>
@@ -196,49 +196,55 @@ ORDER BY x.weight DESC;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_05">
       <legend>1. Which relationship needs a bridge?</legend>
-      <button type="button" class="choice"><b>a</b> Each booking has one guest, and a guest has many bookings</button>
-      <button type="button" class="choice" data-correct><b>b</b> A listing has many amenities, and each is in many listings</button>
-      <button type="button" class="choice"><b>c</b> Each listing is in exactly one city, and a city has many listings in it</button>
-      <button type="button" class="choice"><b>d</b> Each booking has one booking date</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Each booking has one booking date</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Each listing is in exactly one city, and a city has many listings in it</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Each booking has one guest, and a guest has many bookings</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> A listing has many amenities, and each is in many listings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> That relationship is many-to-many. A bridge holds one row per pair.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_06">
       <legend>2. Revenue by amenity adds up to more than the total revenue. Why?</legend>
-      <button type="button" class="choice"><b>a</b> Cancelled bookings are counted again, once for every amenity row</button>
-      <button type="button" class="choice"><b>b</b> The amenity names are not unique</button>
-      <button type="button" class="choice" data-correct><b>c</b> A booking appears once for each amenity of its listing</button>
-      <button type="button" class="choice"><b>d</b> The weights add up to more than 1</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The weights add up to more than 1</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Cancelled bookings are counted again, once for every amenity row</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The amenity names are not unique</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> A booking appears once for each amenity of its listing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The join to the bridge repeats a booking once per amenity. Each line is right, but the lines overlap.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_07">
       <legend>3. Three hosts share a listing with <code>share_pct</code> 50, 30 and 20. What must their weights add up to?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> 1</button>
-      <button type="button" class="choice"><b>b</b> 100</button>
-      <button type="button" class="choice"><b>c</b> 3</button>
-      <button type="button" class="choice"><b>d</b> It depends on the amount</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> 100</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> 3</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> 1</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It depends on the amount</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A weight is a fraction of the whole: 0.5, 0.3 and 0.2. Together they make 1, so weighted amounts add up to the real total.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_08">
       <legend>4. A listing has wifi and a pool. It has 3 bookings. A query joins them to the amenity bridge, keeps <code>wifi</code> and <code>pool</code>, and runs <code>count(*)</code>. What does it return, and what would <code>EXISTS</code> count?</legend>
-      <button type="button" class="choice"><b>a</b> 3, and <code>EXISTS</code> counts 3</button>
-      <button type="button" class="choice"><b>b</b> 3, and <code>EXISTS</code> counts 6</button>
-      <button type="button" class="choice"><b>c</b> 6, and <code>EXISTS</code> counts 6</button>
-      <button type="button" class="choice" data-correct><b>d</b> 6, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> 3, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> 6, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> 3, and <code>EXISTS</code> counts 6</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> 6, and <code>EXISTS</code> counts 6</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The join gives one row per booking and amenity: 3 times 2 is 6. <code>EXISTS</code> adds no rows, so it counts each booking once.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="conformed_dimensions.html"><span>&larr; Previous</span> Conformed dimensions</a><a rel="next" href="../stage9/one_big_table.html"><span>Next &rarr;</span> When one big table is fine</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/conformed_dimensions.html"></i><i data-page="stage8/bridge_tables.html" class="here"></i></span> <span>Stage 8 — Conformed dimensions and bridges<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="conformed_dimensions.html">&larr; previous<span class="sr">: Conformed dimensions</span></a>
+    <a class="btn hand" rel="next" href="../stage9/one_big_table.html"><span>next:</span> When one big table is fine</a>
+  </nav>
+  <link rel="prefetch" href="../stage9/one_big_table.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

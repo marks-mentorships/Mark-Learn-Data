@@ -133,7 +133,7 @@ print(total, counts)
 </code></pre>
 <p><code>counts.get(city, 0)</code> gives the count so far, or 0 the first time a city appears. Every booking is counted. Only confirmed ones add nights to <code>total</code>.</p>
 <p><code>total += booking["nights"]</code> is a shorter way to write <code>total = total + booking["nights"]</code>. You will see <code>+=</code> in later lessons.</p>
-<p><img alt="Four bookings reach the check if status == &quot;confirmed&quot; one by one. Three pass and the total grows from 0 to 3, 5 and 9. The cancelled booking of 7 nights is turned away and the total stays 5." src="../../images/stage2/if_and_for/01_running_total.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/if_and_for/01_running_total.png"><img alt="Four bookings reach the check if status == &quot;confirmed&quot; one by one. Three pass and the total grows from 0 to 3, 5 and 9. The cancelled booking of 7 nights is turned away and the total stays 5." src="../../images/stage2/if_and_for/01_running_total.png" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Count and leave</h2>
 <p><code>range(3)</code> gives the numbers 0, 1 and 2. Use it to repeat something a fixed number of times.</p>
 <pre><code class="language-python">for number in range(3):
@@ -175,7 +175,7 @@ kept 3
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_05">
       <legend>1. What is <code>label</code> after this runs?</legend>
       <pre><code>nights = 10
 if nights &gt; 2:
@@ -184,51 +184,57 @@ elif nights &gt; 6:
     label = &quot;long&quot;
 else:
     label = &quot;short&quot;</code></pre>
-      <button type="button" class="choice" data-correct><b>a</b> <code>&quot;standard&quot;</code></button>
-      <button type="button" class="choice"><b>b</b> <code>&quot;long&quot;</code></button>
-      <button type="button" class="choice"><b>c</b> <code>&quot;short&quot;</code></button>
-      <button type="button" class="choice"><b>d</b> It has no value</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> <code>&quot;short&quot;</code></button>
+      <button type="button" class="choice" data-key="b"><b>b</b> <code>&quot;long&quot;</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It has no value</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>&quot;standard&quot;</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Python takes the first branch that is true and skips the rest. <code>10 &gt; 2</code> is true, so the <code>10 &gt; 6</code> line is never checked. Put the narrow case first.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_06">
       <legend>2. How does Python know which lines belong to a <code>for</code> loop?</legend>
-      <button type="button" class="choice"><b>a</b> They sit between curly brackets after the colon</button>
-      <button type="button" class="choice" data-correct><b>b</b> They are indented under the <code>for</code> line</button>
-      <button type="button" class="choice"><b>c</b> They go on until the first empty line in the file</button>
-      <button type="button" class="choice"><b>d</b> They end where you write the word <code>end</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> They end where you write the word <code>end</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> They go on until the first empty line in the file</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> They are indented under the <code>for</code> line</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> They sit between curly brackets after the colon</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The indented lines under <code>for ...:</code> are its block. The first line that is not indented is outside the loop and runs after it.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_07">
       <legend>3. What does this print?</legend>
       <pre><code>for nights in [3, 2, 4]:
     total = 0
     total = total + nights
 print(total)</code></pre>
-      <button type="button" class="choice"><b>a</b> <code>9</code></button>
-      <button type="button" class="choice"><b>b</b> <code>0</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>4</code></button>
-      <button type="button" class="choice"><b>d</b> <code>3</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>4</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>3</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>9</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>0</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>total = 0</code> is inside the loop, so the total starts again on every turn. Only the last value, 4, is left. Set the total to 0 before the loop to get 9.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_08">
       <legend>4. In <code>counts[city] = counts.get(city, 0) + 1</code>, what is the <code>0</code> for?</legend>
-      <button type="button" class="choice"><b>a</b> It resets the count for this city before adding one</button>
-      <button type="button" class="choice"><b>b</b> It is the index where counting starts in <code>counts</code></button>
-      <button type="button" class="choice"><b>c</b> It stops the loop when the count reaches zero</button>
-      <button type="button" class="choice" data-correct><b>d</b> It is used the first time a city is seen</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> It is used the first time a city is seen</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> It resets the count for this city before adding one</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> It stops the loop when the count reaches zero</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It is the index where counting starts in <code>counts</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>get</code> gives the count so far. When the city is not a key yet, it gives the default <code>0</code>, so the first count is 1. Later turns use the stored number.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="lists_and_dicts.html"><span>&larr; Previous</span> Lists and dictionaries</a><a rel="next" href="../stage3/functions.html"><span>Next &rarr;</span> Functions</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/lists_and_dicts.html"></i><i data-page="stage2/if_and_for.html" class="here"></i></span> <span>Stage 2 — Collections and loops<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="lists_and_dicts.html">&larr; previous<span class="sr">: Lists and dictionaries</span></a>
+    <a class="btn hand" rel="next" href="../stage3/functions.html"><span>next:</span> Functions</a>
+  </nav>
+  <link rel="prefetch" href="../stage3/functions.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

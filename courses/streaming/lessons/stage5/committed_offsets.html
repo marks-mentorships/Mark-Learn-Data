@@ -59,7 +59,7 @@
 <h2>The bookmark</h2>
 <p>A <strong>committed offset</strong> is the group’s bookmark. There is one per partition. The broker stores it in a topic called <code>__consumer_offsets</code>.</p>
 <p>It is the offset of the <strong>next</strong> message to read. If you handled offset 7 last, you commit 8.</p>
-<p><img alt="One partition with offsets 0 to 12. The committed offset is 8, the next message to read. The high watermark is 13. Offsets 8 to 12 are shaded as lag: 13 minus 8 is 5." src="../../images/stage5/committed_offsets/bookmark_and_lag.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/committed_offsets/bookmark_and_lag.png"><img alt="One partition with offsets 0 to 12. The committed offset is 8, the next message to read. The high watermark is 13. Offsets 8 to 12 are shaded as lag: 13 minus 8 is 5." src="../../images/stage5/committed_offsets/bookmark_and_lag.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>Where a consumer starts</h2>
 <ol>
 <li>The group has a committed offset for the partition: start there.</li>
@@ -229,11 +229,16 @@ demo-letters  0          10            0
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="consumer_groups.html"><span>&larr; Previous</span> Consumer groups</a><a rel="next" href="../stage6/duckdb_sink.html"><span>Next &rarr;</span> From topic to table</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/consumer_groups.html"></i><i data-page="stage5/committed_offsets.html" class="here"></i></span> <span>Stage 5 — Consumer groups and offsets<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="consumer_groups.html">&larr; previous<span class="sr">: Consumer groups</span></a>
+    <a class="btn hand" rel="next" href="../stage6/duckdb_sink.html"><span>next:</span> From topic to table</a>
+  </nav>
+  <link rel="prefetch" href="../stage6/duckdb_sink.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

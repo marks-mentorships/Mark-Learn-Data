@@ -64,7 +64,7 @@
 <li><strong>Fail-safe.</strong> 7 days after Time Travel ends. Only Snowflake can recover from it.</li>
 </ol>
 <p>After Fail-safe the data is gone for good.</p>
-<p><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/fail_safe/lifecycle.png"><img alt="Changed data in the permanent table ORDERS_RESTORED stays 7 days in Time Travel and then 7 fixed days in Fail-safe that only Snowflake Support can read, while the transient table SCRATCH with retention 0 has neither." src="../../images/stage5/fail_safe/lifecycle.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Retention by edition</h2>
 <p><code>DATA_RETENTION_TIME_IN_DAYS</code> sets the Time Travel period. The limits depend on the edition and the table type:</p>
 <table>
@@ -169,11 +169,16 @@
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="time_travel.html"><span>&larr; Previous</span> Time Travel</a><a rel="next" href="zero_copy_clone.html"><span>Next &rarr;</span> Zero-copy cloning</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/time_travel.html"></i><i data-page="stage5/fail_safe.html" class="here"></i><i data-page="stage5/zero_copy_clone.html"></i></span> <span>Stage 5 — Data protection<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="time_travel.html">&larr; previous<span class="sr">: Time Travel</span></a>
+    <a class="btn hand" rel="next" href="zero_copy_clone.html"><span>next:</span> Zero-copy cloning</a>
+  </nav>
+  <link rel="prefetch" href="zero_copy_clone.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

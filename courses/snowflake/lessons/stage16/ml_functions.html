@@ -111,7 +111,7 @@ DROP SNOWFLAKE.ML.FORECAST LEARN_SNOWFLAKE.WORK.ORDERS_FORECAST;
 </code></pre>
 <p><code>SHOW</code> has the columns <code>created_on</code>, <code>name</code>, <code>database_name</code>, <code>schema_name</code>, <code>current_version</code>, <code>comment</code> and <code>owner</code>. The check in the exercise uses it.</p>
 <p>A forecast of daily order totals from a sample table is a demo: the sample data has no real business behind it. The shape of the work is what carries over to your own tables.</p>
-<p><img alt="a view of daily TPCH order totals trains the forecast model ORDERS_FORECAST on LEARN_WH, and calling its FORECAST method for 14 periods gives the 14 rows saved in ORDERS_FORECAST_RESULT." src="../../images/stage16/ml_functions/forecast_flow.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage16/ml_functions/forecast_flow.png"><img alt="a view of daily TPCH order totals trains the forecast model ORDERS_FORECAST on LEARN_WH, and calling its FORECAST method for 14 periods gives the 14 rows saved in ORDERS_FORECAST_RESULT." src="../../images/stage16/ml_functions/forecast_flow.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Anomaly Detection</h2>
 <p>Forecast asks what comes next. Anomaly Detection asks which days in a stretch of data are not what the model expected.</p>
 <pre><code class="language-sql">CREATE OR REPLACE SNOWFLAKE.ML.ANOMALY_DETECTION LEARN_SNOWFLAKE.WORK.ORDERS_ANOMALY(
@@ -154,7 +154,7 @@ DROP SNOWFLAKE.ML.FORECAST LEARN_SNOWFLAKE.WORK.ORDERS_FORECAST;
 </tbody>
 </table>
 <p>The create page for Anomaly Detection documents <code>OR REPLACE</code> and does not mention <code>IF NOT EXISTS</code>, so the exercise retrains on every run. On 2,200 rows that costs little. The catch-up file checks with <code>SHOW</code> first, so it trains only once.</p>
-<p><img alt="the daily totals are split at 1998-01-01, the days before train ORDERS_ANOMALY with no labels, DETECT_ANOMALIES judges the later days, and the result table ORDER_ANOMALIES has an IS_ANOMALY column." src="../../images/stage16/ml_functions/anomaly_split.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage16/ml_functions/anomaly_split.png"><img alt="the daily totals are split at 1998-01-01, the days before train ORDERS_ANOMALY with no labels, DETECT_ANOMALIES judges the later days, and the result table ORDER_ANOMALIES has an IS_ANOMALY column." src="../../images/stage16/ml_functions/anomaly_split.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Privileges</h2>
 <p>The course runs as <code>ACCOUNTADMIN</code>, which owns the <code>WORK</code> schema, so it needs no extra grant. A role of your own needs, from the docs:</p>
 <pre><code class="language-sql">GRANT USAGE ON DATABASE LEARN_SNOWFLAKE TO ROLE &lt;role&gt;;
@@ -191,11 +191,16 @@ GRANT CREATE SNOWFLAKE.ML.ANOMALY_DETECTION ON SCHEMA LEARN_SNOWFLAKE.WORK TO RO
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage15/performance_and_trust.html"><span>&larr; Previous</span> Performance explorer and the Trust Center</a><a rel="next" href="model_registry_and_experiments.html"><span>Next &rarr;</span> Model Registry and Experiments</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage16/ml_functions.html" class="here"></i><i data-page="stage16/model_registry_and_experiments.html"></i><i data-page="stage16/features_and_insights.html"></i></span> <span>Stage 16 — Machine learning<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage15/performance_and_trust.html">&larr; previous<span class="sr">: Performance explorer and the Trust Center</span></a>
+    <a class="btn hand" rel="next" href="model_registry_and_experiments.html"><span>next:</span> Model Registry and Experiments</a>
+  </nav>
+  <link rel="prefetch" href="model_registry_and_experiments.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -77,7 +77,7 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 </code></pre>
-<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/messages_api/request_response.png"><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" width="2000" height="1100" loading="lazy"></a></p>
 <p>Three arguments are required:</p>
 <ul>
 <li><code>model</code> is the model to use. The course reads it from <code>AGENT_MODEL</code> so you can change it in one place. The default is <code>claude-haiku-5-5</code>, which is fast and cheap.</li>
@@ -144,11 +144,16 @@ reply = client.messages.create(
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/cortex_code.html"><span>&larr; Previous</span> Cortex Code in Snowflake</a><a rel="next" href="structured_output.html"><span>Next &rarr;</span> Structured output with a forced tool</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/messages_api.html" class="here"></i><i data-page="stage1/structured_output.html"></i></span> <span>Stage 1 — Your first Claude calls<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/cortex_code.html">&larr; previous<span class="sr">: Cortex Code in Snowflake</span></a>
+    <a class="btn hand" rel="next" href="structured_output.html"><span>next:</span> Structured output with a forced tool</a>
+  </nav>
+  <link rel="prefetch" href="structured_output.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

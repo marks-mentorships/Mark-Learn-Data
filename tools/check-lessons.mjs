@@ -1,9 +1,9 @@
-// Check what site.js does on the course and lesson pages: the ticks and the "continue" link, the keys n and p, and
-// the copy buttons.
+// Check what site.js does on the course and lesson pages: the ticks and the "continue" link, the keys n and p,
+// the card at the end of a lesson, the quiz, the enlarged pictures, and the copy buttons.
 // Usage: node tools/check-lessons.mjs [site URL, default https://marklearndata.com]
 //        for this folder: python3 -m http.server 8000, then give http://localhost:8000
 //
-// Needs Node 22 and the Playwright browser, like tools/shots.mjs. Run it after a change to site.js.
+// Needs Node 22 and the Playwright browser, like tools/shots.mjs. Run it after a change to site.js or courses/quiz.js.
 //   1. At 1280 and 390 px, a new reader sees "start" on a course page and on the catalogue, and no link on the home page.
 //      An opened lesson is where to continue, and it is not read yet,
 //      not even when its end shows at once: then it takes 5 seconds. Two lessons read to the end give two ticks and a
@@ -21,6 +21,11 @@
 //      no comment that zsh would trip over, and nothing that bash and zsh both refuse to read. A block with several
 //      prompts has no button: one Enter would run "look first" and "then delete" together. Text that is selected by
 //      hand does not get the word on the button.
+//   5. The card at the end of a lesson: a mark per page of the stage, how many are read, and a next button for a finger.
+//      Pages for the other system are not in it: the next button goes past them, and without them the stage is done.
+//      The quiz counts the answers, then the right ones, keeps them for the next visit, and starts again on request.
+//      A picture opens on top of the page, large enough to read, and the course map as a whole. Two fingers make it smaller and
+//      larger; Esc, a tap and the button close it. Without scripts it is a link. The card is not printed.
 // Exit code 1 when a check fails.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -168,6 +173,7 @@ for (const width of [1280, 390]) {
   }
   await goes('n', lessons[2]);
   await goes('p', lessons[1]);
+  await page.getByRole('button', { name: 'try again' }).click(); // the answers were kept
   await page.locator('.choice').first().click();
   await goes('n', lessons[2]);
   console.log(`${width} px: two lessons read, two ticks, continue with the third, also after the last, and the next course when all are read; n and p go on and back`);
@@ -219,6 +225,17 @@ for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], [
   assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['33 of 33 pages read'], 0]);
   await says('/courses/terminal/', 'next: Git and GitHub');
   assert.ok((await page.locator('.stage .meta').allTextContents()).every(text => /^(\d+) of \1 read$/.test(text)), 'every stage is read');
+  for (const [i, path] of mine.slice(0, -1).entries()) {
+    if (terminal[terminal.indexOf(path) + 1] === mine[i + 1]) continue;
+    await open(path);
+    const ways = () => page.locator('.pager a:visible').evaluateAll(links => links.map(a => a.pathname));
+    assert.deepEqual(await ways(), [...mine.slice(i ? i - 1 : 0, i), mine[i + 1]], `${platform}, reads ${reads}: the card of ${path}`);
+    assert.match(await page.locator('.count').textContent(), /stage done$/);
+    assert.equal(await page.locator('.marks i:visible').count(), await page.locator('.marks i.read').count());
+    await page.keyboard.press('n');
+    await page.waitForURL('**' + mine[i + 1]);
+    assert.equal((await ways())[0], path, 'the way back is the same way');
+  }
   console.log(`${platform}: Terminal without the ${leaves} pages is finished, and the next course is Git and GitHub`);
   if (platform !== 'iPhone') continue;
   await open('/courses/');
@@ -229,9 +246,84 @@ for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], [
   assert.equal(await page.locator('.first:visible').count(), 0);
 }
 
+const paths = '/courses/terminal/lessons/stage1/paths.html';
+for (const width of [1280, 390]) {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true }), page = await context.newPage();
+  page.on('pageerror', e => e.message.startsWith('Transition was aborted') || errors.push(`${page.url()}: ${e.message}`));
+  await page.goto(site + paths);
+  assert.match(await page.locator('.marks').innerText(), /· 0 of 5 read$/);
+  await readToEnd(page);
+  assert.match(await page.locator('.marks').innerText(), /· 1 of 5 read$/);
+  assert.deepEqual(await page.locator('.marks i').evaluateAll(marks => marks.map(mark => mark.className)), ['', 'here read just-read', '', '', '']);
+  const next = await page.locator('.pager [rel=next]').boundingBox(), card = await page.locator('.pager').boundingBox();
+  assert.ok(next.height >= 48 && (width > 560 || next.width > card.width - 40), 'the next button is too small');
+
+  const score = page.locator('.score'), questions = await page.locator('.q').all();
+  assert.equal(await score.isVisible(), false);
+  for (const [i, question] of questions.entries()) {
+    await question.locator(i ? '[data-correct]' : '.choice:not([data-correct])').first().click();
+    if (i < questions.length - 1) assert.equal(await score.innerText(), `${i + 1} of ${questions.length} answered`);
+  }
+  const result = `${questions.length - 1} of ${questions.length} right`;
+  const picked = () => page.locator('.right, .wrong').allTextContents(), before = await picked();
+  assert.ok((await score.innerText()).startsWith(result));
+  await page.reload();
+  assert.ok((await score.innerText()).startsWith(result), 'the answers are gone after a reload');
+  assert.deepEqual(await picked(), before);
+  await score.getByRole('button', { name: 'try again' }).click();
+  await page.reload();
+  assert.deepEqual([await score.isVisible(), await page.locator('.choice:disabled').count()], [false, 0], 'try again starts again');
+
+  const finger = await context.newCDPSession(page);
+  for (const path of [paths, '/courses/']) {
+    await page.goto(site + path);
+    const link = page.locator('main a.zoom').first(), dialog = page.locator('dialog'), picture = dialog.locator('img');
+    const size = () => picture.evaluate(img => [img.offsetWidth, img.naturalWidth, img.offsetHeight]);
+    const opens = async () => {
+      await link.click();
+      await page.waitForFunction(() => document.querySelector('dialog img')?.style.width);
+    };
+    await opens();
+    const [shown, natural, high] = await size();
+    if (path === '/courses/') assert.ok(shown <= width && high <= 844, 'the course map opens whole');
+    if (path === paths) assert.ok(shown >= natural / 2, `${path}: ${shown} px of ${natural} is too small to read`);
+    const pinch = async (from, to) => {
+      const points = apart => [-1, 1].map(side => ({ x: width / 2 + side * apart / 2, y: 400 }));
+      await finger.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points(from) });
+      for (let i = 1; i <= 8; i++) await finger.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: points(from + (to - from) * i / 8) });
+      await finger.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await pinch(300, 30);
+    const [small] = await size();
+    assert.ok(small <= width && small <= shown, `${path}: two fingers show the whole width, not ${small} px`);
+    await pinch(100, 200);
+    assert.ok((await size())[0] > Math.min(small * 1.3, natural - 1), `${path}: two fingers make the picture larger`);
+    await page.keyboard.press('n');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'detached' });
+    assert.ok(await link.evaluate(a => a === document.activeElement), 'the focus goes back to the picture');
+    await opens();
+    await page.touchscreen.tap(width / 2, 400);
+    await dialog.waitFor({ state: 'detached' });
+    await opens();
+    await dialog.getByRole('button', { name: 'close' }).click();
+    await dialog.waitFor({ state: 'detached' });
+    assert.equal(new URL(page.url()).pathname, path);
+  }
+  await page.goto(site + paths + '#start');
+  assert.equal(await page.locator('details#start').evaluate(run => run.open), true);
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('.pager a:visible, .score button:visible').count(), 0, 'buttons in print');
+  await context.close();
+  console.log(`${width} px: the card, the quiz and the enlarged pictures work`);
+}
+
 const plain = await browser.newPage({ javaScriptEnabled: false });
 await plain.goto(site + '/courses/sql/');
 assert.equal(await plain.locator('.stage li > a:visible').count(), lessons.length, 'without scripts every lesson shows');
+await plain.goto(site + paths);
+assert.equal(await plain.locator('.pager a:visible').count(), 2, 'without scripts the card has a way back and a way on');
+assert.match(await plain.locator('article a.zoom').first().getAttribute('href'), /\.png$/);
 await plain.close();
 
 const pwd = await reader(1280);

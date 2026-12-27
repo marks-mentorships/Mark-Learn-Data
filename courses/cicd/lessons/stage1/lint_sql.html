@@ -94,7 +94,7 @@ All Finished!
 </code></pre>
 <pre><code>SELECT city, revenue from city_revenue
 </code></pre>
-<p><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/lint_sql/templating.png"><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.png" width="2000" height="1000" loading="lazy"></a></p>
 <p>With the builtins switched off, you get <code>Undefined jinja template variable: 'ref'</code>.</p>
 <h2>Read one message</h2>
 <pre><code class="language-bash">sqlfluff lint warehouse/models/marts/extra.sql
@@ -165,11 +165,16 @@ capitalisation_policy = upper
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="lint_python.html"><span>&larr; Previous</span> Ruff: check and format</a><a rel="next" href="../stage2/hook_basics.html"><span>Next &rarr;</span> What a pre-commit hook does</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/lint_python.html"></i><i data-page="stage1/lint_sql.html" class="here"></i></span> <span>Stage 1 — Linting Python and SQL<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="lint_python.html">&larr; previous<span class="sr">: Ruff: check and format</span></a>
+    <a class="btn hand" rel="next" href="../stage2/hook_basics.html"><span>next:</span> What a pre-commit hook does</a>
+  </nav>
+  <link rel="prefetch" href="../stage2/hook_basics.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

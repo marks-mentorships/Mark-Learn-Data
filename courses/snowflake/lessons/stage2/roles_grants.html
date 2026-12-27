@@ -70,7 +70,7 @@
 <p>The role after <code>TO ROLE</code> is the parent. It inherits every privilege of the role it received, and of every role below that. Here, <code>LEARN_ROLE</code> can do everything <code>LEARN_READER</code> can. <code>LEARN_READER</code> gains nothing from <code>LEARN_ROLE</code>.</p>
 <p>Owning a role is not the same as inheriting from it. The role that created <code>LEARN_READER</code> owns it but does not get its privileges unless it is above it in the hierarchy.</p>
 <p><code>SHOW GRANTS TO ROLE LEARN_ROLE</code> lists a granted role as a row with <code>privilege</code> <code>USAGE</code>, <code>granted_on</code> <code>ROLE</code> and the child role in <code>name</code>.</p>
-<p><img alt="LEARN_READER is granted to LEARN_ROLE and LEARN_ROLE to SYSADMIN, so privileges flow up the tree and LEARN_READER gains nothing from the roles above it." src="../../images/stage2/roles_grants/role_tree.png" width="2000" height="1050" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/roles_grants/role_tree.png"><img alt="LEARN_READER is granted to LEARN_ROLE and LEARN_ROLE to SYSADMIN, so privileges flow up the tree and LEARN_READER gains nothing from the roles above it." src="../../images/stage2/roles_grants/role_tree.png" width="2000" height="1050" loading="lazy"></a></p>
 <h2>System roles</h2>
 <p>Every account comes with these roles:</p>
 <table>
@@ -132,11 +132,16 @@
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/query_history.html"><span>&larr; Previous</span> Query history</a><a rel="next" href="least_privilege.html"><span>Next &rarr;</span> Least privilege</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/roles_grants.html" class="here"></i><i data-page="stage2/least_privilege.html"></i><i data-page="stage2/key_pair_auth.html"></i></span> <span>Stage 2 — Access control<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/query_history.html">&larr; previous<span class="sr">: Query history</span></a>
+    <a class="btn hand" rel="next" href="least_privilege.html"><span>next:</span> Least privilege</a>
+  </nav>
+  <link rel="prefetch" href="least_privilege.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

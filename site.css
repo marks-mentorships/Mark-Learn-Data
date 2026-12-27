@@ -335,6 +335,12 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; -webkit-user-select:none; user-select:none; } /* not in a selection made by hand */
 .cmd .copy::after { content:""; position:absolute; inset:-8px -6px; } /* room for a finger */
 
+/* a.zoom, a link to a picture, opened on top of the page (site.js) */
+.zoomed { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; padding:0; overflow:auto; scrollbar-gutter:stable; overscroll-behavior:contain; touch-action:pan-x pan-y; background:var(--bg); cursor:zoom-out; animation:base-fade var(--dur-fast) var(--ease-out); }
+.zoomed[open] { display:flex; }
+.zoomed img { flex:none; max-width:none; margin:auto; } /* auto, not centred: the top of a tall picture stays in reach */
+.zoomed .btn { position:fixed; z-index:1; top:12px; right:12px; background:var(--bg); }
+
 /* mentor call: at the end of comics, lessons and the catalogue */
 .mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
 .mentor-call p { flex:1 1 300px; margin:0; font-size:22px; }

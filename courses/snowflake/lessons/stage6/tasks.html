@@ -81,7 +81,7 @@ WHEN NOT MATCHED AND s.METADATA$ACTION = 'INSERT' THEN
 <li>The body is the <code>MERGE</code>. It reads the stream inside DML, so a successful run consumes the stream.</li>
 </ul>
 <p>The <code>WHERE</code> in the <code>USING</code> subquery drops the <code>DELETE</code> half of each update. Without it, order 1 appears twice in the source, once as <code>DELETE</code> and once as <code>INSERT</code>, and the <code>MERGE</code> fails with “Duplicate row detected during DML action”.</p>
-<p><img alt="EXECUTE TASK runs the suspended task APPLY_ORDERS once; it checks SYSTEM$STREAM_HAS_DATA, and its MERGE reads ORDERS_STREAM and writes orders 1001 to 1003 and order 1 into ORDERS_CURRENT, which empties the stream." src="../../images/stage6/task_merge/stream_task_merge.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/task_merge/stream_task_merge.png"><img alt="EXECUTE TASK runs the suspended task APPLY_ORDERS once; it checks SYSTEM$STREAM_HAS_DATA, and its MERGE reads ORDERS_STREAM and writes orders 1001 to 1003 and order 1 into ORDERS_CURRENT, which empties the stream." src="../../images/stage6/task_merge/stream_task_merge.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>WHEN SYSTEM$STREAM_HAS_DATA</h2>
 <p><code>SYSTEM$STREAM_HAS_DATA</code> returns <code>TRUE</code> when the stream has rows. Snowflake evaluates <code>WHEN</code> in the cloud services layer, not on the warehouse, so a skipped run never resumes <code>LEARN_WH</code>. It is not quite free: each skipped check adds a small cloud services charge. Still, a task that checks every 5 minutes and runs twice a day costs two warehouse runs, not 288. Match the schedule to how often data arrives.</p>
 <p>Checking an empty stream with <code>SYSTEM$STREAM_HAS_DATA</code> also keeps it from going stale.</p>
@@ -134,7 +134,7 @@ EXECUTE TASK LEARN_SNOWFLAKE.WORK.GRAPH_ROOT;
 <li>A child with several predecessors waits for all of them.</li>
 <li><code>SHOW TASKS</code> lists each child’s <code>predecessors</code> as a JSON array of fully qualified names.</li>
 </ul>
-<p><img alt="EXECUTE TASK starts the suspended root GRAPH_ROOT once, and GRAPH_CHILD runs after it and inserts a row into GRAPH_RUNS only because it was resumed." src="../../images/stage6/tasks/task_graph.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/tasks/task_graph.png"><img alt="EXECUTE TASK starts the suspended root GRAPH_ROOT once, and GRAPH_CHILD runs after it and inserts a row into GRAPH_RUNS only because it was resumed." src="../../images/stage6/tasks/task_graph.png" width="2000" height="1150" loading="lazy"></a></p>
 <p>A graph can also have one <strong>finalizer</strong> task, created with <code>FINALIZE = &lt;root&gt;</code>. It runs after every other task in the graph has run to completion. Use it to release resources, clean up and send notifications.</p>
 <p>In the exercise, the child is resumed and the root is suspended with no schedule. The child costs nothing between runs, because nothing starts the root except you.</p>
 <h2>Common pitfalls</h2>
@@ -161,11 +161,16 @@ EXECUTE TASK LEARN_SNOWFLAKE.WORK.GRAPH_ROOT;
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="streams.html"><span>&larr; Previous</span> Streams</a><a rel="next" href="dynamic_tables.html"><span>Next &rarr;</span> Dynamic tables</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/streams.html"></i><i data-page="stage6/tasks.html" class="here"></i><i data-page="stage6/dynamic_tables.html"></i></span> <span>Stage 6 — Pipelines inside Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="streams.html">&larr; previous<span class="sr">: Streams</span></a>
+    <a class="btn hand" rel="next" href="dynamic_tables.html"><span>next:</span> Dynamic tables</a>
+  </nav>
+  <link rel="prefetch" href="dynamic_tables.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
