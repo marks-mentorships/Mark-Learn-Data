@@ -32,7 +32,9 @@ input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0
 #results p { margin:2px 0; color:var(--grey); }
 #results .btn-quiet { padding-left:0; }
 .command { display:flex; align-items:center; gap:8px; }
+.command + .command { margin-top:12px; }
 .command > :first-child { min-width:0; }
+.command code { font-size:1rem; white-space:pre-wrap; }
 .copy { flex:none; min-width:64px; min-height:44px; margin:-6px 0 -6px auto; text-align:right; font-family:var(--hand); font-size:1.05rem; } /* 64px: "copied" is wider than "copy" */
 /* the place of a result that is still loading: a bar for its title, one for its text */
 .skeleton li { height:102px; background:linear-gradient(var(--line) 0 0) 0 16px/45% 16px no-repeat, linear-gradient(var(--line) 0 0) 0 46px/90% 12px no-repeat; }

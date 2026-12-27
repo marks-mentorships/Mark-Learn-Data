@@ -101,7 +101,7 @@
     const li = make('li', '', e.t), link = make('a', '', 'stretched');
     link.href = '../' + e.u;
     if (e.t === 'line') {
-      const copy = e.p ?? [e.n], shown = copy.length > 1 ? copy : [e.n];
+      const copy = e.p ?? [e.n], shown = copy.length > 1 || copy[0]?.includes('\n') ? copy : [e.n];
       shown.forEach((text, i) => {
         const line = make('div', '', 'command'), code = make('code', text);
         if (i) line.append(code); else { link.append(code); line.append(link); }
@@ -184,13 +184,15 @@
     for (const [key, value] of [['q', input.value], ['t', type]]) if (value) to.searchParams.set(key, value); else to.searchParams.delete(key);
     return to;
   };
+  // bring the picked chip into view, with a bit of the one before it
+  const reveal = () => { chips.scrollLeft = buttons.get(type).offsetLeft - chips.offsetLeft - 60; };
   const fromUrl = () => {
     const at = new URLSearchParams(location.search);
     input.value = at.get('q') || '';
     type = KINDS.some(k => k[0] === at.get('t')) ? at.get('t') : '';
     limit = PAGE;
     show();
-    chips.scrollLeft = buttons.get(type).offsetLeft - chips.offsetLeft - 60; // the picked chip is in view, with a bit of the one before it
+    reveal();
   };
   // another kind is a step of its own: the back button returns to the list of everything
   function pick(t) {
@@ -199,6 +201,7 @@
     limit = PAGE;
     history.pushState(null, '', url());
     show();
+    reveal();
     buttons.get(t).focus(); // the button that was pressed can be gone, and the list starts at its top
   }
   const typed = () => { limit = PAGE; history.replaceState(null, '', url()); show(); };
