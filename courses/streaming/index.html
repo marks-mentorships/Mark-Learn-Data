@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streaming lessons | Learn Data</title>
+<meta name="description" content="Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.">
+<meta property="og:title" content="Streaming lessons | Learn Data">
+<meta property="og:description" content="Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/streaming/">
+<meta property="og:image" content="https://marklearndata.com/comics/streaming/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Streaming.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/streaming/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
@@ -43,130 +53,202 @@
 <!-- /chrome:top -->
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Streaming</span></h1>
-  <p class="lede">Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Streaming</span></h1>
+      <p class="lede">Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.</p>
+    </div>
+    <img src="../covers/streaming.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 20 lessons · 36 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../terraform/index.html" data-next-title="Terraform">start: What a stream is&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/streaming/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/streaming/">cheat sheet</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>What a stream is</span></a>
+        <ul>
+          <li>exercise: Meet the booking events</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/start_redpanda.html"><span>Start Redpanda and meet the lab</span></a>
+        <ul>
+          <li>exercise: Your first topic</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Topics are logs</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/the_log.html"><span>Topics, offsets and the log</span></a>
+        <ul>
+          <li>exercise: Create a topic with settings</li>
+          <li>exercise: Read the log with rpk</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/retention.html"><span>Retention and compaction</span></a>
+        <ul>
+          <li>exercise: Change how long a topic remembers</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Producers</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/producer.html"><span>How a producer sends</span></a>
+        <ul>
+          <li>exercise: Your first producer</li>
+          <li>exercise: Did it arrive?</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/event_design.html"><span>What goes in an event</span></a>
+        <ul>
+          <li>exercise: Check events before you send them</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Partitions and keys</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/partitions_and_keys.html"><span>Partitions, keys and order</span></a>
+        <ul>
+          <li>exercise: Keep each booking in order</li>
+          <li>exercise: Fix a hot partition</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/partitioners.html"><span>How a key finds its partition</span></a>
+        <ul>
+          <li>exercise: Two teams, one partitioner</li>
+          <li>exercise: What happens when a topic grows</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Consumers</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/poll_loop.html"><span>The poll loop</span></a>
+        <ul>
+          <li>exercise: Count events with a poll loop</li>
+          <li>exercise: Stop at the end</li>
+          <li>exercise: The message that breaks everything</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/offsets_and_time.html"><span>Read from any place or time</span></a>
+        <ul>
+          <li>exercise: Read from an exact place</li>
+          <li>exercise: Everything since ten o'clock</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Consumer groups and offsets</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/consumer_groups.html"><span>Consumer groups</span></a>
+        <ul>
+          <li>exercise: Share the work</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/committed_offsets.html"><span>Committed offsets and lag</span></a>
+        <ul>
+          <li>exercise: Save your place</li>
+          <li>exercise: How far behind are we?</li>
+          <li>exercise: Rewind a group</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Sink to DuckDB</h2> <span class="meta">1 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/duckdb_sink.html"><span>From topic to table</span></a>
+        <ul>
+          <li>exercise: One row per message</li>
+          <li>exercise: Load in batches, and keep the address</li>
+          <li>exercise: From events to a table people can use</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Delivery guarantees</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/delivery_guarantees.html"><span>At most once, at least once</span></a>
+        <ul>
+          <li>exercise: Lose nothing</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/idempotent_consumers.html"><span>Idempotent consumers</span></a>
+        <ul>
+          <li>exercise: Write twice, store once</li>
+          <li>exercise: Old news must not win</li>
+          <li>exercise: One transaction for rows and offsets</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/exactly_once.html"><span>What exactly once means</span></a>
+        <ul>
+          <li>exercise: Both topics or neither</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Event time and windows</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/event_time.html"><span>Event time and tumbling windows</span></a>
+        <ul>
+          <li>exercise: Which window does it belong to?</li>
+          <li>exercise: Two clocks, two answers</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/late_data.html"><span>Watermarks and late data</span></a>
+        <ul>
+          <li>exercise: When is a window finished?</li>
+          <li>exercise: Windows that correct themselves</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Batch or stream</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/batch_or_stream.html"><span>When batch is the better answer</span></a>
+        <ul>
+          <li>exercise: Batch or stream?</li>
+          <li>exercise: Check the stream with a batch</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/pipeline_design.html"><span>A pipeline that survives</span></a>
+        <ul>
+          <li>exercise: The whole pipeline</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../sql/">SQL</a>, <a href="../python/">Python for data</a>, <a href="../docker/">Docker</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Python 3.11 or newer</li>
       <li>Docker; port 19092 free</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
     <pre><code>uv sync
 uv run streaming-learn</code></pre>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">What a stream is</a></li>
-      <li><a href="lessons/stage0/start_redpanda.html">Start Redpanda and meet the lab</a></li>
-      <li>Your first topic <span class="tag">exercise: in the terminal</span></li>
-      <li>Meet the booking events <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Topics are logs</h2>
-    <ol>
-      <li><a href="lessons/stage1/the_log.html">Topics, offsets and the log</a></li>
-      <li>Create a topic with settings <span class="tag">exercise: in the terminal</span></li>
-      <li>Read the log with rpk <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/retention.html">Retention and compaction</a></li>
-      <li>Change how long a topic remembers <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Producers</h2>
-    <ol>
-      <li><a href="lessons/stage2/producer.html">How a producer sends</a></li>
-      <li>Your first producer <span class="tag">exercise: in the terminal</span></li>
-      <li>Did it arrive? <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/event_design.html">What goes in an event</a></li>
-      <li>Check events before you send them <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Partitions and keys</h2>
-    <ol>
-      <li><a href="lessons/stage3/partitions_and_keys.html">Partitions, keys and order</a></li>
-      <li>Keep each booking in order <span class="tag">exercise: in the terminal</span></li>
-      <li>Fix a hot partition <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/partitioners.html">How a key finds its partition</a></li>
-      <li>Two teams, one partitioner <span class="tag">exercise: in the terminal</span></li>
-      <li>What happens when a topic grows <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Consumers</h2>
-    <ol>
-      <li><a href="lessons/stage4/poll_loop.html">The poll loop</a></li>
-      <li>Count events with a poll loop <span class="tag">exercise: in the terminal</span></li>
-      <li>Stop at the end <span class="tag">exercise: in the terminal</span></li>
-      <li>The message that breaks everything <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/offsets_and_time.html">Read from any place or time</a></li>
-      <li>Read from an exact place <span class="tag">exercise: in the terminal</span></li>
-      <li>Everything since ten o'clock <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Consumer groups and offsets</h2>
-    <ol>
-      <li><a href="lessons/stage5/consumer_groups.html">Consumer groups</a></li>
-      <li>Share the work <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/committed_offsets.html">Committed offsets and lag</a></li>
-      <li>Save your place <span class="tag">exercise: in the terminal</span></li>
-      <li>How far behind are we? <span class="tag">exercise: in the terminal</span></li>
-      <li>Rewind a group <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Sink to DuckDB</h2>
-    <ol>
-      <li><a href="lessons/stage6/duckdb_sink.html">From topic to table</a></li>
-      <li>One row per message <span class="tag">exercise: in the terminal</span></li>
-      <li>Load in batches, and keep the address <span class="tag">exercise: in the terminal</span></li>
-      <li>From events to a table people can use <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Delivery guarantees</h2>
-    <ol>
-      <li><a href="lessons/stage7/delivery_guarantees.html">At most once, at least once</a></li>
-      <li>Lose nothing <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/idempotent_consumers.html">Idempotent consumers</a></li>
-      <li>Write twice, store once <span class="tag">exercise: in the terminal</span></li>
-      <li>Old news must not win <span class="tag">exercise: in the terminal</span></li>
-      <li>One transaction for rows and offsets <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/exactly_once.html">What exactly once means</a></li>
-      <li>Both topics or neither <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Event time and windows</h2>
-    <ol>
-      <li><a href="lessons/stage8/event_time.html">Event time and tumbling windows</a></li>
-      <li>Which window does it belong to? <span class="tag">exercise: in the terminal</span></li>
-      <li>Two clocks, two answers <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/late_data.html">Watermarks and late data</a></li>
-      <li>When is a window finished? <span class="tag">exercise: in the terminal</span></li>
-      <li>Windows that correct themselves <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Batch or stream</h2>
-    <ol>
-      <li><a href="lessons/stage9/batch_or_stream.html">When batch is the better answer</a></li>
-      <li>Batch or stream? <span class="tag">exercise: in the terminal</span></li>
-      <li>Check the stream with a batch <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/pipeline_design.html">A pipeline that survives</a></li>
-      <li>The whole pipeline <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

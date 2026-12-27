@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data modeling lessons | Learn Data</title>
+<meta name="description" content="Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.">
+<meta property="og:title" content="Data modeling lessons | Learn Data">
+<meta property="og:description" content="Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
@@ -43,18 +53,196 @@
 <!-- /chrome:top -->
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Data modeling</span></h1>
-  <p class="lede">Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Data modeling</span></h1>
+      <p class="lede">Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.</p>
+    </div>
+    <img src="../covers/data-modeling.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 20 lessons · 36 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/what_is_modeling.html" data-next="../dashboards/index.html" data-next-title="Dashboards and metrics">start: What is dimensional modeling?&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/data-modeling/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/data-modeling/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_data_modeling">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/what_is_modeling.html"><span>What is dimensional modeling?</span></a>
+        <ul>
+          <li>exercise: Answer a question from the app tables</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/meet_the_data.html"><span>The app tables and how checks work</span></a>
+        <ul>
+          <li>exercise: Build your first table</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Grain</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/grain.html"><span>What one row means</span></a>
+        <ul>
+          <li>exercise: Find the grain of five tables</li>
+          <li>exercise: Test three claims about grain</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/choosing_grain.html"><span>Choosing and changing a grain</span></a>
+        <ul>
+          <li>exercise: Payments: one row per booking</li>
+          <li>exercise: Bookings: one row per night</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Star schema</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/facts_and_dimensions.html"><span>Facts and dimensions</span></a>
+        <ul>
+          <li>exercise: Sort columns into roles</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/star_schema.html"><span>The star schema</span></a>
+        <ul>
+          <li>exercise: Build dim_listing</li>
+          <li>exercise: Build dim_guest</li>
+          <li>exercise: Build fct_bookings</li>
+          <li>exercise: Ask the star a question</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Keys and dates</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/surrogate_keys.html"><span>Surrogate keys and the unknown member</span></a>
+        <ul>
+          <li>exercise: Add a surrogate key and an unknown guest</li>
+          <li>exercise: Look up keys while loading the fact</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/date_dimension.html"><span>The date dimension</span></a>
+        <ul>
+          <li>exercise: Build dim_date</li>
+          <li>exercise: One date table, two roles</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Fan-out and double counting</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/fan_out.html"><span>Fan-out: when a join repeats your numbers</span></a>
+        <ul>
+          <li>exercise: Fix a report that counts twice</li>
+          <li>exercise: Two facts in one report</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/safe_aggregation.html"><span>Numbers you can add, and numbers you cannot</span></a>
+        <ul>
+          <li>exercise: An average that is right</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Changing dimensions</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/scd_types.html"><span>When a dimension changes</span></a>
+        <ul>
+          <li>exercise: Type 1: overwrite and add</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/scd_type2.html"><span>Type 2: rows with a lifetime</span></a>
+        <ul>
+          <li>exercise: Build a history table</li>
+          <li>exercise: A history table with NULL ends</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Using and loading history</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/as_of_joins.html"><span>Join a fact to the right version</span></a>
+        <ul>
+          <li>exercise: Look up the version at booking time</li>
+          <li>exercise: As it was, as it is</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/loading_history.html"><span>Load new versions every day</span></a>
+        <ul>
+          <li>exercise: Load one day of changes</li>
+          <li>exercise: Find what is wrong in a history table</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Three kinds of fact table</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/snapshots.html"><span>Transactions and periodic snapshots</span></a>
+        <ul>
+          <li>exercise: Build a monthly snapshot</li>
+          <li>exercise: Sum over listings, not over months</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/accumulating_snapshots.html"><span>Accumulating snapshots</span></a>
+        <ul>
+          <li>exercise: Build an accumulating snapshot</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Conformed dimensions and bridges</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/conformed_dimensions.html"><span>Conformed dimensions</span></a>
+        <ul>
+          <li>exercise: A second fact table</li>
+          <li>exercise: Two facts, one report</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/bridge_tables.html"><span>Bridge tables</span></a>
+        <ul>
+          <li>exercise: Revenue by amenity</li>
+          <li>exercise: Share revenue between hosts</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — One big table and a final build</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/one_big_table.html"><span>When one big table is fine</span></a>
+        <ul>
+          <li>exercise: Build one big table</li>
+          <li>exercise: What the big table cannot see</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/design_process.html"><span>Design a model in four steps</span></a>
+        <ul>
+          <li>exercise: Final build: the reviews fact</li>
+          <li>exercise: Final build: the report</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Python 3.11 or newer</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
@@ -65,113 +253,7 @@ cd learn_data_modeling
 uv sync
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/what_is_modeling.html">What is dimensional modeling?</a></li>
-      <li><a href="lessons/stage0/meet_the_data.html">The app tables and how checks work</a></li>
-      <li>Build your first table <span class="tag">exercise: in the terminal</span></li>
-      <li>Answer a question from the app tables <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Grain</h2>
-    <ol>
-      <li><a href="lessons/stage1/grain.html">What one row means</a></li>
-      <li>Find the grain of five tables <span class="tag">exercise: in the terminal</span></li>
-      <li>Test three claims about grain <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/choosing_grain.html">Choosing and changing a grain</a></li>
-      <li>Payments: one row per booking <span class="tag">exercise: in the terminal</span></li>
-      <li>Bookings: one row per night <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Star schema</h2>
-    <ol>
-      <li><a href="lessons/stage2/facts_and_dimensions.html">Facts and dimensions</a></li>
-      <li>Sort columns into roles <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/star_schema.html">The star schema</a></li>
-      <li>Build dim_listing <span class="tag">exercise: in the terminal</span></li>
-      <li>Build dim_guest <span class="tag">exercise: in the terminal</span></li>
-      <li>Build fct_bookings <span class="tag">exercise: in the terminal</span></li>
-      <li>Ask the star a question <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Keys and dates</h2>
-    <ol>
-      <li><a href="lessons/stage3/surrogate_keys.html">Surrogate keys and the unknown member</a></li>
-      <li>Add a surrogate key and an unknown guest <span class="tag">exercise: in the terminal</span></li>
-      <li>Look up keys while loading the fact <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/date_dimension.html">The date dimension</a></li>
-      <li>Build dim_date <span class="tag">exercise: in the terminal</span></li>
-      <li>One date table, two roles <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Fan-out and double counting</h2>
-    <ol>
-      <li><a href="lessons/stage4/fan_out.html">Fan-out: when a join repeats your numbers</a></li>
-      <li>Fix a report that counts twice <span class="tag">exercise: in the terminal</span></li>
-      <li>Two facts in one report <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/safe_aggregation.html">Numbers you can add, and numbers you cannot</a></li>
-      <li>An average that is right <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Changing dimensions</h2>
-    <ol>
-      <li><a href="lessons/stage5/scd_types.html">When a dimension changes</a></li>
-      <li>Type 1: overwrite and add <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/scd_type2.html">Type 2: rows with a lifetime</a></li>
-      <li>Build a history table <span class="tag">exercise: in the terminal</span></li>
-      <li>A history table with NULL ends <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Using and loading history</h2>
-    <ol>
-      <li><a href="lessons/stage6/as_of_joins.html">Join a fact to the right version</a></li>
-      <li>Look up the version at booking time <span class="tag">exercise: in the terminal</span></li>
-      <li>As it was, as it is <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/loading_history.html">Load new versions every day</a></li>
-      <li>Load one day of changes <span class="tag">exercise: in the terminal</span></li>
-      <li>Find what is wrong in a history table <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Three kinds of fact table</h2>
-    <ol>
-      <li><a href="lessons/stage7/snapshots.html">Transactions and periodic snapshots</a></li>
-      <li>Build a monthly snapshot <span class="tag">exercise: in the terminal</span></li>
-      <li>Sum over listings, not over months <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/accumulating_snapshots.html">Accumulating snapshots</a></li>
-      <li>Build an accumulating snapshot <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Conformed dimensions and bridges</h2>
-    <ol>
-      <li><a href="lessons/stage8/conformed_dimensions.html">Conformed dimensions</a></li>
-      <li>A second fact table <span class="tag">exercise: in the terminal</span></li>
-      <li>Two facts, one report <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/bridge_tables.html">Bridge tables</a></li>
-      <li>Revenue by amenity <span class="tag">exercise: in the terminal</span></li>
-      <li>Share revenue between hosts <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — One big table and a final build</h2>
-    <ol>
-      <li><a href="lessons/stage9/one_big_table.html">When one big table is fine</a></li>
-      <li>Build one big table <span class="tag">exercise: in the terminal</span></li>
-      <li>What the big table cannot see <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/design_process.html">Design a model in four steps</a></li>
-      <li>Final build: the reviews fact <span class="tag">exercise: in the terminal</span></li>
-      <li>Final build: the report <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
