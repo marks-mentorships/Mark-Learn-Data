@@ -323,7 +323,7 @@ await plain.goto(site + '/courses/sql/');
 assert.equal(await plain.locator('.stage li > a:visible').count(), lessons.length, 'without scripts every lesson shows');
 await plain.goto(site + paths);
 assert.equal(await plain.locator('.pager a:visible').count(), 2, 'without scripts the card has a way back and a way on');
-assert.match(await plain.locator('article a.zoom').first().getAttribute('href'), /\.png$/);
+assert.match(await plain.locator('article a.zoom').first().getAttribute('href'), /\.webp$/);
 await plain.close();
 
 const pwd = await reader(1280);
