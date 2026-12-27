@@ -117,7 +117,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
 </code></pre>
 <pre><code class="language-text">[1, 2, 4, 8]
 </code></pre>
-<p><a class="zoom" href="../../images/stage7/pages_and_retries/01_backoff_timeline.png"><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/pages_and_retries/01_backoff_timeline.webp"><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Give up in the end</h2>
 <p>Set a highest number of tries. After the last one, do not wait again. Call <code>response.raise_for_status()</code>, so that the script stops and somebody sees the problem. A loop that retries for ever hides it.</p>
 <h2>Common mistakes</h2>

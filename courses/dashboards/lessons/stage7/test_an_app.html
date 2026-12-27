@@ -58,7 +58,7 @@
 <h2>AppTest</h2>
 <p>You can test a query with <code>assert</code>. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped.</p>
 <p><strong>AppTest</strong> is a part of Streamlit that runs an app in memory. No server starts and no browser opens. Your code reads the page and changes the widgets.</p>
-<p><a class="zoom" href="../../images/stage7/test_an_app/01_script_and_app.png"><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/test_an_app/01_script_and_app.webp"><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.webp" width="2000" height="1000" loading="lazy"></a></p>
 <pre><code class="language-python">from streamlit.testing.v1 import AppTest
 
 at = AppTest.from_file("app.py", default_timeout=30).run()

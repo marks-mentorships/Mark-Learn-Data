@@ -70,7 +70,7 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
 <li>On the first run, <code>last_value</code> is <code>None</code>. If you pass <code>initial_value="..."</code>, it is that value instead.</li>
 </ul>
 <p>dlt does not know your API. <strong>You</strong> send <code>last_value</code> to it, as <code>updated_since</code>. If you do not, dlt downloads everything and drops most of it. The table looks right and each run costs a full load.</p>
-<p><a class="zoom" href="../../images/stage7/dlt_cursors/01_the_loop.png"><img alt="The incremental loop with four steps. dlt reads the state, loads and saves the state. You write the fetch step." src="../../images/stage7/dlt_cursors/01_the_loop.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/dlt_cursors/01_the_loop.webp"><img alt="The incremental loop with four steps. dlt reads the state, loads and saves the state. You write the fetch step." src="../../images/stage7/dlt_cursors/01_the_loop.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>What each run asks for</h2>
 <p>This is what the pipeline of the next exercise sends to the API, one run per day:</p>
 <table>

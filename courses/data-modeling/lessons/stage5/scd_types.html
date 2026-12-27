@@ -72,7 +72,7 @@ ORDER BY changed_on;
 └────────────┴──────────────┴───────────────────┘
 </code></pre>
 <p>A <strong>slowly changing dimension</strong> (SCD) is a dimension with values that change now and then. You must decide what the table remembers. There are two common answers.</p>
-<p><a class="zoom" href="../../images/stage5/scd_types/01_type1_vs_type2.png"><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/scd_types/01_type1_vs_type2.webp"><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Type 1: overwrite</h2>
 <p><strong>Type 1</strong> writes the new value over the old one. The dimension has one row per listing and shows only today.</p>
 <p>Old bookings are then reported under the new value. Booking 43 was made on 2020-01-04, when listing 8 was a private room: 5 nights at 600,000. Today’s listing table says something else:</p>

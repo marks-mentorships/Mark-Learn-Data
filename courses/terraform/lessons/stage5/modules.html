@@ -79,7 +79,7 @@
 <li>Every other argument here is a variable of the child module. A variable without a default must be set. A variable with a default may be left out.</li>
 </ul>
 <p>One module can be called many times. Each call has its own label, its own values and its own resources.</p>
-<p><a class="zoom" href="../../images/stage5/modules/01_one_module_used_twice.png"><img alt="The root module calls modules/dataset twice. bookings gets name, owner An and the default layer bronze, and gives back lake/bronze/bookings. daily_revenue gets name, owner Tuan and layer gold, and gives back lake/gold/daily_revenue." src="../../images/stage5/modules/01_one_module_used_twice.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/modules/01_one_module_used_twice.webp"><img alt="The root module calls modules/dataset twice. bookings gets name, owner An and the default layer bronze, and gives back lake/bronze/bookings. daily_revenue gets name, owner Tuan and layer gold, and gives back lake/gold/daily_revenue." src="../../images/stage5/modules/01_one_module_used_twice.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Only outputs come out</h2>
 <p>The root module cannot see inside a child module. It can read the child’s outputs, as <code>module.NAME.OUTPUT</code>, for example <code>module.listings.path</code>.</p>
 <p>So the way in is variables, and the way out is outputs.</p>

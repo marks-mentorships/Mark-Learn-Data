@@ -80,7 +80,7 @@ FROM per_city;
 </ul>
 <h2>Read top to bottom</h2>
 <p>You read a nested subquery from the inside out. You read a CTE from the top down, like a recipe. Both give the same result. The picture counts bookings per guest, then averages the counts.</p>
-<p><a class="zoom" href="../../images/stage5/ctes/01_cte_steps.png"><img alt="On the left, the step per_user with three of its 27 rows, then an arrow to a final result of one row. On the right, the same query written with nested parentheses and read from the inside out." src="../../images/stage5/ctes/01_cte_steps.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/ctes/01_cte_steps.webp"><img alt="On the left, the step per_user with three of its 27 rows, then an arrow to a final result of one row. On the right, the same query written with nested parentheses and read from the inside out." src="../../images/stage5/ctes/01_cte_steps.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Aggregate twice</h2>
 <p>“How many listings does a city have on average?” needs two steps. First count per city. Then average the counts.</p>
 <p>You cannot do both in one step. <code>AVG(COUNT(*))</code> fails with <code>aggregate function calls cannot be nested</code>.</p>

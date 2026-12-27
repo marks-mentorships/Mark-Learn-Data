@@ -128,7 +128,7 @@ FAILED tests/test_demo.py::test_sharp - assert 6 == 5
 <pre><code class="language-bash">git restore stays/clean.py
 </code></pre>
 <p><code>git restore</code> throws away your edits to that file and brings back the committed version.</p>
-<p><a class="zoom" href="../../images/stage3/tests_that_fail/two_nets.png"><img alt="One function, count_nights, has two bugs. The weak test is a net with big holes and both bugs fall through. The sharp tests are a fine net and catch both." src="../../images/stage3/tests_that_fail/two_nets.png" width="2000" height="1300" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/tests_that_fail/two_nets.webp"><img alt="One function, count_nights, has two bugs. The weak test is a net with big holes and both bugs fall through. The sharp tests are a fine net and catch both." src="../../images/stage3/tests_that_fail/two_nets.webp" width="2000" height="1300" loading="lazy"></a></p>
 <p>The picture shows a second bug: the function accepts a check-out on the same day. <code>== 5</code> does not catch that one. You need a test that calls the function with that input, which is what <code>pytest.raises</code> is for.</p>
 <h2>Edge cases in data code</h2>
 <p>An <strong>edge case</strong> is an input at the border of what the code expects. Data is full of them.</p>

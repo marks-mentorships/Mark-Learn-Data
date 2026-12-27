@@ -66,7 +66,7 @@
 <li><code>RANK</code> gives 1, 2, 2, 4. Tied rows share a number, then one number is skipped.</li>
 <li><code>DENSE_RANK</code> gives 1, 2, 2, 3. Tied rows share a number and nothing is skipped.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage8/ranking/01_ties.png"><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/ranking/01_ties.webp"><img alt="The four Hoi An listings with their ROW_NUMBER, RANK and DENSE_RANK values, the two tied prices highlighted" src="../../images/stage8/ranking/01_ties.webp" width="2000" height="900" loading="lazy"></a></p>
 <pre><code class="language-sql">SELECT title, price_per_night,
        ROW_NUMBER() OVER (ORDER BY price_per_night DESC, id) AS row_number,
        RANK() OVER (ORDER BY price_per_night DESC) AS rank,

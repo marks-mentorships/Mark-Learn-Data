@@ -1,0 +1,22 @@
+{
+ "images/stage0/what_is_iac/01_by_hand_or_as_code.webp": "0e8b4f076f19d37aa85fb06f1979ef8c2291133bc79245380ee43618b958b6cf",
+ "images/stage0/install_tools/01_two_tabs.webp": "a6b63ec7dfc2ff0c0dd5d95622ac98bb78f7420a3a06b077d3e3a513bda8489d",
+ "images/stage0/hcl_syntax/01_parts_of_a_block.webp": "fb3f0b4b006a5cab78133a4bee090a70f7c4e898ae087ac9384bed01e05b9468",
+ "images/stage1/plan_and_apply/01_plan_then_apply.webp": "3e737071299dbc3595b0008a2caec14a145eee35b0b82c5d59f3bc8536cc7f9e",
+ "images/stage1/dependencies/01_order.webp": "9a206ad220856c662363c3d7e7e4ba4fa37f030615ccc57a19a4d69f53f0c48f",
+ "images/stage2/what_is_state/01_state_ties.webp": "4f799d82ece60a6bf0ce057d53e0a788fb26faba928869def866559036c0c7a4",
+ "images/stage2/refactoring/01_moved_or_not.webp": "a7d94e716d9f35df9ac612f96a30623335cc9263e0d150c6daef90646f1567bb",
+ "images/stage3/variables_and_outputs/01_values_in_values_out.webp": "7359b01159ff487b2ae020983919c7a10e6a6fd9ef70e54394034124929e8fe6",
+ "images/stage3/for_each/01_names_or_numbers.webp": "8d1750a3ac67c607e27283f666af3abe97d6ce51b48d6a382979ebcddb225aaa",
+ "images/stage4/docker_provider/01_what_stays.webp": "ded5d1818ea646b16201eedf4390354bf2fb219d3ea87b766e082bbb67a3f9b6",
+ "images/stage4/lifecycle/01_two_rules.webp": "bbab402f25c6017b64bf842fa5a7808db835a0445b833c148ed6bd0730a53639",
+ "images/stage5/modules/01_one_module_used_twice.webp": "b7f5e9099320255da5850e56178d4f791a48685f9b1e6e1eaf85112c2f4a8767",
+ "images/stage6/localstack/01_your_computer_not_aws.webp": "f9ca8b50bc93b3415322b89c018ae29302a06af38270cc06896246e6f4ac3dd5",
+ "images/stage6/lake_settings/01_a_bucket_with_three_layers.webp": "cee9c70378260363c2f447a4c56fdebe4d1fa11f945d0205fb5bd80ab864be07",
+ "images/stage7/iam_policies/02_two_arns.webp": "8c63cc20020ab99de47c220916600bc3a4ea366906895e1e7c13ac47c84aa05e",
+ "images/stage7/iam_policies/01_role_hat.webp": "8b68681518289f58bf7a03b4aafb50969fe0938af9e03abd4e5cc9f4088eeb8d",
+ "images/stage8/remote_state/01_one_state_one_lock.webp": "45418ed6a10bc69360286fdd9a3c7c250614760a9b60c31a5bea3d6225e72df8",
+ "images/stage8/import_and_drift/01_two_ways_out_of_drift.webp": "2085eadff74734dd9b9b2f92beb67f3e994bf1ce022e0c1fa67206d25423f58e",
+ "images/stage9/team_workflow/01_the_belt.webp": "c3b1ddaa4449c9b49969e586fea0401712fa15e176c6a1a0ee1bf433c775fcad",
+ "images/stage9/whats_next/01_the_map.webp": "fb0bbdd6c49a013f81341da1ecbd1b1f7ceaa4f7ed12029455799469d246493b"
+}

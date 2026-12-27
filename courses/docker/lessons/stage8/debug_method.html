@@ -56,7 +56,7 @@
   <article>
 <h1>A method for broken containers</h1>
 <p>Do not guess. Go through four steps, in order: <strong>state</strong>, <strong>logs</strong>, <strong>settings</strong>, <strong>look inside</strong>. Then change one thing and try again.</p>
-<p><a class="zoom" href="../../images/stage8/debug_method/01_four_steps.png"><img alt="A flowchart. Step 1, state: Created means read the error from run or up. Exited or Restarting leads to step 2, logs. Created includes exit code 127, command not found. Unhealthy leads to the healthcheck result. Exit code 137 means check OOMKilled. Step 3 is settings, step 4 is look inside. Then change one thing and try again." src="../../images/stage8/debug_method/01_four_steps.png" width="2000" height="1250" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/debug_method/01_four_steps.webp"><img alt="A flowchart. Step 1, state: Created means read the error from run or up. Exited or Restarting leads to step 2, logs. Created includes exit code 127, command not found. Unhealthy leads to the healthcheck result. Exit code 137 means check OOMKilled. Step 3 is settings, step 4 is look inside. Then change one thing and try again." src="../../images/stage8/debug_method/01_four_steps.webp" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Step 1: state</h2>
 <pre><code class="language-bash">docker ps -a
 docker compose ps -a

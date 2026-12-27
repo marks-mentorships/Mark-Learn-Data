@@ -113,13 +113,13 @@ Untracked files:
 <pre><code>a3f9c1e (HEAD -&gt; main) Add homepage
 </code></pre>
 <p><code>git log --oneline</code> prints one line per commit, newest first: the short hash, then the subject. <code>HEAD -&gt; main</code> marks the commit you are on.</p>
-<p><a class="zoom" href="../../images/stage1/add_commit/01_two_commits.png"><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.png" width="2000" height="900" loading="lazy"></a></p>
-<p><a class="zoom" href="../../images/stage1/add_commit/03_log_oneline.png"><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/add_commit/01_two_commits.webp"><img alt="Two commit boxes, a3f9c1e Add homepage with index.html and 7be02d4 Add stylesheet with style.css, with HEAD -&gt; main on the newer one. A highlighted notes-to-self.txt sits outside, in no commit." src="../../images/stage1/add_commit/01_two_commits.webp" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/add_commit/03_log_oneline.webp"><img alt="The output of git log --oneline with two lines: 7be02d4 (HEAD -&gt; main) Add stylesheet and a3f9c1e Add homepage, with labels short hash, subject and newest on top." src="../../images/stage1/add_commit/03_log_oneline.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>git add . and why to check first</h2>
 <pre><code class="language-bash">git add .
 </code></pre>
 <p>The dot means “this folder and everything in it”. It stages every new and changed file. That is fast, and it is how private notes, logs and secrets get committed by accident.</p>
-<p><a class="zoom" href="../../images/stage1/add_commit/02_add_dot.png"><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/add_commit/02_add_dot.webp"><img alt="Two staging areas side by side. git add . puts index.html, style.css and notes-to-self.txt in, with the notes file highlighted as a mistake. git add index.html puts only index.html in." src="../../images/stage1/add_commit/02_add_dot.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>The safe habit:</p>
 <ol>
 <li>Run <code>git status</code> and read the list.</li>

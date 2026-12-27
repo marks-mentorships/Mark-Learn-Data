@@ -59,7 +59,7 @@
 <h2>Bars start at zero</h2>
 <p>The <strong>length</strong> of a bar is its value. Cut the axis and the lengths stop meaning anything.</p>
 <p>In March 2026, Hanoi earned 394,020 USD and Da Nang 316,520 USD. Hanoi is 1.24 times Da Nang. Now start the axis at 300,000. Only the part above 300,000 is drawn: 94,020 for Hanoi and 16,520 for Da Nang. The Hanoi bar looks <strong>5.7 times</strong> as long.</p>
-<p><a class="zoom" href="../../images/stage4/honest_axes/01_cut_and_zero.png"><img alt="The six cities of March 2026 twice. Left: the axis starts at 15,000 and the cities are in alphabetical order, so Hue has almost no bar. Right: the axis starts at zero and the bars are sorted from Hanoi down to Hue." src="../../images/stage4/honest_axes/01_cut_and_zero.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/honest_axes/01_cut_and_zero.webp"><img alt="The six cities of March 2026 twice. Left: the axis starts at 15,000 and the cities are in alphabetical order, so Hue has almost no bar. Right: the axis starts at zero and the bars are sorted from Hanoi down to Hue." src="../../images/stage4/honest_axes/01_cut_and_zero.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>In Altair a bar starts at zero unless you change the scale. This line cuts the axis:</p>
 <pre><code class="language-python">y=alt.Y("revenue:Q", scale=alt.Scale(domain=[300_000, 400_000]))
 </code></pre>

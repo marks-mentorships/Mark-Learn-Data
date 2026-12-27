@@ -62,7 +62,7 @@
 <p>The answer holds <code>data</code>, <code>page</code>, <code>per_page</code>, <code>total</code> and <code>total_pages</code>. With 500 bookings and 50 per page, <code>total_pages</code> is 10. You ask for page 1, then 2, and stop after page 10. This API lists the newest booking first.</p>
 <h2>Where page numbers go wrong</h2>
 <p>A page number means “skip this many rows”. The source can change between two of your requests.</p>
-<p><a class="zoom" href="../../images/stage2/pagination/01_shift_and_cursor.png"><img alt="Top: page 1 holds bookings 500 down to 451. Booking 501 arrives, so page 2 starts with 451 again. Bottom: with a cursor, page 1 ends at booking 51, next_cursor means after booking 51, and page 2 starts at 52." src="../../images/stage2/pagination/01_shift_and_cursor.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/pagination/01_shift_and_cursor.webp"><img alt="Top: page 1 holds bookings 500 down to 451. Booking 501 arrives, so page 2 starts with 451 again. Bottom: with a cursor, page 1 ends at booking 51, next_cursor means after booking 51, and page 2 starts at 52." src="../../images/stage2/pagination/01_shift_and_cursor.webp" width="2000" height="1200" loading="lazy"></a></p>
 <ul>
 <li><strong>A row is added</strong> at the front. Every row moves back one place. The last row of page 1 comes again as the first row of page 2.</li>
 <li><strong>A row is deleted</strong> from a page you already read. Every later row moves forward one place. One row slides onto the page you finished, and you never see it.</li>

@@ -109,7 +109,7 @@ Hue
 </code></pre>
 <h2>A table is a list of dictionaries</h2>
 <p>One row is one dictionary. The column names are the keys. The whole table is a list of those dictionaries. A CSV reader and an API give you data in this shape, and you use it in Stages 2 to 4.</p>
-<p><a class="zoom" href="../../images/stage2/lists_and_dicts/01_table_as_list.png"><img alt="A bookings table with the columns booking_id, city and nights and three rows, next to the same rows written as a list of three dictionaries. The B0002 row and its dictionary are highlighted. An arrow joins the value 10 in the table to &quot;nights&quot;: 10 in the dictionary." src="../../images/stage2/lists_and_dicts/01_table_as_list.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/lists_and_dicts/01_table_as_list.webp"><img alt="A bookings table with the columns booking_id, city and nights and three rows, next to the same rows written as a list of three dictionaries. The B0002 row and its dictionary are highlighted. An arrow joins the value 10 in the table to &quot;nights&quot;: 10 in the dictionary." src="../../images/stage2/lists_and_dicts/01_table_as_list.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>In SQL you would write <code>SELECT city FROM bookings</code> to read a column. Here you pick a row by its index, then a value by its key.</p>
 <pre><code class="language-python">bookings = [
     {"booking_id": "B0001", "city": "Hoi An", "nights": 3},

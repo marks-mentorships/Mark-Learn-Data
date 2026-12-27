@@ -1,0 +1,23 @@
+{
+ "images/stage0/welcome/one_log_two_readers.webp": "5e550284f010234f2a8f36ab29f426fdc768a2b4792693b805cc3c37f9c0e245",
+ "images/stage0/start_redpanda/two_addresses.webp": "1a6d6b96436cbe0085bcfb4249fe54fcb239d1066991c0d9a256b5182db60bbc",
+ "images/stage1/the_log/three_logs.webp": "c9dfa205d164a7aaa9902460cfa4f91e7a14b6188daaea5e2ad17f177179e25f",
+ "images/stage1/retention/delete_or_compact.webp": "9b2def4e649e6b4e31a818764357aaa62e19017c30809f78f987db00f1c41a74",
+ "images/stage2/producer/queue_and_report.webp": "f4d0b41ce7d3e2372bddd48b2a8de2db8b49573617f628d49337472c4ecef746",
+ "images/stage2/event_design/anatomy_of_an_event.webp": "ca68848698b7760389efe10b4ac65ebd8d3c2dea81ab68afd58bbe38bdc21c92",
+ "images/stage3/partitions_and_keys/keys_and_partitions.webp": "7f39b6f2edfa16ce12f45cead88aa3d409a5d3353ced8b42ebd42bc6e1d4f55f",
+ "images/stage3/partitioners/hash_and_count.webp": "e74fe53fcca68a2318ada52b58b10a29c1a6113cf3daffad5cc4ebdeebe53794",
+ "images/stage4/poll_loop/poll_loop.webp": "55c741e69fd656164dca951620437f6eca12d8ca1fa2c6b6d5fb0754d746505a",
+ "images/stage4/offsets_and_time/eleven_oclock.webp": "8961267a5dc2695dd794f30197af48f571cf83ae3da4cfd5c593ced6cba15ade",
+ "images/stage5/consumer_groups/groups_share_partitions.webp": "7b2feda59652f97702e5bbfe2e9e20bd1eb4bacbbac4dee636981c1929b21eea",
+ "images/stage5/committed_offsets/bookmark_and_lag.webp": "02da801c93bd266348da59dcf3dbfd02873702feecdf89837eb036031d02a59a",
+ "images/stage6/duckdb_sink/topic_to_table.webp": "94d88e885376641456fc8caccda3a070af9382aa1594a7781bc17145b6f30daa",
+ "images/stage7/delivery_guarantees/two_orders.webp": "1b213e0fca95ae8f9e9567a8b628f09aa9a7b6dc65d304ae75c4e4fe234a714f",
+ "images/stage7/idempotent_consumers/three_doors.webp": "d4483344b9ac744dbefd748976074fc4026a46db8fe3fa78327c634d9a1e26ea",
+ "images/stage7/idempotent_consumers/one_box.webp": "ff2531603639ad74503cf8f6ccd9cd4b257fb16ed34ac747409891021b8bd0da",
+ "images/stage7/exactly_once/transaction_edge.webp": "9988335d45d6c1859777e86ed8ea4d95a71d70f7f7537c32e3094c233616343b",
+ "images/stage8/event_time/two_clocks.webp": "9c7186f99c7cf885bce2bdaa46a20131281490e13d0164671184ce649d7a0456",
+ "images/stage8/late_data/watermark_staircase.webp": "bbe1e635da837d7271dfcd7db8fd2a789434d6f948db1538e4fef037adbea94d",
+ "images/stage9/batch_or_stream/minutes_line.webp": "55bec7404037aa12d1b7cec92e5bb551141d6c03bf5430ebf0e666b8ab2d6ff7",
+ "images/stage9/pipeline_design/whole_pipeline.webp": "e347fe4e7ba54c6cddc32a4b8cda05a4fcb3951ebbac453195f0cdc16bb0d918"
+}

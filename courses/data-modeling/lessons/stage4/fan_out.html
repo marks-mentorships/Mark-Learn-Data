@@ -97,7 +97,7 @@ WHERE b.id = 2;
 └───────┴────────────┴─────────┴──────────┘
 </code></pre>
 <p>The booking now fills two rows. <code>amount_vnd</code> is on both. <code>sum(b.amount_vnd)</code> gives 6,000,000. The real number is 3,000,000. This is <strong>fan-out</strong>.</p>
-<p><a class="zoom" href="../../images/stage4/fan_out/01_booking_twice.png"><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/fan_out/01_booking_twice.webp"><img alt="Booking 2 has amount 3,000,000 and two payments, 900,000 and 2,100,000. The join writes 3,000,000 twice. The total of 6,000,000 is crossed out." src="../../images/stage4/fan_out/01_booking_twice.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The rule</h2>
 <p>Look at the join column in the table you join <strong>to</strong>.</p>
 <ul>

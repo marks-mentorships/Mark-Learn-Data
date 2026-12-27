@@ -122,7 +122,7 @@ WHERE date_key = 20200104;
 </code></pre>
 <h2>One table, two roles</h2>
 <p>A booking has two dates: the day it was made and the check-in day. You do not build two date tables. You join <code>dim_date</code> twice and give each copy an alias. This is a <strong>role-playing dimension</strong>: one table, two roles.</p>
-<p><a class="zoom" href="../../images/stage3/date_dimension/01_two_roles.png"><img alt="fct_bookings row 44 has booked_date_key 20200104 and check_in_date_key 20200114. Each has its own arrow into the one dim_date table: the first finds a Saturday, the second a Tuesday." src="../../images/stage3/date_dimension/01_two_roles.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/date_dimension/01_two_roles.webp"><img alt="fct_bookings row 44 has booked_date_key 20200104 and check_in_date_key 20200114. Each has its own arrow into the one dim_date table: the first finds a Saturday, the second a Tuesday." src="../../images/stage3/date_dimension/01_two_roles.webp" width="2000" height="1100" loading="lazy"></a></p>
 <pre><code class="language-sql">SELECT f.booking_id,
        booked.full_date   AS booked_on,
        booked.day_name    AS booked_day,

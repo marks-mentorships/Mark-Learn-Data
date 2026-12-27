@@ -56,7 +56,7 @@
   <article>
 <h1>Retention and compaction</h1>
 <p>A log cannot grow forever. Each topic has a rule for what to throw away. The rule is the setting <code>cleanup.policy</code>.</p>
-<p><a class="zoom" href="../../images/stage1/retention/delete_or_compact.png"><img alt="The same kind of log twice. Top, delete: offsets 0 to 4 are crossed out by age, offsets 5, 6 and 7 remain. Bottom, compact: messages with keys A, B, A, C, A, where the two older A messages are crossed out and B, C and the newest A remain." src="../../images/stage1/retention/delete_or_compact.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/retention/delete_or_compact.webp"><img alt="The same kind of log twice. Top, delete: offsets 0 to 4 are crossed out by age, offsets 5, 6 and 7 remain. Bottom, compact: messages with keys A, B, A, C, A, where the two older A messages are crossed out and B, C and the newest A remain." src="../../images/stage1/retention/delete_or_compact.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Delete: drop the old</h2>
 <p><code>cleanup.policy=delete</code> drops old data:</p>
 <ul>

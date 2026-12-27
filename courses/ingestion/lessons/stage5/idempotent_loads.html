@@ -57,7 +57,7 @@
 <h1>Running twice must be safe</h1>
 <p>Every pipeline runs twice one day. A request times out and the job retries. An reruns yesterday after a bug. Linh asks for last week again, so you load old days once more. That last one is called a <strong>backfill</strong>.</p>
 <p>A load is <strong>idempotent</strong> when the second run changes nothing. Running it twice gives the same tables as running it once.</p>
-<p><a class="zoom" href="../../images/stage5/idempotent_loads/01_append_or_merge.png"><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/idempotent_loads/01_append_or_merge.webp"><img alt="The 44 payments of 2020-01-11 loaded twice. Appending gives 44 rows and then 88, and the sum doubles. Merging on payment_id gives 44 and then 44." src="../../images/stage5/idempotent_loads/01_append_or_merge.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Try the examples</h2>
 <p>Each example on this page is a small Python program. It uses its own database in memory, so it touches none of your files. To run one, stay in the course folder with the environment active, type <code>python - &lt;&lt;'EOF'</code>, paste the program, then type <code>EOF</code> on its own line.</p>
 <h2>What appending does</h2>

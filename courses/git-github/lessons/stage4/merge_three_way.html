@@ -57,7 +57,7 @@
 <h1>Merge commits</h1>
 <h2>When both branches moved</h2>
 <p>In the last page, only the branch had new commits. Real teams are busier. While <code>add-search</code> was being built, someone also added a contact page to <code>main</code>. Now both lines have commits the other lacks.</p>
-<p><a class="zoom" href="../../images/stage4/merge_three_way/01_two_parents.png"><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/01_two_parents.webp"><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>main</code> cannot slide forward: it has its own commit. So Git makes a new commit whose job is to join the two lines. This is a <strong>merge commit</strong>. It has <strong>two parents</strong>: the tip of <code>main</code> and the tip of <code>add-search</code>.</p>
 <h2>Run the merge</h2>
 <p>Stand on <code>main</code>, then merge:</p>
@@ -78,7 +78,7 @@ git merge add-search
 <li><strong>Exit:</strong> press <strong>Ctrl + X</strong>.</li>
 </ul>
 <p>This works the same on Mac and WSL. If your editor is VS Code (<code>code --wait</code>), save the tab and close it.</p>
-<p><a class="zoom" href="../../images/stage4/merge_three_way/03_editor_screen.png"><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/03_editor_screen.webp"><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>To skip the editor and accept the ready message, add <code>--no-edit</code>:</p>
 <pre><code class="language-bash">git merge add-search --no-edit
 </code></pre>
@@ -111,7 +111,7 @@ git merge add-search
 <li>The left column is <code>main</code>. The right column is <code>add-search</code>.</li>
 <li><code>|/</code> is where the two lines <strong>start from</strong> the same commit.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage4/merge_three_way/02_log_graph_map.png"><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/02_log_graph_map.webp"><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Check the parents yourself:</p>
 <pre><code class="language-bash">git log -1 --format=%p
 </code></pre>
@@ -123,7 +123,7 @@ git merge add-search
 </code></pre>
 <pre><code>about.html  contact.html  index.html  search.css  search.html
 </code></pre>
-<p><a class="zoom" href="../../images/stage4/merge_three_way/04_both_in_main.png"><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/04_both_in_main.webp"><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Closing the editor with an empty message.</strong> Git aborts the commit. The merge is half done. Run <code>git merge --continue</code>, or give up with <code>git merge --abort</code>.</li>

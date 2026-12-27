@@ -62,7 +62,7 @@
 CREATE OR REPLACE TABLE ...
 </code></pre>
 <p>If you cannot finish the sentence “one row per …”, you are not ready to write the query.</p>
-<p><a class="zoom" href="../../images/stage1/choosing_grain/01_coarser_finer.png"><img alt="Booking 43 in the middle: 5 nights, 3,000,000 dong. An arrow up points to one total for listing 8. An arrow down points to five night rows of 600,000 each, which still add up to 3,000,000." src="../../images/stage1/choosing_grain/01_coarser_finer.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/choosing_grain/01_coarser_finer.webp"><img alt="Booking 43 in the middle: 5 nights, 3,000,000 dong. An arrow up points to one total for listing 8. An arrow down points to five night rows of 600,000 each, which still add up to 3,000,000." src="../../images/stage1/choosing_grain/01_coarser_finer.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Go coarser</h2>
 <p>A <strong>coarser</strong> grain has fewer rows, and each row covers more. You get there with <code>GROUP BY</code>.</p>
 <p><code>app.payments</code> has one row per payment. Booking 2 has two of them:</p>

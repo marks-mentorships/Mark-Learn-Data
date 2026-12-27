@@ -63,7 +63,7 @@
 <h2>The lost day</h2>
 <p>When you compare a timestamp with <code>'2020-01-31'</code>, the database reads the text as <code>2020-01-31 00:00:00</code>. That is midnight at the start of January 31, not the end of it.</p>
 <p>So <code>created_at BETWEEN '2020-01-01' AND '2020-01-31'</code> stops as January 31 begins. A booking made that afternoon is lost. The query runs without an error. It just returns too few rows: 45 instead of 47.</p>
-<p><a class="zoom" href="../../images/stage7/date_ranges/01_lost_day.png"><img alt="A timeline: the BETWEEN range ends at the start of January 31, so bookings 84 and 85 fall outside it, while the range before February 1 holds them" src="../../images/stage7/date_ranges/01_lost_day.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/date_ranges/01_lost_day.webp"><img alt="A timeline: the BETWEEN range ends at the start of January 31, so bookings 84 and 85 fall outside it, while the range before February 1 holds them" src="../../images/stage7/date_ranges/01_lost_day.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The safe range</h2>
 <p>Start at the first moment you want. Stop before the first moment you do not want.</p>
 <pre><code class="language-sql">WHERE created_at &gt;= '2020-01-01' AND created_at &lt; '2020-02-01'

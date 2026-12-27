@@ -75,7 +75,7 @@ channel = st.selectbox("Channel", channels, key="channel")
 <p>Put a <code>?</code> in the SQL where a value goes. Pass the values as a list, in the same order as the marks.</p>
 <pre><code class="language-python">query("SELECT count(*) AS bookings FROM fct_bookings WHERE channel = ?", [channel])
 </code></pre>
-<p><a class="zoom" href="../../images/stage5/filters_and_parameters/01_value_into_query.png"><img alt="The value social moves from the Channel list into the question mark of a query, and the result 719 travels back to the metric Paid bookings." src="../../images/stage5/filters_and_parameters/01_value_into_query.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/filters_and_parameters/01_value_into_query.webp"><img alt="The value social moves from the Channel list into the question mark of a query, and the result 719 travels back to the metric Paid bookings." src="../../images/stage5/filters_and_parameters/01_value_into_query.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Never build SQL from widget text with an f-string:</p>
 <pre><code class="language-python">f"... WHERE city = '{city}'"   # do not do this
 </code></pre>

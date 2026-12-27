@@ -78,7 +78,7 @@ pipeline.run(rows, table_name="bookings")
 <p><code>pipeline.run</code> does three steps. It <strong>extracts</strong> your rows. It <strong>normalizes</strong> them: it works out the columns and types. Then it <strong>loads</strong> them.</p>
 <h2>Nested data becomes columns and tables</h2>
 <p>Booking 5 has an object, <code>contact</code>, and a list, <code>extras</code>.</p>
-<p><a class="zoom" href="../../images/stage7/dlt_basics/01_one_booking_two_tables.png"><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.png" width="2000" height="1050" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/dlt_basics/01_one_booking_two_tables.webp"><img alt="Booking 5 as nested JSON. It becomes one row in raw.bookings and one row in raw.bookings__extras. The _dlt_id of the booking and the _dlt_parent_id of the extra hold the same value." src="../../images/stage7/dlt_basics/01_one_booking_two_tables.webp" width="2000" height="1050" loading="lazy"></a></p>
 <ul>
 <li>The object becomes columns: <code>contact__country</code> and <code>contact__language</code>.</li>
 <li>The list becomes its own table, <code>bookings__extras</code>, with one row per entry. This is a <strong>child table</strong>.</li>

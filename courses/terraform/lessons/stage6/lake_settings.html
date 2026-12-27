@@ -58,7 +58,7 @@
 <p>A bucket is made with one short resource. A safe bucket needs more. Then it needs files.</p>
 <h2>Settings are resources of their own</h2>
 <p>The AWS provider does not put every setting inside <code>aws_s3_bucket</code>. Most settings are separate resources that name the bucket with <code>bucket = aws_s3_bucket.demo.id</code>. The reference also tells Terraform to create the bucket first.</p>
-<p><a class="zoom" href="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.png"><img alt="A bucket with three layers. bronze holds bookings_2020-03.csv, with an older version of the same file behind it, kept by versioning. silver holds a cleaned file and gold a daily file. A lock on the side is the public access block with four switches, all on." src="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.webp"><img alt="A bucket with three layers. bronze holds bookings_2020-03.csv, with an older version of the same file behind it, kept by versioning. silver holds a cleaned file and gold a daily file. A lock on the side is the public access block with four switches, all on." src="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Versioning</h2>
 <p>Without versioning, a new upload replaces the old file. It is gone. With <strong>versioning</strong>, S3 keeps the older versions, so an overwritten or deleted object can come back.</p>
 <pre><code class="language-hcl">resource "aws_s3_bucket_versioning" "demo" {

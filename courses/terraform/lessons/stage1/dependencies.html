@@ -80,7 +80,7 @@ resource "local_file" "note" {
 }
 </code></pre>
 <p><code>checksum</code> refers to <code>listings</code>. <code>note</code> refers to nothing.</p>
-<p><a class="zoom" href="../../images/stage1/dependencies/01_order.png"><img alt="listings.sha256 refers to listings.csv. On create, listings.csv is number 1 and the checksum file is number 2. On destroy the numbers swap." src="../../images/stage1/dependencies/01_order.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/dependencies/01_order.webp"><img alt="listings.sha256 refers to listings.csv. On create, listings.csv is number 1 and the checksum file is number 2. On destroy the numbers swap." src="../../images/stage1/dependencies/01_order.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The order of the blocks does not matter</h2>
 <p><code>checksum</code> is written first, but it cannot be made first. Here is the apply:</p>
 <pre><code class="language-bash">terraform apply

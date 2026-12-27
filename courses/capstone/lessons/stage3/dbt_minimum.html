@@ -101,7 +101,7 @@
 <li><code>{{ ref('stg_users') }}</code> reads another model.</li>
 </ul>
 <p>dbt reads these calls and knows what must be built first. You never list the order yourself.</p>
-<p><a class="zoom" href="../../images/stage3/dbt_minimum/01_project_graph.png"><img alt="The dbt graph of this project: four raw sources feed four staging views, followed by four star tables and then mart_daily_revenue. No arrow goes into dim_dates. The path from bookings to stg_bookings to fct_bookings to the mart is highlighted." src="../../images/stage3/dbt_minimum/01_project_graph.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/dbt_minimum/01_project_graph.webp"><img alt="The dbt graph of this project: four raw sources feed four staging views, followed by four star tables and then mart_daily_revenue. No arrow goes into dim_dates. The path from bookings to stg_bookings to fct_bookings to the mart is highlighted." src="../../images/stage3/dbt_minimum/01_project_graph.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p><code>dim_dates</code> has no arrow into it. It reads no table: its query makes the dates itself.</p>
 <h2>Views and tables</h2>
 <p><code>dbt_project.yml</code> sets this once per folder:</p>

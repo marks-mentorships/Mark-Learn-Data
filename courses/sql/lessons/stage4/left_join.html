@@ -77,7 +77,7 @@ ORDER BY c.id, l.id;
 │ Sa Pa     │  NULL │ NULL                   │
 └───────────┴───────┴────────────────────────┘
 </code></pre>
-<p><a class="zoom" href="../../images/stage4/left_join/01_keep_left.png"><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/left_join/01_keep_left.webp"><img alt="Hanoi matches five listings. Hai Phong and Sa Pa match nothing, so their listing side is NULL. For such a city COUNT(*) gives 1 and COUNT(l.id) gives 0." src="../../images/stage4/left_join/01_keep_left.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Find what is missing</h2>
 <p>To see only the rows without a match, keep the rows where the right table’s <code>id</code> is NULL. This is called an <strong>anti-join</strong>.</p>
 <pre><code class="language-sql">SELECT c.name AS city

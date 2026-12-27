@@ -84,7 +84,7 @@
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage7/idempotent_consumers/three_doors.png"><img alt="The same message arrives twice at three doors. Door 1 checks a list of ids and skips the second copy. Door 2 compares two times and changes nothing. Door 3 keeps the bookmark in the same box as the rows." src="../../images/stage7/idempotent_consumers/three_doors.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/idempotent_consumers/three_doors.webp"><img alt="The same message arrives twice at three doors. Door 1 checks a list of ids and skips the second copy. Door 2 compares two times and changes nothing. Door 3 keeps the bookmark in the same box as the rows." src="../../images/stage7/idempotent_consumers/three_doors.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>The examples below use a list of extras and prices, in DuckDB in memory. To run them, put these two lines at the top of a file such as <code>demo.py</code>, add the blocks below in order, and run <code>python demo.py</code>:</p>
 <pre><code class="language-python">import duckdb
 
@@ -146,7 +146,7 @@ print("after ROLLBACK:", con.execute("SELECT count(*) FROM plain").fetchone()[0]
 after ROLLBACK: 6
 </code></pre>
 <p><code>COMMIT</code> keeps the changes. <code>ROLLBACK</code>, or a crash before <code>COMMIT</code>, undoes all of them.</p>
-<p><a class="zoom" href="../../images/stage7/idempotent_consumers/one_box.png"><img alt="One DuckDB transaction holds two tables, deliveries and kafka_offsets. A crash before COMMIT undoes both. At start the consumer reads kafka_offsets and assigns itself to those positions." src="../../images/stage7/idempotent_consumers/one_box.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/idempotent_consumers/one_box.webp"><img alt="One DuckDB transaction holds two tables, deliveries and kafka_offsets. A crash before COMMIT undoes both. At start the consumer reads kafka_offsets and assigns itself to those positions." src="../../images/stage7/idempotent_consumers/one_box.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><code>fetchall()</code> returns a list of pairs, and <code>dict()</code> turns pairs into a dict:</p>
 <pre><code class="language-python">print(dict(con.execute("SELECT * FROM (VALUES (0, 12), (1, 9))").fetchall()))
 </code></pre>

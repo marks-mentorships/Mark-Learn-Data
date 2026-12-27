@@ -117,7 +117,7 @@ print(first[["check_in", "nights", "check_out"]])
 </code></pre>
 <h2>Filter and sort</h2>
 <p>A comparison on a column gives one <code>True</code> or <code>False</code> per row. Put that column inside the brackets and you keep the <code>True</code> rows. It is the <code>WHERE</code> of pandas.</p>
-<p><a class="zoom" href="../../images/stage5/dataframes/01_boolean_filter.png"><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/dataframes/01_boolean_filter.webp"><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>For two conditions, use <code>&amp;</code> (and) or <code>|</code> (or). Put parentheses around <strong>each</strong> condition:</p>
 <pre><code class="language-python">long_stays = bookings[(bookings["status"] == "confirmed") &amp; (bookings["nights"] &gt;= 10)]
 print(len(long_stays))

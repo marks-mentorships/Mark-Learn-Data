@@ -92,7 +92,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 <li><code>region</code> is the region of the bucket.</li>
 <li><code>use_lockfile = true</code> turns on the lock. More on that below.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage8/remote_state/01_one_state_one_lock.png"><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/remote_state/01_one_state_one_lock.webp"><img alt="Linh and An work at two laptops. One bucket between them holds terraform.tfstate and terraform.tfstate.tflock. An's apply holds the lock, so Linh's plan has to wait." src="../../images/stage8/remote_state/01_one_state_one_lock.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>No variables in a backend</h2>
 <p>Terraform reads the backend block before it reads anything else. So the block cannot use variables:</p>
 <pre><code>Error: Variables not allowed

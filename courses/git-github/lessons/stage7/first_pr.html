@@ -73,7 +73,7 @@ remote:      https://github.com/your-name/git-learn-practice/pull/new/add-about
 branch 'add-about' set up to track 'origin/add-about'.
 </code></pre>
 <p>The first line is GitHub offering you a link to open the PR. The last line confirms <code>-u</code> worked.</p>
-<p><a class="zoom" href="../../images/stage7/first_pr/01_push_branch.png"><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/01_push_branch.webp"><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Open the PR with <code>gh</code></h2>
 <p>From the branch, run:</p>
 <pre><code class="language-bash">gh pr create --title "Add about page" --body "Adds about.md with a short description of the repo."
@@ -88,7 +88,7 @@ branch 'add-about' set up to track 'origin/add-about'.
 
 https://github.com/your-name/git-learn-practice/pull/1
 </code></pre>
-<p><a class="zoom" href="../../images/stage7/first_pr/02_gh_pr_create.png"><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/02_gh_pr_create.webp"><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Without <code>--title</code> and <code>--body</code>, <code>gh</code> asks you for both in the terminal. <code>--fill</code> copies them from your commit message, which suits a one-commit PR. <code>--draft</code> opens the PR as a draft, a PR marked “not ready for review yet”.</p>
 <p>See what you made:</p>
 <pre><code class="language-bash">gh pr list
@@ -103,7 +103,7 @@ ID  TITLE           BRANCH     CREATED AT
 <p><strong>Mac:</strong> run <code>gh browse</code> to open the repo page.</p>
 <p><strong>WSL:</strong> run <code>gh browse -n</code> and open the address it prints in Windows.</p>
 <p>If the banner is gone, go to the <strong>Pull requests</strong> tab and press <strong>New pull request</strong>. Pick <code>add-about</code> as the compare branch.</p>
-<p><a class="zoom" href="../../images/stage7/first_pr/03_banner.png"><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/03_banner.webp"><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Both ways give the same PR. Use whichever you prefer.</p>
 <h2>Common mistakes</h2>
 <ul>

@@ -1,0 +1,22 @@
+{
+ "images/stage0/what_is_modeling/01_app_to_star.webp": "6df0db500834c9b63bfad1184bbb70f3bf6fb5b31c514ce6a985f3e8e6a2b571",
+ "images/stage0/meet_the_data/01_shell_and_check.webp": "3b8d984e52beb2a7493bde79e02c6dbe5c20d929e718d4af67be56946602802c",
+ "images/stage1/grain/01_one_row_means.webp": "923f7880ac18b22fea6a4c295153395396adef3ce8f5e0e84760f2cb2ac94cd2",
+ "images/stage1/choosing_grain/01_coarser_finer.webp": "828bf558e845fc5f71ba1b653905f9b1f5f248312f78bdaf7f14d53c6ec16923",
+ "images/stage2/facts_and_dimensions/01_question_to_columns.webp": "9693a93cdc213fa96261239c46d099d3416c5c7771982ebfe862e2001853edd6",
+ "images/stage2/star_schema/01_chain_to_star.webp": "c31d3acc9594e7ec557661a317760afcc0064abfc27486c9e9b20ce50541990d",
+ "images/stage3/surrogate_keys/01_unknown_member.webp": "5d07beb08fa5f69eb2bd35864d4ffac515e8edd0b9c67acfb26c939078dbddce",
+ "images/stage3/date_dimension/01_two_roles.webp": "73794b4a93798a9d6d28b40d163426d688cdace46cc00eeed665070f020839c1",
+ "images/stage4/fan_out/01_booking_twice.webp": "fb0e49ad4c73550c0c152b9d9e108dad616cf961e7f38223820d452c1ffe8fa1",
+ "images/stage4/safe_aggregation/01_average_of_rates.webp": "c5bb4678a9bc04b4d1b162bde74c65745888d54fb649ca28435f8c3bc232f9bf",
+ "images/stage5/scd_types/01_type1_vs_type2.webp": "00fc1aa21edb00a85deee37260a8293235a58907feab1442aaceb2721504155f",
+ "images/stage5/scd_type2/01_listing_8_timeline.webp": "7e11dbc75d85344b17a8c760c4e15a029a9b4f803f93a3e2acf393cac191eb80",
+ "images/stage6/as_of_joins/01_bookings_on_timeline.webp": "adb906c2c5330bec256d789a5606231e653e7eb5fa3055c6d5be909e748d2143",
+ "images/stage6/loading_history/01_close_then_insert.webp": "1d1f6284d257944c8a34d41d41f02d74d448fd5836705a82c6daddd78a4f4480",
+ "images/stage7/snapshots/01_dense_grid.webp": "882b45e25bce35ca3d4eb5eccec2f38588dfbbc28384c9c938a7853c9a0b34ce",
+ "images/stage7/accumulating_snapshots/01_row_fills_up.webp": "813679194ed937653e919542b2dfdcd9efee3558d6590a5bab8976b573b78894",
+ "images/stage8/conformed_dimensions/01_bus_matrix.webp": "57e0be43dc2fc0ffe830d6f3137aeb66b13cc06646635b4628b856451aa6d1c1",
+ "images/stage8/bridge_tables/01_shared_listing.webp": "ffbc545fdce380b8d50d634c7f0738f4d48d821a9dca1f0570877aacf5b4868c",
+ "images/stage9/one_big_table/01_star_to_wide.webp": "4cdc598afc69e907121f9bf8bc695584949cdfc19f022b908fbb466726416484",
+ "images/stage9/design_process/01_four_steps.webp": "597e1145468be6d1e25aaec44f5f35a39fad6c80285f750b8ac695d85d4bc60c"
+}
