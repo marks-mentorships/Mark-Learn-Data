@@ -51,7 +51,7 @@ function insert(path, before, block) {
 
 for (const v of VIDEOS.filter(v => v.comic)) {
   insert(`comics/${v.slug}/index.html`, '  <div class="pages">\n', `<section class="comic-video">
-  <p class="hand">Or watch it in 2 minutes:</p>
+  <p class="hand">Or watch it in 2 minutes</p>
   ${player(v, '../../')}
   <p class="meta">Plays from YouTube, once you press play. <a href="../../videos/">All videos</a></p>
 </section>`);
