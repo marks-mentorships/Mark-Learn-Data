@@ -9,7 +9,9 @@
 //      7-column result scrolls inside the page. A statement that changes the tables says that all boxes share
 //      them. A second run does not tick the lesson as read. A query that never ends gets a stop button: with the
 //      keyboard alone it stops that query and one that waits behind it, no box goes on asking for a reload, and the
-//      next run has fresh tables. With jsDelivr or only its wasm file blocked, the page says that DuckDB did not load.
+//      next run has fresh tables. The lesson's printed result is part of the box: open before a run, folded once the
+//      run shows a result, open again after an error. Cmd or Ctrl+Enter runs, reset puts the query back, placeholder
+//      rows show while DuckDB loads, and paper gets no buttons. With jsDelivr or only its wasm file blocked, the page says that DuckDB did not load.
 //   2. Every query of every lesson gives what the lesson prints under it: the same rows (in the same order when
 //      the query has ORDER BY), or the same error. A query with nothing comparable under it (a plan, no result)
 //      only has to run. None of them says that it changed the tables.
@@ -28,18 +30,37 @@ for (const width of [1280, 390]) {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   await page.goto(`${site}/courses/sql/lessons/stage1/select_from.html`);
   const first = page.locator('.sql-run').first(), box = first.locator('textarea'), run = first.getByRole('button', { name: 'run' });
-  await run.click();
+  const lesson = first.locator('.sql-lesson'), reset = first.getByRole('button', { name: 'reset' });
+  const folded = async (open, words) => assert.deepEqual([await lesson.evaluate(d => d.open), await lesson.locator('summary').textContent()], [open, words]);
+  await folded(true, 'expected result');
+  assert.equal(await reset.count(), 0, 'no reset button before a change');
+  const waited = await first.evaluate(async cell => { // what the reader sees 100 ms after the click
+    cell.querySelector('button').click();
+    await new Promise(next => setTimeout(next, 100));
+    return [cell.querySelector('.sql-wait').offsetHeight > 0, cell.querySelector('[role=status]').textContent];
+  });
+  assert.deepEqual(waited, [true, 'Loading DuckDB: about 7 MB, the first time only…']);
   await said(first, /^4 rows$/);
+  await folded(false, 'the lesson’s result');
+  assert.ok(await first.locator('.sql-wait').isHidden());
   assert.deepEqual(await first.locator('tbody tr').first().locator('td').allTextContents(), ['Old Quarter Loft', '42.00']);
   assert.equal(await first.locator('tbody tr').count(), 4);
   await box.fill((await box.inputValue()).replace('LIMIT 4', 'LIMIT 2'));
-  await run.click();
+  await box.press('ControlOrMeta+Enter');
   await said(first, /^2 rows$/);
   assert.equal(await first.locator('tbody tr').count(), 2);
   await box.fill('SELECT titel FROM listings;');
   await run.click();
   await said(first, /could not run/);
   assert.match(await first.locator('.sql-out pre').textContent(), /Binder Error.*titel/);
+  await folded(true, 'the lesson’s result');
+  await reset.click();
+  await folded(true, 'expected result');
+  assert.match(await box.inputValue(), /LIMIT 4;$/);
+  assert.equal(await first.locator('.sql-out > *').count() + await reset.count(), 0, 'reset takes the result and itself away');
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('.sql-run button:visible').count(), 0, 'no buttons on paper');
+  await page.emulateMedia({ media: 'screen' });
   // a ";" in a string or a comment ends nothing, and the DELETE is undone: 321 payments, 0 inside the transaction
   await box.fill("SELECT 'é;' AS a; -- not; here\nBEGIN; DELETE FROM payments; SELECT COUNT(*) AS n FROM payments; ROLLBACK;");
   await run.click();
@@ -141,12 +162,13 @@ for (const lesson of readdirSync(lessons, { recursive: true }).filter(f => f.end
         status: block.querySelector('[role=status]').textContent,
         error: block.querySelector('.sql-out pre')?.textContent ?? '',
         tables: [...block.querySelectorAll('table')].map(table => [...table.rows].map(row => [...row.cells].map(cell => cell.textContent))),
-        under: block.nextElementSibling?.matches('pre') ? block.nextElementSibling.textContent : '',
+        under: block.querySelector('.sql-lesson pre')?.textContent ?? '',
+        open: block.querySelector('.sql-lesson')?.open,
       });
     }
     return done;
   });
-  blocks.forEach(({ sql, status, error, tables, under }, i) => {
+  blocks.forEach(({ sql, status, error, tables, under, open }, i) => {
     ran++;
     const fails = /^\w+ Error:/.test(under); // the lesson shows a query that DuckDB refuses
     let wrong = '';
@@ -163,6 +185,7 @@ for (const lesson of readdirSync(lessons, { recursive: true }).filter(f => f.end
         wrong = `not the printed rows: ${JSON.stringify(tables[0]?.slice(0, 3))}`;
       }
     }
+    if (!wrong && open) wrong = 'the printed result is still open under the result of the run';
     if (fails || under.startsWith('┌')) same += !wrong;
     if (wrong) console.log(`${lesson}, query ${i + 1}: ${wrong}`);
     different += !!wrong;
