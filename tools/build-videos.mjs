@@ -33,7 +33,7 @@ assert.equal(new Set(VIDEOS.map(v => v.id)).size, VIDEOS.length, 'two videos hav
 // Without JavaScript it is a link to YouTube.
 const player = (v, up) => `<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" data-video="${v.id}" aria-label="play the video: ${v.title}"><img src="${up}videos/${v.slug}.webp" width="960" height="540" loading="lazy" alt=""></a>`;
 const cards = (list, up, h) => `<div class="videos">
-${list.map(v => `  <div>
+${list.map(v => `  <div id="${v.slug}">
     ${player(v, up)}
     <${h}>${v.title}</${h}>
     <p>${v.about}${v.comic ? ` <a href="${up}comics/${v.slug}/">Read the comic<span class="sr"> ${v.title}</span></a>` : ''}</p>
@@ -86,7 +86,7 @@ ${head('../', 'videos/')}
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-${nav('../', '')}
+${nav('../', 'videos/')}
 <main>
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. ${NOTE} New ones come out on <a href="${CHANNEL}">the YouTube channel</a>.</p>

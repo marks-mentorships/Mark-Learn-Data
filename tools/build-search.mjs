@@ -1,5 +1,5 @@
-// Build search/index.json from the comics, decks, glossary page, cheat sheet pages, web lessons and course catalogue.
-// Usage: node tools/build-search.mjs   (after build-glossary, build-catalogue, build-cheatsheets-index and sync-lessons)
+// Build search/index.json from the comics, decks, videos page, glossary page, cheat sheet pages, web lessons and course catalogue.
+// Usage: node tools/build-search.mjs   (after build-glossary, build-catalogue, build-videos, build-cheatsheets-index and sync-lessons)
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -40,6 +40,12 @@ for (const slug of dirs('decks')) {
   vm.runInNewContext(read('decks', slug, 'slides.js'), sandbox);
   sandbox.window.SLIDES.forEach((s, i) =>
     entries.push({ t: 'slide', n: s.title, u: `decks/${slug}/#${i + 1}`, s: s.notes || s.alt, k: s.alt }));
+}
+
+const videos = [...read('videos/index.html').matchAll(/<div id="([\w-]+)">[\s\S]*?<h2>(.*?)<\/h2>\s*<p>(.*?)<\/p>/g)];
+assert.equal(videos.length, read('videos/index.html').split('data-video=').length - 1, 'a video is not in the shape this script reads');
+for (const [, slug, title, about] of videos) {
+  entries.push({ t: 'video', n: text(title), u: 'videos/#' + slug, s: text(about.replace(/ <a .*/, '')) });
 }
 
 for (const [, id, term, defs] of read('glossary/index.html').matchAll(/<div class="term" id="([^"]+)">\s*<dt><a [^>]*>(.*?)<\/a><\/dt>([\s\S]*?)<\/div>/g)) {
@@ -123,6 +129,7 @@ assert.equal(top('sql cheat sheet')[0]?.u, 'cheatsheets/sql/');
 for (const [q, slug] of [['docker', 'docker'], ['batch vs streaming', 'batch-vs-streaming']]) {
   assert.ok(top(q).some(e => e.u === `comics/${slug}/#p1`), q + ': the comic of that name is not in the top 5');
 }
+assert.ok(top('what is a dag').some(e => e.u === 'videos/#what-is-a-dag'), 'what is a dag: its video is not in the top 5');
 assert.equal(top('brew install tree')[0]?.n, 'brew install tree · sudo apt install tree');
 assert.ok(search.rank(entries, 'coalesce').some(e => e.t === 'line' && e.c === 'SQL'), 'coalesce: the line of the SQL cheat sheet is not found');
 

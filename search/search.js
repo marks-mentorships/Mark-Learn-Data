@@ -23,7 +23,7 @@
     }
     return best;
   };
-  const ORDER = ['term', 'course', 'lesson', 'sheet', 'line', 'comic', 'slide'];
+  const ORDER = ['term', 'course', 'lesson', 'sheet', 'line', 'video', 'comic', 'slide'];
   // entry: t type, n title, u url, s shown text, k more text, b still more text, c context.
   // A comic page's title is only context. The title of a cheat sheet line is its code: it counts like shown text.
   // A lesson has the words it uses three times or more in k, and its other words in b.
@@ -61,7 +61,7 @@
   Object.assign(globalThis, { rank, words, filler });
   if (typeof document === 'undefined') return;
 
-  const LABEL = { term: 'glossary', course: 'course', lesson: 'lesson', sheet: 'cheat sheet', line: 'cheat sheet', comic: 'comic', slide: 'slide' };
+  const LABEL = { term: 'glossary', course: 'course', lesson: 'lesson', sheet: 'cheat sheet', line: 'cheat sheet', video: 'video', comic: 'comic', slide: 'slide' };
   const LIMIT = 100; // with 50, a search for python shows no comic: its lessons and cheat sheet lines fill the list
   const input = document.getElementById('q'), status = document.getElementById('status'), list = document.getElementById('results');
   let entries = null, failed = false;
