@@ -28,7 +28,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 
 | Page | What it is | How it is made |
 | --- | --- | --- |
-| `index.html` | The home page | by hand; its video block by `tools/build-videos.mjs` |
+| `index.html` | The home page | by hand; its video block by `tools/build-videos.mjs`, its courses block and its counts by `tools/build-catalogue.mjs` |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
 | `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
 | `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
@@ -115,7 +115,7 @@ earlier ones wrote:
 ```sh
 SRC=..                                    # the folder that holds up-to-date course checkouts
 node tools/nav.mjs                        # header, footer and banner in the pages made by hand
-node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
+node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json, the courses block and the counts in the home page
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
 node tools/build-videos.mjs               # videos/index.html, the video blocks in the home page and the comics
 node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
@@ -145,6 +145,9 @@ cover changes. The second line is the deck cover on the home page:
 cwebp -q 80 -resize 480 640 comics/<slug>/images/0-01-cover.png -o courses/covers/<slug>.webp
 cwebp -q 80 -resize 1480 0 decks/analytics-stack/images/01-cover.png -o decks/analytics-stack/cover.webp
 ```
+
+The three step drawings on the home page (`assets/drawings/path-*.webp`) are small on purpose: they load with the first screen.
+The line that makes each one is at the top of its script in `assets/drawings/src/`.
 
 A comic page is also stored as a lossless WebP beside its PNG: the same pixels at under half the bytes. `render.mjs`
 writes it (it needs `cwebp`: `brew install webp`), and the reader page loads it through `srcset`. The PNG stays
@@ -201,7 +204,7 @@ From `learn_sql` it also copies `data/load.sql` and the CSV files that file name
 3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
 4. Make its small cover (`courses/covers/<slug>.webp`, see above). To show it on the home page, add it to the root
    `index.html`. Add a row to the Comics table above.
-5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
+5. Run `nav.mjs`, `build-catalogue.mjs "$SRC"` (the count on the home page), `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
 
 A short comic is 12 pages about one choice: which one, and when. The steps are the same, except:
 

@@ -1,4 +1,5 @@
-// Build videos/index.html, and put each video into the comic page it was made from and the first one into the home page.
+// Build videos/index.html, and put each video into the comic page it was made from, and the first one,
+// beside the film about the site (assets/video/), into the home page.
 // Usage: node tools/build-videos.mjs
 // To add a video: a line in VIDEOS (newest last) and its poster in videos/<slug>.webp (960x540).
 // The click that swaps a poster for the YouTube player is in site.js, its look in site.css.
@@ -57,11 +58,24 @@ for (const v of VIDEOS.filter(v => v.comic)) {
 </section>`);
 }
 
-insert('index.html', '  <section class="comics">\n', `<section>
-  <h2>Watch a concept in 2 minutes</h2>
-  <p class="meta">${NOTE.replace("They play", "It plays")}</p>
-${cards(VIDEOS.slice(0, 1), '', 'h3')}
-<p class="all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
+insert('index.html', '  <article class="deck">\n', `<section>
+  <h2>Watch it</h2>
+  <p class="meta">How the site works, and one concept in 2 minutes.</p>
+<div class="videos" data-reveal-group>
+  <div id="how-it-works">
+    <video controls playsinline preload="none" poster="assets/video/learn-data.webp" width="960" height="540" aria-label="Video: a new analyst answers a first question with a comic and a lesson"><source src="assets/video/learn-data.mp4" type="video/mp4"><a href="assets/video/learn-data.mp4">Watch the video</a></video>
+    <h3>See how it works</h3>
+    <p>23 seconds, with music. A new analyst gets a question from the founder, reads the SQL comic, runs a query in the lesson and answers.</p>
+    <p class="credit">Music: "Happy Beats / Business Moves Vol. 9" by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed.</p>
+  </div>
+  <div>
+    ${player(VIDEOS[0], '')}
+    <h3>${VIDEOS[0].title}</h3>
+    <p>${VIDEOS[0].about} <a href="comics/${VIDEOS[0].slug}/">Read the comic<span class="sr"> ${VIDEOS[0].title}</span></a></p>
+    <p class="credit">${NOTE.replace('They play', 'It plays')}</p>
+  </div>
+</div>
+<p class="more all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
 </section>`);
 
 const description = `${VIDEOS.length} short videos about data, about 2 minutes each, made from the hand-drawn comics.`;

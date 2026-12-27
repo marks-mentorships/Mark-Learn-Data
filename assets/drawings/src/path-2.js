@@ -1,6 +1,6 @@
 // size: 1200x900
 // out: .shots/path-2.png
-// Served as assets/drawings/path-2.webp: cwebp -lossless -z 9 .shots/path-2.png -o assets/drawings/path-2.webp
+// Served as assets/drawings/path-2.webp: cwebp -q 60 -m 6 -resize 640 0 .shots/path-2.png -o assets/drawings/path-2.webp
 // kit: tools/comic-kit.js
 // Reader gets: step 2, an runs the SQL course in her own terminal and an exercise passes.
 // The command is the one on /courses/sql/. "Exercise passed" is what learn_engine prints after v.
