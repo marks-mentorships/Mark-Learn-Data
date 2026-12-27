@@ -92,6 +92,8 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 .videos h2, .videos h3 { font-size:1.4rem; margin:8px 0 4px; }
 .videos p { margin:0; }
 @media (max-width:560px) { .videos { grid-template-columns:1fr; } }
+.videos:has(+ .all-videos) { margin-bottom:16px; }
+.all-videos { margin:0 0 48px; }
 .comic-video { margin:0 0 32px; }
 .comic-video p { margin:0 0 8px; }
 

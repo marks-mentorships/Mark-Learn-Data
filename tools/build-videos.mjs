@@ -1,4 +1,4 @@
-// Build videos/index.html, and put each video into the comic page it was made from and the first four into the home page.
+// Build videos/index.html, and put each video into the comic page it was made from and the first one into the home page.
 // Usage: node tools/build-videos.mjs
 // To add a video: a line in VIDEOS (newest last) and its poster in videos/<slug>.webp (960x540).
 // The click that swaps a poster for the YouTube player is in site.js, its look in site.css.
@@ -59,8 +59,9 @@ for (const v of VIDEOS.filter(v => v.comic)) {
 
 insert('index.html', '  <section class="comics">\n', `<section>
   <h2>Watch a concept in 2 minutes</h2>
-  <p class="meta">${NOTE} <a href="videos/">All ${VIDEOS.length} videos</a></p>
-${cards(VIDEOS.slice(0, 4), '', 'h3')}
+  <p class="meta">${NOTE.replace("They play", "It plays")}</p>
+${cards(VIDEOS.slice(0, 1), '', 'h3')}
+<p class="all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
 </section>`);
 
 const description = `${VIDEOS.length} short videos about data, about 2 minutes each, made from the hand-drawn comics.`;
