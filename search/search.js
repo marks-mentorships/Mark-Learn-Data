@@ -30,7 +30,7 @@
     ['term', 'glossary', 'glossary terms', ['term']],
     ['course', 'courses', 'courses', ['course']],
     ['lesson', 'lessons', 'lessons', ['lesson']],
-    ['line', 'cheat sheets', 'cheat sheet lines', ['sheet', 'line']],
+    ['line', 'cheat sheets', 'cheat sheet results', ['sheet', 'line']],
     ['comic', 'comics', 'comic pages', ['comic']],
     ['slide', 'slides', 'slides', ['slide']],
   ];

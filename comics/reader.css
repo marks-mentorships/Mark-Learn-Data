@@ -5,8 +5,7 @@
 .bar a { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; }
 /* how far the reader is: --read (0 to 1) comes from reader.js */
 .bar::after { content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--ink); transform:scaleX(var(--read, 0)); transform-origin:left; }
-main { max-width:760px; padding-top:32px; }
-h1 { font-size:2.6rem; }
+main { max-width:760px; }
 .lede { margin:0 0 16px; }
 main nav { margin:0 0 28px; font-family:var(--hand); font-size:1.1rem; }
 .pages img { display:block; width:100%; margin:0 0 24px; border:2px solid var(--ink); border-radius:var(--soft); scroll-margin-top:60px; }
@@ -46,19 +45,22 @@ button.indicator::after { content:""; flex:none; width:9px; height:9px; border-r
 .next-comic b { font-size:var(--fs-h3); font-weight:400; }
 .next-comic small { color:var(--grey); font-size:var(--fs-small); }
 .actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; max-width:none; margin:0; }
-.series { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 16px; margin:8px 0 0; font-size:1rem; }
+.series { display:flex; justify-content:space-between; gap:0 16px; margin:8px 0 0; font-size:1rem; line-height:1.3; }
 .series a { display:inline-flex; align-items:center; min-height:44px; }
+.series a:last-child { flex:none; }
 
 .more { display:none; }
 /* until reader.js has run, so the page does not jump when it does. If it never comes, the whole intro shows after 5 seconds */
 @media screen and (max-width:560px) and (scripting:enabled) { main > .lede { max-height:4.8em; overflow:hidden; animation:show-all 0s 5s forwards; } }
 @keyframes show-all { to { max-height:none; } }
 @media screen and (max-width:560px) {
+  button.indicator { left:12px; transform:none; } /* beside "link to page N", not on it: so without the name of the chapter, which the list has */
+  .indicator .chapter { display:none; }
   .bar .title { display:none; } .bar { justify-content:space-between; }
-  main { padding-top:24px; }
-  h1 { font-size:2.1rem; }
+  main { padding-top:16px; }
+  h1 { margin-bottom:6px; }
   /* the intro rests at 3 lines, with the button on the end of the third */
-  .intro { position:relative; display:grid; grid-template-rows:0fr; margin:0 0 16px; }
+  .intro { position:relative; display:grid; grid-template-rows:0fr; margin:0 0 12px; }
   .intro.is-open { grid-template-rows:1fr; }
   .intro .lede { min-height:4.8em; margin:0; overflow:hidden; }
   .more { display:block; position:absolute; right:0; bottom:0; margin:0; padding-left:2.5em; background:linear-gradient(90deg, transparent, var(--bg) 2em); font-size:1.1rem; line-height:1.6; }

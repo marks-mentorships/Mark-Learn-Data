@@ -81,6 +81,7 @@ main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
   .actions .btn-quiet, .more .btn-quiet { margin-left:-8px; } /* on a row of its own, its text starts where the button does */
   .doors { flex-wrap:wrap; justify-content:space-between; }
   .doors .or { width:100%; }
+  .doors .or + li { margin-left:-8px; }
   .covers { grid-template-columns:repeat(2,1fr); }
   .deck { grid-template-columns:1fr; gap:12px; }
 }
@@ -159,15 +160,15 @@ main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
   <h2>Take a course</h2>
   <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
   <ul data-reveal-group>
-    <li class="card lift">
+    <li class="card lift" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
       <h3><a class="stretched" href="courses/terminal/">1. Terminal</a></h3>
       <p>Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.</p>
-      <p class="meta">8 stages · 9 lessons · 24 exercises</p>
+      <p class="meta">8 stages · 36 pages · 24 exercises</p>
     </li>
-    <li class="card lift">
+    <li class="card lift" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
       <h3><a class="stretched" href="courses/git-github/">2. Git and GitHub</a></h3>
       <p>Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.</p>
-      <p class="meta">12 stages · 17 lessons · 35 exercises</p>
+      <p class="meta">12 stages · 53 pages · 35 exercises</p>
     </li>
     <li class="card lift">
       <h3><a class="stretched" href="courses/sql/">3. SQL</a></h3>
@@ -192,7 +193,7 @@ main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
   <div>
     <a class="yt" href="https://www.youtube.com/watch?v=WusooO0yE-I" data-video="WusooO0yE-I" aria-label="play the video: ETL vs ELT: where do you put the T?"><img src="videos/etl-vs-elt.webp" width="960" height="540" loading="lazy" alt=""></a>
     <h3>ETL vs ELT: where do you put the T?</h3>
-    <p>Clean the rows before the warehouse, or load them raw and clean them inside. <a href="comics/etl-vs-elt/">Read the comic<span class="sr"> ETL vs ELT: where do you put the T?</span></a></p>
+    <p>Clean the rows before the warehouse, or load them raw and clean them inside. <a class="hit" href="comics/etl-vs-elt/">Read the comic<span class="sr"> ETL vs ELT: where do you put the T?</span></a></p>
     <p class="credit">It plays here, from YouTube. Nothing is loaded from YouTube until you press play.</p>
   </div>
 </div>

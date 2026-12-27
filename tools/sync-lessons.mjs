@@ -347,13 +347,19 @@ ${footer()}
 `;
 };
 
-// How a lesson begins, for its share card: about 160 letters, cut after a word. A line that ends in ":" announces a list or code, which is not there.
+// How a lesson begins, for its share card: about 160 letters, cut after a word. A sentence that ends in ":" announces a list or code, which is not there.
+// It starts at the first sentence that stands alone: not "It does not run your query", "So far you ran ..." or "There is no exercise".
+const LEANS = /^(It|They|These|So far|Now|Here|There is no|This lesson is optional|Read|Next|Look|The rest|You already know two)\b|(?<!in )\bhere\b|\b(like that|these already|no exercise)\b|name for each\.$/;
 const summary = html => {
-  const text = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim())
-    .filter(line => line && !line.endsWith(':')).join(' ').replaceAll('"', '&quot;');
+  const lines = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].flatMap(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.?!]) /))
+    .filter(line => line && !line.endsWith(':'));
+  const text = lines.slice(Math.max(0, lines.findIndex(line => !LEANS.test(line)))).join(' ').replaceAll('"', '&quot;');
   return text.length > 160 ? text.slice(0, text.lastIndexOf(' ', 157)).replace(/[,:.]$/, '') + '...' : text;
 };
 assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>see:</p><p>D</p>'), 'A &quot;b&quot; &lt;c&gt; D');
+assert.equal(summary('<p>It runs. So far so good. Items cost 1.5 each. It is a lot. See:</p>'), 'Items cost 1.5 each. It is a lot.');
+assert.equal(summary('<p>Use find when you think “a file is somewhere in here.” Type the place.</p>'), 'Use find when you think “a file is somewhere in here.” Type the place.');
+assert.equal(summary('<p>You already know two of them: Tab and Up. The rest save time. pandas has its own name for each. Tab completes a name.</p>'), 'Tab completes a name.');
 assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word &amp;\.\.\.$/, 'the cut keeps an entity whole');
 
 // "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`
@@ -495,7 +501,7 @@ uv run ${esc(course.command)}</code></pre>
     <p class="marks"><span aria-hidden="true">${marks.join('')}</span> <span>${titleHtml(stage.title)}<span class="count"></span></span></p>${
       links(lessons.slice(0, i).reverse(), 'prev', 'btn-quiet', other => `&larr; previous<span class="sr">: ${other.title}</span>`)}${
       links(next, 'next', 'btn hand', other => `<span>${other.label ?? 'next:'}</span> ${other.title}`)}
-  </nav>${lessons[i + 1] ? `\n  <link rel="prefetch" href="${relative(lesson.path, next[0].path)}">` : ''}`;
+  </nav>`;
   };
   lessons.forEach((lesson, i) => {
     const crumbs = ` / <a class="hit" href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;

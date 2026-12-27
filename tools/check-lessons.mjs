@@ -224,12 +224,16 @@ for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], [
   await says('/courses/', 'start with 2. Git and GitHub');
   assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['33 of 33 pages read'], 0]);
   await says('/courses/terminal/', 'next: Git and GitHub');
+  await says('/', 'start with the first comic');
+  assert.ok(await start.isVisible(), `${platform}, reads ${reads}: the home page has nothing to continue, so not a page for the other system`);
+  await open('/courses/terminal/');
   assert.ok((await page.locator('.stage .meta').allTextContents()).every(text => /^(\d+) of \1 read$/.test(text)), 'every stage is read');
   for (const [i, path] of mine.slice(0, -1).entries()) {
     if (terminal[terminal.indexOf(path) + 1] === mine[i + 1]) continue;
     await open(path);
     const ways = () => page.locator('.pager a:visible').evaluateAll(links => links.map(a => a.pathname));
     assert.deepEqual(await ways(), [...mine.slice(i ? i - 1 : 0, i), mine[i + 1]], `${platform}, reads ${reads}: the card of ${path}`);
+    assert.equal(await page.locator('link[rel=prefetch]').evaluate(link => new URL(link.href).pathname), mine[i + 1], 'the page fetched ahead is the one the button opens');
     assert.match(await page.locator('.count').textContent(), /stage done$/);
     assert.equal(await page.locator('.marks i:visible').count(), await page.locator('.marks i.read').count());
     await page.keyboard.press('n');

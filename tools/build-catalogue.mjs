@@ -43,12 +43,11 @@ function count(c) {
   assert.ok(!live || !missing.length, `${c.repo}: missing ${missing.join(', ')}`);
   const questions = missing.length || !quizzes.length ? null
     : quizzes.reduce((n, q) => n + parse(readFileSync(join(dir, q), 'utf8')).questions.length, 0);
-  // The pages to read, as sync-lessons.mjs makes them: in Terminal and Git most exercises have one too, and the card must not say "30 of 9 lessons read"
-  const own = new Set(items.filter(i => i.type === 'lesson').map(i => i.file)).size;
-  const pages = new Set(items.map(i => i.type === 'lesson' ? i.file : i.lesson).filter(Boolean)).size;
-  toRead.set(c.slug, `${pages} ${pages === own ? 'lessons' : 'pages'}`);
+  const counts = tally(stages);
+  if (!webLessons.includes(c.slug)) delete counts.pages; // nothing to read here, so no "3 of 53 pages read" to agree with
+  toRead.set(c.slug, countsLine(counts, { lessons: 'lesson' }));
   others.set(c.slug, onlyFor(stages));
-  return { ...tally(stages), questions };
+  return { ...counts, questions };
 }
 
 const data = courses.map(c => ({
@@ -106,8 +105,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
 .key { max-width:none; margin:28px 0 0; color:var(--grey); font-size:.95rem; }
 .key b { color:var(--ink); font-family:var(--hand); font-weight:400; font-size:1.05rem; }
 .grid { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:20px; grid-template-columns:repeat(4,1fr); }
-/* 4, 2 or 1 columns only: each divides the 16 cards above the full-width one, so no row ends with a lone card */
-@media (max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); gap:14px; } }
+/* 4 columns or 1: each divides the 16 cards above the full-width one, so no row ends with a lone card */
 /* li.card: the mentor box under the list is a .card too */
 li.card { display:flex; flex-direction:column; margin:0; padding:12px 14px 14px; }
 li.card:target { border-color:var(--violet); }
@@ -125,16 +123,15 @@ li.feature .cover { width:200px; }
 li.feature h3 { font-size:2rem; margin-top:0; }
 li.feature .badge { margin-top:10px; }
 @media (max-width:760px) {
-  main { padding-block:20px; }
-  main footer { margin-top:32px; }
   .intro { display:block; }
   .intro .lede { margin-bottom:12px; }
-  /* the top of the map as a strip: at this width the whole picture would push the courses off the screen */
-  .zoom { display:block; margin:4px 0 12px; border:2px solid var(--ink); border-radius:var(--soft); overflow:hidden; }
-  .zoom img { border:0; border-radius:0; aspect-ratio:5.2 / 1; object-fit:cover; object-position:top; }
+  /* the first three courses of the map: at this width the whole picture would push the list off the screen */
+  .zoom { display:block; justify-self:start; max-width:420px; margin:4px 0 12px; border:2px solid var(--ink); border-radius:var(--soft); overflow:hidden; }
+  .zoom img { border:0; border-radius:0; aspect-ratio:2.92 / 1; object-fit:cover; object-position:top; }
 }
-@media (max-width:560px) {
-  .key { margin-top:16px; font-size:.85rem; line-height:1.45; }
+@media (max-width:560px) { .key { font-size:.85rem; line-height:1.45; } }
+@media (max-width:900px) { /* rows, not large covers */
+  .key { margin-top:16px; }
   .grid { grid-template-columns:1fr; gap:6px; }
   li.card, li.feature { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
   .cover, li.feature .cover { width:96px; }
@@ -144,7 +141,7 @@ li.feature .badge { margin-top:10px; }
   li.card .what { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
   /* the last line: the lessons, or how many were read, and the badge */
   .about { flex-flow:row wrap; align-items:center; gap:0 10px; }
-  li.card h3, li.card .what { flex:1 0 100%; }
+  li.card h3, li.card .what { flex:1 0 100%; max-width:none; }
   li.card .meta span, li.card .meta:has(+ .seen:not([hidden])) { display:none; }
   li.card .meta { margin-top:4px; }
   .badge, li.feature .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
@@ -185,7 +182,7 @@ ${data.map(c => `      <li><strong>${esc(c.title)}</strong>: ${before(c) || 'not
   </div>
   </div>
 
-  <p class="key" id="private"><b>open repo</b>: read here, and clone it for the exercises. <b>private repo</b>: read here, <a href="${ASK}">ask Mark</a> for the exercises. <b>lessons in the repo</b>: ask Mark for both.</p>
+  <p class="key" id="private"><b>open repo</b>: read here, and clone it for the exercises. <b>private repo</b>: read here, <a class="hit" href="${ASK}">ask Mark</a> for the exercises. <b>lessons in the repo</b>: ask Mark for both.</p>
   <h2 class="sr">All courses, in order</h2>
   <ul class="grid" id="free">
 ${data.map(card).join('\n')}
@@ -242,12 +239,15 @@ function home() {
     courses: data.length,
     sheets: data.filter(c => existsSync(join(ROOT, 'cheatsheets', c.slug, 'sheet.png'))).length,
   };
+  const onHome = data.slice(0, 3);
+  // site.js reads the pages for one system from these cards, so that "continue" does not name one for the other system
+  assert.ok(data.every(c => onHome.includes(c) || !others.get(c.slug)), 'a course with pages for one system is not on the home page');
   const block = `<!-- courses -->
 <section class="courses">
   <h2>Take a course</h2>
   <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
   <ul data-reveal-group>
-${data.slice(0, 3).map((c, i) => `    <li class="card lift">
+${onHome.map((c, i) => `    <li class="card lift"${others.get(c.slug) ?? ''}>
       <h3><a class="stretched" href="courses/${c.slug}/">${i + 1}. ${esc(c.title)}</a></h3>
       <p>${esc(c.description)}</p>
       <p class="meta">${countsLine(c.counts ?? {}, { stages: 'stage', lessons: 'lesson', exercises: 'exercise' })}</p>

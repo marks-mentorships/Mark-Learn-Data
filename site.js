@@ -144,6 +144,8 @@
     }
     opened();
     addEventListener('pageshow', opened); // back from the next lesson: the browser shows the page as it was left
+    var ahead = document.createElement('link'); // the next page of this reader, fetched before the click
+    ahead.rel = 'prefetch';
     // The card at the end: a mark for each page of the stage, and the links to the pages before and after. Pages for the
     // other system are left out, as in list(). Gives the link to the next page.
     function card() {
@@ -155,12 +157,17 @@
         if (!mark.hidden) { all++; done += path in read; }
       });
       pager.querySelector('.count').textContent = ' · ' + (done === all ? 'stage done' : done + ' of ' + all + ' read');
-      return ['prev', 'next'].map(function (rel) {
+      var next = ['prev', 'next'].map(function (rel) {
         var links = Array.from(pager.querySelectorAll('[rel=' + rel + ']'));
         var way = links.find(function (a) { return !skip.includes(a.pathname); });
         links.forEach(function (a) { a.hidden = a !== way; });
         return way;
       })[1];
+      if (/\/lessons\//.test(next.pathname) && ahead.href !== next.href) {
+        ahead.href = next.href;
+        document.head.append(ahead);
+      }
+      return next;
     }
     card();
     addEventListener('pageshow', card);
@@ -185,7 +192,8 @@
   // two have a start button that becomes it. The catalogue also says how much of each course was read. A course page has a tick at
   // each lesson read, says how many of each stage, and closes the stages the reader is not in.
   function list() {
-    var button = document.querySelector('a.start'), line = document.createElement('p'), link = button || document.createElement('a');
+    var home = document.querySelector('.doors'), button = home ? null : document.querySelector('a.start'); // the start button of the home page stays what it is
+    var line = document.createElement('p'), link = button || document.createElement('a');
     var start = { path: link.getAttribute('href'), text: link.textContent };
     if (!button) {
       line.className = 'lede';
@@ -213,9 +221,14 @@
         stage.querySelector('summary .meta').textContent = read ? read + ' of ' + all + ' read' : all + ' to read';
       });
       if (button) return buttonTo(saved, skip);
+      document.querySelectorAll('li[data-mac], li[data-wsl]').forEach(function (card) { skip = skip.concat(others(card, card.querySelector('h3 a'), saved)); });
       var place = placeOf(saved, skip);
       line.hidden = !place;
       if (place) to(place.path, 'continue: ' + place.course + ' · ' + place.title);
+    }
+    function others(names, course, saved) { // the pages of a course for the other system, from its card
+      var folder = new URL('lessons/', course.href).pathname;
+      return notMine(pages(names.dataset.mac, folder), pages(names.dataset.wsl, folder), saved.read);
     }
     function placeOf(saved, skip) {
       return saved.last.find(function (at) {
@@ -232,8 +245,8 @@
         var course = card.querySelector('h3 a'), seen = card.querySelector('.seen');
         if (!seen) { elsewhere = elsewhere || course; return; }
         var folder = new URL('lessons/', course.href).pathname;
-        var others = notMine(pages(seen.dataset.mac, folder), pages(seen.dataset.wsl, folder), saved.read), all = parseInt(seen.dataset.of, 10) - others.length;
-        skip = skip.concat(others);
+        var left = others(seen, course, saved), all = parseInt(seen.dataset.of, 10) - left.length;
+        skip = skip.concat(left);
         // a lesson that is gone can still be in the list
         var read = Math.min(all, Object.keys(saved.read).filter(function (path) { return path.indexOf(folder) === 0; }).length);
         seen.hidden = !read;
@@ -264,8 +277,6 @@
     // once, at the start: after that the reader opens and closes
     var at = Array.from(lessons).find(function (a) { return a.pathname === link.pathname; });
     stages.forEach(function (stage) { stage.open = stage.contains(at || null); });
-    var run = document.getElementById('start');
-    run.open = run.open && (matchMedia('(min-width: 900px)').matches || location.hash === '#start');
     function pop() { // the tick of a lesson just read, once
       var path;
       try { path = sessionStorage.getItem('just-read'); sessionStorage.removeItem('just-read'); } catch (e) { return; }
@@ -276,10 +287,11 @@
   }
 })();
 
-// "How to start" and the address #start open the block with that id
+// The block with the id "start" (how to run the exercises) is closed on a narrow screen. "How to start" and the address #start open it.
 (function () {
   var start = document.querySelector('details#start');
   if (!start) return;
+  start.open = start.open && matchMedia('(min-width: 900px)').matches;
   function hash() { if (location.hash === '#start') start.open = true; }
   hash();
   addEventListener('hashchange', hash);

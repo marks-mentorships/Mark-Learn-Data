@@ -24,9 +24,7 @@
 <meta property="og:image:alt" content="Cover of the comic The analytics stack, drawn.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-main { padding-top:16px; }
-h1 { font-size:2.6rem; margin:0; }
-@media (max-width:560px) { h1 { font-size:2.1rem; } }
+h1 { margin:0; }
 .lede { max-width:none; margin:0; font-size:1rem; }
 .top { display:grid; gap:8px; margin:0 0 12px; }
 .find { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
@@ -45,7 +43,7 @@ h1 { font-size:2.6rem; margin:0; }
 .pdf { flex:none; padding:2px 12px; border:2px solid var(--line); border-radius:var(--soft); font-size:1rem; text-decoration:none; }
 .pdf:hover { border-color:var(--violet); }
 @media (min-width:701px) {
-  .top { grid-template-columns:minmax(0,1fr) 380px; align-items:end; }
+  .top { grid-template-columns:minmax(0,1fr) 380px; align-items:start; }
   .top .lede { grid-column:1 / -1; grid-row:2; }
 }
 </style>
@@ -80,6 +78,7 @@ h1 { font-size:2.6rem; margin:0; }
   <div class="top">
     <h1><span class="hi">Cheat sheets</span></h1>
     <p class="lede">17 one-page cheat sheets, one per course: the commands and patterns you look up after the course.</p>
+    <noscript><style>.find { display:none; }</style></noscript><!-- the search needs JavaScript -->
     <form class="find" action="../search/" role="search">
       <label for="q">find a command in any sheet</label>
       <input id="q" name="q" type="search" autocomplete="off" required>
@@ -165,7 +164,7 @@ h1 { font-size:2.6rem; margin:0; }
       <img src="thumbs/dashboards.webp" width="280" height="396" loading="lazy" alt="">
       <div>
         <h2><a class="stretched" href="dashboards/">Dashboards and metrics<span class="sr"> cheat sheet</span></a></h2>
-        <p>run the course tools, define a metric once, queries that stay right</p>
+        <p>run the course tools, define a metric once</p>
       </div>
       <a class="pdf hit hand" href="../pdfs/dashboards-cheatsheet.pdf" download>PDF<span class="sr"> of the Dashboards and metrics cheat sheet</span></a>
     </li>
@@ -189,7 +188,7 @@ h1 { font-size:2.6rem; margin:0; }
       <img src="thumbs/streaming.webp" width="280" height="396" loading="lazy" alt="">
       <div>
         <h2><a class="stretched" href="streaming/">Streaming<span class="sr"> cheat sheet</span></a></h2>
-        <p>the broker and its topics, send and read with rpk, produce in Python</p>
+        <p>the broker and its topics, send and read with rpk</p>
       </div>
       <a class="pdf hit hand" href="../pdfs/streaming-cheatsheet.pdf" download>PDF<span class="sr"> of the Streaming cheat sheet</span></a>
     </li>
@@ -221,7 +220,7 @@ h1 { font-size:2.6rem; margin:0; }
       <img src="thumbs/capstone.webp" width="280" height="396" loading="lazy" alt="">
       <div>
         <h2><a class="stretched" href="capstone/">Capstone<span class="sr"> cheat sheet</span></a></h2>
-        <p>start and look around, load files into raw, get bookings from the API</p>
+        <p>start and look around, load files into raw</p>
       </div>
       <a class="pdf hit hand" href="../pdfs/capstone-cheatsheet.pdf" download>PDF<span class="sr"> of the Capstone cheat sheet</span></a>
     </li>

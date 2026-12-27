@@ -30,7 +30,9 @@ export const share = (title, description, path, comic = 'analytics-stack') => `<
 export function tally(stages) {
   const items = stages.flatMap(s => s.items ?? []);
   const perPlatform = type => [...new Set(['mac', 'wsl'].map(p => items.filter(i => i.type === type && (!i.platform || i.platform === p)).length))];
-  return { stages: stages.length, lessons: perPlatform('lesson'), exercises: perPlatform('exercise') };
+  // In Terminal and Git most exercises have a page to read too: those courses count pages, as the "3 of 36 pages read" of a reader does
+  const own = new Set(items.filter(i => i.type === 'lesson').map(i => i.file)).size, pages = new Set(items.map(i => i.type === 'lesson' ? i.file : i.lesson).filter(Boolean)).size;
+  return { stages: stages.length, lessons: perPlatform('lesson'), ...(pages !== own && { pages }), exercises: perPlatform('exercise') };
 }
 
 // The pages to read that are for one system, for site.js: ' data-mac="stage0/a.html" data-wsl="stage0/b.html"'.
@@ -45,7 +47,8 @@ const num = (n, word) => {
   const list = [n].flat();
   return `${list.length > 1 ? `${list[0]} (Mac) or ${list[1]} (Windows)` : list[0]} ${word}${list.length === 1 && list[0] === 1 ? '' : 's'}`;
 };
-export const countsLine = (counts, words) => Object.entries(words).filter(([key]) => counts[key]).map(([key, word]) => num(counts[key], word)).join(' · ');
+export const countsLine = (counts, words) => Object.entries(words).filter(([key]) => counts[key])
+  .map(([key, word]) => key === 'lessons' && counts.pages ? num(counts.pages, 'page') : num(counts[key], word)).join(' · ');
 
 // The top of the page at courses/<slug>/. first: { path, title } of the first lesson, null when the lessons are not on the site;
 // next: where to go when every lesson is read. site.js turns the start button into "continue: ..."
