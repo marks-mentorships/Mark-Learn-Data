@@ -10,5 +10,5 @@
 .eco-bar a[aria-current] { background:rgba(124,58,237,.28); color:#111; }
 .eco-bar .hit::after { content:""; position:absolute; inset:0 0 -8px; } /* not the 18px of site.css: the controls of the deck start 8px below this bar */
 @media (max-width:640px) { .eco-bar { gap:4px; padding:0 4px; } .eco-bar a { padding:0 6px; } }
-@media (max-width:359px) { .eco-bar .eco-what { display:none; } }
+@media (max-width:439px) { .eco-bar .eco-what { display:none; } } /* both descriptors need 425px */
 @media print { .eco-bar { display:none !important; } }

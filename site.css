@@ -223,7 +223,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 .eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
 
 @media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
-@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
+@media (max-width: 439px) { .eco-bar .eco-what { display: none; } } /* both descriptors need 425px */
 
 /* cookie choice: a low strip in the corner, never a wall in front of the page */
 .consent {
