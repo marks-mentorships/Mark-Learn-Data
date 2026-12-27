@@ -15,7 +15,7 @@ const mark = (name, html) => `<!-- chrome:${name} -->\n${html}\n<!-- /chrome:${n
 const identity = (up, path) => `<link rel="canonical" href="${SITE}${path}">
 <link rel="icon" type="image/png" href="${up}assets/img/favicon.png">
 <link rel="preload" href="${up}assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>`;
-const ECO = `<div class="eco-bar hand"><a class="hit" href="${MENTOR}">Mark Mentorship<span class="eco-what"> · one-on-one</span></a><a class="hit" href="${SITE}" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>`;
+const ECO = `<div class="eco-bar hand"><a class="hit" href="${MENTOR}">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="${SITE}" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>`;
 
 // up: path from the page to the site root ('./', '../', ...); path: the page's address under the site root
 // Goes before the page's own styles, so they can override the shared ones.
