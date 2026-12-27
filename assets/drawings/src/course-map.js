@@ -1,54 +1,60 @@
 // size: 1500x2000
 // out: .shots/course-map.png
+// kit: .shots/courses.js
+// The kit is tools/courses.config.json as a script. Make it fresh and render, from the repo root:
+//   mkdir -p .shots && { printf 'const CONFIG='; cat tools/courses.config.json; } > .shots/courses.js && node tools/render.mjs assets/drawings/src/course-map.js
 // Served as assets/drawings/course-map.webp: cwebp -lossless -z 9 .shots/course-map.png -o assets/drawings/course-map.webp
-// Reader gets: which courses come before each of the 17 courses. Start with terminal; 1, 2, 3 and 4 open the capstone.
-// NEEDS holds the prerequisites of tools/courses.config.json, by course number (its place in that file). One number = one arrow.
-const NEEDS={1:[],2:[1],3:[1],4:[1,2,3],5:[1,2,3,4],6:[2,3],7:[1,3],8:[1,3,4],9:[1,2,3],10:[2,3,4],11:[1,2,3,4],
-  12:[3,4,5],13:[3,4,5],14:[1,2,5],15:[1,2,3,4,5],16:[1,3,4,7],17:[1,2,3,4]};
-// a course that others need has a rail: a line down from its box. A dot on the rail starts an arrow.
-const RAIL={1:460,2:585,3:710,4:835,5:960};
-const calm={roughness:0.7,bowing:0.3};
-const tip=(x,y,dx,dy,c=INK)=>add(rc.polygon([[x,y],[x-24*dx-11*dy,y-24*dy-11*dx],[x-24*dx+11*dy,y-24*dy+11*dx]],O({stroke:c,fill:c,fillStyle:'solid',roughness:0.8,strokeWidth:2})));
-const chip=(n,x,y,c=INK)=>{ell(x,y,42,42,{fill:'#fff',fillStyle:'solid',strokeWidth:2.4,stroke:c,roughness:0.8});text(n,x,y+14,41,'middle',c);};
-const PITCH=50, drawn=[], used={L:[],R:[]};
-const box=(n,name,x,y,w,h)=>{rect(x,y,w,h,{fill:'#fff',fillStyle:'solid',strokeWidth:3.4});
-  name.forEach((s,i)=>text((i?'':n+'  ')+s,x+w/2,y+h/2+18+(i-(name.length-1)/2)*56,47));};
-// boxes: number, words, side of the arrows, left, top, width
-const B=[
-  [2,['git and GitHub'],'R',550,165,440],[3,['SQL'],'R',675,310,330],[4,['python for data'],'R',800,455,480],[5,['docker'],'R',925,655,355],
-  [6,['dbt'],'L',30,485,340],[7,['snowflake'],'L',30,622,340],[16,['AI agents'],'L',30,788,340],[8,['ingestion'],'L',30,980,340],
-  [9,['data','modeling'],'L',30,1180,340],[10,['dashboards','and metrics'],'L',30,1380,340],[11,['airflow'],'L',30,1580,340],
-  [12,['spark'],'R',1100,903,360],[13,['streaming'],'R',1100,1103,360],[14,['terraform'],'R',1100,1303,360],[15,['CI/CD'],'R',1100,1503,360],
+// Reader gets: what to take first and what next. One row = one level; an arrow = a direct prerequisite.
+const fail=m=>{throw new Error(m);};
+const slugs=CONFIG.courses.map(c=>c.slug), num=s=>slugs.indexOf(s)+1;
+// every course that comes before each course, however far back
+const closure=needs=>{const all={};const walk=s=>all[s]??=new Set(needs[s].flatMap(p=>[p,...walk(p)]));slugs.forEach(walk);return all;};
+const before=closure(Object.fromEntries(CONFIG.courses.map(c=>[c.slug,c.prerequisites])));
+// direct prerequisites: leave out p when another prerequisite already needs it
+const direct=s=>[...before[s]].filter(p=>![...before[s]].some(q=>before[q].has(p)));
+const level=s=>1+Math.max(0,...direct(s).map(level));
+
+// one entry per level: top, height, font size, boxes from left to right [slug, words, left, width]
+const ROWS=[
+  [150,120,62,[['terminal',['terminal: start here'],355,720]]],
+  [390,120,62,[['git-github',['git and GitHub'],110,580],['sql',['SQL'],840,480]]],
+  [710,250,58,[['data-modeling',['data','modeling'],40,325],['dbt',['dbt'],410,250],['python',['python','for data'],705,350],['snowflake',['snowflake'],1100,360]]],
+  [1195,235,50,[['ingestion',['ingestion'],25,225],['dashboards',['dashboards','and metrics'],268,302],['docker',['docker'],588,205],['airflow',['airflow'],811,200],['capstone',['capstone'],1029,238],['ai-agents',['AI','agents'],1285,190]]],
+  [1655,185,58,[['spark',['spark'],60,290],['streaming',['streaming'],395,350],['terraform',['terraform'],790,350],['cicd',['CI/CD'],1185,255]]],
 ];
-const high=n=>Math.max(2,NEEDS[n].filter(p=>RAIL[p]).length)*PITCH+14;
-const CAP=1860;
-// rails first, so that the arrows sit on top
-const bottom={1:140};B.forEach(([n,,,,y])=>bottom[n]=y+high(n));
-const last=5*PITCH+1503;
-[1,2,3,5].forEach(p=>line(RAIL[p],bottom[p],RAIL[p],p==5?last-20:CAP-14,{...calm,strokeWidth:3.4}));
-line(RAIL[4],bottom[4],RAIL[4],CAP-14,{...calm,strokeWidth:7,stroke:BLUE});
-for(const [n,name,side,x,y,w] of B){
-  const from=NEEDS[n].filter(p=>RAIL[p]), h=high(n), first=y+h/2-(from.length-1)*PITCH/2, L=side=='L';
-  from.forEach((p,i)=>{const ay=first+i*PITCH, end=L?x+w+6:x-6, d=L?-1:1;
-    used[side].push(ay);
-    line(RAIL[p],ay,end-d*16,ay,{...calm,strokeWidth:2.8});tip(end,ay,d,0);
-    ell(RAIL[p],ay,17,17,{fill:p==4?BLUE:INK,stroke:p==4?BLUE:INK,fillStyle:'solid',roughness:0.6});
-    chip(p,L?end+46:end-42,ay);drawn.push([p,n]);});
-  box(n,name,x,y,w,h);
-}
-// terminal: the one violet swipe
-rect(425,40,640,100,{strokeWidth:3.4});highlight(450,54,590,72);text('1  terminal: start here',745,108,54);
-// snowflake to ai agents: the only arrow that needs no rail
-line(170,736,170,768,{...calm,strokeWidth:2.8});tip(170,784,0,1);chip(7,215,762);drawn.push([7,16]);
-// capstone
-NEEDS[17].forEach(p=>{const c=p==4?BLUE:INK;tip(RAIL[p],CAP-4,0,1,c);chip(p,RAIL[p],CAP-52,c);drawn.push([p,17]);});
-box(17,['capstone'],420,CAP,460,100);
-// words
-text('which course',35,95,52,'start');text('comes first?',35,160,52,'start');
-chip(3,1110,215);line(1132,215,1160,215,{...calm,strokeWidth:2.8});tip(1185,215,1,0);text('do 3 first',1205,231,46,'start');
-lines(['shortest route to','the capstone:','1, 2, 3, 4, 17'],1087,310,44,54,'start',BLUE);
+const at={};
+ROWS.forEach(([y,h,size,boxes],i)=>boxes.forEach(([s,words,x,w])=>{
+  if(level(s)!==i+1)fail(s+' is on row '+(i+1)+' but its level is '+level(s));
+  if(words.join(' ').replace(': start here','').toLowerCase()!==CONFIG.courses[num(s)-1].title.toLowerCase())fail('wrong name on '+s);
+  at[s]={x,y,w,h,mid:x+w/2};
+  rect(x,y,w,h,{strokeWidth:3.4});
+  if(i==0)highlight(x+25,y+16,w-50,h-32);
+  // rows 1 and 2 hold the number and the name on one line, the others put the number on top
+  const rows=i<2?[num(s)+'  '+words[0]]:[''+num(s),...words], lh=size*1.12;
+  rows.forEach((t,k)=>text(t,x+w/2,y+h/2+size*0.33+(k-(rows.length-1)/2)*lh,size));
+}));
+slugs.forEach(s=>at[s]||fail('no box for '+s));
+
+// arrows: spread along the box edges in the order of the other end, so that two arrows of one box never cross
+const drawn=[], arrows=slugs.flatMap(s=>direct(s).map(p=>[p,s]));
+const port=(box,others,o)=>{const k=others.sort((a,b)=>at[a].mid-at[b].mid), n=k.length;
+  return box.mid+(k.indexOf(o)-(n-1)/2)*Math.min(110,box.w*0.8/n);};
+const route=s=>s==='capstone'||before.capstone.has(s);
+const blue=([,s])=>route(s);
+[...arrows.filter(a=>!blue(a)),...arrows.filter(blue)].forEach(([p,s])=>{
+  const a=at[p],b=at[s],c=blue([p,s])?BLUE:INK;
+  const x1=port(a,arrows.filter(e=>e[0]===p).map(e=>e[1]),s),x2=port(b,arrows.filter(e=>e[1]===s).map(e=>e[0]),p);
+  const y1=a.y+a.h+8,y2=b.y-10;
+  // an S curve: it leaves and arrives almost upright
+  arrow([0,0.2,0.4,0.6,0.8,1].map(t=>[x1+(x2-x1)*t*t*(3-2*t),y1+(y2-y1)*(0.4*t+1.8*t*t-1.2*t*t*t)]),{stroke:c,strokeWidth:c===BLUE?5:3,roughness:0.8,bowing:0.5});
+  drawn.push([p,s]);
+});
+
+text('which course comes first?',35,88,58,'start');
+text('do this first',905,86,44,'start');arrow([[1165,74],[1200,69],[1240,72]],{strokeWidth:3,roughness:0.8});text('then this',1258,86,44,'start');
+lines(['shortest route to','the capstone:',slugs.filter(route).map(num).join(', ')],1105,186,42,50,'start',BLUE);
 signature();
-// an arrow on the same height as one from the other side would run into it
-used.L.forEach(a=>used.R.forEach(b=>{if(Math.abs(a-b)<12)throw new Error('arrows collide at '+a+' and '+b);}));
-const all=Object.entries(NEEDS).flatMap(([n,ps])=>ps.map(p=>p+'>'+n)).sort().join();
-if(drawn.map(([p,n])=>p+'>'+n).sort().join()!==all)throw new Error('arrows drawn differ from NEEDS');
+
+// the arrows on the page must say the same as the config: same courses before each course
+const shown=closure(Object.fromEntries(slugs.map(s=>[s,drawn.filter(e=>e[1]===s).map(e=>e[0])])));
+slugs.forEach(s=>{if([...shown[s]].sort().join()!==[...before[s]].sort().join())fail('arrows into '+s+' differ from tools/courses.config.json');});
