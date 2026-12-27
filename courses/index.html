@@ -41,23 +41,25 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
 .grid { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:20px; grid-template-columns:repeat(4,1fr); }
 /* 4, 2 or 1 columns only: each divides the 16 cards above the full-width one, so no row ends with a lone card */
 @media (max-width:900px) { .grid { grid-template-columns:repeat(2,1fr); gap:14px; } }
-.card { display:flex; flex-direction:column; margin:0; padding:12px 14px 14px; }
-.card:target { border-color:var(--violet); }
+/* li.card: the mentor box under the list is a .card too */
+li.card { display:flex; flex-direction:column; margin:0; padding:12px 14px 14px; }
+li.card:target { border-color:var(--violet); }
 .cover { position:relative; flex:none; }
 .cover img { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
 .first { position:absolute; left:-8px; top:-6px; padding:0 10px; background:linear-gradient(var(--hi),var(--hi)), var(--bg); border:2px solid var(--ink); border-radius:var(--soft); font-family:var(--hand); white-space:nowrap; }
 .about { flex:1; display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
-.card h3 { font-size:1.5rem; line-height:1.2; margin:10px 0 0; }
-.card h3 a { text-decoration:none; }
-.card p { margin:6px 0 0; font-size:.95rem; }
-.card .seen { margin-top:0; color:var(--violet); }
+li.card h3 { font-size:1.5rem; line-height:1.2; margin:10px 0 0; }
+li.card h3 a { text-decoration:none; }
+li.card p { margin:6px 0 0; font-size:.95rem; }
+li.card .seen { margin-top:0; color:var(--violet); }
 .badge { margin-top:auto; font-family:var(--hand); border:2px solid var(--line); border-radius:var(--soft); padding:0 8px; font-size:.95rem; }
-.feature { grid-column:1 / -1; flex-direction:row; align-items:center; gap:24px; }
-.feature .cover { width:200px; }
-.feature h3 { font-size:2rem; margin-top:0; }
-.feature .badge { margin-top:10px; }
+li.feature { grid-column:1 / -1; flex-direction:row; align-items:center; gap:24px; }
+li.feature .cover { width:200px; }
+li.feature h3 { font-size:2rem; margin-top:0; }
+li.feature .badge { margin-top:10px; }
 @media (max-width:760px) {
-  main { padding-top:20px; }
+  main { padding-block:20px; }
+  main footer { margin-top:32px; }
   .intro { display:block; }
   .intro .lede { margin-bottom:12px; }
   /* the top of the map as a strip: at this width the whole picture would push the courses off the screen */
@@ -67,18 +69,18 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
 @media (max-width:560px) {
   .key { margin-top:16px; font-size:.85rem; line-height:1.45; }
   .grid { grid-template-columns:1fr; gap:6px; }
-  .card, .feature { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
-  .cover, .feature .cover { width:96px; }
+  li.card, li.feature { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
+  .cover, li.feature .cover { width:96px; }
   .cover img { aspect-ratio:1; object-fit:cover; object-position:top; }
-  .card h3, .feature h3 { font-size:1.25rem; margin:0; }
-  .card p { margin-top:2px; font-size:.85rem; line-height:1.35; }
-  .card .what { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  li.card h3, li.feature h3 { font-size:1.25rem; margin:0; }
+  li.card p { margin-top:2px; font-size:.85rem; line-height:1.35; }
+  li.card .what { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
   /* the last line: the lessons, or how many were read, and the badge */
   .about { flex-flow:row wrap; align-items:center; gap:0 10px; }
-  .card h3, .card .what { flex:1 0 100%; }
-  .card .meta span, .card .meta:has(+ .seen:not([hidden])) { display:none; }
-  .card .meta { margin-top:4px; }
-  .badge, .feature .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
+  li.card h3, li.card .what { flex:1 0 100%; }
+  li.card .meta span, li.card .meta:has(+ .seen:not([hidden])) { display:none; }
+  li.card .meta { margin-top:4px; }
+  .badge, li.feature .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
   .first { left:-4px; top:-4px; padding:0 6px; font-size:.85rem; }
 }
 </style>
