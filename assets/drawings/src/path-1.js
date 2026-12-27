@@ -1,6 +1,6 @@
 // size: 1200x900
 // out: .shots/path-1.png
-// Served as assets/drawings/path-1.webp: cwebp -lossless -z 9 .shots/path-1.png -o assets/drawings/path-1.webp
+// Served as assets/drawings/path-1.webp: cwebp -q 60 -m 6 -resize 640 0 .shots/path-1.png -o assets/drawings/path-1.webp
 // kit: tools/comic-kit.js
 // Reader gets: step 1, an the analyst reads a page of the SQL comic: a row is one user.
 text('read the comic',600,90,72);
