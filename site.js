@@ -161,38 +161,62 @@
       saved.last = saved.last.filter(function (at) { return at && (paths.includes(at.path) || String(at.path).indexOf(folder) !== 0); });
     });
     var stages = document.querySelectorAll('.stage');
-    function firstUnread(box) { return box.querySelector('li > a:not(.read)'); }
+    // The unread pages of a course that are for the other system: nobody has to read those. The reader has the system of
+    // which more pages were read; when that is a draw, the one of this device, and on a phone no page is left out.
+    function notMine(mac, wsl, read) {
+      function count(pages) { return pages.filter(function (path) { return path in read; }).length; }
+      var lead = count(mac) - count(wsl) || (/^Mac/.test(navigator.platform) ? 1 : /^Win/.test(navigator.platform) ? -1 : 0);
+      return (lead > 0 ? wsl : lead < 0 ? mac : []).filter(function (path) { return !(path in read); });
+    }
+    function tagged(text) { // on a course page
+      return Array.from(lessons).filter(function (a) {
+        return Array.from(a.querySelectorAll('.tag')).some(function (tag) { return tag.textContent === text; });
+      }).map(function (a) { return a.pathname; });
+    }
     function show() {
-      var saved = load();
+      var saved = load(), skip = notMine(tagged('Mac'), tagged('Windows (WSL)'), saved.read);
       lessons.forEach(function (a) { a.classList.toggle('read', a.pathname in saved.read); });
       stages.forEach(function (stage) {
-        var all = stage.querySelectorAll('li > a').length, read = stage.querySelectorAll('.read').length;
+        var read = stage.querySelectorAll('.read').length;
+        var all = Array.from(stage.querySelectorAll('li > a')).filter(function (a) { return !skip.includes(a.pathname); }).length;
         stage.querySelector('summary .meta').textContent = read ? read + ' of ' + all + ' read' : all + ' to read';
       });
-      var place = saved.last.find(function (at) {
-        return at && at.title && !(at.path in saved.read) && (paths.length ? paths.includes(at.path) : /^\//.test(at.path));
-      });
-      if (button) return buttonTo(place, saved);
+      if (button) return buttonTo(saved, skip);
+      var place = placeOf(saved, skip);
       line.hidden = !place;
       if (place) to(place.path, 'continue: ' + place.course + ' · ' + place.title);
+    }
+    function placeOf(saved, skip) {
+      return saved.last.find(function (at) {
+        return at && at.title && !(at.path in saved.read) && !skip.includes(at.path) && (paths.length ? paths.includes(at.path) : /^\//.test(at.path));
+      });
     }
     function to(path, text) {
       link.href = path;
       link.textContent = text + '\u00a0→'; // the arrow never stands alone on a line
     }
-    function buttonTo(place, saved) {
-      var next; // the first course of the catalogue with something left to read
-      document.querySelectorAll('.card .seen').forEach(function (seen) {
-        var course = seen.closest('.card').querySelector('h3 a'), folder = new URL('lessons/', course.href).pathname, all = parseInt(seen.dataset.of, 10);
+    function buttonTo(saved, skip) {
+      var begun, fresh, elsewhere; // of the catalogue, the first course: read in part, not read, without lessons on this site
+      document.querySelectorAll('li.card').forEach(function (card) {
+        var course = card.querySelector('h3 a'), seen = card.querySelector('.seen');
+        if (!seen) { elsewhere = elsewhere || course; return; }
+        var folder = new URL('lessons/', course.href).pathname;
+        function pages(names) { return names ? names.split(' ').map(function (name) { return folder + name; }) : []; }
+        var others = notMine(pages(seen.dataset.mac), pages(seen.dataset.wsl), saved.read), all = parseInt(seen.dataset.of, 10) - others.length;
+        skip = skip.concat(others);
         // a lesson that is gone can still be in the list
         var read = Math.min(all, Object.keys(saved.read).filter(function (path) { return path.indexOf(folder) === 0; }).length);
         seen.hidden = !read;
-        seen.textContent = read + ' of ' + seen.dataset.of + ' read';
-        if (read < all) next = next || course;
+        seen.textContent = read + ' of ' + seen.dataset.of.replace(/^\d+/, all) + ' read';
+        if (!read) fresh = fresh || course;
+        else if (read < all) begun = begun || course;
       });
-      var first = document.querySelector('.first'), unread = firstUnread(document.querySelector('main'));
+      var first = document.querySelector('.first'), place = placeOf(saved, skip);
+      var unread = Array.from(lessons).find(function (a) { return !(a.pathname in saved.read) && !skip.includes(a.pathname); });
       if (place) to(place.path, 'continue: ' + (lessons.length ? '' : place.course + ' · ') + place.title);
-      else if (!lessons.length && next) to(next.href, 'start with ' + next.textContent);
+      else if (begun) to(begun.href, 'continue: ' + begun.textContent);
+      else if (fresh) to(fresh.href, 'start with ' + fresh.textContent);
+      else if (elsewhere) to(elsewhere.href, 'next: ' + elsewhere.textContent);
       else if (document.querySelector('.read')) {
         if (unread) to(unread.pathname, 'continue: ' + unread.firstElementChild.textContent);
         else to(button.dataset.next, 'next: ' + button.dataset.nextTitle);

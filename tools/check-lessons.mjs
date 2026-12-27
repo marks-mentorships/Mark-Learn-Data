@@ -13,6 +13,7 @@
 //      longer in the course is not linked. The catalogue continues where the home page does, says how much of a course
 //      was read, and offers the first course that is not finished. A course page opens only the stage the reader is in,
 //      counts what was read in it, and keeps what the reader opens. Without scripts every stage is open.
+//      The pages for the other system (Mac or Windows) are not left to read: without them a course is finished too.
 //   2. n and p go to the next and the previous lesson. They do nothing with a modifier key, in a field, or in the
 //      middle of a quiz that is answered with the keyboard.
 //   3. With localStorage blocked, full or broken the pages work, only without the ticks and the link.
@@ -190,6 +191,42 @@ for (const width of [1280, 390]) {
     await page.context().close();
   }
   console.log(`${width} px: localStorage blocked, full or broken: the pages work, without a link`);
+}
+
+// Terminal has 3 pages for each system. A reader who leaves out those of the other one goes on to the next course.
+for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], ['Win32', 'Windows (WSL)', 'Mac'], ['iPhone', 'Mac', 'Windows (WSL)'], ['MacIntel', 'Windows (WSL)', 'Mac']]) {
+  const { page, open, start } = await reader(390, platform => Object.defineProperty(navigator, 'platform', { value: platform }), platform);
+  const says = async (path, text) => {
+    await open(path);
+    assert.equal((await start.textContent()).replaceAll('\u00a0', ' '), text + ' →', `${platform}, reads ${reads}: ${path}`);
+  };
+  await open('/courses/terminal/');
+  const pagesFor = tag => page.locator('.stage li > a', { has: page.getByText(tag, { exact: true }) }).evaluateAll(links => links.map(a => a.pathname));
+  const others = await pagesFor(leaves), mine = terminal.filter(path => !others.includes(path));
+  assert.deepEqual([others.length, mine.length], [3, 33]);
+  const title = path => page.locator(`a[href="${path.replace('/courses/terminal/', '')}"] > span`).first().textContent();
+  const last = await title(mine.at(-1));
+  const read = paths => page.evaluate(paths => { // each opened page is a place, the skipped ones too, as the pager leaves them
+    localStorage.lessons = JSON.stringify({ last: paths.last.map(path => ({ path, title: 'T', course: 'Terminal' })), read: Object.fromEntries(paths.read.map(path => [path, 1])) });
+  }, paths);
+  await read({ last: others, read: mine.slice(0, -1) });
+  await says('/courses/terminal/', 'continue: ' + last);
+  await says('/courses/', 'continue: 1. Terminal');
+  assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['32 of 33 pages read'], 0]);
+  await open(mine.at(-1));
+  await readToEnd(page);
+  await says('/courses/', 'start with 2. Git and GitHub');
+  assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['33 of 33 pages read'], 0]);
+  await says('/courses/terminal/', 'next: Git and GitHub');
+  assert.ok((await page.locator('.stage .meta').allTextContents()).every(text => /^(\d+) of \1 read$/.test(text)), 'every stage is read');
+  console.log(`${platform}: Terminal without the ${leaves} pages is finished, and the next course is Git and GitHub`);
+  if (platform !== 'iPhone') continue;
+  await open('/courses/');
+  const all = await page.locator('.seen').evaluateAll(list => list.flatMap(seen => Array.from({ length: parseInt(seen.dataset.of, 10) }, (_, i) => new URL(`lessons/${i}.html`, seen.closest('li').querySelector('h3 a').href).pathname)));
+  await read({ last: [], read: all });
+  await open('/courses/');
+  assert.match(await start.textContent(), /^next: /, 'every course is read');
+  assert.equal(await page.locator('.first:visible').count(), 0);
 }
 
 const plain = await browser.newPage({ javaScriptEnabled: false });

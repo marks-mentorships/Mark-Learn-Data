@@ -26,6 +26,7 @@ for (const c of courses) {
 for (const s of webLessons) assert.ok(seen.get(s)?.status === 'live', s + ': web lessons need a live course');
 
 const toRead = new Map(); // slug -> "20 lessons"
+const onlyFor = new Map(); // slug -> the pages for one system, for site.js: ' data-mac="stage0/a.html" data-wsl="stage0/b.html"'
 // null means "not known yet", which only an unpublished course may have
 function count(c) {
   const dir = join(SOURCES, c.repo);
@@ -46,6 +47,10 @@ function count(c) {
   const own = new Set(items.filter(i => i.type === 'lesson').map(i => i.file)).size;
   const pages = new Set(items.map(i => i.type === 'lesson' ? i.file : i.lesson).filter(Boolean)).size;
   toRead.set(c.slug, `${pages} ${pages === own ? 'lessons' : 'pages'}`);
+  // the first item of a page gives it its tag, as on the course page
+  const firsts = [...Map.groupBy(items, i => i.type === 'lesson' ? i.file : i.lesson)].filter(([page]) => page);
+  onlyFor.set(c.slug, ['mac', 'wsl'].map(p => [p, firsts.filter(([, [first]]) => first.platform === p).map(([page]) => page.replace(/^lessons\//, ''))])
+    .filter(([, own]) => own.length).map(([p, own]) => ` data-${p}="${esc(own.join(' '))}"`).join(''));
   return { ...tally(stages), questions };
 }
 
@@ -65,7 +70,7 @@ const card = c => `    <li class="${c === feature ? 'feature ' : ''}card lift" i
         <h3><a class="stretched" href="${c.slug}/">${name(c)}</a></h3>
         <p class="what">${esc(c.description)}</p>
         <p class="meta">${c.status === 'live' ? '' : 'planned: '}${countsLine(c.counts ?? {}, { lessons: 'lesson' })}<span> · ${countsLine(c.counts ?? {}, { exercises: 'exercise' })}</span></p>
-        ${c.webLessons ? `<p class="meta seen" data-of="${toRead.get(c.slug)}" hidden></p>` : ''}
+        ${c.webLessons ? `<p class="meta seen" data-of="${toRead.get(c.slug)}"${onlyFor.get(c.slug)} hidden></p>` : ''}
         <span class="badge">${access(c)}</span>
       </div>
     </li>`;
