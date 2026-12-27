@@ -19,6 +19,7 @@ linter: what is committed is what is served. Pushing to `main` deploys within ab
 - `videos/`: the page with the YouTube videos and their posters. The list is `VIDEOS` in `tools/build-videos.mjs`, which writes the
   page and the `<!-- video -->` blocks in the home page and the comics. The video files are on YouTube, never in this repo.
   A player loads only after a click: `consent.js` promises that nothing is requested from Google before the visitor agrees.
+  `videos/src/` draws the YouTube banner and thumbnails (`videos/thumbs/`, helpers in `tools/thumb-kit.js`). They are uploaded to YouTube, no page shows them.
 - `pdfs/`: every generated PDF, one per deck, comic or cheat sheet, plus `comic-covers.pdf` (a poster and every comic cover, no tool here
   builds it: replace it when a comic is added). Nothing else writes PDFs anywhere.
 - `tools/`: the Node scripts that turn scene scripts into PNGs and PNGs into a PDF.
