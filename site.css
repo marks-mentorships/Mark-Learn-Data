@@ -298,9 +298,10 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 /* base:end */
 
 /* page basics */
-main { max-width:820px; margin:0 auto; padding:40px 16px; }
+main { max-width:820px; margin:0 auto; padding:32px 16px 40px; }
+:where(main :is(p, li, dd) a) { padding-block:4px; } /* a link in a sentence: at least 24px to tap, and no line moves */
 h1, h2, h3, .meta, main footer { font-family:var(--hand); font-weight:400; }
-h1 { font-size:3rem; line-height:1.2; margin:0 0 12px; }
+h1 { font-size:2.6rem; line-height:1.2; margin:0 0 12px; }
 h2 { font-size:clamp(28px,4vw,40px); line-height:1.25; margin:0 0 16px; }
 h3 { font-size:24px; line-height:1.25; margin:0 0 8px; }
 .hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:var(--soft); }
@@ -312,7 +313,7 @@ main footer p { margin:4px 0; }
 
 /* header */
 .site-header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 16px; max-width:1200px; margin:0 auto; }
-.brand { display:flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; font-size:22px; }
+.brand { display:flex; align-items:center; gap:10px; min-width:44px; min-height:44px; text-decoration:none; font-size:22px; }
 .site-nav { display:flex; gap:0 12px; flex-wrap:wrap; font-size:18px; }
 .site-nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
 .site-nav a:hover { color:var(--violet); }
@@ -333,7 +334,7 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 /* the copy button on a block of commands (site.js): on the top line of the box, so it covers no text and moves nothing */
 .cmd { position:relative; }
 .cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; -webkit-user-select:none; user-select:none; } /* not in a selection made by hand */
-.cmd .copy::after { content:""; position:absolute; inset:-8px -6px; } /* room for a finger */
+.cmd .copy::after { content:""; position:absolute; inset:-10px -6px; } /* room for a finger */
 
 /* a.zoom, a link to a picture, opened on top of the page (site.js) */
 .zoomed { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; padding:0; overflow:auto; scrollbar-gutter:stable; overscroll-behavior:contain; touch-action:pan-x pan-y; background:var(--bg); cursor:zoom-out; animation:base-fade var(--dur-fast) var(--ease-out); }
@@ -367,6 +368,7 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 .videos > :first-child:nth-last-child(odd) { grid-column:1 / -1; } /* no lone last card */
 .videos h2, .videos h3 { font-size:1.4rem; margin:8px 0 4px; }
 .videos p { margin:0; }
+:is(.videos, .comic-video) .hit { white-space:nowrap; } /* on one line, so its tap area is where the words are */
 @media (max-width:560px) { .videos { grid-template-columns:1fr; } }
 .videos:has(+ .all-videos) { margin-bottom:16px; }
 .all-videos { margin:0 0 48px; }
@@ -404,6 +406,7 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 }
 @media (max-width:899px) {
   .site-nav { order:1; width:100%; }
+  .site-nav a { min-width:44px; }
 }
 @media (max-width:640px) {
   /* phones: one sticky row (brand · sections · button); the links are a drawer */
@@ -419,7 +422,9 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
   .header-actions { gap:8px; flex-shrink:0; }
   .header-actions .btn { padding:8px; font-size:16px; }
   .privacy a, .privacy .linklike { display:block; width:fit-content; min-height:44px; margin:0 auto; line-height:44px; } /* a row each, so no tap area covers the next link */
-  h1 { font-size:2.4rem; }
+  main { padding-top:20px; }
+  h1 { font-size:2.1rem; }
+  h1 .hi { -webkit-box-decoration-break:clone; box-decoration-break:clone; background-size:100% 1.2em; background-position:center; background-repeat:no-repeat; } /* a title of two lines: they start at one edge and do not overlap */
 }
 @media (prefers-reduced-motion:reduce) {
   .btn:hover, .btn:active { transform:none; }
