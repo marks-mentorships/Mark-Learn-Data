@@ -24,7 +24,7 @@ assert.deepEqual(commands(['  db:', '    a: 1', '  app:  # b']), ['  db:\n    a:
 // the short name of a box, for the list of boxes and the sheet list: "put it together: check, save the plan" is "put it together"
 const short = title => title.split(/: | \(/)[0];
 assert.equal(short('tables and time windows (DuckDB)'), 'tables and time windows');
-const firstBoxes = new Map(); // course slug: the names of the first three boxes of its sheet
+const firstBoxes = new Map(); // course slug: the names of the first two or three boxes of its sheet
 const credit = `  <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>`;
@@ -46,7 +46,8 @@ for (const c of courses) {
   let sheet;
   vm.runInNewContext(readFileSync(join(SHEETS, c.slug, 'src/sheet.js'), 'utf8'), { csSheet: s => { sheet = s; } });
   assert.ok(sheet?.boxes?.length, c.slug + ': src/sheet.js does not call csSheet');
-  firstBoxes.set(c.slug, sheet.boxes.slice(0, 3).map(b => short(b.title)).join(', '));
+  const names = sheet.boxes.slice(0, 3).map(b => short(b.title));
+  firstBoxes.set(c.slug, (names.join(', ').length > 60 ? names.slice(0, 2) : names).join(', ')); // two lines on a phone
   const name = `${c.title} cheat sheet`;
   const about = `The ${name} as text you can copy: ${sheet.boxes.reduce((n, b) => n + b.items.length, 0)} commands and patterns from the course. Also a one-page PDF to print.`;
   let n = 0;
@@ -120,9 +121,7 @@ ${head('../', 'cheatsheets/')}
 <title>Cheat sheets | Learn Data</title>
 ${share('Cheat sheets', description, 'cheatsheets/')}
 <style>
-main { padding-top:16px; }
-h1 { font-size:2.6rem; margin:0; }
-@media (max-width:560px) { h1 { font-size:2.1rem; } }
+h1 { margin:0; }
 .lede { max-width:none; margin:0; font-size:1rem; }
 .top { display:grid; gap:8px; margin:0 0 12px; }
 .find { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
@@ -152,6 +151,7 @@ ${nav('../', 'cheatsheets/')}
   <div class="top">
     <h1><span class="hi">Cheat sheets</span></h1>
     <p class="lede">${description}</p>
+    <noscript><style>.find { display:none; }</style></noscript><!-- the search needs JavaScript -->
     <form class="find" action="../search/" role="search">
       <label for="q">find a command in any sheet</label>
       <input id="q" name="q" type="search" autocomplete="off" required>

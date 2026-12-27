@@ -32,9 +32,9 @@ dl, dd { margin:0; }
   section:not(.wide) .apart dd { grid-area:1 / 2; margin-right:64px; }
 }
 /* the entry a search result links to */
-.entry:target { position:relative; }
-.entry:target pre { border-color:var(--violet); }
-.entry:target::before { content:""; position:absolute; inset:-4px -8px; background:var(--hi); border-radius:var(--soft); opacity:0; pointer-events:none; animation:seen var(--dur-reveal) var(--ease-in) 1s backwards; }
+.entry:target { position:relative; isolation:isolate; }
+.entry:target pre { border-color:var(--violet); background-color:var(--bg); }
+.entry:target::before { content:""; position:absolute; inset:-4px -8px; z-index:-1; background:var(--hi); border-radius:var(--soft); opacity:0; pointer-events:none; animation:seen var(--dur-reveal) var(--ease-in) 1s backwards; }
 @keyframes seen { from { opacity:1; } }
 /* a click on a box copies it too (page.js), and the box blinks */
 .copies { cursor:pointer; }
