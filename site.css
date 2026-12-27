@@ -192,6 +192,9 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
   color: var(--ink);
   background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%) center / 100% 1.5em no-repeat;
 }
+@media (max-width: 640px) { /* in the phone menu the mark is a whole row, so it lines up with the other rows and starts under the word */
+  .site-header .site-nav a[aria-current] { margin-inline: 0; padding-inline: 4px; background-image: linear-gradient(var(--hi), var(--hi)); }
+}
 
 /* .brand-short: a second, short name in .brand, shown on phones only, where the full name is for screen readers (aria-hidden on the short one) */
 .brand .brand-short { display: none; }
@@ -200,7 +203,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 }
 
 /* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
-   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · one-on-one</span></a> */
 .eco-bar {
   position: relative;
   z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
@@ -287,6 +290,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
   .btn-quiet { min-height: 0; padding: 0; }
   .lift { transform: none !important; }
   .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  .js-reveal [data-reveal] { transition: none; } /* shown at once: the paper does not wait for a fade */
   details[open] > :not(summary) { animation: none; }
   details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when no script opened them */
 }
@@ -333,7 +337,7 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 /* mentor call: at the end of comics, lessons and the catalogue */
 .mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
 .mentor-call p { flex:1 1 300px; margin:0; font-size:22px; }
-.mentor-call small { display:block; color:var(--grey); font-size:var(--fs-body); }
+.mentor-call small { display:block; color:var(--grey); font:var(--fs-small)/1.5 var(--body); } /* in the handwriting font "1:1" reads like "11" */
 
 /* footer */
 .site-footer { border-top:2px solid var(--ink); margin-top:40px; padding:24px 16px 40px; text-align:center; color:var(--grey); font-size:17px; }
@@ -397,7 +401,6 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
   .site-nav.is-open { visibility:visible; opacity:1; pointer-events:auto; transform:none; }
   .site-nav a { padding:0 4px; min-height:48px; border-bottom:1px solid rgba(17,17,17,0.12); }
   .site-nav a:last-child { border-bottom:none; }
-  .site-header .site-nav a[aria-current] { margin-inline:0; padding-inline:4px; } /* in line with the other rows */
   .header-actions { gap:8px; flex-shrink:0; }
   .header-actions .btn { padding:8px; font-size:16px; }
   .privacy a, .privacy .linklike { display:block; width:fit-content; min-height:44px; margin:0 auto; line-height:44px; } /* a row each, so no tap area covers the next link */
@@ -410,5 +413,4 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 @media print {
   .site-header { position:static; }
   .consent, .mentor-call, .cmd .copy { display:none !important; }
-  .js-reveal [data-reveal] { transition:none; } /* shown at once: the paper does not wait for a fade */
 }
