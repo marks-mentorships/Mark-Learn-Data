@@ -24,28 +24,76 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* home page only: what site.css does not cover */
-.card .cover { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); margin:0 0 12px; }
-.card h2 { font-size:2.1rem; margin:0 0 4px; }
-.card h2 a { text-decoration:none; }
-.credit { color:var(--grey); font-size:.95rem; }
-.doors, .covers { list-style:none; padding:0; display:grid; gap:16px; margin:0 0 48px; }
-/* fixed column counts that divide the item count (6 doors, 6 covers), so no row ends with a lone card */
-.doors { grid-template-columns:repeat(3,1fr); }
-@media (max-width:760px) { .doors { grid-template-columns:repeat(2,1fr); } }
-@media (max-width:440px) { .doors { grid-template-columns:1fr; } }
-.doors li { border:2px solid var(--ink); border-radius:var(--sketch); padding:10px 18px 12px; }
-.doors a { font-family:var(--hand); font-size:1.5rem; }
-.doors span { display:block; color:var(--grey); }
-.covers { grid-template-columns:repeat(3,1fr); margin:12px 0; }
-@media (max-width:560px) { .covers { grid-template-columns:repeat(2,1fr); } }
+main { max-width:1100px; padding-top:32px; }
+main > h1 { text-wrap:balance; font-size:var(--fs-h1); margin:0 0 8px; }
+main > .lede { margin:0 0 20px; }
+main > section { margin:0 0 var(--sp-8); }
+main h2 { margin:0 0 4px; }
+.meta { margin:0 0 16px; }
+ul, ol { list-style:none; padding:0; margin:0; }
+/* the highlighter is its own layer, so that it can be swiped in */
+.swipe { position:relative; display:inline-block; isolation:isolate; padding:0 .2em; }
+.swipe::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--hi); border-radius:var(--soft); transform-origin:left; }
+
+/* The one filled button. For a reader with a saved place, site.js puts "continue" in a second .lede: it takes the place of the first button, on the same row. */
+.start, main > .lede + .lede .btn { background:var(--ink); color:var(--bg); }
+.start:hover, main > .lede + .lede .btn:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); }
+main > .lede + .lede { display:inline-block; margin:0 12px 8px 0; }
+.actions { display:inline-flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin:0 0 8px; }
+main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
+.proof { margin:0 0 20px; }
+
+/* 3 in a row, or a list on a phone: never 2, so no row ends with a lone card */
+.steps, .courses ul { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.steps li, .courses li { margin:0; padding:12px 16px 14px; }
+.steps img { display:block; width:100%; aspect-ratio:1200/782; object-fit:cover; object-position:bottom; } /* cuts the title off the drawing: it is the heading below */
+.steps li:nth-child(2) img { clip-path:inset(3% 0 0); } /* the tail of the y in that title */
+.steps h2, .courses h3 { font-size:var(--fs-h3); margin:8px 0 2px; }
+.steps h2 a, .courses h3 a { text-decoration:none; }
+.steps p, .courses li p { margin:0; font-size:1rem; line-height:1.5; }
+.steps p { color:var(--grey); }
+.courses li .meta { margin-top:8px; }
+.doors { display:flex; align-items:center; gap:0 8px; margin:8px 0 var(--sp-8); }
+
+.more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; max-width:none; margin:20px 0 0; }
+.covers { display:grid; grid-template-columns:repeat(6,1fr); gap:20px 16px; } /* 6 covers: 6, 3 or 2 in a row */
 .covers img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); margin:0 0 4px; }
-.covers li { font-family:var(--hand); line-height:1.35; }
-.covers .title { display:block; }
-.covers .pdf { color:var(--grey); }
-.intro { margin:0 0 48px; }
-.intro video { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
-.comics { margin:0 0 48px; }
-.comics h2 { font-size:2.1rem; margin:0 0 4px; }
+.covers li { font-family:var(--hand); font-size:var(--fs-ui); line-height:1.35; }
+.videos video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:2px solid var(--ink); border-radius:var(--soft); }
+#how-it-works { scroll-margin-top:120px; } /* 16px more than elsewhere: the reveal moves it up after the jump */
+.videos, .all-videos { margin-bottom:0; }
+.credit { color:var(--grey); font-size:var(--fs-small); }
+.videos .credit { margin-top:4px; }
+
+.deck { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; }
+.deck img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); }
+.deck p { margin:4px 0 0; }
+.deck .more { margin-top:12px; }
+
+@media (max-width:900px) { .covers { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:640px) {
+  main { padding-top:20px; }
+  .steps, .courses ul { grid-template-columns:1fr; gap:14px; }
+  .steps li { display:grid; grid-template-columns:128px 1fr; gap:0 14px; align-items:center; padding:10px 14px; }
+  .steps h2 { font-size:20px; margin-top:0; }
+  .steps p { font-size:var(--fs-small); line-height:1.4; }
+  .proof { font-size:var(--fs-small); }
+  .actions .btn-quiet, .more .btn-quiet { margin-left:-8px; } /* on a row of its own, its text starts where the button does */
+  .doors { flex-wrap:wrap; justify-content:space-between; }
+  .doors .or { width:100%; }
+  .covers { grid-template-columns:repeat(2,1fr); }
+  .deck { grid-template-columns:1fr; gap:12px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* the first screen comes in once, top to bottom: 720 ms in all. "backwards" lets go of the transform afterwards, for the hover */
+  @keyframes hero-in { from { opacity:0; transform:translateY(12px); } }
+  @keyframes hero-swipe { from { transform:scaleX(0); } }
+  main > h1, main > .lede, .actions, .proof, .steps { animation:hero-in var(--dur-reveal) var(--ease-out) backwards; }
+  main > .lede { animation-delay:80ms; }
+  main > .lede + .lede, .actions { animation-delay:160ms; }
+  .proof, .steps { animation-delay:240ms; }
+  .swipe::before { animation:hero-swipe var(--dur-slow) var(--ease-out) 400ms backwards; }
+}
 </style>
 </head>
 <body>
@@ -75,64 +123,94 @@
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <h1><span class="hi">Learn Data</span></h1>
-  <p class="lede">Learn how data work is done, from free hand-drawn comics, a slide deck and hands-on courses you run in your own terminal.</p>
+  <h1>Learn how data work is done, <span class="swipe">one comic</span> at a time</h1>
+  <p class="lede">Free hand-drawn comics, then hands-on courses you run in your own terminal.</p>
+  <p class="actions"><a class="btn hand start" href="comics/analytics-stack/">start with the first comic&nbsp;→</a> <a class="btn-quiet" href="#how-it-works">watch how it works, 23 s</a></p>
+  <p class="meta proof"><!-- count:comics -->45<!-- /count --> free comics · <!-- count:courses -->17<!-- /count --> courses · <!-- count:sheets -->17<!-- /count --> cheat sheets</p>
 
+  <ol class="steps">
+    <li class="card lift"><img src="assets/drawings/path-1.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="comics/analytics-stack/">1. Read the comic</a></h2><p>New to data? Read the analytics stack first: 48 pages.</p></div></li>
+    <li class="card lift"><img src="assets/drawings/path-2.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="courses/">2. Run the course</a></h2><p>In your own terminal, with exercises that check your work.</p></div></li>
+    <li class="card lift"><img src="assets/drawings/path-3.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="cheatsheets/">3. Keep the cheat sheet</a></h2><p>One page per course: the commands you look up afterwards.</p></div></li>
+  </ol>
   <ul class="doors">
-    <li><a href="comics/analytics-stack/">Start here</a><span>New to data? Read the analytics stack comic first: 48 pages.</span></li>
-    <li><a href="courses/">Courses</a><span>The learning path: what to take, in what order, and how to start.</span></li>
-    <li><a href="comics/">Comics</a><span>One story per tool, about a new data analyst called an.</span></li>
-    <li><a href="cheatsheets/">Cheat sheets</a><span>One page per course: the commands you look up afterwards.</span></li>
-    <li><a href="decks/analytics-stack/">Deck</a><span>The whole analytics stack in one set of slides.</span></li>
-    <li><a href="glossary/">Glossary</a><span>Data and tooling words in plain English.</span></li>
+    <li class="or hand">or go straight to</li>
+    <li><a class="btn-quiet" href="comics/">all comics</a></li>
+    <li><a class="btn-quiet" href="decks/analytics-stack/">the deck</a></li>
+    <li><a class="btn-quiet" href="glossary/">the glossary</a></li>
   </ul>
 
-  <section class="intro">
-    <h2>See how it works</h2>
-    <p class="meta">23 seconds, with music. A new analyst gets a question from the founder, reads the SQL comic, runs a query in the lesson and answers.</p>
-    <video controls playsinline preload="none" poster="assets/video/learn-data.jpg" width="1920" height="1080" aria-label="Video: a new analyst answers a first question with a comic and a lesson"><source src="assets/video/learn-data.mp4" type="video/mp4"><a href="assets/video/learn-data.mp4">Watch the video</a></video>
-    <p class="credit">Music: "Happy Beats / Business Moves Vol. 9" by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed.</p>
+  <section class="comics">
+    <h2>Read a comic</h2>
+    <p class="meta">One story per tool, about a new data analyst called an.</p>
+    <ul class="covers" data-reveal-group>
+      <li class="lift"><img src="courses/covers/analytics-stack.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/analytics-stack/">The analytics stack</a></li>
+      <li class="lift"><img src="courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/terminal/">The terminal</a></li>
+      <li class="lift"><img src="courses/covers/git-github.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/git-github/">Git and GitHub</a></li>
+      <li class="lift"><img src="courses/covers/sql.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/sql/">SQL</a></li>
+      <li class="lift"><img src="courses/covers/python.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/python/">Python for data</a></li>
+      <li class="lift"><img src="courses/covers/docker.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/docker/">Docker</a></li>
+    </ul>
+    <p class="more"><a class="btn hand" href="comics/">all <!-- count:comics -->45<!-- /count --> comics</a> <a class="btn-quiet" href="comics/#concepts">short comics, 12 pages each</a> <a class="btn-quiet" href="pdfs/comic-covers.pdf" download>all covers in one PDF (9 MB)</a></p>
   </section>
 
+<!-- courses -->
+<section class="courses">
+  <h2>Take a course</h2>
+  <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
+  <ul data-reveal-group>
+    <li class="card lift">
+      <h3><a class="stretched" href="courses/terminal/">1. Terminal</a></h3>
+      <p>Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.</p>
+      <p class="meta">8 stages · 9 lessons · 24 exercises</p>
+    </li>
+    <li class="card lift">
+      <h3><a class="stretched" href="courses/git-github/">2. Git and GitHub</a></h3>
+      <p>Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.</p>
+      <p class="meta">12 stages · 17 lessons · 35 exercises</p>
+    </li>
+    <li class="card lift">
+      <h3><a class="stretched" href="courses/sql/">3. SQL</a></h3>
+      <p>From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.</p>
+      <p class="meta">10 stages · 20 lessons · 36 exercises</p>
+    </li>
+  </ul>
+  <p class="more"><a class="btn hand" href="courses/">see the learning path: all 17</a></p>
+</section>
+<!-- /courses -->
 <!-- video -->
 <section>
-  <h2>Watch a concept in 2 minutes</h2>
-  <p class="meta">It plays here, from YouTube. Nothing is loaded from YouTube until you press play.</p>
-<div class="videos">
+  <h2>Watch it</h2>
+  <p class="meta">How the site works, and one concept in 2 minutes.</p>
+<div class="videos" data-reveal-group>
+  <div id="how-it-works">
+    <video controls playsinline preload="none" poster="assets/video/learn-data.webp" width="960" height="540" aria-label="Video: a new analyst answers a first question with a comic and a lesson"><source src="assets/video/learn-data.mp4" type="video/mp4"><a href="assets/video/learn-data.mp4">Watch the video</a></video>
+    <h3>See how it works</h3>
+    <p>23 seconds, with music. A new analyst gets a question from the founder, reads the SQL comic, runs a query in the lesson and answers.</p>
+    <p class="credit">Music: "Happy Beats / Business Moves Vol. 9" by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed.</p>
+  </div>
   <div>
     <a class="yt" href="https://www.youtube.com/watch?v=WusooO0yE-I" data-video="WusooO0yE-I" aria-label="play the video: ETL vs ELT: where do you put the T?"><img src="videos/etl-vs-elt.webp" width="960" height="540" loading="lazy" alt=""></a>
     <h3>ETL vs ELT: where do you put the T?</h3>
     <p>Clean the rows before the warehouse, or load them raw and clean them inside. <a href="comics/etl-vs-elt/">Read the comic<span class="sr"> ETL vs ELT: where do you put the T?</span></a></p>
+    <p class="credit">It plays here, from YouTube. Nothing is loaded from YouTube until you press play.</p>
   </div>
 </div>
-<p class="all-videos"><a class="btn hand" href="videos/">show all 8 videos</a></p>
+<p class="more all-videos"><a class="btn hand" href="videos/">show all 8 videos</a></p>
 </section>
 <!-- /video -->
-  <section class="comics">
-    <h2>Read a comic</h2>
-    <p class="meta">New to data? Start with the first one. <a href="comics/">All comics, and what each one is about</a>. <a href="comics/#concepts">Short comics, 12 pages each</a>. <a href="pdfs/comic-covers.pdf" download>All 45 covers in one PDF</a> (9 MB)</p>
-    <ul class="covers">
-      <li><a href="comics/analytics-stack/" tabindex="-1" aria-hidden="true"><img src="courses/covers/analytics-stack.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/analytics-stack/">The analytics stack</a> <a class="pdf" href="pdfs/the-analytics-stack-comic.pdf" download>PDF<span class="sr"> of The analytics stack</span></a></li>
-      <li><a href="comics/terminal/" tabindex="-1" aria-hidden="true"><img src="courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/terminal/">The terminal</a> <a class="pdf" href="pdfs/terminal-comic.pdf" download>PDF<span class="sr"> of The terminal</span></a></li>
-      <li><a href="comics/git-github/" tabindex="-1" aria-hidden="true"><img src="courses/covers/git-github.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/git-github/">Git and GitHub</a> <a class="pdf" href="pdfs/git-github-comic.pdf" download>PDF<span class="sr"> of Git and GitHub</span></a></li>
-      <li><a href="comics/sql/" tabindex="-1" aria-hidden="true"><img src="courses/covers/sql.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/sql/">SQL</a> <a class="pdf" href="pdfs/sql-comic.pdf" download>PDF<span class="sr"> of SQL</span></a></li>
-      <li><a href="comics/python/" tabindex="-1" aria-hidden="true"><img src="courses/covers/python.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/python/">Python for data</a> <a class="pdf" href="pdfs/python-comic.pdf" download>PDF<span class="sr"> of Python for data</span></a></li>
-      <li><a href="comics/docker/" tabindex="-1" aria-hidden="true"><img src="courses/covers/docker.webp" width="480" height="640" loading="lazy" alt=""></a><a class="title" href="comics/docker/">Docker</a> <a class="pdf" href="pdfs/docker-comic.pdf" download>PDF<span class="sr"> of Docker</span></a></li>
-    </ul>
-  </section>
-
-  <article class="card">
-    <a href="decks/analytics-stack/"><img class="cover" src="decks/analytics-stack/cover.webp" width="1480" height="833" loading="lazy" alt="Cover slide of the deck The analytics stack, drawn."></a>
-    <h2><a href="decks/analytics-stack/">The analytics stack, drawn</a></h2>
-    <p class="meta">47 slides · <a href="pdfs/the-analytics-stack-drawn.pdf" download>PDF</a></p>
-    <p>A talk for people getting into data: how data gets from your apps to a dashboard, following the book's five chapters: a high-level overview, centralizing data, data modeling for analytics, using data, and the end.</p>
-    <p class="credit">Based on the ideas in <a href="https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf">The Analytics Setup Guidebook</a> by Holistics.</p>
+  <article class="deck">
+    <img src="decks/analytics-stack/cover.webp" width="1480" height="833" loading="lazy" alt="Cover slide of the deck The analytics stack, drawn.">
+    <div>
+      <h2>The analytics stack, drawn</h2>
+      <p>A talk for people getting into data: how data gets from your apps to a dashboard.</p>
+      <p class="credit">Based on the ideas in <a href="https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf">The Analytics Setup Guidebook</a> by Holistics. Not affiliated with Holistics.</p>
+      <p class="more"><a class="btn hand" href="decks/analytics-stack/">open the deck</a> <a class="btn-quiet" href="pdfs/the-analytics-stack-drawn.pdf" download>47 slides · PDF</a></p>
+    </div>
   </article>
 
   <footer>
-    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Not affiliated with Holistics.</p>
-    <p><a href="https://github.com/marks-mentorships/learn-data">GitHub</a></p>
-    <p>Code is MIT, drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
+    <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>, on <a href="https://github.com/marks-mentorships/learn-data">GitHub</a>. Code is MIT, drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>
 </main>
 <!-- chrome:bottom -->

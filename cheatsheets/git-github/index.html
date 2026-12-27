@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Git and GitHub cheat sheet</span></h1>
   <p class="lede">Git 2.34 or newer and the gh CLI, on Mac or Windows with WSL.</p>
-  <p class="links"><a href="../../pdfs/git-github-cheatsheet.pdf" download>PDF<span class="sr"> of the Git and GitHub cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Git and GitHub cheat sheet</span></a> · <a href="../../courses/git-github/">the course<span class="sr">: Git and GitHub</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/git-github-cheatsheet.pdf" download>PDF<span class="sr"> of the Git and GitHub cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Git and GitHub cheat sheet</span></a> · <a class="hit" href="../../courses/git-github/">the course<span class="sr">: Git and GitHub</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. make commits</a>
+    <a href="#box-2">2. read history</a>
+    <a href="#box-3">3. undo</a>
+    <a href="#box-4">4. branches and conflicts</a>
+    <a href="#box-5">5. GitHub and pull requests</a>
+    <a href="#box-6">6. tidy up and rescue</a>
+    <a href="#box-7">7. speed up, release, automate</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. make commits</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>git init</code></pre></dt><dd>make this folder a repo</dd></div>
@@ -68,7 +77,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. read history</h2>
     <dl>
       <div class="entry" id="e5"><dt><pre><code>git log --oneline --graph --all</code></pre></dt><dd>every branch, one line per commit</dd></div>
@@ -78,7 +87,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. undo</h2>
     <dl>
       <div class="entry" id="e9"><dt><pre><code>git restore plan.txt</code></pre></dt><dd>throw away unstaged edits. no undo</dd></div>
@@ -89,7 +98,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. branches and conflicts</h2>
     <dl>
       <div class="entry" id="e14"><dt><pre><code>git switch -c add-footer</code></pre></dt><dd>make a branch and move to it</dd></div>
@@ -102,7 +111,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. GitHub and pull requests</h2>
     <dl>
       <div class="entry" id="e21"><dt><pre><code>git push -u origin add-about</code></pre></dt><dd>first push of a branch</dd></div>
@@ -114,7 +123,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. tidy up and rescue</h2>
     <dl>
       <div class="entry apart" id="e26"><dt><pre><code>git stash -u</code></pre>
@@ -131,7 +140,7 @@ git bisect reset</code></pre></dt><dd>find the bad commit, then go back</dd></di
     </dl>
   </section>
 
-  <section>
+  <section id="box-7">
     <h2>7. speed up, release, automate</h2>
     <dl>
       <div class="entry" id="e32"><dt><pre><code>git worktree add ../hotfix hotfix</code></pre></dt><dd>a second folder for another branch</dd></div>

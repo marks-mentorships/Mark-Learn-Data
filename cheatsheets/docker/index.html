@@ -56,9 +56,17 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Docker cheat sheet</span></h1>
   <p class="lede">Docker Engine 24+ and Compose 2.20+. Mac, or Windows with WSL (Ubuntu).</p>
-  <p class="links"><a href="../../pdfs/docker-cheatsheet.pdf" download>PDF<span class="sr"> of the Docker cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Docker cheat sheet</span></a> · <a href="../../courses/docker/">the course<span class="sr">: Docker</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/docker-cheatsheet.pdf" download>PDF<span class="sr"> of the Docker cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Docker cheat sheet</span></a> · <a class="hit" href="../../courses/docker/">the course<span class="sr">: Docker</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. run containers</a>
+    <a href="#box-2">2. look inside</a>
+    <a href="#box-3">3. ports, variables, data</a>
+    <a href="#box-4">4. write a Dockerfile</a>
+    <a href="#box-5">5. compose.yaml</a>
+    <a href="#box-6">6. run a stack and clean up</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. run containers</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>docker pull alpine:3.25.1</code></pre></dt><dd>download an image. starts nothing</dd></div>
@@ -72,7 +80,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. look inside</h2>
     <dl>
       <div class="entry apart" id="e7"><dt><pre><code>docker logs --tail 20 web</code></pre>
@@ -85,7 +93,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. ports, variables, data</h2>
     <dl>
       <div class="entry" id="e12"><dt><pre><code>-p 127.0.0.1:18088:80</code></pre></dt><dd>run flag: your port to container port</dd></div>
@@ -101,7 +109,7 @@ docker run -d --name db --network lab \
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. write a Dockerfile</h2>
     <dl>
       <div class="entry" id="e18"><dt><pre><code>FROM python:3.13.18-slim-bookworm
@@ -118,7 +126,7 @@ CMD [&quot;--city&quot;, &quot;Hanoi&quot;]</code></pre></dt><dd>words after the
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. compose.yaml</h2>
     <dl>
       <div class="entry" id="e23"><dt><pre><code>services:
@@ -141,7 +149,7 @@ volumes:
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. run a stack and clean up</h2>
     <dl>
       <div class="entry" id="e25"><dt><pre><code>docker compose up -d --build</code></pre></dt><dd>start. --build picks up new code</dd></div>
