@@ -242,12 +242,15 @@ function home() {
     courses: data.length,
     sheets: data.filter(c => existsSync(join(ROOT, 'cheatsheets', c.slug, 'sheet.png'))).length,
   };
+  const onHome = data.slice(0, 3);
+  // site.js reads the pages for one system from these cards, so that "continue" does not name one for the other system
+  assert.ok(data.every(c => onHome.includes(c) || !others.get(c.slug)), 'a course with pages for one system is not on the home page');
   const block = `<!-- courses -->
 <section class="courses">
   <h2>Take a course</h2>
   <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
   <ul data-reveal-group>
-${data.slice(0, 3).map((c, i) => `    <li class="card lift">
+${onHome.map((c, i) => `    <li class="card lift"${others.get(c.slug) ?? ''}>
       <h3><a class="stretched" href="courses/${c.slug}/">${i + 1}. ${esc(c.title)}</a></h3>
       <p>${esc(c.description)}</p>
       <p class="meta">${countsLine(c.counts ?? {}, { stages: 'stage', lessons: 'lesson', exercises: 'exercise' })}</p>

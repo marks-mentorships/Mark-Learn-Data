@@ -185,7 +185,8 @@
   // two have a start button that becomes it. The catalogue also says how much of each course was read. A course page has a tick at
   // each lesson read, says how many of each stage, and closes the stages the reader is not in.
   function list() {
-    var button = document.querySelector('a.start'), line = document.createElement('p'), link = button || document.createElement('a');
+    var home = document.querySelector('.doors'), button = home ? null : document.querySelector('a.start'); // the start button of the home page stays what it is
+    var line = document.createElement('p'), link = button || document.createElement('a');
     var start = { path: link.getAttribute('href'), text: link.textContent };
     if (!button) {
       line.className = 'lede';
@@ -213,9 +214,14 @@
         stage.querySelector('summary .meta').textContent = read ? read + ' of ' + all + ' read' : all + ' to read';
       });
       if (button) return buttonTo(saved, skip);
+      document.querySelectorAll('li[data-mac], li[data-wsl]').forEach(function (card) { skip = skip.concat(others(card, card.querySelector('h3 a'), saved)); });
       var place = placeOf(saved, skip);
       line.hidden = !place;
       if (place) to(place.path, 'continue: ' + place.course + ' · ' + place.title);
+    }
+    function others(names, course, saved) { // the pages of a course for the other system, from its card
+      var folder = new URL('lessons/', course.href).pathname;
+      return notMine(pages(names.dataset.mac, folder), pages(names.dataset.wsl, folder), saved.read);
     }
     function placeOf(saved, skip) {
       return saved.last.find(function (at) {
@@ -232,8 +238,8 @@
         var course = card.querySelector('h3 a'), seen = card.querySelector('.seen');
         if (!seen) { elsewhere = elsewhere || course; return; }
         var folder = new URL('lessons/', course.href).pathname;
-        var others = notMine(pages(seen.dataset.mac, folder), pages(seen.dataset.wsl, folder), saved.read), all = parseInt(seen.dataset.of, 10) - others.length;
-        skip = skip.concat(others);
+        var left = others(seen, course, saved), all = parseInt(seen.dataset.of, 10) - left.length;
+        skip = skip.concat(left);
         // a lesson that is gone can still be in the list
         var read = Math.min(all, Object.keys(saved.read).filter(function (path) { return path.indexOf(folder) === 0; }).length);
         seen.hidden = !read;
