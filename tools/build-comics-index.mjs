@@ -14,26 +14,26 @@ const ROOT = resolve(HERE, '..');
 const COMICS = join(ROOT, 'comics');
 const SITE = 'https://marklearndata.com/';
 
-// the long comics, one line each, condensed from the story in comics/<slug>/BRIEF.md
+// the long comics, one line each, condensed from the story in comics/<slug>/BRIEF.md: 44 letters or less, two lines on a phone
 const ABOUT = {
-  'analytics-stack': 'an, a first data analyst, learns how data gets from the app to a dashboard.',
-  terminal: 'an opens a terminal for the first time and works up to a first pull request.',
-  'git-github': 'an stops naming files final_v2 and learns to save, undo, branch and review with Git and GitHub.',
-  snowflake: 'The company picks Snowflake, and an learns to run it without a surprise bill.',
-  'ai-agents': 'an uses an AI agent, builds one, fences it in and measures how often it is right.',
-  dbt: 'A folder of loose SQL scripts becomes a tested dbt project that runs every night.',
-  airflow: 'Cron scripts become Airflow pipelines that run in order, retry and raise the alarm.',
-  spark: 'A view log too big for one laptop teaches an how Spark works in pieces.',
-  sql: 'an asks the booking database questions, from a first SELECT to window functions and query plans.',
-  python: 'an turns a spreadsheet chore into a tested Python script that is safe to run every night.',
-  docker: 'A report that only runs on one laptop gets an image, a volume and a Compose file.',
-  ingestion: 'an loads files and an API into the warehouse so that a second run changes nothing.',
-  'data-modeling': 'Three joins for every question become a star schema with a stated grain.',
-  dashboards: 'Two dashboards disagree on revenue, and an learns to define a number once and test it.',
-  streaming: 'Bookings arrive as events, and an learns topics, consumer groups and how to store each one once.',
-  terraform: 'Infrastructure made by hand becomes Terraform code that an can plan, review and apply.',
-  cicd: 'Checks that someone forgot to run become a pipeline that runs on every pull request.',
-  capstone: 'an builds one stack end to end: API to warehouse to dbt to a dashboard, run every day.',
+  'analytics-stack': 'How data gets from the app to a dashboard.',
+  terminal: 'From the first prompt to a pull request.',
+  'git-github': 'Save, undo, branch and review with Git.',
+  snowflake: 'Run Snowflake without a surprise bill.',
+  'ai-agents': 'Build an agent, and check it is right.',
+  dbt: 'Loose SQL scripts become a tested project.',
+  airflow: 'Cron scripts become pipelines that retry.',
+  spark: 'A view log too big for one laptop.',
+  sql: 'From a first SELECT to window functions.',
+  python: 'A spreadsheet chore becomes a safe script.',
+  docker: 'A report that runs on more than one laptop.',
+  ingestion: 'Load it twice, and nothing changes.',
+  'data-modeling': 'Three joins become one star schema.',
+  dashboards: 'Two dashboards disagree on revenue.',
+  streaming: 'Bookings arrive as events. Store each once.',
+  terraform: 'Infrastructure you can plan and review.',
+  cicd: 'Checks that run on every pull request.',
+  capstone: 'One stack, from an API to a dashboard.',
 };
 
 const [series, concepts] = readFileSync(join(COMICS, 'reader.js'), 'utf8').split('const CONCEPTS')
@@ -135,9 +135,9 @@ ${head('../', 'comics/')}
   .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
   .shelf h3 { font-size:20px; }
   .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; display:grid; grid-template-columns:subgrid; align-items:center; }
-  .shelf > :first-child:nth-last-child(odd) .about { -webkit-line-clamp:7; }
 }
-@media (max-width:379px) { .shelves a { white-space:normal; text-align:center; line-height:1.2; } }
+#concepts .about { display:block; } /* the first sentence of the comic, whole */
+@media (max-width:379px) { .shelves a { white-space:normal; text-align:center; line-height:1.2; } .shelves a, .continue .btn { text-wrap:balance; } #stories .about { -webkit-line-clamp:3; } }
 @media (max-width:640px), (min-width:900px) { .shelves { --header:76px; } .shelves + section, #concepts { scroll-margin-top:160px; } }
 @media print { .continue { display:none; } .shelf .about { display:block; } }
 </style>
@@ -172,8 +172,8 @@ ${nav('../', 'comics/')}
   </script>
 
   <nav class="shelves chips" aria-label="Shelves">
-    <a href="#stories" aria-current="true">${series.length} stories · ${LONG} pages</a>
-    <a href="#concepts">${concepts.length} short · 12 pages</a>
+    <a href="#stories" aria-current="true">${series.length} stories&nbsp;· ${LONG} pages</a>
+    <a href="#concepts">${concepts.length} short&nbsp;· 12 pages</a>
   </nav>
 
   <section id="stories" aria-labelledby="stories-title">
