@@ -37,7 +37,7 @@ const cards = (list, up, h) => `<div class="videos">
 ${list.map(v => `  <div>
     ${player(v, up)}
     <${h}>${v.title}</${h}>
-    <p>${v.about}${v.comic ? ` <a href="${up}comics/${v.slug}/">Read the comic<span class="sr"> ${v.title}</span></a>` : ''}</p>
+    <p>${v.about}${v.comic ? ` <a class="hit" href="${up}comics/${v.slug}/">Read the comic<span class="sr"> ${v.title}</span></a>` : ''}</p>
   </div>`).join('\n')}
 </div>`;
 const NOTE = 'They play here, from YouTube. Nothing is loaded from YouTube until you press play.';
@@ -54,7 +54,7 @@ for (const v of VIDEOS.filter(v => v.comic)) {
   insert(`comics/${v.slug}/index.html`, '  <div class="pages">\n', `<section class="comic-video">
   <p class="hand">Or watch it in 2 minutes</p>
   ${player(v, '../../')}
-  <p class="meta">Plays from YouTube, once you press play. <a href="../../videos/">All videos</a></p>
+  <p class="meta">Plays from YouTube, once you press play. <a class="hit" href="../../videos/">All videos</a></p>
 </section>`);
 }
 
@@ -71,7 +71,7 @@ insert('index.html', '  <article class="deck">\n', `<section>
   <div>
     ${player(VIDEOS[0], '')}
     <h3>${VIDEOS[0].title}</h3>
-    <p>${VIDEOS[0].about} <a href="comics/${VIDEOS[0].slug}/">Read the comic<span class="sr"> ${VIDEOS[0].title}</span></a></p>
+    <p>${VIDEOS[0].about} <a class="hit" href="comics/${VIDEOS[0].slug}/">Read the comic<span class="sr"> ${VIDEOS[0].title}</span></a></p>
     <p class="credit">${NOTE.replace('They play', 'It plays')}</p>
   </div>
 </div>
