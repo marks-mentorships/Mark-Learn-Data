@@ -389,7 +389,7 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 @media (max-width:640px) {
   /* phones: one sticky row (brand · sections · button); the links are a drawer */
   .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; padding:2px 8px; font-size:16px; }
-  .site-header { flex-wrap:nowrap; gap:6px; }
+  .site-header { flex-wrap:nowrap; gap:6px; padding-top:17px; } /* the tap area of the eco bar reaches 17px down */
   .brand { font-size:16px; gap:6px; flex-shrink:0; }
   .brand span { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .brand img { width:36px; height:36px; }
