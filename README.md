@@ -130,7 +130,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A course's status, text or order (`tools/courses.config.json`) | everything from `build-catalogue.mjs` on |
 | The header, footer or banner (`tools/nav.mjs`) | everything |
 | A page added or removed | `build-sitemap.mjs` |
-| A new YouTube video (a line in `tools/build-videos.mjs`, a poster in `videos/`) | `build-videos.mjs` |
+| A new YouTube video (a line in `tools/build-videos.mjs`, a poster in `videos/`) | `build-videos.mjs`, `build-comics-index.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A cheat sheet (`cheatsheets/<slug>/src/sheet.js`) | `build-cheatsheets-index.mjs`, `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |

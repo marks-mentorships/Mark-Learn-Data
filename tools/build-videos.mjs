@@ -64,6 +64,9 @@ ${cards(VIDEOS.slice(0, 1), '', 'h3')}
 <p class="all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
 </section>`);
 
+// the page: the newest on top, across the whole row, then two in a row; an odd number starts with a row of three
+const [newest, ...older] = VIDEOS.toReversed();
+const SHOWN = VIDEOS.length > 12 ? 7 : older.length; // with the newest 8; a closed list holds the rest
 const description = `${VIDEOS.length} short videos about data, about 2 minutes each, made from the hand-drawn comics.`;
 const image = `${SITE}decks/analytics-stack/images/01-cover.png`;
 writeFileSync(join(ROOT, 'videos/index.html'), `<!doctype html>
@@ -84,13 +87,30 @@ ${head('../', 'videos/')}
 <meta property="og:image:height" content="1125">
 <meta property="og:image:alt" content="Cover of the deck The analytics stack, drawn.">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.videos { margin-bottom:32px; }
+.videos .hi { font-size:1.2rem; }
+@media (min-width:561px) {
+  .videos { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .videos > * { grid-column:span 3; }
+  .older .videos > :first-child:nth-last-child(odd), .older .videos > :first-child:nth-last-child(odd) + *, .older .videos > :first-child:nth-last-child(odd) + * + * { grid-column:span 2; }
+  .older .videos > :is(:first-child:nth-last-child(odd), :first-child:nth-last-child(odd) + *, :first-child:nth-last-child(odd) + * + *) a.yt::after { width:52px; line-height:36px; font-size:18px; }
+}
+</style>
 </head>
 <body>
 ${nav('../', 'videos/')}
 <main>
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. ${NOTE} New ones come out on <a href="${CHANNEL}">the YouTube channel</a>.</p>
-${cards(VIDEOS, '../', 'h2')}
+${cards([newest], '../', 'h2').replace('<h2>', '<h2><span class="hi">new</span> ')}
+<div class="older">
+${cards(older.slice(0, SHOWN), '../', 'h2')}${older.length > SHOWN ? `
+<details>
+<summary class="hand">show all ${VIDEOS.length} videos</summary>
+${cards(older.slice(SHOWN), '../', 'h2')}
+</details>` : ''}
+</div>
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>.</p>
   </footer>
