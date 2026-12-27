@@ -52,6 +52,7 @@ for (const c of comics) {
   assert.ok(c.pdf && c.pages, c.slug + ': no PDF link or no pages');
   // a new comic starts as a copy of another one: stop when a part of the page still belongs to that one
   assert.ok(html.includes(`<body data-comic="${c.slug}"`), c.slug + ': data-comic on <body> is not the folder name');
+  assert.equal(html.match(/<span class="title">([^<]*)/)?.[1], html.match(/<title>([^<|]*?) \|/)?.[1], c.slug + ': the bar holds the title of another comic');
   assert.ok([...html.matchAll(/content="https:\/\/marklearndata\.com\/comics\/([\w-]+)\//g)].every(m => m[1] === c.slug), c.slug + ': an og or twitter tag holds the address of another comic');
   assert.ok(pdfs.size === 1 && existsSync(join(ROOT, c.pdf)) && !comics.some(o => o !== c && o.pdf === c.pdf), c.slug + ': links more than one PDF, a missing one, or the PDF of another comic');
   c.course = html.match(/<body[^>]*\sdata-course="([\w-]+)"/)?.[1];
