@@ -37,7 +37,7 @@
 .sql-box:focus-visible, .sql-out table:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 @media (pointer:coarse) { .sql-box { font-size:16px; } } /* a phone zooms the page into a box with smaller letters */
 @media (max-width:560px) { .sql-out th, .sql-out td { padding:4px 6px; } } /* so that two columns fit a phone */
-.sql-wait { margin:12px 0 0; padding:0 14px; border:2px solid var(--grey); border-radius:var(--soft); }
+.sql-wait { display:flex; flex-direction:column; justify-content:space-evenly; margin:12px 0 0; padding:0 14px; border:2px solid var(--grey); border-radius:var(--soft); }
 .sql-wait i { display:block; height:10px; margin:14px 0; border-radius:var(--soft); background:var(--grey); opacity:.25; }
 .sql-wait i:nth-child(even) { width:70%; }
 .sql-lesson { margin:0 0 16px; }
@@ -169,6 +169,7 @@
       button.ariaDisabled = 'true';
       cell.style.minHeight = cell.offsetHeight + 'px'; // the page keeps its length: a shorter one would count as read to its end (site.js)
       out.replaceChildren();
+      wait.style.minHeight = printed && lesson.open ? printed.offsetHeight - 12 + 'px' : ''; // it fills the place of the printed result; 12 is its margin
       show(false, 'the lesson’s result');
       wait.hidden = false;
       status.textContent = loading || 'Running…';
