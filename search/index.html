@@ -17,11 +17,29 @@
 <style>
 label, #results a { font-family:var(--hand); }
 input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0; border:2px solid var(--ink); border-radius:var(--sketch); }
-#results { list-style:none; padding:0; }
-#results li { margin:0 0 18px; }
+#types { margin-top:12px; }
+#types .n { white-space:pre; }
+@media (min-width:701px) { #types { gap:6px; } #types button { padding:0 8px; font-size:16px; } } /* all seven in one row */
+#empty ul { flex-wrap:wrap; }
+#status { min-height:1.6em; margin:8px 0; color:var(--grey); }
+#results h2 { font-size:1.5rem; margin:24px 0 4px; }
+#results ul { list-style:none; margin:0; padding:0; }
+#results li { margin:0; padding:10px 0; }
+#results li + li { border-top:1px solid var(--line); }
 #results a { font-size:1.25rem; }
 #results .line a { text-underline-offset:.4em; } /* a cheat sheet line: keep the underline off its underscores */
+#results .line .tag { margin-top:6px; }
 #results p { margin:2px 0; color:var(--grey); }
+#results .btn-quiet { padding-left:0; }
+.command { display:flex; align-items:center; gap:8px; }
+.command + .command { margin-top:12px; }
+.command > :first-child { min-width:0; }
+.command code { font-size:1rem; white-space:pre-wrap; }
+.copy { flex:none; min-width:64px; min-height:44px; margin:-6px 0 -6px auto; text-align:right; font-family:var(--hand); font-size:1.05rem; } /* 64px: "copied" is wider than "copy" */
+/* the place of a result that is still loading: a bar for its title, one for its text */
+.skeleton li { height:102px; background:linear-gradient(var(--line) 0 0) 0 16px/45% 16px no-repeat, linear-gradient(var(--line) 0 0) 0 46px/90% 12px no-repeat; }
+h2 + .skeleton { margin-bottom:44px; } /* and of its button "show all" */
+@media (max-width:560px) { .skeleton li { height:171px; } }
 </style>
 </head>
 <body>
@@ -52,13 +70,24 @@ input { display:block; width:100%; font:inherit; padding:10px 14px; margin:4px 0
 <!-- /chrome:top -->
 <main>
   <h1><span class="hi">Search</span></h1>
-  <noscript><style>form { display:none; }</style><p>Search needs JavaScript. Browse the <a href="../comics/">comics</a>, <a href="../courses/">courses</a> or <a href="../glossary/">glossary</a> instead.</p></noscript>
+  <noscript><style>form, #empty { display:none; }</style><p>Search needs JavaScript. Browse the <a href="../comics/">comics</a>, <a href="../courses/">courses</a> or <a href="../glossary/">glossary</a> instead.</p></noscript>
   <form role="search">
     <label for="q">Lessons, cheat sheets, comics, slides, courses and terms</label>
     <input id="q" name="q" type="search" autocomplete="off" autofocus>
   </form>
+  <div id="empty">
+    <p>Type a word or a question, or try one of these.</p>
+    <ul class="chips">
+      <li><a href="?q=date_trunc">date_trunc</a></li>
+      <li><a href="?q=where+vs+having">where vs having</a></li>
+      <li><a href="?q=join">join</a></li>
+      <li><a href="?q=how+to+undo+a+commit">how to undo a commit</a></li>
+    </ul>
+  </div>
+  <div id="types" class="chips" role="group" aria-label="Show" hidden></div>
   <p id="status" role="status"></p>
-  <ul id="results"></ul>
+  <div id="results"></div>
+  <p id="said" class="sr" role="status"></p>
 </main>
 <script src="search.js"></script>
 <!-- chrome:bottom -->

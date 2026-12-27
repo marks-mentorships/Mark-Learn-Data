@@ -56,7 +56,7 @@ of the repo they come from. Copyright (c) 2026 Mark Pham.
 | https://marklearndata.com/courses/capstone/ | MIT |
 | https://github.com/marks-mentorships/learn_engine | MIT, also Copyright (c) 2026 Vu Trinh |
 
-`search/index.json` holds short extracts of all of the above, under the same terms.
+`search/index.json` and `search/index-more.json` hold short extracts of all of the above, under the same terms.
 
 ## The analytics stack deck and comic
 

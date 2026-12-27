@@ -1,4 +1,4 @@
-// Build search/index.json from the comics, decks, glossary page, cheat sheet pages, web lessons and course catalogue.
+// Build search/index.json and search/index-more.json (lessons and comics, the big part) from the comics, decks, glossary page, cheat sheet pages, web lessons and course catalogue.
 // Usage: node tools/build-search.mjs   (after build-glossary, build-catalogue, build-cheatsheets-index and sync-lessons)
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -12,9 +12,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...p) => readFileSync(join(ROOT, ...p), 'utf8');
 const dirs = p => readdirSync(join(ROOT, p), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', larr: '←', rarr: '→', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–', hellip: '…' };
-const text = html => html.replace(/<[^>]*>/g, '')
-  .replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (all, e) => e[0] === '#' ? String.fromCodePoint(Number('0' + e.slice(1))) : ENTITIES[e] ?? all)
-  .replace(/\s+/g, ' ').trim();
+const decode = html => html.replace(/<[^>]*>/g, '')
+  .replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (all, e) => e[0] === '#' ? String.fromCodePoint(Number('0' + e.slice(1))) : ENTITIES[e] ?? all);
+const text = html => decode(html).replace(/\s+/g, ' ').trim();
 assert.equal(text('<h2>a &amp; <code>&gt;&#62;&#x3e;</code></h2>'), 'a & >>>');
 // the search page's own code: how it splits text into words (words), which words it skips (filler), how it ranks (rank)
 const search = {};
@@ -56,13 +56,18 @@ for (const c of courses) {
 // cheat sheets: each sheet's page, and every line on it
 for (const c of courses) {
   const page = read('cheatsheets', c.slug, 'index.html');
-  const lines = [...page.matchAll(/<div class="entry[^"]*" id="(e\d+)"><dt><pre><code>([\s\S]*?)<\/code><\/pre><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)];
+  const lines = [...page.matchAll(/<div class="entry([^"]*)" id="(e\d+)"><dt><pre><code>([\s\S]*?)<\/code><\/pre><\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)];
   assert.equal(lines.length, page.split('<dt>').length - 1, c.slug + ': a cheat sheet entry is not in the shape this script reads');
   assert.ok(lines.length, c.slug + ': no entries on the cheat sheet page');
   const boxes = [...page.matchAll(/<h2>\d+\. (.*?)<\/h2>/g)].map(m => text(m[1]));
   entries.push({ t: 'sheet', n: c.title + ' cheat sheet', u: `cheatsheets/${c.slug}/`, s: boxes.join(' · ') });
   // an entry with a box for each command ('apart' in its sheet.js): a dot between them, so they do not read as one
-  for (const [, id, code, note] of lines) entries.push({ t: 'line', n: text(code.replaceAll('</pre>', ' · ')), u: `cheatsheets/${c.slug}/#${id}`, s: text(note), c: c.title });
+  for (const [, kind, id, code, note] of lines) {
+    const n = text(code.replaceAll('</pre>', ' · '));
+    // what the copy button gives, as on the sheet's page (cheatsheets/page.js): each box, its line breaks kept, its comments left out
+    const p = kind.includes('keys') ? [] : code.split('</pre>').map(box => decode(box.replace(/^\s*(?=<pre>)/, '')).replace(/ {2,}#.*/g, ''));
+    entries.push({ t: 'line', n, u: `cheatsheets/${c.slug}/#${id}`, s: text(note), c: c.title, ...(p.length === 1 && p[0] === n ? {} : { p }) });
+  }
 }
 
 // Lessons, in learning order: when two lessons match as well, the one a learner meets first is listed first.
@@ -89,9 +94,19 @@ for (const { slug, title: course } of courses.filter(c => c.webLessons)) {
   }
 }
 
-const json = '[\n' + entries.map(e => JSON.stringify(e)).join(',\n') + '\n]\n';
-assert.doesNotMatch(json, /&(ldquo|rdquo|lsquo|rsquo|mdash|ndash|hellip|amp|nbsp|#\d+);/, 'undecoded entity in the index');
-assert.doesNotMatch(json, new RegExp('marks-mentorships/' + PRIVATE), 'private repo link in the index');
+// The page ranks index.json as soon as it is here, and adds index-more.json when that arrives: LATER in search.js
+const later = e => e.t === 'lesson' || e.t === 'comic';
+const files = { 'index.json': entries.filter(e => !later(e)), 'index-more.json': entries.filter(later) };
+for (const [file, part] of Object.entries(files)) {
+  files[file] = '[\n' + part.map(e => JSON.stringify(e)).join(',\n') + '\n]\n';
+  assert.doesNotMatch(files[file], /&(ldquo|rdquo|lsquo|rsquo|mdash|ndash|hellip|amp|nbsp|#\d+);/, 'undecoded entity in the index');
+  assert.doesNotMatch(files[file], new RegExp('marks-mentorships/' + PRIVATE), 'private repo link in the index');
+}
+// the copy text: line breaks kept, a comment left out, a box each, nothing for keys to press
+const copy = (sheet, start) => entries.find(e => e.t === 'line' && e.u.startsWith(`cheatsheets/${sheet}/`) && e.n.startsWith(start))?.p;
+assert.deepEqual(copy('python', 'def stay_cost'), ['def stay_cost(price, nights, fee=150_000):\n    return price * nights + fee']);
+assert.deepEqual(copy('streaming', 'p.poll(0)'), ['p.poll(0)', 'p.flush()']);
+assert.ok(entries.some(e => e.p?.length === 0), 'keys: an entry of keys to press has nothing to copy');
 
 // self-check of the ranking: on five made-up entries, then on the real index
 const made = [
@@ -107,6 +122,7 @@ assert.equal(found('how do i undo a commit'), found('undo commit'), 'filler word
 assert.equal(found('what is a cte'), 'cte');
 assert.equal(found('how to'), 'message', 'a query of filler words only still searches');
 assert.equal(found('how to commit 5'), 'message revert line comic', 'a title that has the filler words comes first');
+assert.equal(search.rank([{ t: 'line', n: 'HAVING count(*) > 1', u: 'having', s: 'WHERE filters rows first' }], 'what is the difference between where and having').length, 1, 'words that only join a question are not required');
 assert.equal(found('revert'), 'revert line comic message', 'a title, then a cheat sheet line or shown text, then the text of a lesson');
 assert.equal(found('history'), 'revert message', 'a word a lesson uses often (k) beats one it uses once (b)');
 assert.equal(found('hash'), 'revert');
@@ -127,8 +143,13 @@ for (const [q, slug] of [['docker', 'docker'], ['batch vs streaming', 'batch-vs-
 assert.equal(top('brew install tree')[0]?.n, 'brew install tree · sudo apt install tree');
 assert.ok(search.rank(entries, 'coalesce').some(e => e.t === 'line' && e.c === 'SQL'), 'coalesce: the line of the SQL cheat sheet is not found');
 
-writeFileSync(join(ROOT, 'search/index.json'), json);
+assert.ok(top('where vs having').some(e => e.n === 'HAVING COUNT(*) >= 9'), 'where vs having: the HAVING line is not in the top 5');
+
 const count = {};
 for (const e of entries) count[e.t] = (count[e.t] ?? 0) + 1;
-// a phone downloads the gzipped size before the first result shows: watch it when you add text
-console.log(`search/index.json: ${entries.length} entries, ${Buffer.byteLength(json)} bytes, ${gzipSync(json).length} gzipped`, count);
+console.log(entries.length + ' entries', count);
+// a phone downloads the gzipped size of index.json before the first result shows: watch it when you add text
+for (const [file, json] of Object.entries(files)) {
+  writeFileSync(join(ROOT, 'search', file), json);
+  console.log(`search/${file}: ${Buffer.byteLength(json)} bytes, ${gzipSync(json).length} gzipped`);
+}
