@@ -1,4 +1,5 @@
-// Build videos/index.html, and put each video into the comic page it was made from and the first one into the home page.
+// Build videos/index.html, and put each video into the comic page it was made from, and the first one,
+// beside the film about the site (assets/video/), into the home page.
 // Usage: node tools/build-videos.mjs
 // To add a video: a line in VIDEOS (newest last) and its poster in videos/<slug>.webp (960x540).
 // The click that swaps a poster for the YouTube player is in site.js, its look in site.css.
@@ -51,19 +52,35 @@ function insert(path, before, block) {
 
 for (const v of VIDEOS.filter(v => v.comic)) {
   insert(`comics/${v.slug}/index.html`, '  <div class="pages">\n', `<section class="comic-video">
-  <p class="hand">Or watch it in 2 minutes:</p>
+  <p class="hand">Or watch it in 2 minutes</p>
   ${player(v, '../../')}
   <p class="meta">Plays from YouTube, once you press play. <a href="../../videos/">All videos</a></p>
 </section>`);
 }
 
-insert('index.html', '  <section class="comics">\n', `<section>
-  <h2>Watch a concept in 2 minutes</h2>
-  <p class="meta">${NOTE.replace("They play", "It plays")}</p>
-${cards(VIDEOS.slice(0, 1), '', 'h3')}
-<p class="all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
+insert('index.html', '  <article class="deck">\n', `<section>
+  <h2>Watch it</h2>
+  <p class="meta">How the site works, and one concept in 2 minutes.</p>
+<div class="videos" data-reveal-group>
+  <div id="how-it-works">
+    <video controls playsinline preload="none" poster="assets/video/learn-data.webp" width="960" height="540" aria-label="Video: a new analyst answers a first question with a comic and a lesson"><source src="assets/video/learn-data.mp4" type="video/mp4"><a href="assets/video/learn-data.mp4">Watch the video</a></video>
+    <h3>See how it works</h3>
+    <p>23 seconds, with music. A new analyst gets a question from the founder, reads the SQL comic, runs a query in the lesson and answers.</p>
+    <p class="credit">Music: "Happy Beats / Business Moves Vol. 9" by <a href="https://ende.app/en">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shortened and mixed.</p>
+  </div>
+  <div>
+    ${player(VIDEOS[0], '')}
+    <h3>${VIDEOS[0].title}</h3>
+    <p>${VIDEOS[0].about} <a href="comics/${VIDEOS[0].slug}/">Read the comic<span class="sr"> ${VIDEOS[0].title}</span></a></p>
+    <p class="credit">${NOTE.replace('They play', 'It plays')}</p>
+  </div>
+</div>
+<p class="more all-videos"><a class="btn hand" href="videos/">show all ${VIDEOS.length} videos</a></p>
 </section>`);
 
+// the page: the newest on top, across the whole row, then two in a row; an odd number starts with a row of three
+const [newest, ...older] = VIDEOS.toReversed();
+const SHOWN = VIDEOS.length > 12 ? 7 : older.length; // with the newest 8; a closed list holds the rest
 const description = `${VIDEOS.length} short videos about data, about 2 minutes each, made from the hand-drawn comics.`;
 const image = `${SITE}decks/analytics-stack/images/01-cover.png`;
 writeFileSync(join(ROOT, 'videos/index.html'), `<!doctype html>
@@ -84,13 +101,30 @@ ${head('../', 'videos/')}
 <meta property="og:image:height" content="1125">
 <meta property="og:image:alt" content="Cover of the deck The analytics stack, drawn.">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.videos { margin-bottom:32px; }
+.videos .hi { font-size:1.2rem; }
+@media (min-width:561px) {
+  .videos { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .videos > * { grid-column:span 3; }
+  .older .videos > :first-child:nth-last-child(odd), .older .videos > :first-child:nth-last-child(odd) + *, .older .videos > :first-child:nth-last-child(odd) + * + * { grid-column:span 2; }
+  .older .videos > :is(:first-child:nth-last-child(odd), :first-child:nth-last-child(odd) + *, :first-child:nth-last-child(odd) + * + *) a.yt::after { width:52px; line-height:36px; font-size:18px; }
+}
+</style>
 </head>
 <body>
 ${nav('../', 'videos/')}
 <main>
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. ${NOTE} New ones come out on <a href="${CHANNEL}">the YouTube channel</a>.</p>
-${cards(VIDEOS, '../', 'h2')}
+${cards([newest], '../', 'h2').replace('<h2>', '<h2><span class="hi">new</span> ')}
+<div class="older">
+${cards(older.slice(0, SHOWN), '../', 'h2')}${older.length > SHOWN ? `
+<details>
+<summary class="hand">show all ${VIDEOS.length} videos</summary>
+${cards(older.slice(SHOWN), '../', 'h2')}
+</details>` : ''}
+</div>
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>.</p>
   </footer>

@@ -1,6 +1,6 @@
 // size: 1200x900
 // out: .shots/path-3.png
-// Served as assets/drawings/path-3.webp: cwebp -lossless -z 9 .shots/path-3.png -o assets/drawings/path-3.webp
+// Served as assets/drawings/path-3.webp: cwebp -q 60 -m 6 -resize 640 0 .shots/path-3.png -o assets/drawings/path-3.webp
 // kit: tools/comic-kit.js
 // Reader gets: step 3, linh the founder asks, and an answers with the cheat sheet on the wall.
 // 183 of the 240 bookings in learn_sql/data/bookings.csv are completed. The query is an entry of the SQL cheat sheet.

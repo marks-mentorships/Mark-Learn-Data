@@ -56,9 +56,17 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">SQL cheat sheet</span></h1>
   <p class="lede">DuckDB 2.0.1 on your own computer. tables: a small homestay booking company.</p>
-  <p class="links"><a href="../../pdfs/sql-cheatsheet.pdf" download>PDF<span class="sr"> of the SQL cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the SQL cheat sheet</span></a> · <a href="../../courses/sql/">the course<span class="sr">: SQL</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/sql-cheatsheet.pdf" download>PDF<span class="sr"> of the SQL cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the SQL cheat sheet</span></a> · <a class="hit" href="../../courses/sql/">the course<span class="sr">: SQL</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. run it and pick rows</a>
+    <a href="#box-2">2. NULL and CASE</a>
+    <a href="#box-3">3. count and group</a>
+    <a href="#box-4">4. joins and CTEs</a>
+    <a href="#box-5">5. dates</a>
+    <a href="#box-6">6. windows and query plans</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. run it and pick rows</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>duckdb homestay.duckdb -f data/load.sql</code></pre></dt><dd>build the database. replaces its tables</dd></div>
@@ -76,7 +84,7 @@ LIMIT 5;</code></pre></dt><dd>top 5. id breaks ties</dd></div>
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. NULL and CASE</h2>
     <dl>
       <div class="entry" id="e9"><dt><pre><code>WHERE email IS NULL</code></pre></dt><dd>missing value. = NULL finds nothing</dd></div>
@@ -90,7 +98,7 @@ END AS label</code></pre></dt><dd>first match wins. test NULL first</dd></div>
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. count and group</h2>
     <dl>
       <div class="entry" id="e13"><dt><pre><code>COUNT(*), COUNT(rating),
@@ -105,7 +113,7 @@ GROUP BY status;</code></pre></dt><dd>one result row per status</dd></div>
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. joins and CTEs</h2>
     <dl>
       <div class="entry" id="e18"><dt><pre><code>FROM listings AS l
@@ -125,7 +133,7 @@ WHERE b.id IS NULL</code></pre></dt><dd>keep every listing, then find the unbook
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. dates</h2>
     <dl>
       <div class="entry" id="e24"><dt><pre><code>WHERE created_at >= '2020-01-01'
@@ -139,7 +147,7 @@ WHERE b.id IS NULL</code></pre></dt><dd>keep every listing, then find the unbook
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. windows and query plans</h2>
     <dl>
       <div class="entry" id="e28"><dt><pre><code>AVG(price_per_night)

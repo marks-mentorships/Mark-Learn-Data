@@ -26,8 +26,9 @@ const entries = [];
 const series = [...read('comics/reader.js').matchAll(/^    \['([\w-]+)', '([^']+)'\],$/gm)];
 assert.deepEqual(series.map(m => m[1]).sort(), dirs('comics'), 'SERIES and CONCEPTS in comics/reader.js must list every comic');
 for (const [, slug, title] of series) {
-  const images = [...read('comics', slug, 'index.html').matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"/g)].map(m => m[1]);
-  assert.ok(images.length, slug + ': no pages');
+  const html = read('comics', slug, 'index.html');
+  const images = [...html.matchAll(/<img[^>]*\ssrc="images\/([^"]+)\.png"/g)].map(m => m[1]);
+  assert.equal(images.length, html.includes(' data-course="') ? 12 : 48, slug + ': comics/reader.js names 48 pages for a long comic and 12 for a short one');
   images.forEach((name, i) => {
     const gets = read('comics', slug, 'src', name + '.js').match(/^\/\/ Reader gets:\s*(.+)$/m)?.[1];
     assert.ok(gets, `${slug}/${name}: no "Reader gets" line`);

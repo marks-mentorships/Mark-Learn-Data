@@ -1,10 +1,10 @@
 // Build courses/courses.json, courses/index.html and the course pages that have no web lessons
 // (courses/<slug>/index.html) from tools/courses.config.json
-// and each course's curriculum.yaml in a sibling checkout.
+// and each course's curriculum.yaml in a sibling checkout. Also the courses block and the counts of the home page.
 // Usage: node tools/build-catalogue.mjs [folder that holds the course repos, default ..]
 // Counts are only as fresh as those checkouts: pull them first.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -233,5 +233,36 @@ ${footer()}
 </html>
 `);
 }
-console.log(`courses/index.html and courses/courses.json written from ${SOURCES}`);
+home();
+console.log(`courses/index.html, courses/courses.json and the home page written from ${SOURCES}`);
 for (const c of data) console.log(c.slug.padEnd(14), JSON.stringify(c.counts));
+
+// The home page, edited by hand: its <!-- courses --> block (the first 3 on the path) and every <!-- count:… --> number.
+function home() {
+  const file = join(ROOT, 'index.html');
+  const n = {
+    comics: readdirSync(join(ROOT, 'comics')).filter(slug => existsSync(join(ROOT, 'comics', slug, 'index.html'))).length,
+    courses: data.length,
+    sheets: data.filter(cheat).length,
+  };
+  const block = `<!-- courses -->
+<section class="courses">
+  <h2>Take a course</h2>
+  <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
+  <ul data-reveal-group>
+${data.slice(0, 3).map((c, i) => `    <li class="card lift">
+      <h3><a class="stretched" href="courses/${c.slug}/">${i + 1}. ${esc(c.title)}</a></h3>
+      <p>${esc(c.description)}</p>
+  ${counts(c)}    </li>`).join('\n')}
+  </ul>
+  <p class="more"><a class="btn hand" href="courses/">see the learning path: all ${n.courses}</a></p>
+</section>
+<!-- /courses -->`;
+  const html = readFileSync(file, 'utf8');
+  const marked = /<!-- courses -->[\s\S]*?<!-- \/courses -->/g;
+  assert.equal(html.match(marked)?.length, 1, 'index.html: the <!-- courses --> block must be there once');
+  writeFileSync(file, html.replace(marked, () => block).replace(/<!-- count:(\w+) -->\d*<!-- \/count -->/g, (mark, key) => {
+    assert.ok(n[key], 'index.html: no number for ' + mark);
+    return `<!-- count:${key} -->${n[key]}<!-- /count -->`;
+  }));
+}
