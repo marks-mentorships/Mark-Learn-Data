@@ -233,6 +233,7 @@ for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], [
     await open(path);
     const ways = () => page.locator('.pager a:visible').evaluateAll(links => links.map(a => a.pathname));
     assert.deepEqual(await ways(), [...mine.slice(i ? i - 1 : 0, i), mine[i + 1]], `${platform}, reads ${reads}: the card of ${path}`);
+    assert.equal(await page.locator('link[rel=prefetch]').evaluate(link => new URL(link.href).pathname), mine[i + 1], 'the page fetched ahead is the one the button opens');
     assert.match(await page.locator('.count').textContent(), /stage done$/);
     assert.equal(await page.locator('.marks i:visible').count(), await page.locator('.marks i.read').count());
     await page.keyboard.press('n');

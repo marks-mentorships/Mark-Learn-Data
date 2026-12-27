@@ -144,6 +144,8 @@
     }
     opened();
     addEventListener('pageshow', opened); // back from the next lesson: the browser shows the page as it was left
+    var ahead = document.createElement('link'); // the next page of this reader, fetched before the click
+    ahead.rel = 'prefetch';
     // The card at the end: a mark for each page of the stage, and the links to the pages before and after. Pages for the
     // other system are left out, as in list(). Gives the link to the next page.
     function card() {
@@ -155,12 +157,17 @@
         if (!mark.hidden) { all++; done += path in read; }
       });
       pager.querySelector('.count').textContent = ' · ' + (done === all ? 'stage done' : done + ' of ' + all + ' read');
-      return ['prev', 'next'].map(function (rel) {
+      var next = ['prev', 'next'].map(function (rel) {
         var links = Array.from(pager.querySelectorAll('[rel=' + rel + ']'));
         var way = links.find(function (a) { return !skip.includes(a.pathname); });
         links.forEach(function (a) { a.hidden = a !== way; });
         return way;
       })[1];
+      if (/\/lessons\//.test(next.pathname) && ahead.href !== next.href) {
+        ahead.href = next.href;
+        document.head.append(ahead);
+      }
+      return next;
     }
     card();
     addEventListener('pageshow', card);
@@ -270,8 +277,6 @@
     // once, at the start: after that the reader opens and closes
     var at = Array.from(lessons).find(function (a) { return a.pathname === link.pathname; });
     stages.forEach(function (stage) { stage.open = stage.contains(at || null); });
-    var run = document.getElementById('start');
-    run.open = run.open && (matchMedia('(min-width: 900px)').matches || location.hash === '#start');
     function pop() { // the tick of a lesson just read, once
       var path;
       try { path = sessionStorage.getItem('just-read'); sessionStorage.removeItem('just-read'); } catch (e) { return; }
@@ -282,10 +287,11 @@
   }
 })();
 
-// "How to start" and the address #start open the block with that id
+// The block with the id "start" (how to run the exercises) is closed on a narrow screen. "How to start" and the address #start open it.
 (function () {
   var start = document.querySelector('details#start');
   if (!start) return;
+  start.open = start.open && matchMedia('(min-width: 900px)').matches;
   function hash() { if (location.hash === '#start') start.open = true; }
   hash();
   addEventListener('hashchange', hash);
