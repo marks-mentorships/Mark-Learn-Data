@@ -173,7 +173,7 @@ Plan: 0 to add, 1 to change, 0 to destroy.
 </code></pre>
 <p>Here the arrow reads: the real bucket has <code>scratch</code>, apply will set <code>reports</code>, which is what the code says.</p>
 <h2>Then you decide</h2>
-<p><img alt="After a plan shows drift, the road splits. If the code is right, you apply and the real bucket goes back. If reality is right, you edit the code. Both roads end at No changes." src="../../images/stage8/import_and_drift/01_two_ways_out_of_drift.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/import_and_drift/01_two_ways_out_of_drift.png"><img alt="After a plan shows drift, the road splits. If the code is right, you apply and the real bucket goes back. If reality is right, you edit the code. Both roads end at No changes." src="../../images/stage8/import_and_drift/01_two_ways_out_of_drift.png" width="2000" height="1150" loading="lazy"></a></p>
 <ul>
 <li><strong>The change was wrong.</strong> Run <code>terraform apply</code>. The code wins.</li>
 <li><strong>The change was right.</strong> Write it into the code. Then <code>terraform plan</code> has nothing to change.</li>
@@ -255,11 +255,16 @@ echo $?
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="remote_state.html"><span>&larr; Previous</span> State for a team</a><a rel="next" href="../stage9/team_workflow.html"><span>Next &rarr;</span> Review, test, apply</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/remote_state.html"></i><i data-page="stage8/import_and_drift.html" class="here"></i></span> <span>Stage 8 — Shared state, import and drift<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="remote_state.html">&larr; previous<span class="sr">: State for a team</span></a>
+    <a class="btn hand" rel="next" href="../stage9/team_workflow.html"><span>next:</span> Review, test, apply</a>
+  </nav>
+  <link rel="prefetch" href="../stage9/team_workflow.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

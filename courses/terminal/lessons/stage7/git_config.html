@@ -58,7 +58,7 @@
 <h2>What is Git?</h2>
 <p><strong>Git</strong> records the history of your project. Every time you save a snapshot (a <strong>commit</strong>), Git stamps it with a name and an email, so a team knows who changed what.</p>
 <p>Git does not guess your name. You set it once, and it stays.</p>
-<p><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/01_commit_stamp.png"><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.png" width="2000" height="800" loading="lazy"></a></p>
 <h2>Is Git installed?</h2>
 <pre><code class="language-bash">git --version
 </code></pre>
@@ -75,15 +75,15 @@ git config --global user.email "sam@example.com"
 <li><code>--global</code> means “for every project on this computer”. It saves to the file <code>~/.gitconfig</code> in your home folder.</li>
 <li>Use quotes around the name because it has a space.</li>
 </ul>
-<p><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/02_gitconfig_file.png"><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.png" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Which email?</strong> Use the one on your GitHub account. If you want to keep it private, GitHub gives you a no-reply address. Find it at github.com/settings/emails, it looks like <code>12345+yourname@users.noreply.github.com</code>.</p>
-<p><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/05_which_email.png"><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>Read a setting back</h2>
 <pre><code class="language-bash">git config --global user.name
 git config --global user.email
 git config --global --list
 </code></pre>
-<p><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/04_global_scope.png"><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>One more setting worth having</h2>
 <p>New repos should start on a branch named <code>main</code>, which is what GitHub uses:</p>
 <pre><code class="language-bash">git config --global init.defaultBranch main
@@ -94,7 +94,7 @@ git config --global --list
 <li><strong>Typos in the email.</strong> Fix by running the same command again. It overwrites.</li>
 <li><strong>Left out <code>--global</code>.</strong> The setting then only applies inside one project, and only if you run it inside one. Run it with <code>--global</code>.</li>
 </ul>
-<p><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/03_quotes.png"><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" width="2000" height="800" loading="lazy"></a></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <section>
@@ -107,25 +107,31 @@ git config --global --list
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>1. Which command sets your Git name for every project on this computer?</legend>
-      <button type="button" class="choice"><b>a</b> <code>git name --global &quot;Sam&quot;</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git config user.name &quot;Sam&quot;</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
-      <button type="button" class="choice"><b>d</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>git config user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>git name --global &quot;Sam&quot;</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>--global</code> writes to <code>~/.gitconfig</code>, so the setting applies everywhere. Without it, Git only changes the current project. Check with <code>git config --global user.name</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/uv_python.html"><span>&larr; Previous</span> uv: Python without the pain</a><a rel="next" href="ssh_keygen.html"><span>Next &rarr;</span> SSH keys: a lock and a key for GitHub</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/git_config.html" class="here"></i><i data-page="stage7/ssh_keygen.html"></i><i data-page="stage7/github_ssh.html"></i><i data-page="stage7/gh_auth.html"></i><i data-page="stage7/gh_daily.html"></i></span> <span>Stage 7 — Git &amp; SSH<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage6/uv_python.html">&larr; previous<span class="sr">: uv: Python without the pain</span></a>
+    <a class="btn hand" rel="next" href="ssh_keygen.html"><span>next:</span> SSH keys: a lock and a key for GitHub</a>
+  </nav>
+  <link rel="prefetch" href="ssh_keygen.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -163,7 +163,7 @@ cat workspace/result.txt
 Hue: 5 listings
 </code></pre>
 <p>The first line appeared on the screen when the script ran. The second is all that <code>result.txt</code> holds.</p>
-<p><img alt="A script as a box. The arguments go in on the left. Three things come out on the right: the result on standard output, the log on standard error, and the exit code 0 or 1, which goes to a clock labelled scheduler." src="../../images/stage8/command_line_scripts/01_three_outputs.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/command_line_scripts/01_three_outputs.png"><img alt="A script as a box. The arguments go in on the left. Three things come out on the right: the result on standard output, the log on standard error, and the exit code 0 or 1, which goes to a clock labelled scheduler." src="../../images/stage8/command_line_scripts/01_three_outputs.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Logging</h2>
 <p>Call <code>logging.basicConfig(level=logging.INFO)</code> once, where the script starts. Then:</p>
 <ul>
@@ -225,25 +225,30 @@ with duckdb.connect() as con:
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_08">
       <legend>1. A nightly script ends with exit code 0. What does the scheduler take that to mean?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> The run worked</button>
-      <button type="button" class="choice"><b>b</b> The run failed and must start again</button>
-      <button type="button" class="choice"><b>c</b> The script loaded zero rows</button>
-      <button type="button" class="choice"><b>d</b> The script is still running</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> The run worked</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> The script is still running</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The run failed and must start again</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> The script loaded zero rows</button>
       <p class="why" tabindex="-1" hidden><strong></strong> 0 means success and any other number means failure. It says nothing about the number of rows, so a script must return 1 itself when something is wrong.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="uv_projects.html"><span>&larr; Previous</span> A project of your own with uv</a><a rel="next" href="../../../docker/index.html"><span>Next course &rarr;</span> Docker</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/testing.html"></i><i data-page="stage8/uv_projects.html"></i><i data-page="stage8/command_line_scripts.html" class="here"></i></span> <span>Stage 8 — A tested script<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="uv_projects.html">&larr; previous<span class="sr">: A project of your own with uv</span></a>
+    <a class="btn hand" rel="next" href="../../../docker/index.html"><span>next course:</span> Docker</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

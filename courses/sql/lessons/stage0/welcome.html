@@ -59,7 +59,7 @@
 <p>You will run queries yourself after the Stage 0 exercise <strong>Build the database</strong>. For now, read.</p>
 <h2>What a database is</h2>
 <p>An app writes every booking, user and payment to a <strong>database</strong>. A database keeps its data in <strong>tables</strong>. A table has named <strong>columns</strong> and any number of <strong>rows</strong>. Each column also has a <strong>type</strong>, such as whole number, text or date.</p>
-<p><img alt="The first three rows of the cities table. One row is one city, one column holds the name of every city, and one cell holds one value." src="../../images/stage0/welcome/01_table_row_column.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/welcome/01_table_row_column.png"><img alt="The first three rows of the cities table. One row is one city, one column holds the name of every city, and one cell holds one value." src="../../images/stage0/welcome/01_table_row_column.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>What SQL is</h2>
 <p><strong>SQL</strong> is the language you use to ask a database for rows. You describe the rows you want. The database works out how to get them.</p>
 <p>One SQL statement that returns rows is a <strong>query</strong>. This query asks for the name and region of every city:</p>
@@ -149,33 +149,38 @@
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_01">
       <legend>1. In the <code>cities</code> table, what is one row?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> One city, with its id, name and region</button>
-      <button type="button" class="choice"><b>b</b> The name of every city in the table</button>
-      <button type="button" class="choice"><b>c</b> One single value, such as the text Hanoi</button>
-      <button type="button" class="choice"><b>d</b> The list of column names and the type of each one</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> One single value, such as the text Hanoi</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> The list of column names and the type of each one</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> One city, with its id, name and region</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> The name of every city in the table</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A row is one record, here one city. The names of all cities together are a column.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_02">
       <legend>2. What does <code>SELECT id, name region FROM cities;</code> return in DuckDB?</legend>
-      <button type="button" class="choice"><b>a</b> A syntax error, because a comma is missing between name and region</button>
-      <button type="button" class="choice"><b>b</b> Three columns: id, name and region</button>
-      <button type="button" class="choice" data-correct><b>c</b> Two columns: id, and the city names under the heading region</button>
-      <button type="button" class="choice"><b>d</b> Two columns: id, and the real values of the region column</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Two columns: id, and the city names under the heading region</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Two columns: id, and the real values of the region column</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Three columns: id, name and region</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> A syntax error, because a comma is missing between name and region</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Without the comma, <code>name region</code> means &quot;the column name, shown under the heading region&quot;. The query runs and the heading is wrong.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="next" href="homestay_data.html"><span>Next &rarr;</span> The homestay data and your two tabs</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html" class="here"></i><i data-page="stage0/homestay_data.html"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn hand" rel="next" href="homestay_data.html"><span>next:</span> The homestay data and your two tabs</a>
+  </nav>
+  <link rel="prefetch" href="homestay_data.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

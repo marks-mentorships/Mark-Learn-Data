@@ -60,7 +60,7 @@
 <pre><code class="language-bash">$ cp report.txt report_backup.txt
 </code></pre>
 <p>Now there are two files. The original is untouched.</p>
-<p><img alt="Before: one file, report.txt. After cp report.txt report_backup.txt: two files with the same text, report.txt and report_backup.txt." src="../../images/stage2/cp_mv_rm/01_cp_copy.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/cp_mv_rm/01_cp_copy.png"><img alt="Before: one file, report.txt. After cp report.txt report_backup.txt: two files with the same text, report.txt and report_backup.txt." src="../../images/stage2/cp_mv_rm/01_cp_copy.png" width="2000" height="850" loading="lazy"></a></p>
 <p>To copy a file <strong>into a folder</strong>, give the folder as the destination:</p>
 <pre><code class="language-bash">$ cp report.txt archive/
 </code></pre>
@@ -71,18 +71,18 @@
 <p><code>mv</code> has the same pattern: <strong><code>mv</code> source destination</strong>. It <strong>moves</strong> the file, so the original is gone from its old place.</p>
 <pre><code class="language-bash">$ mv todo.txt archive/
 </code></pre>
-<p><img alt="Three boxes. Before: todo.txt next to an archive folder. After cp: todo.txt is still there and a copy is inside archive. After mv: todo.txt is crossed out and gone, the only file is inside archive." src="../../images/stage2/cp_mv_rm/02_cp_vs_mv.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/cp_mv_rm/02_cp_vs_mv.png"><img alt="Three boxes. Before: todo.txt next to an archive folder. After cp: todo.txt is still there and a copy is inside archive. After mv: todo.txt is crossed out and gone, the only file is inside archive." src="../../images/stage2/cp_mv_rm/02_cp_vs_mv.png" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>mv</code> is also how you <strong>rename</strong> a file. Renaming is just “moving it to a new name”:</p>
 <pre><code class="language-bash">$ mv teh_notes.txt the_notes.txt
 </code></pre>
 <p>Folders can be moved and renamed the same way, and you do not need <code>-r</code>.</p>
-<p><img alt="A stick figure points at a file named teh_notes.txt. After mv teh_notes.txt the_notes.txt the same file with the same text has the new name the_notes.txt." src="../../images/stage2/cp_mv_rm/03_rename.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/cp_mv_rm/03_rename.png"><img alt="A stick figure points at a file named teh_notes.txt. After mv teh_notes.txt the_notes.txt the same file with the same text has the new name the_notes.txt." src="../../images/stage2/cp_mv_rm/03_rename.png" width="2000" height="850" loading="lazy"></a></p>
 <h2><code>rm</code>: delete</h2>
 <p><code>rm</code> means “remove”. It deletes a file:</p>
 <pre><code class="language-bash">$ rm junk.tmp
 </code></pre>
 <p><strong>There is no trash can and no undo.</strong> The file is gone for good. Be careful.</p>
-<p><img alt="Left: rm junk.tmp sends the file into nothing, gone for good with no undo. Right: dragging a file to the Finder Trash keeps it in a trash can where you can get it back." src="../../images/stage2/cp_mv_rm/04_rm_gone.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/cp_mv_rm/04_rm_gone.png"><img alt="Left: rm junk.tmp sends the file into nothing, gone for good with no undo. Right: dragging a file to the Finder Trash keeps it in a trash can where you can get it back." src="../../images/stage2/cp_mv_rm/04_rm_gone.png" width="2000" height="850" loading="lazy"></a></p>
 <table>
 <thead>
 <tr>
@@ -123,7 +123,7 @@ junk1.tmp  junk2.tmp
 $ rm *.tmp
 </code></pre>
 <p>Always run <code>ls *.tmp</code> first, to see what will match before you <code>rm</code> it.</p>
-<p><img alt="A list of five files. Only junk1.tmp and junk2.tmp match the pattern *.tmp, so ls *.tmp prints just those two. report.txt, teh_notes.txt and todo.txt do not match." src="../../images/stage2/cp_mv_rm/05_wildcard.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/cp_mv_rm/05_wildcard.png"><img alt="A list of five files. Only junk1.tmp and junk2.tmp match the pattern *.tmp, so ls *.tmp prints just those two. report.txt, teh_notes.txt and todo.txt do not match." src="../../images/stage2/cp_mv_rm/05_wildcard.png" width="2000" height="850" loading="lazy"></a></p>
 <h2>Mac vs WSL</h2>
 <p><code>cp</code>, <code>mv</code> and <code>rm</code> work the same on Mac (zsh) and WSL (bash). One difference: if you delete in Finder, files go to the Trash. In the terminal, they go nowhere.</p>
 <h2>Common mistakes</h2>
@@ -144,33 +144,39 @@ $ rm *.tmp
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_02">
       <legend>1. What does <code>mv notes.txt old_notes.txt</code> do when <code>old_notes.txt</code> does not exist?</legend>
-      <button type="button" class="choice"><b>a</b> Copies the file</button>
-      <button type="button" class="choice"><b>b</b> Stops with an error because the new file is missing</button>
-      <button type="button" class="choice" data-correct><b>c</b> Renames <code>notes.txt</code> to <code>old_notes.txt</code></button>
-      <button type="button" class="choice"><b>d</b> Deletes <code>notes.txt</code> and leaves an empty new file</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Copies the file</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Deletes <code>notes.txt</code> and leaves an empty new file</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> Renames <code>notes.txt</code> to <code>old_notes.txt</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Stops with an error because the new file is missing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>mv</code> moves a file. Moving it to a new name in the same folder is how you rename. The original name is gone afterwards.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_03">
       <legend>2. Which is true about <code>rm file.txt</code>?</legend>
-      <button type="button" class="choice"><b>a</b> The file moves to the Trash, where you can restore it</button>
-      <button type="button" class="choice"><b>b</b> The terminal always asks you to confirm before it deletes</button>
-      <button type="button" class="choice"><b>c</b> It only deletes empty files</button>
-      <button type="button" class="choice" data-correct><b>d</b> The file is deleted for good, there is no undo</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> The file moves to the Trash, where you can restore it</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It only deletes empty files</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> The file is deleted for good, there is no undo</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> The terminal always asks you to confirm before it deletes</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The terminal has no Trash. <code>rm</code> deletes immediately. Use <code>ls</code> first to check, and <code>rm -i</code> to be asked before each delete.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="mkdir_touch.html"><span>&larr; Previous</span> Make things: mkdir and touch</a><a rel="next" href="read_files.html"><span>Next &rarr;</span> Read files: cat, less, head and tail</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/mkdir_touch.html"></i><i data-page="stage2/cp_mv_rm.html" class="here"></i><i data-page="stage2/read_files.html"></i><i data-page="stage2/redirection.html"></i></span> <span>Stage 2 — Files<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="mkdir_touch.html">&larr; previous<span class="sr">: Make things: mkdir and touch</span></a>
+    <a class="btn hand" rel="next" href="read_files.html"><span>next:</span> Read files: cat, less, head and tail</a>
+  </nav>
+  <link rel="prefetch" href="read_files.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

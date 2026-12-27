@@ -56,7 +56,7 @@
   <article>
 <h1>The star schema</h1>
 <p>A <strong>star schema</strong> is one fact table joined directly to its dimensions. Drawn on paper, the fact sits in the middle and each dimension is one join away.</p>
-<p><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/star_schema/01_chain_to_star.png"><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.png" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Flatten the dimension</h2>
 <p>In the app, a listing’s country is two tables away: <code>listings</code> points at <code>cities</code>, and <code>cities</code> points at <code>countries</code>.</p>
 <p>A dimension copies the city, the region and the country onto the listing row. This is called <strong>flattening</strong>.</p>
@@ -201,49 +201,55 @@ JOIN app.users u ON u.id = b.user_id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_04">
       <legend>1. What is different in a snowflake schema, compared with a star schema?</legend>
-      <button type="button" class="choice"><b>a</b> It has no fact table, only dimension tables</button>
-      <button type="button" class="choice"><b>b</b> It can run only on the Snowflake product</button>
-      <button type="button" class="choice"><b>c</b> It has several facts and no dimensions</button>
-      <button type="button" class="choice" data-correct><b>d</b> Dimensions stay split into chains</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> It has several facts and no dimensions</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> Dimensions stay split into chains</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> It has no fact table, only dimension tables</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It can run only on the Snowflake product</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A snowflake keeps chains such as listing, city, country as separate tables. A star flattens them into one dimension, so there are fewer joins. The name is about the shape, not the product.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_05">
       <legend>2. <code>fct_bookings</code> has 400 rows. You join <code>dim_listing</code> on <code>listing_id</code>. Every booking has its listing, and <code>dim_listing</code> has one row per listing. How many rows come back?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> 400</button>
-      <button type="button" class="choice"><b>b</b> 24, one for each listing</button>
-      <button type="button" class="choice"><b>c</b> 424, the two tables added</button>
-      <button type="button" class="choice"><b>d</b> 9,600, every row times every listing</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> 424, the two tables added</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> 24, one for each listing</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> 9,600, every row times every listing</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> 400</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Each booking matches exactly one listing, so the join keeps the number of rows and the total amount. A different count means the dimension repeats a key or misses one.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_06">
       <legend>3. A booking has a <code>user_id</code> whose account was deleted. What does an inner join from bookings to users do with it?</legend>
-      <button type="button" class="choice"><b>a</b> It keeps the row, with NULL for the name</button>
-      <button type="button" class="choice" data-correct><b>b</b> It drops the booking from the result</button>
-      <button type="button" class="choice"><b>c</b> It stops with an error</button>
-      <button type="button" class="choice"><b>d</b> It joins the row to another user</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> It joins the row to another user</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It stops with an error</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> It drops the booking from the result</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It keeps the row, with NULL for the name</button>
       <p class="why" tabindex="-1" hidden><strong></strong> An inner join keeps only rows with a match on both sides. The booking disappears without an error, and its money leaves the total. A left join would keep it with a NULL name.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_07">
       <legend>4. Why does <code>dim_guest</code> include people who never booked?</legend>
-      <button type="button" class="choice"><b>a</b> So the fact table gets more rows</button>
-      <button type="button" class="choice"><b>b</b> Because DuckDB requires it</button>
-      <button type="button" class="choice" data-correct><b>c</b> A dimension lists every member</button>
-      <button type="button" class="choice"><b>d</b> Because every guest must have a revenue</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> A dimension lists every member</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Because every guest must have a revenue</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> So the fact table gets more rows</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Because DuckDB requires it</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A dimension describes all its members, whether or not anything happened to them. If you build it from bookings, the people who never booked are gone and no report can find them.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="facts_and_dimensions.html"><span>&larr; Previous</span> Facts and dimensions</a><a rel="next" href="../stage3/surrogate_keys.html"><span>Next &rarr;</span> Surrogate keys and the unknown member</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/facts_and_dimensions.html"></i><i data-page="stage2/star_schema.html" class="here"></i></span> <span>Stage 2 — Star schema<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="facts_and_dimensions.html">&larr; previous<span class="sr">: Facts and dimensions</span></a>
+    <a class="btn hand" rel="next" href="../stage3/surrogate_keys.html"><span>next:</span> Surrogate keys and the unknown member</a>
+  </nav>
+  <link rel="prefetch" href="../stage3/surrogate_keys.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

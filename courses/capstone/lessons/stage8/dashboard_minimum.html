@@ -59,7 +59,7 @@
 <h2>A page is a script</h2>
 <p>A Streamlit page is a normal Python file. Streamlit runs it from the top to the bottom and draws what it meets.</p>
 <p>When somebody changes a filter, Streamlit <strong>runs the whole script again from the top</strong>. It does not call one small function for the filter. The filter simply returns the new choice on this run.</p>
-<p><img alt="On the left a browser page with a City filter set to Hanoi and the number 46 listings. On the right the script. A blue arrow goes from the filter back to line 1 of the script, with the words runs again from the top highlighted." src="../../images/stage8/dashboard_minimum/01_rerun.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/dashboard_minimum/01_rerun.png"><img alt="On the left a browser page with a City filter set to Hanoi and the number 46 listings. On the right the script. A blue arrow goes from the filter back to line 1 of the script, with the words runs again from the top highlighted." src="../../images/stage8/dashboard_minimum/01_rerun.png" width="2000" height="1100" loading="lazy"></a></p>
 <p>So a normal variable does not remember anything between two runs. Every run reads the data again.</p>
 <h2>A page with one filter</h2>
 <p>This example counts listings in one city. It is not one of your exercises. Make the file <code>dashboard/try_it.py</code> inside the <code>stack</code> folder:</p>
@@ -192,11 +192,16 @@ f"${total:,.0f}"    # '$1,234,568'
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/which_day.html"><span>&larr; Previous</span> Which day does a run load?</a><a rel="next" href="trust_the_number.html"><span>Next &rarr;</span> A number people can trust</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/dashboard_minimum.html" class="here"></i><i data-page="stage8/trust_the_number.html"></i></span> <span>Stage 8 — The dashboard<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage7/which_day.html">&larr; previous<span class="sr">: Which day does a run load?</span></a>
+    <a class="btn hand" rel="next" href="trust_the_number.html"><span>next:</span> A number people can trust</a>
+  </nav>
+  <link rel="prefetch" href="trust_the_number.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

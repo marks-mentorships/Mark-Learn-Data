@@ -86,7 +86,7 @@
 </tbody>
 </table>
 <p>The docs give no cost line for Snowpark Connect and no trial limit. The compute is your warehouse, so the cost is the warehouse’s credits while the queries run.</p>
-<p><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" width="2000" height="1300" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png"><img alt="PySpark code on your laptop is the client, Snowpark Connect turns each DataFrame step into SQL, your warehouse runs it, and the result is the table ORDERS_BY_STATUS with 5 rows that add up to 99 orders, with no Spark cluster." src="../../images/stage17/snowpark_connect_for_spark/spark_client_server.png" width="2000" height="1300" loading="lazy"></a></p>
 <h2>Run it from your laptop</h2>
 <p>The package is <code>snowpark-connect</code>. The docs install it with <code>pip install 'snowpark-connect[jdk]'</code> and <code>pip install pyspark==3.5.6</code>.</p>
 <pre><code class="language-python">from snowflake import snowpark_connect  # import this before pyspark
@@ -173,11 +173,16 @@ spark.stop()
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage16/features_and_insights.html"><span>&larr; Previous</span> Feature Store, Classification and Top Insights</a><a rel="next" href="code_bundles.html"><span>Next &rarr;</span> Code bundles: run Python from a bundle</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage17/snowpark_connect_for_spark.html" class="here"></i><i data-page="stage17/code_bundles.html"></i><i data-page="stage17/postgres.html"></i><i data-page="stage17/ingestion_beyond_copy.html"></i><i data-page="stage17/apps_and_containers.html"></i></span> <span>Stage 17 — Beyond SQL<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage16/features_and_insights.html">&larr; previous<span class="sr">: Feature Store, Classification and Top Insights</span></a>
+    <a class="btn hand" rel="next" href="code_bundles.html"><span>next:</span> Code bundles: run Python from a bundle</a>
+  </nav>
+  <link rel="prefetch" href="code_bundles.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -117,7 +117,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
 </code></pre>
 <pre><code class="language-text">[1, 2, 4, 8]
 </code></pre>
-<p><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/pages_and_retries/01_backoff_timeline.png"><img alt="A timeline of requests to /rate: 503, wait 1 second, 503, wait 2 seconds, 200. Below, a request answered with 404 and no retry." src="../../images/stage7/pages_and_retries/01_backoff_timeline.png" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Give up in the end</h2>
 <p>Set a highest number of tries. After the last one, do not wait again. Call <code>response.raise_for_status()</code>, so that the script stops and somebody sees the problem. A loop that retries for ever hides it.</p>
 <h2>Common mistakes</h2>
@@ -141,41 +141,47 @@ print([pause * 2 ** attempt for attempt in range(4)])
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_05">
       <legend>1. Why use <code>params={&quot;month&quot;: &quot;2026-03&quot;}</code> and not write <code>?month=2026-03</code> into the URL yourself?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>requests</code> encodes special characters for you</button>
-      <button type="button" class="choice"><b>b</b> The server rejects a URL that you typed yourself</button>
-      <button type="button" class="choice"><b>c</b> It hides the values from the server's log</button>
-      <button type="button" class="choice"><b>d</b> It makes the server answer with all pages at once</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> It makes the server answer with all pages at once</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It hides the values from the server's log</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> <code>requests</code> encodes special characters for you</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> The server rejects a URL that you typed yourself</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>requests</code> builds the part after <code>?</code> and encodes spaces, <code>&amp;</code> and other characters. A parameter with the value <code>None</code> is left out. The server still sees the values.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_07">
       <legend>2. The practice API answers a <code>/bookings</code> request. How do you know there is another page?</legend>
-      <button type="button" class="choice"><b>a</b> <code>total</code> is larger than 0</button>
-      <button type="button" class="choice"><b>b</b> The status code is 200</button>
-      <button type="button" class="choice"><b>c</b> The list <code>bookings</code> is not empty</button>
-      <button type="button" class="choice" data-correct><b>d</b> <code>next_page</code> is not <code>None</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> The list <code>bookings</code> is not empty</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>next_page</code> is not <code>None</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The status code is 200</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>total</code> is larger than 0</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>next_page</code> holds the number of the next page, and <code>None</code> on the last page. The last page also has status 200 and rows in <code>bookings</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_08">
       <legend>3. Which answer is worth a retry after a short wait?</legend>
-      <button type="button" class="choice"><b>a</b> 404: there is no such listing</button>
-      <button type="button" class="choice" data-correct><b>b</b> 503: try again</button>
-      <button type="button" class="choice"><b>c</b> 401: missing or wrong token</button>
-      <button type="button" class="choice"><b>d</b> 400: page and per_page must be numbers</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> 503: try again</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> 404: there is no such listing</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> 401: missing or wrong token</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> 400: page and per_page must be numbers</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A 503 is a problem on the server that may pass. These 4xx answers say your request is wrong, so the same request gets the same answer.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="http_requests.html"><span>&larr; Previous</span> Requests and answers</a><a rel="next" href="../stage8/testing.html"><span>Next &rarr;</span> Tests with pytest</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/http_requests.html"></i><i data-page="stage7/pages_and_retries.html" class="here"></i></span> <span>Stage 7 — HTTP APIs<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="http_requests.html">&larr; previous<span class="sr">: Requests and answers</span></a>
+    <a class="btn hand" rel="next" href="../stage8/testing.html"><span>next:</span> Tests with pytest</a>
+  </nav>
+  <link rel="prefetch" href="../stage8/testing.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

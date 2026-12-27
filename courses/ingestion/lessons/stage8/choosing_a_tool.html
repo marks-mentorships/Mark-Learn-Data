@@ -57,7 +57,7 @@
 <h1>Write it, or use a tool</h1>
 <p>You have written a pipeline by hand, and again with dlt. At work, the first question is which way to go.</p>
 <h2>Four options</h2>
-<p><img alt="A scale from more control and more work to less work and more cost: your own script, a library such as dlt, a platform you host such as Airbyte, and a paid service such as Fivetran." src="../../images/stage8/choosing_a_tool/01_control_and_cost.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/choosing_a_tool/01_control_and_cost.png"><img alt="A scale from more control and more work to less work and more cost: your own script, a library such as dlt, a platform you host such as Airbyte, and a paid service such as Fivetran." src="../../images/stage8/choosing_a_tool/01_control_and_cost.png" width="2000" height="900" loading="lazy"></a></p>
 <p>A <strong>connector</strong> is ready code that reads one kind of source.</p>
 <ul>
 <li><strong>Your own script.</strong> You control every line. You also repair every line.</li>
@@ -154,25 +154,30 @@ quarantined 588 amount is not a number: 'n/a'
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_08">
       <legend>1. One analyst must load twelve well-known SaaS tools and has no time to repair code. Which choice fits best?</legend>
-      <button type="button" class="choice"><b>a</b> Twelve scripts by hand</button>
-      <button type="button" class="choice"><b>b</b> One large script</button>
-      <button type="button" class="choice"><b>c</b> A new library of their own</button>
-      <button type="button" class="choice" data-correct><b>d</b> A paid connector service</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Twelve scripts by hand</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> A paid connector service</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> One large script</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> A new library of their own</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Ready connectors exist for well-known tools, and the service repairs them. The analyst still chooses keys and checks.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="running_in_production.html"><span>&larr; Previous</span> A pipeline that runs without you</a><a rel="next" href="../../../data-modeling/index.html"><span>Next course &rarr;</span> Data modeling</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/running_in_production.html"></i><i data-page="stage8/choosing_a_tool.html" class="here"></i></span> <span>Stage 8 — Run it every day<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="running_in_production.html">&larr; previous<span class="sr">: A pipeline that runs without you</span></a>
+    <a class="btn hand" rel="next" href="../../../data-modeling/index.html"><span>next course:</span> Data modeling</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -102,7 +102,7 @@ python tools/stub_api.py
 </tr>
 </tbody>
 </table>
-<p><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/http_requests/01_request_and_answer.png"><img alt="A script sends GET /listings/L01 to the server and gets 200 with a small JSON body. It sends GET /listings/L99 and gets 404 with an error." src="../../images/stage7/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Look at one first</h2>
 <p><code>curl</code> sends a request from the terminal. <code>-i</code> also prints the status line and the headers.</p>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8642/listings/L01
@@ -217,57 +217,63 @@ print(response.status_code, response.json()["payouts"][0])
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_01">
       <legend>1. In <code>http://127.0.0.1:8642/bookings?page=2</code>, which part is <code>/bookings</code>?</legend>
-      <button type="button" class="choice"><b>a</b> The port</button>
-      <button type="button" class="choice" data-correct><b>b</b> The path</button>
-      <button type="button" class="choice"><b>c</b> The host, or computer</button>
-      <button type="button" class="choice"><b>d</b> The parameters</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> The path</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The host, or computer</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The port</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The parameters</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The path says what you ask for. <code>127.0.0.1</code> is the host, <code>8642</code> is the port, and <code>?page=2</code> holds the parameters.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_02">
       <legend>2. An API answers with status 401. What does it tell you?</legend>
-      <button type="button" class="choice"><b>a</b> The server is too busy to answer right now</button>
-      <button type="button" class="choice"><b>b</b> The thing you asked for does not exist</button>
-      <button type="button" class="choice" data-correct><b>c</b> The token is missing or wrong</button>
-      <button type="button" class="choice"><b>d</b> The request worked</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> The token is missing or wrong</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The server is too busy to answer right now</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The thing you asked for does not exist</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The request worked</button>
       <p class="why" tabindex="-1" hidden><strong></strong> 401 means the server does not accept who you are. 404 means &quot;not found&quot;, 503 means the server cannot answer right now, and 200 means it worked.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_03">
       <legend>3. Why do you pass <code>timeout=10</code> to <code>requests.get</code>?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> So the script cannot wait for ever</button>
-      <button type="button" class="choice"><b>b</b> So the request is sent again after 10 seconds</button>
-      <button type="button" class="choice"><b>c</b> So the server has to answer faster than usual</button>
-      <button type="button" class="choice"><b>d</b> So the script pauses 10 seconds before it sends</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> So the script pauses 10 seconds before it sends</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> So the script cannot wait for ever</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> So the server has to answer faster than usual</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> So the request is sent again after 10 seconds</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Without a timeout, <code>requests</code> can wait for ever. With one, you get an error that you can see. It does not send the request again.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>4. What does <code>response.raise_for_status()</code> do?</legend>
-      <button type="button" class="choice"><b>a</b> Sends the request again when the server is busy</button>
-      <button type="button" class="choice"><b>b</b> Returns the status code as a number</button>
-      <button type="button" class="choice"><b>c</b> Raises an error for any status, also 200</button>
-      <button type="button" class="choice" data-correct><b>d</b> Raises <code>HTTPError</code> for a 4xx or 5xx status</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Raises an error for any status, also 200</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> Raises <code>HTTPError</code> for a 4xx or 5xx status</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Returns the status code as a number</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Sends the request again when the server is busy</button>
       <p class="why" tabindex="-1" hidden><strong></strong> For 200 it does nothing. For 4xx and 5xx it raises <code>HTTPError</code>, so an error body is not treated as data. The number is in <code>response.status_code</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_06">
       <legend>5. Where should a script get its API token?</legend>
-      <button type="button" class="choice"><b>a</b> From a string at the top of the script</button>
-      <button type="button" class="choice"><b>b</b> From the URL, as a parameter that everyone can read</button>
-      <button type="button" class="choice" data-correct><b>c</b> From an environment variable</button>
-      <button type="button" class="choice"><b>d</b> From a comment in the file</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> From a comment in the file</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> From a string at the top of the script</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> From the URL, as a parameter that everyone can read</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> From an environment variable</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Code goes into git, so a token in the file is shared with everyone who reads the repo. A token in a URL often ends up in server logs. Read it with <code>os.environ</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/database_files.html"><span>&larr; Previous</span> Keeping tables in a file</a><a rel="next" href="pages_and_retries.html"><span>Next &rarr;</span> Pages and retries</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/http_requests.html" class="here"></i><i data-page="stage7/pages_and_retries.html"></i></span> <span>Stage 7 — HTTP APIs<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage6/database_files.html">&larr; previous<span class="sr">: Keeping tables in a file</span></a>
+    <a class="btn hand" rel="next" href="pages_and_retries.html"><span>next:</span> Pages and retries</a>
+  </nav>
+  <link rel="prefetch" href="pages_and_retries.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

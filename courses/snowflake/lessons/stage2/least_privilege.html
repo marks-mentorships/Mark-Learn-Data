@@ -90,7 +90,7 @@
 <pre><code class="language-sql">GRANT USAGE ON WAREHOUSE LEARN_WH TO ROLE LEARN_READER;
 </code></pre>
 <p>Always write the full name, <code>LEARN_SNOWFLAKE.RAW</code>. A plain <code>RAW</code> means whatever database the session happens to be in.</p>
-<p><img alt="LEARN_READER needs USAGE on the database LEARN_SNOWFLAKE, USAGE on the schema LEARN_SNOWFLAKE.RAW, SELECT on future tables in it, and USAGE on the warehouse LEARN_WH." src="../../images/stage2/least_privilege/usage_chain.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/least_privilege/usage_chain.png"><img alt="LEARN_READER needs USAGE on the database LEARN_SNOWFLAKE, USAGE on the schema LEARN_SNOWFLAKE.RAW, SELECT on future tables in it, and USAGE on the warehouse LEARN_WH." src="../../images/stage2/least_privilege/usage_chain.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Future grants</h2>
 <p><code>RAW</code> is empty now. Stage 3 loads tables into it. A grant on a table only works once the table exists, so you would have to grant again after every load.</p>
 <p>A future grant solves this. It applies to each new object of a type in a schema:</p>
@@ -132,11 +132,16 @@
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="roles_grants.html"><span>&larr; Previous</span> Roles and grants</a><a rel="next" href="key_pair_auth.html"><span>Next &rarr;</span> Service users and key pairs</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/roles_grants.html"></i><i data-page="stage2/least_privilege.html" class="here"></i><i data-page="stage2/key_pair_auth.html"></i></span> <span>Stage 2 — Access control<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="roles_grants.html">&larr; previous<span class="sr">: Roles and grants</span></a>
+    <a class="btn hand" rel="next" href="key_pair_auth.html"><span>next:</span> Service users and key pairs</a>
+  </nav>
+  <link rel="prefetch" href="key_pair_auth.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

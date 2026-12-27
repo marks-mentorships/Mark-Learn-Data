@@ -57,7 +57,7 @@
 <h1>A real run on your own computer</h1>
 <p>To try a workflow on GitHub you commit, push and wait. When it fails, you do it again, and the history fills with <code>fix ci</code> commits.</p>
 <p><strong>act</strong> is a tool that runs your workflow on your own computer. Each job runs in a Docker <strong>container</strong>. There is no push and no waiting for GitHub.</p>
-<p><img alt="act on your laptop reads demo.yml and starts one container for each job, lint and test, while the cable to GitHub is unplugged." src="../../images/stage6/run_with_act/laptop_run.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/run_with_act/laptop_run.png"><img alt="act on your laptop reads demo.yml and starts one container for each job, lint and test, while the cable to GitHub is unplugged." src="../../images/stage6/run_with_act/laptop_run.png" width="2000" height="1150" loading="lazy"></a></p>
 <p>You need Docker and act for this lesson and the next 3 exercises. No Docker? Press <code>s</code> on each exercise to skip it.</p>
 <h2>Install act</h2>
 <p>The course is tested with act <strong>0.2.99</strong>.</p>
@@ -312,11 +312,16 @@ jobs:
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/cache_secrets_artifacts.html"><span>&larr; Previous</span> Caches, secrets and artifacts</a><a rel="next" href="../stage7/dbt_build_in_ci.html"><span>Next &rarr;</span> dbt build as a check</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/run_with_act.html" class="here"></i></span> <span>Stage 6 — Run workflows with act<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage5/cache_secrets_artifacts.html">&larr; previous<span class="sr">: Caches, secrets and artifacts</span></a>
+    <a class="btn hand" rel="next" href="../stage7/dbt_build_in_ci.html"><span>next:</span> dbt build as a check</a>
+  </nav>
+  <link rel="prefetch" href="../stage7/dbt_build_in_ci.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -91,7 +91,7 @@ Next: cd playground/ready_check
 <li><code>cicd-lab</code> deletes and rebuilds that folder every time. Edit the file in <code>exercises/</code>, not the copy.</li>
 </ul>
 <p>The loop is: edit the file, build the repo, look around, press <code>v</code>.</p>
-<p><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/stays_tour/lab_copy.png"><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.png" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Exit codes</h2>
 <p>Every command ends with a number, its <strong>exit code</strong>. <code>0</code> means it passed. Any other number means it failed. CI decides green or red from this number, not from the words on the screen.</p>
 <p><code>echo $?</code> prints the exit code of the last command. Run it right away: the next command replaces the number.</p>
@@ -209,11 +209,16 @@ Plugins:
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Why data repos need automated checks</a><a rel="next" href="../stage1/lint_python.html"><span>Next &rarr;</span> Ruff: check and format</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html"></i><i data-page="stage0/stays_tour.html" class="here"></i></span> <span>Stage 0 — Setup and orientation<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="welcome.html">&larr; previous<span class="sr">: Why data repos need automated checks</span></a>
+    <a class="btn hand" rel="next" href="../stage1/lint_python.html"><span>next:</span> Ruff: check and format</a>
+  </nav>
+  <link rel="prefetch" href="../stage1/lint_python.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

@@ -86,7 +86,7 @@
 </tbody>
 </table>
 <p>The last group is large delays: for example, a phone that was offline and sent its events later.</p>
-<p><img alt="A time line from 9:00 to 10:00 cut into four 15-minute windows. One event happened at 9:14, in the first window, and was received at 9:31, in the third window." src="../../images/stage8/event_time/two_clocks.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/event_time/two_clocks.png"><img alt="A time line from 9:00 to 10:00 cut into four 15-minute windows. One event happened at 9:14, in the first window, and was received at 9:31, in the third window." src="../../images/stage8/event_time/two_clocks.png" width="2000" height="900" loading="lazy"></a></p>
 <h2>Which clock gives a stable answer</h2>
 <p>Processing time is the clock of the computer that runs the job. Run the job again tomorrow over the same messages, and every message gets a new processing time. The windows come out differently.</p>
 <p>Event time is written inside the event. It never changes, so every run gives the same answer.</p>
@@ -178,11 +178,16 @@ print(dict(counts))
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/exactly_once.html"><span>&larr; Previous</span> What exactly once means</a><a rel="next" href="late_data.html"><span>Next &rarr;</span> Watermarks and late data</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/event_time.html" class="here"></i><i data-page="stage8/late_data.html"></i></span> <span>Stage 8 — Event time and windows<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage7/exactly_once.html">&larr; previous<span class="sr">: What exactly once means</span></a>
+    <a class="btn hand" rel="next" href="late_data.html"><span>next:</span> Watermarks and late data</a>
+  </nav>
+  <link rel="prefetch" href="late_data.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

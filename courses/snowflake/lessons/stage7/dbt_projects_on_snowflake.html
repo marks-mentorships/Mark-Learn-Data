@@ -112,7 +112,7 @@
 <li><strong>The dbt project object.</strong> <code>LEARN_SNOWFLAKE.WORK.LEARN_DBT</code> is a schema object with its own copy of the files. <code>CREATE DBT PROJECT</code> makes that copy; <code>EXECUTE DBT PROJECT</code> runs dbt on it. Editing the workspace afterwards does not change what the object runs until you deploy again.</li>
 </ol>
 <p>In Snowsight, open <strong>Workspaces &gt; Workspaces</strong>, pick <code>COURSE_WS</code> and open the <code>learn_dbt</code> folder: Snowsight recognises a dbt project and shows a dbt toolbar where you can pick a profile and run <code>compile</code>, <code>run</code> or <code>build</code> from the browser. The object is under the <code>WORK</code> schema in the object explorer, with its run history.</p>
-<p><img alt="PUT copies learn_dbt into the workspace COURSE_WS, DEPLOY copies it into the dbt project object WORK.LEARN_DBT, and EXECUTE DBT PROJECT runs dbt 1.12.3 inside Snowflake to build DBT_PROD, by hand or from the suspended task DBT_NIGHTLY." src="../../images/stage7/dbt_projects_on_snowflake/project_object.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/dbt_projects_on_snowflake/project_object.png"><img alt="PUT copies learn_dbt into the workspace COURSE_WS, DEPLOY copies it into the dbt project object WORK.LEARN_DBT, and EXECUTE DBT PROJECT runs dbt 1.12.3 inside Snowflake to build DBT_PROD, by hand or from the suspended task DBT_NIGHTLY." src="../../images/stage7/dbt_projects_on_snowflake/project_object.png" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Pushing the project</h2>
 <p>One <code>PUT</code> per local folder, into the matching workspace folder:</p>
 <pre><code class="language-sql">ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS ADD LIVE VERSION FROM LAST;
@@ -254,11 +254,16 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_ci_clone.html"><span>&larr; Previous</span> CI on a zero-copy clone</a><a rel="next" href="../stage8/masking_policies.html"><span>Next &rarr;</span> Masking policies</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dbt_snowflake_setup.html"></i><i data-page="stage7/dbt_materializations.html"></i><i data-page="stage7/dbt_ci_clone.html"></i><i data-page="stage7/dbt_projects_on_snowflake.html" class="here"></i></span> <span>Stage 7 — dbt on Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dbt_ci_clone.html">&larr; previous<span class="sr">: CI on a zero-copy clone</span></a>
+    <a class="btn hand" rel="next" href="../stage8/masking_policies.html"><span>next:</span> Masking policies</a>
+  </nav>
+  <link rel="prefetch" href="../stage8/masking_policies.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

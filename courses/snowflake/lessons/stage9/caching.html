@@ -116,7 +116,7 @@ WHERE QUERY_ID = $second_qid;
 </tr>
 </tbody>
 </table>
-<p><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/caching/three_caches.png"><img alt="A repeated query is answered from the result cache with 0 bytes scanned, COUNT(*) from micro-partition metadata without a warehouse, and other reads come from LEARN_WH's local disk until it suspends, otherwise from remote storage." src="../../images/stage9/caching/three_caches.png" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Benchmarking with the cache on.</strong> The second run looks instant, and you learn nothing. Turn <code>USE_CACHED_RESULT</code> off while you measure.</li>
@@ -148,11 +148,16 @@ WHERE QUERY_ID = $second_qid;
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="query_profile.html"><span>&larr; Previous</span> Reading a query profile</a><a rel="next" href="clustering.html"><span>Next &rarr;</span> Micro-partitions and clustering</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/query_profile.html"></i><i data-page="stage9/caching.html" class="here"></i><i data-page="stage9/clustering.html"></i><i data-page="stage9/search_and_acceleration.html"></i></span> <span>Stage 9 — Performance<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="query_profile.html">&larr; previous<span class="sr">: Reading a query profile</span></a>
+    <a class="btn hand" rel="next" href="clustering.html"><span>next:</span> Micro-partitions and clustering</a>
+  </nav>
+  <link rel="prefetch" href="clustering.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

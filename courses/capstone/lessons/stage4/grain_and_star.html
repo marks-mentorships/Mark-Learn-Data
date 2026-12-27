@@ -114,7 +114,7 @@
 <p>It holds keys (<code>user_id</code>, <code>listing_id</code>, two dates) and numbers. It holds no city. The city is in <code>dim_listings</code>, under the key <code>listing_id</code>.</p>
 <p><code>revenue</code> is the team’s rule: the amount when the booking is paid, otherwise 0. It is written here and nowhere else. Later models only add up this column.</p>
 <h2>Why a star</h2>
-<p><img alt="fct_bookings in the middle with one row per booking and the values of booking 44. Arrows go to dim_listings on listing_id, to dim_users on user_id and to dim_dates on created_date or paid_date." src="../../images/stage4/grain_and_star/01_star.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/grain_and_star/01_star.png"><img alt="fct_bookings in the middle with one row per booking and the values of booking 44. Arrows go to dim_listings on listing_id, to dim_users on user_id and to dim_dates on created_date or paid_date." src="../../images/stage4/grain_and_star/01_star.png" width="2000" height="1200" loading="lazy"></a></p>
 <p>This shape is a <strong>star schema</strong>. The fact is in the middle and the dimensions are around it. Any question needs one join from the fact to each dimension it uses. An, the analyst, does not have to remember a chain of five tables.</p>
 <h2>A date table, for days with no bookings</h2>
 <p><code>fct_bookings</code> only has days on which something happened. A day with no sales has no row, so a chart would skip it. <code>dim_dates</code> has every day. Start from it and use a left join:</p>
@@ -183,11 +183,16 @@ where d.city = 'Hoi An'
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/staging_rules.html"><span>&larr; Previous</span> What a staging model does</a><a rel="next" href="join_traps.html"><span>Next &rarr;</span> Joins that change the total</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/grain_and_star.html" class="here"></i><i data-page="stage4/join_traps.html"></i></span> <span>Stage 4 — The star schema<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/staging_rules.html">&larr; previous<span class="sr">: What a staging model does</span></a>
+    <a class="btn hand" rel="next" href="join_traps.html"><span>next:</span> Joins that change the total</a>
+  </nav>
+  <link rel="prefetch" href="join_traps.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

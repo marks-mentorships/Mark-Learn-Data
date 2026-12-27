@@ -101,7 +101,7 @@
 <li><code>{{ ref('stg_users') }}</code> reads another model.</li>
 </ul>
 <p>dbt reads these calls and knows what must be built first. You never list the order yourself.</p>
-<p><img alt="The dbt graph of this project: four raw sources feed four staging views, followed by four star tables and then mart_daily_revenue. No arrow goes into dim_dates. The path from bookings to stg_bookings to fct_bookings to the mart is highlighted." src="../../images/stage3/dbt_minimum/01_project_graph.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/dbt_minimum/01_project_graph.png"><img alt="The dbt graph of this project: four raw sources feed four staging views, followed by four star tables and then mart_daily_revenue. No arrow goes into dim_dates. The path from bookings to stg_bookings to fct_bookings to the mart is highlighted." src="../../images/stage3/dbt_minimum/01_project_graph.png" width="2000" height="1100" loading="lazy"></a></p>
 <p><code>dim_dates</code> has no arrow into it. It reads no table: its query makes the dates itself.</p>
 <h2>Views and tables</h2>
 <p><code>dbt_project.yml</code> sets this once per folder:</p>
@@ -207,11 +207,16 @@ from "homestay"."raw"."users"
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/upserts.html"><span>&larr; Previous</span> Rows that change: the upsert</a><a rel="next" href="staging_rules.html"><span>Next &rarr;</span> What a staging model does</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/dbt_minimum.html" class="here"></i><i data-page="stage3/staging_rules.html"></i></span> <span>Stage 3 — Staging models with dbt<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage2/upserts.html">&larr; previous<span class="sr">: Rows that change: the upsert</span></a>
+    <a class="btn hand" rel="next" href="staging_rules.html"><span>next:</span> What a staging model does</a>
+  </nav>
+  <link rel="prefetch" href="staging_rules.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

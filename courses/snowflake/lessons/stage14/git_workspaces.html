@@ -70,7 +70,7 @@
 <p>Two points trip people up before the first click.</p>
 <p><strong>You cannot connect <code>COURSE_WS</code> to a Git repository.</strong> The docs: “An existing private or shared workspace can’t be connected to a Git repository.” The page says nothing about workspaces made with <code>CREATE WORKSPACE</code>, which is how the course made <code>COURSE_WS</code>, so plan as if it cannot be done. The path that works is the reverse: create a <strong>new</strong> workspace from a repository, then copy the files you want to keep into it and commit.</p>
 <p><strong>A Git workspace belongs to you, not to a role.</strong> The docs: it “is always owned by the user who creates it” and “you can’t share a Git workspace with other users or roles, so each user who wants to work with the repository creates their own Git workspace.” If a task or stored procedure must read files from a repository, use a <strong>Git repository clone</strong> instead, which is a read-only object owned by a role.</p>
-<p><img alt="a Git workspace is a new workspace created from a repository, owned by you and not shared, while COURSE_WS cannot be connected so you copy its files in; pushing and pulling moves files, never tables." src="../../images/stage14/git_workspaces/git_workspace.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage14/git_workspaces/git_workspace.png"><img alt="a Git workspace is a new workspace created from a repository, owned by you and not shared, while COURSE_WS cannot be connected so you copy its files in; pushing and pulling moves files, never tables." src="../../images/stage14/git_workspaces/git_workspace.png" width="2000" height="1250" loading="lazy"></a></p>
 <p>To create one in Snowsight:</p>
 <ol>
 <li>Open <strong>Workspaces &gt; Workspaces</strong>, and in the Workspaces menu select <strong>From Git repository</strong>.</li>
@@ -101,11 +101,16 @@
 <li>Integrate workspaces with a Git repository: https://docs.snowflake.com/en/user-guide/ui-snowsight/workspaces-git</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage13/semantic_views_analyst.html"><span>&larr; Previous</span> Semantic views and Cortex Analyst</a><a rel="next" href="snow_cli_deploys.html"><span>Next &rarr;</span> Deploys with the snow CLI</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage14/git_workspaces.html" class="here"></i><i data-page="stage14/snow_cli_deploys.html"></i><i data-page="stage14/dcm_projects.html"></i></span> <span>Stage 14 — Snowflake as code<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage13/semantic_views_analyst.html">&larr; previous<span class="sr">: Semantic views and Cortex Analyst</span></a>
+    <a class="btn hand" rel="next" href="snow_cli_deploys.html"><span>next:</span> Deploys with the snow CLI</a>
+  </nav>
+  <link rel="prefetch" href="snow_cli_deploys.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

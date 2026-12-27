@@ -113,7 +113,7 @@ COPY INTO LEARN_SNOWFLAKE.RAW.ORDER_EVENTS
   FROM LEARN_SNOWFLAKE.RAW.ORDER_EVENTS;
 </code></pre>
 <p><code>at</code> is an ISO 8601 string with a <code>+00:00</code> offset, a format Snowflake reads by default. <code>TIMESTAMP_NTZ</code> keeps the wall-clock time and drops the offset, which is fine here because every event is in UTC.</p>
-<p><img alt="From one order event in the VARIANT column V, v:event returns &quot;placed&quot; with quotes, v:event::STRING returns placed, v:at::TIMESTAMP_NTZ returns 2018-11-24 04:03:12, and v:Event returns NULL." src="../../images/stage4/variant_json/colon_path.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/variant_json/colon_path.png"><img alt="From one order event in the VARIANT column V, v:event returns &quot;placed&quot; with quotes, v:event::STRING returns placed, v:at::TIMESTAMP_NTZ returns 2018-11-24 04:03:12, and v:Event returns NULL." src="../../images/stage4/variant_json/colon_path.png" width="2000" height="1150" loading="lazy"></a></p>
 <p><code>TRY_CAST</code> and the <code>TRY_TO_*</code> functions return <code>NULL</code> instead of failing when a value does not fit the type.</p>
 <h2>Common pitfalls</h2>
 <ul>
@@ -137,11 +137,16 @@ COPY INTO LEARN_SNOWFLAKE.RAW.ORDER_EVENTS
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/snowpipe.html"><span>&larr; Previous</span> Snowpipe</a><a rel="next" href="flatten.html"><span>Next &rarr;</span> FLATTEN</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/variant_json.html" class="here"></i><i data-page="stage4/flatten.html"></i><i data-page="stage4/qualify.html"></i></span> <span>Stage 4 — Snowflake SQL<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/snowpipe.html">&larr; previous<span class="sr">: Snowpipe</span></a>
+    <a class="btn hand" rel="next" href="flatten.html"><span>next:</span> FLATTEN</a>
+  </nav>
+  <link rel="prefetch" href="flatten.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

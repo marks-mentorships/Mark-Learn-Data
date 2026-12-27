@@ -93,7 +93,7 @@
 <p><strong>Replace all</strong> deletes the table and loads it again. Then you need the whole history every day, and it grows every day.</p>
 <h2>Upsert: insert or update by key</h2>
 <p>An <strong>upsert</strong> inserts a row when its key is new, and updates the row when the key exists. The key here is <code>booking_id</code>.</p>
-<p><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/upserts/01_upsert.png"><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.png" width="2000" height="1200" loading="lazy"></a></p>
 <p>The picture starts from an empty table and loads only these two days. 4 January gives 17 rows. 5 January sends 23 bookings: 3 are already in the table and 20 are new to it.</p>
 <h2>on conflict, line by line</h2>
 <pre><code class="language-sql">insert into b values (?, ?, ?)
@@ -193,11 +193,16 @@ with duckdb.connect("tx.duckdb") as con:
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="api_windows.html"><span>&larr; Previous</span> Pages, windows and retries</a><a rel="next" href="../stage3/dbt_minimum.html"><span>Next &rarr;</span> The dbt you need for this project</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/api_windows.html"></i><i data-page="stage2/upserts.html" class="here"></i></span> <span>Stage 2 — Ingest bookings from the API<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="api_windows.html">&larr; previous<span class="sr">: Pages, windows and retries</span></a>
+    <a class="btn hand" rel="next" href="../stage3/dbt_minimum.html"><span>next:</span> The dbt you need for this project</a>
+  </nav>
+  <link rel="prefetch" href="../stage3/dbt_minimum.html">
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
