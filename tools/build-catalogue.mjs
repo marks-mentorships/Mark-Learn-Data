@@ -243,7 +243,7 @@ function home() {
   const n = {
     comics: readdirSync(join(ROOT, 'comics')).filter(slug => existsSync(join(ROOT, 'comics', slug, 'index.html'))).length,
     courses: data.length,
-    sheets: data.filter(cheat).length,
+    sheets: data.filter(c => existsSync(join(ROOT, 'cheatsheets', c.slug, 'sheet.png'))).length,
   };
   const block = `<!-- courses -->
 <section class="courses">
@@ -253,7 +253,8 @@ function home() {
 ${data.slice(0, 3).map((c, i) => `    <li class="card lift">
       <h3><a class="stretched" href="courses/${c.slug}/">${i + 1}. ${esc(c.title)}</a></h3>
       <p>${esc(c.description)}</p>
-  ${counts(c)}    </li>`).join('\n')}
+      <p class="meta">${countsLine(c.counts ?? {}, { stages: 'stage', lessons: 'lesson', exercises: 'exercise' })}</p>
+    </li>`).join('\n')}
   </ul>
   <p class="more"><a class="btn hand" href="courses/">see the learning path: all ${n.courses}</a></p>
 </section>
