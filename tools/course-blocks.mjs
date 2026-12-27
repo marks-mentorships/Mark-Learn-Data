@@ -32,6 +32,15 @@ export function tally(stages) {
   const perPlatform = type => [...new Set(['mac', 'wsl'].map(p => items.filter(i => i.type === type && (!i.platform || i.platform === p)).length))];
   return { stages: stages.length, lessons: perPlatform('lesson'), exercises: perPlatform('exercise') };
 }
+
+// The pages to read that are for one system, for site.js: ' data-mac="stage0/a.html" data-wsl="stage0/b.html"'.
+// The first item of a page gives it its tag, as on the course page.
+export function onlyFor(stages) {
+  const firsts = [...Map.groupBy(stages.flatMap(s => s.items ?? []), i => i.type === 'lesson' ? i.file : i.lesson)].filter(([page]) => page);
+  return ['mac', 'wsl'].map(p => [p, firsts.filter(([, [first]]) => first.platform === p).map(([page]) => page.replace(/^lessons\//, ''))])
+    .filter(([, own]) => own.length).map(([p, own]) => ` data-${p}="${esc(own.join(' '))}"`).join('');
+}
+
 const num = (n, word) => {
   const list = [n].flat();
   return `${list.length > 1 ? `${list[0]} (Mac) or ${list[1]} (Windows)` : list[0]} ${word}${list.length === 1 && list[0] === 1 ? '' : 's'}`;
