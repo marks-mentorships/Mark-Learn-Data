@@ -28,12 +28,13 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 
 | Page | What it is | How it is made |
 | --- | --- | --- |
-| `index.html` | The home page | by hand |
+| `index.html` | The home page | by hand; its video block by `tools/build-videos.mjs` |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
 | `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
 | `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
 | `comics/` | The comics library | `tools/build-comics-index.mjs` |
 | `comics/<slug>/` | One comic: the reader page | by hand, with the shared `comics/reader.js` and `reader.css` |
+| `videos/` | The YouTube videos, played on the page | `tools/build-videos.mjs`, which also puts each video into the comic it was made from |
 | `cheatsheets/` | The cheat sheets, one per course | `tools/build-cheatsheets-index.mjs` |
 | `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` (on top of `courses/lessons.css`) by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
@@ -114,6 +115,7 @@ SRC=..                                    # the folder that holds up-to-date cou
 node tools/nav.mjs                        # header, footer and banner in the pages made by hand
 node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
+node tools/build-videos.mjs               # videos/index.html, the video blocks in the home page and the comics
 node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
@@ -126,6 +128,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A course's status, text or order (`tools/courses.config.json`) | everything from `build-catalogue.mjs` on |
 | The header, footer or banner (`tools/nav.mjs`) | everything |
 | A page added or removed | `build-sitemap.mjs` |
+| A new YouTube video (a line in `tools/build-videos.mjs`, a poster in `videos/`) | `build-videos.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A cheat sheet (`cheatsheets/<slug>/src/sheet.js`) | `build-cheatsheets-index.mjs`, `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |

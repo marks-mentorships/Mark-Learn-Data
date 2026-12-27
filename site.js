@@ -1,5 +1,5 @@
 // Header: ink line once scrolled, and the phone "sections" drawer. From markmentorship.com, assets/site.js.
-// Below it, for this site only: the copy button on commands, the place kept in a course, and the keys n and p.
+// Below it, for this site only: the copy button on commands, the place kept in a course, the keys n and p, and the videos.
 (function () {
   var root = document.documentElement;
   function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 8); }
@@ -156,3 +156,20 @@
     link.click();
   });
 })();
+
+// A YouTube video: the poster is a link to YouTube, and a plain click plays it here instead.
+// Nothing is requested from Google before that click, as consent.js promises.
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[data-video]');
+  if (!link || e.defaultPrevented || e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var player = document.createElement('iframe');
+  Object.assign(player, {
+    className: 'yt', title: link.getAttribute('aria-label').replace('play the video: ', ''),
+    allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true,
+    referrerPolicy: 'strict-origin-when-cross-origin', // YouTube refuses to play without a referrer
+    src: 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1&rel=0'
+  });
+  link.replaceWith(player);
+  player.focus();
+});

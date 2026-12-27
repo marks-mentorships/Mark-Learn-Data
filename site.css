@@ -82,6 +82,21 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .consent p { margin:0; }
 .consent .consent-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
 
+/* a YouTube video: a poster with a play button under the title (the middle would cover it), which site.js swaps for the player on a click */
+.yt { position:relative; display:block; }
+.yt img, iframe.yt { display:block; box-sizing:border-box; width:100%; height:auto; aspect-ratio:16/9; border:2px solid var(--ink); border-radius:var(--soft); }
+a.yt::after { content:"\25B6\FE0E"; position:absolute; left:71%; top:80%; transform:translate(-50%,-50%); width:72px; line-height:52px; padding-left:4px; box-sizing:border-box; text-align:center; font-size:24px; color:var(--bg); background:var(--ink); border-radius:var(--soft); transition:background var(--dur-fast) var(--ease-out); }
+a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
+.videos { display:grid; grid-template-columns:repeat(2,1fr); gap:24px 20px; margin:0 0 48px; }
+.videos > :first-child:nth-last-child(odd) { grid-column:1 / -1; } /* no lone last card */
+.videos h2, .videos h3 { font-size:1.4rem; margin:8px 0 4px; }
+.videos p { margin:0; }
+@media (max-width:560px) { .videos { grid-template-columns:1fr; } }
+.videos:has(+ .all-videos) { margin-bottom:16px; }
+.all-videos { margin:0 0 48px; }
+.comic-video { margin:0 0 32px; }
+.comic-video p { margin:0 0 8px; }
+
 @media (min-width:1161px) {
   .site-header { flex-wrap:nowrap; gap:12px; }
   .brand { flex-shrink:0; }
