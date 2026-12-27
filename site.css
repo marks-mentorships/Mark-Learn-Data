@@ -220,7 +220,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 .eco-bar a { padding: 0 8px; border-radius: var(--soft); color: var(--ink); text-decoration: none; }
 .eco-bar a:hover { color: var(--violet); }
 .eco-bar a[aria-current] { background: var(--hi); color: var(--ink); }
-.eco-bar .eco-what { color: #555; font-family: var(--body); font-size: 13px; } /* in the handwriting font "1:1" reads like "11"; --grey is too faint on the highlight */
+.eco-bar .eco-what { color: #555; font-family: var(--body); font-size: 13px; line-height: 1; } /* in the handwriting font "1:1" reads like "11"; --grey is too faint on the highlight */
 .eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
 
 @media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
