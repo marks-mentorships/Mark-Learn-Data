@@ -1,4 +1,4 @@
-// Client-side search over index.json. tools/build-search.mjs also loads this file: it splits the lesson text
+// Client-side search over index.json, and index-more.json (lessons and comics), which arrives later. tools/build-search.mjs also loads this file: it splits the lesson text
 // into words the same way, leaves the filler words out, and tests the ranking.
 (() => {
   const words = s => (s || '').toLowerCase().match(/[a-z0-9_]+/g) || [];
@@ -13,6 +13,8 @@
     + 'themselves then there these they this those through to too under until up use used using ve versus very vs was '
     + 'wasn we were weren what when where which while who whom why will with won work working works would wouldn you '
     + 'your yours yourself yourselves').split(' '));
+  // The words that only join a question together. "where vs having" is a query of filler words: it needs WHERE and HAVING, not "vs".
+  const JOIN = new Set('a an and are between can did difference different do does for how is it mean means of or the to use used using versus vs was what when which why'.split(' '));
   const filler = w => w.length < 2 || /^\d\d$/.test(w) || FILLER.has(w);
   // best match of one query word in a list of words: the word or its plural 1, a longer word starting with it 0.4
   const match = (q, list) => {
@@ -23,8 +25,18 @@
     }
     return best;
   };
-  const ORDER = ['term', 'course', 'lesson', 'sheet', 'line', 'comic', 'slide'];
-  // entry: t type, n title, u url, s shown text, k more text, b still more text, c context.
+  // The chips and the parts of the list, in this order: the value of ?t=, the chip, the name in a sentence, the entry types.
+  const KINDS = [
+    ['term', 'glossary', 'glossary terms', ['term']],
+    ['course', 'courses', 'courses', ['course']],
+    ['lesson', 'lessons', 'lessons', ['lesson']],
+    ['line', 'cheat sheets', 'cheat sheet lines', ['sheet', 'line']],
+    ['comic', 'comics', 'comic pages', ['comic']],
+    ['slide', 'slides', 'slides', ['slide']],
+  ];
+  const ORDER = KINDS.flatMap(k => k[3]);
+  // entry: t type, n title, u url, s shown text, k more text, b still more text, c context,
+  // p the commands to copy, when that is not the title: with their line breaks, one for each box, none for keys to press.
   // A comic page's title is only context. The title of a cheat sheet line is its code: it counts like shown text.
   // A lesson has the words it uses three times or more in k, and its other words in b.
   const made = new WeakMap(); // the word lists of an entry, made once and not at every key press
@@ -38,7 +50,8 @@
   function rank(entries, query) {
     const all = [...new Set(words(query))], topic = all.filter(w => !filler(w));
     // a filler word never rules an entry out, unless the query is nothing but filler words
-    const q = topic.length ? topic : all, extra = topic.length ? all.filter(filler) : [];
+    const plain = all.filter(w => !JOIN.has(w));
+    const q = topic.length ? topic : plain.length ? plain : all, extra = topic.length ? all.filter(filler) : [];
     const found = [];
     for (const e of entries) {
       const lists = fields(e), title = lists[0][0];
@@ -61,42 +74,144 @@
   Object.assign(globalThis, { rank, words, filler });
   if (typeof document === 'undefined') return;
 
-  const LABEL = { term: 'glossary', course: 'course', lesson: 'lesson', sheet: 'cheat sheet', line: 'cheat sheet', comic: 'comic', slide: 'slide' };
-  const LIMIT = 100; // with 50, a search for python shows no comic: its lessons and cheat sheet lines fill the list
-  const input = document.getElementById('q'), status = document.getElementById('status'), list = document.getElementById('results');
-  let entries = null, failed = false;
+  const FEW = 3, PAGE = 20; // rows of one kind in the list of everything, rows added at a time in the list of one kind
+  const LATER = ['lesson', 'comic']; // the types in index-more.json
+  const [input, chips, status, results, said, empty] = ['q', 'types', 'status', 'results', 'said', 'empty'].map(id => document.getElementById(id));
+  let entries = null, waiting = true, failed = false, type = '', limit = PAGE;
   const make = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
-  const show = () => {
-    list.replaceChildren();
-    if (failed) { status.textContent = 'The search index did not load. Reload the page to try again.'; return; }
-    if (!words(input.value).length) { status.textContent = 'Type a word or a question, such as date_trunc or "how to undo a commit".'; return; }
-    if (!entries) { status.textContent = 'Loading…'; return; }
-    const found = rank(entries, input.value);
-    status.textContent = !found.length ? 'No results. Try fewer or shorter words.'
-      : found.length + (found.length === 1 ? ' result' : ' results') + (found.length > LIMIT ? ', showing the first ' + LIMIT : '');
-    for (const e of found.slice(0, LIMIT)) {
-      const line = e.t === 'line', link = make('a', line ? '' : e.n);
-      if (line) link.append(make('code', e.n));
-      link.href = '../' + e.u;
-      const li = make('li', '', e.t);
-      // the course of a lesson, the sheet of a line. A comic page has its comic in the title already
-      const tag = LABEL[e.t] + (e.c && !e.n.startsWith(e.c) ? ' · ' + e.c : '');
-      li.append(make('span', tag, 'tag'), ' ', link, make('p', e.s.length > 160 ? e.s.slice(0, 157).trimEnd() + '…' : e.s));
-      list.append(li);
+  const button = (text, className, click) => {
+    const b = Object.assign(make('button', text, className), { type: 'button' });
+    b.addEventListener('click', click);
+    return b;
+  };
+  // the words and the look of the copy button are those of the cheat sheet pages (cheatsheets/page.js)
+  const copyButton = (text, code) => {
+    const say = word => {
+      b.textContent = said.textContent = word;
+      setTimeout(() => { b.textContent = 'copy'; said.textContent = ''; }, 1500);
+    };
+    const b = button('copy', 'copy linklike hand', () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+        .then(() => say('copied'), () => { getSelection().selectAllChildren(code); say('selected'); });
+    });
+    b.setAttribute('aria-label', 'copy ' + text.split('\n')[0]);
+    return b;
+  };
+  const row = e => {
+    const li = make('li', '', e.t), link = make('a', '', 'stretched');
+    link.href = '../' + e.u;
+    if (e.t === 'line') {
+      const copy = e.p ?? [e.n], shown = copy.length > 1 ? copy : [e.n];
+      shown.forEach((text, i) => {
+        const line = make('div', '', 'command'), code = make('code', text);
+        if (i) line.append(code); else { link.append(code); line.append(link); }
+        if (copy.length) line.append(copyButton(copy[i], code));
+        li.append(line);
+      });
+    } else {
+      link.textContent = e.n;
+      li.append(link);
     }
+    // the course of a lesson, the sheet of a line. A comic page has its comic in the title already
+    if (e.c && !e.n.startsWith(e.c)) li.append(' ', make('span', e.c, 'tag'));
+    li.append(make('p', e.s.length > 160 ? e.s.slice(0, 157).trimEnd() + '…' : e.s));
+    return li;
   };
-  const sync = () => {
-    const url = new URL(location);
-    if (input.value) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
-    history.replaceState(null, '', url);
+  const rows = list => { const ul = make('ul', ''); ul.append(...list.map(row)); return ul; };
+  // empty rows that keep the place of a result until its file is here
+  const skeleton = n => {
+    const ul = make('ul', '', 'skeleton');
+    ul.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < n; i++) ul.append(make('li', ''));
+    return ul;
+  };
+  const buttons = new Map([['', 'all'], ...KINDS].map(([t, chip]) => {
+    const b = button(chip, '', () => pick(t));
+    b.append(make('span', '', 'n'));
+    chips.append(b);
+    return [t, b];
+  }));
+
+  function show() {
+    const asked = words(input.value).length > 0;
+    empty.hidden = asked;
+    chips.hidden = true;
+    results.replaceChildren();
+    results.setAttribute('aria-busy', asked && waiting);
+    status.textContent = '';
+    if (!asked) return;
+    const found = entries ? rank(entries, input.value) : [];
+    chips.hidden = !waiting && !found.length;
+    const kinds = KINDS.map(([t, chip, name, types]) => ({ t, chip, name, list: found.filter(e => types.includes(e.t)), late: waiting && (!entries || LATER.includes(t)) }));
+    for (const { t, list, late } of [{ t: '', list: found, late: waiting }, ...kinds]) {
+      const b = buttons.get(t);
+      b.setAttribute('aria-pressed', t === type);
+      b.hidden = !!t && t !== type && !late && !list.length;
+      b.lastChild.textContent = late ? '' : ' ' + list.length;
+    }
+    if (!entries) {
+      if (failed) status.textContent = 'The search index did not load. Reload the page to try again.';
+      else results.append(skeleton(6));
+      return;
+    }
+    const count = (n, name) => n + ' ' + (n === 1 ? name.slice(0, -1) : name);
+    const one = kinds.find(k => k.t === type);
+    if (one) {
+      if (one.late) { results.append(skeleton(6)); return; }
+      if (one.list.length) status.textContent = count(one.list.length, one.name);
+      else status.textContent = `No ${one.name} for this.` + (found.length ? '' : ' Try fewer or shorter words.');
+      results.append(rows(one.list.slice(0, limit)));
+      if (one.list.length > limit) results.append(button('show more', 'btn-quiet', () => {
+        const next = limit;
+        limit += PAGE;
+        show();
+        results.querySelectorAll('li a')[next].focus();
+      }));
+      else if (!one.list.length && found.length) results.append(button('show ' + count(found.length, 'results') + ' of other kinds', 'btn-quiet', () => pick('')));
+    } else {
+      for (const { t, chip, name, list, late } of kinds) {
+        if (!late && !list.length) continue;
+        results.append(make('h2', chip), late ? skeleton(FEW) : rows(list.slice(0, FEW)));
+        if (list.length > FEW) results.append(button(`show all ${list.length} ${name}`, 'btn-quiet', () => pick(t)));
+      }
+      status.textContent = waiting ? count(found.length, 'results') + ' so far' : found.length ? count(found.length, 'results') : 'No results. Try fewer or shorter words.';
+    }
+    if (failed) status.textContent = 'The lessons and comics did not load. Reload the page to try again.' + (LATER.includes(type) ? '' : ' Without them: ' + status.textContent);
+  }
+
+  const url = () => {
+    const to = new URL(location);
+    for (const [key, value] of [['q', input.value], ['t', type]]) if (value) to.searchParams.set(key, value); else to.searchParams.delete(key);
+    return to;
+  };
+  const fromUrl = () => {
+    const at = new URLSearchParams(location.search);
+    input.value = at.get('q') || '';
+    type = KINDS.some(k => k[0] === at.get('t')) ? at.get('t') : '';
+    limit = PAGE;
     show();
+    chips.scrollLeft = buttons.get(type).offsetLeft - chips.offsetLeft - 60; // the picked chip is in view, with a bit of the one before it
   };
-  input.value = new URLSearchParams(location.search).get('q') || '';
-  input.addEventListener('input', sync);
-  input.form.addEventListener('submit', e => { e.preventDefault(); sync(); });
-  show();
-  fetch('index.json')
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => { entries = data; }, () => { failed = true; })
-    .then(show);
+  // another kind is a step of its own: the back button returns to the list of everything
+  function pick(t) {
+    if (t === type) return;
+    type = t;
+    limit = PAGE;
+    history.pushState(null, '', url());
+    show();
+    buttons.get(t).focus(); // the button that was pressed can be gone, and the list starts at its top
+  }
+  const typed = () => { limit = PAGE; history.replaceState(null, '', url()); show(); };
+  input.addEventListener('input', typed);
+  input.form.addEventListener('submit', e => { e.preventDefault(); typed(); });
+  addEventListener('popstate', fromUrl);
+  fromUrl();
+
+  const load = file => fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const more = load('index-more.json');
+  more.catch(() => {}); // handled below, after the first file
+  load('index.json')
+    .then(first => { entries = first; show(); return more; })
+    .then(rest => { entries = entries.concat(rest); }, () => { failed = true; })
+    .then(() => { waiting = false; show(); });
 })();

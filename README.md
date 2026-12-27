@@ -39,7 +39,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` (on top of `courses/lessons.css`) by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
 | `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
-| `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
+| `search/` | Search over all of the above | page by hand, `index.json` and `index-more.json` by `tools/build-search.mjs` |
 
 ## Decks
 
@@ -121,7 +121,7 @@ node tools/build-videos.mjs               # videos/index.html, the video blocks 
 node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
-node tools/build-search.mjs               # search/index.json
+node tools/build-search.mjs               # search/index.json, search/index-more.json
 node tools/build-sitemap.mjs              # sitemap.xml
 ```
 
