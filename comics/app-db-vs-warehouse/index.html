@@ -56,6 +56,13 @@
 <main>
   <h1><span class="hi">App database vs warehouse</span></h1>
   <p class="lede">The same booking lives in the app database and in the warehouse. Follow two questions down to the disk, count what each one reads, and see why. 12 pages: scroll to read, or <a href="../../pdfs/app-db-vs-warehouse-comic.pdf" download>download the PDF</a> (3.9 MB). To work with it yourself, take <a href="../../courses/sql/">the course</a>.</p>
+<!-- video -->
+<section class="comic-video">
+  <p class="hand">Or watch it in 2 minutes:</p>
+  <a class="yt" href="https://www.youtube.com/watch?v=AbmjyfIRz3Q" data-video="AbmjyfIRz3Q" aria-label="play the video: OLTP vs OLAP: why the same booking lives twice"><img src="../../videos/app-db-vs-warehouse.webp" width="960" height="540" loading="lazy" alt=""></a>
+  <p class="meta">Plays from YouTube, once you press play. <a href="../../videos/">All videos</a></p>
+</section>
+<!-- /video -->
   <div class="pages">
   <img id="cover" src="images/0-01-cover.png" srcset="images/0-01-cover.webp" width="1500" height="2000" decoding="async" alt="Page 1. The app database keeps booking 44 as one whole row. The warehouse keeps the same booking as one cell in each column strip.">
   <img src="images/1-01-why-twice.png" srcset="images/1-01-why-twice.webp" width="1500" height="2000" loading="lazy" decoding="async" alt="Page 2. A booking often lives in two places: in the database behind the app, and as a copy in the warehouse, a database for questions.">

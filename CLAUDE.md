@@ -16,6 +16,9 @@ linter: what is committed is what is served. Pushing to `main` deploys within ab
   run `node tools/build-cheatsheets-index.mjs`, which writes `cheatsheets/index.html`, one page per sheet
   (`cheatsheets/<slug>/index.html`: the sheet as text) and `cheatsheets/thumbs/`. Then run
   `node tools/build-search.mjs`: the search links to each entry by its place on the page.
+- `videos/`: the page with the YouTube videos and their posters. The list is `VIDEOS` in `tools/build-videos.mjs`, which writes the
+  page and the `<!-- video -->` blocks in the home page and the comics. The video files are on YouTube, never in this repo.
+  A player loads only after a click: `consent.js` promises that nothing is requested from Google before the visitor agrees.
 - `pdfs/`: every generated PDF, one per deck, comic or cheat sheet, plus `comic-covers.pdf` (a poster and every comic cover, no tool here
   builds it: replace it when a comic is added). Nothing else writes PDFs anywhere.
 - `tools/`: the Node scripts that turn scene scripts into PNGs and PNGs into a PDF.
