@@ -325,12 +325,13 @@ ${footer()}
 `;
 };
 
-// The first paragraph of a lesson, for its share card: about 160 letters, cut after a word.
+// How a lesson begins, for its share card: about 160 letters, cut after a word. A line that ends in ":" announces a list or code, which is not there.
 const summary = html => {
-  const text = (html.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().replaceAll('"', '&quot;');
+  const text = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim())
+    .filter(line => line && !line.endsWith(':')).join(' ').replaceAll('"', '&quot;');
   return text.length > 160 ? text.slice(0, text.lastIndexOf(' ', 157)).replace(/[,:.]$/, '') + '...' : text;
 };
-assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>no</p>'), 'A &quot;b&quot; &lt;c&gt;');
+assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>see:</p><p>D</p>'), 'A &quot;b&quot; &lt;c&gt; D');
 assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word &amp;\.\.\.$/, 'the cut keeps an entity whole');
 
 // "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`

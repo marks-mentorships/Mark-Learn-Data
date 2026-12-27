@@ -20,7 +20,7 @@ li { margin:4px 0; }
 .hero .lede { margin-bottom:12px; }
 .hero > img { grid-area:1 / 2 / 3; border:2px solid var(--ink); border-radius:var(--soft); }
 .actions .meta { margin:0 0 12px; }
-.actions span { display:flex; margin:8px 0 0 -8px; }
+.actions span { display:flex; flex-wrap:wrap; margin:8px 0 0 -8px; }
 .phone-only { display:none; }
 .stage { border-top:2px solid var(--line); }
 .stage:has(+ .run) { border-bottom:2px solid var(--line); }
