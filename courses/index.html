@@ -27,7 +27,8 @@
 main { max-width:1100px; }
 .intro { display:grid; grid-template-columns:1fr 290px; grid-template-rows:auto 1fr; gap:0 48px; align-items:start; }
 .intro .lede { margin-bottom:16px; }
-.intro .btn { margin:0 12px 8px 0; }
+.intro .btn { margin:0 20px 8px 0; }
+.intro .btn-quiet { margin-left:-8px; }
 .zoom { grid-area:1 / 2 / 3; justify-self:end; font-family:var(--hand); text-align:center; }
 .zoom img { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
 .intro summary { font-family:var(--hand); font-size:1.25rem; }
@@ -59,7 +60,6 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink);
   main { padding-top:20px; }
   .intro { display:block; }
   .intro .lede { margin-bottom:12px; }
-  .intro .btn-quiet { margin-left:-8px; }
   /* the top of the map as a strip: at this width the whole picture would push the courses off the screen */
   .zoom { display:block; margin:4px 0 12px; border:2px solid var(--ink); border-radius:var(--soft); overflow:hidden; }
   .zoom img { border:0; border-radius:0; aspect-ratio:5.2 / 1; object-fit:cover; object-position:top; }
