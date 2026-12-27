@@ -314,7 +314,7 @@ ${head(up + '../../', `courses/${slug}/${file === 'index.html' ? '' : file}`)}
 <body>
 ${nav(up + '../../', 'courses/')}
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}../index.html">&larr; Courses</a>${crumbs}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="${up}../index.html">&larr; Courses</a>${crumbs}</nav>
 ${main}
 ${mentorCall}
 </main>
@@ -430,7 +430,7 @@ uv run ${esc(course.command)}</code></pre>
   const unit = items.filter(item => item.type === 'lesson').length === lessons.length ? 'lesson' : 'page';
   lessons.forEach((lesson, i) => {
     const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${other.label ?? label}</span> ${other.title}</a>` : '';
-    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
+    const crumbs = ` / <a class="hit" href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
     files.set(lesson.path, shell(slug, lesson.path, lesson.title, crumbs, `  <article>
 ${lesson.html}
   </article>

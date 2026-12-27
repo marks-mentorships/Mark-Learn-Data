@@ -196,7 +196,7 @@ ${head('../../', `courses/${c.slug}/`)}
 <body>
 ${nav('../../', 'courses/')}
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
   <h1><span class="hi">${esc(c.title)}</span></h1>
   <p class="lede">${esc(c.description)}</p>
 ${counts(c, true)}  <p>${c.status === 'live' ? 'The lessons of this course are not on this site: they come with the repo.' : 'Not published yet.'}${links.length ? ' Here you can ' + links.join(' and get the ') + '.' : ''}</p>

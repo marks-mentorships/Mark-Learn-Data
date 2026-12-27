@@ -9,7 +9,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['tools', 'docs', 'node_modules']);
 const pages = dir => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? (e.name.startsWith('.') || SKIP.has(e.name) ? [] : pages(dir + e.name + '/'))
-    : e.name === 'index.html' ? [dir]
+    : e.name === 'index.html' ? (dir === 'decks/' ? [] : [dir]) // decks/ only sends the reader on to the deck
       : /^courses\/[\w-]+\/lessons\//.test(dir) && e.name.endsWith('.html') ? [dir + e.name] : []);
 
 const paths = pages('').sort();

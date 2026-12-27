@@ -1,7 +1,10 @@
 /* The shared look. Copied from markmentorship.com, assets/style.css (repo marks-mentorships/Mentorship-Website):
    tokens, body type, header, button, card, footer and cookie banner. Change the look there first, then here.
    One difference: there rough.js draws the boxes, here they are plain CSS borders. */
-@import url("eco.css");
+@font-face { font-family:'Architects Daughter'; font-style:normal; font-weight:400; font-display:swap; src:url(assets/fonts/architects-daughter-latin-400-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Architects Daughter'; font-style:normal; font-weight:400; font-display:swap; src:url(assets/fonts/architects-daughter-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 :root {
   --ink:#111; --violet:#7c3aed; --blue:#2f6fdb; --grey:#666; --bg:#fff; --hi:rgba(124,58,237,.28);
@@ -9,6 +12,7 @@
   --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --sketch:255px 15px 225px 15px/15px 225px 15px 255px; --soft:6px 14px 8px 12px;
   --dur-instant:100ms; --dur-fast:150ms; --dur-base:220ms; --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --section-pad:clamp(56px,5vw,64px);
   color-scheme:light;
 }
 * { box-sizing:border-box; }
@@ -306,7 +310,7 @@ main footer p { margin:4px 0; }
 .brand { display:flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; font-size:22px; }
 .site-nav { display:flex; gap:0 12px; flex-wrap:wrap; font-size:18px; }
 .site-nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
-.site-nav a:hover, .site-nav a[aria-current] { color:var(--violet); }
+.site-nav a:hover { color:var(--violet); }
 .nav-toggle { display:none; font-size:17px; min-height:44px; background:none; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:2px 10px; cursor:pointer; }
 .nav-toggle:hover, .nav-toggle[aria-expanded="true"] { color:var(--violet); border-color:var(--violet); }
 .header-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
@@ -328,7 +332,8 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 
 /* mentor call: at the end of comics, lessons and the catalogue */
 .mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
-.mentor-call p { margin:0; font-size:22px; }
+.mentor-call p { flex:1 1 300px; margin:0; font-size:22px; }
+.mentor-call small { display:block; color:var(--grey); font-size:var(--fs-body); }
 
 /* footer */
 .site-footer { border-top:2px solid var(--ink); margin-top:40px; padding:24px 16px 40px; text-align:center; color:var(--grey); font-size:17px; }
@@ -341,11 +346,6 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .privacy a { text-decoration:underline; }
 .linklike { background:none; border:0; padding:0; font:inherit; color:var(--ink); text-decoration:underline; cursor:pointer; }
 .linklike:hover { color:var(--violet); }
-
-/* cookie choice: a small card in the corner, never a wall in front of the page */
-.consent { position:fixed; right:16px; bottom:16px; left:16px; max-width:420px; margin-left:auto; z-index:20; background:var(--bg); border:2px solid var(--ink); border-radius:var(--soft); padding:14px 16px; font-size:15px; }
-.consent p { margin:0; }
-.consent .consent-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
 
 /* a YouTube video: a poster with a play button under the title (the middle would cover it), which site.js swaps for the player on a click */
 .yt { position:relative; display:block; }
@@ -362,36 +362,45 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 .comic-video { margin:0 0 32px; }
 .comic-video p { margin:0 0 8px; }
 
-@media (min-width:1161px) {
-  .site-header { flex-wrap:nowrap; gap:12px; }
+/* 900px: the width where the brand, the 7 links and the button fit on one row, a scrollbar included. Measure again when a link is added. */
+@media (min-width:900px) {
+  .site-header { flex-wrap:nowrap; gap:18px; }
   .brand { flex-shrink:0; }
   .site-nav { flex-wrap:nowrap; gap:0 14px; font-size:17px; }
   .site-nav a { white-space:nowrap; }
   .header-actions { flex-shrink:0; }
 }
+@media (min-width:900px) and (max-width:999px) {
+  .site-header { gap:10px; }
+  .brand { font-size:20px; }
+  .site-nav { gap:0 10px; font-size:16px; }
+  .header-actions .btn { padding:8px 14px; }
+}
 /* sticky only where the header is one row */
-@media (max-width:640px), (min-width:1161px) {
+@media (max-width:640px), (min-width:900px) {
   .site-header { position:sticky; top:0; z-index:10; background:var(--bg); }
   .site-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
   .is-scrolled .site-header::after { opacity:1; }
   [id] { scroll-margin-top:90px; } /* a linked heading lands below the header */
 }
-@media (max-width:1160px) {
+@media (max-width:899px) {
   .site-nav { order:1; width:100%; }
 }
 @media (max-width:640px) {
   /* phones: one sticky row (brand · sections · button); the links are a drawer */
-  .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; }
-  .site-header { flex-wrap:nowrap; gap:8px; }
-  .brand { font-size:18px; gap:8px; min-width:0; }
+  .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; padding:2px 8px; font-size:16px; }
+  .site-header { flex-wrap:nowrap; gap:6px; }
+  .brand { font-size:16px; gap:6px; flex-shrink:0; }
   .brand span { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .brand img { width:36px; height:36px; }
   .site-nav { position:absolute; top:100%; left:0; right:0; order:0; width:auto; margin:0; padding:8px 16px 16px; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:0; background:var(--bg); border-bottom:2px solid var(--ink); box-shadow:0 12px 24px rgba(17,17,17,0.08); z-index:11; visibility:hidden; opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
   .site-nav.is-open { visibility:visible; opacity:1; pointer-events:auto; transform:none; }
   .site-nav a { padding:0 4px; min-height:48px; border-bottom:1px solid rgba(17,17,17,0.12); }
   .site-nav a:last-child { border-bottom:none; }
+  .site-header .site-nav a[aria-current] { margin-inline:0; padding-inline:4px; } /* in line with the other rows */
   .header-actions { gap:8px; flex-shrink:0; }
-  .header-actions .btn { padding:8px 12px; }
+  .header-actions .btn { padding:8px; font-size:16px; }
+  .privacy a, .privacy .linklike { display:block; width:fit-content; min-height:44px; margin:0 auto; line-height:44px; } /* a row each, so no tap area covers the next link */
   h1 { font-size:2.4rem; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -401,4 +410,5 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 @media print {
   .site-header { position:static; }
   .consent, .mentor-call, .cmd .copy { display:none !important; }
+  .js-reveal [data-reveal] { transition:none; } /* shown at once: the paper does not wait for a fade */
 }

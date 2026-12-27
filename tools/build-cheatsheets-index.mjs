@@ -73,9 +73,9 @@ ${head('../../', `cheatsheets/${c.slug}/`)}
 <script defer src="../page.js"></script>
 </head>
 <body>
-${nav('../../', 'courses/')}
+${nav('../../', 'cheatsheets/')}
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Cheat sheets</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">${esc(name)}</span></h1>
   <p class="lede">${esc(sheet.sub)}</p>
   <p class="links"><a href="../../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(name)}</span></a> · <a href="sheet.png">picture<span class="sr"> of the ${esc(name)}</span></a> · <a href="../../courses/${c.slug}/">the course<span class="sr">: ${esc(c.title)}</span></a></p>
@@ -125,7 +125,7 @@ ${head('../', 'cheatsheets/')}
 </style>
 </head>
 <body>
-${nav('../', 'courses/')}
+${nav('../', 'cheatsheets/')}
 <main>
   <h1><span class="hi">Cheat sheets</span></h1>
   <p class="lede">${description} Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
