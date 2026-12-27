@@ -3,6 +3,7 @@
 // builds the homestay tables from data/: load.sql and the CSV files it names, which tools/sync-lessons.mjs
 // copies from the course together with the lessons. The queries run inside the browser. All boxes of a page share
 // the tables: a reload, or the stop button of a query that takes long, resets them.
+// The result that the lesson prints under a query is part of its box: open until a run shows a result, then folded.
 (() => {
   // Pinned to the build that runs DuckDB 2.0.1, the version the course pins in its pyproject.toml. It is a
   // pre-release: the last full release, 1.32.0, runs DuckDB 1.4.3, which rejects a query of the first lesson.
@@ -29,12 +30,28 @@
 .sql-box { display:block; width:100%; margin:1em 0 8px; padding:12px 14px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); color:var(--ink); font:.9rem/1.6 monospace; white-space:pre; overflow-x:auto; resize:vertical; field-sizing:content; }
 .sql-bar { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; color:var(--grey); font-size:.95rem; }
 .sql-bar span { min-width:0; } /* so a long word in the words wraps on a phone */
+.sql-out table, .sql-out pre { margin:12px 0 0; }
 .sql-out table { font:.9rem/1.6 monospace; }
 .sql-out td { white-space:pre; }
 .sql-out .null { color:var(--grey); }
 .sql-box:focus-visible, .sql-out table:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 @media (pointer:coarse) { .sql-box { font-size:16px; } } /* a phone zooms the page into a box with smaller letters */
 @media (max-width:560px) { .sql-out th, .sql-out td { padding:4px 6px; } } /* so that two columns fit a phone */
+.sql-wait { display:flex; flex-direction:column; justify-content:space-evenly; margin:12px 0 0; padding:0 14px; border:2px solid var(--grey); border-radius:var(--soft); }
+.sql-wait i { display:block; height:10px; margin:14px 0; border-radius:var(--soft); background:var(--grey); opacity:.25; }
+.sql-wait i:nth-child(even) { width:70%; }
+.sql-lesson { margin:0 0 16px; }
+.sql-lesson summary { width:fit-content; padding:10px 0; line-height:24px; color:var(--grey); cursor:pointer; }
+.sql-lesson summary:hover { color:var(--violet); }
+.sql-lesson pre { margin:0; border-style:dashed; } /* dashed: printed by the lesson, not by the run button */
+.sql-out table { animation:sql-rise var(--dur-base) var(--ease-out); }
+.sql-out pre { animation:sql-shake 300ms var(--ease-out); }
+.sql-wait { animation:sql-fade var(--dur-fast) 50ms var(--ease-out) backwards; } /* the delay: a quick run shows no placeholder */
+@keyframes sql-fade { from { opacity:0; } }
+@keyframes sql-rise { from { opacity:0; transform:translateY(8px); } }
+@keyframes sql-shake { 20%, 60% { transform:translateX(-5px); } 40%, 80% { transform:translateX(5px); } }
+@media (prefers-reduced-motion:reduce) { .sql-out table, .sql-out pre { animation-name:sql-fade; } }
+@media print { .sql-bar, .sql-wait, .sql-lesson:not([open]) { display:none; } }
 `));
 
   let engine; // a promise of { db, conn, stop, stopped }, made by the first run
@@ -135,16 +152,26 @@
     if (!sql.endsWith(';')) continue; // a piece of a query, such as a lone ORDER BY line: nothing to run
     const box = el('textarea', { class: 'sql-box', rows: sql.split('\n').length, 'aria-label': 'SQL query, you can change it',
       spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off' }, sql);
-    const button = el('button', { type: 'button', class: 'btn hand' }, 'run');
+    const button = el('button', { type: 'button', class: 'btn hand', title: 'Cmd or Ctrl + Enter', 'aria-keyshortcuts': 'Meta+Enter Control+Enter' }, 'run');
     const stop = el('button', { type: 'button', class: 'btn hand', hidden: '' }, 'stop');
+    const reset = el('button', { type: 'button', class: 'btn hand', hidden: '' }, 'reset');
     const status = el('span', { role: 'status' }, first ? 'Runs here, in your browser, on a copy of the homestay data. Change the query and run it again.' : '');
     const out = el('div', { class: 'sql-out' });
+    const wait = el('div', { class: 'sql-wait', 'aria-hidden': 'true', hidden: '' }, ...Array.from({ length: 4 }, () => el('i', {})));
+    const cell = el('div', { class: 'sql-run' }, box, el('div', { class: 'sql-bar' }, button, stop, reset, status), out, wait);
+    const under = code.parentNode.nextElementSibling, printed = under?.matches('pre:has(> code.language-text)') ? under : null;
+    const label = el('summary', { class: 'hand' }), lesson = el('details', { class: 'sql-lesson' }, label);
+    const show = (open, words) => { lesson.open = open; label.textContent = words; };
+    show(true, 'expected result');
     first = false;
     button.addEventListener('click', async () => {
       if (button.ariaDisabled) return; // it runs already. Not `disabled`: that takes the focus away from the keyboard
       button.ariaDisabled = 'true';
-      out.style.minHeight = out.offsetHeight + 'px'; // the page keeps its length: a shorter one would count as read to its end (site.js)
+      cell.style.minHeight = cell.offsetHeight + 'px'; // the page keeps its length: a shorter one would count as read to its end (site.js)
       out.replaceChildren();
+      wait.style.minHeight = printed && lesson.open ? printed.offsetHeight - 12 + 'px' : ''; // it fills the place of the printed result; 12 is its margin
+      show(false, 'the lesson’s result');
+      wait.hidden = false;
       status.textContent = loading || 'Running…';
       let slow;
       try {
@@ -157,16 +184,40 @@
           status.textContent = 'Still running. Press stop to end it.';
         }, 2000);
         status.textContent = await Promise.race([run(duck, box.value, out), duck.stopped]);
+        // open again when nothing took its place: an error that the lesson does not print, a stop, a statement without rows
+        const last = out.lastElementChild;
+        lesson.open = !last?.matches('table') && last?.textContent.trim() !== printed?.textContent.trim();
       } catch (e) {
         engine = null; // the next run tries again
+        show(true, 'expected result');
         status.textContent = `DuckDB did not load. Check your connection, reload the page and press run again. (${e.message ?? e.type})`;
       }
       clearTimeout(slow);
-      out.style.minHeight = '';
+      wait.hidden = true;
+      cell.style.minHeight = '';
       if (document.activeElement === stop) button.focus(); // before stop goes away
       stop.hidden = true;
       button.ariaDisabled = null;
     });
-    code.parentNode.replaceWith(el('div', { class: 'sql-run' }, box, el('div', { class: 'sql-bar' }, button, stop, status), out));
+    box.addEventListener('input', () => { reset.hidden = box.value === sql; });
+    box.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return;
+      e.preventDefault();
+      button.click();
+    });
+    reset.addEventListener('click', () => {
+      box.value = sql;
+      box.focus(); // before reset goes away
+      reset.hidden = true;
+      if (button.ariaDisabled) return; // the run that is going on still shows its result
+      out.replaceChildren();
+      show(true, 'expected result');
+      if (!status.textContent.endsWith(SHARED)) status.textContent = ''; // the tables stay changed
+    });
+    code.parentNode.replaceWith(cell);
+    if (printed) {
+      lesson.append(printed);
+      cell.append(lesson);
+    }
   }
 })();
