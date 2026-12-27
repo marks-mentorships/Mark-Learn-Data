@@ -337,7 +337,7 @@ ${footer()}
 
 // How a lesson begins, for its share card: about 160 letters, cut after a word. A sentence that ends in ":" announces a list or code, which is not there.
 // It starts at the first sentence that stands alone: not "It does not run your query", "So far you ran ..." or "There is no exercise".
-const LEANS = /^(It|They|These|So far|Now|Here|There is no|This lesson is optional|Read|Next|Look)\b|\b(here|like that|these already|no exercise)\b/;
+const LEANS = /^(It|They|These|So far|Now|Here|There is no|This lesson is optional|Read|Next|Look|The rest|You already know two)\b|(?<!in )\bhere\b|\b(like that|these already|no exercise)\b|name for each\.$/;
 const summary = html => {
   const lines = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].flatMap(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.?!]) /))
     .filter(line => line && !line.endsWith(':'));
@@ -346,6 +346,8 @@ const summary = html => {
 };
 assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>see:</p><p>D</p>'), 'A &quot;b&quot; &lt;c&gt; D');
 assert.equal(summary('<p>It runs. So far so good. Items cost 1.5 each. It is a lot. See:</p>'), 'Items cost 1.5 each. It is a lot.');
+assert.equal(summary('<p>Use find when you think “a file is somewhere in here.” Type the place.</p>'), 'Use find when you think “a file is somewhere in here.” Type the place.');
+assert.equal(summary('<p>You already know two of them: Tab and Up. The rest save time. pandas has its own name for each. Tab completes a name.</p>'), 'Tab completes a name.');
 assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word &amp;\.\.\.$/, 'the cut keeps an entity whole');
 
 // "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`
