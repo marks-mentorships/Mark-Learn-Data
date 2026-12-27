@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Terraform cheat sheet</span></h1>
   <p class="lede">Terraform 1.11 or newer (below 2). practice on your computer: files, Docker, LocalStack.</p>
-  <p class="links"><a href="../../pdfs/terraform-cheatsheet.pdf" download>PDF<span class="sr"> of the Terraform cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Terraform cheat sheet</span></a> · <a href="../../courses/terraform/">the course<span class="sr">: Terraform</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/terraform-cheatsheet.pdf" download>PDF<span class="sr"> of the Terraform cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Terraform cheat sheet</span></a> · <a class="hit" href="../../courses/terraform/">the course<span class="sr">: Terraform</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. write, plan, apply</a>
+    <a href="#box-2">2. state and renaming</a>
+    <a href="#box-3">3. values and copies</a>
+    <a href="#box-4">4. protect and reuse</a>
+    <a href="#box-5">5. data lake on S3</a>
+    <a href="#box-6">6. import, drift, shared state</a>
+    <a href="#box-7">7. put it together</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. write, plan, apply</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>terraform init</code></pre></dt><dd>prepare the folder, fetch providers</dd></div>
@@ -70,7 +79,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. state and renaming</h2>
     <dl>
       <div class="entry" id="e7"><dt><pre><code>terraform state list</code></pre></dt><dd>every address Terraform remembers</dd></div>
@@ -87,7 +96,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. values and copies</h2>
     <dl>
       <div class="entry" id="e11"><dt><pre><code>variable &quot;city&quot; {
@@ -100,7 +109,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. protect and reuse</h2>
     <dl>
       <div class="entry" id="e15"><dt><pre><code>lifecycle {
@@ -115,7 +124,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. data lake on S3 (LocalStack)</h2>
     <dl>
       <div class="entry" id="e17"><dt><pre><code>resource &quot;aws_s3_object&quot; &quot;fees&quot; {
@@ -129,7 +138,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. import, drift, shared state</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>import {
@@ -148,7 +157,7 @@
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. put it together: check, save the plan, review it, apply it</h2>
     <dl>
       <div class="entry apart" id="e24"><dt><pre><code>terraform fmt -check -recursive &amp;&amp; terraform validate &amp;&amp; terraform test</code></pre>

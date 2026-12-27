@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Ingestion cheat sheet</span></h1>
   <p class="lede">DuckDB 2.0.1, requests 2.34.2, dlt 1.33.0. source.* runs in the course folder, venv active.</p>
-  <p class="links"><a href="../../pdfs/ingestion-cheatsheet.pdf" download>PDF<span class="sr"> of the Ingestion cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Ingestion cheat sheet</span></a> · <a href="../../courses/ingestion/">the course<span class="sr">: Ingestion</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/ingestion-cheatsheet.pdf" download>PDF<span class="sr"> of the Ingestion cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Ingestion cheat sheet</span></a> · <a class="hit" href="../../courses/ingestion/">the course<span class="sr">: Ingestion</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. look at the source</a>
+    <a href="#box-2">2. load files</a>
+    <a href="#box-3">3. call an API</a>
+    <a href="#box-4">4. retry</a>
+    <a href="#box-5">5. load changes, and load twice safely</a>
+    <a href="#box-6">6. schema drift and checks</a>
+    <a href="#box-7">7. the same with dlt</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. look at the source</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>python -m source.api --day 2</code></pre></dt><dd>start the API. or --flaky</dd></div>
@@ -67,7 +76,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. load files</h2>
     <dl>
       <div class="entry" id="e4"><dt><pre><code>FROM read_csv('data/files/listings.csv',
@@ -82,7 +91,7 @@ paid_at AT TIME ZONE 'UTC' AS paid_at</code></pre></dt><dd>nested field, and UTC
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. call an API</h2>
     <dl>
       <div class="entry" id="e8"><dt><pre><code>r = requests.get(url, params=p, timeout=10)
@@ -96,7 +105,7 @@ params[&quot;cursor&quot;] = body[&quot;next_cursor&quot;]</code></pre></dt><dd>
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. retry</h2>
     <dl>
       <div class="entry" id="e13"><dt><pre><code>status in {429, 500, 502, 503, 504}</code></pre></dt><dd>worth a second try</dd></div>
@@ -109,7 +118,7 @@ session.mount(&quot;http://&quot;,
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. load changes, and load twice safely</h2>
     <dl>
       <div class="entry" id="e16"><dt><pre><code>INSERT OR REPLACE INTO _ingest_state
@@ -132,7 +141,7 @@ COMMIT;  -- on an error: ROLLBACK</code></pre></dt><dd>reload one day: deletes i
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. schema drift and checks</h2>
     <dl>
       <div class="entry" id="e21"><dt><pre><code>ALTER TABLE raw_bookings
@@ -144,7 +153,7 @@ count(*) FILTER(WHERE listing_id IS NULL),
     </dl>
   </section>
 
-  <section>
+  <section id="box-7">
     <h2>7. the same with dlt</h2>
     <dl>
       <div class="entry" id="e24"><dt><pre><code>p = dlt.pipeline(pipeline_name=&quot;demo&quot;,

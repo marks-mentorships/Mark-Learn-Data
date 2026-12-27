@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Spark cheat sheet</span></h1>
   <p class="lede">Spark 4.0, PySpark. F and Window: from pyspark.sql import functions as F, Window</p>
-  <p class="links"><a href="../../pdfs/spark-cheatsheet.pdf" download>PDF<span class="sr"> of the Spark cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Spark cheat sheet</span></a> · <a href="../../courses/spark/">the course<span class="sr">: Spark</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/spark-cheatsheet.pdf" download>PDF<span class="sr"> of the Spark cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Spark cheat sheet</span></a> · <a class="hit" href="../../courses/spark/">the course<span class="sr">: Spark</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. start and submit</a>
+    <a href="#box-2">2. RDDs and partitions</a>
+    <a href="#box-3">3. DataFrames</a>
+    <a href="#box-4">4. plans and cache</a>
+    <a href="#box-5">5. tuning and faster joins</a>
+    <a href="#box-6">6. Spark SQL and windows</a>
+    <a href="#box-7">7. UDFs</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. start and submit</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>docker compose up -d</code></pre></dt><dd>start the course's 5 containers</dd></div>
@@ -70,7 +79,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. RDDs and partitions</h2>
     <dl>
       <div class="entry" id="e4"><dt><pre><code>rdd = sc.parallelize(nums, 4)</code></pre></dt><dd>4 partitions. sc = spark.sparkContext</dd></div>
@@ -84,7 +93,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. DataFrames</h2>
     <dl>
       <div class="entry" id="e9"><dt><pre><code>df = spark.read.parquet(&quot;orders/&quot;)</code></pre></dt><dd>read Parquet files</dd></div>
@@ -100,7 +109,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. plans and cache</h2>
     <dl>
       <div class="entry" id="e16"><dt><pre><code>df.explain(&quot;formatted&quot;)</code></pre></dt><dd>the plan. Exchange means shuffle</dd></div>
@@ -110,7 +119,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. tuning and faster joins</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>.config(&quot;spark.executor.memory&quot;, &quot;4g&quot;)</code></pre></dt><dd>set any key below like this, on the builder</dd></div>
@@ -123,7 +132,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. Spark SQL and windows</h2>
     <dl>
       <div class="entry" id="e25"><dt><pre><code>df.createOrReplaceTempView(&quot;orders&quot;)</code></pre></dt><dd>give the DataFrame a table name</dd></div>
@@ -138,7 +147,7 @@
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. UDFs: try a built-in function first</h2>
     <dl>
       <div class="entry" id="e31"><dt><pre><code>F.coalesce(F.lower(F.trim(&quot;customer&quot;)), F.lit(&quot;unknown&quot;))</code></pre></dt><dd>built-ins stay in the JVM: trim, lower, fill nulls</dd></div>

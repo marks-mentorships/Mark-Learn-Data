@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Streaming cheat sheet</span></h1>
   <p class="lede">Redpanda 26.3.2, confluent-kafka 2.16.2, DuckDB 2.0.1. run ./rpk in the course folder.</p>
-  <p class="links"><a href="../../pdfs/streaming-cheatsheet.pdf" download>PDF<span class="sr"> of the Streaming cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Streaming cheat sheet</span></a> · <a href="../../courses/streaming/">the course<span class="sr">: Streaming</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/streaming-cheatsheet.pdf" download>PDF<span class="sr"> of the Streaming cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Streaming cheat sheet</span></a> · <a class="hit" href="../../courses/streaming/">the course<span class="sr">: Streaming</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. the broker and its topics</a>
+    <a href="#box-2">2. send and read with rpk</a>
+    <a href="#box-3">3. produce in Python</a>
+    <a href="#box-4">4. consume in Python</a>
+    <a href="#box-5">5. groups, offsets and lag</a>
+    <a href="#box-6">6. tables and time windows</a>
+    <a href="#box-7">7. put it together</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. the broker and its topics</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>docker compose up -d --wait</code></pre></dt><dd>start the broker (127.0.0.1:19092)</dd></div>
@@ -73,7 +82,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. send and read with rpk</h2>
     <dl>
       <div class="entry" id="e8"><dt><pre><code>echo 'A 950000' |
@@ -83,7 +92,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. produce in Python</h2>
     <dl>
       <div class="entry" id="e11"><dt><pre><code>p = Producer({
@@ -99,7 +108,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. consume in Python</h2>
     <dl>
       <div class="entry" id="e15"><dt><pre><code>c = Consumer({&quot;group.id&quot;: &quot;billing&quot;,
@@ -118,7 +127,7 @@ c.assign(c.offsets_for_times(asked))</code></pre></dt><dd>start at a time, in mi
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. groups, offsets and lag</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>./rpk group describe billing</code></pre></dt><dd>members, committed offsets, lag</dd></div>
@@ -127,7 +136,7 @@ c.assign(c.offsets_for_times(asked))</code></pre></dt><dd>start at a time, in mi
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. tables and time windows (DuckDB)</h2>
     <dl>
       <div class="entry" id="e22"><dt><pre><code>INSERT INTO price VALUES (?, ?, ?)
@@ -145,7 +154,7 @@ GROUP BY 1;</code></pre></dt><dd>paid revenue per 30 minutes of event time</dd><
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. put it together: lose nothing, store once</h2>
     <dl>
       <div class="entry" id="e25"><dt><pre><code>con.execute(&quot;BEGIN&quot;)

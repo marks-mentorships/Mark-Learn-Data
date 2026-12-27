@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">AI agents cheat sheet</span></h1>
   <p class="lede">Anthropic Python SDK, MCP Python SDK 2, Snowflake. Python 3.11 or later.</p>
-  <p class="links"><a href="../../pdfs/ai-agents-cheatsheet.pdf" download>PDF<span class="sr"> of the AI agents cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the AI agents cheat sheet</span></a> · <a href="../../courses/ai-agents/">the course<span class="sr">: AI agents</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/ai-agents-cheatsheet.pdf" download>PDF<span class="sr"> of the AI agents cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the AI agents cheat sheet</span></a> · <a class="hit" href="../../courses/ai-agents/">the course<span class="sr">: AI agents</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. work with a coding agent</a>
+    <a href="#box-2">2. call Claude</a>
+    <a href="#box-3">3. give it tools</a>
+    <a href="#box-4">4. run the agent loop</a>
+    <a href="#box-5">5. guard it</a>
+    <a href="#box-6">6. share tools with MCP</a>
+    <a href="#box-7">7. measure it with evals</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. work with a coding agent</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>dbt build --select &lt;model>+</code></pre></dt><dd>an AGENTS.md rule: run before &quot;done&quot;</dd></div>
@@ -67,7 +76,7 @@ from {{ ref('fct_orders') }};</code></pre></dt><dd>fan-out check: the two counts
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. call Claude</h2>
     <dl>
       <div class="entry" id="e3"><dt><pre><code>client = anthropic.Anthropic()</code></pre></dt><dd>reads ANTHROPIC_API_KEY</dd></div>
@@ -81,7 +90,7 @@ from {{ ref('fct_orders') }};</code></pre></dt><dd>fan-out check: the two counts
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. give it tools</h2>
     <dl>
       <div class="entry" id="e8"><dt><pre><code>{&quot;name&quot;: &quot;run_sql&quot;, &quot;description&quot;: &quot;...&quot;,
@@ -96,7 +105,7 @@ from {{ ref('fct_orders') }};</code></pre></dt><dd>fan-out check: the two counts
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. run the agent loop</h2>
     <dl>
       <div class="entry" id="e11"><dt><pre><code>for turn in range(1, max_turns + 1):</code></pre></dt><dd>always cap the number of turns</dd></div>
@@ -109,7 +118,7 @@ from {{ ref('fct_orders') }};</code></pre></dt><dd>fan-out check: the two counts
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. guard it</h2>
     <dl>
       <div class="entry" id="e16"><dt><pre><code>USE ROLE LEARN_READER;
@@ -125,7 +134,7 @@ ALTER SESSION SET QUERY_TAG='learn-agent';</code></pre></dt><dd>stop slow querie
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. share tools with MCP</h2>
     <dl>
       <div class="entry" id="e21"><dt><pre><code>from mcp.server import MCPServer
@@ -148,7 +157,7 @@ def describe_table(table: str) -> dict:
     </dl>
   </section>
 
-  <section>
+  <section id="box-7">
     <h2>7. measure it with evals</h2>
     <dl>
       <div class="entry" id="e26"><dt><pre><code>{&quot;id&quot;: &quot;order_count&quot;,
