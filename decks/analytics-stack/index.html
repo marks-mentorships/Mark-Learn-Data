@@ -90,11 +90,14 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
   .toc a { align-items:center; min-height:44px; }
 }
 @media screen and (max-width:700px) and (orientation:portrait) and (prefers-reduced-motion:no-preference) { .progress span { transition:transform .22s cubic-bezier(.22,1,.36,1); } }
-/* a phone on its side keeps the wide layout: the targets grow, the bar does not */
-@media (pointer:coarse) and (orientation:landscape) {
-  .bar .home, .bar button { position:relative; }
-  .bar .home::after, .bar button::after { content:""; position:absolute; inset:-9px 0; }
-  .bar button::after { inset:-8px -6px; } /* measured inside the 2px border: 44px high */
+/* a phone on its side and a tablet keep the wide layout: the targets grow, the bar does so by 10px, for the tabs above it */
+@media (pointer:coarse) and (orientation:landscape), (pointer:coarse) and (min-width:701px) {
+  .eco-bar .hit::after { bottom:-18px; }
+  .bar { padding-top:18px; }
+  .bar .home, .bar .src, .bar button { position:relative; }
+  .bar .home::after, .bar .src::after, .bar button::after { content:""; position:absolute; inset:-3px 0 -15px; }
+  .bar button::after { inset:-3px -6px -15px; } /* measured inside the 2px border: 44px high */
+  .toc a { align-items:center; min-height:44px; }
 }
 #print { display:none; }
 @media print {
@@ -124,7 +127,7 @@ button:disabled { color:var(--grey); border-color:var(--grey); cursor:default; b
     <button type="button" id="notesBtn" aria-pressed="false" aria-controls="notes" aria-label="Toggle notes (N)">Notes</button>
   </div>
 </div>
-<noscript><p style="margin:16px">These slides need JavaScript. You can read the same slides as a <a href="../../pdfs/the-analytics-stack-drawn.pdf">PDF</a>.</p></noscript>
+<noscript><style>.bar .ctl, .stage { display:none !important; }</style><p style="margin:16px">These slides need JavaScript. You can read the same slides as a <a href="../../pdfs/the-analytics-stack-drawn.pdf">PDF</a>.</p></noscript>
 <div class="stage" id="stage"><img id="slide" alt="" draggable="false"></div>
 <div class="notes" id="notes" hidden></div>
 <div class="toc" id="toc" hidden>
