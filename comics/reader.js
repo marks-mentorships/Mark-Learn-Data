@@ -111,6 +111,11 @@
   const label = make('span');
   const indicator = make(chapters.length ? 'button' : 'div', { className: 'indicator', hidden: true }, label);
   document.body.append(indicator, status);
+  // the cookie card lies in the same corner: until it is answered the label stays above it
+  const card = document.getElementById('consent');
+  if (card) new ResizeObserver(() => {
+    indicator.style.bottom = card.offsetHeight ? innerHeight - card.getBoundingClientRect().top + 8 + 'px' : '';
+  }).observe(card);
   if (chapters.length) {
     const links = chapters.map(c => make('a', { href: c.hash }, make('span', { textContent: c.name }), make('small', { textContent: 'page ' + (c.from + 1) })));
     const sheet = make('dialog', { className: 'sheet hand' },
@@ -153,7 +158,7 @@
     bar.style.setProperty('--read', n / total);
     if (!n) return;
     const chapter = chapters.filter(c => c.from < n).pop();
-    label.textContent = 'page ' + n + ' of ' + total + (chapter ? ' · ' + chapter.name : '');
+    label.replaceChildren('page ' + n + ' of ' + total, chapter ? make('span', { className: 'chapter', textContent: ' · ' + chapter.name }) : '');
     // page 1 is never saved: opening a comic must not wipe the place kept from last time
     // and only once scrolling settles, so passing pages on the way to the top does not lose it either
     if (n > 1) saveTimer = setTimeout(() => {
