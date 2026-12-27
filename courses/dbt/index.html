@@ -6,6 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dbt | Learn Data</title>
 <meta name="description" content="Models, sources, tests, materializations, snapshots and macros, against a local DuckDB warehouse.">
+<meta property="og:title" content="dbt | Learn Data">
+<meta property="og:description" content="Models, sources, tests, materializations, snapshots and macros, against a local DuckDB warehouse.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dbt/">
+<meta property="og:image" content="https://marklearndata.com/comics/dbt/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic dbt.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dbt/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
@@ -44,25 +53,35 @@
 <!-- /chrome:top -->
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">dbt</span></h1>
-  <p class="lede">Models, sources, tests, materializations, snapshots and macros, against a local DuckDB warehouse.</p>
-    <p class="meta">8 stages · 16 lessons · 37 exercises · 72 quiz questions</p>
-  <p>The lessons of this course are not on this site: they come with the repo. Here you can <a href="../../comics/dbt/">read the comic</a> and get the <a href="../../cheatsheets/#dbt">cheat sheet</a>.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">dbt</span></h1>
+      <p class="lede">Models, sources, tests, materializations, snapshots and macros, against a local DuckDB warehouse.</p>
+    </div>
+    <img src="../covers/dbt.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">8 stages · 16 lessons · 37 exercises</p>
+      <a class="btn hand" href="https://markmentorship.com/#note">ask Mark for the repo&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/dbt/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/dbt/">cheat sheet</a></span>
+    </div>
+  </div>
+  <p>The lessons of this course are not on this site: they come with the repo.</p>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>git and uv</li>
       <li>Python 3.11, 3.12 or 3.13</li>
       <li>a code editor such as VS Code</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
     <pre><code>uv sync --python 3.12
 uv run dbt-learn</code></pre>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

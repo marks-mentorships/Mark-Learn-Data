@@ -4,12 +4,16 @@
 //        for this folder: python3 -m http.server 8000, then give http://localhost:8000
 //
 // Needs Node 22 and the Playwright browser, like tools/shots.mjs. Run it after a change to site.js.
-//   1. At 1280 and 390 px, a new reader sees no link. An opened lesson is where to continue, and it is not read yet,
+//   1. At 1280 and 390 px, a new reader sees "start" on a course page and on the catalogue, and no link on the home page.
+//      An opened lesson is where to continue, and it is not read yet,
 //      not even when its end shows at once: then it takes 5 seconds. Two lessons read to the end give two ticks and a
 //      link to the third: after Back, after a reload and in another tab. The home page links the course opened last; a
 //      lesson that is only looked up again changes nothing. After the last lesson the link goes to the newest place
-//      that was not read, and it is gone when all are read. Back to a lesson moves the place back. A lesson that is no
-//      longer in the course is not linked.
+//      that was not read, and when all are read it goes to the next course. Back to a lesson moves the place back. A lesson that is no
+//      longer in the course is not linked. The catalogue continues where the home page does, says how much of a course
+//      was read, and offers the first course that is not finished. A course page opens only the stage the reader is in,
+//      counts what was read in it, and keeps what the reader opens. Without scripts every stage is open.
+//      The pages for the other system (Mac or Windows) are not left to read: without them a course is finished too.
 //   2. n and p go to the next and the previous lesson. They do nothing with a modifier key, in a field, or in the
 //      middle of a quiz that is answered with the keyboard.
 //   3. With localStorage blocked, full or broken the pages work, only without the ticks and the link.
@@ -33,7 +37,7 @@ async function reader(width, before, value) { // a new reader; `before` runs in 
   const page = await context.newPage();
   // the browser drops the fade between two pages when it is busy and reports that as an error; the page itself is fine
   page.on('pageerror', e => e.message.startsWith('Transition was aborted') || errors.push(`${page.url()}: ${e.message}`));
-  return { page, open: path => page.goto(site + path), link: page.getByRole('link', { name: /^continue: / }) };
+  return { page, open: path => page.goto(site + path), link: page.getByRole('link', { name: /^continue: / }), start: page.locator('a.start') };
 }
 const readToEnd = async page => {
   await page.keyboard.press('End');
@@ -48,15 +52,23 @@ const lessonsOf = async course => {
 const lessons = await lessonsOf('/courses/sql/'), terminal = await lessonsOf('/courses/terminal/');
 
 for (const width of [1280, 390]) {
-  const { page, open, link } = await reader(width);
+  const { page, open, link, start } = await reader(width);
+  const starts = async (text, path) => assert.deepEqual(await start.evaluate(a => [a.textContent.replaceAll('\u00a0', ' '), a.pathname]), [text + ' →', path]);
   const shows = async (ticks, next) => {
     assert.equal(await page.locator('.read').count(), ticks);
     assert.deepEqual(await link.evaluateAll(links => links.map(a => a.pathname)), next ? [next] : []);
   };
   await open('/');
   await shows(0);
+  await open('/courses/');
+  await starts('start with 1. Terminal', '/courses/terminal/');
+  assert.deepEqual([await page.locator('.seen:visible').count(), await page.locator('.first:visible').count()], [0, 1]);
   await open('/courses/sql/');
   await shows(0);
+  await starts('start: Welcome to SQL', lessons[0]);
+  const openStages = () => page.locator('.stage').evaluateAll(all => all.flatMap((stage, i) => stage.open ? [i] : []));
+  assert.deepEqual(await openStages(), [0]);
+  assert.equal(await page.locator('#start').evaluate(run => run.open), width >= 900);
   const tab = await page.context().newPage();
   await tab.goto(page.url());
   await page.locator('main li > a').first().click();
@@ -82,11 +94,20 @@ for (const width of [1280, 390]) {
   await shows(2, lessons[2]);
   await page.reload();
   await shows(2, lessons[2]);
+  assert.deepEqual(await openStages(), [1], 'only the stage of the next lesson is open');
+  assert.equal(await page.locator('.stage .meta').first().textContent(), '2 of 2 read');
+  await page.locator('.stage summary').first().click();
+  await page.evaluate(() => dispatchEvent(new Event('pageshow')));
+  assert.deepEqual(await openStages(), [0, 1], 'a stage the reader opened stays open');
   await open(terminal[0]);
   await open(lessons[0]); // to look something up
   await open('/');
   await shows(0, terminal[0]);
   assert.match(await link.textContent(), /^continue: Terminal · /);
+  await open('/courses/');
+  await shows(0, terminal[0]);
+  assert.deepEqual(await page.locator('.seen:visible').allTextContents(), ['2 of 20 lessons read']);
+  assert.equal(await page.locator('.first:visible').count(), 0);
   await open(lessons.at(-1));
   await readToEnd(page);
   await page.locator('.pager [rel=next]').click(); // the next course
@@ -106,8 +127,14 @@ for (const width of [1280, 390]) {
   const stored = (last, read) => JSON.stringify({ last: last.map(path => ({ path, title: 'T', course: 'C' })), read: Object.fromEntries(read.map(path => [path, 1])) });
   await back(stored(lessons, lessons));
   await shows(lessons.length);
+  await starts('next: Python for data', '/courses/python/index.html');
+  await back(stored(terminal, [...terminal, '/courses/terminal/lessons/gone.html']));
+  await open('/courses/');
+  await starts('start with 2. Git and GitHub', '/courses/git-github/');
+  assert.deepEqual(await page.locator('.seen:visible').allTextContents(), ['36 of 36 pages read']);
+  await open('/courses/sql/');
   await back(stored(['/courses/sql/lessons/gone.html', terminal[0], lessons[0]], [lessons[0]]));
-  await shows(1);
+  await shows(1, lessons[1]);
   await page.reload();
   await open('/');
   await shows(0, terminal[0]);
@@ -143,7 +170,7 @@ for (const width of [1280, 390]) {
   await goes('p', lessons[1]);
   await page.locator('.choice').first().click();
   await goes('n', lessons[2]);
-  console.log(`${width} px: two lessons read, two ticks, continue with the third, also after the last, and nothing when all are read; n and p go on and back`);
+  console.log(`${width} px: two lessons read, two ticks, continue with the third, also after the last, and the next course when all are read; n and p go on and back`);
 
   const store = data => { try { localStorage.setItem('lessons', data); } catch { /* full */ } };
   for (const [what, before, value] of [
@@ -151,10 +178,11 @@ for (const width of [1280, 390]) {
     ['full', () => { for (let size = 2 ** 23; size; size >>= 1) try { localStorage.setItem('fill' + size, 'x'.repeat(size)); } catch { /* the rest is smaller */ } }],
     ...['x', 'null', '5', '{}', '{"last":{},"read":{}}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":[]}', '{"last":[null,5,{},{"path":5,"title":"T"}],"read":{}}'].map(data => [data, store, data]),
   ]) {
-    const { page, open, link } = await reader(width, before, value);
-    for (const path of ['/', '/courses/sql/']) {
+    const { page, open, link, start } = await reader(width, before, value);
+    for (const path of ['/', '/courses/', '/courses/sql/']) {
       await open(path);
       assert.equal(await link.count() + await page.locator('.read').count(), 0, `${path} with localStorage: ${what}`);
+      if (path !== '/') assert.match(await start.textContent(), /^start/, `${path} with localStorage: ${what}`);
     }
     await open(lessons[0]);
     await page.keyboard.press('End');
@@ -164,6 +192,47 @@ for (const width of [1280, 390]) {
   }
   console.log(`${width} px: localStorage blocked, full or broken: the pages work, without a link`);
 }
+
+// Terminal has 3 pages for each system. A reader who leaves out those of the other one goes on to the next course.
+for (const [platform, reads, leaves] of [['MacIntel', 'Mac', 'Windows (WSL)'], ['Win32', 'Windows (WSL)', 'Mac'], ['iPhone', 'Mac', 'Windows (WSL)'], ['MacIntel', 'Windows (WSL)', 'Mac']]) {
+  const { page, open, start } = await reader(390, platform => Object.defineProperty(navigator, 'platform', { value: platform }), platform);
+  const says = async (path, text) => {
+    await open(path);
+    assert.equal((await start.textContent()).replaceAll('\u00a0', ' '), text + ' →', `${platform}, reads ${reads}: ${path}`);
+  };
+  await open('/courses/terminal/');
+  const pagesFor = tag => page.locator('.stage li > a', { has: page.getByText(tag, { exact: true }) }).evaluateAll(links => links.map(a => a.pathname));
+  const others = await pagesFor(leaves), mine = terminal.filter(path => !others.includes(path));
+  assert.deepEqual([others.length, mine.length], [3, 33]);
+  const title = path => page.locator(`a[href="${path.replace('/courses/terminal/', '')}"] > span`).first().textContent();
+  const last = await title(mine.at(-1));
+  const read = paths => page.evaluate(paths => { // each opened page is a place, the skipped ones too, as the pager leaves them
+    localStorage.lessons = JSON.stringify({ last: paths.last.map(path => ({ path, title: 'T', course: 'Terminal' })), read: Object.fromEntries(paths.read.map(path => [path, 1])) });
+  }, paths);
+  await read({ last: others, read: mine.slice(0, -1) });
+  await says('/courses/terminal/', 'continue: ' + last);
+  await says('/courses/', 'continue: 1. Terminal');
+  assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['32 of 33 pages read'], 0]);
+  await open(mine.at(-1));
+  await readToEnd(page);
+  await says('/courses/', 'start with 2. Git and GitHub');
+  assert.deepEqual([await page.locator('.seen:visible').allTextContents(), await page.locator('.first:visible').count()], [['33 of 33 pages read'], 0]);
+  await says('/courses/terminal/', 'next: Git and GitHub');
+  assert.ok((await page.locator('.stage .meta').allTextContents()).every(text => /^(\d+) of \1 read$/.test(text)), 'every stage is read');
+  console.log(`${platform}: Terminal without the ${leaves} pages is finished, and the next course is Git and GitHub`);
+  if (platform !== 'iPhone') continue;
+  await open('/courses/');
+  const all = await page.locator('.seen').evaluateAll(list => list.flatMap(seen => Array.from({ length: parseInt(seen.dataset.of, 10) }, (_, i) => new URL(`lessons/${i}.html`, seen.closest('li').querySelector('h3 a').href).pathname)));
+  await read({ last: [], read: all });
+  await open('/courses/');
+  assert.match(await start.textContent(), /^next: /, 'every course is read');
+  assert.equal(await page.locator('.first:visible').count(), 0);
+}
+
+const plain = await browser.newPage({ javaScriptEnabled: false });
+await plain.goto(site + '/courses/sql/');
+assert.equal(await plain.locator('.stage li > a:visible').count(), lessons.length, 'without scripts every lesson shows');
+await plain.close();
 
 const pwd = await reader(1280);
 await pwd.page.context().grantPermissions(['clipboard-read', 'clipboard-write']);

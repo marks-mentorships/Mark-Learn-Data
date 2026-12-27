@@ -9,6 +9,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { share } from './course-blocks.mjs';
 import { footer, head, mentorCall, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,11 +118,7 @@ writeFileSync(join(SHEETS, 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${head('../', 'cheatsheets/')}
 <title>Cheat sheets | Learn Data</title>
-<meta name="description" content="${description}">
-<meta property="og:title" content="Cheat sheets | Learn Data">
-<meta property="og:description" content="${description}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}cheatsheets/">
+${share('Cheat sheets', description, 'cheatsheets/')}
 <style>
 main { padding-top:16px; }
 h1 { font-size:2.6rem; margin:0; }
