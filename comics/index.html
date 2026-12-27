@@ -54,9 +54,9 @@
   .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
   .shelf h3 { font-size:20px; }
   .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; display:grid; grid-template-columns:subgrid; align-items:center; }
-  .shelf > :first-child:nth-last-child(odd) .about { -webkit-line-clamp:7; }
 }
-@media (max-width:379px) { .shelves a { white-space:normal; text-align:center; line-height:1.2; } }
+#concepts .about { display:block; } /* the first sentence of the comic, whole */
+@media (max-width:379px) { .shelves a { white-space:normal; text-align:center; line-height:1.2; } .shelves a, .continue .btn { text-wrap:balance; } #stories .about { -webkit-line-clamp:3; } }
 @media (max-width:640px), (min-width:900px) { .shelves { --header:76px; } .shelves + section, #concepts { scroll-margin-top:160px; } }
 @media print { .continue { display:none; } .shelf .about { display:block; } }
 </style>
@@ -115,8 +115,8 @@
   </script>
 
   <nav class="shelves chips" aria-label="Shelves">
-    <a href="#stories" aria-current="true">18 stories · 48 pages</a>
-    <a href="#concepts">27 short · 12 pages</a>
+    <a href="#stories" aria-current="true">18 stories&nbsp;· 48 pages</a>
+    <a href="#concepts">27 short&nbsp;· 12 pages</a>
   </nav>
 
   <section id="stories" aria-labelledby="stories-title">
@@ -127,126 +127,126 @@
     <div>
       <h3><span class="no">1</span> <a class="stretched" href="analytics-stack/">The analytics stack</a></h3>
       <p class="meta"><span class="hi">start here</span></p>
-      <p class="about">an, a first data analyst, learns how data gets from the app to a dashboard.</p>
+      <p class="about">How data gets from the app to a dashboard.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/terminal.webp" width="480" height="640" alt="">
     <div>
       <h3><span class="no">2</span> <a class="stretched" href="terminal/">The terminal</a></h3>
-      <p class="about">an opens a terminal for the first time and works up to a first pull request.</p>
+      <p class="about">From the first prompt to a pull request.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/git-github.webp" width="480" height="640" alt="">
     <div>
       <h3><span class="no">3</span> <a class="stretched" href="git-github/">Git and GitHub</a></h3>
-      <p class="about">an stops naming files final_v2 and learns to save, undo, branch and review with Git and GitHub.</p>
+      <p class="about">Save, undo, branch and review with Git.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/sql.webp" width="480" height="640" alt="">
     <div>
       <h3><span class="no">4</span> <a class="stretched" href="sql/">SQL</a></h3>
-      <p class="about">an asks the booking database questions, from a first SELECT to window functions and query plans.</p>
+      <p class="about">From a first SELECT to window functions.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/python.webp" width="480" height="640" alt="">
     <div>
       <h3><span class="no">5</span> <a class="stretched" href="python/">Python for data</a></h3>
-      <p class="about">an turns a spreadsheet chore into a tested Python script that is safe to run every night.</p>
+      <p class="about">A spreadsheet chore becomes a safe script.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/docker.webp" width="480" height="640" alt="">
     <div>
       <h3><span class="no">6</span> <a class="stretched" href="docker/">Docker</a></h3>
-      <p class="about">A report that only runs on one laptop gets an image, a volume and a Compose file.</p>
+      <p class="about">A report that runs on more than one laptop.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/dbt.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">7</span> <a class="stretched" href="dbt/">dbt</a></h3>
-      <p class="about">A folder of loose SQL scripts becomes a tested dbt project that runs every night.</p>
+      <p class="about">Loose SQL scripts become a tested project.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/snowflake.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">8</span> <a class="stretched" href="snowflake/">Learn Snowflake</a></h3>
-      <p class="about">The company picks Snowflake, and an learns to run it without a surprise bill.</p>
+      <p class="about">Run Snowflake without a surprise bill.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/ingestion.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">9</span> <a class="stretched" href="ingestion/">Ingestion</a></h3>
-      <p class="about">an loads files and an API into the warehouse so that a second run changes nothing.</p>
+      <p class="about">Load it twice, and nothing changes.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/data-modeling.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">10</span> <a class="stretched" href="data-modeling/">Data modeling</a></h3>
-      <p class="about">Three joins for every question become a star schema with a stated grain.</p>
+      <p class="about">Three joins become one star schema.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/dashboards.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">11</span> <a class="stretched" href="dashboards/">Dashboards and metrics</a></h3>
-      <p class="about">Two dashboards disagree on revenue, and an learns to define a number once and test it.</p>
+      <p class="about">Two dashboards disagree on revenue.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/airflow.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">12</span> <a class="stretched" href="airflow/">Learn Airflow</a></h3>
-      <p class="about">Cron scripts become Airflow pipelines that run in order, retry and raise the alarm.</p>
+      <p class="about">Cron scripts become pipelines that retry.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/spark.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">13</span> <a class="stretched" href="spark/">Learn Spark</a></h3>
-      <p class="about">A view log too big for one laptop teaches an how Spark works in pieces.</p>
+      <p class="about">A view log too big for one laptop.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/streaming.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">14</span> <a class="stretched" href="streaming/">Streaming</a></h3>
-      <p class="about">Bookings arrive as events, and an learns topics, consumer groups and how to store each one once.</p>
+      <p class="about">Bookings arrive as events. Store each once.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/terraform.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">15</span> <a class="stretched" href="terraform/">Terraform</a></h3>
-      <p class="about">Infrastructure made by hand becomes Terraform code that an can plan, review and apply.</p>
+      <p class="about">Infrastructure you can plan and review.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/cicd.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">16</span> <a class="stretched" href="cicd/">CI/CD</a></h3>
-      <p class="about">Checks that someone forgot to run become a pipeline that runs on every pull request.</p>
+      <p class="about">Checks that run on every pull request.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/ai-agents.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">17</span> <a class="stretched" href="ai-agents/">AI agents</a></h3>
-      <p class="about">an uses an AI agent, builds one, fences it in and measures how often it is right.</p>
+      <p class="about">Build an agent, and check it is right.</p>
     </div>
   </li>
   <li class="lift">
     <img src="../courses/covers/capstone.webp" width="480" height="640" loading="lazy" alt="">
     <div>
       <h3><span class="no">18</span> <a class="stretched" href="capstone/">The capstone</a></h3>
-      <p class="about">an builds one stack end to end: API to warehouse to dbt to a dashboard, run every day.</p>
+      <p class="about">One stack, from an API to a dashboard.</p>
     </div>
   </li>
   </ol>

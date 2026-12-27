@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surrogate keys and the unknown member | Learn Data</title>
-<meta name="description" content="So far your dimensions use the ids from the app. Now a dimension gets its own key, and every fact gets a row to point at. A natural key comes from the...">
+<meta name="description" content="A natural key comes from the source. users.id is one. A surrogate key is a number your model makes up, such as guest_key. It has no meaning. It only points...">
 <meta property="og:title" content="Surrogate keys and the unknown member | Learn Data">
-<meta property="og:description" content="So far your dimensions use the ids from the app. Now a dimension gets its own key, and every fact gets a row to point at. A natural key comes from the...">
+<meta property="og:description" content="A natural key comes from the source. users.id is one. A surrogate key is a number your model makes up, such as guest_key. It has no meaning. It only points...">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage3/surrogate_keys.html">
 <meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
@@ -193,7 +193,6 @@ JOIN dim_guest g USING (guest_key);
     <a class="btn-quiet" rel="prev" href="../stage2/star_schema.html">&larr; previous<span class="sr">: The star schema</span></a>
     <a class="btn hand" rel="next" href="date_dimension.html"><span>next:</span> The date dimension</a>
   </nav>
-  <link rel="prefetch" href="date_dimension.html">
   <details class="run" id="start">
     <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
