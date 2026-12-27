@@ -56,9 +56,17 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Python for data cheat sheet</span></h1>
   <p class="lede">Python 3.13, pandas 3.1, DuckDB 2.0, requests, pytest, uv. on Mac or WSL.</p>
-  <p class="links"><a href="../../pdfs/python-cheatsheet.pdf" download>PDF<span class="sr"> of the Python for data cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Python for data cheat sheet</span></a> · <a href="../../courses/python/">the course<span class="sr">: Python for data</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/python-cheatsheet.pdf" download>PDF<span class="sr"> of the Python for data cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Python for data cheat sheet</span></a> · <a class="hit" href="../../courses/python/">the course<span class="sr">: Python for data</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. run, values and functions</a>
+    <a href="#box-2">2. files and errors</a>
+    <a href="#box-3">3. pandas</a>
+    <a href="#box-4">4. DuckDB</a>
+    <a href="#box-5">5. HTTP APIs</a>
+    <a href="#box-6">6. tests, projects and scripts</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. run, values and functions</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>source .venv/bin/activate</code></pre></dt><dd>turn on the environment, then python file.py</dd></div>
@@ -79,7 +87,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. files and errors</h2>
     <dl>
       <div class="entry" id="e10"><dt><pre><code>with open(path, newline=&quot;&quot;,
@@ -94,7 +102,7 @@ except ValueError:
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. pandas</h2>
     <dl>
       <div class="entry" id="e14"><dt><pre><code>pd.read_csv(path, parse_dates=[&quot;check_in&quot;])</code></pre></dt><dd>load a CSV, read check_in as dates</dd></div>
@@ -107,7 +115,7 @@ except ValueError:
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. DuckDB</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>sql = &quot;&quot;&quot;FROM 'data/listings.csv'
@@ -122,7 +130,7 @@ duckdb.sql(sql, params={&quot;city&quot;: &quot;Hue&quot;})</code></pre></dt><dd
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. HTTP APIs</h2>
     <dl>
       <div class="entry" id="e23"><dt><pre><code>r = requests.get(url, timeout=10)
@@ -140,7 +148,7 @@ requests.get(url, headers=h, timeout=10)</code></pre></dt><dd>send a token. keep
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. tests, projects and scripts</h2>
     <dl>
       <div class="entry" id="e27"><dt><pre><code>pytest workspace/test_nights.py</code></pre></dt><dd>run the test_ functions in a file</dd></div>

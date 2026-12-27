@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">dbt cheat sheet</span></h1>
   <p class="lede">dbt Core 1.11 with DuckDB. run the commands inside your project folder.</p>
-  <p class="links"><a href="../../pdfs/dbt-cheatsheet.pdf" download>PDF<span class="sr"> of the dbt cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the dbt cheat sheet</span></a> · <a href="../../courses/dbt/">the course<span class="sr">: dbt</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/dbt-cheatsheet.pdf" download>PDF<span class="sr"> of the dbt cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the dbt cheat sheet</span></a> · <a class="hit" href="../../courses/dbt/">the course<span class="sr">: dbt</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. set up a project</a>
+    <a href="#box-2">2. sources and models</a>
+    <a href="#box-3">3. build and look</a>
+    <a href="#box-4">4. tests</a>
+    <a href="#box-5">5. materializations and history</a>
+    <a href="#box-6">6. macros and upkeep</a>
+    <a href="#box-7">7. put it together</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. set up a project</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>dbt init dbt_project</code></pre></dt><dd>make a new project folder</dd></div>
@@ -72,7 +81,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. sources and models</h2>
     <dl>
       <div class="entry" id="e4"><dt><pre><code>sources:
@@ -87,7 +96,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. build and look</h2>
     <dl>
       <div class="entry" id="e8"><dt><pre><code>dbt build</code></pre></dt><dd>seeds, models, snapshots and tests</dd></div>
@@ -101,7 +110,7 @@ dbt docs serve --port 8080</code></pre></dt><dd>make the docs site, then open it
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. tests</h2>
     <dl>
       <div class="entry" id="e15"><dt><pre><code>tests: [unique, not_null]</code></pre></dt><dd>under a column in a .yml file</dd></div>
@@ -116,7 +125,7 @@ dbt docs serve --port 8080</code></pre></dt><dd>make the docs site, then open it
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. materializations and history</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>{{ config(materialized='table') }}</code></pre></dt><dd>or view, ephemeral, incremental</dd></div>
@@ -137,7 +146,7 @@ select * from {{ ref('stg__orders') }}
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. macros and upkeep</h2>
     <dl>
       <div class="entry" id="e23"><dt><pre><code>{% macro cents_to_dollars(col) %}
@@ -149,7 +158,7 @@ dbt deps</code></pre></dt><dd>delete target/, dbt_packages/; reinstall</dd></div
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. put it together: slim CI, build only what changed</h2>
     <dl>
       <div class="entry" id="e26"><dt><pre><code>dbt build --select state:modified+ --defer --state prod_state --target ci</code></pre></dt><dd>changed models and downstream; read the rest from production (prod_state/ has its manifest)</dd></div>

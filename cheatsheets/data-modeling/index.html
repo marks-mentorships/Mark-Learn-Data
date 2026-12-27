@@ -56,9 +56,17 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Data modeling cheat sheet</span></h1>
   <p class="lede">SQL for DuckDB 2.0. app.* = raw tables, fct_ = facts, dim_ = dimensions.</p>
-  <p class="links"><a href="../../pdfs/data-modeling-cheatsheet.pdf" download>PDF<span class="sr"> of the Data modeling cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Data modeling cheat sheet</span></a> · <a href="../../courses/data-modeling/">the course<span class="sr">: Data modeling</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/data-modeling-cheatsheet.pdf" download>PDF<span class="sr"> of the Data modeling cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Data modeling cheat sheet</span></a> · <a class="hit" href="../../courses/data-modeling/">the course<span class="sr">: Data modeling</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. grain</a>
+    <a href="#box-2">2. star schema</a>
+    <a href="#box-3">3. keys and dates</a>
+    <a href="#box-4">4. fan-out and safe totals</a>
+    <a href="#box-5">5. changing dimensions and history</a>
+    <a href="#box-6">6. facts, shared dimensions, bridges</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. grain: what is one row?</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>DESCRIBE app.bookings;</code></pre></dt><dd>list the columns of a table</dd></div>
@@ -76,7 +84,7 @@ LEFT JOIN app.payments p
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. star schema</h2>
     <dl>
       <div class="entry" id="e7"><dt><pre><code>FROM fct_bookings f
@@ -88,7 +96,7 @@ JOIN dim_listing l USING (listing_id);</code></pre></dt><dd>rows and total must 
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. keys and dates</h2>
     <dl>
       <div class="entry" id="e9"><dt><pre><code>row_number() OVER (ORDER BY email)</code></pre></dt><dd>make a surrogate key</dd></div>
@@ -106,7 +114,7 @@ JOIN dim_listing l USING (listing_id);</code></pre></dt><dd>rows and total must 
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. fan-out and safe totals</h2>
     <dl>
       <div class="entry" id="e17"><dt><pre><code>WITH paid AS (
@@ -116,7 +124,7 @@ JOIN dim_listing l USING (listing_id);</code></pre></dt><dd>rows and total must 
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. changing dimensions and history</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>UPDATE dim_room SET price_vnd = n.price_vnd
@@ -143,7 +151,7 @@ WHERE i.listing_id = h.listing_id
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. facts, shared dimensions, bridges</h2>
     <dl>
       <div class="entry" id="e24"><dt><pre><code>FROM months m CROSS JOIN dim_listing l</code></pre></dt><dd>snapshot: a row even when nothing happened</dd></div>

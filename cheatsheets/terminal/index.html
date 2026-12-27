@@ -56,9 +56,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Terminal cheat sheet</span></h1>
   <p class="lede">zsh on Mac, bash on Windows (WSL). where they differ, both are shown.</p>
-  <p class="links"><a href="../../pdfs/terminal-cheatsheet.pdf" download>PDF<span class="sr"> of the Terminal cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Terminal cheat sheet</span></a> · <a href="../../courses/terminal/">the course<span class="sr">: Terminal</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/terminal-cheatsheet.pdf" download>PDF<span class="sr"> of the Terminal cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Terminal cheat sheet</span></a> · <a class="hit" href="../../courses/terminal/">the course<span class="sr">: Terminal</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. move around</a>
+    <a href="#box-2">2. make, copy, delete</a>
+    <a href="#box-3">3. read and write files</a>
+    <a href="#box-4">4. search and count</a>
+    <a href="#box-5">5. run and stop programs</a>
+    <a href="#box-6">6. set up your shell and tools</a>
+    <a href="#box-7">7. put it together</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. move around</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>pwd</code></pre></dt><dd>where am I?</dd></div>
@@ -70,7 +79,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. make, copy, delete</h2>
     <dl>
       <div class="entry" id="e7"><dt><pre><code>mkdir -p app/src</code></pre></dt><dd>make a folder, and its parents</dd></div>
@@ -81,7 +90,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. read and write files</h2>
     <dl>
       <div class="entry" id="e12"><dt><pre><code>cat poem.txt</code></pre></dt><dd>print a short file</dd></div>
@@ -92,7 +101,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. search and count</h2>
     <dl>
       <div class="entry" id="e17"><dt><pre><code>grep -i error server.log</code></pre></dt><dd>lines with a word, any letter case</dd></div>
@@ -103,7 +112,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. run and stop programs</h2>
     <dl>
       <div class="entry" id="e22"><dt><pre><code>chmod +x script.sh</code></pre></dt><dd>allow a script to run</dd></div>
@@ -114,7 +123,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. set up your shell and tools</h2>
     <dl>
       <div class="entry" id="e27"><dt><pre><code>cp ~/.zshrc ~/.zshrc.bak</code></pre></dt><dd>back up first. WSL: use ~/.bashrc</dd></div>
@@ -129,7 +138,7 @@
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. put it together: which country has the most orders?</h2>
     <dl>
       <div class="entry" id="e35"><dt><pre><code>cut -d, -f3 orders.csv | tail -n +2 | sort | uniq -c | sort -rn | head -1</code></pre></dt><dd>take column 3, skip the header, group equal lines, count them, biggest first, keep the top one</dd></div>
