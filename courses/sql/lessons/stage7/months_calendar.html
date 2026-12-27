@@ -105,7 +105,7 @@ ORDER BY 1;
 </code></pre>
 <p>In <code>GROUP BY 1</code> and <code>ORDER BY 1</code>, the <code>1</code> means the first selected column, here <code>day</code>.</p>
 <p>January 2 is missing. A chart made from this result jumps over it.</p>
-<p><a class="zoom" href="../../images/stage7/months_calendar/01_missing_day.png"><img alt="Five January days as bars: without a calendar January 2 is missing and the bars close up, with a calendar it shows as 0" src="../../images/stage7/months_calendar/01_missing_day.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/months_calendar/01_missing_day.webp"><img alt="Five January days as bars: without a calendar January 2 is missing and the bars close up, with a calendar it shows as 0" src="../../images/stage7/months_calendar/01_missing_day.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Make a calendar</h2>
 <p>A <strong>calendar</strong> here is a table with one row for every day. <code>generate_series</code> builds one:</p>
 <pre><code class="language-sql">SELECT *

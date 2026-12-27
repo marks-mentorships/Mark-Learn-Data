@@ -70,7 +70,7 @@ python -c "raise ValueError('boom')" 2&gt;/dev/null; echo $?
 <li><code>2&gt;/dev/null</code> hides the error text, so only the number shows.</li>
 </ul>
 <p>Airflow marks a task as failed when the exit code says so. cron only starts the command and mails you what it prints, if mail is set up on that computer. Either way, <strong>never swallow an error</strong>. A <code>try</code> that only prints and carries on ends with exit code 0, and everyone thinks the load worked.</p>
-<p><a class="zoom" href="../../images/stage8/running_in_production/01_missed_day.png"><img alt="Seven days of runs. The Wednesday run failed, so the watermark stays at Tuesday. The Thursday run reads it and loads Wednesday and Thursday." src="../../images/stage8/running_in_production/01_missed_day.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/running_in_production/01_missed_day.webp"><img alt="Seven days of runs. The Wednesday run failed, so the watermark stays at Tuesday. The Thursday run reads it and loads Wednesday and Thursday." src="../../images/stage8/running_in_production/01_missed_day.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>A failed run is not a lost day. It saved no new watermark, so the next run starts from the old one.</p>
 <h2>Check every load</h2>
 <p>A run can succeed and still load bad data. Check the table after each load:</p>

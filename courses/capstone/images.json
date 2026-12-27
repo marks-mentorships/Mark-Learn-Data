@@ -1,0 +1,22 @@
+{
+ "images/stage0/welcome/01_whole_stack.webp": "7215772db833ba155728ddebf4aeb67b2a70511514d8c369e082951627cf5c6d",
+ "images/stage0/stack_tour/01_stack_folders.webp": "4d445f1907e3cfdae0a860dcc8a5194ed9a89ab3d3a5bed7b52db1d6e5c2e688",
+ "images/stage1/raw_layer/01_as_it_arrived.webp": "94bc34b0721f541a037362da3f6f961e3811603f1b150a5d1cae79ce963baaeb",
+ "images/stage1/safe_reloads/01_half_updated.webp": "6b78d846a44ec8ba43da50da624ffe959531c9abee607dc180f1382884821c9c",
+ "images/stage2/api_windows/01_two_pages.webp": "b04efa179980c92efc834dfab9d91eaaa430d6a91ee42ba3103d0d8597654e42",
+ "images/stage2/upserts/01_upsert.webp": "edaea41d7b13066c41113a9160e77a79b67b54bec9c3ce14493d133899ce252b",
+ "images/stage3/dbt_minimum/01_project_graph.webp": "cfea17996764c1f2abdab45763c600e7a841e9a145afa7342f6a07566536e826",
+ "images/stage3/staging_rules/01_six_to_four.webp": "78a0492a230031b7bb08a769ba47fdf17f30890bc97d08149bcf5838afdfa891",
+ "images/stage4/grain_and_star/01_star.webp": "863262cc149893511beedfe18bead70706a2a9e6115e46ec6bc53d7e390d0c92",
+ "images/stage4/join_traps/01_fan_out.webp": "63bbc52b50ff7d77c8d7499a0b527115000b06de7afa512a4fe533dc713cbc33",
+ "images/stage5/data_tests/01_gate.webp": "9dd6c844fcc343f3530abdbec8bff0ec365b58ecbdbecbf834401b989ea3ea28",
+ "images/stage5/one_revenue_number/01_one_rule.webp": "ace8577950883769e9ebb016c29d4f1ec1e782a220d746300b4ac06cabe1dc58",
+ "images/stage6/what_a_runner_does/01_stop_at_failure.webp": "fee0f103ef39adbaa547a5866338d0da717475e6742a6824d31bd5d4a670956e",
+ "images/stage6/reruns_and_backfills/01_start_again.webp": "19ba97da8c4ad47d04c9df6bdbb2deb5ef32c9744d604596e9d86bbd2073963d",
+ "images/stage7/airflow_minimum/01_runner_vs_dag.webp": "b58cc94d56526e9edcd94772ee7cd98100dbdbe53ae91193187cc33765183441",
+ "images/stage7/which_day/01_data_interval.webp": "12ce452dfef482e6db9c8a9fdd523fbfcc4b99141ca3a8b120ea7d89ab0055d9",
+ "images/stage8/dashboard_minimum/01_rerun.webp": "5db0569ef94bc1d0ad00081e3bdb6f7d7f8f14b8cff92125923021e0f2d0e8c8",
+ "images/stage8/trust_the_number/01_two_pages.webp": "abf2161bd6f20e283006a5e8ea2c1b0fae2ccbece870510eb54081dc5c24ef2c",
+ "images/stage9/ci_minimum/01_clean_machine.webp": "5412f70d9e04d784c9ee6cd55b184ea76effdb97847a340c9265af4f7e9030d8",
+ "images/stage9/ship_it/01_own_repo.webp": "0b695133e73097c7a50ac14f1563e789b3de318d5cc5a56696bbef2e030c3bb5"
+}

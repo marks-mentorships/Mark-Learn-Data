@@ -56,7 +56,7 @@
   <article>
 <h1>The poll loop</h1>
 <p>A <strong>consumer</strong> is a program that reads messages from a topic. Almost every consumer is one loop: ask for a message, handle what comes back, ask again.</p>
-<p><a class="zoom" href="../../images/stage4/poll_loop/poll_loop.png"><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/poll_loop/poll_loop.webp"><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>The config</h2>
 <pre><code class="language-python">consumer = Consumer({
     "bootstrap.servers": BOOTSTRAP,

@@ -74,7 +74,7 @@ which git
 <pre><code class="language-bash">brew install git
 </code></pre>
 <p>Homebrew puts it in <code>/opt/homebrew/bin/git</code> (on an Intel Mac, <code>/usr/local/bin/git</code>). Your shell searches the folders in <code>PATH</code> from left to right and runs the <strong>first</strong> match. Homebrew’s folder comes before <code>/usr/bin</code>, so Homebrew’s git wins.</p>
-<p><a class="zoom" href="../../images/stage0/git_on_mac/01_which_git.png"><img alt="Three PATH folders in order, /opt/homebrew/bin highlighted first, /usr/local/bin, /usr/bin, with first match wins. Below, Homebrew git at /opt/homebrew/bin/git version 2.55.0, and Apple git at /usr/bin/git version 2.50.1 (Apple Git-155)." src="../../images/stage0/git_on_mac/01_which_git.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/git_on_mac/01_which_git.webp"><img alt="Three PATH folders in order, /opt/homebrew/bin highlighted first, /usr/local/bin, /usr/bin, with first match wins. Below, Homebrew git at /opt/homebrew/bin/git version 2.55.0, and Apple git at /usr/bin/git version 2.50.1 (Apple Git-155)." src="../../images/stage0/git_on_mac/01_which_git.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Open a new tab after installing, then run <code>which git</code> again. Apple’s git is fine for this course if it is 2.34 or newer. Use Homebrew’s if you want the latest.</p>
 <h2>The Mac disk ignores letter case</h2>
 <p>By default a Mac disk does not tell <code>readme.md</code> and <code>README.md</code> apart. That surprises Git, which does.</p>
@@ -91,7 +91,7 @@ git status --short
 </code></pre>
 <pre><code>R  readme.md -&gt; README.md
 </code></pre>
-<p><a class="zoom" href="../../images/stage0/git_on_mac/02_case_insensitive.png"><img alt="Two columns for renaming readme.md to README.md. Plain mv leaves git status clean and git ls-files still showing readme.md, so git never noticed. git mv shows R readme.md -&gt; README.md and ls-files shows README.md." src="../../images/stage0/git_on_mac/02_case_insensitive.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/git_on_mac/02_case_insensitive.webp"><img alt="Two columns for renaming readme.md to README.md. Plain mv leaves git status clean and git ls-files still showing readme.md, so git never noticed. git mv shows R readme.md -&gt; README.md and ls-files shows README.md." src="../../images/stage0/git_on_mac/02_case_insensitive.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2><code>.DS_Store</code> files</h2>
 <p>Finder drops a hidden file named <code>.DS_Store</code> in folders you open. It shows up in every repo:</p>
 <pre><code>$ git status --short
@@ -107,7 +107,7 @@ git config --global core.excludesFile ~/.gitignore_global
 <li><code>core.excludesFile</code> tells Git to read that file in every repo.</li>
 </ul>
 <p>Stage 1 teaches the project-level <code>.gitignore</code>. This global file is for noise that belongs to your computer, not to the project.</p>
-<p><a class="zoom" href="../../images/stage0/git_on_mac/03_ds_store.png"><img alt="Before and after git status --short. Before, the list shows ?? .DS_Store circled and ?? notes.md. A ~/.gitignore_global file containing .DS_Store sits in the middle. After, only ?? notes.md is left, in every repo." src="../../images/stage0/git_on_mac/03_ds_store.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/git_on_mac/03_ds_store.webp"><img alt="Before and after git status --short. Before, the list shows ?? .DS_Store circled and ?? notes.md. A ~/.gitignore_global file containing .DS_Store sits in the middle. After, only ?? notes.md is left, in every repo." src="../../images/stage0/git_on_mac/03_ds_store.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>git: command not found</code>.</strong> Run <code>xcode-select --install</code>, or <code>brew install git</code>.</li>

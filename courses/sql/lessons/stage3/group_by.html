@@ -104,7 +104,7 @@ GROUP BY status;
 LINE 3: WHERE COUNT(*) &gt; 5
               ^^^^^^^^
 </code></pre>
-<p><a class="zoom" href="../../images/stage3/group_by/01_piles.png"><img alt="Ten bookings, 205 to 214. WHERE guests &gt;= 2 stops three of them. GROUP BY status sorts the other seven into piles: completed 4, confirmed 2, cancelled 1. HAVING COUNT(*) &gt;= 2 stops the cancelled pile. The result has two rows." src="../../images/stage3/group_by/01_piles.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/group_by/01_piles.webp"><img alt="Ten bookings, 205 to 214. WHERE guests &gt;= 2 stops three of them. GROUP BY status sorts the other seven into piles: completed 4, confirmed 2, cancelled 1. HAVING COUNT(*) &gt;= 2 stops the cancelled pile. The result has two rows." src="../../images/stage3/group_by/01_piles.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>Here is one query with both, on ten bookings:</p>
 <pre><code class="language-sql">SELECT status, COUNT(*) AS bookings
 FROM bookings

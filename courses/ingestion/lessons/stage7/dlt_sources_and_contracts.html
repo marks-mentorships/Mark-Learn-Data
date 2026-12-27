@@ -124,7 +124,7 @@ print(pipeline.last_trace.last_normalize_info.row_counts["bookings"])
 </tbody>
 </table>
 <p>dlt uses the name <code>cursor_path</code> twice. In <code>paginator</code> it leads to the page cursor. In <code>incremental</code> it names the cursor field, as in <code>dlt.sources.incremental("updated_at")</code>.</p>
-<p><a class="zoom" href="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.png"><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.webp"><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>This replaces your page loop, your retries and your state. dlt’s HTTP client retries <code>429</code> and every <code>5xx</code> status, up to 5 attempts in total, and it waits as long as <code>Retry-After</code> says (at most 5 minutes).</p>
 <p>dlt can often guess the paginator and the data field. Write them down anyway. A guess can change when the answer changes.</p>
 <h2>What happens to a surprising value</h2>

@@ -100,7 +100,7 @@ with duckdb.connect("workspace/demo.duckdb") as con:
 <p>Finish every query with <code>.fetchall()</code> or <code>.df()</code>. If you take one row with <code>.fetchone()</code> and stop, the connection is still busy with that result. The next <code>con.sql(...)</code> then raises <code>ResourceInUseException</code>.</p>
 <h2>Scripts run twice</h2>
 <p>A load script runs again tomorrow, or after a failure. <code>INSERT</code> alone adds the same rows again. <code>CREATE OR REPLACE TABLE ... AS SELECT</code> builds the table new each time.</p>
-<p><a class="zoom" href="../../images/stage6/database_files/01_run_twice.png"><img alt="The same load script run twice. With INSERT INTO the bookings table grows from 600 rows to 1200. With CREATE OR REPLACE TABLE it stays at 600 rows." src="../../images/stage6/database_files/01_run_twice.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/database_files/01_run_twice.webp"><img alt="The same load script run twice. With INSERT INTO the bookings table grows from 600 rows to 1200. With CREATE OR REPLACE TABLE it stays at 600 rows." src="../../images/stage6/database_files/01_run_twice.webp" width="2000" height="1150" loading="lazy"></a></p>
 <pre><code class="language-python">import duckdb
 
 with duckdb.connect() as con:

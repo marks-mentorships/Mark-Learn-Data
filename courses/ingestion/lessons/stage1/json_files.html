@@ -126,7 +126,7 @@
 </code></pre>
 <p><code>now()</code> is the current time, so yours will be different. It is a <code>TIMESTAMP WITH TIME ZONE</code>, and the exercise accepts it as it is.</p>
 <h2>Two columns for every load</h2>
-<p><a class="zoom" href="../../images/stage1/json_files/01_many_files.png"><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" width="2000" height="1050" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/json_files/01_many_files.webp"><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.webp" width="2000" height="1050" loading="lazy"></a></p>
 <p>Add these two to every table you load:</p>
 <ul>
 <li><strong>source file</strong>: which file the row came from. When a number looks wrong, you know which file to open.</li>

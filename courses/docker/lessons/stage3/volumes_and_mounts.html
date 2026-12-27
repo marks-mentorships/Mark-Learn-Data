@@ -64,7 +64,7 @@ $ docker run --rm alpine:3.25.1 ls /x
 ls: /x: No such file or directory
 </code></pre>
 <p><code>--rm</code> removes each container when it ends, and the file goes with it.</p>
-<p><a class="zoom" href="../../images/stage3/volumes_and_mounts/01_three_places.png"><img alt="A container with three storage places. Its own layer is crossed out: removed by docker rm. A bind mount points to a folder on your computer. A named volume sits in a box that Docker manages." src="../../images/stage3/volumes_and_mounts/01_three_places.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/volumes_and_mounts/01_three_places.webp"><img alt="A container with three storage places. Its own layer is crossed out: removed by docker rm. A bind mount points to a folder on your computer. A named volume sits in a box that Docker manages." src="../../images/stage3/volumes_and_mounts/01_three_places.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Bind mount: your folder in the container</h2>
 <p>A <strong>bind mount</strong> makes a folder of yours appear inside the container. Use it for code and input files. The flag is <code>-v YOUR_FOLDER:CONTAINER_FOLDER</code>. A third part, <code>ro</code>, makes it read-only. Here <code>scripts/</code> holds one file, <code>hello.py</code>:</p>
 <pre><code>$ docker run --rm -v "$PWD/scripts:/work:ro" python:3.13.18-slim-bookworm python /work/hello.py

@@ -86,7 +86,7 @@ WHERE id IN (55, 109);
 └──────────────────┴───────────┘
 </code></pre>
 <p>The guests paid 3,750,000 for 5 nights. That is 750,000 per night. <code>avg</code> of the rates gives the 1-night stay the same weight as the 4-night stay.</p>
-<p><a class="zoom" href="../../images/stage4/safe_aggregation/01_average_of_rates.png"><img alt="A 1-night stay at 1,950,000 per night and a 4-night stay at 450,000 per night. The average of the rates, 1,200,000, is crossed out. The true rate is 750,000." src="../../images/stage4/safe_aggregation/01_average_of_rates.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/safe_aggregation/01_average_of_rates.webp"><img alt="A 1-night stay at 1,950,000 per night and a 4-night stay at 450,000 per night. The average of the rates, 1,200,000, is crossed out. The true rate is 750,000." src="../../images/stage4/safe_aggregation/01_average_of_rates.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>The rule: keep the top and the bottom. Sum each one. Divide at the end.</p>
 <h2>Distinct counts are not additive</h2>
 <p><code>count(DISTINCT ...)</code> counts each value once. A guest who books in January and in March counts once in each month. In the quarter, the same guest counts once, not twice.</p>

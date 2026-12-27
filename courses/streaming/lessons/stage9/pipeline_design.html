@@ -94,7 +94,7 @@
 <li>In one transaction, write the events and the windows.</li>
 <li>Commit the offsets.</li>
 </ol>
-<p><a class="zoom" href="../../images/stage9/pipeline_design/whole_pipeline.png"><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/pipeline_design/whole_pipeline.webp"><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p><code>flush()</code> returning does not prove that the broker stored the DLQ message. In a real job, pass <code>on_delivery</code> and do not commit offsets if a DLQ message failed.</p>
 <p>DuckDB has one trap here. <code>executemany</code> with an empty list raises <code>InvalidInputException</code>. A batch of only bad messages has no rows, so guard the call:</p>
 <pre><code class="language-python">if rows:

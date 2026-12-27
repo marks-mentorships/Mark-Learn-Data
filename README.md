@@ -167,6 +167,10 @@ repo of one of them into a link to its course page, and stops if it finds anothe
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
 
+A lesson picture is a PNG in the course repo and a lossless WebP here: the same pixels at under half the bytes.
+`sync-lessons.mjs` makes it with `cwebp` (`brew install webp`) when the PNG is new or changed. `courses/<slug>/images.json`
+holds the hash of each PNG for that: it is generated, do not edit it.
+
 For a course with an open repo, `sync-lessons.mjs` also reads the quiz files that `curriculum.yaml` names and
 puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
 questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a

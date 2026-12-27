@@ -74,7 +74,7 @@ cp target/manifest.json ../prod-state/
 <p>A comment added to a model file counts as a change.</p>
 <h2>Defer to production</h2>
 <p>CI’s schema starts empty. <code>city_revenue</code> needs <code>fct_bookings</code>, but you did not build it there. <code>--defer</code> tells dbt: when a <code>ref</code> points to a model that is not selected, and it is not in the target schema, use the table named in the state manifest.</p>
-<p><a class="zoom" href="../../images/stage7/slim_ci/defer_to_prod.png"><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/slim_ci/defer_to_prod.webp"><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>If the target schema already holds an old <code>fct_bookings</code>, dbt reads that one. A fresh CI machine has no such leftover. (<code>--favor-state</code> makes dbt use the production table anyway.)</p>
 <p>In this course <code>ci</code> and <code>prod</code> are two schemas in one DuckDB file, because the CI connection must be able to read the deferred tables. In a cloud warehouse they are two schemas or databases in one account.</p>
 <h2>Worked example</h2>

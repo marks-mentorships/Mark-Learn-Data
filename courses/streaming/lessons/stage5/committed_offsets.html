@@ -59,7 +59,7 @@
 <h2>The bookmark</h2>
 <p>A <strong>committed offset</strong> is the group’s bookmark. There is one per partition. The broker stores it in a topic called <code>__consumer_offsets</code>.</p>
 <p>It is the offset of the <strong>next</strong> message to read. If you handled offset 7 last, you commit 8.</p>
-<p><a class="zoom" href="../../images/stage5/committed_offsets/bookmark_and_lag.png"><img alt="One partition with offsets 0 to 12. The committed offset is 8, the next message to read. The high watermark is 13. Offsets 8 to 12 are shaded as lag: 13 minus 8 is 5." src="../../images/stage5/committed_offsets/bookmark_and_lag.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/committed_offsets/bookmark_and_lag.webp"><img alt="One partition with offsets 0 to 12. The committed offset is 8, the next message to read. The high watermark is 13. Offsets 8 to 12 are shaded as lag: 13 minus 8 is 5." src="../../images/stage5/committed_offsets/bookmark_and_lag.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Where a consumer starts</h2>
 <ol>
 <li>The group has a committed offset for the partition: start there.</li>

@@ -74,7 +74,7 @@
 <li>“Revenue” is the thing you sum. It is the measure.</li>
 <li>The words after “by” and “for” are attributes. “City” goes after <code>GROUP BY</code>. “Entire homes” goes in <code>WHERE</code>.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage2/facts_and_dimensions/01_question_to_columns.png"><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/facts_and_dimensions/01_question_to_columns.webp"><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>In a star, the question becomes this query. <code>fct_bookings</code> and <code>dim_listing</code> are tables that you build in this stage.</p>
 <pre><code class="language-sql">SELECT l.city_name,
        sum(f.amount_vnd) AS revenue_vnd

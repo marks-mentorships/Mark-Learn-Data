@@ -56,7 +56,7 @@
   <article>
 <h1>docker inspect and –format</h1>
 <p>Docker stores many facts about each container: its state, its settings, its network. <code>docker inspect</code> shows all of them. <code>--format</code> picks out one.</p>
-<p><a class="zoom" href="../../images/stage2/inspect_format/01_path_to_memory.png"><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/inspect_format/01_path_to_memory.webp"><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Everything, as JSON</h2>
 <p>Start a web server with a memory limit:</p>
 <pre><code class="language-bash">docker run -d --name dlearn-web --memory 256m nginx:1.30.9-alpine

@@ -114,7 +114,7 @@
 </tbody>
 </table>
 <p><code>*</code> stands for any text. Put an action on the wrong kind of ARN and it allows nothing.</p>
-<p><a class="zoom" href="../../images/stage7/iam_policies/02_two_arns.png"><img alt="One bucket, homestay-lake, with three files. The bucket ARN arn:aws:s3:::homestay-lake goes with s3:ListBucket, which shows the names of all files. The object ARN arn:aws:s3:::homestay-lake/gold/* goes with s3:GetObject and points at gold/daily.csv only." src="../../images/stage7/iam_policies/02_two_arns.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/iam_policies/02_two_arns.webp"><img alt="One bucket, homestay-lake, with three files. The bucket ARN arn:aws:s3:::homestay-lake goes with s3:ListBucket, which shows the names of all files. The object ARN arn:aws:s3:::homestay-lake/gold/* goes with s3:GetObject and points at gold/daily.csv only." src="../../images/stage7/iam_policies/02_two_arns.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>s3:ListBucket</code> on the bucket shows the names of <strong>all</strong> its files, also those under <code>bronze/</code>. Only their content stays closed.</p>
 <h2>Let Terraform write the JSON</h2>
 <p>A <strong>data source</strong> is a block that reads or computes something and creates nothing. <code>data "aws_iam_policy_document"</code> takes <code>statement</code> blocks and gives you the JSON in its <code>json</code> attribute. <code>effect</code> is <code>Allow</code> when you leave it out.</p>
@@ -122,7 +122,7 @@
 <h2>Policy, role, trust policy</h2>
 <p>A <strong>role</strong> is a hat with policies on it. Who wears the hat gets those rights, for a while.</p>
 <p>The <strong>trust policy</strong> is the doorman: it says who may put the hat on. It is also a policy document, with the action <code>sts:AssumeRole</code> and a <code>principals</code> block. An AWS service is named like <code>glue.amazonaws.com</code>.</p>
-<p><a class="zoom" href="../../images/stage7/iam_policies/01_role_hat.png"><img alt="A Glue job wants to take a role. The doorman, the trust policy, lists who may take it: glue.amazonaws.com. The role is drawn as a hat. A card hangs from it, the policy: s3:ListBucket on the bucket and s3:GetObject on gold/*. In the bucket, gold/ can be read, silver/ and bronze/ are closed." src="../../images/stage7/iam_policies/01_role_hat.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/iam_policies/01_role_hat.webp"><img alt="A Glue job wants to take a role. The doorman, the trust policy, lists who may take it: glue.amazonaws.com. The role is drawn as a hat. A card hangs from it, the policy: s3:ListBucket on the bucket and s3:GetObject on gold/*. In the bucket, gold/ can be read, silver/ and bronze/ are closed." src="../../images/stage7/iam_policies/01_role_hat.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>So a working role has four pieces:</p>
 <table>
 <thead>

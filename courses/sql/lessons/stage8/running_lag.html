@@ -103,7 +103,7 @@ ORDER BY price_per_night DESC, id;
 <h2>LAG and LEAD</h2>
 <p><strong><code>LAG(x)</code></strong> reads the value of <code>x</code> from the row before. <strong><code>LEAD(x)</code></strong> reads it from the row after. <code>OVER (ORDER BY month)</code> says what “before” means.</p>
 <p>The first row has no row before it, so <code>LAG</code> gives <code>NULL</code>. You can see this in the <code>previous</code> column of the first result. The picture shows the same idea with bookings per month.</p>
-<p><a class="zoom" href="../../images/stage8/running_lag/01_lag.png"><img alt="Six months of booking counts, each with an arrow down to the previous column of the next month, and NULL highlighted in the first row" src="../../images/stage8/running_lag/01_lag.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/running_lag/01_lag.webp"><img alt="Six months of booking counts, each with an arrow down to the previous column of the next month, and NULL highlighted in the first row" src="../../images/stage8/running_lag/01_lag.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Growth</h2>
 <p>The change in percent is <code>100.0 * (now - previous) / previous</code>. Divide by the old value, not the new one.</p>
 <h2>Two steps</h2>

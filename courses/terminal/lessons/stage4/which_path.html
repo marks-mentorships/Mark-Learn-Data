@@ -74,7 +74,7 @@
 /usr/sbin
 /sbin
 </code></pre>
-<p><a class="zoom" href="../../images/stage4/which_path/02_split_path.png"><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/which_path/02_split_path.webp"><img alt="The colon-separated PATH string is piped through tr and becomes one folder per line." src="../../images/stage4/which_path/02_split_path.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Your list will look longer and a bit different. The two systems differ:</p>
 <table>
 <thead>
@@ -96,7 +96,7 @@
 </table>
 <h2>How the search works</h2>
 <p>You type <code>ls</code>. The terminal checks the folders <strong>in order</strong>, from left to right. In each one, it looks for a file named <code>ls</code>. The <strong>first one found wins</strong>, and the search stops.</p>
-<p><a class="zoom" href="../../images/stage4/which_path/01_path_search.png"><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/which_path/01_path_search.webp"><img alt="The command ls hops through five PATH folders from left to right and is found in /bin, so the last two folders are never checked." src="../../images/stage4/which_path/01_path_search.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Where is a program? <code>which</code></h2>
 <pre><code class="language-bash">$ which ls
 /bin/ls
@@ -144,7 +144,7 @@
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage4/which_path/04_mac_vs_wsl.png"><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/which_path/04_mac_vs_wsl.webp"><img alt="Typical PATH folder lists for Mac and WSL side by side, with the Windows /mnt/c folders highlighted on WSL, and what which hello-tl prints on each." src="../../images/stage4/which_path/04_mac_vs_wsl.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>“command not found”</h2>
 <pre><code>zsh: command not found: hello-tl         (Mac)
 hello-tl: command not found             (WSL)
@@ -154,14 +154,14 @@ hello-tl: command not found             (WSL)
 <li><strong>The program is not installed.</strong> You typo’d the name or still need to install it.</li>
 <li><strong>It is installed, but in a folder that is not on your PATH.</strong> The terminal cannot see it.</li>
 </ol>
-<p><a class="zoom" href="../../images/stage4/which_path/03_not_found.png"><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/which_path/03_not_found.webp"><img alt="A puzzled stick figure beside a command not found message: hello-tl is not in any searched PATH folder because it sits in a tools folder that is not on PATH." src="../../images/stage4/which_path/03_not_found.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>You can run a program that is not on PATH by typing its full path: <code>/home/sam/tools/hello-tl</code>. Or from inside its folder: <code>./hello-tl</code>.</p>
 <h2>Add a folder to PATH, for now</h2>
 <p>You can add a folder to PATH <strong>for the current terminal window only</strong>:</p>
 <pre><code class="language-bash">$ export PATH="/home/sam/tools:$PATH"
 </code></pre>
 <p>Read it as: “set PATH to the tools folder, then a colon, then whatever PATH was before”. Putting the new folder first means it is searched first. If you forget to add <code>:$PATH</code> at the end, you wipe the old list and even <code>ls</code> stops working. If that happens, close the window and open a new one: it comes back.</p>
-<p><a class="zoom" href="../../images/stage4/which_path/05_prepend.png"><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/which_path/05_prepend.webp"><img alt="Prepending a folder to PATH puts it first in the search row, while forgetting :$PATH leaves only that folder and then ls cannot be found." src="../../images/stage4/which_path/05_prepend.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>Close the window and the change is gone. Making it permanent is stage 5.</p>
 <h2>Common mistakes</h2>
 <ul>

@@ -1,0 +1,22 @@
+{
+ "images/stage0/welcome/01_same_box.webp": "0e8865e55dcc1ad2bda15dbea3b8e5603f7ea900c1260e9ca823dbd24a8e0684",
+ "images/stage0/install_docker/01_client_server.webp": "b12132d3fe01d6cf7fef51b2612df5e6013117755286abd043177955963665f1",
+ "images/stage1/images_and_containers/01_one_image_three_containers.webp": "b624327eb268b1443c94883163754c7a202075a9dc2c74b8867bb9f9a96f01de",
+ "images/stage1/container_lifecycle/01_states.webp": "e4efcbfe4c0ae331d7677fea87baec36be84f43e1adc0c0ba67a1b8c2a78e0e7",
+ "images/stage2/logs_and_exec/01_logs_and_exec.webp": "117155514b75f418eca1df5ed572cba2a08ecfe1879c8e214a8af83c6386abca",
+ "images/stage2/inspect_format/01_path_to_memory.webp": "ee1d8f3e5d2cc2df55cd34d148043147e1747cab3c0c718fc196c3d95ee7b3e3",
+ "images/stage3/ports_and_env/01_published_port.webp": "36e83bb896c9dfe0481ffc5f7644fa9d24e57d86b136ff8f273128ab6c43294d",
+ "images/stage3/volumes_and_mounts/01_three_places.webp": "676b04f5559db1c685ae92eddb26d3c16e6f652f3fb49a7383057546163f0bea",
+ "images/stage4/dockerfile_basics/01_build_and_run.webp": "6df7b5c312fdcefb7343e676d2400463e7861a9befc40f044929debfa67a2dd1",
+ "images/stage4/cmd_and_entrypoint/01_three_cases.webp": "4394d6f0bba47424f15c7cd381c82dc6d39177b9db3944323837a0ce86daa952",
+ "images/stage5/layers_and_cache/01_order.webp": "d620b45aac45dee6358e07d68d630fbd9990e8cebf4936dded486a068d5c13c7",
+ "images/stage5/smaller_images/01_two_stages.webp": "ae58ab8fb42bc84553c4a73399c849a6d37bb08839b991dbd1f4692e7be28a63",
+ "images/stage6/networks/01_two_ways_in.webp": "03b9bb1fbec4826ea16ed5427dc0155665140ffaaac99e6f02332c5aecce75f8",
+ "images/stage6/compose_basics/01_flags_to_keys.webp": "4ea5c540e6aaa0746be3e342343ec81b9b6bf3aa645a5cd71270231eb91fe310",
+ "images/stage6/env_files/01_where_values_come_from.webp": "6b01c95419c6b77bcf28f62c8c24b43e491a4e7ad30311388f270c69dd9a0223",
+ "images/stage7/healthchecks/01_started_not_ready.webp": "4836ad57c5a66baedd5827eae48d170c1a674b605cbca12954cf0bc3150cdae5",
+ "images/stage7/operate_a_stack/01_what_did_you_change.webp": "5a6d854d7e786e5bef76a77abe977e66563b73bbf2d2b0ac8c958e6432dff04c",
+ "images/stage8/debug_method/01_four_steps.webp": "a21765c73f91cdfe80ee45ab8e12f726849c238e043145349c2bd9309f9bfbfe",
+ "images/stage9/disk_and_prune/01_four_shelves.webp": "a6d2fbdaf9e1e04b39b7a4788f7a0ed87e5f59bf916ec1edbe19ca823361723f",
+ "images/stage9/read_a_big_compose/01_who_waits.webp": "6b04ca4061bf4a71d3037c052a9c424c1e9fd8570bb0ed316785eb53b9f72511"
+}

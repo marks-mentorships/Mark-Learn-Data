@@ -81,7 +81,7 @@
       # checkout, setup-uv, uv sync, then dbt build
 </code></pre>
 <p>This is only the shape. The <code>#</code> lines stand for steps you write in the exercise.</p>
-<p><a class="zoom" href="../../images/stage5/jobs_and_matrix/lanes.png"><img alt="Three lanes start together: lint, test on Python 3.12 and test on Python 3.13. A fourth box, warehouse, starts only when all three are green." src="../../images/stage5/jobs_and_matrix/lanes.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/jobs_and_matrix/lanes.webp"><img alt="Three lanes start together: lint, test on Python 3.12 and test on Python 3.13. A fourth box, warehouse, starts only when all three are green." src="../../images/stage5/jobs_and_matrix/lanes.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>lint</code> and <code>test</code> have no <code>needs</code>, so they start together. <code>warehouse</code> starts when both are green. If one of them fails, <code>warehouse</code> is <strong>skipped</strong>.</p>
 <h2>Every job starts on an empty machine</h2>
 <p>Jobs do not share files. What <code>lint</code> installed is gone for <code>test</code>. So each job repeats the setup:</p>

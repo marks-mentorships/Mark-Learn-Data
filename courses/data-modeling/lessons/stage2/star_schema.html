@@ -56,7 +56,7 @@
   <article>
 <h1>The star schema</h1>
 <p>A <strong>star schema</strong> is one fact table joined directly to its dimensions. Drawn on paper, the fact sits in the middle and each dimension is one join away.</p>
-<p><a class="zoom" href="../../images/stage2/star_schema/01_chain_to_star.png"><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/star_schema/01_chain_to_star.webp"><img alt="On the left, the app chain bookings, listings, cities, countries takes three joins. On the right, fct_bookings joins once to dim_listing, which holds Lake View Studio with city_name Hanoi, region North and country_name Vietnam on the same row." src="../../images/stage2/star_schema/01_chain_to_star.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Flatten the dimension</h2>
 <p>In the app, a listing’s country is two tables away: <code>listings</code> points at <code>cities</code>, and <code>cities</code> points at <code>countries</code>.</p>
 <p>A dimension copies the city, the region and the country onto the listing row. This is called <strong>flattening</strong>.</p>

@@ -147,7 +147,7 @@ dbt build
 <pre><code class="language-bash">dbt build
 </code></pre>
 <p><code>dbt build</code> loads seeds, builds models and runs tests, in the order set by <code>ref</code>. When a test fails, dbt skips everything that depends on the tested model.</p>
-<p><a class="zoom" href="../../images/stage7/dbt_build_in_ci/skip_after_fail.png"><img alt="dbt build goes from left to right: the test on stg_listings fails on Sapa Town, so fct_bookings and city_revenue are skipped." src="../../images/stage7/dbt_build_in_ci/skip_after_fail.png" width="2000" height="950" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/dbt_build_in_ci/skip_after_fail.webp"><img alt="dbt build goes from left to right: the test on stg_listings fails on Sapa Town, so fct_bookings and city_revenue are skipped." src="../../images/stage7/dbt_build_in_ci/skip_after_fail.webp" width="2000" height="950" loading="lazy"></a></p>
 <p>So a green <code>dbt build</code> proves three things for this data: the SQL runs, the models fit together and every test passes. It does not prove that the numbers are right where no test looks.</p>
 <h2>Exit codes</h2>
 <p>CI reads only the exit code.</p>
