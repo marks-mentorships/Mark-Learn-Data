@@ -89,7 +89,7 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 <p>Days 1 to 5 are in. Day 6 is logged as <code>failed</code>. Days 7 to 10 were not tried, and no models were built. Start the API, then start again from the day that failed:</p>
 <pre><code class="language-bash">uv run python -m pipeline.backfill --from 2020-01-06 --to 2020-01-10
 </code></pre>
-<p><a class="zoom" href="../../images/stage6/reruns_and_backfills/01_start_again.png"><img alt="A calendar of 1 to 10 January. Days 1 to 5 succeeded, day 6 failed, days 7 to 10 were not tried. The next command starts again at 6 January." src="../../images/stage6/reruns_and_backfills/01_start_again.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/reruns_and_backfills/01_start_again.webp"><img alt="A calendar of 1 to 10 January. Days 1 to 5 succeeded, day 6 failed, days 7 to 10 were not tried. The next command starts again at 6 January." src="../../images/stage6/reruns_and_backfills/01_start_again.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Starting again from 1 January also works. It only takes longer.</p>
 <h2>Three queries for the morning</h2>
 <p>To run a query, save it in a file in <code>stack/</code>, for example <code>runs.sql</code>, and run:</p>

@@ -67,7 +67,7 @@
 <p>A topic is cut into <strong>partitions</strong>. Each partition is its own log.</p>
 <p>The <strong>offset</strong> is the position of a message inside its partition. Offsets start at 0 in every partition and are never used twice.</p>
 <p>So one message has one address: <strong>topic, partition, offset</strong>. “Offset 3” alone is not an address, because every partition has its own offset 3.</p>
-<p><a class="zoom" href="../../images/stage1/the_log/three_logs.png"><img alt="Three logs: partition 0, 1 and 2 of the topic seek-replay, each with offsets counting from 0. An arrow points past the last message of partition 0: next message, offset 125, the high watermark. Two readers stand under partition 1 at different offsets." src="../../images/stage1/the_log/three_logs.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/the_log/three_logs.webp"><img alt="Three logs: partition 0, 1 and 2 of the topic seek-replay, each with offsets counting from 0. An arrow points past the last message of partition 0: next message, offset 125, the high watermark. Two readers stand under partition 1 at different offsets." src="../../images/stage1/the_log/three_logs.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The high watermark</h2>
 <p>The <strong>high watermark</strong> is the offset that the next message in a partition will get.</p>
 <p>Fill a topic with 373 booking events and look at it. (<code>seek_replay</code> is an exercise of Stage 4. Its topic is a good example.)</p>

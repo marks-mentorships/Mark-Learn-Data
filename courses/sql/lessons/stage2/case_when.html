@@ -147,7 +147,7 @@ ORDER BY id;
 └───────┴────────┴─────────────┴──────────────┘
 </code></pre>
 <p>Booking 1 has no rating, yet <code>wrong_label</code> calls it <code>low</code>. Test <code>IS NULL</code> first when a missing value needs its own answer.</p>
-<p><a class="zoom" href="../../images/stage2/case_when/01_staircase.png"><img alt="A staircase of four tests: rating IS NULL, rating at least 4, rating equals 3, and ELSE. A missing rating stops at the first step. A rating of 5 fails the first test and stops at the second." src="../../images/stage2/case_when/01_staircase.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/case_when/01_staircase.webp"><img alt="A staircase of four tests: rating IS NULL, rating at least 4, rating equals 3, and ELSE. A missing rating stops at the first step. A rating of 5 fails the first test and stops at the second." src="../../images/stage2/case_when/01_staircase.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>The short form</h2>
 <p>When every test compares the same column with <code>=</code>, you can name the column once:</p>
 <pre><code class="language-sql">SELECT id, status,

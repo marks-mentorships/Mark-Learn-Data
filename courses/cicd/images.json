@@ -1,0 +1,22 @@
+{
+ "images/stage0/welcome/change_path.webp": "77cd991572159f3b63a86c4d26ec9b58e6c40f374da99dbc089e6b31b20a7864",
+ "images/stage0/stays_tour/lab_copy.webp": "86b90a20f0f0a3242269dffdf767b44256f0b951f953fbcebeb777b6094ec061",
+ "images/stage1/lint_python/ruff_message.webp": "4fe6da4f84eb66ee17013355024b5ee15f39e9e10c16ee78ae8d3ed1071230ef",
+ "images/stage1/lint_sql/templating.webp": "10394cf378001e0db9e852dfef54909ba65df51158f6698d05e0a1c42350931a",
+ "images/stage2/hook_basics/hook_gate.webp": "fa9f18d19965c711e243abf1cf2f667d94d3de603ef56fcaf47de6804911f2dc",
+ "images/stage2/hook_repos/rev_to_tag.webp": "a119240f2eacc72e31857e8681864b029dd5d8950c394ed67505c7869eea2cd3",
+ "images/stage3/tests_that_fail/two_nets.webp": "02b450a361e7efa76e13fba8197d0bc98aeeba97975f48c02751d34cc8d13d33",
+ "images/stage3/tests_for_sql/revenue_150.webp": "8a2010f910bb6711a195406336035440b7ebb0ec0b7011aab4a69f62a6575b03",
+ "images/stage4/workflow_anatomy/nested_boxes.webp": "a49b6e08f6b6bd884a1eb0f2c6bd1a4bb6d95e0fb12c48f32599b3171e91601f",
+ "images/stage4/triggers/two_sieves.webp": "2d3169a933e51857dc040ed81ecc0a2e1f0d70ff9134a8c2b146446c78dc9bdf",
+ "images/stage4/honest_failures/two_pipes.webp": "8e8dceda9a4081559619575d3549caa2e0fe808624e33f417e60d957a8f04dc4",
+ "images/stage5/jobs_and_matrix/lanes.webp": "b07d989fbcc4ef84ea96eec6d8bd2e31ca95b36e62e7ac09a544e6ac364e98d5",
+ "images/stage5/cache_secrets_artifacts/shelves.webp": "1138c5cce98d76aa39fc6804d6b0fe96e1cb1087e4c587351d11b65232248d89",
+ "images/stage6/run_with_act/laptop_run.webp": "550273551d7cf91401a3c8fc650b75d1f74822fad9063b51742b4399e3d4d6cf",
+ "images/stage7/dbt_build_in_ci/skip_after_fail.webp": "4872dc6574af69fe297ffeed1445ceefe81bb6416d3ab063eb9c3fdadceb1ec0",
+ "images/stage7/slim_ci/defer_to_prod.webp": "38b576018a85e38d3217ab59f81c0a963dc1e24056f52ef9352d25c37646e9b7",
+ "images/stage8/protect_main/castle.webp": "21ca192c13e113cc9772b7e1f37caa09e6eb713ef274b4f37b052d1f341e3498",
+ "images/stage8/versions_and_releases/two_flags.webp": "21d1dfae90a5461e633c7f66e6b4249bd186a802b7a31fe125006fe0a4e1c120",
+ "images/stage9/safe_deploys/releases.webp": "9bf52ef09f24db1ec8c3aadaae71ccaa07664d5a8d1be4a51b17331b7fe2e8a2",
+ "images/stage9/deploy_from_ci/whole_path.webp": "09d17e4616e8f08f7d0481938d99fa407ca16ce89d09f727b688016f405e5daa"
+}

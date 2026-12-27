@@ -68,7 +68,7 @@ hello
 <pre><code class="language-bash">$ cat greeting.txt
 hello
 </code></pre>
-<p><a class="zoom" href="../../images/stage2/redirection/01_where_output_goes.png"><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/redirection/01_where_output_goes.webp"><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Warning:</strong> <code>&gt;</code> <strong>replaces</strong> everything in the file. If <code>greeting.txt</code> already had 100 lines, they are all gone. If the file does not exist, <code>&gt;</code> creates it.</p>
 <pre><code class="language-bash">$ echo first &gt; a.txt
 $ echo second &gt; a.txt
@@ -105,20 +105,20 @@ second
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage2/redirection/02_replace_vs_append.png"><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/redirection/02_replace_vs_append.webp"><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Other commands work too</h2>
 <p>Any command with output can be redirected:</p>
 <pre><code class="language-bash">$ ls &gt; listing.txt
 $ cat part1.txt part2.txt &gt; combined.txt
 </code></pre>
 <p>The second one is where <code>cat</code> gets its name: it <strong>concatenates</strong> (joins) files. The result is <code>part1.txt</code> followed by <code>part2.txt</code>.</p>
-<p><a class="zoom" href="../../images/stage2/redirection/03_cat_join.png"><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.png" width="2000" height="850" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/redirection/03_cat_join.webp"><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Quotes</h2>
 <p>Put your text in quotes, especially with spaces or special characters:</p>
 <pre><code class="language-bash">$ echo "Tuesday: learned about redirection" &gt;&gt; diary.txt
 </code></pre>
 <p>Use <strong>single quotes</strong> <code>'like this'</code> if your text contains <code>!</code>. In both zsh and bash, <code>!</code> followed by a letter inside double quotes can make the shell look for an old command (<code>event not found</code>).</p>
-<p><a class="zoom" href="../../images/stage2/redirection/05_quotes.png"><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.png" width="2000" height="850" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/redirection/05_quotes.webp"><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Mac vs WSL</h2>
 <p><code>&gt;</code> and <code>&gt;&gt;</code> behave the same in zsh (Mac) and bash (WSL).</p>
 <h2>Common mistakes</h2>
@@ -128,7 +128,7 @@ $ cat part1.txt part2.txt &gt; combined.txt
 <li><strong><code>zsh: event not found</code> or <code>bash: !: event not found</code>.</strong> The text has a <code>!</code> in double quotes. Use single quotes.</li>
 <li><strong>Nothing appears on screen.</strong> That is expected. The output went into the file. Check it with <code>cat</code>.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage2/redirection/04_self_redirect.png"><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/redirection/04_self_redirect.webp"><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.webp" width="2000" height="900" loading="lazy"></a></p>
   </article>
   <section>
     <h2>Exercise for this lesson</h2>

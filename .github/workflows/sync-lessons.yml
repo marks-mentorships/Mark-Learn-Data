@@ -69,6 +69,8 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
         working-directory: learn-data/tools
+      # cwebp, for the pictures of the lessons
+      - run: sudo apt-get update && sudo apt-get install -y webp
       - run: node learn-data/tools/sync-lessons.mjs . learn_terminal learn_git_github learn_sql learn_python learn_docker learn_ingestion learn_data_modeling learn_dashboards
       # the search index and the sitemap list every lesson, so they have to change with them
       - run: node learn-data/tools/build-search.mjs

@@ -63,7 +63,7 @@
 <li><strong>Build output</strong>: <code>build/</code>, <code>dist/</code>, <code>node_modules/</code>. They can be rebuilt from the source.</li>
 </ul>
 <p>A file called <code>.gitignore</code> lists what Git should leave alone. Put it in the repo, and commit it, so the whole team shares the same rules.</p>
-<p><a class="zoom" href="../../images/stage1/ignore_files/01_filter.png"><img alt="Five files from a folder pass through a gitignore filter that lists .env, *.log, __pycache__/ and build/. Only app.py comes out on the other side, as the file git sees." src="../../images/stage1/ignore_files/01_filter.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/ignore_files/01_filter.webp"><img alt="Five files from a folder pass through a gitignore filter that lists .env, *.log, __pycache__/ and build/. Only app.py comes out on the other side, as the file git sees." src="../../images/stage1/ignore_files/01_filter.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Write one</h2>
 <p>The exercise folder has <code>app.py</code> committed. Look at it:</p>
 <pre><code class="language-bash">git status
@@ -124,7 +124,7 @@ git commit -m "Add gitignore"
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage1/ignore_files/02_patterns.png"><img alt="A table of gitignore patterns with their meanings: .env one file by name, *.log any file ending in .log, build/ a folder and everything in it, !keep.log except this one with a highlight, and a hash comment." src="../../images/stage1/ignore_files/02_patterns.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/ignore_files/02_patterns.webp"><img alt="A table of gitignore patterns with their meanings: .env one file by name, *.log any file ending in .log, build/ a folder and everything in it, !keep.log except this one with a highlight, and a hash comment." src="../../images/stage1/ignore_files/02_patterns.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Order matters. The last pattern that matches wins, so put <code>!keep.log</code> after <code>*.log</code>.</p>
 <p>Start <code>.gitignore</code> from the common templates at github.com/github/gitignore when you begin a real project.</p>
 <h2>Ask Git why a file is ignored</h2>
@@ -149,7 +149,7 @@ git commit -m "Stop tracking .env"
 <li><code>git rm</code> removes a file from Git.</li>
 <li><code>--cached</code> removes it from the staging area only. The file stays in your folder.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage1/ignore_files/03_already_tracked.png"><img alt="On the left, a repository holding app.py and .env even after .env is added to gitignore. An arrow labelled git rm --cached .env leads to the repository without .env, while the working tree still has both files and a note that old commits still contain the secret." src="../../images/stage1/ignore_files/03_already_tracked.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/ignore_files/03_already_tracked.webp"><img alt="On the left, a repository holding app.py and .env even after .env is added to gitignore. An arrow labelled git rm --cached .env leads to the repository without .env, while the working tree still has both files and a note that old commits still contain the secret." src="../../images/stage1/ignore_files/03_already_tracked.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>This does not erase the old commits. A secret that was pushed once is still in the history. If it was real, change the password or key.</p>
 <h2>Common mistakes</h2>
 <ul>

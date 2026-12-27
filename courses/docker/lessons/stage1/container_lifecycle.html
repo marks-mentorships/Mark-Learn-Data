@@ -63,7 +63,7 @@
 <li><strong>Exited:</strong> its program has ended.</li>
 </ul>
 <p><strong>Stopped is not removed.</strong> A stopped container keeps its name, its files and its logs until you run <code>docker rm</code>. <code>docker ps</code> hides it. <code>docker ps -a</code> shows it.</p>
-<p><a class="zoom" href="../../images/stage1/container_lifecycle/01_states.png"><img alt="State diagram. docker create makes a created container, docker start makes it running, docker stop or docker kill makes it exited, and docker start runs an exited one again. docker rm removes a created or exited container. The exited container still exists." src="../../images/stage1/container_lifecycle/01_states.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/container_lifecycle/01_states.webp"><img alt="State diagram. docker create makes a created container, docker start makes it running, docker stop or docker kill makes it exited, and docker start runs an exited one again. docker rm removes a created or exited container. The exited container still exists." src="../../images/stage1/container_lifecycle/01_states.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>docker run</code> does two steps in one: <code>docker create</code>, then <code>docker start</code>.</p>
 <h2>The main process</h2>
 <p>The <strong>main process</strong> is the program that the container was started to run. A container lives as long as its main process. When that process ends, the container stops.</p>

@@ -104,7 +104,7 @@ CMD ["python", "report.py"]
 <li>Your code and data. They change every day.</li>
 </ol>
 <p>To follow this order, use two <code>COPY</code> lines. The first copies only what the install step reads. The second comes after the install.</p>
-<p><a class="zoom" href="../../images/stage5/layers_and_cache/01_order.png"><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/layers_and_cache/01_order.webp"><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Keep files out with .dockerignore</h2>
 <p><code>docker build .</code> sends the folder to Docker as the build context. <code>COPY . .</code> then copies all of it: <code>.env</code>, <code>.git</code>, <code>.venv</code> and every export.</p>
 <p>A file named <code>.dockerignore</code>, next to the Dockerfile, lists what to leave out:</p>

@@ -84,7 +84,7 @@ round-trip min/avg/max = 0.236/0.236/0.236 ms
 <li><code>--network dlearn-lab</code> puts a container on it. Every container that must talk needs this flag.</li>
 </ul>
 <p>Your IP address and times will differ. Use the name, never the address.</p>
-<p><a class="zoom" href="../../images/stage6/networks/01_two_ways_in.png"><img alt="A box for your computer holds a network with two containers, dlearn-client and dlearn-db. The client reaches dlearn-db:5432 inside the network. A program on your computer reaches the same database at localhost:15432." src="../../images/stage6/networks/01_two_ways_in.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/networks/01_two_ways_in.webp"><img alt="A box for your computer holds a network with two containers, dlearn-client and dlearn-db. The client reaches dlearn-db:5432 inside the network. A program on your computer reaches the same database at localhost:15432." src="../../images/stage6/networks/01_two_ways_in.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>localhost is the container itself</h2>
 <p>Inside a container, <code>localhost</code> means that container. It is not your computer, and it is not the container next to it.</p>
 <pre><code class="language-bash">docker run --rm --network dlearn-lab alpine:3.25.1 wget -qO- http://localhost

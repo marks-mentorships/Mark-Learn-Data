@@ -64,7 +64,7 @@
 <li>It does not show you last month’s runs. Your <code>ops.pipeline_runs</code> table records them, but you have to query it.</li>
 </ul>
 <p>Airflow does these three things.</p>
-<p><a class="zoom" href="../../images/stage7/airflow_minimum/01_runner_vs_dag.png"><img alt="run_daily.py runs ingest, load and transform, started by hand. The DAG runs the same three steps as three tasks with 2 retries each, started by a clock every day at 01:00." src="../../images/stage7/airflow_minimum/01_runner_vs_dag.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/airflow_minimum/01_runner_vs_dag.webp"><img alt="run_daily.py runs ingest, load and transform, started by hand. The DAG runs the same three steps as three tasks with 2 retries each, started by a clock every day at 01:00." src="../../images/stage7/airflow_minimum/01_runner_vs_dag.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>DAG, task, operator, dependency</h2>
 <ul>
 <li>A <strong>task</strong> is one unit of work, such as “load the files”.</li>

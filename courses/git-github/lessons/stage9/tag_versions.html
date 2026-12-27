@@ -67,7 +67,7 @@ aa3f522 Add search
 8a66ff9 Add login
 e83164a Add app skeleton
 </code></pre>
-<p><a class="zoom" href="../../images/stage9/tag_versions/01_tags_on_commits.png"><img alt="Six commits in a row. Tag v0.9 points at 5852261 Release prep 0.9 and tag v1.0.0 points at dbadfc7 Release prep 1.0, both highlighted. The branch main points at the newest commit, 0f9ae69. The tags stay put while main moves on." src="../../images/stage9/tag_versions/01_tags_on_commits.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/tag_versions/01_tags_on_commits.webp"><img alt="Six commits in a row. Tag v0.9 points at 5852261 Release prep 0.9 and tag v1.0.0 points at dbadfc7 Release prep 1.0, both highlighted. The branch main points at the newest commit, 0f9ae69. The tags stay put while main moves on." src="../../images/stage9/tag_versions/01_tags_on_commits.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Two kinds of tag</h2>
 <p><strong>Lightweight tag.</strong> Just a name on a commit:</p>
 <pre><code class="language-bash">git tag v0.9 5852261
@@ -85,7 +85,7 @@ e83164a Add app skeleton
 <li><code>-m "..."</code> is the message. Without <code>-m</code>, Git opens your editor.</li>
 </ul>
 <p>Use annotated tags for releases. GitHub releases (Stage 11) are built on them. Use lightweight tags for private bookmarks.</p>
-<p><a class="zoom" href="../../images/stage9/tag_versions/02_light_vs_annotated.png"><img alt="Two boxes. Lightweight: the name v0.9 points at commit 5852261 Release prep 0.9. It is just a name on a commit, and cat-file -t prints commit. Annotated: a tag object holding tag v1.0.0, Sam Lee, 2026-01-05 and the message Version 1.0.0 points at commit dbadfc7. cat-file -t prints tag." src="../../images/stage9/tag_versions/02_light_vs_annotated.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/tag_versions/02_light_vs_annotated.webp"><img alt="Two boxes. Lightweight: the name v0.9 points at commit 5852261 Release prep 0.9. It is just a name on a commit, and cat-file -t prints commit. Annotated: a tag object holding tag v1.0.0, Sam Lee, 2026-01-05 and the message Version 1.0.0 points at commit dbadfc7. cat-file -t prints tag." src="../../images/stage9/tag_versions/02_light_vs_annotated.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>List and inspect tags</h2>
 <pre><code class="language-bash">git tag -l
 </code></pre>
@@ -128,7 +128,7 @@ git switch --detach v0.9
 <pre><code class="language-bash">git push origin v1.0.0
 </code></pre>
 <p>Stage 11 does this with the practice repo and makes a GitHub release. To remove a tag you made by mistake, use <code>git tag -d v0.9</code>.</p>
-<p><a class="zoom" href="../../images/stage9/tag_versions/03_not_pushed.png"><img alt="Your laptop holds main, v0.9 and v1.0.0. GitHub holds main only, with a highlighted note no tags here. git push sends the commits. git push origin v1.0.0, in blue, is how a tag travels. Stage 11 pushes tags." src="../../images/stage9/tag_versions/03_not_pushed.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/tag_versions/03_not_pushed.webp"><img alt="Your laptop holds main, v0.9 and v1.0.0. GitHub holds main only, with a highlighted note no tags here. git push sends the commits. git push origin v1.0.0, in blue, is how a tag travels. Stage 11 pushes tags." src="../../images/stage9/tag_versions/03_not_pushed.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Tagging the wrong commit.</strong> With no hash, the tag goes on <code>HEAD</code>. Run <code>git log --oneline</code> first, and name the commit.</li>

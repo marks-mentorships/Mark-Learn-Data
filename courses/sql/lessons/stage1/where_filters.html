@@ -97,7 +97,7 @@ ORDER BY id;
 └───────┴────────────────────────┴─────────┴─────────────────┘
 </code></pre>
 <p>West Lake Family House costs 88.00 and is still there. The price test belongs to city 2 only.</p>
-<p><a class="zoom" href="../../images/stage1/where_filters/01_and_before_or.png"><img alt="Without parentheses, Hanoi listings skip the price test and the listing at 88.00 is kept. With parentheses, both cities go through the price test." src="../../images/stage1/where_filters/01_and_before_or.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/where_filters/01_and_before_or.webp"><img alt="Without parentheses, Hanoi listings skip the price test and the listing at 88.00 is kept. With parentheses, both cities go through the price test." src="../../images/stage1/where_filters/01_and_before_or.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>Put parentheses around the <code>OR</code>:</p>
 <pre><code class="language-sql">SELECT id, title, city_id, price_per_night
 FROM listings

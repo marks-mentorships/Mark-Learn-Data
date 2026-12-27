@@ -177,7 +177,7 @@ WHERE status = 'paid' AND created_at BETWEEN DATE '2025-10-01' AND DATE '2025-12
 </code></pre>
 <h2>Fan-out</h2>
 <p>Conversion needs two fact tables. <code>fct_visits</code> has one row for each day and channel. <code>fct_bookings</code> has one row for each booking. If you join them directly, the visits row is repeated once for each booking. This is called <strong>fan-out</strong>.</p>
-<p><a class="zoom" href="../../images/stage2/additive_or_not/01_fan_out.png"><img alt="One fct_visits row with 141 visits is joined to two bookings, so the joined table holds 141 twice and sum(visits) gives 282 instead of 141." src="../../images/stage2/additive_or_not/01_fan_out.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/additive_or_not/01_fan_out.webp"><img alt="One fct_visits row with 141 visits is joined to two bookings, so the joined table holds 141 twice and sum(visits) gives 282 instead of 141." src="../../images/stage2/additive_or_not/01_fan_out.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>On 2025-12-12, the partner channel had 141 visits and 10 paid bookings:</p>
 <pre><code class="language-sql">SELECT sum(v.visits) AS visits, count(*) AS joined_rows
 FROM fct_visits AS v

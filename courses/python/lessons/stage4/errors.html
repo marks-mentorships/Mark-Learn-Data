@@ -129,7 +129,7 @@ good: 2 bad: 1
 <li><code>as error</code> gives the error a name, so you can print its message.</li>
 </ul>
 <p>The picture adds two rows to this example. <code>B4</code> is one more good row. <code>B5</code> has no <code>nights</code> key at all. That is not a bad value but a broken file, so <code>except ValueError</code> does not catch it and the script stops.</p>
-<p><a class="zoom" href="../../images/stage4/errors/01_bad_rows_tray.png"><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/errors/01_bad_rows_tray.webp"><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Raise your own</h2>
 <p><code>raise</code> makes an error yourself. Use it when the input is wrong and the script must not go on.</p>
 <pre><code class="language-python">def nightly_price(amount, nights):

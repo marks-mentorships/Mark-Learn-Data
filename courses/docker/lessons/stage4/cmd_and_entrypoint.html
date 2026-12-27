@@ -67,7 +67,7 @@ CMD ["echo", "city:", "Hanoi"]
 <h2>ENTRYPOINT is the fixed part</h2>
 <p><code>ENTRYPOINT</code> is the part that always runs. Words after the image name are <strong>added</strong> to it.</p>
 <p>With both, <code>ENTRYPOINT</code> holds the program and <code>CMD</code> holds the default arguments. Words after the image name replace <code>CMD</code>, so they replace only the defaults.</p>
-<p><a class="zoom" href="../../images/stage4/cmd_and_entrypoint/01_three_cases.png"><img alt="A table. Only CMD: no words runs echo city: Hanoi, the word Hue replaces the command and fails. Only ENTRYPOINT: echo city:, or echo city: Hue. Both: echo city: Hanoi by default, echo city: Hue with the word Hue." src="../../images/stage4/cmd_and_entrypoint/01_three_cases.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/cmd_and_entrypoint/01_three_cases.webp"><img alt="A table. Only CMD: no words runs echo city: Hanoi, the word Hue replaces the command and fails. Only ENTRYPOINT: echo city:, or echo city: Hue. Both: echo city: Hanoi by default, echo city: Hue with the word Hue." src="../../images/stage4/cmd_and_entrypoint/01_three_cases.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>A worked example</h2>
 <p>In an empty folder, write this <code>Dockerfile</code>:</p>
 <pre><code class="language-dockerfile">FROM alpine:3.25.1

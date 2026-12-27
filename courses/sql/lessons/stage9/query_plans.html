@@ -67,7 +67,7 @@
 <p>Type either one in the DuckDB shell in your second tab, with the query and a <code>;</code>.</p>
 <h2>Read from the bottom up</h2>
 <p>A plan is a tree of boxes. The data starts in the bottom boxes, which read the tables. It flows up, step by step, to the top box. So read it from the bottom.</p>
-<p><a class="zoom" href="../../images/stage9/query_plans/01_plan_bottom_up.png"><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.png" width="2000" height="1180" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/query_plans/01_plan_bottom_up.webp"><img alt="A plan read from the bottom up: a scan of bookings sends 183 rows and a scan of listings sends 22 rows into a Hash Join, which returns 183 rows" src="../../images/stage9/query_plans/01_plan_bottom_up.webp" width="2000" height="1180" loading="lazy"></a></p>
 <h2>Worked example</h2>
 <pre><code class="language-sql">EXPLAIN SELECT b.id, l.title
 FROM bookings AS b

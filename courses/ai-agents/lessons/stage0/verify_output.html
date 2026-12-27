@@ -66,7 +66,7 @@
 <pre><code class="language-sql">-- quick fan-out check
 select count(*), count(distinct order_id) from {{ ref('fct_orders') }};
 </code></pre>
-<p><a class="zoom" href="../../images/stage0/verify_output/check_before_trust.png"><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/verify_output/check_before_trust.webp"><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.webp" width="2000" height="1100" loading="lazy"></a></p>
   </article>
   <nav class="pager" aria-label="Lessons">
     <p class="marks"><span aria-hidden="true"><i data-page="stage0/what_is_agent.html"></i><i data-page="stage0/context_rules.html"></i><i data-page="stage0/tools_mcp.html"></i><i data-page="stage0/agent_dbt_snowflake.html"></i><i data-page="stage0/verify_output.html" class="here"></i><i data-page="stage0/safety.html"></i><i data-page="stage0/cortex_code.html"></i></span> <span>Stage 0 — Working with agents<span class="count"></span></span></p>

@@ -124,7 +124,7 @@ FAILED workspace/test_nights.py::test_a_week_gets_the_discount - assert 0 == 10
 </ul>
 <p>A test with 30 nights would still pass with <code>&gt; 7</code>. It cannot see the mistake.</p>
 <p>The refund rule in your exercise has two edges. Each one needs a value on both sides.</p>
-<p><a class="zoom" href="../../images/stage8/testing/01_refund_edges.png"><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/testing/01_refund_edges.webp"><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Expect an error</h2>
 <p>Sometimes the right behaviour is an error. <code>pytest.raises</code> passes only when the code inside the block raises that error. Save this as <code>workspace/test_more.py</code>:</p>
 <pre><code class="language-python">import pytest

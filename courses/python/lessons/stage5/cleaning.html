@@ -167,7 +167,7 @@ print(len(df), df["nights"].dtype)
 <p><code>.astype("int64")</code> changes the type to whole numbers. Do it after you remove the missing values. A missing value cannot be a whole number of this type, so pandas raises an error.</p>
 <h2>Count what you drop</h2>
 <p>Print the row count after each step. Then you can say where every row went.</p>
-<p><a class="zoom" href="../../images/stage5/cleaning/01_row_funnel.png"><img alt="A funnel for bookings_raw.csv: 620 rows, minus 20 repeated rows leaves 600, minus 15 without nights leaves 585, minus 8 without a date leaves 577 clean rows." src="../../images/stage5/cleaning/01_row_funnel.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/cleaning/01_row_funnel.webp"><img alt="A funnel for bookings_raw.csv: 620 rows, minus 20 repeated rows leaves 600, minus 15 without nights leaves 585, minus 8 without a date leaves 577 clean rows." src="../../images/stage5/cleaning/01_row_funnel.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p><code>errors="coerce"</code> without a count hides problems. Count the missing values right after you use it.</p>
 <h2>Common mistakes</h2>
 <ul>

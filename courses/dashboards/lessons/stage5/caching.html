@@ -64,7 +64,7 @@ def load_revenue(city):
     ...
 </code></pre>
 <p>Streamlit stores the result under the function’s arguments (and the function’s code). Call it again with the same arguments and you get the stored result. The function body does not run.</p>
-<p><a class="zoom" href="../../images/stage5/caching/01_two_reruns.png"><img alt="Two reruns. In the first, the call load_revenue Hanoi passes through the cache to DuckDB. In the second, the same call stops at the cache, which has a clock that says ttl 600." src="../../images/stage5/caching/01_two_reruns.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/caching/01_two_reruns.webp"><img alt="Two reruns. In the first, the call load_revenue Hanoi passes through the cache to DuckDB. In the second, the same call stops at the cache, which has a clock that says ttl 600." src="../../images/stage5/caching/01_two_reruns.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>ttl: how long a result stays valid</h2>
 <p><strong>ttl</strong> means “time to live”. It is the number of seconds a stored result stays valid. After that, the next call runs the query again.</p>
 <pre><code class="language-python">@st.cache_data(ttl=3600)   # one hour

@@ -153,7 +153,7 @@ ORDER BY day;
 └────────────┴───────────────┘
 </code></pre>
 <p>January 5 is missing. A line chart then draws straight from the 4th to the 6th, and the reader never sees the empty day. Hue, the smallest city, has many such days:</p>
-<p><a class="zoom" href="../../images/stage2/compare_periods/01_gap_or_zero.png"><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/compare_periods/01_gap_or_zero.webp"><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>The fix has two parts. First, make a list of all days. <code>generate_series</code> builds the list and <code>unnest</code> turns it into rows. Then <code>LEFT JOIN</code> the data to that list.</p>
 <pre><code class="language-sql">WITH days AS (
     SELECT unnest(generate_series(DATE '2026-01-04', DATE '2026-01-06', INTERVAL 1 DAY))::DATE AS day

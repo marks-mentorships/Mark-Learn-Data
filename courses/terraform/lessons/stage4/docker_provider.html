@@ -86,7 +86,7 @@
 <li><code>env</code> sets environment variables, as a list: <code>env = ["TEAM=data"]</code>.</li>
 <li><code>upload</code> is a block too. It writes a text into a file in the container, with <code>file</code> and <code>content</code>.</li>
 </ul>
-<p><a class="zoom" href="../../images/stage4/docker_provider/01_what_stays.png"><img alt="Terraform at the top creates three resources. The lesson-db container and the lesson-loader container are dashed boxes. The loader reaches lesson-db by its name over the network. The volume lesson-data under lesson-db stays." src="../../images/stage4/docker_provider/01_what_stays.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/docker_provider/01_what_stays.webp"><img alt="Terraform at the top creates three resources. The lesson-db container and the lesson-loader container are dashed boxes. The loader reaches lesson-db by its name over the network. The volume lesson-data under lesson-db stays." src="../../images/stage4/docker_provider/01_what_stays.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Worked example</h2>
 <p>The two blocks above are the whole <code>main.tf</code>, with a <code>providers.tf</code> next to it. Do the same in a scratch folder of your own if you want to follow along. After <code>terraform init</code>:</p>
 <pre><code class="language-bash">terraform plan -no-color

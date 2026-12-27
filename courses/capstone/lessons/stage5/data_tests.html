@@ -56,7 +56,7 @@
   <article>
 <h1>Data tests</h1>
 <p><code>dbt build</code> can finish without an error and still publish a wrong number. A data test is how you catch that.</p>
-<p><a class="zoom" href="../../images/stage5/data_tests/01_gate.png"><img alt="Data flows from raw to staging to the star, then meets a gate of data tests. Booking 44 with the status 'payed' fails at the gate, and mart_daily_revenue is not rebuilt, so it keeps yesterday's numbers" src="../../images/stage5/data_tests/01_gate.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/data_tests/01_gate.webp"><img alt="Data flows from raw to staging to the star, then meets a gate of data tests. Booking 44 with the status 'payed' fails at the gate, and mart_daily_revenue is not rebuilt, so it keeps yesterday's numbers" src="../../images/stage5/data_tests/01_gate.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>A data test is a query that returns bad rows</h2>
 <p>A <strong>data test</strong> is a query that looks for rows that break a rule. No rows means the test passes. One row or more means it fails.</p>
 <p>You do not write the query for common rules. You name the test in a <code>.yml</code> file, and dbt writes the SQL.</p>

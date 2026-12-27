@@ -108,7 +108,7 @@ consumer.assign([TopicPartition("demo-orders", 0, OFFSET_END)])        # only ne
 <h2>Find an offset by time</h2>
 <p><code>offsets_for_times()</code> answers one question per partition: what is the first offset with a timestamp at or after this moment?</p>
 <p>You ask with <code>TopicPartition</code> objects, and you put the <strong>timestamp in milliseconds where the offset goes</strong>. The answer is a list of <code>TopicPartition</code> objects with real offsets.</p>
-<p><a class="zoom" href="../../images/stage4/offsets_and_time/eleven_oclock.png"><img alt="Three partitions of start-from-time drawn as rows of offset boxes. A dashed line marked 11:00 UTC crosses all three. The first offset after the line is 118 in partition 0, 117 in partition 1 and 117 in partition 2." src="../../images/stage4/offsets_and_time/eleven_oclock.png" width="2000" height="1050" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/offsets_and_time/eleven_oclock.webp"><img alt="Three partitions of start-from-time drawn as rows of offset boxes. A dashed line marked 11:00 UTC crosses all three. The first offset after the line is 118 in partition 0, 117 in partition 1 and 117 in partition 2." src="../../images/stage4/offsets_and_time/eleven_oclock.webp" width="2000" height="1050" loading="lazy"></a></p>
 <h2>A worked example</h2>
 <p>Where does 11:00 UTC start in each partition? And 12:00, after the last message? Save this as <code>demo_time.py</code> in the course folder:</p>
 <pre><code class="language-python">from datetime import datetime, timezone

@@ -84,7 +84,7 @@
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage0/workspaces/workspace_kinds.png"><img alt="Private and Git-synced workspaces are only for you, and a shared workspace is a schema object that the course uses." src="../../images/stage0/workspaces/workspace_kinds.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/workspaces/workspace_kinds.webp"><img alt="Private and Git-synced workspaces are only for you, and a shared workspace is a schema object that the course uses." src="../../images/stage0/workspaces/workspace_kinds.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>A shared workspace is a real Snowflake object. You create it and list it with SQL:</p>
 <pre><code class="language-sql">CREATE WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS;
 
@@ -114,7 +114,7 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
 
 LIST 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/head/';
 </code></pre>
-<p><a class="zoom" href="../../images/stage0/course_workspace/put_into_workspace.png"><img alt="PUT copies hello.sql from your machine into COURSE_WS, where the checker lists it." src="../../images/stage0/course_workspace/put_into_workspace.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage0/course_workspace/put_into_workspace.webp"><img alt="PUT copies hello.sql from your machine into COURSE_WS, where the checker lists it." src="../../images/stage0/course_workspace/put_into_workspace.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p><code>AUTO_COMPRESS = FALSE</code> keeps the file as plain <code>.sql</code>. <code>OVERWRITE = TRUE</code> lets you upload the same file again after an edit. Because the commit ends the live version, every new upload starts with <code>ADD LIVE VERSION</code> again.</p>
 <h2>Local files or Snowsight</h2>
 <p>You can edit in either place:</p>

@@ -82,7 +82,7 @@
 </tbody>
 </table>
 <p>Only paid bookings count, so the answer is 150. You decided that before running any code.</p>
-<p><a class="zoom" href="../../images/stage3/tests_for_sql/revenue_150.png"><img alt="A table with three bookings, paid 100, paid 50 and pending 70, goes into the query, and one number comes out, 150. A crossed out 220 is the answer of a query that also counts pending rows." src="../../images/stage3/tests_for_sql/revenue_150.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/tests_for_sql/revenue_150.webp"><img alt="A table with three bookings, paid 100, paid 50 and pending 70, goes into the query, and one number comes out, 150. A crossed out 220 is the answer of a query that also counts pending rows." src="../../images/stage3/tests_for_sql/revenue_150.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>A fresh database for each test</h2>
 <p><strong>DuckDB</strong> is a database that runs inside Python. <code>duckdb.connect()</code> with no file name makes one in memory. It is gone when the connection closes.</p>
 <p>A pytest <strong>fixture</strong> is a function that prepares something a test needs. A test gets it by naming it as an argument.</p>

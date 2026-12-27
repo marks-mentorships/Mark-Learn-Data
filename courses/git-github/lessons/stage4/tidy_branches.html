@@ -73,7 +73,7 @@ git branch --merged
 <pre><code>  experiment
 </code></pre>
 <p>These branches hold work that <code>main</code> does not have yet. Think before deleting them.</p>
-<p><a class="zoom" href="../../images/stage4/tidy_branches/01_merged_or_not.png"><img alt="A graph with main on eb5e2f3. add-footer and fix-typo sit on commits already inside main's history, marked merged. experiment sits one commit ahead of main, marked not merged." src="../../images/stage4/tidy_branches/01_merged_or_not.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/tidy_branches/01_merged_or_not.webp"><img alt="A graph with main on eb5e2f3. add-footer and fix-typo sit on commits already inside main's history, marked merged. experiment sits one commit ahead of main, marked not merged." src="../../images/stage4/tidy_branches/01_merged_or_not.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Delete a branch</h2>
 <pre><code class="language-bash">git branch -d add-footer
 </code></pre>
@@ -87,7 +87,7 @@ git branch --merged
 <pre><code class="language-bash">git branch -d add-footer fix-typo
 </code></pre>
 <p>The commit <code>63c76c8 Add footer</code> is still in <code>main</code>’s history. Only the label is gone.</p>
-<p><a class="zoom" href="../../images/stage4/tidy_branches/02_delete_label.png"><img alt="Before: add-footer label on 63c76c8, main label on eb5e2f3. After git branch -d add-footer: the add-footer label is crossed out and the commit 63c76c8 is still in the chain that main reaches." src="../../images/stage4/tidy_branches/02_delete_label.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/tidy_branches/02_delete_label.webp"><img alt="Before: add-footer label on 63c76c8, main label on eb5e2f3. After git branch -d add-footer: the add-footer label is crossed out and the commit 63c76c8 is still in the chain that main reaches." src="../../images/stage4/tidy_branches/02_delete_label.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2><code>-d</code> versus <code>-D</code></h2>
 <p>Try <code>-d</code> on a branch that is not merged:</p>
 <pre><code class="language-bash">git branch -d experiment
@@ -103,7 +103,7 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"
 <li><code>-D</code> (uppercase): force. Deletes anyway.</li>
 </ul>
 <p>Use <code>-D</code> only when you are sure you want to throw the work away.</p>
-<p><a class="zoom" href="../../images/stage4/tidy_branches/03_d_vs_D.png"><img alt="Two cards. git branch -d deletes add-footer but refuses experiment with an error. git branch -D deletes experiment with no check, and its commit is then on no branch." src="../../images/stage4/tidy_branches/03_d_vs_D.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/tidy_branches/03_d_vs_D.webp"><img alt="Two cards. git branch -d deletes add-footer but refuses experiment with an error. git branch -D deletes experiment with no check, and its commit is then on no branch." src="../../images/stage4/tidy_branches/03_d_vs_D.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>Deleted a branch by mistake?</strong> The hash Git printed brings it back, as long as you act soon: <code>git branch experiment 1b68df0</code>. <code>git reflog</code> lists recent hashes if you lost the message.</p>
 <h2>Limits</h2>
 <ul>
@@ -111,7 +111,7 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"
 <li>These commands only touch branches on your own computer. Branches on GitHub come later.</li>
 </ul>
 <h2>A cleanup routine</h2>
-<p><a class="zoom" href="../../images/stage4/tidy_branches/04_cleanup_steps.png"><img alt="Four steps: git switch main, git branch --merged, git branch -d with the names, then git branch to check. Step three is highlighted." src="../../images/stage4/tidy_branches/04_cleanup_steps.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/tidy_branches/04_cleanup_steps.webp"><img alt="Four steps: git switch main, git branch --merged, git branch -d with the names, then git branch to check. Step three is highlighted." src="../../images/stage4/tidy_branches/04_cleanup_steps.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git branch -d</code> while on the wrong branch.</strong> <code>-d</code> checks “merged into where I am now”. Be on <code>main</code>.</li>

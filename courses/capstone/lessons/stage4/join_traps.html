@@ -59,7 +59,7 @@
 <h2>Fan-out: one row matches two</h2>
 <p>A <strong>fan-out</strong> happens when one row on the left matches two or more rows on the right. The left row is repeated, once for each match. Every number on it is added again.</p>
 <p>The city sheet has Hanoi three times: <code>Hanoi</code>, <code>Hanio</code> and <code>Hanoi</code>. Clean the spelling but keep all three rows, and each Hanoi listing matches three times:</p>
-<p><a class="zoom" href="../../images/stage4/join_traps/01_fan_out.png"><img alt="Listing 2 in Hanoi matches three sheet rows and becomes three result rows. Booking 44, revenue 244.26, now adds up to 732.78." src="../../images/stage4/join_traps/01_fan_out.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/join_traps/01_fan_out.webp"><img alt="Listing 2 in Hanoi matches three sheet rows and becomes three result rows. Booking 44, revenue 244.26, now adds up to 732.78." src="../../images/stage4/join_traps/01_fan_out.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The fan-out, measured</h2>
 <p>These queries only read. They rebuild the mistake inside the query, so your models stay as they are. Save the first one as <code>try.sql</code> in the <code>stack</code> folder (delete it when you are done) and run <code>uv run python tools/query.py try.sql</code> there. <code>sheet</code> is the city sheet with names cleaned and duplicates kept:</p>
 <pre><code class="language-sql">with sheet as (

@@ -137,7 +137,7 @@ ORDER BY valid_from;
 │          41 │           1250000 │ 2020-07-01 │ 9999-12-31 │ true       │
 └─────────────┴───────────────────┴────────────┴────────────┴────────────┘
 </code></pre>
-<p><a class="zoom" href="../../images/stage6/loading_history/01_close_then_insert.png"><img alt="Listing 3 three times. Before: the row with key 6 at 1,150,000 is open until 9999-12-31. After step 1: key 6 ends on 2020-07-01. After step 2: key 6 stays closed and a new open row with key 41 at 1,250,000 starts on 2020-07-01. Running both steps again changes nothing." src="../../images/stage6/loading_history/01_close_then_insert.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/loading_history/01_close_then_insert.webp"><img alt="Listing 3 three times. Before: the row with key 6 at 1,150,000 is open until 9999-12-31. After step 1: key 6 ends on 2020-07-01. After step 2: key 6 stays closed and a new open row with key 41 at 1,250,000 starts on 2020-07-01. Running both steps again changes nothing." src="../../images/stage6/loading_history/01_close_then_insert.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Compare safely</h2>
 <p><code>a &lt;&gt; b</code> gives NULL when either side is NULL, and <code>WHERE</code> drops a row whose test is NULL. So a value that changes from empty to filled goes unnoticed. <code>a IS DISTINCT FROM b</code> treats NULL as a value and always answers true or false.</p>
 <pre><code class="language-sql">SELECT NULL &lt;&gt; 900000 AS with_not_equal,

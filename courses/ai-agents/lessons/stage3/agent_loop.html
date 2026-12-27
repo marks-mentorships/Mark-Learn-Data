@@ -151,7 +151,7 @@ return {"answer": ..., "turns": max_turns, "stop": "max_turns"}
 </tr>
 </tbody>
 </table>
-<p><a class="zoom" href="../../images/stage3/agent_loop_lesson/stop_reasons.png"><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.png" width="2000" height="1250" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/agent_loop_lesson/stop_reasons.webp"><img alt="After each call the loop reads stop_reason: tool_use runs every tool and goes round for the next turn, while end_turn, max_tokens and reaching max_turns each return with that stop value." src="../../images/stage3/agent_loop_lesson/stop_reasons.webp" width="2000" height="1250" loading="lazy"></a></p>
 <p>Only <code>tool_use</code> keeps going. That one rule handles every other case: whatever the reason, the loop returns it, and the caller decides what to do with an answer that ended early.</p>
 <p>Two of these need care:</p>
 <ul>

@@ -10,10 +10,12 @@
 // Only the lesson pages named by curriculum.yaml and the images they show are read, and for a course
 // with an open repo the quiz files it names: their questions go under the lessons (courses/quiz.js).
 // Exercises, solutions, originals/, answers/ and hints are never opened: a lesson and the course page name
-// an exercise by its title in curriculum.yaml, and that is all. Everything is built and checked in memory
+// an exercise by its title in curriculum.yaml, and that is all. A picture is a PNG in the course and a lossless WebP here:
+// a new or changed one needs cwebp on the PATH (brew install webp). Everything is built and checked in memory
 // first: if one check fails, nothing is written.
 import assert from 'node:assert/strict';
-import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve, sep } from 'node:path';
@@ -150,7 +152,7 @@ function rewrite(page, source, pages, readImage) {
       const target = posix.join(posix.dirname(source), src.value);
       assert.ok(!src.value.startsWith('/') && /^images\/[\w./-]+$/.test(target), `${source}: image outside images/: ${src.value}`);
       const png = readImage(target);
-      src.value = relative(source, target);
+      src.value = webpName(relative(source, target));
       // with its size, the browser keeps the room free and the text does not jump when the picture arrives
       node.attrs.push({ name: 'width', value: String(png.readUInt32BE(16)) }, { name: 'height', value: String(png.readUInt32BE(20)) },
         { name: 'loading', value: 'lazy' });
@@ -205,7 +207,7 @@ function reader(dir) {
 const CHUNKS = { __proto__: null, IHDR: 13, PLTE: 768, tRNS: 256, sRGB: 1, IDAT: Infinity, IEND: 0 }; // name: most bytes
 function cleanPng(path, bytes) {
   const need = (ok, why) => assert.ok(ok, `${path}: not a clean PNG: ${why}`);
-  need(/\.png$/i.test(path), 'file name');
+  need(/\.png$/.test(path), 'file name');
   need(bytes.toString('latin1', 0, 8) === '\x89PNG\r\n\x1a\n', 'first bytes');
   const kept = [bytes.subarray(0, 8)], data = [];
   let header;
@@ -232,6 +234,15 @@ function cleanPng(path, bytes) {
   return Buffer.concat(kept);
 }
 
+// The site shows each picture as a lossless WebP: the same pixels at under half the bytes. Another version of cwebp writes
+// other bytes for the same picture, so the nightly job would rewrite what was made on a Mac. That is why the WebP on the
+// site stays as long as its PNG has the hash in courses/<slug>/images.json.
+const webpName = path => path.replace(/\.png$/, '.webp');
+const hashOf = bytes => createHash('sha256').update(bytes).digest('hex');
+// -z 7: a file is 1 or 2 percent smaller with -z 9, but that takes over ten times as long
+const toWebp = png => execFileSync('cwebp', ['-quiet', '-lossless', '-exact', '-z', '7', '-o', '-', '--', '-'], { input: png, maxBuffer: 2 ** 28 });
+const webpOf = (png, file, hash, encode = toWebp) => hash === hashOf(png) && existsSync(file) ? readFileSync(file) : encode(png);
+
 // self-check: the nightly job publishes without review, so prove that every check still bites
 {
   const size = Buffer.from([0, 0, 4, 0, 0, 0, 2, 0]); // 1024 by 512, where a PNG has them
@@ -243,7 +254,7 @@ function cleanPng(path, bytes) {
     + '<p><a href="b.md#q">b</a> <a href="/etc/x">c <em>d</em></a> <img alt="&gt;&quot;" src="../../images/a.png"></p>'), {
     title: 'T',
     html: '<h1>T</h1><p>a &lt;b&gt; &amp; "c" x (private: ask Mark for access)</p>'
-      + '<p><a href="b.html#q">b</a> c <em>d</em> <a class="zoom" href="../../images/a.png"><img alt="&gt;&quot;" src="../../images/a.png" width="1024" height="512" loading="lazy"></a></p>',
+      + '<p><a href="b.html#q">b</a> c <em>d</em> <a class="zoom" href="../../images/a.webp"><img alt="&gt;&quot;" src="../../images/a.webp" width="1024" height="512" loading="lazy"></a></p>',
   });
   assert.ok(!page('<p><a href="b.md"><em><img alt="" src="../../images/a.png"></em></a></p>').html.includes('zoom'), 'no link inside a link');
   for (const tag of ['script', 'iframe', 'style', 'svg', 'math', 'object', 'form', 'template', 'noscript', 'div']) fails(`<${tag}></${tag}>`, new RegExp(`unexpected <${tag}>`));
@@ -276,11 +287,9 @@ function cleanPng(path, bytes) {
   };
   const png = (extra = [], pixels = deflateSync(Buffer.alloc(2))) => Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
     chunk('IHDR', [0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]), ...extra, chunk('IDAT', pixels), chunk('IEND')]);
-  for (const name of ['a.png', 'a.PNG']) {
-    assert.deepEqual(cleanPng(name, png()), png());
-    assert.throws(() => cleanPng(name, Buffer.from('<script>x</script>')), /first bytes/);
-  }
-  for (const name of ['a.svg', 'a.SVG', 'a.jpg', 'a.gif', 'a.webp', 'a.html', 'a']) assert.throws(() => cleanPng(name, png()), /file name/);
+  assert.deepEqual(cleanPng('a.png', png()), png());
+  assert.throws(() => cleanPng('a.png', Buffer.from('<script>x</script>')), /first bytes/);
+  for (const name of ['a.PNG', 'a.svg', 'a.SVG', 'a.jpg', 'a.gif', 'a.webp', 'a.html', 'a']) assert.throws(() => cleanPng(name, png()), /file name/);
   for (const name of ['tEXt', 'zTXt', 'iTXt', 'eXIf', 'iCCP', 'tIME', 'quIz']) assert.deepEqual(cleanPng('a.png', png([chunk(name, '/Users/alice')])), png());
   assert.deepEqual(cleanPng('a.png', Buffer.concat([png(), Buffer.from('<script>x</script>')])), png());
   assert.throws(() => cleanPng('a.png', png().subarray(0, 40)), /cut off/);
@@ -299,6 +308,9 @@ function cleanPng(path, bytes) {
     mkdirSync(join(tmp, 'repo/lessons'), { recursive: true });
     mkdirSync(join(tmp, 'outside'));
     for (const f of ['repo/lessons/ok.html', 'outside/x.html']) writeFileSync(join(tmp, f), 'x');
+    const made = (file, hash) => webpOf(Buffer.from('png'), join(tmp, file), hash, () => 'new').toString();
+    assert.deepEqual([made('outside/x.html', hashOf('png')), made('outside/x.html', hashOf('old')), made('outside/x.html'), made('gone', hashOf('png'))],
+      ['x', 'new', 'new', 'new'], 'a WebP stays only while its PNG is the same');
     symlinkSync(join(tmp, 'outside'), join(tmp, 'repo/images')); // a folder
     symlinkSync(join(tmp, 'outside/x.html'), join(tmp, 'repo/lessons/x.html')); // a file
     const read = reader(join(tmp, 'repo'));
@@ -419,7 +431,17 @@ function build(sources, repo, config) {
   for (const p of pages) assert.match(p, /^lessons\/[\w/-]+\.html$/, `${repo}: unexpected lesson path ${p}`);
 
   const files = new Map();
-  const readImage = path => files.set(path, files.get(path) ?? cleanPng(`${repo}/${path}`, read(path))).get(path);
+  const out = join(ROOT, 'courses', slug), pngs = new Map(), hashes = {};
+  const before = existsSync(join(out, 'images.json')) ? JSON.parse(readFileSync(join(out, 'images.json'), 'utf8')) : {};
+  const readImage = path => {
+    if (!pngs.has(path)) {
+      const png = cleanPng(`${repo}/${path}`, read(path)), webp = webpName(path);
+      files.set(webp, webpOf(png, join(out, webp), before[webp]));
+      hashes[webp] = hashOf(png);
+      pngs.set(path, png);
+    }
+    return pngs.get(path);
+  };
   const lessons = [...pages].map(path => {
     return { path, ...rewrite(read(path).toString(), path, pages, readImage) }; // title is escaped HTML text
   });
@@ -512,7 +534,7 @@ ${blocks(course)}`));
     scan(path, repo);
     if (typeof content === 'string') scanPage(content, `${repo}/${path}`);
   }
-  return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1, asked, placed };
+  return { slug, files, lessons: lessons.length, images: pngs.size, hashes, asked, placed };
 }
 
 // self-check of a whole course
@@ -616,12 +638,13 @@ for (const { files } of built.filter(b => b.slug === 'sql')) {
   }
 }
 
-for (const { slug, files, lessons, images, asked, placed } of built) {
+for (const { slug, files, lessons, images, hashes, asked, placed } of built) {
   const out = join(ROOT, 'courses', slug);
   rmSync(out, { recursive: true, force: true }); // removed lessons must disappear
   for (const [path, content] of files) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), content);
   }
+  writeFileSync(join(out, 'images.json'), JSON.stringify(hashes, null, 1) + '\n');
   console.log(`courses/${slug}: ${lessons} lessons, ${images} images${asked ? `, ${placed} of ${asked} quiz questions under their lesson` : ''}`);
 }

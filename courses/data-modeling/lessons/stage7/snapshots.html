@@ -70,7 +70,7 @@
 <h2>Periodic snapshot</h2>
 <p>A <strong>periodic snapshot</strong> has one row per thing per period. Here that is one row per listing and month.</p>
 <p>The row exists <strong>also when nothing happened</strong>. A listing with no booked nights in March still has a row, with 0.</p>
-<p><a class="zoom" href="../../images/stage7/snapshots/01_dense_grid.png"><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/snapshots/01_dense_grid.webp"><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Build it dense</h2>
 <p>A snapshot with a row for every pair is called <strong>dense</strong>. A plain <code>GROUP BY</code> does not give you that. <code>booking_nights</code> has one row per booked night, so a month without nights has nothing to group:</p>
 <pre><code class="language-sql">SELECT date_trunc('month', night)::DATE AS month_start, listing_id, count(*) AS nights_booked

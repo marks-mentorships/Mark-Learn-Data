@@ -71,7 +71,7 @@ Changes not staged for commit:
     modified:   plan.txt
 </code></pre>
 <p>Git prints the right command in the hint line under each heading. Read those hints.</p>
-<p><a class="zoom" href="../../images/stage3/restore_files/01_three_places.png"><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.png" width="2000" height="950" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/01_three_places.webp"><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>Throw away edits: <code>git restore &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore plan.txt
 </code></pre>
@@ -80,7 +80,7 @@ Changes not staged for commit:
 <li><code>plan.txt</code> is the file to fix.</li>
 </ul>
 <p>Your bad edits are replaced by the saved version.</p>
-<p><a class="zoom" href="../../images/stage3/restore_files/02_discard.png"><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.png" width="2000" height="950" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/02_discard.webp"><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.webp" width="2000" height="950" loading="lazy"></a></p>
 <p><strong>This cannot be undone.</strong> You never committed those edits, so Git has no copy of them. Use <code>git diff plan.txt</code> first if you are not sure.</p>
 <h2>Unstage a file: <code>git restore --staged &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore --staged todo.txt
@@ -94,7 +94,7 @@ Changes not staged for commit:
  M todo.txt        after: modified, not staged
 </code></pre>
 <p>The first column is the staging area. The second column is the working tree. A letter in the first column means “staged”.</p>
-<p><a class="zoom" href="../../images/stage3/restore_files/03_unstage.png"><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.png" width="2000" height="820" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/03_unstage.webp"><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.webp" width="2000" height="820" loading="lazy"></a></p>
 <h2>Older guides</h2>
 <p>You will see two older commands in blog posts and answers online:</p>
 <table>
@@ -116,7 +116,7 @@ Changes not staged for commit:
 </tbody>
 </table>
 <p>They still work. <code>restore</code> is newer and does only one job, so it is harder to misuse.</p>
-<p><a class="zoom" href="../../images/stage3/restore_files/04_old_names.png"><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.png" width="2000" height="800" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/04_old_names.webp"><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.webp" width="2000" height="800" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git restore &lt;file&gt;</code> to “undo my last commit”.</strong> It only touches uncommitted edits. Stage 3 has other tools for commits.</li>

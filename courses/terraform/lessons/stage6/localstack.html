@@ -66,7 +66,7 @@
 <p>S3 has no real folders. <code>bronze/bookings/</code> is only the start of the key. Tools show it as a folder so that you can read the keys.</p>
 <h2>LocalStack answers like AWS</h2>
 <p><strong>LocalStack</strong> is a program that answers the same requests as AWS. It runs in one container on your computer, on port 4566. It is not AWS. It covers a part of AWS, it forgets its data when it stops, and it does not check permissions.</p>
-<p><a class="zoom" href="../../images/stage6/localstack/01_your_computer_not_aws.png"><img alt="main.tf has fake keys and an s3 endpoint on localhost port 4566. plan and apply go to a LocalStack container on your computer, which holds the bucket homestay-demo. The line to real AWS is crossed out: no call goes there." src="../../images/stage6/localstack/01_your_computer_not_aws.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/localstack/01_your_computer_not_aws.webp"><img alt="main.tf has fake keys and an s3 endpoint on localhost port 4566. plan and apply go to a LocalStack container on your computer, which holds the bucket homestay-demo. The line to real AWS is crossed out: no call goes there." src="../../images/stage6/localstack/01_your_computer_not_aws.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Start it in your second tab:</p>
 <pre><code class="language-bash">source ~/learn_terraform/env.sh
 docker compose -f ~/learn_terraform/setup/compose.yaml up -d

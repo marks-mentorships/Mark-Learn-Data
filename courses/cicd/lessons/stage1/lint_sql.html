@@ -94,7 +94,7 @@ All Finished!
 </code></pre>
 <pre><code>SELECT city, revenue from city_revenue
 </code></pre>
-<p><a class="zoom" href="../../images/stage1/lint_sql/templating.png"><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/lint_sql/templating.webp"><img alt="The model with ref('city_revenue') is turned by the templater into SQL with a plain table name, and SQLFluff reports rule messages about that middle text." src="../../images/stage1/lint_sql/templating.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>With the builtins switched off, you get <code>Undefined jinja template variable: 'ref'</code>.</p>
 <h2>Read one message</h2>
 <pre><code class="language-bash">sqlfluff lint warehouse/models/marts/extra.sql

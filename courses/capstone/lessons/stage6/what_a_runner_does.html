@@ -60,7 +60,7 @@
 <h2>Order</h2>
 <p>The models read the raw tables. So today’s rows must arrive first: <code>ingest</code>, then <code>load</code>, then <code>transform</code>.</p>
 <h2>Stop at the first failure</h2>
-<p><a class="zoom" href="../../images/stage6/what_a_runner_does/01_stop_at_failure.png"><img alt="A good day runs ingest, load and transform, and ops.pipeline_runs gets success. When load fails, transform does not run and the row says failed." src="../../images/stage6/what_a_runner_does/01_stop_at_failure.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/what_a_runner_does/01_stop_at_failure.webp"><img alt="A good day runs ingest, load and transform, and ops.pipeline_runs gets success. When load fails, transform does not run and the row says failed." src="../../images/stage6/what_a_runner_does/01_stop_at_failure.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Here is the trap of this stage. The warehouse has 1 to 7 January. The API is down. Somebody runs the three steps for 8 January, one after the other, and does not look at the errors (in <code>~/learn_capstone/stack</code>):</p>
 <pre><code class="language-bash">uv run python -m pipeline.ingest_bookings --day 2020-01-08
 uv run python -m pipeline.load_snapshots

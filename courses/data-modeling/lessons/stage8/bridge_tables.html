@@ -119,7 +119,7 @@ WHERE EXISTS (
 <p><code>count(DISTINCT ...)</code> rescues a count. It does not rescue a sum of money. <code>EXISTS</code> works for both.</p>
 <h2>Weights</h2>
 <p>Sometimes the money must be shared. Then give each bridge row a <strong>weight</strong>: the part that belongs to that row. The weights of one listing must add up to 1. <code>sum(amount_vnd * weight)</code> then adds up to the total.</p>
-<p><a class="zoom" href="../../images/stage8/bridge_tables/01_shared_listing.png"><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/bridge_tables/01_shared_listing.webp"><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>Here are the hosts of listing 14. <code>share_pct</code> is a percentage.</p>
 <pre><code class="language-sql">SELECT * FROM app.listing_hosts WHERE listing_id = 14 ORDER BY share_pct DESC;
 </code></pre>

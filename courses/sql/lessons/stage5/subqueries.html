@@ -150,7 +150,7 @@ ORDER BY name;
   0 rows
 </code></pre>
 <p>No rows, and no error. <code>NULL</code> means unknown. SQL cannot say that a city is different from an unknown value.</p>
-<p><a class="zoom" href="../../images/stage5/subqueries/01_not_in_null.png"><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/subqueries/01_not_in_null.webp"><img alt="2 NOT IN (1, NULL) split into two tests. 2 &lt;&gt; 1 is true. 2 &lt;&gt; NULL is unknown. True AND unknown is unknown, so WHERE drops the row." src="../../images/stage5/subqueries/01_not_in_null.webp" width="2000" height="1100" loading="lazy"></a></p>
 <pre><code class="language-sql">SELECT 2 NOT IN (1, NULL) AS result;
 </code></pre>
 <pre><code class="language-text">┌─────────┐

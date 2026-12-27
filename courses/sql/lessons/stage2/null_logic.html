@@ -79,7 +79,7 @@ ORDER BY id;
 <p><code>WHERE</code> keeps a row only when the condition is <code>true</code>. Rows with <code>false</code> are dropped, and rows with unknown are dropped too.</p>
 <h2>The silent loss</h2>
 <p>There are 40 users. 8 of them live in Hanoi. You might expect <code>WHERE home_city &lt;&gt; 'Hanoi'</code> to return the other 32. It returns 24. The 8 users with no home city are gone, and there is no error or warning.</p>
-<p><a class="zoom" href="../../images/stage2/null_logic/01_three_buckets.png"><img alt="40 users go through the filter home_city is not Hanoi and land in three groups: true 24 users, kept; false 8 users, dropped; unknown 8 users, also dropped." src="../../images/stage2/null_logic/01_three_buckets.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/null_logic/01_three_buckets.webp"><img alt="40 users go through the filter home_city is not Hanoi and land in three groups: true 24 users, kept; false 8 users, dropped; unknown 8 users, also dropped." src="../../images/stage2/null_logic/01_three_buckets.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Test for NULL with IS NULL</h2>
 <p>Use <code>IS NULL</code> to find missing values, and <code>IS NOT NULL</code> to find filled ones.</p>
 <pre><code class="language-sql">SELECT name, home_city

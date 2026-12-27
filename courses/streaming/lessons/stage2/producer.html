@@ -62,7 +62,7 @@
 </code></pre>
 <p><code>produce()</code> is <strong>asynchronous</strong>. It puts the message in a queue in your program’s memory and returns at once. The broker may not have seen it yet.</p>
 <p>A background thread takes messages from the queue and sends them to the broker in groups, called <strong>batches</strong>.</p>
-<p><a class="zoom" href="../../images/stage2/producer/queue_and_report.png"><img alt="A Python program calls produce() three times and puts messages into a queue in memory. A background thread carries them as one batch to the broker. A dashed arrow goes back to the program: delivery report, ok or refused." src="../../images/stage2/producer/queue_and_report.png" width="2000" height="950" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage2/producer/queue_and_report.webp"><img alt="A Python program calls produce() three times and puts messages into a queue in memory. A background thread carries them as one batch to the broker. A dashed arrow goes back to the program: delivery report, ok or refused." src="../../images/stage2/producer/queue_and_report.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>Values are bytes</h2>
 <p>Kafka carries bytes. Turn an event (a dict) into a JSON string, then into bytes:</p>
 <pre><code class="language-python">value = json.dumps(event).encode()

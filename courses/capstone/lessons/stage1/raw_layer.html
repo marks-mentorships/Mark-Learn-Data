@@ -57,7 +57,7 @@
 <h1>The raw layer</h1>
 <p>Tuan gave you three files. In this stage you copy them into the warehouse.</p>
 <p>The first copy is called the <strong>raw layer</strong>: the data exactly as it arrived, typos included. You clean it later.</p>
-<p><a class="zoom" href="../../images/stage1/raw_layer/01_as_it_arrived.png"><img alt="city_sheet.csv on the left and raw.city_sheet on the right hold the same six rows, including Hanio and 12,5. The table has one extra column, _loaded_at." src="../../images/stage1/raw_layer/01_as_it_arrived.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage1/raw_layer/01_as_it_arrived.webp"><img alt="city_sheet.csv on the left and raw.city_sheet on the right hold the same six rows, including Hanio and 12,5. The table has one extra column, _loaded_at." src="../../images/stage1/raw_layer/01_as_it_arrived.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>DuckDB is one file</h2>
 <p>The warehouse is one DuckDB file, <code>stack/warehouse/homestay.duckdb</code>. There is no server to start. Python opens the file:</p>
 <pre><code class="language-python">from pipeline.warehouse import connect

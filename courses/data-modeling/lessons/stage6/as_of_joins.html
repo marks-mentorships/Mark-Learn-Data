@@ -98,7 +98,7 @@ ORDER BY b.id;
 └────────────┴────────────┴─────────────┴────────────┴────────────┘
 </code></pre>
 <p>Each booking found one version. <code>created_at</code> has a time of day, and <code>::DATE</code> keeps only the day.</p>
-<p><a class="zoom" href="../../images/stage6/as_of_joins/01_bookings_on_timeline.png"><img alt="A timeline of listing 8 with three versions: private room at 600,000 from 2019-10-26, entire home at 700,000 from 2020-02-01, entire home at 900,000 from 2020-05-20. Booking 43 falls in the first, booking 87 sits exactly on 2020-02-01 and belongs to the second, booking 328 falls in the third." src="../../images/stage6/as_of_joins/01_bookings_on_timeline.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/as_of_joins/01_bookings_on_timeline.webp"><img alt="A timeline of listing 8 with three versions: private room at 600,000 from 2019-10-26, entire home at 700,000 from 2020-02-01, entire home at 900,000 from 2020-05-20. Booking 43 falls in the first, booking 87 sits exactly on 2020-02-01 and belongs to the second, booking 328 falls in the third." src="../../images/stage6/as_of_joins/01_bookings_on_timeline.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>The change day</h2>
 <p>Booking 87 was made on 2020-02-01, the day listing 8 changed. The old version ends that day and the new one starts that day. <code>valid_to</code> is left out, so only the new version matches.</p>
 <p><code>BETWEEN</code> includes both ends. Look what it does:</p>

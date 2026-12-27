@@ -90,7 +90,7 @@ FAILED tests/test_clean.py::test_parse_price_reads_decimal_comma - ValueError...
 <pre><code class="language-text">uv run pytest | tee test-report.txt
 </code></pre>
 <p>A pipe returns the exit code of its <strong>last</strong> command. That is <code>tee</code>, and <code>tee</code> succeeds. The option <strong>pipefail</strong> changes this: the pipe fails if any command in it fails.</p>
-<p><a class="zoom" href="../../images/stage4/honest_failures/two_pipes.png"><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" width="2000" height="1150" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/honest_failures/two_pipes.webp"><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>GitHub runs a <code>run:</code> step on Linux like this:</p>
 <table>
 <thead>

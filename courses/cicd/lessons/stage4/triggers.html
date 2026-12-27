@@ -101,7 +101,7 @@
 <p>A pattern that starts with <code>!</code> removes files that an earlier pattern let in. <strong>Order matters.</strong> A <code>!</code> line above the line that lets the file in does nothing, because the later match adds it back. Put quotes around a pattern that starts with <code>!</code> or <code>*</code>. YAML gives both characters its own meaning, and without quotes the file does not load.</p>
 <h2>Filters combine</h2>
 <p><code>branches</code> and <code>paths</code> on the same event must <strong>both</strong> match.</p>
-<p><a class="zoom" href="../../images/stage4/triggers/two_sieves.png"><img alt="The changed files of a pull request fall through two sieves, branches and then paths, and only the model file comes out at the bottom to start the workflow." src="../../images/stage4/triggers/two_sieves.png" width="2000" height="1450" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage4/triggers/two_sieves.webp"><img alt="The changed files of a pull request fall through two sieves, branches and then paths, and only the model file comes out at the bottom to start the workflow." src="../../images/stage4/triggers/two_sieves.webp" width="2000" height="1450" loading="lazy"></a></p>
 <h2>Worked example</h2>
 <p><code>python.yml</code> tests the Python code:</p>
 <pre><code class="language-yaml">on:

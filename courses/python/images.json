@@ -1,0 +1,23 @@
+{
+ "images/stage0/welcome/01_exercise_loop.webp": "42cd7814adef2585d0f05491ecbffd9e2a843625e441ff3101503eac5e0306c8",
+ "images/stage0/python_and_uv/01_path_search.webp": "8c836e811f62c1c89c2169c99ba1df21227045b2fcc30ba55711f1d9ad8af08e",
+ "images/stage1/names_and_numbers/01_weeks_and_nights.webp": "d56b0f2cea730550dc57601a1633e33775dd1c1788fb79cc4f0a309ef55e847e",
+ "images/stage1/strings/01_method_chain.webp": "79f899fb74a0760dd23a181bfca9c685104d258023d6e4ff8ff0266f3a72e012",
+ "images/stage2/lists_and_dicts/01_table_as_list.webp": "58128fdfe982eac162dc6020eeea7ca14376597ccedfa9386cad8ba95b6f9bb0",
+ "images/stage2/if_and_for/01_running_total.webp": "f7bd62efef712f3346f887949b6e878b99dcf8d21f3f070d3bd94484fb50167b",
+ "images/stage3/functions/01_in_and_out.webp": "4388e85d4f0dccb9d31c0748c4dc481519e4cf0a313632fdc953cb8460629aa9",
+ "images/stage3/comprehensions_and_sorting/01_select_from_where.webp": "3c6a7ef82ebc56f8db203c2f06a00a730b28741b8695f8a6e151eab9a292dced",
+ "images/stage3/modules_and_main/01_run_or_import.webp": "94b82801717ddd85ede6a3f3b2e5b5c884efb40b6767004aa181a1812b135563",
+ "images/stage4/files_csv_json/01_three_forms.webp": "4ba6552cb72d992b1133bfd5f33e008bdf9c16e75acc4db115fcfe8203762d97",
+ "images/stage4/errors/01_bad_rows_tray.webp": "771583ef8c2a81c5f82ef479ba1ab2155497409106339f4be067a85b721036d2",
+ "images/stage5/dataframes/01_boolean_filter.webp": "858ee311300b80d151d80b521461d74334210298396949340d9d4cde5c478e1a",
+ "images/stage5/joins_and_groups/01_join_then_group.webp": "9cc34bcf53099dd87e784aac58d7554614f3a2279feffc02ef8d65531548d371",
+ "images/stage5/cleaning/01_row_funnel.webp": "3e72786e29c77ea3134de827177776ee3297beab40101842e9aa958116de3f30",
+ "images/stage6/duckdb_in_python/01_inside_your_script.webp": "690eebe8fea07b5e59de5593ffe1e3c7a86be6b4e756e92e136f0a4f807426d0",
+ "images/stage6/database_files/01_run_twice.webp": "0aee1ebc865361929ff93f27623f6711b7cc9d4c1d711f232f6b0e5e3d86558d",
+ "images/stage7/http_requests/01_request_and_answer.webp": "4cd00aee3d8b11232471ff75b5551b8ea091b35d7aeaa7a9b10e570cfb14ae9f",
+ "images/stage7/pages_and_retries/01_backoff_timeline.webp": "20907c732db32858e7f970a2da54fdec54a0fc5a87f0bd9bb4350c551fb9ca4d",
+ "images/stage8/testing/01_refund_edges.webp": "269cbc2ca8e231c6d15335350cfec811350feb266f78cbef785a5198b61e1a4b",
+ "images/stage8/uv_projects/01_lock_file.webp": "174fe1a993fadf90504a7ba1a393b41897c1545fb74ab7edcb92fec5044dc09b",
+ "images/stage8/command_line_scripts/01_three_outputs.webp": "fa103be726ff0ddf2322f5ddcebda39efeb05a10f919addf98b61ee23fa83bbf"
+}

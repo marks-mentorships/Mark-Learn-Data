@@ -110,7 +110,7 @@ WHERE b.id = 36;
 </code></pre>
 <p><code>amount</code> is right: each payment is there once. <code>guests</code> is wrong: 3 guests became 6. You get no error, only a number that is too high.</p>
 <p>The order in which you write the two tables does not change this. What matters is whose column you add up.</p>
-<p><a class="zoom" href="../../images/stage6/grain/01_fan_out.png"><img alt="Booking 36 joined to its two payments shows 3 guests twice, so the sum is 6. With the payments first collapsed to one row of 110.00, the sum of guests is 3." src="../../images/stage6/grain/01_fan_out.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage6/grain/01_fan_out.webp"><img alt="Booking 36 joined to its two payments shows 3 guests twice, so the sum is 6. With the payments first collapsed to one row of 110.00, the sum of guests is 3." src="../../images/stage6/grain/01_fan_out.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Check it with two counts</h2>
 <p>After a join, count the rows and count the different bookings:</p>
 <pre><code class="language-sql">SELECT COUNT(*) AS joined_rows, COUNT(DISTINCT b.id) AS bookings

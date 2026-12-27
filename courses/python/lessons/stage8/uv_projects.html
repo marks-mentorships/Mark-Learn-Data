@@ -151,7 +151,7 @@ dev = [
 </code></pre>
 <p><code>uv add</code> did three things. It wrote the package to <code>pyproject.toml</code>, it recorded exact versions in <code>uv.lock</code>, and it installed them in <code>.venv/</code>. Your version numbers may be newer.</p>
 <p><code>pyproject.toml</code> says which versions are <strong>allowed</strong>: 2.0.1 or newer. <code>uv.lock</code> says which version you <strong>got</strong>: exactly 2.0.1.</p>
-<p><a class="zoom" href="../../images/stage8/uv_projects/01_lock_file.png"><img alt="pyproject.toml says duckdb 2.0.1 or newer. It points to uv.lock, which says duckdb is exactly 2.0.1. uv.lock points to the .venv folder on two laptops, and both have duckdb 2.0.1." src="../../images/stage8/uv_projects/01_lock_file.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage8/uv_projects/01_lock_file.webp"><img alt="pyproject.toml says duckdb 2.0.1 or newer. It points to uv.lock, which says duckdb is exactly 2.0.1. uv.lock points to the .venv folder on two laptops, and both have duckdb 2.0.1." src="../../images/stage8/uv_projects/01_lock_file.webp" width="2000" height="1100" loading="lazy"></a></p>
 <pre><code class="language-bash">uv tree
 </code></pre>
 <pre><code class="language-text">Resolved 8 packages in 7ms

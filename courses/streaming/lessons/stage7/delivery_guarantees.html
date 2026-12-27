@@ -63,7 +63,7 @@
 <li><strong>Save the offset</strong>: commit it to the consumer group, on the broker.</li>
 </ol>
 <p>The two go to two different systems. Neither knows about the other. So a crash can fall between them, and then one step is done and the other is not.</p>
-<p><a class="zoom" href="../../images/stage7/delivery_guarantees/two_orders.png"><img alt="Two timelines. Top, at most once: commit the offset, then a crash, and write rows never happens, so the batch is lost. Bottom, at least once: write rows, then a crash before the commit, so after the restart the rows are written again." src="../../images/stage7/delivery_guarantees/two_orders.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/delivery_guarantees/two_orders.webp"><img alt="Two timelines. Top, at most once: commit the offset, then a crash, and write rows never happens, so the batch is lost. Bottom, at least once: write rows, then a crash before the commit, so after the restart the rows are written again." src="../../images/stage7/delivery_guarantees/two_orders.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>The order decides what a crash does</h2>
 <table>
 <thead>

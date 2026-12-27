@@ -141,7 +141,7 @@ size.txt
 </code></pre>
 <p>The first line is the output of the container. The second shows that <code>/app</code> holds one file. <code>big.bin</code> is not in the image.</p>
 <p>To run <code>ls</code> in an image that has an <code>ENTRYPOINT</code>, replace it: <code>docker run --rm --entrypoint ls IMAGE -lh /app</code>. This also works on an image without one. <code>-lh</code> shows file sizes.</p>
-<p><a class="zoom" href="../../images/stage5/smaller_images/01_two_stages.png"><img alt="A greyed build stage holds raw.csv, two scripts and summary.csv. An arrow carries only summary.csv into the final stage, which is the image." src="../../images/stage5/smaller_images/01_two_stages.png" width="2000" height="1050" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/smaller_images/01_two_stages.webp"><img alt="A greyed build stage holds raw.csv, two scripts and summary.csv. An arrow carries only summary.csv into the final stage, which is the image." src="../../images/stage5/smaller_images/01_two_stages.webp" width="2000" height="1050" loading="lazy"></a></p>
 <p>Data people use this to compile a package, to keep a small extract of a big download, or to build a dbt docs site and serve it with nginx.</p>
 <h2>Common mistakes</h2>
 <ul>

@@ -128,7 +128,7 @@ print(totals)
 1    Hue      2         1500
 </code></pre>
 <p>Each part of <code>agg</code> reads <code>new_name=("column", "function")</code>. So <code>revenue_vnd=("amount_vnd", "sum")</code> is <code>SUM(amount_vnd) AS revenue_vnd</code>.</p>
-<p><a class="zoom" href="../../images/stage5/joins_and_groups/01_join_then_group.png"><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/joins_and_groups/01_join_then_group.webp"><img alt="Three bookings and two listings are joined on listing_id. The joined rows go into two groups, Hue and Hanoi, and each group becomes one result row: Hanoi 1 stay 400, Hue 2 stays 1500." src="../../images/stage5/joins_and_groups/01_join_then_group.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>The groups come out in alphabetical order. For another order, sort the result and number the rows again:</p>
 <pre><code class="language-python">print(totals.sort_values("revenue_vnd", ascending=False).reset_index(drop=True))
 </code></pre>

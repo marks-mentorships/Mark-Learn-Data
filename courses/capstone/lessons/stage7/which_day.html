@@ -65,7 +65,7 @@
 </code></pre>
 <p><code>"0 1 * * *"</code> is <strong>cron</strong> text: minute 0, hour 1, every day. So the clock ticks at 01:00 UTC.</p>
 <p>The run that starts on 11 January at 01:00 covers 10 January 01:00 to 11 January 01:00. <strong><code>ds</code></strong> is the date where the interval starts, as text: <code>2020-01-10</code>.</p>
-<p><a class="zoom" href="../../images/stage7/which_day/01_data_interval.png"><img alt="A time line with ticks at 01:00 on 10, 11 and 12 January. The interval from the 10th to the 11th is highlighted. The run starts at its end, and ds is the date at its start: 2020-01-10." src="../../images/stage7/which_day/01_data_interval.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/which_day/01_data_interval.webp"><img alt="A time line with ticks at 01:00 on 10, 11 and 12 January. The interval from the 10th to the 11th is highlighted. The run starts at its end, and ds is the date at its start: 2020-01-10." src="../../images/stage7/which_day/01_data_interval.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>The interval only picks the date. Your pipeline does not load “01:00 to 01:00”. <code>ingest --day 2020-01-10</code> asks the API for the calendar day 10 January.</p>
 <h2>The trap: <code>"@daily"</code> and plain cron text</h2>
 <p>In Airflow 3, <code>schedule="@daily"</code> and <code>schedule="0 1 * * *"</code> make runs <strong>without</strong> an interval. Start and end are the same moment. <code>ds</code> is the day the run starts.</p>

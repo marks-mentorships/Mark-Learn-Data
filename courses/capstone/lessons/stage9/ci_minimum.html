@@ -153,7 +153,7 @@ jobs:
 <li>test.</li>
 </ol>
 <p>Each step needs the ones before it. If a step fails, the steps after it do not run.</p>
-<p><a class="zoom" href="../../images/stage9/ci_minimum/01_clean_machine.png"><img alt="A pull request starts a clean machine that runs six steps. Step 6, the tests, has a highlighted cross, so the pull request shows a red cross." src="../../images/stage9/ci_minimum/01_clean_machine.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage9/ci_minimum/01_clean_machine.webp"><img alt="A pull request starts a clean machine that runs six steps. Step 6, the tests, has a highlighted cross, so the pull request shows a red cross." src="../../images/stage9/ci_minimum/01_clean_machine.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>A failed job puts a red cross on the pull request. A cross alone does not block the merge. To block it, the repo needs a rule on <code>main</code> that requires this check.</p>
 <h2>Why versions are pinned</h2>
 <p><code>requirements.txt</code> says <code>duckdb==2.0.1</code>, not <code>duckdb</code>. The <code>==</code> <strong>pins</strong> the version. Without it, the machine installs whatever is newest that day, and a run can fail although you changed nothing. Only the packages you list are fixed: the packages they depend on can still move.</p>

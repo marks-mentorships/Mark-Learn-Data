@@ -163,7 +163,7 @@ select
 <h2>Clean first, then distinct</h2>
 <p><code>distinct</code> removes rows that are equal in every selected column. <code>Hanio</code> with <code>12,5</code> is not equal to <code>Hanoi</code> with <code>12.5</code>. They become equal only after the fix.</p>
 <p>So the <code>select distinct</code> must compare the <strong>fixed</strong> values. If Hanoi stays twice, every Hanoi listing matches two rows in a join, and Hanoi revenue counts twice. There is no error message.</p>
-<p><a class="zoom" href="../../images/stage3/staging_rules/01_six_to_four.png"><img alt="Six rows of raw.city_sheet on the left and four rows of stg_cities on the right. The three highlighted rows, Hanoi, Hanio and Hanoi, merge into one Hanoi row." src="../../images/stage3/staging_rules/01_six_to_four.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage3/staging_rules/01_six_to_four.webp"><img alt="Six rows of raw.city_sheet on the left and four rows of stg_cities on the right. The three highlighted rows, Hanoi, Hanio and Hanoi, merge into one Hanoi row." src="../../images/stage3/staging_rules/01_six_to_four.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>select *</code>.</strong> It keeps the text types and <code>_loaded_at</code>.</li>

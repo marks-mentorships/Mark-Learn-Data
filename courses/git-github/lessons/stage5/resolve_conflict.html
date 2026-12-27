@@ -79,7 +79,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 <h2>Step 3: Edit the file</h2>
 <p>You can use any editor. Pick one.</p>
 <p><strong>VS Code</strong> (Mac and WSL): run <code>code menu.txt</code>. Click <strong>Accept Incoming Change</strong> above the conflict. VS Code removes the markers and <code>Coffee 3.20</code>, and keeps <code>Coffee 3.50</code>. Save with <strong>Cmd + S</strong> (Mac) or <strong>Ctrl + S</strong> (WSL).</p>
-<p><a class="zoom" href="../../images/stage5/resolve_conflict/01_vscode_buttons.png"><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.png" width="2000" height="1000" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/01_vscode_buttons.webp"><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>nano:</strong> run <code>nano menu.txt</code>. Move to a line you want to delete and press <strong>Ctrl + K</strong> to cut it. Do that for the three marker lines and the line you do not want. Save with <strong>Ctrl + O</strong>, <strong>Enter</strong>, then exit with <strong>Ctrl + X</strong>.</p>
 <p>By hand, the file goes from this:</p>
 <pre><code class="language-text">Cafe menu
@@ -99,7 +99,7 @@ Tea 2.50
 Bagel 4.00
 Muffin 3.00
 </code></pre>
-<p><a class="zoom" href="../../images/stage5/resolve_conflict/02_edit_by_hand.png"><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/02_edit_by_hand.webp"><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Check that no marker is left:</p>
 <pre><code class="language-bash">grep -n -E '^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)' menu.txt
 </code></pre>
@@ -133,7 +133,7 @@ Changes to be committed:
 * c43b34f Add menu
 </code></pre>
 <p>The merge commit has <strong>two parents</strong>: the old tip of <code>main</code> and the tip of <code>price-update</code>.</p>
-<p><a class="zoom" href="../../images/stage5/resolve_conflict/03_merge_commit.png"><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.png" width="2000" height="900" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/03_merge_commit.webp"><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>git commit</code> before <code>git add</code>.</strong> Git refuses: <code>Committing is not possible because you have unmerged files.</code> Run <code>git add</code> first.</li>

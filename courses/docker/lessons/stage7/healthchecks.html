@@ -57,7 +57,7 @@
 <h1>Healthchecks and start order</h1>
 <h2>Started is not ready</h2>
 <p>A container is “Up” as soon as its main process starts. That says nothing about the program inside. A new Postgres needs a few seconds to prepare its data folder. A loader that connects at once gets <code>Connection refused</code> and ends with an error.</p>
-<p><a class="zoom" href="../../images/stage7/healthchecks/01_started_not_ready.png"><img alt="Timeline of a new Postgres container: first a temporary server on a socket file only, then a restart, then the real server on port 5432. A loader that starts at once fails. A loader that waits for healthy loads 240 bookings." src="../../images/stage7/healthchecks/01_started_not_ready.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/healthchecks/01_started_not_ready.webp"><img alt="Timeline of a new Postgres container: first a temporary server on a socket file only, then a restart, then the real server on port 5432. A loader that starts at once fails. A loader that waits for healthy loads 240 bookings." src="../../images/stage7/healthchecks/01_started_not_ready.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Healthcheck</h2>
 <p>A <strong>healthcheck</strong> is a command that Docker runs inside the container again and again. Exit code 0 means the check passed. The container has one of three states:</p>
 <ul>

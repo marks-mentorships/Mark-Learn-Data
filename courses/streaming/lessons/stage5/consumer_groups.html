@@ -57,7 +57,7 @@
 <h1>Consumer groups</h1>
 <p>Linh wants two things from the booking events: a revenue number and an alert for every cancellation. Tuan says the revenue job is too slow for one process. A <strong>consumer group</strong> covers both.</p>
 <p>A consumer group is a set of consumers with the same <code>group.id</code>. The members share the work of reading a topic.</p>
-<p><a class="zoom" href="../../images/stage5/consumer_groups/groups_share_partitions.png"><img alt="A topic with 4 partitions read by three groups. Group revenue has two members with two partitions each. Group alerts has one member with all four. A third group has five members: four have one partition each and the fifth waits." src="../../images/stage5/consumer_groups/groups_share_partitions.png" width="2000" height="1200" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage5/consumer_groups/groups_share_partitions.webp"><img alt="A topic with 4 partitions read by three groups. Group revenue has two members with two partitions each. Group alerts has one member with all four. A third group has five members: four have one partition each and the fifth waits." src="../../images/stage5/consumer_groups/groups_share_partitions.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Same group.id: share the partitions</h2>
 <p>The group gives each partition to exactly one member of the group at a time. Two members on 4 partitions get 2 each. Each message is handled by one of them.</p>
 <h2>Different group.id: everybody gets everything</h2>

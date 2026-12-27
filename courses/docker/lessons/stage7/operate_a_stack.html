@@ -93,7 +93,7 @@
 </table>
 <p><code>docker compose run --rm SERVICE COMMAND</code> starts a <strong>one-time container</strong> from a service, runs your command and removes it. Use it for a load by hand or a SQL shell.</p>
 <h2>What picks up a change?</h2>
-<p><a class="zoom" href="../../images/stage7/operate_a_stack/01_what_did_you_change.png"><img alt="A decision tree. Code copied into the image needs up -d --build. Settings in compose.yaml need up -d. Code in a bind mount needs a restart of the service, or nothing." src="../../images/stage7/operate_a_stack/01_what_did_you_change.png" width="2000" height="1100" loading="lazy"></a></p>
+<p><a class="zoom" href="../../images/stage7/operate_a_stack/01_what_did_you_change.webp"><img alt="A decision tree. Code copied into the image needs up -d --build. Settings in compose.yaml need up -d. Code in a bind mount needs a restart of the service, or nothing." src="../../images/stage7/operate_a_stack/01_what_did_you_change.webp" width="2000" height="1100" loading="lazy"></a></p>
 <ul>
 <li><strong>Code copied into an image:</strong> <code>docker compose up -d --build</code>. The image holds the copy from build time.</li>
 <li><strong>Settings in <code>compose.yaml</code>:</strong> <code>docker compose up -d</code>. Compose sees the difference and makes a new container.</li>
