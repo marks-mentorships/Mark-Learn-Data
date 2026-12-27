@@ -10,6 +10,7 @@ The content in this repository is licensed under CC BY 4.0. That covers:
   `comics/*/src/`, each comic's `BRIEF.md`, `comics/BRIEF.md` and the link previews (`comics/*/social.png`)
 - the cheat sheets under `cheatsheets/`: the sheet images, their thumbnails, the scene scripts in
   `cheatsheets/*/src/`, the same entries as text on each sheet's page and `cheatsheets/BRIEF.md`
+- the drawings in `assets/drawings/`: the course map, the learning paths and their scene scripts in `assets/drawings/src/`
 - the PDFs in `pdfs/`, which bind those images
 - the drawings in the home page video and its poster (`assets/video/`). Its music is not ours: "Happy Beats /
   Business Moves Vol. 9" by Sascha Ende (https://ende.app/en), CC BY 4.0, shortened and mixed

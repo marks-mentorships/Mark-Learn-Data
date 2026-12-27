@@ -366,6 +366,14 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 .all-videos { margin:0 0 48px; }
 .comic-video { margin:0 0 32px; }
 .comic-video p { margin:0 0 8px; }
+@media (max-width:560px) { /* one row with a small poster, until it plays */
+  .comic-video { margin-bottom:16px; }
+  .comic-video:not(:has(iframe)) { display:grid; grid-template-columns:128px 1fr; grid-template-rows:auto 1fr; gap:0 12px; }
+  .comic-video:not(:has(iframe)) p { grid-column:2; margin:0; line-height:1.4; }
+  .comic-video .meta { font-size:14px; }
+  .comic-video a.yt { grid-area:1 / 1 / 3; }
+  .comic-video a.yt::after { width:32px; line-height:22px; padding-left:2px; font-size:12px; }
+}
 
 /* 900px: the width where the brand, the 7 links and the button fit on one row, a scrollbar included. Measure again when a link is added. */
 @media (min-width:900px) {

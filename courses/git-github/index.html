@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git and GitHub lessons | Learn Data</title>
+<meta name="description" content="Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.">
+<meta property="og:title" content="Git and GitHub lessons | Learn Data">
+<meta property="og:description" content="Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
@@ -43,18 +53,143 @@
 <!-- /chrome:top -->
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Git and GitHub</span></h1>
-  <p class="lede">Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Git and GitHub</span></h1>
+      <p class="lede">Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.</p>
+    </div>
+    <img src="../covers/git-github.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">12 stages · 17 lessons · 35 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../sql/index.html" data-next-title="SQL">start: Welcome to Git and GitHub&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/git-github/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/git-github/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_git_github">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>Welcome to Git and GitHub</span></a></li>
+      <li><a href="lessons/stage0/git_on_mac.html"><span>Git on your Mac</span> <span class="tag">Mac</span></a></li>
+      <li><a href="lessons/stage0/git_on_wsl.html"><span>Git on Windows (WSL)</span> <span class="tag">Windows (WSL)</span></a></li>
+      <li><a href="lessons/stage0/ready_check.html"><span>Ready check</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — First repo</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/git_init.html"><span>git init and git status</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage1/three_areas.html"><span>Working tree, staging area, repository</span></a></li>
+      <li><a href="lessons/stage1/add_commit.html"><span>git add and git commit</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage1/commit_messages.html"><span>Writing good commit messages</span></a></li>
+      <li><a href="lessons/stage1/ignore_files.html"><span>.gitignore</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — History</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/log_search.html"><span>git log: search the history</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/diff_changes.html"><span>git diff: see what changed</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/blame_show.html"><span>git blame and git show</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/read_the_graph.html"><span>Reading the history graph</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Undo</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/restore_files.html"><span>git restore</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/amend_commit.html"><span>git commit --amend</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/reset_commits.html"><span>git reset: soft, mixed, hard</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/revert_commit.html"><span>git revert</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/which_undo.html"><span>Which undo do I need?</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Branches</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/what_is_a_branch.html"><span>What a branch is</span></a></li>
+      <li><a href="lessons/stage4/branch_switch.html"><span>git branch and git switch</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage4/merge_fast_forward.html"><span>Fast-forward merge</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage4/merge_three_way.html"><span>Merge commits</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage4/tidy_branches.html"><span>Cleaning up branches</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Merge conflicts</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/why_conflicts.html"><span>Why conflicts happen</span></a></li>
+      <li><a href="lessons/stage5/resolve_conflict.html"><span>Resolve a conflict</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage5/ours_theirs.html"><span>Ours, theirs and --abort</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Remotes and GitHub</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/remotes_explained.html"><span>Remotes, origin and fetch</span></a></li>
+      <li><a href="lessons/stage6/local_remote.html"><span>Push and pull with a local remote</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/practice_repo.html"><span>Your practice repo on GitHub</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/push_pull.html"><span>git push and git pull</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/rejected_push.html"><span>When a push is rejected</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Pull requests</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/github_flow.html"><span>The GitHub flow</span></a></li>
+      <li><a href="lessons/stage7/first_pr.html"><span>Open a pull request</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/merge_pr.html"><span>Merge a pull request</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/close_issue.html"><span>Close an issue with a PR</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/merge_buttons.html"><span>Merge, squash or rebase?</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Clean history</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/stash_work.html"><span>git stash</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage8/rebase_branch.html"><span>git rebase</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage8/squash_commits.html"><span>Squash with interactive rebase</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage8/cherry_pick.html"><span>git cherry-pick</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage8/rewrite_rules.html"><span>Rewriting history safely</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Rescue</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/reflog_rescue.html"><span>git reflog to the rescue</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage9/bisect_bug.html"><span>git bisect</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage9/detached_head.html"><span>Detached HEAD</span></a></li>
+      <li><a href="lessons/stage9/tag_versions.html"><span>Tags</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 10 — Power tools</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage10/git_aliases.html"><span>Git aliases and handy config</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage10/worktrees.html"><span>git worktree</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage10/branch_in_prompt.html"><span>Show the branch in your prompt</span></a></li>
+      <li><a href="lessons/stage10/git_guis.html"><span>VS Code and lazygit</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 11 — More GitHub</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage11/actions_ci.html"><span>GitHub Actions CI</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage11/releases.html"><span>Tags and releases on GitHub</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage11/branch_protection.html"><span>Branch protection and rulesets</span></a></li>
+      <li><a href="lessons/stage11/forks_upstream.html"><span>Forks and upstream</span></a></li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>Git 2.34 or newer, and uv</li>
       <li>a GitHub account, with gh auth login done</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
@@ -65,120 +200,7 @@ cd learn_git_github
 uv sync
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">Welcome to Git and GitHub</a></li>
-      <li><a href="lessons/stage0/git_on_mac.html">Git on your Mac</a> <span class="tag">Mac</span></li>
-      <li><a href="lessons/stage0/git_on_wsl.html">Git on Windows (WSL)</a> <span class="tag">Windows (WSL)</span></li>
-      <li><a href="lessons/stage0/ready_check.html">Ready check</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — First repo</h2>
-    <ol>
-      <li><a href="lessons/stage1/git_init.html">git init and git status</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage1/three_areas.html">Working tree, staging area, repository</a></li>
-      <li><a href="lessons/stage1/add_commit.html">git add and git commit</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage1/commit_messages.html">Writing good commit messages</a></li>
-      <li><a href="lessons/stage1/ignore_files.html">.gitignore</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — History</h2>
-    <ol>
-      <li><a href="lessons/stage2/log_search.html">git log: search the history</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/diff_changes.html">git diff: see what changed</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/blame_show.html">git blame and git show</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/read_the_graph.html">Reading the history graph</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Undo</h2>
-    <ol>
-      <li><a href="lessons/stage3/restore_files.html">git restore</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/amend_commit.html">git commit --amend</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/reset_commits.html">git reset: soft, mixed, hard</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/revert_commit.html">git revert</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/which_undo.html">Which undo do I need?</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Branches</h2>
-    <ol>
-      <li><a href="lessons/stage4/what_is_a_branch.html">What a branch is</a></li>
-      <li><a href="lessons/stage4/branch_switch.html">git branch and git switch</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage4/merge_fast_forward.html">Fast-forward merge</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage4/merge_three_way.html">Merge commits</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage4/tidy_branches.html">Cleaning up branches</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Merge conflicts</h2>
-    <ol>
-      <li><a href="lessons/stage5/why_conflicts.html">Why conflicts happen</a></li>
-      <li><a href="lessons/stage5/resolve_conflict.html">Resolve a conflict</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage5/ours_theirs.html">Ours, theirs and --abort</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Remotes and GitHub</h2>
-    <ol>
-      <li><a href="lessons/stage6/remotes_explained.html">Remotes, origin and fetch</a></li>
-      <li><a href="lessons/stage6/local_remote.html">Push and pull with a local remote</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/practice_repo.html">Your practice repo on GitHub</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/push_pull.html">git push and git pull</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/rejected_push.html">When a push is rejected</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Pull requests</h2>
-    <ol>
-      <li><a href="lessons/stage7/github_flow.html">The GitHub flow</a></li>
-      <li><a href="lessons/stage7/first_pr.html">Open a pull request</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/merge_pr.html">Merge a pull request</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/close_issue.html">Close an issue with a PR</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/merge_buttons.html">Merge, squash or rebase?</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Clean history</h2>
-    <ol>
-      <li><a href="lessons/stage8/stash_work.html">git stash</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage8/rebase_branch.html">git rebase</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage8/squash_commits.html">Squash with interactive rebase</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage8/cherry_pick.html">git cherry-pick</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage8/rewrite_rules.html">Rewriting history safely</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Rescue</h2>
-    <ol>
-      <li><a href="lessons/stage9/reflog_rescue.html">git reflog to the rescue</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage9/bisect_bug.html">git bisect</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage9/detached_head.html">Detached HEAD</a></li>
-      <li><a href="lessons/stage9/tag_versions.html">Tags</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 10 — Power tools</h2>
-    <ol>
-      <li><a href="lessons/stage10/git_aliases.html">Git aliases and handy config</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage10/worktrees.html">git worktree</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage10/branch_in_prompt.html">Show the branch in your prompt</a></li>
-      <li><a href="lessons/stage10/git_guis.html">VS Code and lazygit</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 11 — More GitHub</h2>
-    <ol>
-      <li><a href="lessons/stage11/actions_ci.html">GitHub Actions CI</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage11/releases.html">Tags and releases on GitHub</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage11/branch_protection.html">Branch protection and rulesets</a></li>
-      <li><a href="lessons/stage11/forks_upstream.html">Forks and upstream</a></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

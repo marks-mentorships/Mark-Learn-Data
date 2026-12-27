@@ -5,6 +5,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingestion lessons | Learn Data</title>
+<meta name="description" content="Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.">
+<meta property="og:title" content="Ingestion lessons | Learn Data">
+<meta property="og:description" content="Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
@@ -43,18 +53,185 @@
 <!-- /chrome:top -->
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Ingestion</span></h1>
-  <p class="lede">Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Ingestion</span></h1>
+      <p class="lede">Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.</p>
+    </div>
+    <img src="../covers/ingestion.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">9 stages · 19 lessons · 37 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/what_is_ingestion.html" data-next="../data-modeling/index.html" data-next-title="Data modeling">start: What data ingestion is&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/ingestion/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/ingestion/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_ingestion">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup and first contact</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/what_is_ingestion.html"><span>What data ingestion is</span></a>
+        <ul>
+          <li>exercise: Load three bookings into DuckDB</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/the_booking_source.html"><span>The booking API and its four days</span></a>
+        <ul>
+          <li>exercise: Ask the API your first questions</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Load files</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/files_as_text.html"><span>CSV files are only text</span></a>
+        <ul>
+          <li>exercise: Load a CSV as it is</li>
+          <li>exercise: Give the listings real types</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/json_files.html"><span>JSON, JSON Lines and folders of files</span></a>
+        <ul>
+          <li>exercise: Load JSON Lines with a nested field</li>
+          <li>exercise: Load a folder of daily files</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Extract from an API</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/http_requests.html"><span>Requests, answers and status codes</span></a>
+        <ul>
+          <li>exercise: Fetch one page</li>
+          <li>exercise: Send a key without writing it down</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/pagination.html"><span>Getting all the pages</span></a>
+        <ul>
+          <li>exercise: Fetch every page</li>
+          <li>exercise: Follow a cursor</li>
+          <li>exercise: Save the raw rows, all or nothing</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Rate limits and retries</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/when_requests_fail.html"><span>When a request fails</span></a>
+        <ul>
+          <li>exercise: Is it worth a second try?</li>
+          <li>exercise: How long to wait</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/polite_clients.html"><span>A client that keeps going</span></a>
+        <ul>
+          <li>exercise: A request that survives</li>
+          <li>exercise: Let the library retry</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Full and incremental loads</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/full_or_incremental.html"><span>All of it, or only the changes</span></a>
+        <ul>
+          <li>exercise: Replace a table safely</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/cursors_and_state.html"><span>Remember where you stopped</span></a>
+        <ul>
+          <li>exercise: Find the new watermark</li>
+          <li>exercise: Save and read the state</li>
+          <li>exercise: Load only what changed</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Loads you can repeat</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/idempotent_loads.html"><span>Running twice must be safe</span></a>
+        <ul>
+          <li>exercise: Keep the latest version</li>
+          <li>exercise: Merge a batch into a table</li>
+          <li>exercise: Reload one day</li>
+          <li>exercise: Rows and state together</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/late_and_deleted_rows.html"><span>What the cursor does not see</span></a>
+        <ul>
+          <li>exercise: Look back a little</li>
+          <li>exercise: Find deleted bookings</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Schema drift</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/schema_drift.html"><span>When the shape changes</span></a>
+        <ul>
+          <li>exercise: Compare a row with the expected shape</li>
+          <li>exercise: Make room for new fields</li>
+          <li>exercise: One column from two names</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/contracts_and_quarantine.html"><span>Decide what may come in</span></a>
+        <ul>
+          <li>exercise: Set bad rows aside</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — The same pipeline with dlt</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/dlt_basics.html"><span>What dlt takes over</span></a>
+        <ul>
+          <li>exercise: Your first pipeline</li>
+          <li>exercise: Upsert with dlt</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/dlt_cursors.html"><span>dlt remembers the cursor</span></a>
+        <ul>
+          <li>exercise: Let dlt remember</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/dlt_sources_and_contracts.html"><span>Describe the API, control the shape</span></a>
+        <ul>
+          <li>exercise: Describe the API to dlt</li>
+          <li>exercise: Decide what may change</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Run it every day</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/running_in_production.html"><span>A pipeline that runs without you</span></a>
+        <ul>
+          <li>exercise: Check a load</li>
+          <li>exercise: Cut a backfill into windows</li>
+          <li>exercise: The whole pipeline</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/choosing_a_tool.html"><span>Write it, or use a tool</span></a></li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git, curl and uv</li>
       <li>Python 3.11 to 3.14 (uv can install it)</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
@@ -65,108 +242,7 @@ cd learn_ingestion
 uv sync
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup and first contact</h2>
-    <ol>
-      <li><a href="lessons/stage0/what_is_ingestion.html">What data ingestion is</a></li>
-      <li><a href="lessons/stage0/the_booking_source.html">The booking API and its four days</a></li>
-      <li>Ask the API your first questions <span class="tag">exercise: in the terminal</span></li>
-      <li>Load three bookings into DuckDB <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Load files</h2>
-    <ol>
-      <li><a href="lessons/stage1/files_as_text.html">CSV files are only text</a></li>
-      <li>Load a CSV as it is <span class="tag">exercise: in the terminal</span></li>
-      <li>Give the listings real types <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/json_files.html">JSON, JSON Lines and folders of files</a></li>
-      <li>Load JSON Lines with a nested field <span class="tag">exercise: in the terminal</span></li>
-      <li>Load a folder of daily files <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Extract from an API</h2>
-    <ol>
-      <li><a href="lessons/stage2/http_requests.html">Requests, answers and status codes</a></li>
-      <li>Fetch one page <span class="tag">exercise: in the terminal</span></li>
-      <li>Send a key without writing it down <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/pagination.html">Getting all the pages</a></li>
-      <li>Fetch every page <span class="tag">exercise: in the terminal</span></li>
-      <li>Follow a cursor <span class="tag">exercise: in the terminal</span></li>
-      <li>Save the raw rows, all or nothing <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Rate limits and retries</h2>
-    <ol>
-      <li><a href="lessons/stage3/when_requests_fail.html">When a request fails</a></li>
-      <li>Is it worth a second try? <span class="tag">exercise: in the terminal</span></li>
-      <li>How long to wait <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/polite_clients.html">A client that keeps going</a></li>
-      <li>A request that survives <span class="tag">exercise: in the terminal</span></li>
-      <li>Let the library retry <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Full and incremental loads</h2>
-    <ol>
-      <li><a href="lessons/stage4/full_or_incremental.html">All of it, or only the changes</a></li>
-      <li>Replace a table safely <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/cursors_and_state.html">Remember where you stopped</a></li>
-      <li>Find the new watermark <span class="tag">exercise: in the terminal</span></li>
-      <li>Save and read the state <span class="tag">exercise: in the terminal</span></li>
-      <li>Load only what changed <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Loads you can repeat</h2>
-    <ol>
-      <li><a href="lessons/stage5/idempotent_loads.html">Running twice must be safe</a></li>
-      <li>Keep the latest version <span class="tag">exercise: in the terminal</span></li>
-      <li>Merge a batch into a table <span class="tag">exercise: in the terminal</span></li>
-      <li>Reload one day <span class="tag">exercise: in the terminal</span></li>
-      <li>Rows and state together <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/late_and_deleted_rows.html">What the cursor does not see</a></li>
-      <li>Look back a little <span class="tag">exercise: in the terminal</span></li>
-      <li>Find deleted bookings <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Schema drift</h2>
-    <ol>
-      <li><a href="lessons/stage6/schema_drift.html">When the shape changes</a></li>
-      <li>Compare a row with the expected shape <span class="tag">exercise: in the terminal</span></li>
-      <li>Make room for new fields <span class="tag">exercise: in the terminal</span></li>
-      <li>One column from two names <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/contracts_and_quarantine.html">Decide what may come in</a></li>
-      <li>Set bad rows aside <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — The same pipeline with dlt</h2>
-    <ol>
-      <li><a href="lessons/stage7/dlt_basics.html">What dlt takes over</a></li>
-      <li>Your first pipeline <span class="tag">exercise: in the terminal</span></li>
-      <li>Upsert with dlt <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/dlt_cursors.html">dlt remembers the cursor</a></li>
-      <li>Let dlt remember <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/dlt_sources_and_contracts.html">Describe the API, control the shape</a></li>
-      <li>Describe the API to dlt <span class="tag">exercise: in the terminal</span></li>
-      <li>Decide what may change <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Run it every day</h2>
-    <ol>
-      <li><a href="lessons/stage8/running_in_production.html">A pipeline that runs without you</a></li>
-      <li>Check a load <span class="tag">exercise: in the terminal</span></li>
-      <li>Cut a backfill into windows <span class="tag">exercise: in the terminal</span></li>
-      <li>The whole pipeline <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/choosing_a_tool.html">Write it, or use a tool</a></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
   <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>

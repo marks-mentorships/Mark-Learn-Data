@@ -14,10 +14,39 @@ td code, th code { overflow-wrap:normal; }
 blockquote { margin:16px 0; padding:2px 16px; border-left:4px solid var(--blue); color:var(--grey); }
 li { margin:4px 0; }
 .tag { display:inline-block; font-size:.85rem; color:var(--grey); border:2px solid var(--ink); border-radius:var(--soft); padding:0 8px; }
+/* a course page: what the course is, then a <details> per stage with one row per lesson, then how to run the exercises */
+.hero { display:grid; grid-template-columns:1fr 210px; grid-template-rows:auto 1fr; gap:0 32px; align-items:start; margin:8px 0 28px; }
+.hero h1 { margin-top:8px; }
+.hero .lede { margin-bottom:12px; }
+.hero > img { grid-area:1 / 2 / 3; border:2px solid var(--ink); border-radius:var(--soft); }
+.actions .meta { margin:0 0 12px; }
+.actions span { display:flex; flex-wrap:wrap; margin:8px 0 0 -8px; }
+.phone-only { display:none; }
+.stage { border-top:2px solid var(--line); }
+.stage:has(+ .run) { border-bottom:2px solid var(--line); }
+.stage summary { min-height:56px; }
+:is(.stage, .run):not(:hover, :focus-within) > summary::after { transition:none; } /* site.js closes stages when the page opens: the arrows do not all turn */
+.stage h2, .run summary h2 { flex:1; margin:0; font-size:1.5rem; }
+.stage summary .meta { flex:none; }
+.stage ol { list-style:none; margin:0 0 16px; padding:0; counter-reset:lesson; }
+.stage ol > li { margin:0; }
+.stage a { display:flex; align-items:center; gap:0 10px; min-height:44px; padding:6px 8px; border-radius:var(--soft); text-decoration:none; }
+.stage a > span:first-of-type { flex:0 1 auto; min-width:0; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+.stage a::before { counter-increment:lesson; content:counter(lesson); flex:none; width:1.5rem; color:var(--grey); font-family:var(--hand); }
+.stage a .tag { flex:none; order:1; } /* after the tick */
+.stage a:hover { background:var(--tint); }
+.stage ul { list-style:none; margin:0 0 8px; padding:0 8px 0 calc(1.5rem + 18px); color:var(--grey); font-size:.95rem; }
+.stage ul li { margin:2px 0; }
 /* a lesson the reader has read to its end (site.js) */
 .read::after { content:"\2713"; content:"\2713" / "read"; display:inline-block; margin-left:.4em; color:var(--violet); font-weight:700; }
 .run { border:2px solid var(--ink); border-radius:var(--sketch); padding:8px 22px 12px; margin:40px 0; }
 .run h2 { margin:12px 0 4px; font-size:1.5rem; }
+details.run { padding-block:4px; }
+.run h3 { margin-top:16px; }
+@media (prefers-reduced-motion:no-preference) {
+  .just-read::after { animation:tick var(--dur-slow) var(--ease-out) 200ms backwards; }
+  @keyframes tick { from { opacity:0; transform:scale(.4); } 60% { opacity:1; transform:scale(1.4); } }
+}
 .run pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.85rem; }
 .run pre code { overflow-wrap:anywhere; }
 /* "check yourself" under a lesson (quiz.js): the look of the quiz on markmentorship.com */
@@ -36,4 +65,16 @@ li { margin:4px 0; }
 .pager a { max-width:100%; }
 .pager a[rel=next] { margin-left:auto; text-align:right; }
 .pager span { display:block; font-size:.95rem; color:var(--grey); }
+@media (max-width:899px) { .phone-only { display:block; margin:0 0 8px; } }
+@media (max-width:560px) {
+  .hero { grid-template-columns:1fr 96px; gap:0 14px; margin-bottom:12px; }
+  .hero > img { grid-area:auto; margin-top:12px; }
+  .hero .lede { font-size:1rem; line-height:1.5; }
+  .hero .actions { grid-column:1 / -1; }
+  .actions span { margin-top:2px; }
+  .stage h2, .run summary h2 { font-size:1.25rem; }
+  .stage a { flex-wrap:wrap; }
+  .stage a > span:first-of-type { flex:0 1 calc(100% - 4.2rem); }
+  .stage a .tag { margin-left:calc(1.5rem + 10px); }
+}
 @media (max-width:560px) { h1 { font-size:2.1rem; } h2 { font-size:1.55rem; } .run { padding:6px 14px 10px; } }

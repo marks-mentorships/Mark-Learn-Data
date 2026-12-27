@@ -12,16 +12,13 @@ All the comics on this site, in their suggested reading order.
 One drawing in a comic, holding a single panel.
 
 **Cheat sheet**:
-One A4 page per course that lists the commands and patterns of that course, as an image and a PDF.
+One page per course that lists the commands and patterns of that course, to look things up rather than to learn them: a web page to copy from, a picture and an A4 PDF.
 
 **Deck**:
 A set of slides on one subject, with its own viewer and a PDF.
 
 **Slide**:
 One drawing in a deck, with a title and speaker notes.
-
-**Cheat sheet**:
-A short reference that lists the commands or ideas of one subject, to look things up rather than to learn them.
 
 **Catalogue**:
 The list of all courses, live and coming soon, on the courses page.

@@ -9,6 +9,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { share } from './course-blocks.mjs';
 import { footer, head, mentorCall, nav } from './nav.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +21,10 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&
 const commands = code => typeof code === 'string' ? code.split(/ {2,}/) : code.join('\n').split(new RegExp(`\\n(?=${code[0].match(/^ */)[0]}\\S)`));
 assert.deepEqual(commands('.tables   .quit'), ['.tables', '.quit']);
 assert.deepEqual(commands(['  db:', '    a: 1', '  app:  # b']), ['  db:\n    a: 1', '  app:  # b']);
+// the short name of a box, for the list of boxes and the sheet list: "put it together: check, save the plan" is "put it together"
+const short = title => title.split(/: | \(/)[0];
+assert.equal(short('tables and time windows (DuckDB)'), 'tables and time windows');
+const firstBoxes = new Map(); // course slug: the names of the first three boxes of its sheet
 const credit = `  <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>. Drawings and text are <a href="https://github.com/marks-mentorships/learn-data/blob/main/docs/CONTENT-LICENSE.md">CC BY 4.0</a>.</p>
   </footer>`;
@@ -33,7 +38,7 @@ for (const c of courses) {
   assert.ok(existsSync(join(ROOT, 'pdfs', c.slug + '-cheatsheet.pdf')), c.slug + ': no PDF in pdfs/');
   // shortcut: sips exists only on macOS, where the sheets are rendered anyway (the kit needs Menlo). Use another resizer if that changes.
   execFileSync('sips', ['-Z', '877', join(SHEETS, c.slug, 'sheet.png'), '--out', join(SHEETS, 'thumbs', c.slug + '.png')], { stdio: 'ignore' });
-  // the list shows it 140 px wide: twice that is sharp on a phone too. Needs cwebp on the PATH (brew install webp).
+  // the list shows the top of it, 56 px wide. Needs cwebp on the PATH (brew install webp).
   execFileSync('cwebp', ['-quiet', '-q', '80', '-resize', '280', '396', join(SHEETS, c.slug, 'sheet.png'), '-o', join(SHEETS, 'thumbs', c.slug + '.webp')]);
 
   // The sheet as a page. A sheet script is one csSheet({...}) call (cheatsheets/kit.js): run it with a
@@ -41,11 +46,12 @@ for (const c of courses) {
   let sheet;
   vm.runInNewContext(readFileSync(join(SHEETS, c.slug, 'src/sheet.js'), 'utf8'), { csSheet: s => { sheet = s; } });
   assert.ok(sheet?.boxes?.length, c.slug + ': src/sheet.js does not call csSheet');
+  firstBoxes.set(c.slug, sheet.boxes.slice(0, 3).map(b => short(b.title)).join(', '));
   const name = `${c.title} cheat sheet`;
   const about = `The ${name} as text you can copy: ${sheet.boxes.reduce((n, b) => n + b.items.length, 0)} commands and patterns from the course. Also a one-page PDF to print.`;
   let n = 0;
   // the boxes keep the numbers they have on the printed sheet: its first line may name one ("box 7")
-  const boxes = sheet.boxes.map((b, i) => `  <section${b.wide ? ' class="wide"' : ''}>
+  const boxes = sheet.boxes.map((b, i) => `  <section id="box-${i + 1}"${b.wide ? ' class="wide"' : ''}>
     <h2>${i + 1}. ${esc(b.title)}</h2>
     <dl>
 ${b.items.map(([code, note, how]) => `      <div class="entry${how ? ' ' + how : ''}" id="e${++n}"><dt>${(how === 'apart' ? commands(code) : [[].concat(code).join('\n')]).map(c => `<pre><code>${esc(c)}</code></pre>`).join('\n')}</dt><dd>${esc(note)}</dd></div>`).join('\n')}
@@ -78,7 +84,10 @@ ${nav('../../', 'cheatsheets/')}
   <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">${esc(name)}</span></h1>
   <p class="lede">${esc(sheet.sub)}</p>
-  <p class="links"><a href="../../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(name)}</span></a> · <a href="sheet.png">picture<span class="sr"> of the ${esc(name)}</span></a> · <a href="../../courses/${c.slug}/">the course<span class="sr">: ${esc(c.title)}</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(name)}</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the ${esc(name)}</span></a> · <a class="hit" href="../../courses/${c.slug}/">the course<span class="sr">: ${esc(c.title)}</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+${sheet.boxes.map((b, i) => `    <a href="#box-${i + 1}">${i + 1}. ${esc(short(b.title))}</a>`).join('\n')}
+  </nav>
 
 ${boxes}
 
@@ -92,13 +101,14 @@ ${footer()}
 }
 
 const description = `${courses.length} one-page cheat sheets, one per course: the commands and patterns you look up after the course.`;
-const cards = courses.map((c, i) => `  <article class="card" id="${c.slug}">
-    <a class="thumb" href="${c.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${c.slug}.webp" width="280" height="396"${i > 2 ? ' loading="lazy"' : ''} alt=""></a>
-    <div>
-    <h2>${esc(c.title)}</h2>
-    <p class="links"><a href="${c.slug}/">open<span class="sr"> the ${esc(c.title)} cheat sheet</span></a> · <a href="../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(c.title)} cheat sheet</span></a> · <a href="../courses/#${c.slug}">the course<span class="sr">: ${esc(c.title)}</span></a></p>
-    </div>
-  </article>`).join('\n\n');
+const rows = courses.map((c, i) => `    <li id="${c.slug}">
+      <img src="thumbs/${c.slug}.webp" width="280" height="396"${i > 7 ? ' loading="lazy"' : ''} alt="">
+      <div>
+        <h2><a class="stretched" href="${c.slug}/">${esc(c.title)}<span class="sr"> cheat sheet</span></a></h2>
+        <p>${esc(firstBoxes.get(c.slug))}</p>
+      </div>
+      <a class="pdf hit hand" href="../pdfs/${c.slug}-cheatsheet.pdf" download>PDF<span class="sr"> of the ${esc(c.title)} cheat sheet</span></a>
+    </li>`).join('\n');
 
 writeFileSync(join(SHEETS, 'index.html'), `<!doctype html>
 <!-- generated by tools/build-cheatsheets-index.mjs: do not edit by hand -->
@@ -108,29 +118,52 @@ writeFileSync(join(SHEETS, 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${head('../', 'cheatsheets/')}
 <title>Cheat sheets | Learn Data</title>
-<meta name="description" content="${description}">
-<meta property="og:title" content="Cheat sheets | Learn Data">
-<meta property="og:description" content="${description}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}cheatsheets/">
+${share('Cheat sheets', description, 'cheatsheets/')}
 <style>
-/* one sheet per row, like the comics library: 17 sheets cannot fill a grid without a lone last card */
-.card { display:flex; gap:20px; padding:16px; align-items:center; }
-.card .thumb { flex:0 0 140px; }
-.card .thumb img { display:block; width:100%; height:auto; border:2px solid var(--ink); border-radius:var(--soft); }
-.card h2 { font-size:2.1rem; margin:0 0 4px; }
-.card p { margin:6px 0; }
-.links { font-family:var(--hand); font-size:1.15rem; }
-@media (max-width:560px) { .card { gap:12px; padding:12px; } .card .thumb { flex-basis:84px; } .card h2 { font-size:1.6rem; } }
+main { padding-top:16px; }
+h1 { font-size:2.6rem; margin:0; }
+@media (max-width:560px) { h1 { font-size:2.1rem; } }
+.lede { max-width:none; margin:0; font-size:1rem; }
+.top { display:grid; gap:8px; margin:0 0 12px; }
+.find { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.find label { flex:1 0 100%; font-family:var(--hand); font-size:var(--fs-ui); line-height:1.2; }
+.find input { flex:1; min-width:0; min-height:44px; font:inherit; padding:4px 14px; border:2px solid var(--ink); border-radius:var(--soft); }
+/* one sheet per row, like the comics library: 17 sheets cannot fill a grid without a lone last one */
+.sheets { list-style:none; margin:0 0 24px; padding:0; border-top:1px solid var(--line); }
+.sheets li { display:flex; align-items:center; gap:14px; min-height:70px; padding:5px 0; border-bottom:1px solid var(--line); scroll-margin-top:90px; }
+.sheets li:target { background:linear-gradient(90deg, var(--tint), transparent); }
+.sheets img { flex:none; width:56px; height:56px; object-fit:cover; object-position:top; border:2px solid var(--ink); border-radius:var(--soft); }
+.sheets div { flex:1; min-width:0; }
+.sheets h2 { font-size:1.4rem; line-height:1.2; margin:0; }
+.sheets h2 a { text-decoration:none; }
+.sheets li:hover h2 a { color:var(--violet); text-decoration:underline; }
+.sheets p { max-width:none; margin:0; color:var(--grey); font-size:var(--fs-small); line-height:1.3; }
+.pdf { flex:none; padding:2px 12px; border:2px solid var(--line); border-radius:var(--soft); font-size:1rem; text-decoration:none; }
+.pdf:hover { border-color:var(--violet); }
+@media (min-width:701px) {
+  .top { grid-template-columns:minmax(0,1fr) 380px; align-items:end; }
+  .top .lede { grid-column:1 / -1; grid-row:2; }
+}
 </style>
 </head>
 <body>
 ${nav('../', 'cheatsheets/')}
 <main>
-  <h1><span class="hi">Cheat sheets</span></h1>
-  <p class="lede">${description} Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
+  <div class="top">
+    <h1><span class="hi">Cheat sheets</span></h1>
+    <p class="lede">${description}</p>
+    <form class="find" action="../search/" role="search">
+      <label for="q">find a command in any sheet</label>
+      <input id="q" name="q" type="search" autocomplete="off" required>
+      <input type="hidden" name="t" value="line">
+      <button class="btn hand">search</button>
+    </form>
+  </div>
 
-${cards}
+  <ul class="sheets">
+${rows}
+  </ul>
+  <p class="lede">Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
 
 ${mentorCall}
 ${credit}
