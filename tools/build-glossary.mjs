@@ -123,13 +123,14 @@ label, dt { font-family:var(--hand); }
 @media (max-width:700px) { .jump { padding-right:48px; -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 56px), transparent); } } /* the fade says: more letters this way */
 section[id], .term { scroll-margin-top:var(--land); }
 section h2 { margin-top:28px; }
-#found { scroll-margin-top:var(--land); padding-top:20px; }
+#found { scroll-margin-top:calc(var(--top) + 108px); /* the bar is 108px high */ padding-top:20px; }
 #found h2 { font-size:1.35rem; margin:32px 0 16px; padding-top:12px; border-top:2px dashed var(--ink); color:var(--grey); }
 dl { margin:0; }
 .term { margin:0 0 20px; }
 .term:target { border-left:4px solid var(--violet); padding-left:12px; }
 dt { font-size:1.35rem; }
-dt a { text-decoration:none; }
+dt a { position:relative; display:inline-block; min-width:44px; text-decoration:none; }
+dt a::after { content:""; position:absolute; inset:-10px 0 -5px; } /* room for a finger */
 dd { margin:2px 0 6px; max-width:72ch; }
 .from { display:block; font-size:.9rem; color:var(--grey); }
 .from a { display:inline-block; padding:2px 0; }
