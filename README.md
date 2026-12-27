@@ -12,7 +12,7 @@ loads anything from the other domain.
 
 `tools/nav.mjs` writes the shared markup of every page: canonical address, ecosystem bar, header,
 mentor call, footer and cookie banner. In pages made by hand it sits between `<!-- chrome:* -->`
-marks: do not edit inside them. The builders import the same functions. The deck viewer gets only the
+marks (also in `404.html`): do not edit inside them. The builders import the same functions. The deck viewer gets only the
 ecosystem bar and the font (`eco.css`).
 
 `consent.js` asks before counting visits. Nothing is requested from Google Tag Manager or Microsoft
@@ -69,7 +69,9 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
 | `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. `courses/quiz.js` runs the questions under a lesson. |
-| `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
+| `site.css` | The shared look (every page except the deck viewer). The block between `base:start` and `base:end` is byte-identical in `assets/style.css` of markmentorship.com. |
+| `eco.css` | The ecosystem bar and the font for the deck viewer, a copy of the rules in `site.css`. |
+| `404.html`, `decks/index.html` | The page GitHub Pages shows at an unknown address, and the redirect from `/decks/` to the deck. |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting; the phone drawer, copy buttons and read lessons; fonts, logo and the home page video. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |

@@ -31,7 +31,8 @@ async function reader(width, before, value) { // a new reader; `before` runs in 
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   if (before) await context.addInitScript(before, value);
   const page = await context.newPage();
-  page.on('pageerror', e => errors.push(`${page.url()}: ${e.message}`));
+  // the browser drops the fade between two pages when it is busy and reports that as an error; the page itself is fine
+  page.on('pageerror', e => e.message.startsWith('Transition was aborted') || errors.push(`${page.url()}: ${e.message}`));
   return { page, open: path => page.goto(site + path), link: page.getByRole('link', { name: /^continue: / }) };
 }
 const readToEnd = async page => {

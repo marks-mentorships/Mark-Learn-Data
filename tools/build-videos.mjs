@@ -86,7 +86,7 @@ ${head('../', 'videos/')}
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-${nav('../', '')}
+${nav('../', 'videos/')}
 <main>
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. ${NOTE} New ones come out on <a href="${CHANNEL}">the YouTube channel</a>.</p>

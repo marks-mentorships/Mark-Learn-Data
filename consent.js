@@ -40,7 +40,7 @@ window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (loaded && a && a.hostname === 'markmentorship.com' && a.hash === '#note') gtag('event', 'mentor_click');
+    if (loaded && a && a.hostname === 'markmentorship.com' && (a.hash === '#note' || a.closest('.header-actions'))) gtag('event', 'mentor_click');
   });
 
   document.addEventListener('DOMContentLoaded', function () {

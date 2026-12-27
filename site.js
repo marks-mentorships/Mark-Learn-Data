@@ -1,5 +1,5 @@
 // Header: ink line once scrolled, and the phone "sections" drawer. From markmentorship.com, assets/site.js.
-// Below it, for this site only: the copy button on commands, the place kept in a course, the keys n and p, and the videos.
+// Below it, the reveal on scroll, and for this site only: the copy button on commands, the place kept in a course, the keys n and p, and the videos.
 (function () {
   var root = document.documentElement;
   function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 8); }
@@ -20,6 +20,36 @@
     if (!toggle.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) setOpen(false);
   });
   addEventListener('resize', function () { if (matchMedia('(min-width: 641px)').matches) setOpen(false); });
+})();
+
+// Reveal on scroll, once: [data-reveal], or each child of a [data-reveal-group]. Only what is below the screen at the start
+// gets hidden, so nothing on screen blinks, and without this script everything shows. The look is in site.css.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('[data-reveal-group]').forEach(function (group) {
+    Array.from(group.children).forEach(function (child, i) {
+      child.setAttribute('data-reveal', '');
+      child.style.setProperty('--i', Math.min(i, 8)); // a long list does not lag
+    });
+    group.removeAttribute('data-reveal-group');
+  });
+  function done(el) { // drop the hooks, so the delay of the reveal does not slow the hover down
+    el.removeAttribute('data-reveal');
+    el.classList.remove('is-visible');
+    el.style.removeProperty('--i');
+  }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      seen.unobserve(entry.target);
+      entry.target.classList.add('is-visible');
+      setTimeout(done, 1100, entry.target); // the longest stagger (8 x 50 ms) and the 480 ms fade, with room
+    });
+  }, { rootMargin: '99999px 0px -8% 0px' }); // what a jump or a reload passed over counts as seen
+  document.querySelectorAll('[data-reveal]').forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) done(el); else seen.observe(el);
+  });
+  document.documentElement.classList.add('js-reveal');
 })();
 
 // A copy button on a block of commands. The words and the look are those of the cheat sheet pages.
