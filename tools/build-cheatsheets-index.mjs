@@ -140,7 +140,7 @@ h1 { margin:0; }
 .pdf { flex:none; padding:2px 12px; border:2px solid var(--line); border-radius:var(--soft); font-size:1rem; text-decoration:none; }
 .pdf:hover { border-color:var(--violet); }
 @media (min-width:701px) {
-  .top { grid-template-columns:minmax(0,1fr) 380px; align-items:end; }
+  .top { grid-template-columns:minmax(0,1fr) 380px; align-items:start; }
   .top .lede { grid-column:1 / -1; grid-row:2; }
 }
 </style>
