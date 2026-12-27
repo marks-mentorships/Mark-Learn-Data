@@ -432,5 +432,5 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 }
 @media print {
   .site-header { position:static; }
-  .consent, .mentor-call, .cmd .copy { display:none !important; }
+  .site-nav, .header-actions, .consent, .mentor-call, .cmd .copy { display:none !important; }
 }
