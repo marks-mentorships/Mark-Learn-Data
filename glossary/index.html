@@ -31,7 +31,11 @@ label, dt { font-family:var(--hand); }
 @media (min-width:701px) { .jump a { flex:1; min-width:24px; } }
 @media (max-width:700px) { .jump { padding-right:48px; -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 56px), transparent); } } /* the fade says: more letters this way */
 section[id], .term { scroll-margin-top:var(--land); }
-section h2 { margin-top:28px; }
+section h2 { display:grid; place-items:center; width:1.6em; height:1.6em; margin:36px 0 14px; border-radius:50%; background:var(--hi); line-height:1; } /* the letter, in a dab of highlighter */
+/* like a dictionary: the terms of a letter in two columns from 700px, three from 1100px */
+@media (min-width:700px) { section > dl { columns:2; column-gap:44px; } }
+@media (min-width:1100px) { section > dl { columns:3; } }
+.term { break-inside:avoid; }
 #found { scroll-margin-top:calc(var(--top) + 108px); /* the bar is 108px high */ padding-top:20px; }
 #found h2 { font-size:1.35rem; margin:32px 0 16px; padding-top:12px; border-top:2px dashed var(--ink); color:var(--grey); }
 dl { margin:0; }
@@ -74,7 +78,7 @@ dd { margin:2px 0 6px; max-width:72ch; }
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
-<main>
+<main class="wide">
   <h1><span class="hi">Glossary</span></h1>
   <p class="lede">440 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
   <div class="bar">

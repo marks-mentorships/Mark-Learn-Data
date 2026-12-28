@@ -127,10 +127,22 @@ h1 { margin:0; }
 .find { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 .find label { flex:1 0 100%; font-family:var(--hand); font-size:var(--fs-ui); line-height:1.2; }
 .find input { flex:1; min-width:0; min-height:44px; font:inherit; padding:4px 14px; border:2px solid var(--ink); border-radius:var(--soft); }
-/* one sheet per row, like the comics library: 17 sheets cannot fill a grid without a lone last one */
-.sheets { list-style:none; margin:0 0 24px; padding:0; border-top:1px solid var(--line); }
-.sheets li { display:flex; align-items:center; gap:14px; min-height:70px; padding:5px 0; border-bottom:1px solid var(--line); scroll-margin-top:90px; }
-.sheets li:target { background:linear-gradient(90deg, var(--tint), transparent); }
+/* a card per sheet, on a band: one column, two from 700px, three from 1100px. The first card takes the free places of the grid, so no row ends short */
+.sheets { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.sheets li { display:flex; align-items:center; gap:14px; min-height:70px; padding:10px 14px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); scroll-margin-top:90px; }
+.sheets li:target { border-color:var(--violet); }
+.how { margin-top:20px; }
+.band { margin-top:32px; }
+@media (min-width:700px) and (max-width:1099px) {
+  .sheets { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
+  .sheets > :first-child:nth-last-child(odd) { grid-column:span 2; }
+}
+@media (min-width:1100px) {
+  .sheets { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 20px; }
+  .sheets > :first-child:nth-last-child(3n+1) { grid-column:span 3; }
+  .sheets > :first-child:nth-last-child(3n+2) { grid-column:span 2; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) { .sheets li { transition:box-shadow var(--dur-base) var(--ease-out); } .sheets li:hover { box-shadow:var(--paper-up); } }
 .sheets img { flex:none; width:56px; height:56px; object-fit:cover; object-position:top; border:2px solid var(--ink); border-radius:var(--soft); }
 .sheets div { flex:1; min-width:0; }
 .sheets h2 { font-size:1.4rem; line-height:1.2; margin:0; }
@@ -147,7 +159,7 @@ h1 { margin:0; }
 </head>
 <body>
 ${nav('../', 'cheatsheets/')}
-<main>
+<main class="wide">
   <div class="top">
     <h1><span class="hi">Cheat sheets</span></h1>
     <p class="lede">${description}</p>
@@ -156,14 +168,16 @@ ${nav('../', 'cheatsheets/')}
       <label for="q">find a command in any sheet</label>
       <input id="q" name="q" type="search" autocomplete="off" required>
       <input type="hidden" name="t" value="line">
-      <button class="btn hand">search</button>
+      <button class="btn hand btn-fill">search</button>
     </form>
   </div>
 
+  <section class="band">
   <ul class="sheets">
 ${rows}
   </ul>
-  <p class="lede">Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
+  <p class="lede how">Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
+  </section>
 
 ${mentorCall}
 ${credit}

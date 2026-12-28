@@ -331,6 +331,30 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .card { border:2px solid var(--ink); border-radius:var(--sketch); padding:20px 22px; margin:0 0 24px; }
 .card p { margin:8px 0; }
 
+/* the look of the home page, on every page: a wide page, tinted bands, paper, one ink button */
+:root { --paper:0 1px 0 rgba(17,17,17,.05), 0 6px 16px rgba(17,17,17,.07); --paper-up:0 2px 0 rgba(17,17,17,.05), 0 16px 30px rgba(17,17,17,.12); --corner:10px 18px 12px 16px; }
+main.wide { max-width:1200px; } /* as wide as the header, so the page starts under the logo */
+/* a band: the tint runs to both edges of the window, the content stays in the column */
+.band { margin-block:40px; padding-block:40px; background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
+.card { border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); }
+/* a picture as a sheet of paper, pinned up by hand */
+.pin { border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper); }
+/* the one filled button of a page */
+.start, .btn-fill { background:var(--ink); color:var(--bg); }
+.start:hover, .btn-fill:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); }
+button.btn.btn-fill { background:var(--ink); color:var(--bg); }
+@media (prefers-reduced-motion:no-preference) {
+  .card.lift, .lift .pin { transition:transform var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  @media (hover:hover) {
+    .card.lift:hover { box-shadow:var(--paper-up); }
+    .lift:hover .pin { translate:0 -4px; rotate:0deg; box-shadow:var(--paper-up); } /* the cover you point at is taken off the wall */
+  }
+}
+@media print {
+  .band { margin-block:0; padding-block:0; background:none; box-shadow:none; clip-path:none; }
+  .card, .pin { box-shadow:none; }
+}
+
 /* the copy button on a block of commands (site.js): on the top line of the box, so it covers no text and moves nothing */
 .cmd { position:relative; }
 .cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; -webkit-user-select:none; user-select:none; } /* not in a selection made by hand */
@@ -402,6 +426,8 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
   .site-header { position:sticky; top:0; z-index:10; background:var(--bg); }
   .site-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
   .is-scrolled .site-header::after { opacity:1; }
+  /* wider than the header: its white runs to both edges of the window, so no band shows beside it. Nothing hangs below the header at this width */
+  @media (min-width:1232px) { .site-header { box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); } }
   [id] { scroll-margin-top:90px; } /* a linked heading lands below the header */
 }
 @media (max-width:899px) {

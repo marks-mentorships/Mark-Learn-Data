@@ -109,14 +109,16 @@ ${head('../', 'comics/')}
 .lede { margin-bottom:20px; }
 .continue { margin:0 0 16px; }
 /* the two shelves: they stay in reach below the header, which sticks on phones and from 900px only (site.css) */
-.shelves { --header:0px; position:sticky; top:var(--header); z-index:5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; margin:0 -5px 16px; background:var(--bg); }
+.shelves { --header:0px; position:sticky; top:var(--header); z-index:5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; margin:0 -5px 16px; background:var(--bg); box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); } /* white to both edges, also over the band */
 .shelves a { justify-content:center; font-size:var(--fs-lead); min-height:52px; }
 .shelves + section, #concepts { scroll-margin-top:84px; }
-#concepts { margin-top:56px; }
+#concepts { margin-top:56px; margin-bottom:0; }
 #concepts h2 { margin:0; }
 #concepts > .meta { margin:0 0 16px; }
 .shelf { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 20px; margin:0; padding:0; list-style:none; }
-.shelf img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); }
+.shelf img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper); }
+#stories li:nth-child(odd) img { rotate:-1deg; } /* pinned up by hand, not ruled */
+#stories li:nth-child(even) img { rotate:.8deg; }
 .shelf h3 { margin:10px 0 2px; }
 .shelf h3 a { text-decoration:none; }
 .shelf .no { color:var(--grey); }
@@ -137,6 +139,35 @@ ${head('../', 'comics/')}
   .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; display:grid; grid-template-columns:subgrid; align-items:center; }
 }
 #concepts .about { display:block; } /* the first sentence of the comic, whole */
+/* the short comics: a card each, the cover on the left. One column, two from 700px, three from 1100px */
+#concepts .shelf { grid-template-columns:minmax(0,1fr); gap:12px; }
+#concepts .shelf > li { grid-column:auto; display:grid; grid-template-columns:96px minmax(0,1fr); gap:0 16px; align-items:center; padding:12px 14px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); }
+#concepts .shelf > li > div { grid-column:auto; }
+#concepts .shelf img { box-shadow:none; }
+#concepts .shelf h3 { margin:0 0 2px; font-size:20px; }
+@media (min-width:900px) {
+  .shelf.six { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 22px; }
+  .shelf.six h3 { font-size:20px; }
+  .shelf.six .about { -webkit-line-clamp:3; } /* a narrow column: two lines cut a sentence a word early */
+  .shelf:not(.six) { max-width:820px; }
+  #concepts .shelf { max-width:none; }
+}
+@media (min-width:700px) and (max-width:1099px) {
+  #concepts .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
+  #concepts .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; }
+}
+@media (min-width:1100px) {
+  #concepts .shelf { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 20px; }
+  #concepts .shelf > :first-child:nth-last-child(3n+1) { grid-column:span 3; }
+  #concepts .shelf > :first-child:nth-last-child(3n+2) { grid-column:span 2; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .shelf img, #concepts .shelf > li { transition:translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  @media (hover:hover) {
+    #stories li:hover img { translate:0 -5px; rotate:0deg; box-shadow:var(--paper-up); } /* the cover you point at is taken off the wall */
+    #concepts .shelf > li:hover { box-shadow:var(--paper-up); }
+  }
+}
 @media (max-width:379px) { .shelves a { white-space:normal; text-align:center; line-height:1.2; } .shelves a, .continue .btn { text-wrap:balance; } #stories .about { -webkit-line-clamp:3; } }
 @media (max-width:640px), (min-width:900px) { .shelves { --header:76px; } .shelves + section, #concepts { scroll-margin-top:160px; } }
 @media print { .continue { display:none; } .shelf .about { display:block; } }
@@ -144,7 +175,7 @@ ${head('../', 'comics/')}
 </head>
 <body>
 ${nav('../', 'comics/')}
-<main>
+<main class="wide">
   <h1><span class="hi">Comics</span></h1>
   <p class="lede">The main character is a data analyst called an. New here? Start with the first one.</p>
   <p class="continue" hidden><a class="btn hand"></a></p>
@@ -178,12 +209,12 @@ ${nav('../', 'comics/')}
 
   <section id="stories" aria-labelledby="stories-title">
   <h2 class="sr" id="stories-title">Stories</h2>
-  <ol class="shelf">
+  <ol class="shelf${series.length % 6 ? '' : ' six'}">
 ${cards(series)}
   </ol>
   </section>
 
-  <section id="concepts">
+  <section id="concepts" class="band">
   <h2>Short comics</h2>
   <p class="meta">12 pages each, one choice per comic: which one, and when.</p>
   <ul class="shelf">

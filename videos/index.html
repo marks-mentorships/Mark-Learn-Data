@@ -26,6 +26,16 @@
 <style>
 .videos { margin-bottom:32px; }
 .videos .hi { font-size:1.2rem; }
+.videos .yt img, .videos iframe.yt { background:var(--bg); box-shadow:var(--paper); }
+/* the newest video, on a band: the poster on the left, its title on the right */
+.new { margin-top:0; }
+.new .videos { margin:0; }
+@media (min-width:900px) {
+  .new .videos > div { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 44px; }
+  .new .yt { grid-row:1 / span 2; }
+  .new h2 { align-self:end; font-size:2rem; line-height:1.2; }
+  .new p { align-self:start; font-size:1.1rem; }
+}
 @media (min-width:561px) {
   .videos { grid-template-columns:repeat(6,minmax(0,1fr)); }
   .videos > * { grid-column:span 3; }
@@ -60,15 +70,17 @@
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
-<main>
+<main class="wide">
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. They play here, from YouTube. Nothing is loaded from YouTube until you press play. New ones come out on <a href="https://www.youtube.com/@MarkLearnData">the YouTube channel</a>.</p>
+<div class="new band">
 <div class="videos">
   <div>
     <a class="yt" href="https://www.youtube.com/watch?v=4Q8jdhGpcEw" data-video="4Q8jdhGpcEw" aria-label="play the video: Prompt, RAG or fine-tuning: which one first?"><img src="../videos/prompt-rag-fine-tuning.webp" width="960" height="540" loading="lazy" alt=""></a>
     <h2><span class="hi">new</span> Prompt, RAG or fine-tuning: which one first?</h2>
     <p>Start with the prompt, and add the others only when it is not enough. <a class="hit" href="../comics/prompt-rag-fine-tuning/">Read the comic<span class="sr"> Prompt, RAG or fine-tuning: which one first?</span></a></p>
   </div>
+</div>
 </div>
 <div class="older">
 <div class="videos">
