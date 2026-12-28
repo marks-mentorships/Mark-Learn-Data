@@ -25,7 +25,7 @@ article li { max-width:62ch; }
 .hero .lede { margin-bottom:12px; }
 .hero > img { grid-area:1 / 2 / 3; border:2px solid var(--ink); border-radius:var(--soft); }
 /* the top of a course, on a band: the cover is a sheet of paper on it, and the one button is ink */
-.hero { padding-block:28px; background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
+.hero { margin-top:20px; padding-block:28px; background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
 .hero > img { background:var(--bg); box-shadow:var(--paper-up); rotate:2deg; }
 .hero .actions > .btn { background:var(--ink); color:var(--bg); }
 .hero .actions > .btn:hover { background:var(--violet); border-color:var(--violet); }

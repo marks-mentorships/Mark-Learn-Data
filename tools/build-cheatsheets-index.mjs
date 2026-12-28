@@ -132,7 +132,7 @@ h1 { margin:0; }
 .sheets li { display:flex; align-items:center; gap:14px; min-height:70px; padding:10px 14px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); scroll-margin-top:90px; }
 .sheets li:target { border-color:var(--violet); }
 .how { margin-top:20px; }
-.band { margin-top:20px; }
+.band { margin-top:32px; }
 @media (min-width:700px) and (max-width:1099px) {
   .sheets { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
   .sheets > :first-child:nth-last-child(odd) { grid-column:span 2; }

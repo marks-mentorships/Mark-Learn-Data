@@ -148,6 +148,7 @@ ${head('../', 'comics/')}
 @media (min-width:900px) {
   .shelf.six { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 22px; }
   .shelf.six h3 { font-size:20px; }
+  .shelf.six .about { -webkit-line-clamp:3; } /* a narrow column: two lines cut a sentence a word early */
   .shelf:not(.six) { max-width:820px; }
   #concepts .shelf { max-width:none; }
 }

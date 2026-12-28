@@ -426,6 +426,8 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
   .site-header { position:sticky; top:0; z-index:10; background:var(--bg); }
   .site-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
   .is-scrolled .site-header::after { opacity:1; }
+  /* wider than the header: its white runs to both edges of the window, so no band shows beside it. Nothing hangs below the header at this width */
+  @media (min-width:1232px) { .site-header { box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); } }
   [id] { scroll-margin-top:90px; } /* a linked heading lands below the header */
 }
 @media (max-width:899px) {
