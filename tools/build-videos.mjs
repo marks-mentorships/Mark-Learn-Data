@@ -104,6 +104,16 @@ ${head('../', 'videos/')}
 <style>
 .videos { margin-bottom:32px; }
 .videos .hi { font-size:1.2rem; }
+.videos .yt img, .videos iframe.yt { background:var(--bg); box-shadow:var(--paper); }
+/* the newest video, on a band: the poster on the left, its title on the right */
+.new { margin-top:0; }
+.new .videos { margin:0; }
+@media (min-width:900px) {
+  .new .videos > div { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 44px; }
+  .new .yt { grid-row:1 / span 2; }
+  .new h2 { align-self:end; font-size:2rem; line-height:1.2; }
+  .new p { align-self:start; font-size:1.1rem; }
+}
 @media (min-width:561px) {
   .videos { grid-template-columns:repeat(6,minmax(0,1fr)); }
   .videos > * { grid-column:span 3; }
@@ -114,10 +124,12 @@ ${head('../', 'videos/')}
 </head>
 <body>
 ${nav('../', 'videos/')}
-<main>
+<main class="wide">
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. ${NOTE} New ones come out on <a href="${CHANNEL}">the YouTube channel</a>.</p>
+<div class="new band">
 ${cards([newest], '../', 'h2').replace('<h2>', '<h2><span class="hi">new</span> ')}
+</div>
 <div class="older">
 ${cards(older.slice(0, SHOWN), '../', 'h2')}${older.length > SHOWN ? `
 <details>
