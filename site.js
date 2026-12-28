@@ -199,7 +199,7 @@
       line.className = 'lede';
       link.className = 'btn hand';
       line.append(link);
-      document.querySelector('main > .lede').after(line);
+      document.querySelector('main .lede').after(line);
     }
     // A lesson can get a new name, or go. Only its course page can tell: it forgets the old place, for the home page too.
     var paths = Array.from(lessons, function (a) { return a.pathname; }), folder = new URL('lessons/', location).pathname;
