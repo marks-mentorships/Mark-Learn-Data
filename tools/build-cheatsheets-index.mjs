@@ -127,13 +127,17 @@ h1 { margin:0; }
 .find { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 .find label { flex:1 0 100%; font-family:var(--hand); font-size:var(--fs-ui); line-height:1.2; }
 .find input { flex:1; min-width:0; min-height:44px; font:inherit; padding:4px 14px; border:2px solid var(--ink); border-radius:var(--soft); }
-/* a card per sheet, on a band: one column, or three from 900px. The first card takes the free places of the grid, so no row ends short */
+/* a card per sheet, on a band: one column, two from 700px, three from 1100px. The first card takes the free places of the grid, so no row ends short */
 .sheets { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
 .sheets li { display:flex; align-items:center; gap:14px; min-height:70px; padding:10px 14px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); scroll-margin-top:90px; }
 .sheets li:target { border-color:var(--violet); }
 .how { margin-top:20px; }
 .band { margin-top:20px; }
-@media (min-width:900px) {
+@media (min-width:700px) and (max-width:1099px) {
+  .sheets { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
+  .sheets > :first-child:nth-last-child(odd) { grid-column:span 2; }
+}
+@media (min-width:1100px) {
   .sheets { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 20px; }
   .sheets > :first-child:nth-last-child(3n+1) { grid-column:span 3; }
   .sheets > :first-child:nth-last-child(3n+2) { grid-column:span 2; }

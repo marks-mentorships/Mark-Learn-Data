@@ -139,7 +139,7 @@ ${head('../', 'comics/')}
   .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; display:grid; grid-template-columns:subgrid; align-items:center; }
 }
 #concepts .about { display:block; } /* the first sentence of the comic, whole */
-/* the short comics: a card each, the cover on the left. One column, or three from 900px */
+/* the short comics: a card each, the cover on the left. One column, two from 700px, three from 1100px */
 #concepts .shelf { grid-template-columns:minmax(0,1fr); gap:12px; }
 #concepts .shelf > li { grid-column:auto; display:grid; grid-template-columns:96px minmax(0,1fr); gap:0 16px; align-items:center; padding:12px 14px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); }
 #concepts .shelf > li > div { grid-column:auto; }
@@ -149,7 +149,14 @@ ${head('../', 'comics/')}
   .shelf.six { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 22px; }
   .shelf.six h3 { font-size:20px; }
   .shelf:not(.six) { max-width:820px; }
-  #concepts .shelf { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 20px; max-width:none; }
+  #concepts .shelf { max-width:none; }
+}
+@media (min-width:700px) and (max-width:1099px) {
+  #concepts .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 18px; }
+  #concepts .shelf > :first-child:nth-last-child(odd) { grid-column:span 2; }
+}
+@media (min-width:1100px) {
+  #concepts .shelf { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 20px; }
   #concepts .shelf > :first-child:nth-last-child(3n+1) { grid-column:span 3; }
   #concepts .shelf > :first-child:nth-last-child(3n+2) { grid-column:span 2; }
 }
