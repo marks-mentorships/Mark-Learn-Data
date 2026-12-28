@@ -242,17 +242,25 @@ function home() {
   const onHome = data.slice(0, 3);
   // site.js reads the pages for one system from these cards, so that "continue" does not name one for the other system
   assert.ok(data.every(c => onHome.includes(c) || !others.get(c.slug)), 'a course with pages for one system is not on the home page');
+  // the rest of the path, as a row of small links: every one must have its page
+  const rest = data.slice(3);
+  assert.ok(rest.every(c => existsSync(join(ROOT, 'courses', c.slug, 'index.html'))), 'a course on the home page has no page');
   const block = `<!-- courses -->
-<section class="courses">
+<section class="courses band">
   <h2>Take a course</h2>
-  <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
-  <ul data-reveal-group>
-${onHome.map((c, i) => `    <li class="card lift"${others.get(c.slug) ?? ''}>
-      <h3><a class="stretched" href="courses/${c.slug}/">${i + 1}. ${esc(c.title)}</a></h3>
+  <p>The learning path: what to take, in what order. It starts with these three.</p>
+  <ol class="path arrows" data-reveal-group>
+${onHome.map((c, i) => `    <li class="sheet lift"${others.get(c.slug) ?? ''}>${i ? '' : '<span class="tag">start here</span>'}
+      <h3><span class="n">${i + 1}</span><a class="stretched" href="courses/${c.slug}/">${esc(c.title)}</a></h3>
       <p>${esc(c.description)}</p>
+      <code>$ uv run ${esc(c.command)}</code>
       <p class="meta">${countsLine(c.counts ?? {}, { stages: 'stage', lessons: 'lesson', exercises: 'exercise' })}</p>
     </li>`).join('\n')}
-  </ul>
+  </ol>
+  <p class="then">then, in this order</p>
+  <ol class="chips rest" start="4">
+${rest.map((c, i) => `    <li><a href="courses/${c.slug}/"><span class="n">${i + 4}</span>${esc(c.title)}</a></li>`).join('\n')}
+  </ol>
   <p class="more"><a class="btn hand" href="courses/">see the learning path: all ${n.courses}</a></p>
 </section>
 <!-- /courses -->`;

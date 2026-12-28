@@ -24,76 +24,148 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* home page only: what site.css does not cover */
-main { max-width:1100px; padding-top:32px; }
-main > h1 { text-wrap:balance; font-size:var(--fs-h1); margin:0 0 8px; }
-main > .lede { margin:0 0 20px; }
-main > section { margin:0 0 var(--sp-8); }
-main h2 { margin:0 0 4px; }
-.meta { margin:0 0 16px; }
-ul, ol { list-style:none; padding:0; margin:0; }
+main.home { max-width:1200px; padding:0 16px; } /* as wide as the header, so the page starts under the logo */
+.home > :is(section, article) { margin:0; padding-block:var(--section-pad); }
+/* a band: the tint runs to both edges of the window, the content stays in the column */
+.home > .band, .home > .deck { background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
+.home { --paper:0 1px 0 rgba(17,17,17,.05), 0 6px 16px rgba(17,17,17,.07); --paper-up:0 2px 0 rgba(17,17,17,.05), 0 16px 30px rgba(17,17,17,.12); --corner:10px 18px 12px 16px; }
+.home h2 { margin:0 0 6px; }
+.home section > h2 + p { max-width:56ch; margin:0 0 28px; color:#555; font-family:var(--body); font-size:var(--fs-body); } /* the line under a section title */
+.home :is(ul, ol) { list-style:none; padding:0; margin:0; }
+.more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; max-width:none; margin:28px 0 0; }
+.credit { color:var(--grey); font-size:var(--fs-small); }
+.n { display:inline-grid; place-items:center; flex:none; width:1.55em; height:1.55em; margin-right:.4em; border-radius:50%; background:var(--hi); font-family:var(--hand); line-height:1; }
+.tag { position:absolute; z-index:4; padding:1px 10px; border:2px solid var(--ink); border-radius:var(--soft); background:linear-gradient(var(--hi),var(--hi)), var(--bg); font-family:var(--hand); font-size:var(--fs-small); line-height:1.5; white-space:nowrap; rotate:-4deg; }
+/* a sheet of paper on the band: the step cards and the course cards */
+.sheet { display:flex; flex-direction:column; margin:0; padding:16px 18px 18px; border:2px solid var(--ink); border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); }
+.sheet h3 { display:flex; align-items:center; margin:0 0 6px; font-size:var(--fs-h3); }
+.sheet h3 a { text-decoration:none; }
+.sheet p { margin:0; font-size:1rem; line-height:1.5; }
+/* the blue arrow from one sheet to the next */
+.arrows > li + li::before { content:""; position:absolute; top:calc(50% - 12px); left:-37px; width:32px; height:24px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24' fill='none' stroke='%232f6fdb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 15c9-6 20-7 33-3'/%3E%3Cpath d='M27 4l9 8-10 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* the first screen: the promise and one button on the left, the first three comics on the right */
+.home > .hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:32px 48px; align-items:center; padding-block:44px 60px; }
+.hero h1 { text-wrap:balance; font-size:var(--fs-h1); line-height:1.12; margin:0 0 16px; }
+.hero .lede { max-width:34ch; margin:0 0 24px; font-size:20px; line-height:1.5; }
 /* the highlighter is its own layer, so that it can be swiped in */
 .swipe { position:relative; display:inline-block; isolation:isolate; padding:0 .2em; }
 .swipe::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--hi); border-radius:var(--soft); transform-origin:left; }
-
 /* The one filled button. For a reader with a saved place, site.js puts "continue" in a second .lede: it takes the place of the first button, on the same row. */
-.start, main > .lede + .lede .btn { background:var(--ink); color:var(--bg); }
-.start:hover, main > .lede + .lede .btn:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); }
-main > .lede + .lede { display:inline-block; margin:0 12px 8px 0; }
+.start, .hero .lede + .lede .btn { padding:11px 22px; background:var(--ink); color:var(--bg); font-size:20px; }
+.start:hover, .hero .lede + .lede .btn:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); }
+.hero .lede + .lede { display:inline-block; max-width:none; margin:0 12px 8px 0; }
 .actions { display:inline-flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin:0 0 8px; }
-main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
-.proof { margin:0 0 20px; }
+.hero .lede + .lede:not([hidden]) + .actions .start { display:none; }
+.hero .lede + .lede:not([hidden]) { display:block; } /* a lesson title can be long: the second link gets the row below, and starts where the button does */
+.hero .lede + .lede:not([hidden]) + .actions .btn-quiet { margin-left:-8px; }
+/* what is here, in three numbers: each one is a door */
+.doors { display:flex; gap:0 22px; margin-top:20px; }
+.doors li + li { padding-left:22px; border-left:2px solid var(--line); }
+.doors a { display:flex; flex-direction:column; justify-content:center; min-height:48px; color:var(--grey); font-family:var(--hand); font-size:var(--fs-small); line-height:1.2; text-decoration:none; }
+.doors b { color:var(--ink); font-size:30px; font-weight:400; line-height:1; }
+.doors a:hover, .doors a:hover b { color:var(--violet); }
+.hero-art { position:relative; display:block; width:100%; max-width:520px; aspect-ratio:1/.84; justify-self:center; }
+.hero-art::before { content:""; position:absolute; inset:7% 1% 1% 3%; border-radius:58% 42% 55% 45% / 48% 58% 42% 52%; background:#ebe5ff; rotate:-5deg; }
+.hero-art img { position:absolute; top:10%; width:46%; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper-up); }
+.hero-art .c1 { left:27%; top:6%; rotate:-3deg; }
+.hero-art .c2 { left:3%; top:13%; rotate:-12deg; }
+.hero-art .c3 { left:51%; rotate:9deg; }
+.hero-art .tag { top:1%; left:19%; font-size:var(--fs-ui); rotate:-9deg; }
 
 /* 3 in a row, or a list on a phone: never 2, so no row ends with a lone card */
-.steps, .courses ul { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.steps li, .courses li { margin:0; padding:12px 16px 14px; }
-.steps img { display:block; width:100%; aspect-ratio:1200/782; object-fit:cover; object-position:bottom; } /* cuts the title off the drawing: it is the heading below */
+.steps, .path { display:grid; grid-template-columns:repeat(3,1fr); gap:20px 42px; }
+.steps img { display:block; width:100%; margin:0 0 10px; aspect-ratio:1200/782; object-fit:cover; object-position:bottom; } /* cuts the title off the drawing: it is the heading below */
 .steps li:nth-child(2) img { clip-path:inset(3% 0 0); } /* the tail of the y in that title */
-.steps h2, .courses h3 { font-size:var(--fs-h3); margin:8px 0 2px; }
-.steps h2 a, .courses h3 a { text-decoration:none; }
-.steps p, .courses li p { margin:0; font-size:1rem; line-height:1.5; }
-.steps p { color:var(--grey); }
-.courses li .meta { margin-top:8px; }
-.doors { display:flex; align-items:center; gap:0 8px; margin:8px 0 var(--sp-8); }
+.steps p { color:#555; }
 
-.more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; max-width:none; margin:20px 0 0; }
-.covers { display:grid; grid-template-columns:repeat(6,1fr); gap:20px 16px; } /* 6 covers: 6, 3 or 2 in a row */
-.covers img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); margin:0 0 4px; }
-.covers li { font-family:var(--hand); font-size:var(--fs-ui); line-height:1.35; }
+.covers { display:grid; grid-template-columns:repeat(6,1fr); gap:28px 22px; } /* 6 covers: 6 or 3 in a row */
+.covers li { font-family:var(--hand); font-size:var(--fs-ui); line-height:1.3; }
+.covers img { display:block; width:100%; margin:0 0 12px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper); rotate:-1.1deg; }
+.covers li:nth-child(even) img { rotate:.9deg; } /* pinned up by hand, not ruled */
+.covers a { text-decoration:none; }
+.covers li:hover a { color:var(--violet); text-decoration:underline; }
+
+.path .sheet { position:relative; padding:20px 20px 16px; }
+.path .tag { top:-14px; right:14px; }
+.path code { align-self:flex-start; margin:14px 0 8px; padding:3px 10px; border-radius:6px; background:var(--tint); font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:nowrap; }
+.path .sheet > p:first-of-type { margin-bottom:auto; } /* the command and the counts sit on the bottom edge of every card */
+.path .meta { font-size:var(--fs-small); }
+.then { margin:28px 0 8px; color:#555; font-family:var(--hand); font-size:var(--fs-ui); }
+.home .rest { flex-wrap:wrap; margin:0 -5px; overflow:visible; }
+.rest .n { font-size:var(--fs-small); margin-left:-4px; }
+
+.videos video, .videos .yt img { box-shadow:var(--paper); }
+.videos video:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 .videos video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:2px solid var(--ink); border-radius:var(--soft); }
 #how-it-works { scroll-margin-top:120px; } /* 16px more than elsewhere: the reveal moves it up after the jump */
 .videos, .all-videos { margin-bottom:0; }
-.credit { color:var(--grey); font-size:var(--fs-small); }
 .videos .credit { margin-top:4px; }
 
-.deck { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; }
-.deck img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); }
-.deck p { margin:4px 0 0; }
-.deck .more { margin-top:12px; }
+.deck { display:grid; grid-template-columns:minmax(0,440px) 1fr; gap:24px 48px; align-items:center; }
+.deck img { display:block; width:100%; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper-up); rotate:-1.5deg; }
+.deck p { margin:6px 0 0; }
+.deck .more { margin-top:18px; }
+.home > footer { margin:0; padding:28px 0 0; border:0; font-size:var(--fs-small); }
 
-@media (max-width:900px) { .covers { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:899px) {
+  .home > .hero { grid-template-columns:1fr; padding-block:28px 44px; }
+  .hero-art { max-width:420px; }
+  .covers { grid-template-columns:repeat(3,1fr); }
+  .path { grid-template-columns:1fr; gap:22px; }
+  .arrows > li + li::before { display:none; }
+  .steps { gap:16px; }
+  .steps .sheet { padding:12px 14px 14px; }
+  .steps h3 { font-size:20px; }
+  .deck { grid-template-columns:1fr; }
+  .deck img { max-width:440px; }
+  .home .rest { flex-wrap:nowrap; overflow-x:auto; } /* one row that scrolls sideways */
+}
 @media (max-width:640px) {
-  main { padding-top:20px; }
-  .steps, .courses ul { grid-template-columns:1fr; gap:14px; }
-  .steps li { display:grid; grid-template-columns:128px 1fr; gap:0 14px; align-items:center; padding:10px 14px; }
-  .steps h2 { font-size:20px; margin-top:0; }
-  .steps p { font-size:var(--fs-small); line-height:1.4; }
-  .proof { font-size:var(--fs-small); }
+  .home > :is(section, article) { padding-block:40px; }
+  .home > .hero { padding-block:20px 36px; gap:24px; }
+  .hero .lede { margin-bottom:18px; font-size:var(--fs-ui); }
+  .actions, .hero .lede + .lede { display:flex; margin-right:0; }
+  .start, .hero .lede + .lede .btn { flex:1 1 100%; text-align:center; }
   .actions .btn-quiet, .more .btn-quiet { margin-left:-8px; } /* on a row of its own, its text starts where the button does */
-  .doors { flex-wrap:wrap; justify-content:space-between; }
-  .doors .or { width:100%; }
-  .doors .or + li { margin-left:-8px; }
-  .covers { grid-template-columns:repeat(2,1fr); }
-  .deck { grid-template-columns:1fr; gap:12px; }
+  .doors { gap:0 14px; margin-top:12px; }
+  .doors li + li { padding-left:14px; }
+  .doors b { font-size:24px; }
+  .hero-art { max-width:320px; }
+  .steps { grid-template-columns:1fr; gap:14px; }
+  .steps .sheet { display:grid; grid-template-columns:120px 1fr; gap:0 14px; align-items:center; padding:10px 14px; }
+  .steps img { margin:0; }
+  .steps h3 { font-size:19px; }
+  .steps p { font-size:var(--fs-small); line-height:1.4; }
+  .covers { gap:18px 12px; }
+  .covers li { font-size:var(--fs-small); }
+  .covers img { margin-bottom:8px; }
 }
 @media (prefers-reduced-motion:no-preference) {
   /* the first screen comes in once, top to bottom: 720 ms in all. "backwards" lets go of the transform afterwards, for the hover */
   @keyframes hero-in { from { opacity:0; transform:translateY(12px); } }
   @keyframes hero-swipe { from { transform:scaleX(0); } }
-  main > h1, main > .lede, .actions, .proof, .steps { animation:hero-in var(--dur-reveal) var(--ease-out) backwards; }
-  main > .lede { animation-delay:80ms; }
-  main > .lede + .lede, .actions { animation-delay:160ms; }
-  .proof, .steps { animation-delay:240ms; }
+  @keyframes fan { from { rotate:-3deg; translate:var(--from) 0; } } /* the two covers behind slide out from under the first */
+  .hero h1, .hero .lede, .actions, .doors, .hero-art { animation:hero-in var(--dur-reveal) var(--ease-out) backwards; }
+  .hero .lede { animation-delay:80ms; }
+  .hero .lede + .lede, .actions { animation-delay:160ms; }
+  .doors, .hero-art { animation-delay:240ms; }
   .swipe::before { animation:hero-swipe var(--dur-slow) var(--ease-out) 400ms backwards; }
+  .hero-art .c2 { --from:24%; }
+  .hero-art .c3 { --from:-24%; }
+  .hero-art :is(.c2, .c3) { animation:fan var(--dur-reveal) var(--ease-out) 420ms backwards; }
+  .hero-art img, .covers img, .deck img { transition:translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  @media (hover:hover) {
+    .hero-art:hover .c1 { translate:0 -6px; rotate:-1deg; }
+    .covers li:hover img { translate:0 -5px; rotate:0deg; box-shadow:var(--paper-up); } /* the cover you point at is taken off the wall */
+    .sheet.lift:hover { box-shadow:var(--paper-up); }
+  }
+  .sheet.lift { transition:transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  .covers li:has(a:active) img { translate:0 0; scale:.985; transition-duration:var(--dur-instant); }
+}
+@media print {
+  .home > .band, .home > .deck { background:none; box-shadow:none; clip-path:none; }
+  .hero-art { display:none; }
 }
 </style>
 </head>
@@ -123,59 +195,91 @@ main > .lede + .lede:not([hidden]) + .actions .start { display:none; }
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
-<main>
-  <h1>Learn how data work is done, <span class="swipe">one comic</span> at a time</h1>
-  <p class="lede">Free hand-drawn comics, then hands-on courses you run in your own terminal.</p>
-  <p class="actions"><a class="btn hand start" href="comics/analytics-stack/">start with the first comic&nbsp;→</a> <a class="btn-quiet" href="#how-it-works">watch how it works, 23 s</a></p>
-  <p class="meta proof"><!-- count:comics -->45<!-- /count --> free comics · <!-- count:courses -->17<!-- /count --> courses · <!-- count:sheets -->17<!-- /count --> cheat sheets</p>
+<main class="home">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Learn how data work is done, <span class="swipe">one comic</span> at a time</h1>
+      <p class="lede">Free hand-drawn comics, then hands-on courses you run in your own terminal.</p>
+      <p class="actions"><a class="btn hand start" href="comics/analytics-stack/">start with the first comic&nbsp;→</a> <a class="btn-quiet" href="#how-it-works">watch how it works, 23 s</a></p>
+      <ul class="doors">
+        <li><a href="comics/"><b><!-- count:comics -->45<!-- /count --></b> free comics</a></li>
+        <li><a href="courses/"><b><!-- count:courses -->17<!-- /count --></b> courses</a></li>
+        <li><a href="cheatsheets/"><b><!-- count:sheets -->17<!-- /count --></b> cheat sheets</a></li>
+      </ul>
+    </div>
+    <a class="hero-art" href="comics/analytics-stack/" tabindex="-1" aria-hidden="true">
+      <img class="c3" src="courses/covers/sql.webp" width="480" height="640" alt="">
+      <img class="c2" src="courses/covers/terminal.webp" width="480" height="640" alt="">
+      <img class="c1" src="courses/covers/analytics-stack.webp" width="480" height="640" alt="">
+      <span class="tag">start here</span>
+    </a>
+  </section>
 
-  <ol class="steps">
-    <li class="card lift"><img src="assets/drawings/path-1.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="comics/analytics-stack/">1. Read the comic</a></h2><p>New to data? Read the analytics stack first: 48 pages.</p></div></li>
-    <li class="card lift"><img src="assets/drawings/path-2.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="courses/">2. Run the course</a></h2><p>In your own terminal, with exercises that check your work.</p></div></li>
-    <li class="card lift"><img src="assets/drawings/path-3.webp" width="640" height="480" alt=""><div><h2><a class="stretched" href="cheatsheets/">3. Keep the cheat sheet</a></h2><p>One page per course: the commands you look up afterwards.</p></div></li>
-  </ol>
-  <ul class="doors">
-    <li class="or hand">or go straight to</li>
-    <li><a class="btn-quiet" href="comics/">all comics</a></li>
-    <li><a class="btn-quiet" href="decks/analytics-stack/">the deck</a></li>
-    <li><a class="btn-quiet" href="glossary/">the glossary</a></li>
-  </ul>
+  <section class="band">
+    <h2>Read it, run it, keep it</h2>
+    <p>Every tool comes as a story first, then as practice, then as one page to look things up.</p>
+    <ol class="steps arrows" data-reveal-group>
+      <li class="sheet lift"><img src="assets/drawings/path-1.webp" width="640" height="480" loading="lazy" alt=""><div><h3><span class="n">1</span><a class="stretched" href="comics/analytics-stack/">Read the comic</a></h3><p>New to data? Read the analytics stack first: 48 pages.</p></div></li>
+      <li class="sheet lift"><img src="assets/drawings/path-2.webp" width="640" height="480" loading="lazy" alt=""><div><h3><span class="n">2</span><a class="stretched" href="courses/">Run the course</a></h3><p>In your own terminal, with exercises that check your work.</p></div></li>
+      <li class="sheet lift"><img src="assets/drawings/path-3.webp" width="640" height="480" loading="lazy" alt=""><div><h3><span class="n">3</span><a class="stretched" href="cheatsheets/">Keep the cheat sheet</a></h3><p>One page per course: the commands you look up afterwards.</p></div></li>
+    </ol>
+  </section>
 
   <section class="comics">
     <h2>Read a comic</h2>
-    <p class="meta">One story per tool, about a new data analyst called an.</p>
+    <p>One story per tool, about a new data analyst called an.</p>
     <ul class="covers" data-reveal-group>
-      <li class="lift"><img src="courses/covers/analytics-stack.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/analytics-stack/">The analytics stack</a></li>
-      <li class="lift"><img src="courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/terminal/">The terminal</a></li>
-      <li class="lift"><img src="courses/covers/git-github.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/git-github/">Git and GitHub</a></li>
-      <li class="lift"><img src="courses/covers/sql.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/sql/">SQL</a></li>
-      <li class="lift"><img src="courses/covers/python.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/python/">Python for data</a></li>
-      <li class="lift"><img src="courses/covers/docker.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/docker/">Docker</a></li>
+      <li><img src="courses/covers/analytics-stack.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/analytics-stack/">The analytics stack</a></li>
+      <li><img src="courses/covers/terminal.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/terminal/">The terminal</a></li>
+      <li><img src="courses/covers/git-github.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/git-github/">Git and GitHub</a></li>
+      <li><img src="courses/covers/sql.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/sql/">SQL</a></li>
+      <li><img src="courses/covers/python.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/python/">Python for data</a></li>
+      <li><img src="courses/covers/docker.webp" width="480" height="640" loading="lazy" alt=""><a class="stretched" href="comics/docker/">Docker</a></li>
     </ul>
     <p class="more"><a class="btn hand" href="comics/">all <!-- count:comics -->45<!-- /count --> comics</a> <a class="btn-quiet" href="comics/#concepts">short comics, 12 pages each</a> <a class="btn-quiet" href="pdfs/comic-covers.pdf" download>all covers in one PDF (9 MB)</a></p>
   </section>
 
 <!-- courses -->
-<section class="courses">
+<section class="courses band">
   <h2>Take a course</h2>
-  <p class="meta">The learning path: what to take, in what order. It starts with these three.</p>
-  <ul data-reveal-group>
-    <li class="card lift" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
-      <h3><a class="stretched" href="courses/terminal/">1. Terminal</a></h3>
+  <p>The learning path: what to take, in what order. It starts with these three.</p>
+  <ol class="path arrows" data-reveal-group>
+    <li class="sheet lift" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html"><span class="tag">start here</span>
+      <h3><span class="n">1</span><a class="stretched" href="courses/terminal/">Terminal</a></h3>
       <p>Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.</p>
+      <code>$ uv run terminal-learn</code>
       <p class="meta">8 stages · 36 pages · 24 exercises</p>
     </li>
-    <li class="card lift" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
-      <h3><a class="stretched" href="courses/git-github/">2. Git and GitHub</a></h3>
+    <li class="sheet lift" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+      <h3><span class="n">2</span><a class="stretched" href="courses/git-github/">Git and GitHub</a></h3>
       <p>Commit, undo, branch, merge, fix conflicts, open pull requests, rebase, rescue lost work and run GitHub Actions.</p>
+      <code>$ uv run git-learn</code>
       <p class="meta">12 stages · 53 pages · 35 exercises</p>
     </li>
-    <li class="card lift">
-      <h3><a class="stretched" href="courses/sql/">3. SQL</a></h3>
+    <li class="sheet lift">
+      <h3><span class="n">3</span><a class="stretched" href="courses/sql/">SQL</a></h3>
       <p>From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.</p>
+      <code>$ uv run sql-learn</code>
       <p class="meta">10 stages · 20 lessons · 36 exercises</p>
     </li>
-  </ul>
+  </ol>
+  <p class="then">then, in this order</p>
+  <ol class="chips rest" start="4">
+    <li><a href="courses/python/"><span class="n">4</span>Python for data</a></li>
+    <li><a href="courses/docker/"><span class="n">5</span>Docker</a></li>
+    <li><a href="courses/dbt/"><span class="n">6</span>dbt</a></li>
+    <li><a href="courses/snowflake/"><span class="n">7</span>Snowflake</a></li>
+    <li><a href="courses/ingestion/"><span class="n">8</span>Ingestion</a></li>
+    <li><a href="courses/data-modeling/"><span class="n">9</span>Data modeling</a></li>
+    <li><a href="courses/dashboards/"><span class="n">10</span>Dashboards and metrics</a></li>
+    <li><a href="courses/airflow/"><span class="n">11</span>Airflow</a></li>
+    <li><a href="courses/spark/"><span class="n">12</span>Spark</a></li>
+    <li><a href="courses/streaming/"><span class="n">13</span>Streaming</a></li>
+    <li><a href="courses/terraform/"><span class="n">14</span>Terraform</a></li>
+    <li><a href="courses/cicd/"><span class="n">15</span>CI/CD</a></li>
+    <li><a href="courses/ai-agents/"><span class="n">16</span>AI agents</a></li>
+    <li><a href="courses/capstone/"><span class="n">17</span>Capstone</a></li>
+  </ol>
   <p class="more"><a class="btn hand" href="courses/">see the learning path: all 17</a></p>
 </section>
 <!-- /courses -->
