@@ -373,7 +373,8 @@ button.btn.btn-fill { background:var(--ink); color:var(--bg); }
 
 /* footer */
 .site-footer { border-top:2px solid var(--ink); margin-top:40px; padding:24px 16px 40px; text-align:center; color:var(--grey); font-size:17px; }
-.site-footer nav { margin:10px 0 0; display:flex; justify-content:center; flex-wrap:wrap; gap:18px; }
+.site-footer nav { margin:1px -6px -9px; text-wrap:balance; } /* rows of about the same length: no link stands alone in the last one */
+.site-footer nav a { display:inline-block; margin:9px 6px; }
 .site-footer a { position:relative; color:var(--ink); text-decoration:none; }
 .site-footer a::after { content:""; position:absolute; inset:-9px -6px; }
 .site-footer a:hover { color:var(--violet); }

@@ -31,6 +31,7 @@
     ['course', 'courses', 'courses', ['course']],
     ['lesson', 'lessons', 'lessons', ['lesson']],
     ['line', 'cheat sheets', 'cheat sheet results', ['sheet', 'line']],
+    ['video', 'videos', 'videos', ['video']],
     ['comic', 'comics', 'comic pages', ['comic']],
     ['slide', 'slides', 'slides', ['slide']],
   ];

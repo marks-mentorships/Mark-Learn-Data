@@ -58,6 +58,7 @@ export const footer = () => mark('bottom', `<footer class="site-footer hand">
     <a href="${MENTOR}">mark mentorship</a>
     <a href="${SITE}">learn data</a>
     ${out('https://aehandbook.substack.com/', 'substack')}
+    ${out('https://www.youtube.com/@MarkLearnData', 'youtube')}
     ${out('https://github.com/marks-mentorships/Mentorships', 'the playbook')}
     ${out('https://www.linkedin.com/in/minhbphamm/', 'linkedin')}
     ${out('https://minhbpham.com', 'minhbpham.com')}

@@ -34,7 +34,7 @@ assert.equal(new Set(VIDEOS.map(v => v.id)).size, VIDEOS.length, 'two videos hav
 // Without JavaScript it is a link to YouTube.
 const player = (v, up) => `<a class="yt" href="https://www.youtube.com/watch?v=${v.id}" data-video="${v.id}" aria-label="play the video: ${v.title}"><img src="${up}videos/${v.slug}.webp" width="960" height="540" loading="lazy" alt=""></a>`;
 const cards = (list, up, h) => `<div class="videos">
-${list.map(v => `  <div>
+${list.map(v => `  <div id="${v.slug}">
     ${player(v, up)}
     <${h}>${v.title}</${h}>
     <p>${v.about}${v.comic ? ` <a class="hit" href="${up}comics/${v.slug}/">Read the comic<span class="sr"> ${v.title}</span></a>` : ''}</p>
