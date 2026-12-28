@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DataFrames | Learn Data</title>
+<meta name="description" content="pandas is a Python library for tables. A DataFrame is one table with rows and named columns. Each column is a Series: a list of values with one type. pd is...">
+<meta property="og:title" content="DataFrames | Learn Data">
+<meta property="og:description" content="pandas is a Python library for tables. A DataFrame is one table with rows and named columns. Each column is a Series: a list of values with one type. pd is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage5/dataframes.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage5/dataframes.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 12 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 12 of 21</nav>
   <article>
 <h1>DataFrames</h1>
 <h2>A table in one variable</h2>
@@ -104,7 +117,7 @@ print(first[["check_in", "nights", "check_out"]])
 </code></pre>
 <h2>Filter and sort</h2>
 <p>A comparison on a column gives one <code>True</code> or <code>False</code> per row. Put that column inside the brackets and you keep the <code>True</code> rows. It is the <code>WHERE</code> of pandas.</p>
-<p><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/dataframes/01_boolean_filter.webp"><img alt="Five bookings with their index numbers 0 to 4. A column of True and False values for nights == 3 stands next to them. The two True rows move into a smaller table and keep index numbers 0 and 2." src="../../images/stage5/dataframes/01_boolean_filter.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>For two conditions, use <code>&amp;</code> (and) or <code>|</code> (or). Put parentheses around <strong>each</strong> condition:</p>
 <pre><code class="language-python">long_stays = bookings[(bookings["status"] == "confirmed") &amp; (bookings["nights"] &gt;= 10)]
 print(len(long_stays))
@@ -186,60 +199,65 @@ print(three.reset_index(drop=True)[["booking_id", "nights"]])
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_01">
       <legend>1. In pandas, what is a Series?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> One column of values with one type</button>
-      <button type="button" class="choice"><b>b</b> One row of a table, with mixed types</button>
-      <button type="button" class="choice"><b>c</b> A list of several DataFrames read from files</button>
-      <button type="button" class="choice"><b>d</b> A CSV file on disk</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> A list of several DataFrames read from files</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> One column of values with one type</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> One row of a table, with mixed types</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> A CSV file on disk</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A DataFrame is a table. Each of its columns is a Series: a list of values with one type.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_02">
       <legend>2. What does <code>parse_dates=[&quot;check_in&quot;]</code> change in <code>pd.read_csv</code>?</legend>
-      <button type="button" class="choice"><b>a</b> It sorts the rows by <code>check_in</code>, oldest first</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>check_in</code> is read as dates instead of text</button>
-      <button type="button" class="choice"><b>c</b> It removes rows with a bad <code>check_in</code></button>
-      <button type="button" class="choice"><b>d</b> It rewrites the dates in the CSV file on disk</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>check_in</code> is read as dates instead of text</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It removes rows with a bad <code>check_in</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> It sorts the rows by <code>check_in</code>, oldest first</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It rewrites the dates in the CSV file on disk</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Without it, <code>check_in</code> has the type <code>str</code>. With it, the type is a <code>datetime64</code> type, so you can add days to it. The file does not change.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_03">
       <legend>3. Why does <code>df[(df[&quot;status&quot;] == &quot;confirmed&quot;) &amp; (df[&quot;nights&quot;] &gt;= 3)]</code> use <code>&amp;</code> and parentheses?</legend>
-      <button type="button" class="choice"><b>a</b> <code>and</code> works too, but it is much slower on big tables</button>
-      <button type="button" class="choice"><b>b</b> The parentheses only make the line easier to read</button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>&amp;</code> works row by row, and it binds tighter than <code>==</code></button>
-      <button type="button" class="choice"><b>d</b> <code>&amp;</code> means OR, so each side needs its own group</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The parentheses only make the line easier to read</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>&amp;</code> works row by row, and it binds tighter than <code>==</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>&amp;</code> means OR, so each side needs its own group</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>and</code> works too, but it is much slower on big tables</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>and</code> needs a single True or False, so it raises <code>ValueError</code> on a column. <code>&amp;</code> compares row by row. Python runs <code>&amp;</code> before <code>==</code> and <code>&gt;=</code>, so each condition needs parentheses.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_04">
       <legend>4. In pandas 3, what does <code>df[df[&quot;status&quot;] == &quot;cancelled&quot;][&quot;amount_vnd&quot;] = 0</code> do to <code>df</code>?</legend>
-      <button type="button" class="choice"><b>a</b> It sets the amount to 0 in the cancelled rows</button>
-      <button type="button" class="choice"><b>b</b> It sets every amount in the table to 0</button>
-      <button type="button" class="choice"><b>c</b> It stops the program with an exception</button>
-      <button type="button" class="choice" data-correct><b>d</b> Nothing: it changes a temporary copy</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> Nothing: it changes a temporary copy</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It stops the program with an exception</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> It sets every amount in the table to 0</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It sets the amount to 0 in the cancelled rows</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The first step makes a temporary copy, and the second step changes only that copy. pandas prints a <code>ChainedAssignmentError</code> warning and the program goes on.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_05">
       <legend>5. You want to change <code>amount_vnd</code> only in the rows of <code>df</code> where <code>nights</code> is 1. Which line does it?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>df.loc[df[&quot;nights&quot;] == 1, &quot;amount_vnd&quot;] = 0</code></button>
-      <button type="button" class="choice"><b>b</b> <code>df[df[&quot;nights&quot;] == 1][&quot;amount_vnd&quot;] = 0</code></button>
-      <button type="button" class="choice"><b>c</b> <code>df[&quot;amount_vnd&quot;] = 0</code></button>
-      <button type="button" class="choice"><b>d</b> <code>df.loc[df[&quot;nights&quot;] == 1].loc[:, &quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> <code>df.loc[df[&quot;nights&quot;] == 1, &quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>df[&quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>df.loc[df[&quot;nights&quot;] == 1].loc[:, &quot;amount_vnd&quot;] = 0</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>df[df[&quot;nights&quot;] == 1][&quot;amount_vnd&quot;] = 0</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>.loc[rows, &quot;column&quot;]</code> names rows and column in one step. Code that selects the rows and then the column in two steps changes a temporary copy. Without the row condition, every row changes.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/errors.html"><span>&larr; Previous</span> Errors: catch and raise</a><a rel="next" href="joins_and_groups.html"><span>Next &rarr;</span> Joins and groups</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/dataframes.html" class="here"></i><i data-page="stage5/joins_and_groups.html"></i><i data-page="stage5/cleaning.html"></i></span> <span>Stage 5 — pandas<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage4/errors.html">&larr; previous<span class="sr">: Errors: catch and raise</span></a>
+    <a class="btn hand" rel="next" href="joins_and_groups.html"><span>next:</span> Joins and groups</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -260,7 +278,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dlt remembers the cursor | Learn Data</title>
+<meta name="description" content="In stage 4, An saved the watermark in a table and read it before each run. dlt does that part for her. A resource is a function marked with @dlt.resource...">
+<meta property="og:title" content="dlt remembers the cursor | Learn Data">
+<meta property="og:description" content="In stage 4, An saved the watermark in a table and read it before each run. dlt does that part for her. A resource is a function marked with @dlt.resource...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_cursors.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_cursors.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 16 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Ingestion</a> / lesson 16 of 19</nav>
   <article>
 <h1>dlt remembers the cursor</h1>
 <p>In stage 4, An saved the watermark in a table and read it before each run. dlt does that part for her.</p>
@@ -57,7 +70,7 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
 <li>On the first run, <code>last_value</code> is <code>None</code>. If you pass <code>initial_value="..."</code>, it is that value instead.</li>
 </ul>
 <p>dlt does not know your API. <strong>You</strong> send <code>last_value</code> to it, as <code>updated_since</code>. If you do not, dlt downloads everything and drops most of it. The table looks right and each run costs a full load.</p>
-<p><img alt="The incremental loop with four steps. dlt reads the state, loads and saves the state. You write the fetch step." src="../../images/stage7/dlt_cursors/01_the_loop.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/dlt_cursors/01_the_loop.webp"><img alt="The incremental loop with four steps. dlt reads the state, loads and saves the state. You write the fetch step." src="../../images/stage7/dlt_cursors/01_the_loop.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>What each run asks for</h2>
 <p>This is what the pipeline of the next exercise sends to the API, one run per day:</p>
 <table>
@@ -176,36 +189,41 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>1. Tuan deletes the folder in <code>pipelines_dir</code> by mistake. The DuckDB file is fine. What happens on the next run of the incremental pipeline?</legend>
-      <button type="button" class="choice"><b>a</b> dlt stops and asks you to type the watermark in</button>
-      <button type="button" class="choice"><b>b</b> dlt loads every booking again from the start</button>
-      <button type="button" class="choice" data-correct><b>c</b> dlt reads the state back from the warehouse</button>
-      <button type="button" class="choice"><b>d</b> dlt drops the tables and creates them again</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> dlt reads the state back from the warehouse</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> dlt drops the tables and creates them again</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> dlt loads every booking again from the start</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> dlt stops and asks you to type the watermark in</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The state is in the pipeline folder and also in <code>_dlt_pipeline_state</code> in the warehouse. If the folder is lost, dlt restores the state from the table.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_05">
       <legend>2. A resource uses <code>dlt.sources.incremental(&quot;updated_at&quot;)</code> with no <code>initial_value</code>. It has never run. What is <code>updated_at.last_value</code>?</legend>
-      <button type="button" class="choice"><b>a</b> The current time</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>None</code></button>
-      <button type="button" class="choice"><b>c</b> An empty list</button>
-      <button type="button" class="choice"><b>d</b> The newest <code>updated_at</code> in the API</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The newest <code>updated_at</code> in the API</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> An empty list</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The current time</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> <code>None</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Nothing has been loaded, so there is no watermark yet. Your fetch function must accept <code>None</code> and ask for everything.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dlt_basics.html"><span>&larr; Previous</span> What dlt takes over</a><a rel="next" href="dlt_sources_and_contracts.html"><span>Next &rarr;</span> Describe the API, control the shape</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dlt_basics.html"></i><i data-page="stage7/dlt_cursors.html" class="here"></i><i data-page="stage7/dlt_sources_and_contracts.html"></i></span> <span>Stage 7 — The same pipeline with dlt<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dlt_basics.html">&larr; previous<span class="sr">: What dlt takes over</span></a>
+    <a class="btn hand" rel="next" href="dlt_sources_and_contracts.html"><span>next:</span> Describe the API, control the shape</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -226,7 +244,7 @@ uv run ingestion-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

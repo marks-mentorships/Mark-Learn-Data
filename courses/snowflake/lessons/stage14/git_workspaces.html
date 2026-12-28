@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-synced workspaces | Learn Data</title>
+<meta name="description" content="Stage 0 put your SQL files in COURSE_WS, a workspace inside LEARN_SNOWFLAKE. A workspace edits files in Snowsight, and COURSE_WS keeps them in Snowflake...">
+<meta property="og:title" content="Git-synced workspaces | Learn Data">
+<meta property="og:description" content="Stage 0 put your SQL files in COURSE_WS, a workspace inside LEARN_SNOWFLAKE. A workspace edits files in Snowsight, and COURSE_WS keeps them in Snowflake...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage14/git_workspaces.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage14/git_workspaces.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 49 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 49 of 62</nav>
   <article>
 <h1>Git-synced workspaces</h1>
 <p>Stage 0 put your SQL files in <code>COURSE_WS</code>, a workspace inside <code>LEARN_SNOWFLAKE</code>. A workspace edits files in Snowsight, and <code>COURSE_WS</code> keeps them in Snowflake only: no branches, and no copy outside the account. A <strong>Git workspace</strong> is a workspace that syncs with a branch of a Git repository, so the files you edit in Snowsight live in Git. Stage 14 has no exercises and no checks. It is read-along, and it covers the Snowsight side of the same idea the other two lessons cover from the command line.</p>
@@ -57,7 +70,7 @@
 <p>Two points trip people up before the first click.</p>
 <p><strong>You cannot connect <code>COURSE_WS</code> to a Git repository.</strong> The docs: “An existing private or shared workspace can’t be connected to a Git repository.” The page says nothing about workspaces made with <code>CREATE WORKSPACE</code>, which is how the course made <code>COURSE_WS</code>, so plan as if it cannot be done. The path that works is the reverse: create a <strong>new</strong> workspace from a repository, then copy the files you want to keep into it and commit.</p>
 <p><strong>A Git workspace belongs to you, not to a role.</strong> The docs: it “is always owned by the user who creates it” and “you can’t share a Git workspace with other users or roles, so each user who wants to work with the repository creates their own Git workspace.” If a task or stored procedure must read files from a repository, use a <strong>Git repository clone</strong> instead, which is a read-only object owned by a role.</p>
-<p><img alt="a Git workspace is a new workspace created from a repository, owned by you and not shared, while COURSE_WS cannot be connected so you copy its files in; pushing and pulling moves files, never tables." src="../../images/stage14/git_workspaces/git_workspace.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage14/git_workspaces/git_workspace.webp"><img alt="a Git workspace is a new workspace created from a repository, owned by you and not shared, while COURSE_WS cannot be connected so you copy its files in; pushing and pulling moves files, never tables." src="../../images/stage14/git_workspaces/git_workspace.webp" width="2000" height="1250" loading="lazy"></a></p>
 <p>To create one in Snowsight:</p>
 <ol>
 <li>Open <strong>Workspaces &gt; Workspaces</strong>, and in the Workspaces menu select <strong>From Git repository</strong>.</li>
@@ -88,14 +101,18 @@
 <li>Integrate workspaces with a Git repository: https://docs.snowflake.com/en/user-guide/ui-snowsight/workspaces-git</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage13/semantic_views_analyst.html"><span>&larr; Previous</span> Semantic views and Cortex Analyst</a><a rel="next" href="snow_cli_deploys.html"><span>Next &rarr;</span> Deploys with the snow CLI</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage14/git_workspaces.html" class="here"></i><i data-page="stage14/snow_cli_deploys.html"></i><i data-page="stage14/dcm_projects.html"></i></span> <span>Stage 14 — Snowflake as code<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage13/semantic_views_analyst.html">&larr; previous<span class="sr">: Semantic views and Cortex Analyst</span></a>
+    <a class="btn hand" rel="next" href="snow_cli_deploys.html"><span>next:</span> Deploys with the snow CLI</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -116,7 +133,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings and files of a data lake | Learn Data</title>
+<meta name="description" content="A bucket is made with one short resource. A safe bucket needs more. Then it needs files. The AWS provider does not put every setting inside aws_s3_bucket...">
+<meta property="og:title" content="Settings and files of a data lake | Learn Data">
+<meta property="og:description" content="A bucket is made with one short resource. A safe bucket needs more. Then it needs files. The AWS provider does not put every setting inside aws_s3_bucket...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terraform/lessons/stage6/lake_settings.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terraform/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terraform.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terraform/lessons/stage6/lake_settings.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 14 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terraform</a> / lesson 14 of 19</nav>
   <article>
 <h1>Settings and files of a data lake</h1>
 <p>A bucket is made with one short resource. A safe bucket needs more. Then it needs files.</p>
 <h2>Settings are resources of their own</h2>
 <p>The AWS provider does not put every setting inside <code>aws_s3_bucket</code>. Most settings are separate resources that name the bucket with <code>bucket = aws_s3_bucket.demo.id</code>. The reference also tells Terraform to create the bucket first.</p>
-<p><img alt="A bucket with three layers. bronze holds bookings_2020-03.csv, with an older version of the same file behind it, kept by versioning. silver holds a cleaned file and gold a daily file. A lock on the side is the public access block with four switches, all on." src="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.webp"><img alt="A bucket with three layers. bronze holds bookings_2020-03.csv, with an older version of the same file behind it, kept by versioning. silver holds a cleaned file and gold a daily file. A lock on the side is the public access block with four switches, all on." src="../../images/stage6/lake_settings/01_a_bucket_with_three_layers.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Versioning</h2>
 <p>Without versioning, a new upload replaces the old file. It is gone. With <strong>versioning</strong>, S3 keeps the older versions, so an overwritten or deleted object can come back.</p>
 <pre><code class="language-hcl">resource "aws_s3_bucket_versioning" "demo" {
@@ -158,14 +171,18 @@ bronze/config/fees.csv  False   44
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="localstack.html"><span>&larr; Previous</span> A pretend AWS on your computer</a><a rel="next" href="../stage7/iam_policies.html"><span>Next &rarr;</span> Roles, policies and least privilege</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/localstack.html"></i><i data-page="stage6/lake_settings.html" class="here"></i></span> <span>Stage 6 — A data lake on LocalStack<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="localstack.html">&larr; previous<span class="sr">: A pretend AWS on your computer</span></a>
+    <a class="btn hand" rel="next" href="../stage7/iam_policies.html"><span>next:</span> Roles, policies and least privilege</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -186,7 +203,7 @@ bronze/config/fees.csv  False   44
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

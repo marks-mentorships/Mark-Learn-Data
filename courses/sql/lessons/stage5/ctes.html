@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CTEs: name each step | Learn Data</title>
+<meta name="description" content="A query with subqueries inside subqueries is hard to read. A CTE (common table expression) lets you give each step a name. Write WITH, a name, AS, and a...">
+<meta property="og:title" content="CTEs: name each step | Learn Data">
+<meta property="og:description" content="A query with subqueries inside subqueries is hard to read. A CTE (common table expression) lets you give each step a name. Write WITH, a name, AS, and a...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/sql/lessons/stage5/ctes.html">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/sql/lessons/stage5/ctes.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -18,11 +29,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -30,17 +42,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 12 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">SQL</a> / lesson 12 of 20</nav>
   <article>
 <h1>CTEs: name each step</h1>
 <p>A query with subqueries inside subqueries is hard to read. A <strong>CTE</strong> (common table expression) lets you give each step a name.</p>
@@ -67,7 +80,7 @@ FROM per_city;
 </ul>
 <h2>Read top to bottom</h2>
 <p>You read a nested subquery from the inside out. You read a CTE from the top down, like a recipe. Both give the same result. The picture counts bookings per guest, then averages the counts.</p>
-<p><img alt="On the left, the step per_user with three of its 27 rows, then an arrow to a final result of one row. On the right, the same query written with nested parentheses and read from the inside out." src="../../images/stage5/ctes/01_cte_steps.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/ctes/01_cte_steps.webp"><img alt="On the left, the step per_user with three of its 27 rows, then an arrow to a final result of one row. On the right, the same query written with nested parentheses and read from the inside out." src="../../images/stage5/ctes/01_cte_steps.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Aggregate twice</h2>
 <p>“How many listings does a city have on average?” needs two steps. First count per city. Then average the counts.</p>
 <p>You cannot do both in one step. <code>AVG(COUNT(*))</code> fails with <code>aggregate function calls cannot be nested</code>.</p>
@@ -174,44 +187,49 @@ ORDER BY city_id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_05">
       <legend>1. You want the average number of bookings per guest. Which plan works?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Count per guest in a CTE, then average</button>
-      <button type="button" class="choice"><b>b</b> Write <code>AVG(COUNT(*))</code> with <code>GROUP BY user_id</code></button>
-      <button type="button" class="choice"><b>c</b> Write <code>AVG(user_id)</code> from the <code>bookings</code> table</button>
-      <button type="button" class="choice"><b>d</b> Write <code>COUNT(AVG(*))</code> without any <code>GROUP BY</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> Count per guest in a CTE, then average</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> Write <code>AVG(COUNT(*))</code> with <code>GROUP BY user_id</code></button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Write <code>AVG(user_id)</code> from the <code>bookings</code> table</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Write <code>COUNT(AVG(*))</code> without any <code>GROUP BY</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> It takes two steps. An aggregate inside an aggregate, as in option b, fails with <code>aggregate function calls cannot be nested</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_06">
       <legend>2. How long does the name of a CTE exist?</legend>
-      <button type="button" class="choice"><b>a</b> Until you close the DuckDB shell</button>
-      <button type="button" class="choice" data-correct><b>b</b> Only for the query that defines it</button>
-      <button type="button" class="choice"><b>c</b> Until you delete it with <code>DROP TABLE</code></button>
-      <button type="button" class="choice"><b>d</b> Forever, saved in the database file</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Until you close the DuckDB shell</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Forever, saved in the database file</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Until you delete it with <code>DROP TABLE</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> Only for the query that defines it</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The name is gone after the <code>;</code>. A CTE saves nothing in the database.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_07">
       <legend>3. You have the CTE <code>a</code> and want a second CTE <code>b</code> that reads from it. How do you continue after the <code>)</code> of <code>a</code>?</legend>
-      <button type="button" class="choice"><b>a</b> <code>; WITH b AS (...)</code></button>
-      <button type="button" class="choice"><b>b</b> <code>WITH b AS (...)</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>, b AS (...)</code></button>
-      <button type="button" class="choice"><b>d</b> <code>AND b AS (...)</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>, b AS (...)</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>; WITH b AS (...)</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>WITH b AS (...)</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> <code>AND b AS (...)</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Write <code>WITH</code> once and separate the CTEs with a comma. A <code>;</code> would end the query, and <code>a</code> would be gone.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="subqueries.html"><span>&larr; Previous</span> Subqueries</a><a rel="next" href="../stage6/grain.html"><span>Next &rarr;</span> Grain: what is one row?</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/subqueries.html"></i><i data-page="stage5/ctes.html" class="here"></i></span> <span>Stage 5 — Subqueries and CTEs<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="subqueries.html">&larr; previous<span class="sr">: Subqueries</span></a>
+    <a class="btn hand" rel="next" href="../stage6/grain.html"><span>next:</span> Grain: what is one row?</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -232,7 +250,7 @@ uv run sql-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

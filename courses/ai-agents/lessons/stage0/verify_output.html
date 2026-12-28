@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify what the agent made | Learn Data</title>
+<meta name="description" content="Agents sound confident even when they are wrong. Trust the checks, not the message.">
+<meta property="og:title" content="Verify what the agent made | Learn Data">
+<meta property="og:description" content="Agents sound confident even when they are wrong. Trust the checks, not the message.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ai-agents/lessons/stage0/verify_output.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ai-agents/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic AI agents.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ai-agents/lessons/stage0/verify_output.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 5 of 23</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">AI agents</a> / lesson 5 of 23</nav>
   <article>
 <h1>Verify what the agent made</h1>
 <p>Agents sound confident even when they are wrong. Trust the checks, not the message.</p>
@@ -53,16 +66,20 @@
 <pre><code class="language-sql">-- quick fan-out check
 select count(*), count(distinct order_id) from {{ ref('fct_orders') }};
 </code></pre>
-<p><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/verify_output/check_before_trust.webp"><img alt="The agent says it is done, but the fan-out check returns 1,204 rows for 1,180 distinct orders, so a bad join added 24 rows." src="../../images/stage0/verify_output/check_before_trust.webp" width="2000" height="1100" loading="lazy"></a></p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="agent_dbt_snowflake.html"><span>&larr; Previous</span> Build a dbt model with an agent</a><a rel="next" href="safety.html"><span>Next &rarr;</span> Safety and good habits</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/what_is_agent.html"></i><i data-page="stage0/context_rules.html"></i><i data-page="stage0/tools_mcp.html"></i><i data-page="stage0/agent_dbt_snowflake.html"></i><i data-page="stage0/verify_output.html" class="here"></i><i data-page="stage0/safety.html"></i><i data-page="stage0/cortex_code.html"></i></span> <span>Stage 0 — Working with agents<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="agent_dbt_snowflake.html">&larr; previous<span class="sr">: Build a dbt model with an agent</span></a>
+    <a class="btn hand" rel="next" href="safety.html"><span>next:</span> Safety and good habits</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -83,7 +100,7 @@ select count(*), count(distinct order_id) from {{ ref('fct_orders') }};
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

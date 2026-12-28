@@ -6,9 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spark | Learn Data</title>
 <meta name="description" content="Partitions, the cluster, query plans, caching, joins, tuning, Spark SQL, window functions and UDFs.">
+<meta property="og:title" content="Spark | Learn Data">
+<meta property="og:description" content="Partitions, the cluster, query plans, caching, joins, tuning, Spark SQL, window functions and UDFs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/spark/">
+<meta property="og:image" content="https://marklearndata.com/comics/spark/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Spark.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/spark/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -18,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -30,40 +41,51 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Spark</span></h1>
-  <p class="lede">Partitions, the cluster, query plans, caching, joins, tuning, Spark SQL, window functions and UDFs.</p>
-    <p class="meta">9 stages · 10 lessons · 35 exercises · 47 quiz questions</p>
-  <p>The lessons of this course are not on this site: they come with the repo. Here you can <a href="../../comics/spark/">read the comic</a> and get the <a href="../../cheatsheets/#spark">cheat sheet</a>.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Spark</span></h1>
+      <p class="lede">Partitions, the cluster, query plans, caching, joins, tuning, Spark SQL, window functions and UDFs.</p>
+    </div>
+    <img src="../covers/spark.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">9 stages · 10 lessons · 35 exercises</p>
+      <a class="btn hand" href="https://markmentorship.com/#note">ask Mark for the repo&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/spark/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/spark/">cheat sheet</a></span>
+    </div>
+  </div>
+  <p>The lessons of this course are not on this site: they come with the repo.</p>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../sql/">SQL</a>, <a href="../python/">Python for data</a>, <a href="../docker/">Docker</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Docker, with memory for two 4 GB workers and the other containers</li>
       <li>uv and Python 3.10</li>
       <li>about 20 GB of free disk for the data, plus a few GB more</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
     <pre><code>uv sync
 docker compose up -d
 uv run spark-learn</code></pre>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -84,7 +106,7 @@ uv run spark-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

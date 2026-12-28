@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design a model in four steps | Learn Data</title>
+<meta name="description" content="Someone asks for numbers. Before you write SQL, answer four questions. This is Kimball’s order. The order matters. You cannot choose dimensions or measures...">
+<meta property="og:title" content="Design a model in four steps | Learn Data">
+<meta property="og:description" content="Someone asks for numbers. Before you write SQL, answer four questions. This is Kimball’s order. The order matters. You cannot choose dimensions or measures...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage9/design_process.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage9/design_process.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 20 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 20 of 20</nav>
   <article>
 <h1>Design a model in four steps</h1>
 <p>Someone asks for numbers. Before you write SQL, answer four questions.</p>
@@ -52,7 +65,7 @@
 <li><strong>Choose the measures.</strong> Which numbers are true at that grain?</li>
 </ol>
 <p>The order matters. You cannot choose dimensions or measures until you know what one row is.</p>
-<p><img alt="Four boxes in a row: process, grain, dimensions, measures. Under them the answers for payments: a guest pays; one row per payment; date, guest, listing version, kind; amount_vnd." src="../../images/stage9/design_process/01_four_steps.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/design_process/01_four_steps.webp"><img alt="Four boxes in a row: process, grain, dimensions, measures. Under them the answers for payments: a guest pays; one row per payment; date, guest, listing version, kind; amount_vnd." src="../../images/stage9/design_process/01_four_steps.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>A worked example: payments</h2>
 <p>The request: “How much money came in each month, and from whom?”</p>
 <ol>
@@ -149,52 +162,57 @@ FROM fct_bookings;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_05">
       <legend>1. What is the order of the four design steps?</legend>
-      <button type="button" class="choice"><b>a</b> Grain, process, measures, dimensions</button>
-      <button type="button" class="choice" data-correct><b>b</b> Process, grain, dimensions, measures</button>
-      <button type="button" class="choice"><b>c</b> Process, measures, grain, dimensions</button>
-      <button type="button" class="choice"><b>d</b> Dimensions, process, grain, measures</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Process, measures, grain, dimensions</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Grain, process, measures, dimensions</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Dimensions, process, grain, measures</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> Process, grain, dimensions, measures</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Pick the process, declare the grain, choose the dimensions, then the measures.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_06">
       <legend>2. Booking 2 has a deposit and a balance payment. What is the right grain for <code>fct_payments</code>?</legend>
-      <button type="button" class="choice"><b>a</b> One row per booking</button>
-      <button type="button" class="choice"><b>b</b> One row per guest per month</button>
-      <button type="button" class="choice" data-correct><b>c</b> One row per payment</button>
-      <button type="button" class="choice"><b>d</b> One row per kind of payment</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> One row per guest per month</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> One row per payment</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> One row per kind of payment</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> One row per booking</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The process is a guest paying, and each payment has its own date and kind. Booking 2 gets two rows.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_07">
       <legend>3. Your new fact table has a unique grain. Which further checks matter most?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Keys find their dimensions, and count and total match the source</button>
-      <button type="button" class="choice"><b>b</b> The table is sorted by date, and the columns are in alphabetical order</button>
-      <button type="button" class="choice"><b>c</b> The query runs without an error, and finishes in under a second</button>
-      <button type="button" class="choice"><b>d</b> The table has more columns than the source, and no column names repeat</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The table has more columns than the source, and no column names repeat</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> Keys find their dimensions, and count and total match the source</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> The query runs without an error, and finishes in under a second</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> The table is sorted by date, and the columns are in alphabetical order</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A unique grain can still hide lost rows and keys that point nowhere. Check the keys and reconcile with the source.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_08">
       <legend>4. A review belongs to a booking. Where should <code>fct_reviews</code> get its <code>guest_key</code> and <code>listing_key</code>?</legend>
-      <button type="button" class="choice"><b>a</b> From the listing version that was current on the day of the review</button>
-      <button type="button" class="choice"><b>b</b> From new numbers made with <code>row_number()</code> inside <code>fct_reviews</code></button>
-      <button type="button" class="choice"><b>c</b> From the current row of each dimension</button>
-      <button type="button" class="choice" data-correct><b>d</b> From <code>fct_bookings</code>, joined on <code>booking_id</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> From new numbers made with <code>row_number()</code> inside <code>fct_reviews</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> From the current row of each dimension</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> From the listing version that was current on the day of the review</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> From <code>fct_bookings</code>, joined on <code>booking_id</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>fct_bookings</code> already holds the guest and the listing version that was booked.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="one_big_table.html"><span>&larr; Previous</span> When one big table is fine</a><a rel="next" href="../../../dashboards/index.html"><span>Next course &rarr;</span> Dashboards and metrics</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/one_big_table.html"></i><i data-page="stage9/design_process.html" class="here"></i></span> <span>Stage 9 — One big table and a final build<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="one_big_table.html">&larr; previous<span class="sr">: When one big table is fine</span></a>
+    <a class="btn hand" rel="next" href="../../../dashboards/index.html"><span>next course:</span> Dashboards and metrics</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -215,7 +233,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

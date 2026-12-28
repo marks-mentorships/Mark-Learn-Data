@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code bundles: run Python from a bundle | Learn Data</title>
+<meta name="description" content="A code bundle packages code that is not SQL, such as Python, Java or Scala, as one object in a schema. You run it with EXECUTE CODE BUNDLE, and it runs on a...">
+<meta property="og:title" content="Code bundles: run Python from a bundle | Learn Data">
+<meta property="og:description" content="A code bundle packages code that is not SQL, such as Python, Java or Scala, as one object in a schema. You run it with EXECUTE CODE BUNDLE, and it runs on a...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage17/code_bundles.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage17/code_bundles.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 59 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 59 of 62</nav>
   <article>
 <h1>Code bundles: run Python from a bundle</h1>
 <p>A <strong>code bundle</strong> packages code that is not SQL, such as Python, Java or Scala, as one object in a schema. You run it with <code>EXECUTE CODE BUNDLE</code>, and it runs on a warehouse or on a compute pool. It is a way to ship a small program and run it on Snowflake without a stored procedure or a container of your own.</p>
@@ -77,7 +90,7 @@ CREATE OR REPLACE CODE BUNDLE LEARN_SNOWFLAKE.WORK.ORDER_REPORT
 </code></pre>
 <p>The <code>FROM</code> clause takes a stage path (an internal or temporary stage, not an external one) or a workspace path such as <code>'snow://workspace/"USER$"."PUBLIC"."my_private_workspace"/versions/live'</code>. The docs show whole workspaces as the workspace source and ask for a directory, so the course uses the stage form.</p>
 <p><code>CREATE CODE BUNDLE</code> also takes <code>IF NOT EXISTS</code> and <code>COMMENT</code>. A bundle is a snapshot: it keeps the files it was created from. If you fix <code>main.py</code> and <code>PUT</code> it again, the bundle still holds the old file. The exercise therefore uses <code>CREATE OR REPLACE</code>, so a re-run picks up your fix. <code>CREATE OR REPLACE</code> drops the grants on the bundle, and <code>COPY GRANTS</code> is not supported. The course grants nothing on the bundle, so nothing is lost. The catch-up file, which must not replace anything, uses <code>IF NOT EXISTS</code>.</p>
-<p><img alt="the folder order_report with code_bundle.yml and main.py is uploaded with PUT to the stage BUNDLES, CREATE CODE BUNDLE snapshots it as ORDER_REPORT, and EXECUTE CODE BUNDLE with ENTRYPOINT main.py:run returns a RETURN_VALUE and fills ORDER_REPORT_RESULT with 5 rows." src="../../images/stage17/code_bundles/bundle_flow.png" width="2000" height="1300" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage17/code_bundles/bundle_flow.webp"><img alt="the folder order_report with code_bundle.yml and main.py is uploaded with PUT to the stage BUNDLES, CREATE CODE BUNDLE snapshots it as ORDER_REPORT, and EXECUTE CODE BUNDLE with ENTRYPOINT main.py:run returns a RETURN_VALUE and fills ORDER_REPORT_RESULT with 5 rows." src="../../images/stage17/code_bundles/bundle_flow.webp" width="2000" height="1300" loading="lazy"></a></p>
 <h2>Run it</h2>
 <pre><code class="language-sql">EXECUTE CODE BUNDLE LEARN_SNOWFLAKE.WORK.ORDER_REPORT ENTRYPOINT = 'main.py:run';
 </code></pre>
@@ -152,14 +165,18 @@ GRANT USAGE ON CODE BUNDLE LEARN_SNOWFLAKE.WORK.ORDER_REPORT TO ROLE &lt;role&gt
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowpark_connect_for_spark.html"><span>&larr; Previous</span> Snowpark Connect: Spark code on Snowflake</a><a rel="next" href="postgres.html"><span>Next &rarr;</span> Snowflake Postgres</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage17/snowpark_connect_for_spark.html"></i><i data-page="stage17/code_bundles.html" class="here"></i><i data-page="stage17/postgres.html"></i><i data-page="stage17/ingestion_beyond_copy.html"></i><i data-page="stage17/apps_and_containers.html"></i></span> <span>Stage 17 — Beyond SQL<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="snowpark_connect_for_spark.html">&larr; previous<span class="sr">: Snowpark Connect: Spark code on Snowflake</span></a>
+    <a class="btn hand" rel="next" href="postgres.html"><span>next:</span> Snowflake Postgres</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -180,7 +197,7 @@ GRANT USAGE ON CODE BUNDLE LEARN_SNOWFLAKE.WORK.ORDER_REPORT TO ROLE &lt;role&gt
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

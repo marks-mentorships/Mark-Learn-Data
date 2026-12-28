@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP: hosts, clients and servers | Learn Data</title>
+<meta name="description" content="Before you start. This stage builds on Stage 4: your server ships with the check_sql guard and the prepare session settings ready-made, so finish that stage...">
+<meta property="og:title" content="MCP: hosts, clients and servers | Learn Data">
+<meta property="og:description" content="Before you start. This stage builds on Stage 4: your server ships with the check_sql guard and the prepare session settings ready-made, so finish that stage...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ai-agents/lessons/stage5/mcp_basics.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ai-agents/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic AI agents.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ai-agents/lessons/stage5/mcp_basics.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 16 of 23</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">AI agents</a> / lesson 16 of 23</nav>
   <article>
 <h1>MCP: hosts, clients and servers</h1>
 <blockquote>
@@ -76,7 +89,7 @@
 </tbody>
 </table>
 <p>The host is the part that holds the model. The server never sees the conversation: it gets a tool name and arguments, runs the tool and sends back a result. That split matters for safety, as you will see below.</p>
-<p><img alt="The host (Claude Code, Cursor or mcp_agent.py) holds Claude, the conversation and one ClientSession per server. Over stdio it sends tools/call with only {&quot;name&quot;: &quot;run_sql&quot;, &quot;arguments&quot;: {&quot;sql&quot;: &quot;SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS&quot;}} to mcp_server.py, whose MCPServer(&quot;learn-snowflake&quot;) offers describe_table and run_sql and never sees the conversation. The result comes back on stdout as text content holding {&quot;columns&quot;: [&quot;N&quot;], &quot;rows&quot;: [[99]]} and is_error False." src="../../images/stage5/mcp_basics/host_client_server.png" width="2000" height="1300" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/mcp_basics/host_client_server.webp"><img alt="The host (Claude Code, Cursor or mcp_agent.py) holds Claude, the conversation and one ClientSession per server. Over stdio it sends tools/call with only {&quot;name&quot;: &quot;run_sql&quot;, &quot;arguments&quot;: {&quot;sql&quot;: &quot;SELECT COUNT(*) FROM LEARN_SNOWFLAKE.RAW.RAW_ORDERS&quot;}} to mcp_server.py, whose MCPServer(&quot;learn-snowflake&quot;) offers describe_table and run_sql and never sees the conversation. The result comes back on stdout as text content holding {&quot;columns&quot;: [&quot;N&quot;], &quot;rows&quot;: [[99]]} and is_error False." src="../../images/stage5/mcp_basics/host_client_server.webp" width="2000" height="1300" loading="lazy"></a></p>
 <h2>Tools, resources and prompts</h2>
 <p>A server can offer three kinds of things, which the docs call primitives (<a href="https://modelcontextprotocol.io/docs/learn/architecture">architecture</a>):</p>
 <ul>
@@ -178,7 +191,7 @@ print(asyncio.run(count_tools(["python", "exercises/stage5/mcp_server.py"])))
 <li><strong>Guarding only <code>run_sql</code>.</strong> <code>describe_table</code> builds SQL from its argument, so it needs the guard too.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="A call goes from the host through the MCP client (ClientSession) and stdio into mcp_server.py. There run_sql(sql) calls check_sql(sql) first; if it is ok, get_conn() opens Snowflake on the first call, runs prepare and keeps the same _conn, and the query runs on LEARN_SNOWFLAKE.RAW as LEARN_READER with secondary roles NONE, warehouse LEARN_WH, a 30-second timeout and the query tag 'learn-mcp'. If it is blocked, the tool raises ToolError(f&quot;Query blocked: {reason}&quot;) and the client gets is_error=True with &quot;Error executing tool run_sql: Query blocked: first word DELETE is not allowed: ...&quot;." src="../../images/stage5/mcp_server/server_chain.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/mcp_server/server_chain.webp"><img alt="A call goes from the host through the MCP client (ClientSession) and stdio into mcp_server.py. There run_sql(sql) calls check_sql(sql) first; if it is ok, get_conn() opens Snowflake on the first call, runs prepare and keeps the same _conn, and the query runs on LEARN_SNOWFLAKE.RAW as LEARN_READER with secondary roles NONE, warehouse LEARN_WH, a 30-second timeout and the query tag 'learn-mcp'. If it is blocked, the tool raises ToolError(f&quot;Query blocked: {reason}&quot;) and the client gets is_error=True with &quot;Error executing tool run_sql: Query blocked: first word DELETE is not allowed: ...&quot;." src="../../images/stage5/mcp_server/server_chain.webp" width="2000" height="1250" loading="lazy"></a></p>
 <ol>
 <li>Open <code>exercises/stage5/mcp_server.py</code>. <code>mcp</code>, <code>check_sql</code>, <code>prepare</code>, <code>query</code>, <code>describe</code> and <code>list_tool_names</code> are ready-made. Write <code>get_conn</code>, then put <code>@mcp.tool()</code> on <code>run_sql</code> and <code>describe_table</code> and fill them in. Press <code>v</code>. The fixed check connects to your server in memory with a fake connection, calls both tools with allowed, blocked and failing SQL, and starts your file over stdio once to list its tools. The live check expects <code>describe_table, run_sql</code>.</li>
 <li>Try it by hand if you like: <code>uv run python exercises/stage5/mcp_server.py</code> starts the server and waits for JSON-RPC on standard input. Press <code>Ctrl+C</code> to stop it.</li>
@@ -193,14 +206,18 @@ print(asyncio.run(count_tools(["python", "exercises/stage5/mcp_server.py"])))
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/budgets_approval.html"><span>&larr; Previous</span> Budgets and approval</a><a rel="next" href="mcp_snowflake.html"><span>Next &rarr;</span> MCP in Claude Code, Cursor and Snowflake</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/mcp_basics.html" class="here"></i><i data-page="stage5/mcp_snowflake.html"></i></span> <span>Stage 5 — MCP<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage4/budgets_approval.html">&larr; previous<span class="sr">: Budgets and approval</span></a>
+    <a class="btn hand" rel="next" href="mcp_snowflake.html"><span>next:</span> MCP in Claude Code, Cursor and Snowflake</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -221,7 +238,7 @@ print(asyncio.run(count_tools(["python", "exercises/stage5/mcp_server.py"])))
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GROUP BY and HAVING | Learn Data</title>
+<meta name="description" content="An aggregate gives one value for all the rows. Linh wants one value per city, per status, per guest. GROUP BY city_id sorts the rows into one pile per city...">
+<meta property="og:title" content="GROUP BY and HAVING | Learn Data">
+<meta property="og:description" content="An aggregate gives one value for all the rows. Linh wants one value per city, per status, per guest. GROUP BY city_id sorts the rows into one pile per city...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/sql/lessons/stage3/group_by.html">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/sql/lessons/stage3/group_by.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -18,11 +29,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -30,17 +42,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 8 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">SQL</a> / lesson 8 of 20</nav>
   <article>
 <h1>GROUP BY and HAVING</h1>
 <h2>One pile per value</h2>
@@ -91,7 +104,7 @@ GROUP BY status;
 LINE 3: WHERE COUNT(*) &gt; 5
               ^^^^^^^^
 </code></pre>
-<p><img alt="Ten bookings, 205 to 214. WHERE guests &gt;= 2 stops three of them. GROUP BY status sorts the other seven into piles: completed 4, confirmed 2, cancelled 1. HAVING COUNT(*) &gt;= 2 stops the cancelled pile. The result has two rows." src="../../images/stage3/group_by/01_piles.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/group_by/01_piles.webp"><img alt="Ten bookings, 205 to 214. WHERE guests &gt;= 2 stops three of them. GROUP BY status sorts the other seven into piles: completed 4, confirmed 2, cancelled 1. HAVING COUNT(*) &gt;= 2 stops the cancelled pile. The result has two rows." src="../../images/stage3/group_by/01_piles.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>Here is one query with both, on ten bookings:</p>
 <pre><code class="language-sql">SELECT status, COUNT(*) AS bookings
 FROM bookings
@@ -194,52 +207,57 @@ ORDER BY city_id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_03">
       <legend>1. You want the guests with at least 9 completed bookings. Where do the two conditions go?</legend>
-      <button type="button" class="choice"><b>a</b> Both conditions in <code>WHERE</code>, joined with <code>AND</code></button>
-      <button type="button" class="choice"><b>b</b> Status in <code>HAVING</code>, the count in <code>WHERE</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> Status in <code>WHERE</code>, the count in <code>HAVING</code></button>
-      <button type="button" class="choice"><b>d</b> Both conditions in <code>HAVING</code>, joined with <code>AND</code></button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Both conditions in <code>WHERE</code>, joined with <code>AND</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Both conditions in <code>HAVING</code>, joined with <code>AND</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Status in <code>HAVING</code>, the count in <code>WHERE</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> Status in <code>WHERE</code>, the count in <code>HAVING</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> The status belongs to one booking, so <code>WHERE</code> filters it before grouping. The count belongs to a group, so it goes in <code>HAVING</code>. <code>WHERE</code> cannot contain <code>COUNT(*)</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_04">
       <legend>2. A query ends with <code>FROM bookings GROUP BY status</code>. Which <code>SELECT</code> list fails?</legend>
-      <button type="button" class="choice"><b>a</b> <code>status, COUNT(*)</code></button>
-      <button type="button" class="choice"><b>b</b> <code>status, MAX(user_id)</code></button>
-      <button type="button" class="choice"><b>c</b> <code>COUNT(DISTINCT user_id)</code></button>
-      <button type="button" class="choice" data-correct><b>d</b> <code>status, user_id</code></button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> <code>status, user_id</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>COUNT(DISTINCT user_id)</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>status, COUNT(*)</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>status, MAX(user_id)</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Each selected column must be in <code>GROUP BY</code> or inside an aggregate. A status group holds many users, so a bare <code>user_id</code> is an error.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_06">
       <legend>3. A group has 30 bookings and 12 are cancelled. What does <code>COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)</code> return?</legend>
-      <button type="button" class="choice"><b>a</b> 12</button>
-      <button type="button" class="choice" data-correct><b>b</b> 30</button>
-      <button type="button" class="choice"><b>c</b> 18</button>
-      <button type="button" class="choice"><b>d</b> 42</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> 30</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> 12</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> 18</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> 42</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>COUNT</code> counts every value that is not NULL, and 0 is not NULL. So all 30 rows count. Use <code>SUM</code> with the same <code>CASE</code> to get 12.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_07">
       <legend>4. In which order do these steps of a query logically run?</legend>
-      <button type="button" class="choice"><b>a</b> SELECT, WHERE, GROUP BY, HAVING</button>
-      <button type="button" class="choice"><b>b</b> GROUP BY, WHERE, HAVING, SELECT</button>
-      <button type="button" class="choice" data-correct><b>c</b> WHERE, GROUP BY, HAVING, SELECT</button>
-      <button type="button" class="choice"><b>d</b> WHERE, HAVING, GROUP BY, SELECT</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> GROUP BY, WHERE, HAVING, SELECT</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> WHERE, GROUP BY, HAVING, SELECT</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> WHERE, HAVING, GROUP BY, SELECT</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> SELECT, WHERE, GROUP BY, HAVING</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Rows are filtered, then grouped, then the groups are filtered, then the columns are computed.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="aggregates.html"><span>&larr; Previous</span> COUNT, SUM and AVG</a><a rel="next" href="../stage4/inner_join.html"><span>Next &rarr;</span> INNER JOIN: follow the keys</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/aggregates.html"></i><i data-page="stage3/group_by.html" class="here"></i></span> <span>Stage 3 — Aggregates and GROUP BY<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="aggregates.html">&larr; previous<span class="sr">: COUNT, SUM and AVG</span></a>
+    <a class="btn hand" rel="next" href="../stage4/inner_join.html"><span>next:</span> INNER JOIN: follow the keys</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -260,7 +278,7 @@ uv run sql-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

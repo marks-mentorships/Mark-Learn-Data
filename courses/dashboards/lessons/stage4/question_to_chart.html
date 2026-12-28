@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From question to chart | Learn Data</title>
+<meta name="description" content="An asks you for “a chart of bookings”. That is not enough to choose one. Ask what she wants to know, and say it as one question. The question picks the...">
+<meta property="og:title" content="From question to chart | Learn Data">
+<meta property="og:description" content="An asks you for “a chart of bookings”. That is not enough to choose one. Ask what she wants to know, and say it as one question. The question picks the...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/lessons/stage4/question_to_chart.html">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/lessons/stage4/question_to_chart.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 9 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Dashboards and metrics</a> / lesson 9 of 19</nav>
   <article>
 <h1>From question to chart</h1>
 <h2>Say the question first</h2>
@@ -86,7 +99,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Six small charts, each with its question: a line of daily visits in March, bars of March bookings by channel, stacked bars of bookings by city for five quarters, a scatter of daily visits and bookings, a histogram of daily visits, and a single number, 1,989 guests in March 2026." src="../../images/stage4/question_to_chart/01_six_questions.png" width="2070" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/question_to_chart/01_six_questions.webp"><img alt="Six small charts, each with its question: a line of daily visits in March, bars of March bookings by channel, stacked bars of bookings by city for five quarters, a scatter of daily visits and bookings, a histogram of daily visits, and a single number, 1,989 guests in March 2026." src="../../images/stage4/question_to_chart/01_six_questions.webp" width="2070" height="1200" loading="lazy"></a></p>
 <h2>Altair in one paragraph</h2>
 <p>This course draws charts with <strong>Altair</strong>, a Python library. You give it <strong>data</strong> (a DataFrame), a <strong>mark</strong> (the shape: <code>mark_line</code>, <code>mark_bar</code>) and <strong>encodings</strong> that connect columns to what you see: <code>x</code>, <code>y</code> and <code>color</code>. Each column has a type, written after a colon:</p>
 <ul>
@@ -157,44 +170,49 @@ st.altair_chart(chart)
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_01">
       <legend>1. Linh asks how daily visits moved over the last year. Which chart fits?</legend>
-      <button type="button" class="choice"><b>a</b> A pie with one slice for each day</button>
-      <button type="button" class="choice" data-correct><b>b</b> A line with the date on the x axis</button>
-      <button type="button" class="choice"><b>c</b> A histogram of the daily counts</button>
-      <button type="button" class="choice"><b>d</b> A scatter of visits against bookings</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> A line with the date on the x axis</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> A histogram of the daily counts</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> A pie with one slice for each day</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> A scatter of visits against bookings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The question is about change over time, so use a line on a time axis. A histogram shows how values are spread and loses the order of the days.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_02">
       <legend>2. Bao wants to rank the four channels by paid revenue for one month. Which chart fits?</legend>
-      <button type="button" class="choice"><b>a</b> A line that joins the four channels</button>
-      <button type="button" class="choice"><b>b</b> A histogram of all booking amounts</button>
-      <button type="button" class="choice"><b>c</b> A single number with the total only</button>
-      <button type="button" class="choice" data-correct><b>d</b> A bar chart sorted by the revenue</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> A line that joins the four channels</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> A single number with the total only</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> A histogram of all booking amounts</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> A bar chart sorted by the revenue</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Ranking compares categories, and sorted bars show the order at a glance. A line suggests that one channel leads into the next.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_05">
       <legend>3. In Altair, what do <code>:T</code>, <code>:Q</code> and <code>:N</code> mean after a column name?</legend>
-      <button type="button" class="choice"><b>a</b> Title, query and number</button>
-      <button type="button" class="choice" data-correct><b>b</b> Time, number and name</button>
-      <button type="button" class="choice"><b>c</b> Text, quarter and null</button>
-      <button type="button" class="choice"><b>d</b> Total, count and name</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Title, query and number</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Total, count and name</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Text, quarter and null</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> Time, number and name</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>:T</code> is time, <code>:Q</code> is a quantitative value (a number) and <code>:N</code> is a nominal value (a name).</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/guardrails.html"><span>&larr; Previous</span> Input metrics, output metrics and guardrails</a><a rel="next" href="honest_axes.html"><span>Next &rarr;</span> Honest axes and quiet colors</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/question_to_chart.html" class="here"></i><i data-page="stage4/honest_axes.html"></i></span> <span>Stage 4 — Choose the chart<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/guardrails.html">&larr; previous<span class="sr">: Input metrics, output metrics and guardrails</span></a>
+    <a class="btn hand" rel="next" href="honest_axes.html"><span>next:</span> Honest axes and quiet colors</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -215,7 +233,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

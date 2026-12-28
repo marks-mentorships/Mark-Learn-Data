@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rewriting history safely | Learn Data</title>
+<meta name="description" content="Git never edits a commit. It makes new commits with new hashes, moves your branch to them, and leaves the old ones behind. On your own laptop this is...">
+<meta property="og:title" content="Rewriting history safely | Learn Data">
+<meta property="og:description" content="Git never edits a commit. It makes new commits with new hashes, moves your branch to them, and leaves the old ones behind. On your own laptop this is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage8/rewrite_rules.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage8/rewrite_rules.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 41 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 41 of 53</nav>
   <article>
 <h1>Rewriting history safely</h1>
 <h2>Three commands, one effect</h2>
@@ -50,12 +63,12 @@
 <li><code>git rebase -i</code> squashes, rewords or drops commits.</li>
 </ul>
 <p>They all do the same thing under the hood. Git never edits a commit. It makes <strong>new commits</strong> with new hashes, moves your branch to them, and leaves the old ones behind.</p>
-<p><img alt="A table with three rows. git commit --amend turns ed259b9 into 4602840. git rebase main turns 5d904fe into dfe149f. git rebase -i HEAD~4 turns four commits into one, 9f01003. The old commits are drawn dashed, the new ones solid." src="../../images/stage8/rewrite_rules/01_new_hashes.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/rewrite_rules/01_new_hashes.webp"><img alt="A table with three rows. git commit --amend turns ed259b9 into 4602840. git rebase main turns 5d904fe into dfe149f. git rebase -i HEAD~4 turns four commits into one, 9f01003. The old commits are drawn dashed, the new ones solid." src="../../images/stage8/rewrite_rules/01_new_hashes.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>On your own laptop this is harmless. The danger starts when somebody else has the old commits.</p>
 <h2>The golden rule</h2>
 <p><strong>Never rewrite commits that other people have already pulled.</strong></p>
 <p>Say Sam pushed <code>a1f3c9d</code> and Priya pulled it and wrote her own commit on top of it. Now Sam rebases. His <code>Add search page</code> has a new hash. Priya still has the old one underneath her work.</p>
-<p><img alt="Priya's copy: Add about page, a1f3c9d Add search page, e72b0a4 Priya add styles. Sam's copy after a rebase: Add about page and a new 7be10c3 Add search page, with the old a1f3c9d drawn dashed. Notes: same message, different commits, git cannot tell which one is right." src="../../images/stage8/rewrite_rules/02_shared_history.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/rewrite_rules/02_shared_history.webp"><img alt="Priya's copy: Add about page, a1f3c9d Add search page, e72b0a4 Priya add styles. Sam's copy after a rebase: Add about page and a new 7be10c3 Add search page, with the old a1f3c9d drawn dashed. Notes: same message, different commits, git cannot tell which one is right." src="../../images/stage8/rewrite_rules/02_shared_history.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Both histories have a commit called “Add search page”, but they are different commits. When they meet again, Git sees two histories that disagree. Merging them brings back duplicate commits, conflicts and a confusing log. Fixing it costs a teammate an hour.</p>
 <p>A simple map:</p>
 <table>
@@ -94,7 +107,7 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 <li><strong><code>--force</code></strong> overwrites the remote branch with yours, no questions asked.</li>
 <li><strong><code>--force-with-lease</code></strong> overwrites it only if the remote branch is still <strong>what you last saw</strong>. If somebody pushed in the meantime, it refuses.</li>
 </ul>
-<p><img alt="Two panels. git push --force: GitHub has Sam rebased and Priya fix typo. Sam, who has not fetched, forces 8c20ab1 and Priya's commit is gone. git push --force-with-lease: same start, but the push is refused with stale info, and Sam must fetch, rebase again and push." src="../../images/stage8/rewrite_rules/03_force.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/rewrite_rules/03_force.webp"><img alt="Two panels. git push --force: GitHub has Sam rebased and Priya fix typo. Sam, who has not fetched, forces 8c20ab1 and Priya's commit is gone. git push --force-with-lease: same start, but the push is refused with stale info, and Sam must fetch, rebase again and push." src="../../images/stage8/rewrite_rules/03_force.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>When the lease fails, you see:</p>
 <pre><code class="language-text"> ! [rejected]        add-search -&gt; add-search (stale info)
 </code></pre>
@@ -106,7 +119,7 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
 </ul>
 <h2>The way back</h2>
 <p>A rewrite feels risky because you cannot see the old commits. They are still there.</p>
-<p><img alt="After git rebase main: add-search points at c56796d and dfe149f after Add footer, with HEAD. Below, the old commits 5d904fe and b9964cd drawn dashed, with a label ORIG_HEAD pointing at the old tip. A blue note says git reset --hard ORIG_HEAD puts add-search back." src="../../images/stage8/rewrite_rules/04_way_back.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/rewrite_rules/04_way_back.webp"><img alt="After git rebase main: add-search points at c56796d and dfe149f after Add footer, with HEAD. Below, the old commits 5d904fe and b9964cd drawn dashed, with a label ORIG_HEAD pointing at the old tip. A blue note says git reset --hard ORIG_HEAD puts add-search back." src="../../images/stage8/rewrite_rules/04_way_back.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Right after a rebase (or a merge, pull or reset), Git saves where <code>HEAD</code> was in a name called <strong><code>ORIG_HEAD</code></strong>. To undo the rebase you just made:</p>
 <pre><code class="language-bash">git reset --hard ORIG_HEAD
 </code></pre>
@@ -124,36 +137,41 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_11">
       <legend>1. You rebased <code>add-search</code>, which only you use, after pushing it. A plain <code>git push</code> is rejected. What is the safe fix?</legend>
-      <button type="button" class="choice"><b>a</b> <code>git push --force</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>git push --force-with-lease</code></button>
-      <button type="button" class="choice"><b>c</b> Delete the branch on GitHub and rename it</button>
-      <button type="button" class="choice"><b>d</b> <code>git pull</code>, then merge the old commits back</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>git pull</code>, then merge the old commits back</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Delete the branch on GitHub and rename it</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>git push --force-with-lease</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>git push --force</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Your rewritten branch no longer continues what GitHub has, so a forced push is needed. <code>--force-with-lease</code> refuses if somebody pushed to the branch since you last fetched. Plain <code>--force</code> would erase their work.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_12">
       <legend>2. Which commits are safe to rewrite with amend or rebase?</legend>
-      <button type="button" class="choice"><b>a</b> Any commit on <code>main</code>, once all the tests pass</button>
-      <button type="button" class="choice"><b>b</b> Commits that your teammates have already pulled</button>
-      <button type="button" class="choice" data-correct><b>c</b> Commits only you have, such as unpushed ones</button>
-      <button type="button" class="choice"><b>d</b> Only the very first commit of a whole project</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Only the very first commit of a whole project</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Commits only you have, such as unpushed ones</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Any commit on <code>main</code>, once all the tests pass</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Commits that your teammates have already pulled</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Rewriting makes new commits with new hashes. If nobody else has the old ones, nothing breaks. Once teammates build on them, rewriting forces everyone to untangle two histories.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="cherry_pick.html"><span>&larr; Previous</span> git cherry-pick: copy one commit</a><a rel="next" href="../stage9/reflog_rescue.html"><span>Next &rarr;</span> git reflog: get back a lost commit</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/stash_work.html"></i><i data-page="stage8/rebase_branch.html"></i><i data-page="stage8/squash_commits.html"></i><i data-page="stage8/cherry_pick.html"></i><i data-page="stage8/rewrite_rules.html" class="here"></i></span> <span>Stage 8 — Clean history<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="cherry_pick.html">&larr; previous<span class="sr">: git cherry-pick: copy one commit</span></a>
+    <a class="btn hand" rel="next" href="../stage9/reflog_rescue.html"><span>next:</span> git reflog: get back a lost commit</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -174,7 +192,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

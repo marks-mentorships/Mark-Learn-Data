@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open a pull request | Learn Data</title>
+<meta name="description" content="A pull request needs a branch on GitHub. The push prints a few lines. The first line is GitHub offering you a link to open the PR. The last line confirms -u...">
+<meta property="og:title" content="Open a pull request | Learn Data">
+<meta property="og:description" content="A pull request needs a branch on GitHub. The push prints a few lines. The first line is GitHub offering you a link to open the PR. The last line confirms -u...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage7/first_pr.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage7/first_pr.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 33 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 33 of 53</nav>
   <article>
 <h1>Open a pull request</h1>
 <h2>Push the branch first</h2>
@@ -60,7 +73,7 @@ remote:      https://github.com/your-name/git-learn-practice/pull/new/add-about
 branch 'add-about' set up to track 'origin/add-about'.
 </code></pre>
 <p>The first line is GitHub offering you a link to open the PR. The last line confirms <code>-u</code> worked.</p>
-<p><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/01_push_branch.webp"><img alt="Two boxes. On your computer, commit boxes 7d21b0c main and e09a4d2 add-about. On GitHub (origin), the same two commits after a blue arrow labelled git push -u origin add-about, with the add-about commit highlighted." src="../../images/stage7/first_pr/01_push_branch.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Open the PR with <code>gh</code></h2>
 <p>From the branch, run:</p>
 <pre><code class="language-bash">gh pr create --title "Add about page" --body "Adds about.md with a short description of the repo."
@@ -75,7 +88,7 @@ branch 'add-about' set up to track 'origin/add-about'.
 
 https://github.com/your-name/git-learn-practice/pull/1
 </code></pre>
-<p><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/02_gh_pr_create.webp"><img alt="A terminal with the command gh pr create --title &quot;Add about page&quot; --body &quot;Adds about.md.&quot; and its output, ending in the address https://github.com/your-name/git-learn-practice/pull/1, with a blue arrow from the label &quot;the PR number&quot; to the 1." src="../../images/stage7/first_pr/02_gh_pr_create.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Without <code>--title</code> and <code>--body</code>, <code>gh</code> asks you for both in the terminal. <code>--fill</code> copies them from your commit message, which suits a one-commit PR. <code>--draft</code> opens the PR as a draft, a PR marked “not ready for review yet”.</p>
 <p>See what you made:</p>
 <pre><code class="language-bash">gh pr list
@@ -90,7 +103,7 @@ ID  TITLE           BRANCH     CREATED AT
 <p><strong>Mac:</strong> run <code>gh browse</code> to open the repo page.</p>
 <p><strong>WSL:</strong> run <code>gh browse -n</code> and open the address it prints in Windows.</p>
 <p>If the banner is gone, go to the <strong>Pull requests</strong> tab and press <strong>New pull request</strong>. Pick <code>add-about</code> as the compare branch.</p>
-<p><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/first_pr/03_banner.webp"><img alt="A repo page on GitHub with a banner &quot;add-about had recent pushes 1 minute ago&quot; and a highlighted button Compare &amp; pull request, with a note that if the banner is gone you use the Pull requests tab and New pull request." src="../../images/stage7/first_pr/03_banner.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Both ways give the same PR. Use whichever you prefer.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -111,36 +124,41 @@ ID  TITLE           BRANCH     CREATED AT
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_02">
       <legend>1. You push a brand new branch <code>add-about</code> for the first time. Which command also links it to <code>origin/add-about</code>?</legend>
-      <button type="button" class="choice"><b>a</b> <code>git push origin add-about</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git push --force origin add-about</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>git push -u origin add-about</code></button>
-      <button type="button" class="choice"><b>d</b> <code>git pull origin add-about</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>git push -u origin add-about</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>git push origin add-about</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>git push --force origin add-about</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> <code>git pull origin add-about</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>-u</code> (<code>--set-upstream</code>) sets the link between your local branch and the remote one. After that, plain <code>git push</code> and <code>git pull</code> on that branch know where to go.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>2. In a terminal, you run <code>gh pr create</code> from a branch you never pushed. What does <code>gh</code> do?</legend>
-      <button type="button" class="choice"><b>a</b> It stops and tells you to run <code>git push</code> yourself before trying again</button>
-      <button type="button" class="choice"><b>b</b> It creates the PR first and pushes the branch afterwards on its own</button>
-      <button type="button" class="choice" data-correct><b>c</b> It asks where to push the branch, pushes it, then opens the PR</button>
-      <button type="button" class="choice"><b>d</b> It asks you to pick a new base branch, then opens the PR for you</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> It asks where to push the branch, pushes it, then opens the PR</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> It asks you to pick a new base branch, then opens the PR for you</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> It creates the PR first and pushes the branch afterwards on its own</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It stops and tells you to run <code>git push</code> yourself before trying again</button>
       <p class="why" tabindex="-1" hidden><strong></strong> GitHub can only see what is on <code>origin</code>. So <code>gh</code> asks &quot;Where should we push the 'add-about' branch?&quot;, pushes it, and then opens the PR. It prints &quot;you must first push the current branch&quot; only when it cannot ask, for example in a script.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="github_flow.html"><span>&larr; Previous</span> The GitHub flow</a><a rel="next" href="merge_pr.html"><span>Next &rarr;</span> Merge a pull request</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/github_flow.html"></i><i data-page="stage7/first_pr.html" class="here"></i><i data-page="stage7/merge_pr.html"></i><i data-page="stage7/close_issue.html"></i><i data-page="stage7/merge_buttons.html"></i></span> <span>Stage 7 — Pull requests<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="github_flow.html">&larr; previous<span class="sr">: The GitHub flow</span></a>
+    <a class="btn hand" rel="next" href="merge_pr.html"><span>next:</span> Merge a pull request</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -161,7 +179,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

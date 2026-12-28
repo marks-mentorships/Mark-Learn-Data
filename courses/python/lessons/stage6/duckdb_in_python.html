@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL inside Python | Learn Data</title>
+<meta name="description" content="DuckDB is a database that runs inside your program. It is a library: code that you import, like pandas. There is no server to start and no password...">
+<meta property="og:title" content="SQL inside Python | Learn Data">
+<meta property="og:description" content="DuckDB is a database that runs inside your program. It is a library: code that you import, like pandas. There is no server to start and no password...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage6/duckdb_in_python.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage6/duckdb_in_python.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 15 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 15 of 21</nav>
   <article>
 <h1>SQL inside Python</h1>
 <h2>A database inside your script</h2>
@@ -56,7 +69,7 @@ print(duckdb.sql("SELECT 2 + 3 AS total"))
 └───────┘
 </code></pre>
 <p><code>duckdb.sql(...)</code> takes SQL as text. <code>print</code> shows the result as a small table, with the type of each column under its name.</p>
-<p><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/duckdb_in_python/01_inside_your_script.webp"><img alt="A Python script report.py with DuckDB inside it. A CSV file, a Parquet file and a DataFrame go in. A list of tuples, a DataFrame and a new file come out." src="../../images/stage6/duckdb_in_python/01_inside_your_script.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>To try the code on this page, save it in a file such as <code>workspace/try.py</code>. Run it from the course folder:</p>
 <pre><code class="language-bash">mkdir -p workspace
 python workspace/try.py
@@ -220,52 +233,57 @@ print(result.df())
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_01">
       <legend>1. What do you need before <code>duckdb.sql(&quot;SELECT 1&quot;)</code> works in your script?</legend>
-      <button type="button" class="choice"><b>a</b> A DuckDB server running on your machine</button>
-      <button type="button" class="choice" data-correct><b>b</b> The library installed and imported</button>
-      <button type="button" class="choice"><b>c</b> A user name and a password</button>
-      <button type="button" class="choice"><b>d</b> A database file made in advance</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> A user name and a password</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> A database file made in advance</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> The library installed and imported</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> A DuckDB server running on your machine</button>
       <p class="why" tabindex="-1" hidden><strong></strong> DuckDB is a library that runs inside your program. <code>import duckdb</code> is enough: no server, no password, and no file unless you want to keep tables.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_02">
       <legend>2. A variable <code>guests</code> holds a pandas DataFrame. How does <code>duckdb.sql</code> count its rows?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>SELECT COUNT(*) FROM guests</code></button>
-      <button type="button" class="choice"><b>b</b> <code>SELECT COUNT(*) FROM 'guests.csv'</code></button>
-      <button type="button" class="choice"><b>c</b> <code>SELECT COUNT(*) FROM $guests</code></button>
-      <button type="button" class="choice"><b>d</b> <code>SELECT COUNT(*) FROM {guests}</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> <code>SELECT COUNT(*) FROM guests</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>SELECT COUNT(*) FROM {guests}</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>SELECT COUNT(*) FROM 'guests.csv'</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> <code>SELECT COUNT(*) FROM $guests</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> DuckDB reads a DataFrame by the name of the Python variable. A name that ends in <code>.csv</code> makes DuckDB look for a file, and <code>$</code> is for values, not for tables.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_03">
       <legend>3. A user types a city name. Why pass it in <code>params</code> instead of putting it into the SQL with an f-string?</legend>
-      <button type="button" class="choice"><b>a</b> An f-string cannot hold text over several lines</button>
-      <button type="button" class="choice"><b>b</b> <code>params</code> makes DuckDB skip the <code>WHERE</code> clause</button>
-      <button type="button" class="choice" data-correct><b>c</b> The text can change the query</button>
-      <button type="button" class="choice"><b>d</b> <code>params</code> turns the city name into capital letters</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>params</code> turns the city name into capital letters</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> The text can change the query</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> An f-string cannot hold text over several lines</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>params</code> makes DuckDB skip the <code>WHERE</code> clause</button>
       <p class="why" tabindex="-1" hidden><strong></strong> With an f-string the text becomes part of the SQL. A quote breaks the query, and <code>x' OR '1'='1</code> matches every row. This is SQL injection. A parameter is always treated as a value.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_04">
       <legend>4. <code>result = duckdb.sql(&quot;SELECT city FROM 'data/listings.csv'&quot;)</code>. What does <code>result.fetchall()</code> give you?</legend>
-      <button type="button" class="choice"><b>a</b> A pandas DataFrame with one column</button>
-      <button type="button" class="choice"><b>b</b> A list of city names as plain text</button>
-      <button type="button" class="choice"><b>c</b> A printed table and nothing else</button>
-      <button type="button" class="choice" data-correct><b>d</b> A list with one tuple per row</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> A pandas DataFrame with one column</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> A printed table and nothing else</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> A list of city names as plain text</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> A list with one tuple per row</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>.fetchall()</code> returns a list of tuples, also when there is only one column: <code>[('Hanoi',), ...]</code>. <code>.df()</code> returns a DataFrame.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/cleaning.html"><span>&larr; Previous</span> Cleaning a raw file</a><a rel="next" href="database_files.html"><span>Next &rarr;</span> Keeping tables in a file</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/duckdb_in_python.html" class="here"></i><i data-page="stage6/database_files.html"></i></span> <span>Stage 6 — DuckDB from Python<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage5/cleaning.html">&larr; previous<span class="sr">: Cleaning a raw file</span></a>
+    <a class="btn hand" rel="next" href="database_files.html"><span>next:</span> Keeping tables in a file</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -286,7 +304,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

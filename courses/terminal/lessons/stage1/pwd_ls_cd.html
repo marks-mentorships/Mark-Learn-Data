@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navigate: pwd, ls and cd | Learn Data</title>
+<meta name="description" content="You already know how to move around your computer with Finder (Mac) or File Explorer (Windows): you double-click folders to open them and look at what is...">
+<meta property="og:title" content="Navigate: pwd, ls and cd | Learn Data">
+<meta property="og:description" content="You already know how to move around your computer with Finder (Mac) or File Explorer (Windows): you double-click folders to open them and look at what is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage1/pwd_ls_cd.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage1/pwd_ls_cd.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 4 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 4 of 36</nav>
   <article>
 <h1>Navigate: <code>pwd</code>, <code>ls</code> and <code>cd</code></h1>
 <h2>The terminal is a text-only file explorer</h2>
@@ -72,7 +85,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Nested boxes showing folders inside folders: Users contains sam, which contains projects, which holds photos, documents, music and notes.txt. A blue arrow marks projects as you are here, and captions say pwd shows where I am, ls shows what is here, cd goes there." src="../../images/stage1/pwd_ls_cd/01_folders_inside.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/01_folders_inside.webp"><img alt="Nested boxes showing folders inside folders: Users contains sam, which contains projects, which holds photos, documents, music and notes.txt. A blue arrow marks projects as you are here, and captions say pwd shows where I am, ls shows what is here, cd goes there." src="../../images/stage1/pwd_ls_cd/01_folders_inside.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>How to read the examples</h2>
 <p>Lines that start with <code>$</code> show something you type. <strong>Do not type the <code>$</code></strong>, it is just the prompt. The lines under it are what the terminal prints back.</p>
 <p>Press <strong>Enter</strong> after every command to run it.</p>
@@ -82,13 +95,13 @@
 </code></pre>
 <p>The answer is a <strong>path</strong>: a list of folders separated by <code>/</code>. Read it from left to right: start at the top (<code>/</code>), go into <code>Users</code>, then <code>sam</code>, then <code>projects</code>.</p>
 <p>On Windows with WSL the path looks like <code>/home/sam/projects</code>. Same idea.</p>
-<p><img alt="The path /Users/sam/projects drawn as boxes from the root slash down through Users, sam and projects with a blue you are here arrow, and the WSL version /home/sam/projects below it." src="../../images/stage1/pwd_ls_cd/02_pwd_path.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/02_pwd_path.webp"><img alt="The path /Users/sam/projects drawn as boxes from the root slash down through Users, sam and projects with a blue you are here arrow, and the WSL version /home/sam/projects below it." src="../../images/stage1/pwd_ls_cd/02_pwd_path.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2><code>ls</code> — what is here?</h2>
 <pre><code class="language-bash">$ ls
 photos    documents    music    notes.txt
 </code></pre>
 <p>You see the names of the files and folders inside the current folder. <code>ls</code> only looks. It never changes anything.</p>
-<p><img alt="A terminal running ls whose output photos, documents and music is circled as folders and notes.txt is circled in blue as a file, with a note that ls only looks and changes nothing." src="../../images/stage1/pwd_ls_cd/03_ls_output.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/03_ls_output.webp"><img alt="A terminal running ls whose output photos, documents and music is circled as folders and notes.txt is circled in blue as a file, with a note that ls only looks and changes nothing." src="../../images/stage1/pwd_ls_cd/03_ls_output.webp" width="2000" height="800" loading="lazy"></a></p>
 <h2><code>cd</code> — go into a folder</h2>
 <pre><code class="language-bash">$ cd documents
 $ pwd
@@ -106,7 +119,7 @@ $ cd ..
 $ pwd
 /Users/sam/projects/documents
 </code></pre>
-<p><img alt="Three paths stacked: /Users/sam/projects, then after cd documents the path gains documents, then after cd school it gains school; a blue arrow labeled cd dot dot climbs back up to the documents path." src="../../images/stage1/pwd_ls_cd/04_cd_down_up.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/04_cd_down_up.webp"><img alt="Three paths stacked: /Users/sam/projects, then after cd documents the path gains documents, then after cd school it gains school; a blue arrow labeled cd dot dot climbs back up to the documents path." src="../../images/stage1/pwd_ls_cd/04_cd_down_up.webp" width="2000" height="950" loading="lazy"></a></p>
 <p>Three more shortcuts to remember:</p>
 <table>
 <thead>
@@ -130,13 +143,13 @@ $ pwd
 </tr>
 </tbody>
 </table>
-<p><img alt="A vertical chain sam, projects, documents, school with school highlighted as you are here. A blue arrow labeled cd dot dot goes up one level, and a long arrow labeled cd tilde, or just cd, goes all the way to sam, the home folder." src="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.webp"><img alt="A vertical chain sam, projects, documents, school with school highlighted as you are here. A blue arrow labeled cd dot dot goes up one level, and a long arrow labeled cd tilde, or just cd, goes all the way to sam, the home folder." src="../../images/stage1/pwd_ls_cd/05_cd_shortcuts.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Two tricks that save lots of typing</h2>
 <ul>
 <li><strong>Tab completion.</strong> Type the first few letters of a name and press <strong>Tab</strong>. The terminal finishes the name for you. Press Tab twice to see all the options.</li>
 <li><strong>Up arrow.</strong> Press the <strong>Up arrow</strong> key to bring back the previous command. Press it again to go further back.</li>
 </ul>
-<p><img alt="A happy stick figure beside two examples: typing cd doc then pressing Tab gives cd documents/, and pressing the up arrow key brings back the last command, cd documents." src="../../images/stage1/pwd_ls_cd/06_tab_up.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/pwd_ls_cd/06_tab_up.webp"><img alt="A happy stick figure beside two examples: typing cd doc then pressing Tab gives cd documents/, and pressing the up arrow key brings back the last command, cd documents." src="../../images/stage1/pwd_ls_cd/06_tab_up.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>cd: no such file or directory</code></strong>: you misspelled the name, or the folder is not inside the current folder. Run <code>ls</code> to see what is really there.</li>
@@ -154,18 +167,24 @@ $ pwd
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/wsl_install.html"><span>&larr; Previous</span> Windows setup: WSL, Ubuntu and Windows Terminal</a><a rel="next" href="paths.html"><span>Next &rarr;</span> Paths: absolute, relative and the shortcuts ~ . ..</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/pwd_ls_cd.html" class="here"></i><i data-page="stage1/paths.html"></i><i data-page="stage1/hidden_files.html"></i><i data-page="stage1/shortcuts.html"></i><i data-page="stage1/find_the_secret.html"></i></span> <span>Stage 1 — Navigate<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/wsl_install.html">&larr; previous<span class="sr">: Windows setup: WSL, Ubuntu and Windows Terminal</span></a>
+    <a class="btn-quiet" rel="prev" href="../stage0/mac_terminal.html" hidden>&larr; previous<span class="sr">: Mac setup: Terminal, zsh and Xcode tools</span></a>
+    <a class="btn-quiet" rel="prev" href="../stage0/welcome.html" hidden>&larr; previous<span class="sr">: Welcome to the terminal</span></a>
+    <a class="btn hand" rel="next" href="paths.html"><span>next:</span> Paths: absolute, relative and the shortcuts ~ . ..</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -186,7 +205,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

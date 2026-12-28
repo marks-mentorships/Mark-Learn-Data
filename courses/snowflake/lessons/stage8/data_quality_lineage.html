@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data quality and lineage | Learn Data</title>
+<meta name="description" content="Governance is also knowing whether the data is right and where it came from. Snowflake measures quality with data metric functions and records lineage in two...">
+<meta property="og:title" content="Data quality and lineage | Learn Data">
+<meta property="og:description" content="Governance is also knowing whether the data is right and where it came from. Snowflake measures quality with data metric functions and records lineage in two...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage8/data_quality_lineage.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage8/data_quality_lineage.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 31 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 31 of 62</nav>
   <article>
 <h1>Data quality and lineage</h1>
 <p>Governance is also knowing whether the data is right and where it came from. Snowflake measures quality with <strong>data metric functions</strong> and records lineage in two <code>ACCOUNT_USAGE</code> views: who read and wrote what, and which object depends on which.</p>
@@ -124,7 +137,7 @@ ALTER TABLE my_db.my_schema.customers
    AND REFERENCED_OBJECT_NAME = 'RAW_ORDERS';
 </code></pre>
 <p>It has the same latency of up to 3 hours. If you built the dbt models in Stage 7, it lists the staging view <code>STG_ORDERS</code> in each dbt schema as depending on <code>RAW_ORDERS</code>.</p>
-<p><img alt="A view such as STG_ORDERS on RAW_ORDERS appears in OBJECT_DEPENDENCIES; ORDERS_GOV, a CREATE TABLE AS SELECT copy, appears only in ACCESS_HISTORY. Data metric functions are not available on trial accounts." src="../../images/stage8/data_quality_lineage/lineage.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/data_quality_lineage/lineage.webp"><img alt="A view such as STG_ORDERS on RAW_ORDERS appears in OBJECT_DEPENDENCIES; ORDERS_GOV, a CREATE TABLE AS SELECT copy, appears only in ACCESS_HISTORY. Data metric functions are not available on trial accounts." src="../../images/stage8/data_quality_lineage/lineage.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Common pitfalls</h2>
 <ul>
 <li><strong>Trying DMFs on the trial.</strong> Trial accounts do not support them. Use a paid Enterprise account.</li>
@@ -151,14 +164,18 @@ ALTER TABLE my_db.my_schema.customers
 <li><code>OBJECT_DEPENDENCIES</code>: https://docs.snowflake.com/en/sql-reference/account-usage/object_dependencies</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="tags_classification.html"><span>&larr; Previous</span> Tags and classification</a><a rel="next" href="../stage9/query_profile.html"><span>Next &rarr;</span> Reading a query profile</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/masking_policies.html"></i><i data-page="stage8/row_access.html"></i><i data-page="stage8/tags_classification.html"></i><i data-page="stage8/data_quality_lineage.html" class="here"></i></span> <span>Stage 8 — Governance<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="tags_classification.html">&larr; previous<span class="sr">: Tags and classification</span></a>
+    <a class="btn hand" rel="next" href="../stage9/query_profile.html"><span>next:</span> Reading a query profile</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -179,7 +196,7 @@ ALTER TABLE my_db.my_schema.customers
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

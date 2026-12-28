@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Requests, answers and status codes | Learn Data</title>
+<meta name="description" content="In stage 0 you asked the booking API with curl. Now An asks it from Python. A pipeline has to notice a bad answer without you watching. An answer has three...">
+<meta property="og:title" content="Requests, answers and status codes | Learn Data">
+<meta property="og:description" content="In stage 0 you asked the booking API with curl. Now An asks it from Python. A pipeline has to notice a bad answer without you watching. An answer has three...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/lessons/stage2/http_requests.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/lessons/stage2/http_requests.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,22 +41,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 5 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Ingestion</a> / lesson 5 of 19</nav>
   <article>
 <h1>Requests, answers and status codes</h1>
 <p>In stage 0 you asked the booking API with <code>curl</code>. Now An asks it from Python. A pipeline has to notice a bad answer without you watching.</p>
 <h2>A request and an answer</h2>
-<p><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/http_requests/01_request_and_answer.webp"><img alt="An sends GET /v2/bookings?limit=1 with an Authorization header to the booking API. The answer comes back as 200 OK, circled, followed by a data list." src="../../images/stage2/http_requests/01_request_and_answer.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>A <strong>request</strong> has four parts:</p>
 <ul>
 <li><strong>Method:</strong> what you want to do. <code>GET</code> means “give me”.</li>
@@ -184,52 +197,57 @@ if token is None:
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_01">
       <legend>1. You call <code>requests.get(url, params={&quot;page&quot;: 3, &quot;per_page&quot;: 10}, timeout=10)</code>. Where do <code>page</code> and <code>per_page</code> go?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> In the address, after a <code>?</code>, joined with <code>&amp;</code></button>
-      <button type="button" class="choice"><b>b</b> In the headers of the request, one header for each value</button>
-      <button type="button" class="choice"><b>c</b> In the body of the answer, next to the data list</button>
-      <button type="button" class="choice"><b>d</b> In environment variables that the server reads later</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> In the headers of the request, one header for each value</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> In environment variables that the server reads later</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> In the body of the answer, next to the data list</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> In the address, after a <code>?</code>, joined with <code>&amp;</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>params=</code> builds the query part of the address: <code>?page=3&amp;per_page=10</code>. Headers are set with <code>headers=</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_02">
       <legend>2. The API accepts your connection and then never answers. Your <code>requests.get</code> call has no <code>timeout=</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> requests gives up after its default of 10 seconds</button>
-      <button type="button" class="choice" data-correct><b>b</b> The call can wait forever, and the run hangs</button>
-      <button type="button" class="choice"><b>c</b> requests returns an empty answer with status 200</button>
-      <button type="button" class="choice"><b>d</b> The call is sent again until the server replies</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> requests gives up after its default of 10 seconds</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> The call is sent again until the server replies</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> requests returns an empty answer with status 200</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> The call can wait forever, and the run hangs</button>
       <p class="why" tabindex="-1" hidden><strong></strong> requests has no timeout of its own. With <code>timeout=10</code> the call raises an error after 10 silent seconds.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_03">
       <legend>3. The API answers 500. Your code calls <code>response.raise_for_status()</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> It sends the request again and returns the new answer</button>
-      <button type="button" class="choice"><b>b</b> It returns <code>False</code>, and your code continues on the next line</button>
-      <button type="button" class="choice" data-correct><b>c</b> It raises <code>requests.HTTPError</code></button>
-      <button type="button" class="choice"><b>d</b> It replaces the body with an empty list</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> It sends the request again and returns the new answer</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> It raises <code>requests.HTTPError</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It replaces the body with an empty list</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It returns <code>False</code>, and your code continues on the next line</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>raise_for_status()</code> raises for 4xx and 5xx codes and does nothing for 200. It never retries.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_04">
       <legend>4. An gets a real API key from Tuan. Where should it go?</legend>
-      <button type="button" class="choice"><b>a</b> In a variable at the top of the pipeline file, so it is easy to find</button>
-      <button type="button" class="choice"><b>b</b> In a comment in the code, so the next person can use it</button>
-      <button type="button" class="choice"><b>c</b> In the address, so it shows up in every server log</button>
-      <button type="button" class="choice" data-correct><b>d</b> In an environment variable that the code reads</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> In the address, so it shows up in every server log</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> In an environment variable that the code reads</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> In a variable at the top of the pipeline file, so it is easy to find</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> In a comment in the code, so the next person can use it</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A key in code goes into git and stays in its history. Read it from the environment and send it in the <code>Authorization</code> header.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/json_files.html"><span>&larr; Previous</span> JSON, JSON Lines and folders of files</a><a rel="next" href="pagination.html"><span>Next &rarr;</span> Getting all the pages</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/http_requests.html" class="here"></i><i data-page="stage2/pagination.html"></i></span> <span>Stage 2 — Extract from an API<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/json_files.html">&larr; previous<span class="sr">: JSON, JSON Lines and folders of files</span></a>
+    <a class="btn hand" rel="next" href="pagination.html"><span>next:</span> Getting all the pages</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -250,7 +268,7 @@ uv run ingestion-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>git init and git status | Learn Data</title>
+<meta name="description" content="A repository (or repo) is a project folder that Git is watching. Git keeps the history of the folder in a hidden folder inside it, called .git. You never...">
+<meta property="og:title" content="git init and git status | Learn Data">
+<meta property="og:description" content="A repository (or repo) is a project folder that Git is watching. Git keeps the history of the folder in a hidden folder inside it, called .git. You never...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage1/git_init.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage1/git_init.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 5 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 5 of 53</nav>
   <article>
 <h1>git init and git status</h1>
 <h2>What is a repository?</h2>
@@ -49,7 +62,7 @@
 <li>The <code>.git</code> folder holds every saved snapshot (commit), the branch names, and the repo’s settings.</li>
 <li>Delete <code>.git</code> and the folder is just a normal folder again. The history is gone, the files stay.</li>
 </ul>
-<p><img alt="A project folder with three files and a highlighted hidden .git folder, with an arrow to a box that lists what .git holds: HEAD, config, objects and refs." src="../../images/stage1/git_init/01_hidden_git.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/git_init/01_hidden_git.webp"><img alt="A project folder with three files and a highlighted hidden .git folder, with an arrow to a box that lists what .git holds: HEAD, config, objects and refs." src="../../images/stage1/git_init/01_hidden_git.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>You never edit <code>.git</code> by hand. Git commands do it for you.</p>
 <h2>Turn a folder into a repo</h2>
 <pre><code class="language-bash">git init
@@ -68,7 +81,7 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 </code></pre>
 <p>This is the status of the <strong>course’s own repo</strong>, <code>learn_git_github</code>. Git does not only look in the current folder for <code>.git</code>. It checks the folder, then its parent, then the parent’s parent, until it finds one.</p>
-<p><img alt="Three nested folders: learn_git_github has a .git and is marked found it, playground and git_init have none, and an arrow goes up from git_init to learn_git_github." src="../../images/stage1/git_init/02_walk_up.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/git_init/02_walk_up.webp"><img alt="Three nested folders: learn_git_github has a .git and is marked found it, playground and git_init have none, and an arrow goes up from git_init to learn_git_github." src="../../images/stage1/git_init/02_walk_up.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Which repo are you in? Ask Git:</p>
 <pre><code class="language-bash">git rev-parse --show-toplevel
 </code></pre>
@@ -104,7 +117,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 <li><code>No commits yet</code>: nothing is saved yet.</li>
 <li><strong>Untracked files</strong>: files Git sees in the folder but does not follow. The next lessons turn them into commits.</li>
 </ul>
-<p><img alt="The git_init folder with a new highlighted .git folder, an arrow to git status output that says On branch main, No commits yet and lists three untracked files." src="../../images/stage1/git_init/03_after_init.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/git_init/03_after_init.webp"><img alt="The git_init folder with a new highlighted .git folder, an arrow to git status output that says On branch main, No commits yet and lists three untracked files." src="../../images/stage1/git_init/03_after_init.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git init</code> in the wrong folder.</strong> Check with <code>pwd</code> first. If you ran it in your home folder, every file below it becomes part of one huge repo. To undo a <code>git init</code> you just ran by mistake, delete the <code>.git</code> folder it made in that folder. Check with <code>pwd</code> before you delete anything.</li>
@@ -124,36 +137,41 @@ nothing added to commit but untracked files present (use "git add" to track)
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_01">
       <legend>1. What does <code>git init</code> create?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> A hidden <code>.git</code> folder right here</button>
-      <button type="button" class="choice"><b>b</b> A backup copy of the project on GitHub</button>
-      <button type="button" class="choice"><b>c</b> A new branch named <code>init</code> in the repo</button>
-      <button type="button" class="choice"><b>d</b> A starter file called <code>.gitignore</code> here</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> A backup copy of the project on GitHub</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> A starter file called <code>.gitignore</code> here</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> A hidden <code>.git</code> folder right here</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> A new branch named <code>init</code> in the repo</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>git init</code> makes the <code>.git</code> folder, which holds the history and settings. It touches nothing on GitHub and does not change your files.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_02">
       <legend>2. You run <code>git status</code> in a new folder inside a cloned repo and it prints <code>On branch main</code>, although you never ran <code>git init</code>. Why?</legend>
-      <button type="button" class="choice"><b>a</b> Git made a new repo for you the first time you ran any command</button>
-      <button type="button" class="choice" data-correct><b>b</b> Git searches parent folders and found the outer repo's <code>.git</code></button>
-      <button type="button" class="choice"><b>c</b> Every folder on your computer counts as a repo by default</button>
-      <button type="button" class="choice"><b>d</b> <code>git status</code> runs <code>git init</code> quietly when it finds no repo</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> Git searches parent folders and found the outer repo's <code>.git</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>git status</code> runs <code>git init</code> quietly when it finds no repo</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Git made a new repo for you the first time you ran any command</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> Every folder on your computer counts as a repo by default</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Git looks for <code>.git</code> in the current folder, then each parent folder. <code>git rev-parse --show-toplevel</code> shows which repo it found.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/ready_check.html"><span>&larr; Previous</span> Ready check</a><a rel="next" href="three_areas.html"><span>Next &rarr;</span> Working tree, staging area, repository</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/git_init.html" class="here"></i><i data-page="stage1/three_areas.html"></i><i data-page="stage1/add_commit.html"></i><i data-page="stage1/commit_messages.html"></i><i data-page="stage1/ignore_files.html"></i></span> <span>Stage 1 — First repo<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/ready_check.html">&larr; previous<span class="sr">: Ready check</span></a>
+    <a class="btn hand" rel="next" href="three_areas.html"><span>next:</span> Working tree, staging area, repository</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -174,7 +192,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

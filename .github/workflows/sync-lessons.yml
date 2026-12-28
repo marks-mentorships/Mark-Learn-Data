@@ -69,6 +69,8 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
         working-directory: learn-data/tools
+      # cwebp, for the pictures of the lessons
+      - run: sudo apt-get update && sudo apt-get install -y webp
       - run: node learn-data/tools/sync-lessons.mjs . learn_terminal learn_git_github learn_sql learn_python learn_docker learn_ingestion learn_data_modeling learn_dashboards
       # the search index and the sitemap list every lesson, so they have to change with them
       - run: node learn-data/tools/build-search.mjs
@@ -79,7 +81,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh auth setup-git
-          git add -A courses/terminal courses/git-github courses/sql courses/python courses/docker courses/ingestion courses/data-modeling courses/dashboards search/index.json sitemap.xml
+          git add -A courses/terminal courses/git-github courses/sql courses/python courses/docker courses/ingestion courses/data-modeling courses/dashboards search/index.json search/index-more.json sitemap.xml
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

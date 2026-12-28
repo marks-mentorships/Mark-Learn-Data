@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make things: mkdir and touch | Learn Data</title>
+<meta name="description" content="mkdir means “make directory” (a directory is a folder). Add -p (“parents”). -p is also safe to run twice. If the folder is already there, nothing happens and...">
+<meta property="og:title" content="Make things: mkdir and touch | Learn Data">
+<meta property="og:description" content="mkdir means “make directory” (a directory is a folder). Add -p (“parents”). -p is also safe to run twice. If the folder is already there, nothing happens and...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage2/mkdir_touch.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage2/mkdir_touch.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 9 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 9 of 36</nav>
   <article>
 <h1>Make things: <code>mkdir</code> and <code>touch</code></h1>
 <h2>Create folders with <code>mkdir</code></h2>
@@ -48,7 +61,7 @@
 $ ls
 projects
 </code></pre>
-<p><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/mkdir_touch/01_mkdir_basic.webp"><img alt="Left: a terminal showing mkdir projects, then ls printing projects. Right: the current folder now holds a new folder called projects." src="../../images/stage2/mkdir_touch/01_mkdir_basic.webp" width="2000" height="800" loading="lazy"></a></p>
 <p>You can make several at once:</p>
 <pre><code class="language-bash">$ mkdir src docs tests
 </code></pre>
@@ -61,7 +74,7 @@ mkdir: app: No such file or directory
 <pre><code class="language-bash">$ mkdir -p app/src
 </code></pre>
 <p><code>-p</code> is also safe to run twice. If the folder is already there, nothing happens and there is no error.</p>
-<p><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/mkdir_touch/02_mkdir_p.webp"><img alt="Two panels. Without -p, mkdir app/src fails because the app folder does not exist. With -p, both app and src are created." src="../../images/stage2/mkdir_touch/02_mkdir_p.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Create empty files with <code>touch</code></h2>
 <p><code>touch</code> makes an empty file. If the file already exists, it only updates the “last changed” time.</p>
 <pre><code class="language-bash">$ touch notes.txt
@@ -75,14 +88,14 @@ notes.txt
 <pre><code class="language-bash">$ touch app/src/main.py
 </code></pre>
 <p>The folder in the path must already exist. <code>touch</code> makes files, never folders.</p>
-<p><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/mkdir_touch/03_touch.webp"><img alt="Two panels. touch on a missing notes.txt creates an empty file. touch on an existing notes.txt keeps the text hello and only changes the time from 09:00 to 14:30." src="../../images/stage2/mkdir_touch/03_touch.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Spaces in names</h2>
 <p>The shell uses spaces to separate things. <code>mkdir my project</code> makes <strong>two</strong> folders called <code>my</code> and <code>project</code>. Two fixes:</p>
 <ul>
 <li>Use quotes: <code>mkdir "my project"</code>.</li>
 <li>Better: avoid spaces. Use <code>my_project</code> or <code>my-project</code>. Programmers do this everywhere.</li>
 </ul>
-<p><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/mkdir_touch/04_spaces.webp"><img alt="Two panels. mkdir my project without quotes makes two folders, my and project. With quotes it makes one folder called my project." src="../../images/stage2/mkdir_touch/04_spaces.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Check your work</h2>
 <p><code>ls</code> shows what you made. <code>ls -R</code> shows folders and everything inside them, going down all the levels:</p>
 <pre><code class="language-bash">$ ls -R app
@@ -90,7 +103,7 @@ src
 app/src:
 main.py
 </code></pre>
-<p><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/mkdir_touch/05_ls_r.webp"><img alt="Left: a tree with folder app, folder src inside it, and main.py inside src. Right: the output of ls -R app listing src, then app/src: and main.py, with an arrow from the second block to the src folder." src="../../images/stage2/mkdir_touch/05_ls_r.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Mac vs WSL</h2>
 <p>These commands work the same in zsh and bash. To see the result in a window, run <code>open .</code> on a Mac or <code>explorer.exe .</code> on WSL.</p>
 <h2>Common mistakes</h2>
@@ -111,28 +124,33 @@ main.py
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_01">
       <legend>1. You want to create <code>app/src/utils</code> but neither <code>app</code> nor <code>src</code> exist. Which command works?</legend>
-      <button type="button" class="choice"><b>a</b> <code>mkdir app/src/utils</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>mkdir -p app/src/utils</code></button>
-      <button type="button" class="choice"><b>c</b> <code>touch -p app/src/utils</code></button>
-      <button type="button" class="choice"><b>d</b> <code>cp -r app/src/utils ./app</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>mkdir -p app/src/utils</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>cp -r app/src/utils ./app</code></button>
+      <button type="button" class="choice" data-key="c"><b>c</b> <code>touch -p app/src/utils</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>mkdir app/src/utils</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>mkdir</code> alone fails if a parent folder is missing. <code>-p</code> creates every missing folder along the path. <code>touch</code> makes files, not folders.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/find_the_secret.html"><span>&larr; Previous</span> Capstone: find the secret</a><a rel="next" href="cp_mv_rm.html"><span>Next &rarr;</span> Copy, move and delete: cp, mv and rm</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/mkdir_touch.html" class="here"></i><i data-page="stage2/cp_mv_rm.html"></i><i data-page="stage2/read_files.html"></i><i data-page="stage2/redirection.html"></i></span> <span>Stage 2 — Files<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/find_the_secret.html">&larr; previous<span class="sr">: Capstone: find the secret</span></a>
+    <a class="btn hand" rel="next" href="cp_mv_rm.html"><span>next:</span> Copy, move and delete: cp, mv and rm</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -153,7 +171,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

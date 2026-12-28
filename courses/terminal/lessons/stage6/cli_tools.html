@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLI tools: zoxide, eza, lazygit and lzop | Learn Data</title>
+<meta name="description" content="Everything you learned still works without these tools. They make the terminal faster and cleaner once you use it every day. You install each one with the...">
+<meta property="og:title" content="CLI tools: zoxide, eza, lazygit and lzop | Learn Data">
+<meta property="og:description" content="Everything you learned still works without these tools. They make the terminal faster and cleaner once you use it every day. You install each one with the...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage6/cli_tools.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage6/cli_tools.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 27 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 27 of 36</nav>
   <article>
 <h1>CLI tools: zoxide, eza, lazygit and lzop</h1>
 <p><strong>This lesson is optional.</strong> There is no exercise. Everything you learned still works without these tools. They make the terminal faster and cleaner once you use it every day.</p>
@@ -50,7 +63,7 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 <h2>zoxide: a smarter <code>cd</code></h2>
 <p><strong>zoxide</strong> remembers every folder you visit. Later you type part of a name and it jumps to the folder you use most that matches.</p>
 <p>Say you are in your dbt project and want to open your Airflow project. There is no <code>airflow</code> folder here. Plain <code>cd airflow</code> fails. With zoxide, <code>cd airflow</code> takes you straight to <code>~/work/airflow</code>.</p>
-<p><img alt="You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow." src="../../images/stage6/cli_tools/01_zoxide_jump.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/cli_tools/01_zoxide_jump.webp"><img alt="You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow." src="../../images/stage6/cli_tools/01_zoxide_jump.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install zoxide             # Mac
 $ sudo apt install -y zoxide      # WSL
@@ -70,7 +83,7 @@ eval "$(zoxide init bash --cmd cd)"    # WSL, in ~/.bashrc
 <p>zoxide only knows folders you have visited <strong>since you installed it</strong>. Use <code>cd</code> normally for a day and it learns your favorites.</p>
 <h2>eza: a nicer <code>ls</code></h2>
 <p><strong>eza</strong> is a modern <code>ls</code>. It has clearer colors, and it can list folders before files, so you see the structure of a project at a glance.</p>
-<p><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/cli_tools/02_eza_folders_first.webp"><img alt="The same dbt project listed twice. Plain ls mixes README.md, dbt_project.yml, macros, models, packages.yml and tests in alphabetical order. ls aliased to eza lists the folders macros, models and tests first, then the files." src="../../images/stage6/cli_tools/02_eza_folders_first.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install eza              # Mac
 $ sudo apt install -y eza       # WSL (Ubuntu 24.04 or newer)
@@ -107,7 +120,7 @@ alias la="eza -la --group-directories-first"
 <p>These aliases hide the real <code>ls</code>. When you need the original, for example to follow a guide exactly, type <code>command ls -la</code>.</p>
 <h2>lazygit: git with a screen</h2>
 <p><strong>lazygit</strong> is a terminal app for git. It shows your changed files, branches, commits and the diff in one window. The steps you do with four <code>git</code> commands become one key each.</p>
-<p><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/cli_tools/03_lazygit_keys.webp"><img alt="On the left, the steps by hand: git status, git add models/fct_orders.sql, git commit -m &quot;fix fct_orders&quot; and git push. On the right, the lazygit window with panels for files, branches, commits and the diff, and the keys space to stage, c to commit and P to push." src="../../images/stage6/cli_tools/03_lazygit_keys.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lazygit              # Mac
 $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
@@ -155,7 +168,7 @@ $ sudo apt install -y lazygit       # WSL (Ubuntu 25.10 or newer)
 <p>Learn the real <code>git</code> commands first (stage 7). lazygit is easier once you know what each key does behind the scenes.</p>
 <h2>lzop: fast compression</h2>
 <p><strong>lzop</strong> shrinks files, like <code>gzip</code> or a zip file. It is built for speed: it compresses much faster than gzip, and the file comes out a bit bigger. Pick it when speed matters more than size, for example a large CSV export you want to move or back up now.</p>
-<p><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.png" width="2000" height="1050" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/cli_tools/04_lzop_vs_gzip.webp"><img alt="export.csv goes two ways. gzip makes export.csv.gz, a smaller file but slower. lzop makes export.csv.lzo, faster but a bit bigger. lzop export.csv makes export.csv.lzo and lzop -d export.csv.lzo gives back export.csv." src="../../images/stage6/cli_tools/04_lzop_vs_gzip.webp" width="2000" height="1050" loading="lazy"></a></p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash">$ brew install lzop              # Mac
 $ sudo apt install -y lzop       # WSL
@@ -179,28 +192,36 @@ $ lzop -dc export.csv.lzo | head     # read it without unpacking
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_06">
       <legend>1. You set up zoxide with <code>--cmd cd</code>. You are in <code>~/work/dbt</code> and type <code>cd airflow</code>. There is no <code>airflow</code> folder here, but you often work in <code>~/work/airflow</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> It prints <code>cd: no such file or directory</code> and stays put</button>
-      <button type="button" class="choice"><b>b</b> zoxide creates a new <code>airflow</code> folder inside <code>~/work/dbt</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> zoxide jumps to <code>~/work/airflow</code></button>
-      <button type="button" class="choice"><b>d</b> zoxide searches the whole disk for <code>airflow</code>, which is slow</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> zoxide searches the whole disk for <code>airflow</code>, which is slow</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> zoxide creates a new <code>airflow</code> folder inside <code>~/work/dbt</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> zoxide jumps to <code>~/work/airflow</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It prints <code>cd: no such file or directory</code> and stays put</button>
       <p class="why" tabindex="-1" hidden><strong></strong> zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="oh_my_zsh.html"><span>&larr; Previous</span> Oh My Zsh: themes and plugins (Mac, optional)</a><a rel="next" href="terminal_apps.html"><span>Next &rarr;</span> Better terminal apps</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/homebrew.html"></i><i data-page="stage6/apt.html"></i><i data-page="stage6/oh_my_zsh.html"></i><i data-page="stage6/cli_tools.html" class="here"></i><i data-page="stage6/terminal_apps.html"></i><i data-page="stage6/vscode_code_cmd.html"></i><i data-page="stage6/wsl_filesystem.html"></i><i data-page="stage6/uv_python.html"></i></span> <span>Stage 6 — Tools<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="oh_my_zsh.html">&larr; previous<span class="sr">: Oh My Zsh: themes and plugins (Mac, optional)</span></a>
+    <a class="btn-quiet" rel="prev" href="apt.html" hidden>&larr; previous<span class="sr">: apt: an app store for the terminal (Ubuntu / WSL)</span></a>
+    <a class="btn-quiet" rel="prev" href="homebrew.html" hidden>&larr; previous<span class="sr">: Homebrew: an app store for the terminal (Mac)</span></a>
+    <a class="btn-quiet" rel="prev" href="../stage5/source.html" hidden>&larr; previous<span class="sr">: source: apply changes right now</span></a>
+    <a class="btn hand" rel="next" href="terminal_apps.html"><span>next:</span> Better terminal apps</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -221,7 +242,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

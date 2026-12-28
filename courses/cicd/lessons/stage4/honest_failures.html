@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read a red run, and keep red runs red | Learn Data</title>
+<meta name="description" content="A check is useful only if it turns red when the code is broken. The summary names the test and the error. The line stays/clean.py:16 names the file and the...">
+<meta property="og:title" content="Read a red run, and keep red runs red | Learn Data">
+<meta property="og:description" content="A check is useful only if it turns red when the code is broken. The summary names the test and the error. The line stays/clean.py:16 names the file and the...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/cicd/lessons/stage4/honest_failures.html">
+<meta property="og:image" content="https://marklearndata.com/comics/cicd/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic CI/CD.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/cicd/lessons/stage4/honest_failures.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 11 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">CI/CD</a> / lesson 11 of 20</nav>
   <article>
 <h1>Read a red run, and keep red runs red</h1>
 <p>A check is useful only if it turns red when the code is broken.</p>
@@ -77,7 +90,7 @@ FAILED tests/test_clean.py::test_parse_price_reads_decimal_comma - ValueError...
 <pre><code class="language-text">uv run pytest | tee test-report.txt
 </code></pre>
 <p>A pipe returns the exit code of its <strong>last</strong> command. That is <code>tee</code>, and <code>tee</code> succeeds. The option <strong>pipefail</strong> changes this: the pipe fails if any command in it fails.</p>
-<p><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/honest_failures/two_pipes.webp"><img alt="The same failing pytest piped into tee gives a step that reports 0 without pipefail and 1 with pipefail." src="../../images/stage4/honest_failures/two_pipes.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>GitHub runs a <code>run:</code> step on Linux like this:</p>
 <table>
 <thead>
@@ -167,14 +180,18 @@ bash -eo pipefail pipe.sh; echo $?
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="triggers.html"><span>&larr; Previous</span> Choose when a workflow runs</a><a rel="next" href="../stage5/jobs_and_matrix.html"><span>Next &rarr;</span> Many jobs, many versions</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/workflow_anatomy.html"></i><i data-page="stage4/triggers.html"></i><i data-page="stage4/honest_failures.html" class="here"></i></span> <span>Stage 4 — Anatomy of a workflow<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="triggers.html">&larr; previous<span class="sr">: Choose when a workflow runs</span></a>
+    <a class="btn hand" rel="next" href="../stage5/jobs_and_matrix.html"><span>next:</span> Many jobs, many versions</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -195,7 +212,7 @@ bash -eo pipefail pipe.sh; echo $?
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

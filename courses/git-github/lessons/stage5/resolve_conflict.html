@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resolve a conflict step by step | Learn Data</title>
+<meta name="description" content="You know the three markers. Now you fix a real one. This page shows each step with the same cafe menu you will use in the exercise, so you can compare what...">
+<meta property="og:title" content="Resolve a conflict step by step | Learn Data">
+<meta property="og:description" content="You know the three markers. Now you fix a real one. This page shows each step with the same cafe menu you will use in the exercise, so you can compare what...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage5/resolve_conflict.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage5/resolve_conflict.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 25 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 25 of 53</nav>
   <article>
 <h1>Resolve a conflict step by step</h1>
 <p>You know the three markers. Now you fix a real one. This page shows each step with the same cafe menu you will use in the exercise, so you can compare what you see.</p>
@@ -66,7 +79,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 <h2>Step 3: Edit the file</h2>
 <p>You can use any editor. Pick one.</p>
 <p><strong>VS Code</strong> (Mac and WSL): run <code>code menu.txt</code>. Click <strong>Accept Incoming Change</strong> above the conflict. VS Code removes the markers and <code>Coffee 3.20</code>, and keeps <code>Coffee 3.50</code>. Save with <strong>Cmd + S</strong> (Mac) or <strong>Ctrl + S</strong> (WSL).</p>
-<p><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/01_vscode_buttons.webp"><img alt="VS Code's four buttons next to a conflict in menu.txt: Accept Current keeps Coffee 3.20, Accept Incoming keeps Coffee 3.50, Accept Both keeps both lines, Compare shows both sides." src="../../images/stage5/resolve_conflict/01_vscode_buttons.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>nano:</strong> run <code>nano menu.txt</code>. Move to a line you want to delete and press <strong>Ctrl + K</strong> to cut it. Do that for the three marker lines and the line you do not want. Save with <strong>Ctrl + O</strong>, <strong>Enter</strong>, then exit with <strong>Ctrl + X</strong>.</p>
 <p>By hand, the file goes from this:</p>
 <pre><code class="language-text">Cafe menu
@@ -86,7 +99,7 @@ Tea 2.50
 Bagel 4.00
 Muffin 3.00
 </code></pre>
-<p><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/02_edit_by_hand.webp"><img alt="Two copies of menu.txt side by side. On the left, the marker lines and Coffee 3.20 are crossed out. On the right, the finished file with Coffee 3.50 highlighted and no markers." src="../../images/stage5/resolve_conflict/02_edit_by_hand.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Check that no marker is left:</p>
 <pre><code class="language-bash">grep -n -E '^(&lt;&lt;&lt;&lt;&lt;&lt;&lt;|=======|&gt;&gt;&gt;&gt;&gt;&gt;&gt;)' menu.txt
 </code></pre>
@@ -120,7 +133,7 @@ Changes to be committed:
 * c43b34f Add menu
 </code></pre>
 <p>The merge commit has <strong>two parents</strong>: the old tip of <code>main</code> and the tip of <code>price-update</code>.</p>
-<p><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/resolve_conflict/03_merge_commit.webp"><img alt="A commit graph read left to right: Add menu, then two commits on main and price-update, joining in a merge commit labelled HEAD -&gt; main with two parents." src="../../images/stage5/resolve_conflict/03_merge_commit.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong><code>git commit</code> before <code>git add</code>.</strong> Git refuses: <code>Committing is not possible because you have unmerged files.</code> Run <code>git add</code> first.</li>
@@ -140,52 +153,57 @@ Changes to be committed:
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_03">
       <legend>1. After you edit a conflicted file and remove every marker, what must you do before <code>git commit</code>?</legend>
-      <button type="button" class="choice"><b>a</b> Run <code>git merge --abort</code></button>
-      <button type="button" class="choice"><b>b</b> Delete the other branch first</button>
-      <button type="button" class="choice" data-correct><b>c</b> Run <code>git add</code> on the file</button>
-      <button type="button" class="choice"><b>d</b> Run <code>git push</code> to send the file</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Delete the other branch first</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Run <code>git add</code> on the file</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Run <code>git push</code> to send the file</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Run <code>git merge --abort</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>git add &lt;file&gt;</code> tells Git the conflict in that file is resolved. Then <code>git commit</code> (or <code>git merge --continue</code>) finishes the merge.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_04">
       <legend>2. You committed a file that still contains <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>. What happened?</legend>
-      <button type="button" class="choice"><b>a</b> Git refused the commit with an error</button>
-      <button type="button" class="choice"><b>b</b> Git removed the markers for you</button>
-      <button type="button" class="choice"><b>c</b> Git kept only your side of the conflict</button>
-      <button type="button" class="choice" data-correct><b>d</b> Git kept the markers as plain text</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> Git kept the markers as plain text</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Git kept only your side of the conflict</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Git removed the markers for you</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Git refused the commit with an error</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The markers are ordinary text. <code>git add</code> does not check them, so a file with markers can be committed. Search for <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> before you add.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_09">
       <legend>3. A VS Code conflict shows buttons above it. Which one keeps the branch you are merging in?</legend>
-      <button type="button" class="choice"><b>a</b> Accept Current Change, then save</button>
-      <button type="button" class="choice" data-correct><b>b</b> Accept Incoming Change</button>
-      <button type="button" class="choice"><b>c</b> Accept Both Changes</button>
-      <button type="button" class="choice"><b>d</b> Compare Changes in a side-by-side view</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> Accept Incoming Change</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Compare Changes in a side-by-side view</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Accept Both Changes</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Accept Current Change, then save</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Current is your side (<code>HEAD</code>). Incoming is the branch you merge. Compare only shows the two sides. After you click, save the file and run <code>git add</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_10">
       <legend>4. How many parents does the commit made by finishing a conflicted merge have?</legend>
-      <button type="button" class="choice"><b>a</b> One, because you resolved it by hand</button>
-      <button type="button" class="choice" data-correct><b>b</b> Two, one for each side merged</button>
-      <button type="button" class="choice"><b>c</b> Zero, because it is a fresh start</button>
-      <button type="button" class="choice"><b>d</b> Three, one for each marker</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Three, one for each marker</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Zero, because it is a fresh start</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> Two, one for each side merged</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> One, because you resolved it by hand</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A merge commit always has two parents, whether Git merged cleanly or you fixed a conflict. <code>git log --graph</code> shows the two lines joining.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="why_conflicts.html"><span>&larr; Previous</span> Why merge conflicts happen</a><a rel="next" href="ours_theirs.html"><span>Next &rarr;</span> Ours, theirs and –abort</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/why_conflicts.html"></i><i data-page="stage5/resolve_conflict.html" class="here"></i><i data-page="stage5/ours_theirs.html"></i></span> <span>Stage 5 — Merge conflicts<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="why_conflicts.html">&larr; previous<span class="sr">: Why merge conflicts happen</span></a>
+    <a class="btn hand" rel="next" href="ours_theirs.html"><span>next:</span> Ours, theirs and –abort</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -206,7 +224,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

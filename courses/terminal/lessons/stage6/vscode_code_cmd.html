@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VS Code and the code command | Learn Data</title>
+<meta name="description" content="Terminal tools like nano are fine for small edits. For real projects you want a proper editor. Visual Studio Code (VS Code) is free and used by most data and...">
+<meta property="og:title" content="VS Code and the code command | Learn Data">
+<meta property="og:description" content="Terminal tools like nano are fine for small edits. For real projects you want a proper editor. Visual Studio Code (VS Code) is free and used by most data and...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage6/vscode_code_cmd.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage6/vscode_code_cmd.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 29 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 29 of 36</nav>
   <article>
 <h1>VS Code and the <code>code</code> command</h1>
 <h2>Why a code editor?</h2>
 <p>Terminal tools like <code>nano</code> are fine for small edits. For real projects you want a proper editor. <strong>Visual Studio Code</strong> (VS Code) is free and used by most data and software engineers. The other learn_* courses use it too.</p>
 <p>The magic trick is the <strong><code>code</code> command</strong>. In a terminal, <code>code .</code> opens the current folder (<code>.</code> means “here”) in VS Code. No clicking through menus.</p>
-<p><img alt="In a terminal, cd into ~/projects/shop and run code dot. VS Code opens showing the same folder, with README.md, app.py and data.csv in the sidebar." src="../../images/stage6/vscode_code_cmd/01_code_dot.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/vscode_code_cmd/01_code_dot.webp"><img alt="In a terminal, cd into ~/projects/shop and run code dot. VS Code opens showing the same folder, with README.md, app.py and data.csv in the sidebar." src="../../images/stage6/vscode_code_cmd/01_code_dot.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Mac</h2>
 <p>VS Code does not add <code>code</code> to your PATH on its own. You do it once from inside VS Code.</p>
 <ol>
@@ -55,10 +68,10 @@
 <li>Type <code>shell command</code> and pick <strong>Shell Command: Install ‘code’ command in PATH</strong>. (Newer versions word it as <em>Install ‘code’ and optionally ‘copilot’ commands in PATH</em>. Pick that one. You can answer No if it asks about Copilot.)</li>
 <li>Open a <strong>new</strong> terminal tab and run <code>code --version</code>.</li>
 </ol>
-<p><img alt="Three steps on Mac. Press Cmd Shift P in VS Code, type shell command and pick Shell Command: Install code command in PATH, then open a new terminal tab and run code --version." src="../../images/stage6/vscode_code_cmd/02_mac_palette.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/vscode_code_cmd/02_mac_palette.webp"><img alt="Three steps on Mac. Press Cmd Shift P in VS Code, type shell command and pick Shell Command: Install code command in PATH, then open a new terminal tab and run code --version." src="../../images/stage6/vscode_code_cmd/02_mac_palette.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Windows with WSL</h2>
 <p>The rule: <strong>VS Code is installed on Windows, not inside Ubuntu.</strong> Then a small extension connects the two.</p>
-<p><img alt="Two boxes. VS Code is installed on the Windows side. Your project files live on the Ubuntu side. The WSL extension connects them so you can edit, save and run. Installing VS Code inside Ubuntu is crossed out." src="../../images/stage6/vscode_code_cmd/03_wsl_two_sides.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/vscode_code_cmd/03_wsl_two_sides.webp"><img alt="Two boxes. VS Code is installed on the Windows side. Your project files live on the Ubuntu side. The WSL extension connects them so you can edit, save and run. Installing VS Code inside Ubuntu is crossed out." src="../../images/stage6/vscode_code_cmd/03_wsl_two_sides.webp" width="2000" height="1000" loading="lazy"></a></p>
 <ol>
 <li>Download VS Code for Windows from <a href="https://code.visualstudio.com">code.visualstudio.com</a>. In the installer, keep <strong>Add to PATH</strong> ticked.</li>
 <li>Open VS Code on Windows. Click the <strong>Extensions</strong> icon in the left bar (four squares). Search for <strong>WSL</strong> (by Microsoft, id <code>ms-vscode-remote.remote-wsl</code>) and click Install.</li>
@@ -67,7 +80,7 @@
 <pre><code class="language-bash">code .
 </code></pre>
 <p>The first time, VS Code downloads a small helper into Ubuntu. Wait a few seconds. VS Code opens, and the bottom-left corner shows a green box that says <strong>WSL: Ubuntu</strong>. That means VS Code is editing your Linux files, and its built-in terminal (Ctrl + `) is an Ubuntu terminal too.</p>
-<p><img alt="A VS Code window with a file sidebar, an editor, a terminal showing sam@pc:~/projects/shop$ and a WSL: Ubuntu box in the bottom-left corner." src="../../images/stage6/vscode_code_cmd/04_green_badge.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/vscode_code_cmd/04_green_badge.webp"><img alt="A VS Code window with a file sidebar, an editor, a terminal showing sam@pc:~/projects/shop$ and a WSL: Ubuntu box in the bottom-left corner." src="../../images/stage6/vscode_code_cmd/04_green_badge.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Check it works</h2>
 <pre><code class="language-bash">code --version
 </code></pre>
@@ -77,7 +90,7 @@
 <li><strong><code>command not found: code</code> in Ubuntu.</strong> VS Code is not installed on Windows yet, or “Add to PATH” was not ticked. Reinstall it with the box ticked, then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu.</li>
 <li><strong>Installed VS Code inside Ubuntu.</strong> Do not. Use the Windows version.</li>
 </ul>
-<p><img alt="Two fix paths for command not found: code. On Mac, install the code command from the palette, then open a new tab. On Windows with WSL, install VS Code on Windows with Add to PATH ticked, run wsl --shutdown in PowerShell, then reopen Ubuntu." src="../../images/stage6/vscode_code_cmd/05_command_not_found.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/vscode_code_cmd/05_command_not_found.webp"><img alt="Two fix paths for command not found: code. On Mac, install the code command from the palette, then open a new tab. On Windows with WSL, install VS Code on Windows with Add to PATH ticked, run wsl --shutdown in PowerShell, then reopen Ubuntu." src="../../images/stage6/vscode_code_cmd/05_command_not_found.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <section>
@@ -87,18 +100,23 @@
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="terminal_apps.html"><span>&larr; Previous</span> Better terminal apps</a><a rel="next" href="wsl_filesystem.html"><span>Next &rarr;</span> WSL and the Windows file system</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/homebrew.html"></i><i data-page="stage6/apt.html"></i><i data-page="stage6/oh_my_zsh.html"></i><i data-page="stage6/cli_tools.html"></i><i data-page="stage6/terminal_apps.html"></i><i data-page="stage6/vscode_code_cmd.html" class="here"></i><i data-page="stage6/wsl_filesystem.html"></i><i data-page="stage6/uv_python.html"></i></span> <span>Stage 6 — Tools<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="terminal_apps.html">&larr; previous<span class="sr">: Better terminal apps</span></a>
+    <a class="btn hand" rel="next" href="wsl_filesystem.html"><span>next:</span> WSL and the Windows file system</a>
+    <a class="btn hand" rel="next" href="uv_python.html" hidden><span>next:</span> uv: Python without the pain</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -119,7 +137,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

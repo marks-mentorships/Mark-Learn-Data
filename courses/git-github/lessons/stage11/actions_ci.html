@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub Actions: a check on every push | Learn Data</title>
+<meta name="description" content="GitHub Actions is GitHub’s robot. You write down what to check, and GitHub runs it for you on every push. A check that runs by itself on every change is...">
+<meta property="og:title" content="GitHub Actions: a check on every push | Learn Data">
+<meta property="og:description" content="GitHub Actions is GitHub’s robot. You write down what to check, and GitHub runs it for you on every push. A check that runs by itself on every change is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage11/actions_ci.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage11/actions_ci.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,22 +41,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 50 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 50 of 53</nav>
   <article>
 <h1>GitHub Actions: a check on every push</h1>
 <p>So far you ran every check by hand: <code>git status</code>, <code>git log</code>, a look at the file. <strong>GitHub Actions</strong> is GitHub’s robot. You write down what to check, and GitHub runs it for you on every push.</p>
 <p>A check that runs by itself on every change is called <strong>continuous integration</strong>, or <strong>CI</strong>. A broken change shows up in minutes, not weeks.</p>
-<p><img alt="Four boxes left to right: you run git push origin main, GitHub sees a push event, a fresh runner called ubuntu-latest runs ci.yml (highlighted), and a green tick means the run passed." src="../../images/stage11/actions_ci/01_push_to_run.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage11/actions_ci/01_push_to_run.webp"><img alt="Four boxes left to right: you run git push origin main, GitHub sees a push event, a fresh runner called ubuntu-latest runs ci.yml (highlighted), and a green tick means the run passed." src="../../images/stage11/actions_ci/01_push_to_run.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Some words you will see:</p>
 <ul>
 <li>A <strong>workflow</strong> is one YAML file that describes what to run.</li>
@@ -69,7 +82,7 @@ jobs:
           test -f README.md
           test -f CONTRIBUTING.md
 </code></pre>
-<p><img alt="The ci.yml file on the left with a note for each line on the right: name is shown in the Actions tab, on says when it runs and is highlighted, the job called check, runs-on is the machine, checkout copies the repo, and each command must exit 0." src="../../images/stage11/actions_ci/02_yaml_lines.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage11/actions_ci/02_yaml_lines.webp"><img alt="The ci.yml file on the left with a note for each line on the right: name is shown in the Actions tab, on says when it runs and is highlighted, the job called check, runs-on is the machine, checkout copies the repo, and each command must exit 0." src="../../images/stage11/actions_ci/02_yaml_lines.webp" width="2000" height="1000" loading="lazy"></a></p>
 <ul>
 <li><code>name: CI</code> is the label you see in the Actions tab and in <code>gh run list</code>.</li>
 <li><code>on: [push, pull_request]</code> lists the events. A push to any branch starts a run, and so does opening or updating a pull request.</li>
@@ -87,7 +100,7 @@ jobs:
 <pre><code>STATUS  TITLE            WORKFLOW  BRANCH  EVENT  ID           ELAPSED  AGE
 *       Add CI workflow  CI        main    push   49912345678  3s       3s
 </code></pre>
-<p><img alt="A gh run list table with three rows: a star for still running, a cross for failed on the highlighted row Break the check, and a tick for passed on Add CI workflow. A legend explains the three symbols." src="../../images/stage11/actions_ci/03_run_list.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage11/actions_ci/03_run_list.webp"><img alt="A gh run list table with three rows: a star for still running, a cross for failed on the highlighted row Break the check, and a tick for passed on Add CI workflow. A legend explains the three symbols." src="../../images/stage11/actions_ci/03_run_list.webp" width="2000" height="900" loading="lazy"></a></p>
 <ul>
 <li><code>*</code> means the run is still going. A tick means it passed. <code>X</code> means it failed.</li>
 <li>The newest run is the top row. Your IDs and times will differ.</li>
@@ -112,7 +125,7 @@ check   Check files 2026-12-17T09:12:03.4559290Z shell: /usr/bin/bash -e {0}
 check   Check files 2026-12-17T09:12:03.4560122Z ##[endgroup]
 check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with exit code 1.
 </code></pre>
-<p><img alt="A gh run view --log-failed output with five lines. Each line starts with the job check and the step Check files. The last line, ##[error] Process completed with exit code 1, is highlighted, and an arrow marks test -f LICENSE as the command that ran." src="../../images/stage11/actions_ci/04_failed_log.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage11/actions_ci/04_failed_log.webp"><img alt="A gh run view --log-failed output with five lines. Each line starts with the job check and the step Check files. The last line, ##[error] Process completed with exit code 1, is highlighted, and an arrow marks test -f LICENSE as the command that ran." src="../../images/stage11/actions_ci/04_failed_log.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Read it from the bottom.</p>
 <ol>
 <li>The last line, <code>##[error]</code>, says the step failed with exit code 1.</li>
@@ -141,52 +154,57 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage11_01">
       <legend>1. Where must a GitHub Actions workflow file live?</legend>
-      <button type="button" class="choice"><b>a</b> In a file called <code>actions.yml</code> at the top of the repo</button>
-      <button type="button" class="choice" data-correct><b>b</b> In <code>.github/workflows/</code>, as a <code>.yml</code> file</button>
-      <button type="button" class="choice"><b>c</b> In the <code>.git</code> folder next to <code>config</code></button>
-      <button type="button" class="choice"><b>d</b> In the repo's Settings page on github.com</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> In the <code>.git</code> folder next to <code>config</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> In the repo's Settings page on github.com</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> In <code>.github/workflows/</code>, as a <code>.yml</code> file</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> In a file called <code>actions.yml</code> at the top of the repo</button>
       <p class="why" tabindex="-1" hidden><strong></strong> GitHub reads every <code>.yml</code> file in <code>.github/workflows/</code> at the top of the repo. The file name is up to you. Files anywhere else are ignored.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage11_02">
       <legend>2. What does <code>on: [push, pull_request]</code> do in a workflow?</legend>
-      <button type="button" class="choice"><b>a</b> It makes the workflow run once a day</button>
-      <button type="button" class="choice"><b>b</b> It makes GitHub open a pull request for you</button>
-      <button type="button" class="choice" data-correct><b>c</b> It starts a run on each push and each pull request</button>
-      <button type="button" class="choice"><b>d</b> It stops anyone from pushing straight to the main branch</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> It makes the workflow run once a day</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> It makes GitHub open a pull request for you</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> It starts a run on each push and each pull request</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It stops anyone from pushing straight to the main branch</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>on:</code> lists the events that start the workflow. A push to any branch starts a run, and so does opening or updating a pull request.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage11_03">
       <legend>3. A run shows <code>X</code>. Which command prints only the log of the steps that failed?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>gh run view --log-failed</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git log --failed-steps</code></button>
-      <button type="button" class="choice"><b>c</b> <code>gh run list --log-failed</code></button>
-      <button type="button" class="choice"><b>d</b> <code>gh run watch --errors-only</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> <code>gh run view --log-failed</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>gh run watch --errors-only</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>git log --failed-steps</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> <code>gh run list --log-failed</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>gh run view --log-failed</code> prints the log of the failed steps only. Read it from the bottom: the <code>##[error]</code> line says what failed, and the lines above show the command.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage11_04">
       <legend>4. A workflow has no <code>actions/checkout</code> step, and its <code>run:</code> step does <code>test -f README.md</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> It passes, because the runner already has your files</button>
-      <button type="button" class="choice"><b>b</b> It passes, because <code>test</code> prints nothing</button>
-      <button type="button" class="choice"><b>c</b> GitHub skips the step</button>
-      <button type="button" class="choice" data-correct><b>d</b> It fails, because the runner starts empty</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> GitHub skips the step</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> It passes, because the runner already has your files</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> It fails, because the runner starts empty</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It passes, because <code>test</code> prints nothing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A runner is a fresh machine with none of your files. <code>actions/checkout</code> copies your repo onto it. Without it, <code>test -f README.md</code> exits with a non-zero code and the run fails.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage10/git_guis.html"><span>&larr; Previous</span> VS Code and lazygit</a><a rel="next" href="releases.html"><span>Next &rarr;</span> Tags and releases on GitHub</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage11/actions_ci.html" class="here"></i><i data-page="stage11/releases.html"></i><i data-page="stage11/branch_protection.html"></i><i data-page="stage11/forks_upstream.html"></i></span> <span>Stage 11 — More GitHub<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage10/git_guis.html">&larr; previous<span class="sr">: VS Code and lazygit</span></a>
+    <a class="btn hand" rel="next" href="releases.html"><span>next:</span> Tags and releases on GitHub</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -207,7 +225,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

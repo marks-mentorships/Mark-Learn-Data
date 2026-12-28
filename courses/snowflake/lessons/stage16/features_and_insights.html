@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature Store, Classification and Top Insights | Learn Data</title>
+<meta name="description" content="The SQL and Python below are examples to read. Nothing here is run by the course. Three more tools from the Machine learning menu. Classification and Top...">
+<meta property="og:title" content="Feature Store, Classification and Top Insights | Learn Data">
+<meta property="og:description" content="The SQL and Python below are examples to read. Nothing here is run by the course. Three more tools from the Machine learning menu. Classification and Top...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage16/features_and_insights.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage16/features_and_insights.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 57 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 57 of 62</nav>
   <article>
 <h1>Feature Store, Classification and Top Insights</h1>
 <blockquote>
@@ -95,7 +108,7 @@ fs.register_feature_view(feature_view=fv, version="1")
 </code></pre>
 <p><code>fs</code> is a <code>FeatureStore</code> object that points at a schema. The docs mention a Snowsight page for searching and discovering features: <strong>Machine learning &gt; Features</strong>.</p>
 <p>Two cautions. A Snowflake-managed feature view is a dynamic table, and it refreshes on a warehouse: it keeps costing credits until you drop it or suspend it. And the docs pages for the Feature Store do not state an edition. Check your account’s edition before you rely on it. A trial account is not the place to find out, so this lesson stays read-along.</p>
-<p><img alt="Classification and Top Insights are ML functions you call with a method, the Feature Store keeps model inputs as entities and feature views, a managed feature view is a dynamic table that keeps costing credits, and all three are read along." src="../../images/stage16/features_and_insights/three_tools.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage16/features_and_insights/three_tools.webp"><img alt="Classification and Top Insights are ML functions you call with a method, the Feature Store keeps model inputs as entities and feature views, a managed feature view is a dynamic table that keeps costing credits, and all three are read along." src="../../images/stage16/features_and_insights/three_tools.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Where this leaves you</h2>
 <table>
 <thead>
@@ -132,14 +145,18 @@ fs.register_feature_view(feature_view=fv, version="1")
 <li>Feature views: https://docs.snowflake.com/en/developer-guide/snowflake-ml/feature-store/feature-views</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="model_registry_and_experiments.html"><span>&larr; Previous</span> Model Registry and Experiments</a><a rel="next" href="../stage17/snowpark_connect_for_spark.html"><span>Next &rarr;</span> Snowpark Connect: Spark code on Snowflake</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage16/ml_functions.html"></i><i data-page="stage16/model_registry_and_experiments.html"></i><i data-page="stage16/features_and_insights.html" class="here"></i></span> <span>Stage 16 — Machine learning<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="model_registry_and_experiments.html">&larr; previous<span class="sr">: Model Registry and Experiments</span></a>
+    <a class="btn hand" rel="next" href="../stage17/snowpark_connect_for_spark.html"><span>next:</span> Snowpark Connect: Spark code on Snowflake</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -160,7 +177,7 @@ fs.register_feature_view(feature_view=fv, version="1")
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

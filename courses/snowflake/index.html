@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowflake lessons | Learn Data</title>
+<meta name="description" content="Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.">
+<meta property="og:title" content="Snowflake lessons | Learn Data">
+<meta property="og:description" content="Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,249 +41,391 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Snowflake</span></h1>
-  <p class="lede">Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Snowflake</span></h1>
+      <p class="lede">Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.</p>
+    </div>
+    <img src="../covers/snowflake.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">18 stages · 62 lessons · 59 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/what_is_snowflake.html" data-next="../ingestion/index.html" data-next-title="Ingestion">start: What is Snowflake?&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/snowflake/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/snowflake/">cheat sheet</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Orientation</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/what_is_snowflake.html"><span>What is Snowflake?</span></a></li>
+      <li><a href="lessons/stage0/architecture.html"><span>Snowflake architecture</span></a>
+        <ul>
+          <li>exercise: Create the course objects</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/sign_up.html"><span>Sign up and connect</span></a>
+        <ul>
+          <li>exercise: Connect to your account</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/workspaces.html"><span>Workspaces</span></a>
+        <ul>
+          <li>exercise: Create the course workspace</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/snowsight_map.html"><span>A map of Snowsight</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Compute and cost</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/warehouses_credits.html"><span>Warehouses and credits</span></a>
+        <ul>
+          <li>exercise: Size a warehouse</li>
+          <li>exercise: Add cost guardrails</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/multi_cluster.html"><span>Multi-cluster warehouses</span></a>
+        <ul>
+          <li>exercise: Make the warehouse multi-cluster</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/query_history.html"><span>Query history</span></a>
+        <ul>
+          <li>exercise: Find the slowest queries</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Access control</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/roles_grants.html"><span>Roles and grants</span></a>
+        <ul>
+          <li>exercise: Create a read-only role</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/least_privilege.html"><span>Least privilege</span></a>
+        <ul>
+          <li>exercise: Grant read access to a schema</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/key_pair_auth.html"><span>Service users and key pairs</span></a>
+        <ul>
+          <li>exercise: Create a service user</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Loading data</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/stages_formats.html"><span>Stages and file formats</span></a>
+        <ul>
+          <li>exercise: Create a file format and a stage</li>
+          <li>exercise: Upload the raw files</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/copy_into.html"><span>COPY INTO</span></a>
+        <ul>
+          <li>exercise: Load the raw tables</li>
+          <li>exercise: Find bad rows before loading</li>
+          <li>exercise: Infer a schema from a file</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/snowpipe.html"><span>Snowpipe</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Snowflake SQL</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/variant_json.html"><span>VARIANT and JSON</span></a>
+        <ul>
+          <li>exercise: Load the order events</li>
+          <li>exercise: Query a VARIANT column</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/flatten.html"><span>FLATTEN</span></a>
+        <ul>
+          <li>exercise: Flatten the order items</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/qualify.html"><span>QUALIFY</span></a>
+        <ul>
+          <li>exercise: Latest status per order</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Data protection</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/time_travel.html"><span>Time Travel</span></a>
+        <ul>
+          <li>exercise: Restore deleted rows</li>
+          <li>exercise: Undrop a table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/fail_safe.html"><span>Fail-safe and retention</span></a>
+        <ul>
+          <li>exercise: Set retention and use a transient table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/zero_copy_clone.html"><span>Zero-copy cloning</span></a>
+        <ul>
+          <li>exercise: Clone a schema</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Pipelines inside Snowflake</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/streams.html"><span>Streams</span></a>
+        <ul>
+          <li>exercise: Capture changes with a stream</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/tasks.html"><span>Tasks and task graphs</span></a>
+        <ul>
+          <li>exercise: Apply the stream with a task</li>
+          <li>exercise: Run a small task graph</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/dynamic_tables.html"><span>Dynamic tables</span></a>
+        <ul>
+          <li>exercise: Create a dynamic table</li>
+          <li>exercise: Slowly changing dimension with a dynamic table</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — dbt on Snowflake</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/dbt_snowflake_setup.html"><span>dbt on Snowflake: setup</span></a>
+        <ul>
+          <li>exercise: Create the dbt role and service user</li>
+          <li>exercise: Declare the sources and build staging</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/dbt_materializations.html"><span>Snowflake materializations in dbt</span></a>
+        <ul>
+          <li>exercise: A permanent table on its own warehouse</li>
+          <li>exercise: A dynamic table built by dbt</li>
+          <li>exercise: An incremental model with merge</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/dbt_ci_clone.html"><span>CI on a zero-copy clone</span></a>
+        <ul>
+          <li>exercise: Run dbt against a cloned CI schema</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/dbt_projects_on_snowflake.html"><span>dbt Projects on Snowflake</span></a>
+        <ul>
+          <li>exercise: Deploy and run the project inside Snowflake</li>
+          <li>exercise: Schedule the project with a task</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Governance</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/masking_policies.html"><span>Masking policies</span></a>
+        <ul>
+          <li>exercise: Mask the email column</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/row_access.html"><span>Row access policies</span></a>
+        <ul>
+          <li>exercise: Filter orders by role</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/tags_classification.html"><span>Tags and classification</span></a>
+        <ul>
+          <li>exercise: Mask a column through a tag</li>
+          <li>exercise: Classify the customer table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/data_quality_lineage.html"><span>Data quality and lineage</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Performance</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/query_profile.html"><span>Reading a query profile</span></a>
+        <ul>
+          <li>exercise: Read a query's operator statistics</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/caching.html"><span>Result cache, warehouse cache and metadata</span></a>
+        <ul>
+          <li>exercise: Reuse a cached result</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/clustering.html"><span>Micro-partitions and clustering</span></a>
+        <ul>
+          <li>exercise: Cluster a copy of the orders</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/search_and_acceleration.html"><span>Search optimization and query acceleration</span></a>
+        <ul>
+          <li>exercise: Add search optimization</li>
+          <li>exercise: Estimate query acceleration</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 10 — Python in Snowflake</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage10/python_udfs.html"><span>Python UDFs</span></a>
+        <ul>
+          <li>exercise: Write a Python UDF</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage10/snowpark.html"><span>Snowpark DataFrames and stored procedures</span></a>
+        <ul>
+          <li>exercise: A Python stored procedure with Snowpark</li>
+          <li>exercise: Run Snowpark from your laptop</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage10/notebooks.html"><span>Notebooks in Workspaces</span></a>
+        <ul>
+          <li>exercise: Push a notebook to the course workspace</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 11 — Dashboards</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage11/snowflake_dashboards.html"><span>Snowflake Dashboards</span></a>
+        <ul>
+          <li>exercise: Write the datasources of a dashboard</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage11/streamlit_in_snowflake.html"><span>Streamlit in Snowflake</span></a>
+        <ul>
+          <li>exercise: Deploy a Streamlit app</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage11/choosing_a_dashboard.html"><span>Dashboard, Streamlit app or BI tool</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 12 — Sharing and open formats</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage12/secure_sharing.html"><span>Secure data sharing</span></a></li>
+      <li><a href="lessons/stage12/marketplace.html"><span>Listings and the Snowflake Marketplace</span></a></li>
+      <li><a href="lessons/stage12/iceberg_tables.html"><span>Apache Iceberg tables</span></a>
+        <ul>
+          <li>exercise: Create a Snowflake-managed Iceberg table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage12/horizon_catalog.html"><span>Horizon Catalog</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 13 — Cortex AI</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage13/ai_sql_functions.html"><span>AI SQL functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT</span></a></li>
+      <li><a href="lessons/stage13/cortex_search.html"><span>Cortex Search services</span></a></li>
+      <li><a href="lessons/stage13/semantic_views_analyst.html"><span>Semantic views and Cortex Analyst</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 14 — Snowflake as code</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage14/git_workspaces.html"><span>Git-synced workspaces</span></a></li>
+      <li><a href="lessons/stage14/snow_cli_deploys.html"><span>Deploys with the snow CLI</span></a></li>
+      <li><a href="lessons/stage14/dcm_projects.html"><span>DCM Projects</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 15 — Observability</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage15/alerts.html"><span>Alerts</span></a>
+        <ul>
+          <li>exercise: Create an alert and run it once</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage15/event_tables_and_logging.html"><span>Event tables, logging and tracing</span></a>
+        <ul>
+          <li>exercise: Log and trace from a Python UDF</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage15/performance_and_trust.html"><span>Performance explorer and the Trust Center</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 16 — Machine learning</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage16/ml_functions.html"><span>ML functions: Forecast and Anomaly Detection</span></a>
+        <ul>
+          <li>exercise: Forecast daily order totals</li>
+          <li>exercise: Detect anomalies in daily order totals</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage16/model_registry_and_experiments.html"><span>Model Registry and Experiments</span></a>
+        <ul>
+          <li>exercise: Register a model and log an experiment run</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage16/features_and_insights.html"><span>Feature Store, Classification and Top Insights</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 17 — Beyond SQL</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage17/snowpark_connect_for_spark.html"><span>Snowpark Connect: Spark code on Snowflake</span></a>
+        <ul>
+          <li>exercise: Run a PySpark job on Snowflake</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage17/code_bundles.html"><span>Code bundles: run Python from a bundle</span></a>
+        <ul>
+          <li>exercise: Create and run a code bundle</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage17/postgres.html"><span>Snowflake Postgres</span></a></li>
+      <li><a href="lessons/stage17/ingestion_beyond_copy.html"><span>Ingestion beyond COPY</span></a></li>
+      <li><a href="lessons/stage17/apps_and_containers.html"><span>Apps and containers on Snowflake</span></a></li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../sql/">SQL</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>git and uv</li>
       <li>Python 3.11 or newer</li>
       <li>a Snowflake trial account (Enterprise edition, AWS); some later stages need a credit card on it</li>
       <li>a Snowflake connection named learn (the course README shows how)</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
     <pre><code>uv sync
 uv run snowflake-learn</code></pre>
-  </aside>
-  <section>
-    <h2>Stage 0 — Orientation</h2>
-    <ol>
-      <li><a href="lessons/stage0/what_is_snowflake.html">What is Snowflake?</a></li>
-      <li><a href="lessons/stage0/architecture.html">Snowflake architecture</a></li>
-      <li><a href="lessons/stage0/sign_up.html">Sign up and connect</a></li>
-      <li>Connect to your account <span class="tag">exercise: in the terminal</span></li>
-      <li>Create the course objects <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage0/workspaces.html">Workspaces</a></li>
-      <li>Create the course workspace <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage0/snowsight_map.html">A map of Snowsight</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Compute and cost</h2>
-    <ol>
-      <li><a href="lessons/stage1/warehouses_credits.html">Warehouses and credits</a></li>
-      <li>Size a warehouse <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/multi_cluster.html">Multi-cluster warehouses</a></li>
-      <li>Make the warehouse multi-cluster <span class="tag">exercise: in the terminal</span></li>
-      <li>Add cost guardrails <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/query_history.html">Query history</a></li>
-      <li>Find the slowest queries <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Access control</h2>
-    <ol>
-      <li><a href="lessons/stage2/roles_grants.html">Roles and grants</a></li>
-      <li>Create a read-only role <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/least_privilege.html">Least privilege</a></li>
-      <li>Grant read access to a schema <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/key_pair_auth.html">Service users and key pairs</a></li>
-      <li>Create a service user <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Loading data</h2>
-    <ol>
-      <li><a href="lessons/stage3/stages_formats.html">Stages and file formats</a></li>
-      <li>Create a file format and a stage <span class="tag">exercise: in the terminal</span></li>
-      <li>Upload the raw files <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/copy_into.html">COPY INTO</a></li>
-      <li>Load the raw tables <span class="tag">exercise: in the terminal</span></li>
-      <li>Find bad rows before loading <span class="tag">exercise: in the terminal</span></li>
-      <li>Infer a schema from a file <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/snowpipe.html">Snowpipe</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Snowflake SQL</h2>
-    <ol>
-      <li><a href="lessons/stage4/variant_json.html">VARIANT and JSON</a></li>
-      <li>Load the order events <span class="tag">exercise: in the terminal</span></li>
-      <li>Query a VARIANT column <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/flatten.html">FLATTEN</a></li>
-      <li>Flatten the order items <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/qualify.html">QUALIFY</a></li>
-      <li>Latest status per order <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Data protection</h2>
-    <ol>
-      <li><a href="lessons/stage5/time_travel.html">Time Travel</a></li>
-      <li>Restore deleted rows <span class="tag">exercise: in the terminal</span></li>
-      <li>Undrop a table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/fail_safe.html">Fail-safe and retention</a></li>
-      <li>Set retention and use a transient table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/zero_copy_clone.html">Zero-copy cloning</a></li>
-      <li>Clone a schema <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Pipelines inside Snowflake</h2>
-    <ol>
-      <li><a href="lessons/stage6/streams.html">Streams</a></li>
-      <li>Capture changes with a stream <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/tasks.html">Tasks and task graphs</a></li>
-      <li>Apply the stream with a task <span class="tag">exercise: in the terminal</span></li>
-      <li>Run a small task graph <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/dynamic_tables.html">Dynamic tables</a></li>
-      <li>Create a dynamic table <span class="tag">exercise: in the terminal</span></li>
-      <li>Slowly changing dimension with a dynamic table <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — dbt on Snowflake</h2>
-    <ol>
-      <li><a href="lessons/stage7/dbt_snowflake_setup.html">dbt on Snowflake: setup</a></li>
-      <li>Create the dbt role and service user <span class="tag">exercise: in the terminal</span></li>
-      <li>Declare the sources and build staging <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/dbt_materializations.html">Snowflake materializations in dbt</a></li>
-      <li>A permanent table on its own warehouse <span class="tag">exercise: in the terminal</span></li>
-      <li>A dynamic table built by dbt <span class="tag">exercise: in the terminal</span></li>
-      <li>An incremental model with merge <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/dbt_ci_clone.html">CI on a zero-copy clone</a></li>
-      <li>Run dbt against a cloned CI schema <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/dbt_projects_on_snowflake.html">dbt Projects on Snowflake</a></li>
-      <li>Deploy and run the project inside Snowflake <span class="tag">exercise: in the terminal</span></li>
-      <li>Schedule the project with a task <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Governance</h2>
-    <ol>
-      <li><a href="lessons/stage8/masking_policies.html">Masking policies</a></li>
-      <li>Mask the email column <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/row_access.html">Row access policies</a></li>
-      <li>Filter orders by role <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/tags_classification.html">Tags and classification</a></li>
-      <li>Mask a column through a tag <span class="tag">exercise: in the terminal</span></li>
-      <li>Classify the customer table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/data_quality_lineage.html">Data quality and lineage</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Performance</h2>
-    <ol>
-      <li><a href="lessons/stage9/query_profile.html">Reading a query profile</a></li>
-      <li>Read a query's operator statistics <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/caching.html">Result cache, warehouse cache and metadata</a></li>
-      <li>Reuse a cached result <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/clustering.html">Micro-partitions and clustering</a></li>
-      <li>Cluster a copy of the orders <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/search_and_acceleration.html">Search optimization and query acceleration</a></li>
-      <li>Add search optimization <span class="tag">exercise: in the terminal</span></li>
-      <li>Estimate query acceleration <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 10 — Python in Snowflake</h2>
-    <ol>
-      <li><a href="lessons/stage10/python_udfs.html">Python UDFs</a></li>
-      <li>Write a Python UDF <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage10/snowpark.html">Snowpark DataFrames and stored procedures</a></li>
-      <li>A Python stored procedure with Snowpark <span class="tag">exercise: in the terminal</span></li>
-      <li>Run Snowpark from your laptop <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage10/notebooks.html">Notebooks in Workspaces</a></li>
-      <li>Push a notebook to the course workspace <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 11 — Dashboards</h2>
-    <ol>
-      <li><a href="lessons/stage11/snowflake_dashboards.html">Snowflake Dashboards</a></li>
-      <li>Write the datasources of a dashboard <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage11/streamlit_in_snowflake.html">Streamlit in Snowflake</a></li>
-      <li>Deploy a Streamlit app <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage11/choosing_a_dashboard.html">Dashboard, Streamlit app or BI tool</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 12 — Sharing and open formats</h2>
-    <ol>
-      <li><a href="lessons/stage12/secure_sharing.html">Secure data sharing</a></li>
-      <li><a href="lessons/stage12/marketplace.html">Listings and the Snowflake Marketplace</a></li>
-      <li><a href="lessons/stage12/iceberg_tables.html">Apache Iceberg tables</a></li>
-      <li>Create a Snowflake-managed Iceberg table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage12/horizon_catalog.html">Horizon Catalog</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 13 — Cortex AI</h2>
-    <ol>
-      <li><a href="lessons/stage13/ai_sql_functions.html">AI SQL functions: AI_COMPLETE, AI_CLASSIFY, AI_EXTRACT</a></li>
-      <li><a href="lessons/stage13/cortex_search.html">Cortex Search services</a></li>
-      <li><a href="lessons/stage13/semantic_views_analyst.html">Semantic views and Cortex Analyst</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 14 — Snowflake as code</h2>
-    <ol>
-      <li><a href="lessons/stage14/git_workspaces.html">Git-synced workspaces</a></li>
-      <li><a href="lessons/stage14/snow_cli_deploys.html">Deploys with the snow CLI</a></li>
-      <li><a href="lessons/stage14/dcm_projects.html">DCM Projects</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 15 — Observability</h2>
-    <ol>
-      <li><a href="lessons/stage15/alerts.html">Alerts</a></li>
-      <li>Create an alert and run it once <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage15/event_tables_and_logging.html">Event tables, logging and tracing</a></li>
-      <li>Log and trace from a Python UDF <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage15/performance_and_trust.html">Performance explorer and the Trust Center</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 16 — Machine learning</h2>
-    <ol>
-      <li><a href="lessons/stage16/ml_functions.html">ML functions: Forecast and Anomaly Detection</a></li>
-      <li>Forecast daily order totals <span class="tag">exercise: in the terminal</span></li>
-      <li>Detect anomalies in daily order totals <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage16/model_registry_and_experiments.html">Model Registry and Experiments</a></li>
-      <li>Register a model and log an experiment run <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage16/features_and_insights.html">Feature Store, Classification and Top Insights</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 17 — Beyond SQL</h2>
-    <ol>
-      <li><a href="lessons/stage17/snowpark_connect_for_spark.html">Snowpark Connect: Spark code on Snowflake</a></li>
-      <li>Run a PySpark job on Snowflake <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage17/code_bundles.html">Code bundles: run Python from a bundle</a></li>
-      <li>Create and run a code bundle <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage17/postgres.html">Snowflake Postgres</a></li>
-      <li><a href="lessons/stage17/ingestion_beyond_copy.html">Ingestion beyond COPY</a></li>
-      <li><a href="lessons/stage17/apps_and_containers.html">Apps and containers on Snowflake</a></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -292,7 +446,7 @@ uv run snowflake-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

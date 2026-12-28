@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprehensions and sorting | Learn Data</title>
+<meta name="description" content="The if part is optional. Without it you get one value per row. The next examples use the same three rows. A set keeps each value once, like SELECT DISTINCT...">
+<meta property="og:title" content="Comprehensions and sorting | Learn Data">
+<meta property="og:description" content="The if part is optional. Without it you get one value per row. The next examples use the same three rows. A set keeps each value once, like SELECT DISTINCT...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage3/comprehensions_and_sorting.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage3/comprehensions_and_sorting.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 8 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 8 of 21</nav>
   <article>
 <h1>Comprehensions and sorting</h1>
 <h2>From loop to comprehension</h2>
@@ -87,7 +100,7 @@ print(long_ids)
 </tbody>
 </table>
 <p>The <code>if</code> part is optional. Without it you get one value per row.</p>
-<p><img alt="The comprehension with its three parts underlined. The value b[&quot;booking_id&quot;] points to SELECT, for b in bookings points to FROM, and if b[&quot;nights&quot;] &gt; 3 points to WHERE. The result is B1 and B3." src="../../images/stage3/comprehensions_and_sorting/01_select_from_where.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/comprehensions_and_sorting/01_select_from_where.webp"><img alt="The comprehension with its three parts underlined. The value b[&quot;booking_id&quot;] points to SELECT, for b in bookings points to FROM, and if b[&quot;nights&quot;] &gt; 3 points to WHERE. The result is B1 and B3." src="../../images/stage3/comprehensions_and_sorting/01_select_from_where.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Dictionary comprehension</h2>
 <p>Use <code>{key: value for ...}</code> to build a dictionary, for example to look up an amount by booking id:</p>
 <pre><code class="language-python">bookings = [
@@ -176,48 +189,53 @@ print([b["booking_id"] for b in sorted(bookings, key=lambda b: (-b["amount_vnd"]
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_05">
       <legend>1. What does this code print?</legend>
       <pre><code>nights = [2, 7, 10, 3]
 print([n * 10 for n in nights if n &gt;= 7])</code></pre>
-      <button type="button" class="choice"><b>a</b> <code>[20, 70, 100, 30]</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>[70, 100]</code></button>
-      <button type="button" class="choice"><b>c</b> <code>[7, 10]</code></button>
-      <button type="button" class="choice"><b>d</b> <code>[100]</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>[70, 100]</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>[7, 10]</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>[20, 70, 100, 30]</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> <code>[100]</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> The <code>if</code> keeps <code>7</code> and <code>10</code>. The value part, <code>n * 10</code>, is then applied to each kept number. It works like <code>SELECT n * 10 ... WHERE n &gt;= 7</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_06">
       <legend>2. What does this code print?</legend>
       <pre><code>cities = [&quot;Hue&quot;, &quot;Hanoi&quot;, &quot;Hue&quot;]
 print(sorted(set(cities)))</code></pre>
-      <button type="button" class="choice"><b>a</b> <code>['Hue', 'Hanoi', 'Hue']</code></button>
-      <button type="button" class="choice"><b>b</b> <code>['Hanoi', 'Hue', 'Hue']</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>['Hanoi', 'Hue']</code></button>
-      <button type="button" class="choice"><b>d</b> <code>['Hue']</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> <code>['Hanoi', 'Hue', 'Hue']</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>['Hue', 'Hanoi', 'Hue']</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>['Hanoi', 'Hue']</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> <code>['Hue']</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> A set keeps each value once, so the second <code>Hue</code> goes. <code>sorted</code> gives back a list in alphabetical order.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_07">
       <legend>3. In <code>sorted(rows, key=lambda row: row[&quot;price_vnd&quot;])</code>, what does <code>key=</code> do?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> It says what value to compare for each row</button>
-      <button type="button" class="choice"><b>b</b> It keeps only the rows that have that column</button>
-      <button type="button" class="choice"><b>c</b> It returns the prices instead of the rows</button>
-      <button type="button" class="choice"><b>d</b> It changes the order of <code>rows</code> itself</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> It keeps only the rows that have that column</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It returns the prices instead of the rows</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It changes the order of <code>rows</code> itself</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> It says what value to compare for each row</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>key</code> is a function that runs for each row and gives the value to sort by. The result is a new list of the same rows, and <code>rows</code> stays as it was.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="functions.html"><span>&larr; Previous</span> Functions</a><a rel="next" href="modules_and_main.html"><span>Next &rarr;</span> Modules and the main guard</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/functions.html"></i><i data-page="stage3/comprehensions_and_sorting.html" class="here"></i><i data-page="stage3/modules_and_main.html"></i></span> <span>Stage 3 — Functions and modules<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="functions.html">&larr; previous<span class="sr">: Functions</span></a>
+    <a class="btn hand" rel="next" href="modules_and_main.html"><span>next:</span> Modules and the main guard</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -238,7 +256,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

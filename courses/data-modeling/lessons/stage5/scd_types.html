@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When a dimension changes | Learn Data</title>
+<meta name="description" content="Listing 8, Train Street Flat, started as a private room. On 2020-02-01 it became an entire home. A slowly changing dimension (SCD) is a dimension with values...">
+<meta property="og:title" content="When a dimension changes | Learn Data">
+<meta property="og:description" content="Listing 8, Train Street Flat, started as a private room. On 2020-02-01 it became an entire home. A slowly changing dimension (SCD) is a dimension with values...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage5/scd_types.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage5/scd_types.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 11 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 11 of 20</nav>
   <article>
 <h1>When a dimension changes</h1>
 <h2>Things change</h2>
@@ -59,7 +72,7 @@ ORDER BY changed_on;
 └────────────┴──────────────┴───────────────────┘
 </code></pre>
 <p>A <strong>slowly changing dimension</strong> (SCD) is a dimension with values that change now and then. You must decide what the table remembers. There are two common answers.</p>
-<p><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/scd_types/01_type1_vs_type2.webp"><img alt="Listing 8 on 2020-02-01. Type 1 keeps one row: private room is crossed out and entire home is written over it. Type 2 keeps two rows: private room from 2019-10-26 to 2020-02-01, and entire home from 2020-02-01 to 9999-12-31." src="../../images/stage5/scd_types/01_type1_vs_type2.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Type 1: overwrite</h2>
 <p><strong>Type 1</strong> writes the new value over the old one. The dimension has one row per listing and shows only today.</p>
 <p>Old bookings are then reported under the new value. Booking 43 was made on 2020-01-04, when listing 8 was a private room: 5 nights at 600,000. Today’s listing table says something else:</p>
@@ -143,44 +156,49 @@ WHEN NOT MATCHED THEN INSERT;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_01">
       <legend>1. A listing title was saved as <code>Lake Veiw Studio</code> by mistake. The app team fixes it to <code>Lake View Studio</code>. What should the dimension do?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Overwrite the old title (type 1)</button>
-      <button type="button" class="choice"><b>b</b> Add a second version of the listing (type 2)</button>
-      <button type="button" class="choice"><b>c</b> Keep the wrong title for good (type 0)</button>
-      <button type="button" class="choice"><b>d</b> Delete the row and its old bookings</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Keep the wrong title for good (type 0)</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> Overwrite the old title (type 1)</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Add a second version of the listing (type 2)</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Delete the row and its old bookings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The old value was never true, so no report needs it. Type 1 overwrites it.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_02">
       <legend>2. A listing changes from private room to entire home. Last year's revenue by room type must not change. What should the dimension do?</legend>
-      <button type="button" class="choice"><b>a</b> Overwrite <code>room_type</code> with the new value</button>
-      <button type="button" class="choice"><b>b</b> Rebuild the table from today's export</button>
-      <button type="button" class="choice" data-correct><b>c</b> Close the old row and add a new one</button>
-      <button type="button" class="choice"><b>d</b> Delete the listing and give it a new id</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Rebuild the table from today's export</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Close the old row and add a new one</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Overwrite <code>room_type</code> with the new value</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Delete the listing and give it a new id</button>
       <p class="why" tabindex="-1" hidden><strong></strong> This is a real change and reports need the past. Type 2 keeps the old row, so old bookings keep &quot;private room&quot;.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_03">
       <legend>3. A booking was made when a listing was a private room. Later <code>room_type</code> is changed to entire home with type 1. How does a report by room type count that booking now?</legend>
-      <button type="button" class="choice"><b>a</b> Under private room, as before</button>
-      <button type="button" class="choice"><b>b</b> Under both room types, so twice</button>
-      <button type="button" class="choice"><b>c</b> Under neither, as it is dropped</button>
-      <button type="button" class="choice" data-correct><b>d</b> Under entire home</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Under both room types, so twice</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Under neither, as it is dropped</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> Under entire home</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Under private room, as before</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Type 1 keeps only today's value. Every old booking of the listing is reported under it.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/safe_aggregation.html"><span>&larr; Previous</span> Numbers you can add, and numbers you cannot</a><a rel="next" href="scd_type2.html"><span>Next &rarr;</span> Type 2: rows with a lifetime</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/scd_types.html" class="here"></i><i data-page="stage5/scd_type2.html"></i></span> <span>Stage 5 — Changing dimensions<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage4/safe_aggregation.html">&larr; previous<span class="sr">: Numbers you can add, and numbers you cannot</span></a>
+    <a class="btn hand" rel="next" href="scd_type2.html"><span>next:</span> Type 2: rows with a lifetime</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -201,7 +219,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

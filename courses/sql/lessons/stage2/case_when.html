@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CASE: turn values into labels | Learn Data</title>
+<meta name="description" content="Linh does not want to read every price. She wants to see which listings are cheap and which are expensive. CASE turns a value into a label. It starts with...">
+<meta property="og:title" content="CASE: turn values into labels | Learn Data">
+<meta property="og:description" content="Linh does not want to read every price. She wants to see which listings are cheap and which are expensive. CASE turns a value into a label. It starts with...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/sql/lessons/stage2/case_when.html">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/sql/lessons/stage2/case_when.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -18,11 +29,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -30,17 +42,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 6 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">SQL</a> / lesson 6 of 20</nav>
   <article>
 <h1>CASE: turn values into labels</h1>
 <p>Linh does not want to read every price. She wants to see which listings are cheap and which are expensive. <code>CASE</code> turns a value into a label.</p>
@@ -134,7 +147,7 @@ ORDER BY id;
 └───────┴────────┴─────────────┴──────────────┘
 </code></pre>
 <p>Booking 1 has no rating, yet <code>wrong_label</code> calls it <code>low</code>. Test <code>IS NULL</code> first when a missing value needs its own answer.</p>
-<p><img alt="A staircase of four tests: rating IS NULL, rating at least 4, rating equals 3, and ELSE. A missing rating stops at the first step. A rating of 5 fails the first test and stops at the second." src="../../images/stage2/case_when/01_staircase.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/case_when/01_staircase.webp"><img alt="A staircase of four tests: rating IS NULL, rating at least 4, rating equals 3, and ELSE. A missing rating stops at the first step. A rating of 5 fails the first test and stops at the second." src="../../images/stage2/case_when/01_staircase.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>The short form</h2>
 <p>When every test compares the same column with <code>=</code>, you can name the column once:</p>
 <pre><code class="language-sql">SELECT id, status,
@@ -188,44 +201,49 @@ ORDER BY id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_05">
       <legend>1. A CASE has no <code>ELSE</code>, and a row passes none of its <code>WHEN</code> tests. What value does the row get?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>NULL</code></button>
-      <button type="button" class="choice"><b>b</b> An empty string, <code>''</code></button>
-      <button type="button" class="choice"><b>c</b> The value of the last <code>THEN</code></button>
-      <button type="button" class="choice"><b>d</b> No value: the row is dropped</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> The value of the last <code>THEN</code></button>
+      <button type="button" class="choice" data-key="b"><b>b</b> An empty string, <code>''</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> No value: the row is dropped</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>NULL</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Without <code>ELSE</code>, a row that passes no test gets NULL. CASE never removes rows. Only a filter such as <code>WHERE</code> does that.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_06">
       <legend>2. <code>CASE WHEN price_per_night &lt; 80 THEN 'standard' WHEN price_per_night &lt; 40 THEN 'budget' ELSE 'premium' END</code>. What does a price of 24 get?</legend>
-      <button type="button" class="choice"><b>a</b> <code>'budget'</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>'standard'</code></button>
-      <button type="button" class="choice"><b>c</b> <code>'premium'</code></button>
-      <button type="button" class="choice"><b>d</b> A syntax error</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> A syntax error</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>'premium'</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>'standard'</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>'budget'</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> The tests run from top to bottom and the first true one wins. 24 is under 80, so the second test is never tried. Put the narrow test first.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_07">
       <legend>3. A rating is NULL. What does <code>CASE WHEN rating &gt;= 4 THEN 'happy' ELSE 'unhappy' END</code> return?</legend>
-      <button type="button" class="choice"><b>a</b> <code>NULL</code></button>
-      <button type="button" class="choice"><b>b</b> <code>'happy'</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>'unhappy'</code></button>
-      <button type="button" class="choice"><b>d</b> A type error</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>'unhappy'</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> A type error</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>NULL</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>'happy'</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>NULL &gt;= 4</code> is unknown, not true, so the row moves on to <code>ELSE</code>. Test <code>rating IS NULL</code> first when a missing rating needs its own label.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="null_logic.html"><span>&larr; Previous</span> NULL means unknown</a><a rel="next" href="../stage3/aggregates.html"><span>Next &rarr;</span> COUNT, SUM and AVG</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/null_logic.html"></i><i data-page="stage2/case_when.html" class="here"></i></span> <span>Stage 2 — NULL and CASE<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="null_logic.html">&larr; previous<span class="sr">: NULL means unknown</span></a>
+    <a class="btn hand" rel="next" href="../stage3/aggregates.html"><span>next:</span> COUNT, SUM and AVG</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -246,7 +264,7 @@ uv run sql-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

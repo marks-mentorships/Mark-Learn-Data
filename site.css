@@ -1,7 +1,10 @@
 /* The shared look. Copied from markmentorship.com, assets/style.css (repo marks-mentorships/Mentorship-Website):
    tokens, body type, header, button, card, footer and cookie banner. Change the look there first, then here.
    One difference: there rough.js draws the boxes, here they are plain CSS borders. */
-@import url("eco.css");
+@font-face { font-family:'Architects Daughter'; font-style:normal; font-weight:400; font-display:swap; src:url(assets/fonts/architects-daughter-latin-400-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Architects Daughter'; font-style:normal; font-weight:400; font-display:swap; src:url(assets/fonts/architects-daughter-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 :root {
   --ink:#111; --violet:#7c3aed; --blue:#2f6fdb; --grey:#666; --bg:#fff; --hi:rgba(124,58,237,.28);
@@ -9,6 +12,7 @@
   --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --sketch:255px 15px 225px 15px/15px 225px 15px 255px; --soft:6px 14px 8px 12px;
   --dur-instant:100ms; --dur-fast:150ms; --dur-base:220ms; --ease-out:cubic-bezier(0.22,1,0.36,1);
+  --section-pad:clamp(56px,5vw,64px);
   color-scheme:light;
 }
 * { box-sizing:border-box; }
@@ -23,10 +27,281 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .skip-link { position:absolute; left:-9999px; top:0; background:var(--bg); padding:8px 16px; z-index:10; }
 .skip-link:focus { position:fixed; left:8px; top:8px; z-index:30; }
 
+/* base:start */
+/* Shared by markmentorship.com (assets/style.css) and marklearndata.com (site.css): keep this block byte-identical in both.
+   It sits before the page rules, so a later rule of the same weight overrides it.
+   Movement is written inside prefers-reduced-motion: no-preference, so there is nothing to undo for the readers who turn it off. */
+:root {
+  --hi: rgba(124, 58, 237, 0.28);  /* the highlighter */
+  --tint: #f5f3ff;
+  --line: rgba(17, 17, 17, 0.12);
+  --soft: 6px 14px 8px 12px;       /* a hand-drawn corner */
+  --lift: translateY(-3px) rotate(-0.4deg);
+
+  --dur-reveal: 480ms;
+  --dur-slow: 320ms;
+  --stagger: 50ms;
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);     /* leaving */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving on screen */
+  --reveal-distance: 16px;
+
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-ui: 18px;
+  --fs-lead: 22px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(28px, 4vw, 40px);
+  --fs-h1: clamp(34px, 6vw, 56px);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --z-header: 10;
+  --z-drawer: 11;
+  --z-consent: 20;
+  --z-skip: 30;
+}
+
+@keyframes base-fade { from { opacity: 0; } }
+@keyframes base-rise { from { opacity: 0; transform: translateY(4px); } }
+
+/* .hit: on a short text link. An invisible overlay makes it at least 44px to tap, and nothing on the page moves */
+.hit { position: relative; }
+.hit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* .stretched: on the one main link of a .card, .lift or li. The whole box becomes the link; other links and buttons in it stay on top */
+:is(.card, .lift, li):has(a.stretched) { position: relative; }
+[data-sketch]:has(a.stretched) > :not(svg) { position: static; } /* the sketch layer positions these, and the overlay must measure from the box */
+.stretched::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.stretched:focus-visible { outline: none; }
+.stretched:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
+:is(.card, .lift, li):has(a.stretched) :is(a, button):not(.stretched) { position: relative; z-index: 3; }
+
+/* .btn-quiet: the second action, beside or under a .btn */
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.btn-quiet:hover { color: var(--violet); }
+
+/* .chips: one row of short links or buttons that scrolls sideways. On a list, a nav or a div */
+.chips {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 100%;
+  margin: 0 -5px;
+  padding: 5px; /* room for the focus ring, which the scroll box would cut */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.chips > * { flex: none; }
+.chips > li { margin: 0; }
+.chips :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 2px solid var(--line);
+  border-radius: var(--soft);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips :is(a, button):hover { border-color: var(--violet); }
+.chips :is([aria-current], [aria-pressed="true"], [aria-selected="true"]) { border-color: var(--ink); background: var(--hi); }
+
+/* .next-page: <nav class="next-page hand"> with a[rel=prev] and a[rel=next], each <span>label</span> then the page name */
+.next-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 2px solid var(--line);
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+}
+.next-page a { min-height: 44px; text-decoration: none; }
+.next-page a:hover { color: var(--violet); }
+.next-page a[rel="next"] { grid-column: 2; text-align: right; }
+.next-page span { display: block; color: var(--grey); font-size: var(--fs-small); }
+
+/* disclosure: native details, so it works without JS */
+summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--violet); }
+/* the arrow: two borders of a small square, turned to point down, flipped when open */
+summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-out); }
+
+/* reveal on scroll: nothing is hidden until a script sets .js-reveal on <html>. The script adds .is-visible once, and --i for the stagger */
+.js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 0; }
+.js-reveal [data-reveal] { transition: opacity var(--dur-fast) var(--ease-out); }
+.js-reveal [data-reveal].is-visible { opacity: 1; }
+
+/* the page you are on: a highlighter swipe behind the word. The text is ink, because violet on the highlighter is too faint to read */
+.site-header .site-nav a[aria-current] {
+  margin-inline: -6px;
+  padding-inline: 6px;
+  color: var(--ink);
+  background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%) center / 100% 1.5em no-repeat;
+}
+@media (max-width: 640px) { /* in the phone menu the mark is a whole row, so it lines up with the other rows and starts under the word */
+  .site-header .site-nav a[aria-current] { margin-inline: 0; padding-inline: 4px; background-image: linear-gradient(var(--hi), var(--hi)); }
+}
+
+/* .brand-short: a second, short name in .brand, shown on phones only, where the full name is for screen readers (aria-hidden on the short one) */
+.brand .brand-short { display: none; }
+@media (min-width: 380px) and (max-width: 640px) { /* below 380px it would push the header's button off the row */
+  .brand .brand-short { display: inline; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
+
+/* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
+.eco-bar {
+  position: relative;
+  z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--hand);
+  font-size: var(--fs-small);
+  line-height: 26px;
+  white-space: nowrap;
+}
+.eco-bar a { padding: 0 8px; border-radius: var(--soft); color: var(--ink); text-decoration: none; }
+.eco-bar a:hover { color: var(--violet); }
+.eco-bar a[aria-current] { background: var(--hi); color: var(--ink); }
+.eco-bar .eco-what { color: #555; font-family: var(--body); font-size: 13px; line-height: 1; } /* in the handwriting font "1:1" reads like "11"; --grey is too faint on the highlight */
+.eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
+
+@media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
+@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
+
+/* cookie choice: a low strip in the corner, never a wall in front of the page */
+.consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: var(--z-consent);
+  max-width: 420px;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--soft);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+  animation: base-fade var(--dur-base) var(--ease-out);
+}
+.consent p { margin: 0; }
+.consent .consent-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.consent .btn { min-height: 44px; padding: 4px 14px; border: 2px solid var(--ink); border-radius: var(--soft); font-size: 16px; }
+@media (min-width: 701px) {
+  .consent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); max-width: 640px; }
+  .consent .consent-actions { flex-wrap: nowrap; margin-top: 0; }
+}
+
+/* movement */
+@media (prefers-reduced-motion: no-preference) {
+  /* one page fades into the next, and the two bars at the top stay where they are */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .eco-bar { view-transition-name: eco-bar; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--dur-fast); }
+  ::view-transition-group(site-header), ::view-transition-group(eco-bar) { animation: none; }
+
+  /* .lift: a linked box rises under the pointer. hover: hover keeps it from sticking after a tap on a phone */
+  .lift, :where(a.card, .card:has(a.stretched)) { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .lift:hover { transform: var(--lift); } }
+
+  /* press: small targets shrink a little more than wide ones. The colour fades are the ones these links already had */
+  .btn-quiet, .chips :is(a, button), .next-page a, .site-header .site-nav a, .site-header .nav-toggle, .choice, details > summary, .pager a {
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  :is(.btn-quiet, .chips a, .chips button, .site-nav a, .nav-toggle):active { transform: scale(0.97); transition-duration: var(--dur-instant); }
+  .choice:active:not(:disabled), details > summary:active, .pager a:active, .next-page a:active,
+  a[href]:is(.card, .lift):active, :is(.card, .lift):has(a.stretched:active) { transform: scale(0.985); transition-duration: var(--dur-instant); }
+
+  details > summary::after { transition: transform var(--dur-base) var(--ease-in-out); }
+  details[open] > :not(summary) { animation: base-rise var(--dur-base) var(--ease-out); }
+
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { transform: translateY(var(--reveal-distance)); }
+  .js-reveal [data-reveal] {
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .js-reveal [data-reveal] + [data-reveal] { --i: 1; } /* heading first, its intro a beat later */
+  .js-reveal [data-reveal].is-visible { transform: none; }
+}
+
+/* print: everything on the page, nothing mid-animation, no controls */
+@media print {
+  .eco-bar, .consent, .chips, .next-page { display: none !important; }
+  .hit::after, .stretched::after, summary::after { content: none; }
+  .btn-quiet { min-height: 0; padding: 0; }
+  .lift { transform: none !important; }
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  .js-reveal [data-reveal] { transition: none; } /* shown at once: the paper does not wait for a fade */
+  details[open] > :not(summary) { animation: none; }
+  details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when no script opened them */
+}
+/* base:end */
+
 /* page basics */
-main { max-width:820px; margin:0 auto; padding:40px 16px; }
+main { max-width:820px; margin:0 auto; padding:32px 16px 40px; }
+:where(main :is(p, li, dd) a) { padding-block:4px; } /* a link in a sentence: at least 24px to tap, and no line moves */
 h1, h2, h3, .meta, main footer { font-family:var(--hand); font-weight:400; }
-h1 { font-size:3rem; line-height:1.2; margin:0 0 12px; }
+h1 { font-size:2.6rem; line-height:1.2; margin:0 0 12px; }
 h2 { font-size:clamp(28px,4vw,40px); line-height:1.25; margin:0 0 16px; }
 h3 { font-size:24px; line-height:1.25; margin:0 0 8px; }
 .hi { background:linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%); padding:0 .25em; border-radius:var(--soft); }
@@ -38,10 +313,10 @@ main footer p { margin:4px 0; }
 
 /* header */
 .site-header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 16px; max-width:1200px; margin:0 auto; }
-.brand { display:flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; font-size:22px; }
+.brand { display:flex; align-items:center; gap:10px; min-width:44px; min-height:44px; text-decoration:none; font-size:22px; }
 .site-nav { display:flex; gap:0 12px; flex-wrap:wrap; font-size:18px; }
 .site-nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
-.site-nav a:hover, .site-nav a[aria-current] { color:var(--violet); }
+.site-nav a:hover { color:var(--violet); }
 .nav-toggle { display:none; font-size:17px; min-height:44px; background:none; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:2px 10px; cursor:pointer; }
 .nav-toggle:hover, .nav-toggle[aria-expanded="true"] { color:var(--violet); border-color:var(--violet); }
 .header-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
@@ -56,14 +331,45 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .card { border:2px solid var(--ink); border-radius:var(--sketch); padding:20px 22px; margin:0 0 24px; }
 .card p { margin:8px 0; }
 
+/* the look of the home page, on every page: a wide page, tinted bands, paper, one ink button */
+:root { --paper:0 1px 0 rgba(17,17,17,.05), 0 6px 16px rgba(17,17,17,.07); --paper-up:0 2px 0 rgba(17,17,17,.05), 0 16px 30px rgba(17,17,17,.12); --corner:10px 18px 12px 16px; }
+main.wide { max-width:1200px; } /* as wide as the header, so the page starts under the logo */
+/* a band: the tint runs to both edges of the window, the content stays in the column */
+.band { margin-block:40px; padding-block:40px; background:var(--tint); box-shadow:0 0 0 100vmax var(--tint); clip-path:inset(0 -100vmax); }
+.card { border-radius:var(--corner); background:var(--bg); box-shadow:var(--paper); }
+/* a picture as a sheet of paper, pinned up by hand */
+.pin { border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); box-shadow:var(--paper); }
+/* the one filled button of a page */
+.start, .btn-fill { background:var(--ink); color:var(--bg); }
+.start:hover, .btn-fill:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); }
+button.btn.btn-fill { background:var(--ink); color:var(--bg); }
+@media (prefers-reduced-motion:no-preference) {
+  .card.lift, .lift .pin { transition:transform var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), rotate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  @media (hover:hover) {
+    .card.lift:hover { box-shadow:var(--paper-up); }
+    .lift:hover .pin { translate:0 -4px; rotate:0deg; box-shadow:var(--paper-up); } /* the cover you point at is taken off the wall */
+  }
+}
+@media print {
+  .band { margin-block:0; padding-block:0; background:none; box-shadow:none; clip-path:none; }
+  .card, .pin { box-shadow:none; }
+}
+
 /* the copy button on a block of commands (site.js): on the top line of the box, so it covers no text and moves nothing */
 .cmd { position:relative; }
 .cmd .copy { position:absolute; top:0; right:14px; transform:translateY(-50%); margin:0; padding:0 6px; background:var(--bg); font-size:1.05rem; line-height:1.4; -webkit-user-select:none; user-select:none; } /* not in a selection made by hand */
-.cmd .copy::after { content:""; position:absolute; inset:-8px -6px; } /* room for a finger */
+.cmd .copy::after { content:""; position:absolute; inset:-10px -6px; } /* room for a finger */
+
+/* a.zoom, a link to a picture, opened on top of the page (site.js) */
+.zoomed { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; padding:0; overflow:auto; scrollbar-gutter:stable; overscroll-behavior:contain; touch-action:pan-x pan-y; background:var(--bg); cursor:zoom-out; animation:base-fade var(--dur-fast) var(--ease-out); }
+.zoomed[open] { display:flex; }
+.zoomed img { flex:none; max-width:none; margin:auto; } /* auto, not centred: the top of a tall picture stays in reach */
+.zoomed .btn { position:fixed; z-index:1; top:12px; right:12px; background:var(--bg); }
 
 /* mentor call: at the end of comics, lessons and the catalogue */
 .mentor-call { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:48px 0 0; }
-.mentor-call p { margin:0; font-size:22px; }
+.mentor-call p { flex:1 1 300px; margin:0; font-size:22px; }
+.mentor-call small { display:block; color:var(--grey); font:var(--fs-small)/1.5 var(--body); } /* in the handwriting font "1:1" reads like "11" */
 
 /* footer */
 .site-footer { border-top:2px solid var(--ink); margin-top:40px; padding:24px 16px 40px; text-align:center; color:var(--grey); font-size:17px; }
@@ -77,11 +383,6 @@ button.btn { background:none; color:var(--ink); cursor:pointer; min-height:44px;
 .linklike { background:none; border:0; padding:0; font:inherit; color:var(--ink); text-decoration:underline; cursor:pointer; }
 .linklike:hover { color:var(--violet); }
 
-/* cookie choice: a small card in the corner, never a wall in front of the page */
-.consent { position:fixed; right:16px; bottom:16px; left:16px; max-width:420px; margin-left:auto; z-index:20; background:var(--bg); border:2px solid var(--ink); border-radius:var(--soft); padding:14px 16px; font-size:15px; }
-.consent p { margin:0; }
-.consent .consent-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
-
 /* a YouTube video: a poster with a play button under the title (the middle would cover it), which site.js swaps for the player on a click */
 .yt { position:relative; display:block; }
 .yt img, iframe.yt { display:block; box-sizing:border-box; width:100%; height:auto; aspect-ratio:16/9; border:2px solid var(--ink); border-radius:var(--soft); }
@@ -91,34 +392,53 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 .videos > :first-child:nth-last-child(odd) { grid-column:1 / -1; } /* no lone last card */
 .videos h2, .videos h3 { font-size:1.4rem; margin:8px 0 4px; }
 .videos p { margin:0; }
+:is(.videos, .comic-video) .hit { white-space:nowrap; } /* on one line, so its tap area is where the words are */
 @media (max-width:560px) { .videos { grid-template-columns:1fr; } }
 .videos:has(+ .all-videos) { margin-bottom:16px; }
 .all-videos { margin:0 0 48px; }
 .comic-video { margin:0 0 32px; }
 .comic-video p { margin:0 0 8px; }
+@media (max-width:560px) { /* one row with a small poster, until it plays */
+  .comic-video { margin-bottom:16px; }
+  .comic-video:not(:has(iframe)) { display:grid; grid-template-columns:128px 1fr; grid-template-rows:auto 1fr; gap:0 12px; }
+  .comic-video:not(:has(iframe)) p { grid-column:2; margin:0; line-height:1.4; }
+  .comic-video .meta { font-size:14px; }
+  .comic-video a.yt { grid-area:1 / 1 / 3; }
+  .comic-video a.yt::after { width:32px; line-height:22px; padding-left:2px; font-size:12px; }
+}
 
-@media (min-width:1161px) {
-  .site-header { flex-wrap:nowrap; gap:12px; }
+/* 900px: the width where the brand, the 7 links and the button fit on one row, a scrollbar included. Measure again when a link is added. */
+@media (min-width:900px) {
+  .site-header { flex-wrap:nowrap; gap:18px; }
   .brand { flex-shrink:0; }
   .site-nav { flex-wrap:nowrap; gap:0 14px; font-size:17px; }
   .site-nav a { white-space:nowrap; }
   .header-actions { flex-shrink:0; }
 }
+@media (min-width:900px) and (max-width:999px) {
+  .site-header { gap:10px; }
+  .brand { font-size:20px; }
+  .site-nav { gap:0 10px; font-size:16px; }
+  .header-actions .btn { padding:8px 14px; }
+}
 /* sticky only where the header is one row */
-@media (max-width:640px), (min-width:1161px) {
+@media (max-width:640px), (min-width:900px) {
   .site-header { position:sticky; top:0; z-index:10; background:var(--bg); }
   .site-header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); opacity:0; transition:opacity var(--dur-base) var(--ease-out); }
   .is-scrolled .site-header::after { opacity:1; }
+  /* wider than the header: its white runs to both edges of the window, so no band shows beside it. Nothing hangs below the header at this width */
+  @media (min-width:1232px) { .site-header { box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); } }
   [id] { scroll-margin-top:90px; } /* a linked heading lands below the header */
 }
-@media (max-width:1160px) {
+@media (max-width:899px) {
   .site-nav { order:1; width:100%; }
+  .site-nav a { min-width:44px; }
 }
 @media (max-width:640px) {
   /* phones: one sticky row (brand · sections · button); the links are a drawer */
-  .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; }
-  .site-header { flex-wrap:nowrap; gap:8px; }
-  .brand { font-size:18px; gap:8px; min-width:0; }
+  .nav-toggle { display:inline-flex; align-items:center; flex-shrink:0; padding:2px 8px; font-size:16px; }
+  .site-header { flex-wrap:nowrap; gap:6px; padding-top:17px; } /* the tap area of the eco bar reaches 17px down */
+  .brand { font-size:16px; gap:6px; flex-shrink:0; }
   .brand span { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .brand img { width:36px; height:36px; }
   .site-nav { position:absolute; top:100%; left:0; right:0; order:0; width:auto; margin:0; padding:8px 16px 16px; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:0; background:var(--bg); border-bottom:2px solid var(--ink); box-shadow:0 12px 24px rgba(17,17,17,0.08); z-index:11; visibility:hidden; opacity:0; pointer-events:none; transform:translateY(-6px); transition:opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
@@ -126,8 +446,11 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
   .site-nav a { padding:0 4px; min-height:48px; border-bottom:1px solid rgba(17,17,17,0.12); }
   .site-nav a:last-child { border-bottom:none; }
   .header-actions { gap:8px; flex-shrink:0; }
-  .header-actions .btn { padding:8px 12px; }
-  h1 { font-size:2.4rem; }
+  .header-actions .btn { padding:8px; font-size:16px; }
+  .privacy a, .privacy .linklike { display:block; width:fit-content; min-height:44px; margin:0 auto; line-height:44px; } /* a row each, so no tap area covers the next link */
+  main { padding-top:20px; }
+  h1 { font-size:2.1rem; }
+  h1 .hi { -webkit-box-decoration-break:clone; box-decoration-break:clone; background-size:100% 1.2em; background-position:center; background-repeat:no-repeat; } /* a title of two lines: they start at one edge and do not overlap */
 }
 @media (prefers-reduced-motion:reduce) {
   .btn:hover, .btn:active { transform:none; }
@@ -135,5 +458,5 @@ a.yt:hover::after, a.yt:focus-visible::after { background:var(--violet); }
 }
 @media print {
   .site-header { position:static; }
-  .consent, .mentor-call, .cmd .copy { display:none !important; }
+  .site-nav, .header-actions, .consent, .mentor-call, .cmd .copy { display:none !important; }
 }

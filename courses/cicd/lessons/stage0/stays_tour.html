@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The practice repo and your tools | Learn Data</title>
+<meta name="description" content="stays is a small homestay booking app in Hanoi. Guests book listings. Every booking is one row. The people are Linh (founder), Tuan (engineer), An (analyst)...">
+<meta property="og:title" content="The practice repo and your tools | Learn Data">
+<meta property="og:description" content="stays is a small homestay booking app in Hanoi. Guests book listings. Every booking is one row. The people are Linh (founder), Tuan (engineer), An (analyst)...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/cicd/lessons/stage0/stays_tour.html">
+<meta property="og:image" content="https://marklearndata.com/comics/cicd/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic CI/CD.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/cicd/lessons/stage0/stays_tour.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 2 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">CI/CD</a> / lesson 2 of 20</nav>
   <article>
 <h1>The practice repo and your tools</h1>
 <h2>The company</h2>
@@ -78,7 +91,7 @@ Next: cd playground/ready_check
 <li><code>cicd-lab</code> deletes and rebuilds that folder every time. Edit the file in <code>exercises/</code>, not the copy.</li>
 </ul>
 <p>The loop is: edit the file, build the repo, look around, press <code>v</code>.</p>
-<p><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/stays_tour/lab_copy.webp"><img alt="The file first_workflow.yml in exercises is copied by cicd-lab into the practice repo in playground, as .github/workflows/ci.yml." src="../../images/stage0/stays_tour/lab_copy.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Exit codes</h2>
 <p>Every command ends with a number, its <strong>exit code</strong>. <code>0</code> means it passed. Any other number means it failed. CI decides green or red from this number, not from the words on the screen.</p>
 <p><code>echo $?</code> prints the exit code of the last command. Run it right away: the next command replaces the number.</p>
@@ -196,14 +209,18 @@ Plugins:
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Why data repos need automated checks</a><a rel="next" href="../stage1/lint_python.html"><span>Next &rarr;</span> Ruff: check and format</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html"></i><i data-page="stage0/stays_tour.html" class="here"></i></span> <span>Stage 0 — Setup and orientation<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="welcome.html">&larr; previous<span class="sr">: Why data repos need automated checks</span></a>
+    <a class="btn hand" rel="next" href="../stage1/lint_python.html"><span>next:</span> Ruff: check and format</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -224,7 +241,7 @@ Plugins:
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

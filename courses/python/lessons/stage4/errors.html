@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Errors: catch and raise | Learn Data</title>
+<meta name="description" content="Real files have bad values in them. This page shows how to handle the errors you expect, and how to stop your script on the ones you do not. done never...">
+<meta property="og:title" content="Errors: catch and raise | Learn Data">
+<meta property="og:description" content="Real files have bad values in them. This page shows how to handle the errors you expect, and how to stop your script on the ones you do not. done never...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage4/errors.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage4/errors.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 11 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 11 of 21</nav>
   <article>
 <h1>Errors: catch and raise</h1>
 <p>Real files have bad values in them. This page shows how to handle the errors you expect, and how to stop your script on the ones you do not.</p>
@@ -116,7 +129,7 @@ good: 2 bad: 1
 <li><code>as error</code> gives the error a name, so you can print its message.</li>
 </ul>
 <p>The picture adds two rows to this example. <code>B4</code> is one more good row. <code>B5</code> has no <code>nights</code> key at all. That is not a bad value but a broken file, so <code>except ValueError</code> does not catch it and the script stops.</p>
-<p><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/errors/01_bad_rows_tray.webp"><img alt="Five booking rows go into try int(). B1, B3 and B4 come out as good rows. B2, with an empty value, drops into a tray of bad rows with its reason. B5 has no nights key, raises KeyError and stops the script." src="../../images/stage4/errors/01_bad_rows_tray.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Raise your own</h2>
 <p><code>raise</code> makes an error yourself. Use it when the input is wrong and the script must not go on.</p>
 <pre><code class="language-python">def nightly_price(amount, nights):
@@ -196,44 +209,49 @@ ValueError: nights must be 1 or more, got 0
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_06">
       <legend>1. <code>int(row[&quot;nights&quot;])</code> can fail on a value such as <code>&quot;two&quot;</code>. A missing <code>nights</code> column must still stop the script. Which line do you write after <code>try:</code>?</legend>
-      <button type="button" class="choice"><b>a</b> <code>except:</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>except ValueError:</code></button>
-      <button type="button" class="choice"><b>c</b> <code>except KeyError:</code></button>
-      <button type="button" class="choice"><b>d</b> <code>except (ValueError, KeyError):</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> <code>except KeyError:</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>except (ValueError, KeyError):</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>except:</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> <code>except ValueError:</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>int(&quot;two&quot;)</code> raises <code>ValueError</code>. A missing column raises <code>KeyError</code>, which <code>except ValueError:</code> does not catch. A bare <code>except:</code> hides both, and so does a line that names both errors.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_07">
       <legend>2. Why is a bare <code>except:</code> with <code>pass</code> dangerous?</legend>
-      <button type="button" class="choice"><b>a</b> It makes every loop around it run much slower</button>
-      <button type="button" class="choice"><b>b</b> It catches only <code>ValueError</code> and lets the rest through</button>
-      <button type="button" class="choice" data-correct><b>c</b> It hides errors you did not expect, such as a typo</button>
-      <button type="button" class="choice"><b>d</b> It stops the script at the first bad value in a file</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> It catches only <code>ValueError</code> and lets the rest through</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> It hides errors you did not expect, such as a typo</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It stops the script at the first bad value in a file</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It makes every loop around it run much slower</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A bare <code>except:</code> catches every error. A misspelled column name then disappears, and the total is wrong with no message.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_08">
       <legend>3. A function runs <code>raise ValueError(&quot;no rows&quot;)</code>. The caller has no <code>try</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> The function returns <code>None</code> and the caller goes on</button>
-      <button type="button" class="choice"><b>b</b> The function returns the text <code>no rows</code> to the caller</button>
-      <button type="button" class="choice"><b>c</b> Python prints <code>no rows</code> and then runs the next line</button>
-      <button type="button" class="choice" data-correct><b>d</b> The script stops and shows the error with its text</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> The script stops and shows the error with its text</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> The function returns the text <code>no rows</code> to the caller</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Python prints <code>no rows</code> and then runs the next line</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The function returns <code>None</code> and the caller goes on</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>raise</code> leaves the function at once with an error. If nothing catches it, the script stops and prints a traceback that ends with <code>ValueError: no rows</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_csv_json.html"><span>&larr; Previous</span> Text, CSV and JSON files</a><a rel="next" href="../stage5/dataframes.html"><span>Next &rarr;</span> DataFrames</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/files_csv_json.html"></i><i data-page="stage4/errors.html" class="here"></i></span> <span>Stage 4 — Files and errors<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="files_csv_json.html">&larr; previous<span class="sr">: Text, CSV and JSON files</span></a>
+    <a class="btn hand" rel="next" href="../stage5/dataframes.html"><span>next:</span> DataFrames</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -254,7 +272,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

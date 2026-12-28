@@ -7,6 +7,7 @@
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/cheatsheets/ingestion/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -28,34 +29,45 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
-    <a href="../../courses/" aria-current="true">courses</a>
+    <a href="../../courses/">courses</a>
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/" aria-current="true">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Cheat sheets</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Ingestion cheat sheet</span></h1>
   <p class="lede">DuckDB 2.0.1, requests 2.34.2, dlt 1.33.0. source.* runs in the course folder, venv active.</p>
-  <p class="links"><a href="../../pdfs/ingestion-cheatsheet.pdf" download>PDF<span class="sr"> of the Ingestion cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Ingestion cheat sheet</span></a> · <a href="../../courses/ingestion/">the course<span class="sr">: Ingestion</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/ingestion-cheatsheet.pdf" download>PDF<span class="sr"> of the Ingestion cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Ingestion cheat sheet</span></a> · <a class="hit" href="../../courses/ingestion/">the course<span class="sr">: Ingestion</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. look at the source</a>
+    <a href="#box-2">2. load files</a>
+    <a href="#box-3">3. call an API</a>
+    <a href="#box-4">4. retry</a>
+    <a href="#box-5">5. load changes, and load twice safely</a>
+    <a href="#box-6">6. schema drift and checks</a>
+    <a href="#box-7">7. the same with dlt</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. look at the source</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>python -m source.api --day 2</code></pre></dt><dd>start the API. or --flaky</dd></div>
@@ -64,7 +76,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. load files</h2>
     <dl>
       <div class="entry" id="e4"><dt><pre><code>FROM read_csv('data/files/listings.csv',
@@ -79,7 +91,7 @@ paid_at AT TIME ZONE 'UTC' AS paid_at</code></pre></dt><dd>nested field, and UTC
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. call an API</h2>
     <dl>
       <div class="entry" id="e8"><dt><pre><code>r = requests.get(url, params=p, timeout=10)
@@ -93,7 +105,7 @@ params[&quot;cursor&quot;] = body[&quot;next_cursor&quot;]</code></pre></dt><dd>
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. retry</h2>
     <dl>
       <div class="entry" id="e13"><dt><pre><code>status in {429, 500, 502, 503, 504}</code></pre></dt><dd>worth a second try</dd></div>
@@ -106,7 +118,7 @@ session.mount(&quot;http://&quot;,
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. load changes, and load twice safely</h2>
     <dl>
       <div class="entry" id="e16"><dt><pre><code>INSERT OR REPLACE INTO _ingest_state
@@ -129,7 +141,7 @@ COMMIT;  -- on an error: ROLLBACK</code></pre></dt><dd>reload one day: deletes i
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. schema drift and checks</h2>
     <dl>
       <div class="entry" id="e21"><dt><pre><code>ALTER TABLE raw_bookings
@@ -141,7 +153,7 @@ count(*) FILTER(WHERE listing_id IS NULL),
     </dl>
   </section>
 
-  <section>
+  <section id="box-7">
     <h2>7. the same with dlt</h2>
     <dl>
       <div class="entry" id="e24"><dt><pre><code>p = dlt.pipeline(pipeline_name=&quot;demo&quot;,
@@ -159,7 +171,7 @@ count(*) FILTER(WHERE listing_id IS NULL),
 
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -183,7 +195,7 @@ count(*) FILTER(WHERE listing_id IS NULL),
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

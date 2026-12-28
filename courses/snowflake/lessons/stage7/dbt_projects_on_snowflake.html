@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dbt Projects on Snowflake | Learn Data</title>
+<meta name="description" content="dbt Projects on Snowflake moves dbt itself into Snowflake. You copy the project files into a Snowflake object, and Snowflake runs dbt Core next to the data...">
+<meta property="og:title" content="dbt Projects on Snowflake | Learn Data">
+<meta property="og:description" content="dbt Projects on Snowflake moves dbt itself into Snowflake. You copy the project files into a Snowflake object, and Snowflake runs dbt Core next to the data...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage7/dbt_projects_on_snowflake.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage7/dbt_projects_on_snowflake.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 27 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 27 of 62</nav>
   <article>
 <h1>dbt Projects on Snowflake</h1>
 <p>So far dbt has run on your machine: the <code>dbt</code> in the course’s Python environment signs in as <code>LEARN_DBT</code> with its key and sends SQL to Snowflake. dbt Projects on Snowflake moves dbt itself into Snowflake. You copy the project files into a Snowflake object, and Snowflake runs dbt Core next to the data, from a SQL statement or a task. Nothing to install, no key on a server, and the runs show up in Snowsight.</p>
@@ -99,7 +112,7 @@
 <li><strong>The dbt project object.</strong> <code>LEARN_SNOWFLAKE.WORK.LEARN_DBT</code> is a schema object with its own copy of the files. <code>CREATE DBT PROJECT</code> makes that copy; <code>EXECUTE DBT PROJECT</code> runs dbt on it. Editing the workspace afterwards does not change what the object runs until you deploy again.</li>
 </ol>
 <p>In Snowsight, open <strong>Workspaces &gt; Workspaces</strong>, pick <code>COURSE_WS</code> and open the <code>learn_dbt</code> folder: Snowsight recognises a dbt project and shows a dbt toolbar where you can pick a profile and run <code>compile</code>, <code>run</code> or <code>build</code> from the browser. The object is under the <code>WORK</code> schema in the object explorer, with its run history.</p>
-<p><img alt="PUT copies learn_dbt into the workspace COURSE_WS, DEPLOY copies it into the dbt project object WORK.LEARN_DBT, and EXECUTE DBT PROJECT runs dbt 1.12.3 inside Snowflake to build DBT_PROD, by hand or from the suspended task DBT_NIGHTLY." src="../../images/stage7/dbt_projects_on_snowflake/project_object.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/dbt_projects_on_snowflake/project_object.webp"><img alt="PUT copies learn_dbt into the workspace COURSE_WS, DEPLOY copies it into the dbt project object WORK.LEARN_DBT, and EXECUTE DBT PROJECT runs dbt 1.12.3 inside Snowflake to build DBT_PROD, by hand or from the suspended task DBT_NIGHTLY." src="../../images/stage7/dbt_projects_on_snowflake/project_object.webp" width="2000" height="1250" loading="lazy"></a></p>
 <h2>Pushing the project</h2>
 <p>One <code>PUT</code> per local folder, into the matching workspace folder:</p>
 <pre><code class="language-sql">ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS ADD LIVE VERSION FROM LAST;
@@ -241,14 +254,18 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_ci_clone.html"><span>&larr; Previous</span> CI on a zero-copy clone</a><a rel="next" href="../stage8/masking_policies.html"><span>Next &rarr;</span> Masking policies</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dbt_snowflake_setup.html"></i><i data-page="stage7/dbt_materializations.html"></i><i data-page="stage7/dbt_ci_clone.html"></i><i data-page="stage7/dbt_projects_on_snowflake.html" class="here"></i></span> <span>Stage 7 — dbt on Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dbt_ci_clone.html">&larr; previous<span class="sr">: CI on a zero-copy clone</span></a>
+    <a class="btn hand" rel="next" href="../stage8/masking_policies.html"><span>next:</span> Masking policies</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -269,7 +286,7 @@ ALTER WORKSPACE LEARN_SNOWFLAKE.WORK.COURSE_WS COMMIT;
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

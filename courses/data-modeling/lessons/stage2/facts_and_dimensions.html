@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facts and dimensions | Learn Data</title>
+<meta name="description" content="A dimensional model sorts your data into two kinds of table. To do that, you give every column a role. A fact table holds things that happened: one booking...">
+<meta property="og:title" content="Facts and dimensions | Learn Data">
+<meta property="og:description" content="A dimensional model sorts your data into two kinds of table. To do that, you give every column a role. A fact table holds things that happened: one booking...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage2/facts_and_dimensions.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage2/facts_and_dimensions.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 5 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 5 of 20</nav>
   <article>
 <h1>Facts and dimensions</h1>
 <p>A dimensional model sorts your data into two kinds of table. To do that, you give every column a role.</p>
@@ -61,7 +74,7 @@
 <li>“Revenue” is the thing you sum. It is the measure.</li>
 <li>The words after “by” and “for” are attributes. “City” goes after <code>GROUP BY</code>. “Entire homes” goes in <code>WHERE</code>.</li>
 </ul>
-<p><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/facts_and_dimensions/01_question_to_columns.webp"><img alt="The question &quot;revenue by city for entire homes&quot;. An arrow leads from &quot;revenue&quot; to amount_vnd in the fact table fct_bookings. Arrows lead from &quot;city&quot; and &quot;entire homes&quot; to city_name and room_type in the dimension dim_listing." src="../../images/stage2/facts_and_dimensions/01_question_to_columns.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>In a star, the question becomes this query. <code>fct_bookings</code> and <code>dim_listing</code> are tables that you build in this stage.</p>
 <pre><code class="language-sql">SELECT l.city_name,
        sum(f.amount_vnd) AS revenue_vnd
@@ -181,52 +194,57 @@ ORDER BY id;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_01">
       <legend>1. A homestay model has four tables. Which one is a fact table?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> One row per payment</button>
-      <button type="button" class="choice"><b>b</b> One row per guest account</button>
-      <button type="button" class="choice"><b>c</b> One row per listing</button>
-      <button type="button" class="choice"><b>d</b> One row per calendar day</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> One row per guest account</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> One row per calendar day</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> One row per listing</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> One row per payment</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A payment is something that happened, with an amount. Guests, listings and days describe who, what and when, so they are dimensions.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_02">
       <legend>2. In a star with one row per booking, what is <code>adults</code>?</legend>
-      <button type="button" class="choice"><b>a</b> An attribute of the guest account</button>
-      <button type="button" class="choice" data-correct><b>b</b> A measure of the booking</button>
-      <button type="button" class="choice"><b>c</b> A key to a table of adults</button>
-      <button type="button" class="choice"><b>d</b> A degenerate dimension</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> An attribute of the guest account</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> A degenerate dimension</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A key to a table of adults</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> A measure of the booking</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>adults</code> is a number about this booking, and you can add it up over many bookings. It can differ between two bookings of the same guest, so it does not describe the account.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_03">
       <legend>3. <code>nightly_price_vnd</code> of a listing is a number. Why is it an attribute and not a measure?</legend>
-      <button type="button" class="choice"><b>a</b> It is stored as a whole number of dong</button>
-      <button type="button" class="choice"><b>b</b> It changes from time to time</button>
-      <button type="button" class="choice" data-correct><b>c</b> It describes the listing</button>
-      <button type="button" class="choice"><b>d</b> It is in dong, and money is not a measure</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> It is stored as a whole number of dong</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> It describes the listing</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It is in dong, and money is not a measure</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It changes from time to time</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A price is part of the description of a listing. You filter or group by it, and a sum of prices over listings means nothing. <code>amount_vnd</code>, the money of one booking, is money and is a measure. A column can change over time and be either.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_08">
       <legend>4. What is a degenerate dimension?</legend>
-      <button type="button" class="choice"><b>a</b> A dimension table that has no rows</button>
-      <button type="button" class="choice"><b>b</b> A dimension that lost its history</button>
-      <button type="button" class="choice"><b>c</b> A measure that you cannot add up</button>
-      <button type="button" class="choice" data-correct><b>d</b> An id in the fact with no table</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> An id in the fact with no table</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> A dimension table that has no rows</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A measure that you cannot add up</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> A dimension that lost its history</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>booking_id</code> is the example. It identifies the event, but there is nothing else to say about it, so no dimension table is built for it.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/choosing_grain.html"><span>&larr; Previous</span> Choosing and changing a grain</a><a rel="next" href="star_schema.html"><span>Next &rarr;</span> The star schema</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/facts_and_dimensions.html" class="here"></i><i data-page="stage2/star_schema.html"></i></span> <span>Stage 2 — Star schema<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/choosing_grain.html">&larr; previous<span class="sr">: Choosing and changing a grain</span></a>
+    <a class="btn hand" rel="next" href="star_schema.html"><span>next:</span> The star schema</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -247,7 +265,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

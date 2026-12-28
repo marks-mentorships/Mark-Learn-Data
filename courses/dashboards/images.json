@@ -1,0 +1,21 @@
+{
+ "images/stage0/welcome/01_table_to_dashboard.webp": "00ca81253a7334be54e21227d8a5acdd800696db7846bd881508cbb8c67c66d0",
+ "images/stage0/meet_the_tables/01_three_tables.webp": "4199f444fa4dacfa08f408c11bcb7aa6a89c703dda751056a2bea07fc07ccf93",
+ "images/stage1/metrics_drift/01_two_dashboards.webp": "054ad86b7320dd5db657c270f8f5d032f12acac0cfb6d91ff9793757800e15d4",
+ "images/stage1/metric_anatomy/01_definition_card.webp": "9ecfe6ac129096c5d7a4ff85c3a1c6e215d582779e83ee03805c737dbd7517cf",
+ "images/stage2/additive_or_not/01_fan_out.webp": "96b5d7cdd77ea41d92cfad66ca5d188aad00f54a4c46b8eb73d896fea2cebb75",
+ "images/stage2/compare_periods/01_gap_or_zero.webp": "2fb914dd18ce39e8cc7d6e90b5d69ee4a404c981973e96c646e23d2be470284f",
+ "images/stage3/metric_trees/01_revenue_tree.webp": "3ec7070702881b090a73d657261c18bf7ba19dcabb53240e3a4bc202c697bdb4",
+ "images/stage3/guardrails/01_guardrail_rail.webp": "9cdd22bf500cc750c5bcd3cfc1d02c215ed1039101465414bf2347e9246241f0",
+ "images/stage4/question_to_chart/01_six_questions.webp": "dccc4526b119c3679a894c775e27af8dcd23c8b2d7d80fd8a11bc8080006888c",
+ "images/stage4/honest_axes/01_cut_and_zero.webp": "332782cd426cfeb1abfeab84890ffba2e61253892b7f4e87cefe9b4b63ca3491",
+ "images/stage5/how_streamlit_runs/01_rerun_loop.webp": "e227bd05a2cc732b3c9c26935e17bb59b99b6039193d1067a29d1803f4d25164",
+ "images/stage5/filters_and_parameters/01_value_into_query.webp": "58076c5a278fce515523c86728d6098a178ed36e7dd76ca491e1c5e8694c220e",
+ "images/stage5/caching/01_two_reruns.webp": "041e811ac3cc26a6ebef3a81a45e957bbc0a3420e8696e823747da60cc341473",
+ "images/stage6/page_order/01_four_bands.webp": "8c96cbb4f1e92b7314bbb27f78b6e898fbeb715b8d1bd753a13fbbb224dc6275",
+ "images/stage7/how_dashboards_break/01_tiny_table.webp": "557cbd92a80e19e66b209d1ced6a95d9c7f51e12da20d55b16ddf1be4e83cfad",
+ "images/stage7/test_an_app/01_script_and_app.webp": "ee49b59afb6f3290b40deaaa0f7a077f8394581bb529873776eba880b33b9104",
+ "images/stage8/trust_signals/01_three_questions.webp": "1beb272d8c06b2d258d6164d5f9ad8cb76e6940a71224a9ff12c83221503c159",
+ "images/stage9/five_questions/01_checklist.webp": "fa16285c41517d5225ee11a7462b4ee4584b2fccb463fb6ac48b1b5635be9018",
+ "images/stage9/fair_trial/01_score_table.webp": "20e7bb09b0929002a2370689b18210eff7bac143ba091217952ed9d54f5c666c"
+}

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What a pre-commit hook does | Learn Data</title>
+<meta name="description" content="A git hook is a script that git runs at a certain moment. The pre-commit hook runs after you type git commit and before the commit is made. If the script...">
+<meta property="og:title" content="What a pre-commit hook does | Learn Data">
+<meta property="og:description" content="A git hook is a script that git runs at a certain moment. The pre-commit hook runs after you type git commit and before the commit is made. If the script...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/cicd/lessons/stage2/hook_basics.html">
+<meta property="og:image" content="https://marklearndata.com/comics/cicd/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic CI/CD.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/cicd/lessons/stage2/hook_basics.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 5 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">CI/CD</a> / lesson 5 of 20</nav>
   <article>
 <h1>What a pre-commit hook does</h1>
 <h2>A script that git runs</h2>
 <p>A <strong>git hook</strong> is a script that git runs at a certain moment. The <strong>pre-commit hook</strong> runs after you type <code>git commit</code> and before the commit is made. If the script ends with an exit code that is not 0, git stops and there is no commit.</p>
 <p>That makes it a good place for fast checks. An, the analyst, fixes a mistake while the code is still in front of her, before anyone else sees it.</p>
-<p><img alt="git commit on the left, a gate with ruff and sqlfluff in the middle, a new commit on the right, and an arrow from the gate back to the staging area." src="../../images/stage2/hook_basics/hook_gate.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/hook_basics/hook_gate.webp"><img alt="git commit on the left, a gate with ruff and sqlfluff in the middle, a new commit on the right, and an arrow from the gate back to the staging area." src="../../images/stage2/hook_basics/hook_gate.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>pre-commit: one YAML file, many hooks</h2>
 <p>Writing hook scripts by hand is tedious. The <strong>pre-commit</strong> tool writes the script for you. You list your checks in one file, <code>.pre-commit-config.yaml</code>, at the top of the repo, and commit that file so the whole team shares it.</p>
 <pre><code class="language-yaml">repos:
@@ -182,14 +195,18 @@ ruff check...............................................................Passed
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage1/lint_sql.html"><span>&larr; Previous</span> SQLFluff: lint SQL that has Jinja in it</a><a rel="next" href="hook_repos.html"><span>Next &rarr;</span> Hooks from other repos, and their limits</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/hook_basics.html" class="here"></i><i data-page="stage2/hook_repos.html"></i></span> <span>Stage 2 — Pre-commit hooks<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage1/lint_sql.html">&larr; previous<span class="sr">: SQLFluff: lint SQL that has Jinja in it</span></a>
+    <a class="btn hand" rel="next" href="hook_repos.html"><span>next:</span> Hooks from other repos, and their limits</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -210,7 +227,7 @@ ruff check...............................................................Passed
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

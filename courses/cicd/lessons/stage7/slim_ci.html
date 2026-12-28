@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build only what changed | Learn Data</title>
+<meta name="description" content="Imagine 300 models. An changes one line in one of them. CI builds all 300, and the pull request waits 40 minutes. Slim CI builds only what changed, and reads...">
+<meta property="og:title" content="Build only what changed | Learn Data">
+<meta property="og:description" content="Imagine 300 models. An changes one line in one of them. CI builds all 300, and the pull request waits 40 minutes. Slim CI builds only what changed, and reads...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/cicd/lessons/stage7/slim_ci.html">
+<meta property="og:image" content="https://marklearndata.com/comics/cicd/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic CI/CD.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/cicd/lessons/stage7/slim_ci.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">CI/CD</a> / lesson 16 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">CI/CD</a> / lesson 16 of 20</nav>
   <article>
 <h1>Build only what changed</h1>
 <h2>The problem</h2>
@@ -61,7 +74,7 @@ cp target/manifest.json ../prod-state/
 <p>A comment added to a model file counts as a change.</p>
 <h2>Defer to production</h2>
 <p>CI’s schema starts empty. <code>city_revenue</code> needs <code>fct_bookings</code>, but you did not build it there. <code>--defer</code> tells dbt: when a <code>ref</code> points to a model that is not selected, and it is not in the target schema, use the table named in the state manifest.</p>
-<p><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/slim_ci/defer_to_prod.webp"><img alt="Production holds the whole chain. The pull request builds only city_revenue in ci, and its ref reads fct_bookings from prod." src="../../images/stage7/slim_ci/defer_to_prod.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>If the target schema already holds an old <code>fct_bookings</code>, dbt reads that one. A fresh CI machine has no such leftover. (<code>--favor-state</code> makes dbt use the production table anyway.)</p>
 <p>In this course <code>ci</code> and <code>prod</code> are two schemas in one DuckDB file, because the CI connection must be able to read the deferred tables. In a cloud warehouse they are two schemas or databases in one account.</p>
 <h2>Worked example</h2>
@@ -126,14 +139,18 @@ gh run download "$run_id" --name prod-state --dir prod-state
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_build_in_ci.html"><span>&larr; Previous</span> dbt build as a check</a><a rel="next" href="../stage8/protect_main.html"><span>Next &rarr;</span> Make the checks count</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dbt_build_in_ci.html"></i><i data-page="stage7/slim_ci.html" class="here"></i></span> <span>Stage 7 — dbt in CI<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dbt_build_in_ci.html">&larr; previous<span class="sr">: dbt build as a check</span></a>
+    <a class="btn hand" rel="next" href="../stage8/protect_main.html"><span>next:</span> Make the checks count</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -154,7 +171,7 @@ gh run download "$run_id" --name prod-state --dir prod-state
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

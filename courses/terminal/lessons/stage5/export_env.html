@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environment variables: export | Learn Data</title>
+<meta name="description" content="A variable is a named box that holds a piece of text. A plain variable lives only inside your shell. Programs that your shell starts cannot see it. An...">
+<meta property="og:title" content="Environment variables: export | Learn Data">
+<meta property="og:description" content="A variable is a named box that holds a piece of text. A plain variable lives only inside your shell. Programs that your shell starts cannot see it. An...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage5/export_env.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage5/export_env.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 21 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 21 of 36</nav>
   <article>
 <h1>Environment variables: <code>export</code></h1>
 <h2>What is a variable?</h2>
@@ -48,7 +61,7 @@
 $ echo $GREETING
 hello
 </code></pre>
-<p><img alt="A box named GREETING holds hello. Setting it uses no dollar sign, and reading it with echo $GREETING prints hello." src="../../images/stage5/export_env/01_variable_box.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/export_env/01_variable_box.webp"><img alt="A box named GREETING holds hello. Setting it uses no dollar sign, and reading it with echo $GREETING prints hello." src="../../images/stage5/export_env/01_variable_box.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>What is an environment variable?</h2>
 <p>A plain variable lives only inside your shell. Programs that your shell starts cannot see it.</p>
 <p>An <strong>environment variable</strong> is one you have <strong>exported</strong>. The word <code>export</code> shares it with every program started from that shell. This is how tools find out your settings: your editor, your home folder, your API keys, your <code>PATH</code> (previous lesson).</p>
@@ -63,14 +76,14 @@ $ sh -c 'echo "child sees: $GREETING"'
 child sees: hello
 </code></pre>
 <p>Before <code>export</code> the child sees nothing. After it, the child sees the value. You can also do both at once: <code>export GREETING=hello</code>.</p>
-<p><img alt="Before export a child program cannot see the shell variable GREETING, and after export it sees hello." src="../../images/stage5/export_env/02_child_cant_see.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/export_env/02_child_cant_see.webp"><img alt="Before export a child program cannot see the shell variable GREETING, and after export it sees hello." src="../../images/stage5/export_env/02_child_cant_see.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Variables you already have</h2>
 <pre><code class="language-bash">$ echo $HOME       # your home folder
 $ echo $USER       # your username
 $ echo $SHELL      # your shell
 $ env              # print every environment variable
 </code></pre>
-<p><img alt="A table of HOME, USER and SHELL values on Mac and on WSL, plus env which prints every variable." src="../../images/stage5/export_env/03_env_have.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/export_env/03_env_have.webp"><img alt="A table of HOME, USER and SHELL values on Mac and on WSL, plus env which prints every variable." src="../../images/stage5/export_env/03_env_have.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Names are CAPITAL letters with underscores by convention.</p>
 <h2>Keep it: write it in your rc file</h2>
 <p>Like aliases, an exported variable is forgotten when the window closes. To keep it, put the line in your rc file.</p>
@@ -111,7 +124,7 @@ $ source ~/.bashrc     # WSL
 $ echo $LEARN_TERMINAL_NAME
 Sam
 </code></pre>
-<p><img alt="An export line appended to the rc file is loaded by source, and echo $LEARN_TERMINAL_NAME then prints Sam in every new window." src="../../images/stage5/export_env/05_keep_it.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/export_env/05_keep_it.webp"><img alt="An export line appended to the rc file is loaded by source, and echo $LEARN_TERMINAL_NAME then prints Sam in every new window." src="../../images/stage5/export_env/05_keep_it.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Quotes matter</h2>
 <table>
 <thead>
@@ -135,7 +148,7 @@ Sam
 </tr>
 </tbody>
 </table>
-<p><img alt="Three export commands: an unquoted value with a space is wrong, a quoted value is right, and spaces around the equals sign are wrong." src="../../images/stage5/export_env/04_quotes.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/export_env/04_quotes.webp"><img alt="Three export commands: an unquoted value with a space is wrong, a quoted value is right, and spaces around the equals sign are wrong." src="../../images/stage5/export_env/04_quotes.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Secrets</h2>
 <p>Real tools read secrets such as API keys from environment variables. Never put a real password in a file that you share or upload to GitHub. Your rc file stays on your computer, but do not paste it in public.</p>
 <h2>Common mistakes</h2>
@@ -158,28 +171,33 @@ Sam
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_05">
       <legend>1. You set a variable with <code>NAME=Sam</code> (no <code>export</code>). Can a program you start from that shell read it?</legend>
-      <button type="button" class="choice"><b>a</b> Yes, every program that you start from that shell can read it</button>
-      <button type="button" class="choice"><b>b</b> Yes, but only programs that are started from your home folder</button>
-      <button type="button" class="choice"><b>c</b> No, and no window can read it until you restart the computer</button>
-      <button type="button" class="choice" data-correct><b>d</b> No, only the shell itself can read it</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Yes, every program that you start from that shell can read it</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> No, and no window can read it until you restart the computer</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> No, only the shell itself can read it</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Yes, but only programs that are started from your home folder</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Without <code>export</code>, the variable is private to the shell. <code>export NAME=Sam</code> makes it an environment variable, which child programs inherit.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="alias.html"><span>&larr; Previous</span> Aliases: your own shortcuts</a><a rel="next" href="path_add.html"><span>Next &rarr;</span> Add a folder to your PATH for good</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/rc_file.html"></i><i data-page="stage5/alias.html"></i><i data-page="stage5/export_env.html" class="here"></i><i data-page="stage5/path_add.html"></i><i data-page="stage5/source.html"></i></span> <span>Stage 5 — Shell Config<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="alias.html">&larr; previous<span class="sr">: Aliases: your own shortcuts</span></a>
+    <a class="btn hand" rel="next" href="path_add.html"><span>next:</span> Add a folder to your PATH for good</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -200,7 +218,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

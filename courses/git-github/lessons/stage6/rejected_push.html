@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When a push is rejected | Learn Data</title>
+<meta name="description" content="Sooner or later you will push and Git will say no. It happens when GitHub’s main has a commit that your laptop does not have. A teammate pushed first. Or you...">
+<meta property="og:title" content="When a push is rejected | Learn Data">
+<meta property="og:description" content="Sooner or later you will push and Git will say no. It happens when GitHub’s main has a commit that your laptop does not have. A teammate pushed first. Or you...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage6/rejected_push.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage6/rejected_push.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,22 +41,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 31 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 31 of 53</nav>
   <article>
 <h1>When a push is rejected</h1>
 <h2>Two people, one branch</h2>
 <p>Sooner or later you will push and Git will say no. It happens when GitHub’s <code>main</code> has a commit that your laptop does not have. A teammate pushed first. Or you edited a file on github.com. Now your laptop and GitHub each have a commit the other lacks.</p>
-<p><img alt="A commit graph. 5af03c1 Add todo list forks into 8e21f4c Update notes on origin/main, edited on github.com, and 2b7d9a3 Update todo list on main, made on your laptop. A note says each side has a commit the other lacks, and Git refuses to guess how to combine them. The status is ahead 1, behind 1." src="../../images/stage6/rejected_push/01_race.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/rejected_push/01_race.webp"><img alt="A commit graph. 5af03c1 Add todo list forks into 8e21f4c Update notes on origin/main, edited on github.com, and 2b7d9a3 Update todo list on main, made on your laptop. A note says each side has a commit the other lacks, and Git refuses to guess how to combine them. The status is ahead 1, behind 1." src="../../images/stage6/rejected_push/01_race.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Pushing your commit would overwrite the other one, because GitHub’s <code>main</code> can only move forward. Git refuses.</p>
 <h2>Read the rejection</h2>
 <pre><code class="language-bash">git push
@@ -65,7 +78,7 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 <li>If you had already run <code>git fetch</code>, the reason reads <code>(non-fast-forward)</code>. It means the same: the remote has moved on, so combine the work first.</li>
 </ul>
 <p>The rejection is not an error in your work. Nothing was sent, and your commit is safe on your laptop.</p>
-<p><img alt="A terminal showing git push printing the line rejected, main -&gt; main (fetch first), with fetch first circled in blue. Below, nothing was sent and the commit is safe on your laptop. A side note says fetch first means pull first." src="../../images/stage6/rejected_push/02_rejected.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/rejected_push/02_rejected.webp"><img alt="A terminal showing git push printing the line rejected, main -&gt; main (fetch first), with fetch first circled in blue. Below, nothing was sent and the commit is safe on your laptop. A side note says fetch first means pull first." src="../../images/stage6/rejected_push/02_rejected.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>The fix: pull, then push</h2>
 <p><code>git pull</code> fetches GitHub’s commit and merges it into yours. Your setup has <code>pull.rebase false</code>, so Git merges.</p>
 <pre><code class="language-bash">git pull
@@ -84,7 +97,7 @@ Merge made by the 'ort' strategy.
 <pre><code class="language-text">To https://github.com/sam/git-learn-practice.git
    8e21f4c..f6c01d4  main -&gt; main
 </code></pre>
-<p><img alt="Top, git pull: 5af03c1 forks into 8e21f4c on origin/main and 2b7d9a3, which meet in the merge commit f6c01d4 on main, ahead 2, behind 0. Bottom, git push: 8e21f4c..f6c01d4 main -&gt; main, origin/main equals main, and GitHub keeps your commit, the edit and the merge." src="../../images/stage6/rejected_push/03_pull_then_push.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/rejected_push/03_pull_then_push.webp"><img alt="Top, git pull: 5af03c1 forks into 8e21f4c on origin/main and 2b7d9a3, which meet in the merge commit f6c01d4 on main, ahead 2, behind 0. Bottom, git push: 8e21f4c..f6c01d4 main -&gt; main, origin/main equals main, and GitHub keeps your commit, the edit and the merge." src="../../images/stage6/rejected_push/03_pull_then_push.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Never force it</h2>
 <p>Git offers <code>git push --force</code>, which overwrites GitHub’s <code>main</code> with yours. It deletes the other person’s commit from GitHub. Do not use it on a shared branch to get past a rejection. Pull and merge instead.</p>
 <h2>Common mistakes</h2>
@@ -106,36 +119,41 @@ Merge made by the 'ort' strategy.
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_09">
       <legend>1. Your push prints <code>! [rejected] main -&gt; main (fetch first)</code>. What now?</legend>
-      <button type="button" class="choice"><b>a</b> Run <code>git push --force</code> to overwrite GitHub</button>
-      <button type="button" class="choice"><b>b</b> Delete the repo and clone it again later</button>
-      <button type="button" class="choice" data-correct><b>c</b> Run <code>git pull</code>, fix any conflict, then <code>git push</code></button>
-      <button type="button" class="choice"><b>d</b> Run <code>git reset --hard origin/main</code>, then push again</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Run <code>git push --force</code> to overwrite GitHub</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Run <code>git pull</code>, fix any conflict, then <code>git push</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Run <code>git reset --hard origin/main</code>, then push again</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Delete the repo and clone it again later</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The remote has commits you lack. Pull to merge them into your branch, resolve a conflict if there is one, then push. Forcing the push would delete your teammate's commits from GitHub.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_10">
       <legend>2. You edit a file on github.com, then commit a different file on your laptop. You run <code>git pull</code> with <code>pull.rebase false</code>. What does Git create?</legend>
-      <button type="button" class="choice"><b>a</b> Nothing, the push is blocked until you delete a commit</button>
-      <button type="button" class="choice"><b>b</b> A conflict, because both sides changed <code>main</code></button>
-      <button type="button" class="choice"><b>c</b> A new branch called <code>origin</code> for GitHub's work</button>
-      <button type="button" class="choice" data-correct><b>d</b> A merge commit that joins both commits</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> A conflict, because both sides changed <code>main</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Nothing, the push is blocked until you delete a commit</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A new branch called <code>origin</code> for GitHub's work</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> A merge commit that joins both commits</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The two commits touch different files, so Git merges them without help and makes a merge commit with two parents. A conflict only appears when both sides change the same lines of a file.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="push_pull.html"><span>&larr; Previous</span> git push and git pull</a><a rel="next" href="../stage7/github_flow.html"><span>Next &rarr;</span> The GitHub flow</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/remotes_explained.html"></i><i data-page="stage6/local_remote.html"></i><i data-page="stage6/practice_repo.html"></i><i data-page="stage6/push_pull.html"></i><i data-page="stage6/rejected_push.html" class="here"></i></span> <span>Stage 6 — Remotes and GitHub<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="push_pull.html">&larr; previous<span class="sr">: git push and git pull</span></a>
+    <a class="btn hand" rel="next" href="../stage7/github_flow.html"><span>next:</span> The GitHub flow</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -156,7 +174,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

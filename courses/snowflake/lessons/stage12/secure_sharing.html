@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secure data sharing | Learn Data</title>
+<meta name="description" content="Secure Data Sharing lets one Snowflake account give another account read access to its data without copying it. Nothing is exported, loaded or sent: the...">
+<meta property="og:title" content="Secure data sharing | Learn Data">
+<meta property="og:description" content="Secure Data Sharing lets one Snowflake account give another account read access to its data without copying it. Nothing is exported, loaded or sent: the...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage12/secure_sharing.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage12/secure_sharing.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 42 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 42 of 62</nav>
   <article>
 <h1>Secure data sharing</h1>
 <p>Secure Data Sharing lets one Snowflake account give another account read access to its data without copying it. Nothing is exported, loaded or sent: the second account queries the first account’s data in place. This lesson is about how that works and what it costs. You build no share in this stage, because a share needs a second account, so the SQL below is a read-only example. The graded exercise comes in the lesson after next, with Iceberg.</p>
@@ -71,7 +84,7 @@ ALTER SHARE ORDERS_SHARE ADD ACCOUNTS = &lt;organization_name&gt;.&lt;consumer_a
 GRANT IMPORTED PRIVILEGES ON DATABASE ORDERS_FROM_PROVIDER TO ROLE LEARN_ROLE;
 </code></pre>
 <p><code>IMPORTED PRIVILEGES</code> is how a consumer opens the shared database to its own roles. The view hides <code>USER_ID</code>, which the provider chose not to share. The course does not run this block, and <code>RAW</code> stays as it is.</p>
-<p><img alt="a provider puts a secure view of RAW_ORDERS into the share ORDERS_SHARE and the consumer account builds a read-only database from it, with no copy of the data; a plain view is refused by a default share, and this is a read-only example the course never runs." src="../../images/stage12/secure_sharing/share_flow.png" width="2000" height="1300" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage12/secure_sharing/share_flow.webp"><img alt="a provider puts a secure view of RAW_ORDERS into the share ORDERS_SHARE and the consumer account builds a read-only database from it, with no copy of the data; a plain view is refused by a default share, and this is a read-only example the course never runs." src="../../images/stage12/secure_sharing/share_flow.webp" width="2000" height="1300" loading="lazy"></a></p>
 <h2>Same region only</h2>
 <p>A direct share works only with accounts in the same region. To share across regions or clouds, the docs point to <strong>listings</strong>, the next lesson.</p>
 <h2>Reader accounts</h2>
@@ -99,14 +112,18 @@ GRANT IMPORTED PRIVILEGES ON DATABASE ORDERS_FROM_PROVIDER TO ROLE LEARN_ROLE;
 <li>Trial accounts: https://docs.snowflake.com/en/user-guide/admin-trial-account</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage11/choosing_a_dashboard.html"><span>&larr; Previous</span> Dashboard, Streamlit app or BI tool</a><a rel="next" href="marketplace.html"><span>Next &rarr;</span> Listings and the Snowflake Marketplace</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage12/secure_sharing.html" class="here"></i><i data-page="stage12/marketplace.html"></i><i data-page="stage12/iceberg_tables.html"></i><i data-page="stage12/horizon_catalog.html"></i></span> <span>Stage 12 — Sharing and open formats<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage11/choosing_a_dashboard.html">&larr; previous<span class="sr">: Dashboard, Streamlit app or BI tool</span></a>
+    <a class="btn hand" rel="next" href="marketplace.html"><span>next:</span> Listings and the Snowflake Marketplace</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -127,7 +144,7 @@ GRANT IMPORTED PRIVILEGES ON DATABASE ORDERS_FROM_PROVIDER TO ROLE LEARN_ROLE;
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docker lessons | Learn Data</title>
+<meta name="description" content="Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.">
+<meta property="og:title" content="Docker lessons | Learn Data">
+<meta property="og:description" content="Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/docker/">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/docker/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,30 +41,208 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Docker</span></h1>
-  <p class="lede">Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Docker</span></h1>
+      <p class="lede">Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.</p>
+    </div>
+    <img src="../covers/docker.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 20 lessons · 38 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../dbt/index.html" data-next-title="dbt">start: What Docker is for&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/docker/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/docker/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_docker">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup and orientation</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>What Docker is for</span></a></li>
+      <li><a href="lessons/stage0/install_docker.html"><span>Install Docker and check it</span></a>
+        <ul>
+          <li>exercise: Get Docker ready</li>
+          <li>exercise: Where does a container run?</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Images and containers</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/images_and_containers.html"><span>Images and containers</span></a>
+        <ul>
+          <li>exercise: Run one command and leave nothing behind</li>
+          <li>exercise: Keep a web server running</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/container_lifecycle.html"><span>The life of a container</span></a>
+        <ul>
+          <li>exercise: Read four exit codes</li>
+          <li>exercise: Stop one, remove one, start one</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Look inside: logs, exec, inspect</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/logs_and_exec.html"><span>docker logs and docker exec</span></a>
+        <ul>
+          <li>exercise: What went wrong in the load?</li>
+          <li>exercise: Run commands in a running container</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/inspect_format.html"><span>docker inspect and --format</span></a>
+        <ul>
+          <li>exercise: Ask Docker three exact questions</li>
+          <li>exercise: Rescue a file from a stopped container</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Ports, environment and volumes</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/ports_and_env.html"><span>Ports and environment variables</span></a>
+        <ul>
+          <li>exercise: Open a port to your browser</li>
+          <li>exercise: Configure Postgres with variables</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/volumes_and_mounts.html"><span>Volumes and bind mounts</span></a>
+        <ul>
+          <li>exercise: Let a container read your files</li>
+          <li>exercise: Keep the data when the container is gone</li>
+          <li>exercise: Write files you own</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Write a Dockerfile</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/dockerfile_basics.html"><span>Your first Dockerfile</span></a>
+        <ul>
+          <li>exercise: Write your first Dockerfile</li>
+          <li>exercise: Install a Python package in the image</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/cmd_and_entrypoint.html"><span>CMD and ENTRYPOINT</span></a>
+        <ul>
+          <li>exercise: An image that takes arguments</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Layers, cache and small images</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/layers_and_cache.html"><span>Layers and the build cache</span></a>
+        <ul>
+          <li>exercise: Make rebuilds fast</li>
+          <li>exercise: Keep files out of the image</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/smaller_images.html"><span>Small images and multi-stage builds</span></a>
+        <ul>
+          <li>exercise: Leave the raw data behind</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Networks and Docker Compose</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/networks.html"><span>Container networks</span></a>
+        <ul>
+          <li>exercise: Two containers that talk by name</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/compose_basics.html"><span>Docker Compose</span></a>
+        <ul>
+          <li>exercise: From docker run to compose</li>
+          <li>exercise: A database and a loader in one stack</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/env_files.html"><span>Variables and .env files</span></a>
+        <ul>
+          <li>exercise: Take the password out of the file</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Healthchecks and a full stack</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/healthchecks.html"><span>Healthchecks and start order</span></a>
+        <ul>
+          <li>exercise: Teach Docker when Postgres is ready</li>
+          <li>exercise: Make the loader wait</li>
+          <li>exercise: Database, loader and API</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/operate_a_stack.html"><span>Run a stack day to day</span></a>
+        <ul>
+          <li>exercise: Why does my change not show up?</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — When a container will not start</h2> <span class="meta">1 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/debug_method.html"><span>A method for broken containers</span></a>
+        <ul>
+          <li>exercise: The container that stops at once</li>
+          <li>exercise: The database that will not start</li>
+          <li>exercise: Port is already allocated</li>
+          <li>exercise: Connection refused</li>
+          <li>exercise: The job with no error message</li>
+          <li>exercise: Fix the whole stack</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Clean up and read bigger stacks</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/disk_and_prune.html"><span>Disk space and safe cleanup</span></a>
+        <ul>
+          <li>exercise: Clean up only what is yours</li>
+          <li>exercise: Down, with and without the data</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/read_a_big_compose.html"><span>Read a big compose file</span></a>
+        <ul>
+          <li>exercise: Read a stack you did not write</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Docker Engine 24 or newer with Compose 2.20 or newer</li>
       <li>about 3 GB of free disk; ports 15432, 18088 and 18089 free</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
@@ -63,118 +253,10 @@ cd learn_docker
 uv sync
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup and orientation</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">What Docker is for</a></li>
-      <li><a href="lessons/stage0/install_docker.html">Install Docker and check it</a></li>
-      <li>Get Docker ready <span class="tag">exercise: in the terminal</span></li>
-      <li>Where does a container run? <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Images and containers</h2>
-    <ol>
-      <li><a href="lessons/stage1/images_and_containers.html">Images and containers</a></li>
-      <li>Run one command and leave nothing behind <span class="tag">exercise: in the terminal</span></li>
-      <li>Keep a web server running <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/container_lifecycle.html">The life of a container</a></li>
-      <li>Read four exit codes <span class="tag">exercise: in the terminal</span></li>
-      <li>Stop one, remove one, start one <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Look inside: logs, exec, inspect</h2>
-    <ol>
-      <li><a href="lessons/stage2/logs_and_exec.html">docker logs and docker exec</a></li>
-      <li>What went wrong in the load? <span class="tag">exercise: in the terminal</span></li>
-      <li>Run commands in a running container <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/inspect_format.html">docker inspect and --format</a></li>
-      <li>Ask Docker three exact questions <span class="tag">exercise: in the terminal</span></li>
-      <li>Rescue a file from a stopped container <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Ports, environment and volumes</h2>
-    <ol>
-      <li><a href="lessons/stage3/ports_and_env.html">Ports and environment variables</a></li>
-      <li>Open a port to your browser <span class="tag">exercise: in the terminal</span></li>
-      <li>Configure Postgres with variables <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/volumes_and_mounts.html">Volumes and bind mounts</a></li>
-      <li>Let a container read your files <span class="tag">exercise: in the terminal</span></li>
-      <li>Keep the data when the container is gone <span class="tag">exercise: in the terminal</span></li>
-      <li>Write files you own <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Write a Dockerfile</h2>
-    <ol>
-      <li><a href="lessons/stage4/dockerfile_basics.html">Your first Dockerfile</a></li>
-      <li>Write your first Dockerfile <span class="tag">exercise: in the terminal</span></li>
-      <li>Install a Python package in the image <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/cmd_and_entrypoint.html">CMD and ENTRYPOINT</a></li>
-      <li>An image that takes arguments <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Layers, cache and small images</h2>
-    <ol>
-      <li><a href="lessons/stage5/layers_and_cache.html">Layers and the build cache</a></li>
-      <li>Make rebuilds fast <span class="tag">exercise: in the terminal</span></li>
-      <li>Keep files out of the image <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/smaller_images.html">Small images and multi-stage builds</a></li>
-      <li>Leave the raw data behind <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Networks and Docker Compose</h2>
-    <ol>
-      <li><a href="lessons/stage6/networks.html">Container networks</a></li>
-      <li>Two containers that talk by name <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/compose_basics.html">Docker Compose</a></li>
-      <li>From docker run to compose <span class="tag">exercise: in the terminal</span></li>
-      <li>A database and a loader in one stack <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/env_files.html">Variables and .env files</a></li>
-      <li>Take the password out of the file <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Healthchecks and a full stack</h2>
-    <ol>
-      <li><a href="lessons/stage7/healthchecks.html">Healthchecks and start order</a></li>
-      <li>Teach Docker when Postgres is ready <span class="tag">exercise: in the terminal</span></li>
-      <li>Make the loader wait <span class="tag">exercise: in the terminal</span></li>
-      <li>Database, loader and API <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/operate_a_stack.html">Run a stack day to day</a></li>
-      <li>Why does my change not show up? <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — When a container will not start</h2>
-    <ol>
-      <li><a href="lessons/stage8/debug_method.html">A method for broken containers</a></li>
-      <li>The container that stops at once <span class="tag">exercise: in the terminal</span></li>
-      <li>The database that will not start <span class="tag">exercise: in the terminal</span></li>
-      <li>Port is already allocated <span class="tag">exercise: in the terminal</span></li>
-      <li>Connection refused <span class="tag">exercise: in the terminal</span></li>
-      <li>The job with no error message <span class="tag">exercise: in the terminal</span></li>
-      <li>Fix the whole stack <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Clean up and read bigger stacks</h2>
-    <ol>
-      <li><a href="lessons/stage9/disk_and_prune.html">Disk space and safe cleanup</a></li>
-      <li>Clean up only what is yours <span class="tag">exercise: in the terminal</span></li>
-      <li>Down, with and without the data <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/read_a_big_compose.html">Read a big compose file</a></li>
-      <li>Read a stack you did not write <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -195,7 +277,7 @@ uv run docker-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

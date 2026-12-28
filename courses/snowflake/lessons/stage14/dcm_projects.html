@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DCM Projects | Learn Data</title>
+<meta name="description" content="The last two lessons moved files into Git and deployed them with a command. A DCM Project (Database Change Management) goes a step further. You do not write...">
+<meta property="og:title" content="DCM Projects | Learn Data">
+<meta property="og:description" content="The last two lessons moved files into Git and deployed them with a command. A DCM Project (Database Change Management) goes a step further. You do not write...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage14/dcm_projects.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage14/dcm_projects.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 51 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 51 of 62</nav>
   <article>
 <h1>DCM Projects</h1>
 <p>The last two lessons moved files into Git and deployed them with a command. A <strong>DCM Project</strong> (Database Change Management) goes a step further. You do not write the steps that create an object. You write what should exist, and Snowflake works out the changes. Stage 14 has no exercises and no checks, so this is read-along. The docs call DCM Projects “a declarative approach to managing Snowflake objects as code”, with a plan-then-deploy workflow like the infrastructure-as-code tools.</p>
@@ -102,7 +115,7 @@ FROM 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/live/course_dcm';
 </code></pre>
 <p>The <code>snow dcm</code> commands need Snowflake CLI 3.24.0 or later. <code>PLAN DELTA</code> is a faster plan that checks only what changed since the last deployment. The docs say to run a full <code>PLAN</code> before a deploy, because the delta cannot see changes someone made outside DCM.</p>
 <p>Run a plan against an account that someone changed by hand and it shows <strong>drift</strong>: the difference between your files and what is there. Deploy again and the account matches the files. Every deployment is stored in the project as an immutable record, so you can see who deployed what, and <code>EXECUTE DCM PROJECT ... DEPLOY FROM DEPLOYMENT</code> can restore an earlier state, though not the data.</p>
-<p><img alt="a DCM Project takes files that say what should exist, a PLAN lists the CREATE, ALTER and DROP it would run without changing anything, and a DEPLOY applies them and is stored in the project object LEARN_SNOWFLAKE.WORK.COURSE_DCM." src="../../images/stage14/dcm_projects/dcm_plan_deploy.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage14/dcm_projects/dcm_plan_deploy.webp"><img alt="a DCM Project takes files that say what should exist, a PLAN lists the CREATE, ALTER and DROP it would run without changing anything, and a DEPLOY applies them and is stored in the project object LEARN_SNOWFLAKE.WORK.COURSE_DCM." src="../../images/stage14/dcm_projects/dcm_plan_deploy.webp" width="2000" height="1250" loading="lazy"></a></p>
 <p><code>EXECUTE DCM PROJECT ... PURGE</code> drops everything a project manages. The docs: “PURGE is destructive by design. Use it with caution and only for non-production projects.” The course database drop in <code>reset</code> is the same idea, with less ceremony.</p>
 <h2>What it costs, and what it covers</h2>
 <p>The docs say there are no DCM-specific costs. Plan and deploy are mostly metadata operations that use Cloud Services compute, like running DDL, and a warehouse can be billed too, for example when it renders templates. An X-Small warehouse is enough. A project can hold up to 10,000 entities, grants and attachments. It covers databases, schemas, tables, views, dynamic tables, warehouses, roles and grants, and more. Semantic views and, in preview, Streamlit apps can be deployed in the same project as the tables they use.</p>
@@ -165,14 +178,18 @@ FROM 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/live/course_dcm';
 <li>Managing DCM projects with the Snowflake CLI: https://docs.snowflake.com/en/developer-guide/snowflake-cli/data-pipelines/dcm-projects</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="snow_cli_deploys.html"><span>&larr; Previous</span> Deploys with the snow CLI</a><a rel="next" href="../stage15/alerts.html"><span>Next &rarr;</span> Alerts</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage14/git_workspaces.html"></i><i data-page="stage14/snow_cli_deploys.html"></i><i data-page="stage14/dcm_projects.html" class="here"></i></span> <span>Stage 14 — Snowflake as code<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="snow_cli_deploys.html">&larr; previous<span class="sr">: Deploys with the snow CLI</span></a>
+    <a class="btn hand" rel="next" href="../stage15/alerts.html"><span>next:</span> Alerts</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -193,7 +210,7 @@ FROM 'snow://workspace/LEARN_SNOWFLAKE.WORK.COURSE_WS/versions/live/course_dcm';
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

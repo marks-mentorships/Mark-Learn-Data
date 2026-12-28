@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is infrastructure as code? | Learn Data</title>
+<meta name="description" content="Linh founded the homestay booking company in Hanoi. One day she asks how the data lake was made. A data lake here is a bucket, which is online storage for...">
+<meta property="og:title" content="What is infrastructure as code? | Learn Data">
+<meta property="og:description" content="Linh founded the homestay booking company in Hanoi. One day she asks how the data lake was made. A data lake here is a bucket, which is online storage for...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terraform/lessons/stage0/what_is_iac.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terraform/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terraform.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terraform/lessons/stage0/what_is_iac.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 1 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terraform</a> / lesson 1 of 19</nav>
   <article>
 <h1>What is infrastructure as code?</h1>
 <h2>Setting up by hand</h2>
@@ -47,7 +60,7 @@
 <p>Nobody remembers. Somebody clicked it together in a web console in 2019. Which settings did they choose? Can you make a second one for testing? Nobody can say for sure.</p>
 <h2>Infrastructure as code</h2>
 <p><strong>Infrastructure as code</strong> means that a text file says what must exist, and a program builds it. Terraform is that program.</p>
-<p><img alt="Left, by hand: a person clicks Create in a web console, and a bucket with a question mark appears; nobody remembers how it was made in 2019. Right, as code: one main.tf file makes the buckets homestay-dev and homestay-prod with plan and apply." src="../../images/stage0/what_is_iac/01_by_hand_or_as_code.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/what_is_iac/01_by_hand_or_as_code.webp"><img alt="Left, by hand: a person clicks Create in a web console, and a bucket with a question mark appears; nobody remembers how it was made in 2019. Right, as code: one main.tf file makes the buckets homestay-dev and homestay-prod with plan and apply." src="../../images/stage0/what_is_iac/01_by_hand_or_as_code.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>A file gives a data team three things:</p>
 <ul>
 <li>It can be <strong>reviewed</strong>. A colleague reads the change before it happens.</li>
@@ -106,14 +119,17 @@ Plan: 1 to add, 0 to change, 0 to destroy.
 </ul>
 <p>Press <code>n</code> to move on.</p>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="next" href="install_tools.html"><span>Next &rarr;</span> Install the tools</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/what_is_iac.html" class="here"></i><i data-page="stage0/install_tools.html"></i><i data-page="stage0/hcl_syntax.html"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn hand" rel="next" href="install_tools.html"><span>next:</span> Install the tools</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -134,7 +150,7 @@ Plan: 1 to add, 0 to change, 0 to destroy.
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

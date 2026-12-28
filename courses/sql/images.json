@@ -1,0 +1,22 @@
+{
+ "images/stage0/welcome/01_table_row_column.webp": "93c9c7253fa4348a2c989b0ace95040f7f21564b9e6b05a9c0c95095893e9ef9",
+ "images/stage0/homestay_data/01_five_tables.webp": "183ec170204d830d9bc558a4db52a8d77f0f0ae9efd0efecb486691b070f269a",
+ "images/stage1/select_from/01_four_steps.webp": "c519e27cc9bc754f0cc62853f701d592c76050d5379b7526aa31487cbf1bf202",
+ "images/stage1/where_filters/01_and_before_or.webp": "fa8677c36d37e31fd7d2fb0ceb256a5a5a9834aa0ed47aceba7a21a2a60e296f",
+ "images/stage2/null_logic/01_three_buckets.webp": "3116f1805bdf947d3f3b72677d5cf192daa29bc502e4bc4669c554ed6a20d7d7",
+ "images/stage2/case_when/01_staircase.webp": "0e3d2bd7a447c31c5401faa8dd141d95a9ec482b2ce709d0ca87c9c841d3e61c",
+ "images/stage3/aggregates/01_three_counts.webp": "57a58106a33cac36853ee3bbfac2ffa99b3b5a535180cee13f526945d9ac58d0",
+ "images/stage3/group_by/01_piles.webp": "e455ab70949707ecec67a0c6d06542335c8871424c9ad67e853679d2a058f258",
+ "images/stage4/inner_join/01_follow_key.webp": "0f77d3d4b78de0b215de8928dff50a2462754fd1f060355061d40e73bc62682b",
+ "images/stage4/left_join/01_keep_left.webp": "614ff44739cdb65603d28b33594ad491780968458e426f262419812afcf6b9e3",
+ "images/stage5/subqueries/01_not_in_null.webp": "077e7dd6bd14219971b083b68acbf97b80f12133061124f29dfe4d4881724e94",
+ "images/stage5/ctes/01_cte_steps.webp": "840663886f26d0fcb4247c7d5bd224360e3a4cf0f6a8ee6e4fcf9c60c2ff8aee",
+ "images/stage6/grain/01_fan_out.webp": "b4f7205ae7626a7a12b85a6be4a9bd9df8f9a1bc9a4761c5f7bfe33ec7699d1a",
+ "images/stage7/date_ranges/01_lost_day.webp": "84450fafbf2786cff18db0031c544b732604c3fec64e80dd4385554dc34ff63f",
+ "images/stage7/months_calendar/01_missing_day.webp": "9d5642ef32f367b0adb4c37c50dcad76eb9912066da970a922798ee23786cf99",
+ "images/stage8/window_basics/01_keep_rows.webp": "08f1b037eff2b20ba358bcc99779deaf0f176d534caf8c81803ab0aac71a4288",
+ "images/stage8/ranking/01_ties.webp": "1e3dd82f621ea8aa7323e69d6891f58eb6a66c6558bfaf7053d20eb78d221544",
+ "images/stage8/running_lag/01_lag.webp": "145198360e91b113dde5e4eb74de6413930cc94495956143847bec1843f4b68a",
+ "images/stage9/query_plans/01_plan_bottom_up.webp": "2e70a4943baa26f34269e6cfc9ba9e1bb8d37504ee63de59b1af32851a5c4ee8",
+ "images/stage9/next_steps/01_learning_path.webp": "d082bb30675a3c2c7b7554b9813e01c48648913ca465640ba14d9431ef9ce46e"
+}

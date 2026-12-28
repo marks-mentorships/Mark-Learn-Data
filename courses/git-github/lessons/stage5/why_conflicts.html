@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why merge conflicts happen | Learn Data</title>
+<meta name="description" content="When you merge two branches, Git compares the changes line by line. If the branches touched different files, or different parts of the same file, Git...">
+<meta property="og:title" content="Why merge conflicts happen | Learn Data">
+<meta property="og:description" content="When you merge two branches, Git compares the changes line by line. If the branches touched different files, or different parts of the same file, Git...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage5/why_conflicts.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage5/why_conflicts.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 24 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 24 of 53</nav>
   <article>
 <h1>Why merge conflicts happen</h1>
 <h2>Git merges most things on its own</h2>
@@ -49,7 +62,7 @@
 <li><strong>Both branches changed the same lines</strong> of a file, in different ways.</li>
 <li><strong>One branch edited a file and the other deleted it.</strong></li>
 </ul>
-<p><img alt="Three commit cards: Add menu on the left, then main with Coffee 3.20 and price-update with Coffee 3.50 on the same line, both pointing at a question mark labelled &quot;same line, two answers&quot;." src="../../images/stage5/why_conflicts/01_same_line.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/why_conflicts/01_same_line.webp"><img alt="Three commit cards: Add menu on the left, then main with Coffee 3.20 and price-update with Coffee 3.50 on the same line, both pointing at a question mark labelled &quot;same line, two answers&quot;." src="../../images/stage5/why_conflicts/01_same_line.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Here Diego changed the coffee price on <code>main</code> and Priya changed the same line on <code>price-update</code>. Git has no way to know which price is right. A conflict is not an error. It is Git asking you to choose.</p>
 <h2>Git stops in the middle of the merge</h2>
 <pre><code class="language-bash">git merge price-update
@@ -70,7 +83,7 @@ Unmerged paths:
 
 no changes added to commit (use "git add" and/or "git commit -a")
 </code></pre>
-<p><img alt="A terminal showing git merge price-update ending in CONFLICT, then git status listing &quot;both modified: menu.txt&quot; under unmerged paths, with a worried stick figure beside it." src="../../images/stage5/why_conflicts/02_status.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/why_conflicts/02_status.webp"><img alt="A terminal showing git merge price-update ending in CONFLICT, then git status listing &quot;both modified: menu.txt&quot; under unmerged paths, with a worried stick figure beside it." src="../../images/stage5/why_conflicts/02_status.webp" width="2000" height="900" loading="lazy"></a></p>
 <ul>
 <li><strong>Unmerged paths</strong> are the files with a conflict.</li>
 <li><strong>both modified</strong> means both branches changed the file.</li>
@@ -95,7 +108,7 @@ Muffin 3.00
 <li><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; price-update</code> ends the conflict. Above it is <strong>their side</strong>: the branch you merge in.</li>
 </ul>
 <p>Lines outside the markers (<code>Cafe menu</code>, <code>Tea 2.50</code>) merged cleanly. Git added <code>Muffin 3.00</code> without asking.</p>
-<p><img alt="The file menu.txt with the markers in blue: HEAD and Coffee 3.20 on top, the divider, then Coffee 3.50 and price-update, each part labelled." src="../../images/stage5/why_conflicts/03_markers.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/why_conflicts/03_markers.webp"><img alt="The file menu.txt with the markers in blue: HEAD and Coffee 3.20 on top, the divider, then Coffee 3.50 and price-update, each part labelled." src="../../images/stage5/why_conflicts/03_markers.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>The markers are plain text in your file. If you commit them, they go into the project. Always remove them.</p>
 <h2>The way out</h2>
 <ol>
@@ -111,7 +124,7 @@ git commit --no-edit
 <pre><code class="language-bash">git merge --abort
 </code></pre>
 <p>Git puts everything back as it was before you started the merge. It is safe to use any time before the final commit.</p>
-<p><img alt="Three boxes in a row: 1 edit the file, 2 git add menu.txt, 3 git commit. Below them a blue arrow from git merge --abort curls back to the start." src="../../images/stage5/why_conflicts/04_way_out.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/why_conflicts/04_way_out.webp"><img alt="Three boxes in a row: 1 edit the file, 2 git add menu.txt, 3 git commit. Below them a blue arrow from git merge --abort curls back to the start." src="../../images/stage5/why_conflicts/04_way_out.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>VS Code can do step 1 for you</h2>
 <p>Open the conflicted file in VS Code. Git’s markers are shown with colours and four small buttons above each conflict:</p>
 <ul>
@@ -135,42 +148,47 @@ git commit --no-edit
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_01">
       <legend>1. When does Git report a merge conflict?</legend>
-      <button type="button" class="choice"><b>a</b> When the two branches do not have the same name</button>
-      <button type="button" class="choice" data-correct><b>b</b> When both branches edit the same lines differently</button>
-      <button type="button" class="choice"><b>c</b> When one branch has more commits than the other</button>
-      <button type="button" class="choice"><b>d</b> When you run <code>git merge</code> on a branch with no changes</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> When one branch has more commits than the other</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> When the two branches do not have the same name</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> When both branches edit the same lines differently</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> When you run <code>git merge</code> on a branch with no changes</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Git merges changes in different files or different parts of a file on its own. It stops only when it cannot decide between two edits to the same lines, or when one branch edits a file the other deleted.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_02">
       <legend>2. In a conflicted file, what is between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code>?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> The version from the branch you are on</button>
-      <button type="button" class="choice"><b>b</b> The version from the branch you are merging in</button>
-      <button type="button" class="choice"><b>c</b> The version from the common ancestor commit</button>
-      <button type="button" class="choice"><b>d</b> A backup copy that Git deletes later</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The version from the branch you are merging in</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The version from the common ancestor commit</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> The version from the branch you are on</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> A backup copy that Git deletes later</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The top half is your side (<code>HEAD</code>, the branch you stand on). The bottom half, between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch-name</code>, is the other branch.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_08">
       <legend>3. <code>git status</code> during a conflict lists <code>both modified: menu.txt</code>. The file is already resolved because Git says it merged everything.</legend>
-      <button type="button" class="choice"><b>a</b> True</button>
-      <button type="button" class="choice" data-correct><b>b</b> False</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> True</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> False</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>both modified</code> under &quot;Unmerged paths&quot; means the file still has a conflict. It is resolved only after you edit it and run <code>git add</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/tidy_branches.html"><span>&larr; Previous</span> Cleaning up branches</a><a rel="next" href="resolve_conflict.html"><span>Next &rarr;</span> Resolve a conflict step by step</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/why_conflicts.html" class="here"></i><i data-page="stage5/resolve_conflict.html"></i><i data-page="stage5/ours_theirs.html"></i></span> <span>Stage 5 — Merge conflicts<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage4/tidy_branches.html">&larr; previous<span class="sr">: Cleaning up branches</span></a>
+    <a class="btn hand" rel="next" href="resolve_conflict.html"><span>next:</span> Resolve a conflict step by step</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -191,7 +209,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Give GitHub your public key | Learn Data</title>
+<meta name="description" content="You made a key pair. Now you hand GitHub the public half (the padlock). From then on, GitHub trusts any computer that has the matching private half. No...">
+<meta property="og:title" content="Give GitHub your public key | Learn Data">
+<meta property="og:description" content="You made a key pair. Now you hand GitHub the public half (the padlock). From then on, GitHub trusts any computer that has the matching private half. No...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage7/github_ssh.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage7/github_ssh.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 34 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 34 of 36</nav>
   <article>
 <h1>Give GitHub your public key</h1>
 <h2>The idea</h2>
@@ -47,7 +60,7 @@
 <blockquote>
 <p>Only the file ending in <code>.pub</code> goes to GitHub. Never copy the private key.</p>
 </blockquote>
-<p><img alt="Your computer proves it holds the private key; GitHub checks its list of saved public keys (MacBook, Windows WSL) and finds a match, so no password is asked." src="../../images/stage7/github_ssh/01_key_match.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/01_key_match.webp"><img alt="Your computer proves it holds the private key; GitHub checks its list of saved public keys (MacBook, Windows WSL) and finds a match, so no password is asked." src="../../images/stage7/github_ssh/01_key_match.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Step 1: copy the public key</h2>
 <p><strong>Mac.</strong> <code>pbcopy</code> puts a file’s content on your clipboard. The <code>&lt;</code> feeds the file into it:</p>
 <pre><code class="language-bash">pbcopy &lt; ~/.ssh/id_ed25519.pub
@@ -59,9 +72,9 @@
 <pre><code class="language-bash">clip.exe &lt; ~/.ssh/id_ed25519.pub
 </code></pre>
 <p>Copy the whole line, from <code>ssh-ed25519</code> to your email, with no extra spaces or line breaks.</p>
-<p><img alt="Three ways to get the public key into the clipboard: pbcopy on Mac, clip.exe on WSL, or cat the file and select the line with the mouse." src="../../images/stage7/github_ssh/02_copy_key.png" width="2000" height="1050" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/02_copy_key.webp"><img alt="Three ways to get the public key into the clipboard: pbcopy on Mac, clip.exe on WSL, or cat the file and select the line with the mouse." src="../../images/stage7/github_ssh/02_copy_key.webp" width="2000" height="1050" loading="lazy"></a></p>
 <h2>Step 2: add it on GitHub</h2>
-<p><img alt="Four boxes joined by arrows: your profile picture, Settings, SSH and GPG keys, New SSH key." src="../../images/stage7/github_ssh/03_settings_path.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/03_settings_path.webp"><img alt="Four boxes joined by arrows: your profile picture, Settings, SSH and GPG keys, New SSH key." src="../../images/stage7/github_ssh/03_settings_path.webp" width="2000" height="800" loading="lazy"></a></p>
 <ol>
 <li>Sign in at github.com. Click your <strong>profile picture</strong>, then <strong>Settings</strong>.</li>
 <li>In the sidebar, click <strong>SSH and GPG keys</strong>.</li>
@@ -71,7 +84,7 @@
 <li><strong>Key:</strong> paste (Cmd + V on Mac, Ctrl + V or right-click on Windows).</li>
 <li>Click <strong>Add SSH key</strong>. GitHub may ask for your password.</li>
 </ol>
-<p><img alt="The GitHub Add new SSH key form: a title such as MacBook, key type Authentication Key, the pasted ssh-ed25519 public key, and the Add SSH key button." src="../../images/stage7/github_ssh/04_form.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/04_form.webp"><img alt="The GitHub Add new SSH key form: a title such as MacBook, key type Authentication Key, the pasted ssh-ed25519 public key, and the Add SSH key button." src="../../images/stage7/github_ssh/04_form.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Step 3: test the connection</h2>
 <pre><code class="language-bash">ssh -T git@github.com
 </code></pre>
@@ -79,14 +92,14 @@
 <li><code>ssh</code> connects to another computer. <code>-T</code> means “do not open a shell, just test”.</li>
 <li><code>git@github.com</code> is the standard address for Git over SSH. The user is always <code>git</code>, not your name.</li>
 </ul>
-<p><img alt="The command ssh -T git@github.com taken apart: ssh connects, -T tests without a shell, git is always the user, github.com is the host. Below it, the success message." src="../../images/stage7/github_ssh/05_ssh_test.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/05_ssh_test.webp"><img alt="The command ssh -T git@github.com taken apart: ssh connects, -T tests without a shell, git is always the user, github.com is the host. Below it, the success message." src="../../images/stage7/github_ssh/05_ssh_test.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><strong>The first time</strong>, SSH does not know GitHub yet and asks:</p>
 <pre><code>The authenticity of host 'github.com' can't be established.
 ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 </code></pre>
 <p>Check the fingerprint matches the one in GitHub’s docs, then type <code>yes</code> and press Enter.</p>
-<p><img alt="The first-connection prompt asking to continue connecting: compare the fingerprint with GitHub docs, then type yes and press Enter." src="../../images/stage7/github_ssh/06_first_time.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/06_first_time.webp"><img alt="The first-connection prompt asking to continue connecting: compare the fingerprint with GitHub docs, then type yes and press Enter." src="../../images/stage7/github_ssh/06_first_time.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Success looks like:</strong></p>
 <pre><code>Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.
 </code></pre>
@@ -100,7 +113,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 <li><strong>Key has a passphrase but is not in the agent.</strong> SSH cannot ask in some situations. Run <code>ssh-add ~/.ssh/id_ed25519</code> (Mac: add <code>--apple-use-keychain</code>).</li>
 <li><strong>Corporate network or school Wi-Fi blocks port 22.</strong> Ask your admin, or ask in class.</li>
 </ul>
-<p><img alt="A puzzled person facing the message Permission denied (publickey), with a checklist of four things to check." src="../../images/stage7/github_ssh/07_denied.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/github_ssh/07_denied.webp"><img alt="A puzzled person facing the message Permission denied (publickey), with a checklist of four things to check." src="../../images/stage7/github_ssh/07_denied.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <section>
@@ -113,28 +126,33 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_03">
       <legend>1. <code>ssh -T git@github.com</code> prints <code>Hi sam! You've successfully authenticated, but GitHub does not provide shell access.</code> and then the command exits with code 1. What does that mean?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> It worked. GitHub does not give shell access, so exit code 1 is expected</button>
-      <button type="button" class="choice"><b>b</b> It failed: any exit code other than 0 means you must delete the key and do the whole setup again</button>
-      <button type="button" class="choice"><b>c</b> Your key has expired, so you have to make a new pair and add it again</button>
-      <button type="button" class="choice"><b>d</b> It half worked: you need to run it again with <code>sudo</code> to get shell access</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> It half worked: you need to run it again with <code>sudo</code> to get shell access</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> It worked. GitHub does not give shell access, so exit code 1 is expected</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Your key has expired, so you have to make a new pair and add it again</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> It failed: any exit code other than 0 means you must delete the key and do the whole setup again</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The message <code>successfully authenticated</code> is the success signal. <code>-T</code> skips opening a shell, and GitHub never gives one, so the command ends with exit code 1.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="ssh_keygen.html"><span>&larr; Previous</span> SSH keys: a lock and a key for GitHub</a><a rel="next" href="gh_auth.html"><span>Next &rarr;</span> The GitHub CLI: gh</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/git_config.html"></i><i data-page="stage7/ssh_keygen.html"></i><i data-page="stage7/github_ssh.html" class="here"></i><i data-page="stage7/gh_auth.html"></i><i data-page="stage7/gh_daily.html"></i></span> <span>Stage 7 — Git &amp; SSH<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="ssh_keygen.html">&larr; previous<span class="sr">: SSH keys: a lock and a key for GitHub</span></a>
+    <a class="btn hand" rel="next" href="gh_auth.html"><span>next:</span> The GitHub CLI: gh</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -155,7 +173,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

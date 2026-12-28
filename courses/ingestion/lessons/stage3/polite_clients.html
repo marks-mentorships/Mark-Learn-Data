@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A client that keeps going | Learn Data</title>
+<meta name="description" content="You can now decide whether to retry and how long to wait. This page puts both around a real request. First by hand, then with the library. Every retrying...">
+<meta property="og:title" content="A client that keeps going | Learn Data">
+<meta property="og:description" content="You can now decide whether to retry and how long to wait. This page puts both around a real request. First by hand, then with the library. Every retrying...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/lessons/stage3/polite_clients.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/lessons/stage3/polite_clients.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 8 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Ingestion</a> / lesson 8 of 19</nav>
   <article>
 <h1>A client that keeps going</h1>
 <p>You can now decide whether to retry and how long to wait. This page puts both around a real request. First by hand, then with the library.</p>
 <h2>The loop</h2>
 <p>Every retrying client does the same four things: send, check the answer, wait, send again.</p>
-<p><img alt="A loop: send, check, wait, then send again. Two arrows leave the loop from check: a 200 returns the body, and the last try or a 400 raises the error." src="../../images/stage3/polite_clients/01_retry_loop.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/polite_clients/01_retry_loop.webp"><img alt="A loop: send, check, wait, then send again. Two arrows leave the loop from check: a 200 returns the body, and the last try or a 400 raises the error." src="../../images/stage3/polite_clients/01_retry_loop.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>In Python it is a <code>for</code> loop with a limit:</p>
 <pre><code class="language-python">for attempt in range(1, max_attempts + 1):
     # send the request
@@ -208,36 +221,41 @@ page 10 200
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_07">
       <legend>1. A request to book a room is a POST. The connection drops before the answer arrives. Why does your retry rule allow only GET?</legend>
-      <button type="button" class="choice"><b>a</b> A POST is always much slower to send than a GET is</button>
-      <button type="button" class="choice"><b>b</b> A POST cannot carry a <code>Retry-After</code> header</button>
-      <button type="button" class="choice" data-correct><b>c</b> The booking may exist, and a repeat makes two</button>
-      <button type="button" class="choice"><b>d</b> The <code>Session</code> object cannot send a POST</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> A POST cannot carry a <code>Retry-After</code> header</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> The booking may exist, and a repeat makes two</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> The <code>Session</code> object cannot send a POST</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> A POST is always much slower to send than a GET is</button>
       <p class="why" tabindex="-1" hidden><strong></strong> You do not know whether the server received the request. Repeating a GET only reads again. Repeating a POST can create a second booking.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_08">
       <legend>2. <code>get_json</code> has <code>max_attempts=4</code> and every request gets 503. What should happen after the fourth answer?</legend>
-      <button type="button" class="choice"><b>a</b> Return an empty dict so the run goes on</button>
-      <button type="button" class="choice"><b>b</b> Wait 8 seconds, then start a new round of 4</button>
-      <button type="button" class="choice"><b>c</b> Return the 503 body as if it were the data</button>
-      <button type="button" class="choice" data-correct><b>d</b> Raise the error at once, without waiting</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Wait 8 seconds, then start a new round of 4</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Return an empty dict so the run goes on</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Return the 503 body as if it were the data</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> Raise the error at once, without waiting</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Give up loudly. An error stops the run and someone looks at it. Empty data would look like a day with no bookings. A wait after the last try helps nobody.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="when_requests_fail.html"><span>&larr; Previous</span> When a request fails</a><a rel="next" href="../stage4/full_or_incremental.html"><span>Next &rarr;</span> All of it, or only the changes</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/when_requests_fail.html"></i><i data-page="stage3/polite_clients.html" class="here"></i></span> <span>Stage 3 — Rate limits and retries<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="when_requests_fail.html">&larr; previous<span class="sr">: When a request fails</span></a>
+    <a class="btn hand" rel="next" href="../stage4/full_or_incremental.html"><span>next:</span> All of it, or only the changes</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -258,7 +276,7 @@ uv run ingestion-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

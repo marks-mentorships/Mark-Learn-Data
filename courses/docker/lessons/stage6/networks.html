@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Container networks | Learn Data</title>
+<meta name="description" content="An’s loader must talk to Postgres, and each one runs in its own container. A network is what lets containers reach each other. Every container joins a...">
+<meta property="og:title" content="Container networks | Learn Data">
+<meta property="og:description" content="An’s loader must talk to Postgres, and each one runs in its own container. A network is what lets containers reach each other. Every container joins a...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/docker/lessons/stage6/networks.html">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/docker/lessons/stage6/networks.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 13 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Docker</a> / lesson 13 of 20</nav>
   <article>
 <h1>Container networks</h1>
 <p>An’s loader must talk to Postgres, and each one runs in its own container. A <strong>network</strong> is what lets containers reach each other.</p>
@@ -71,7 +84,7 @@ round-trip min/avg/max = 0.236/0.236/0.236 ms
 <li><code>--network dlearn-lab</code> puts a container on it. Every container that must talk needs this flag.</li>
 </ul>
 <p>Your IP address and times will differ. Use the name, never the address.</p>
-<p><img alt="A box for your computer holds a network with two containers, dlearn-client and dlearn-db. The client reaches dlearn-db:5432 inside the network. A program on your computer reaches the same database at localhost:15432." src="../../images/stage6/networks/01_two_ways_in.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/networks/01_two_ways_in.webp"><img alt="A box for your computer holds a network with two containers, dlearn-client and dlearn-db. The client reaches dlearn-db:5432 inside the network. A program on your computer reaches the same database at localhost:15432." src="../../images/stage6/networks/01_two_ways_in.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>localhost is the container itself</h2>
 <p>Inside a container, <code>localhost</code> means that container. It is not your computer, and it is not the container next to it.</p>
 <pre><code class="language-bash">docker run --rm --network dlearn-lab alpine:3.25.1 wget -qO- http://localhost
@@ -136,44 +149,49 @@ docker network rm dlearn-lab
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_01">
       <legend>1. A Python script in a container connects to <code>localhost:5432</code>. Postgres runs in another container on the same network. What happens?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> It fails, because <code>localhost</code> is the script's own container</button>
-      <button type="button" class="choice"><b>b</b> It works, because both containers are on the same network</button>
-      <button type="button" class="choice"><b>c</b> It reaches the Postgres that runs on your computer, if there is one</button>
-      <button type="button" class="choice"><b>d</b> It works only if Postgres was started with <code>-p 5432:5432</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> It reaches the Postgres that runs on your computer, if there is one</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> It works only if Postgres was started with <code>-p 5432:5432</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> It works, because both containers are on the same network</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> It fails, because <code>localhost</code> is the script's own container</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Inside a container, <code>localhost</code> means that container. No Postgres runs there. Use the other container's name as the host.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_02">
       <legend>2. Two containers run without <code>--network</code>. One runs <code>ping dlearn-db</code> to find the other and gets <code>bad address</code>. Why?</legend>
-      <button type="button" class="choice"><b>a</b> The other container has not published any port on your computer</button>
-      <button type="button" class="choice" data-correct><b>b</b> The default <code>bridge</code> network does not look up container names</button>
-      <button type="button" class="choice"><b>c</b> <code>ping</code> needs an IP address and can never use a name</button>
-      <button type="button" class="choice"><b>d</b> Containers on the default network are cut off from each other completely</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> The other container has not published any port on your computer</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Containers on the default network are cut off from each other completely</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> The default <code>bridge</code> network does not look up container names</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> <code>ping</code> needs an IP address and can never use a name</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Name lookup works on networks that you create, not on the default <code>bridge</code> network. The containers can still reach each other by IP address, but addresses change.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage6_03">
       <legend>3. <code>dlearn-db</code> runs with <code>-p 127.0.0.1:15432:5432</code>. Which address does a client container on the same network use?</legend>
-      <button type="button" class="choice"><b>a</b> <code>localhost:15432</code></button>
-      <button type="button" class="choice"><b>b</b> <code>dlearn-db:15432</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>dlearn-db:5432</code></button>
-      <button type="button" class="choice"><b>d</b> <code>localhost:5432</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>localhost:5432</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>dlearn-db:5432</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>localhost:15432</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>dlearn-db:15432</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Between containers you use the name and the port inside the container. The port 15432 exists only on your computer.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage5/smaller_images.html"><span>&larr; Previous</span> Small images and multi-stage builds</a><a rel="next" href="compose_basics.html"><span>Next &rarr;</span> Docker Compose</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/networks.html" class="here"></i><i data-page="stage6/compose_basics.html"></i><i data-page="stage6/env_files.html"></i></span> <span>Stage 6 — Networks and Docker Compose<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage5/smaller_images.html">&larr; previous<span class="sr">: Small images and multi-stage builds</span></a>
+    <a class="btn hand" rel="next" href="compose_basics.html"><span>next:</span> Docker Compose</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -194,7 +212,7 @@ uv run docker-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

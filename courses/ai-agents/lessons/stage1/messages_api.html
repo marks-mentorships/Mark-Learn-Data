@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Messages API | Learn Data</title>
+<meta name="description" content="Every agent in this course is built on one call: client.messages.create. You send a list of messages. Claude sends back one reply. Everything else, tools and...">
+<meta property="og:title" content="The Messages API | Learn Data">
+<meta property="og:description" content="Every agent in this course is built on one call: client.messages.create. You send a list of messages. Claude sends back one reply. Everything else, tools and...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ai-agents/lessons/stage1/messages_api.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ai-agents/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic AI agents.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ai-agents/lessons/stage1/messages_api.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 8 of 23</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">AI agents</a> / lesson 8 of 23</nav>
   <article>
 <h1>The Messages API</h1>
 <p>Every agent in this course is built on one call: <code>client.messages.create</code>. You send a list of messages. Claude sends back one reply. Everything else, tools and loops included, is built on top of this call.</p>
@@ -64,7 +77,7 @@ reply = client.messages.create(
 )
 print(reply.content[0].text)
 </code></pre>
-<p><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/messages_api/request_response.webp"><img alt="The request sends model claude-haiku-5-5, max_tokens 512 and a list of messages, and the reply holds a content list of blocks, a stop_reason and usage." src="../../images/stage1/messages_api/request_response.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>Three arguments are required:</p>
 <ul>
 <li><code>model</code> is the model to use. The course reads it from <code>AGENT_MODEL</code> so you can change it in one place. The default is <code>claude-haiku-5-5</code>, which is fast and cheap.</li>
@@ -131,14 +144,18 @@ reply = client.messages.create(
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/cortex_code.html"><span>&larr; Previous</span> Cortex Code in Snowflake</a><a rel="next" href="structured_output.html"><span>Next &rarr;</span> Structured output with a forced tool</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/messages_api.html" class="here"></i><i data-page="stage1/structured_output.html"></i></span> <span>Stage 1 — Your first Claude calls<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/cortex_code.html">&larr; previous<span class="sr">: Cortex Code in Snowflake</span></a>
+    <a class="btn hand" rel="next" href="structured_output.html"><span>next:</span> Structured output with a forced tool</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -159,7 +176,7 @@ reply = client.messages.create(
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

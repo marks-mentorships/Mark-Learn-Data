@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merge commits | Learn Data</title>
+<meta name="description" content="In the last page, only the branch had new commits. Real teams are busier. While add-search was being built, someone also added a contact page to main. Now...">
+<meta property="og:title" content="Merge commits | Learn Data">
+<meta property="og:description" content="In the last page, only the branch had new commits. Real teams are busier. While add-search was being built, someone also added a contact page to main. Now...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage4/merge_three_way.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage4/merge_three_way.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,22 +41,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 22 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 22 of 53</nav>
   <article>
 <h1>Merge commits</h1>
 <h2>When both branches moved</h2>
 <p>In the last page, only the branch had new commits. Real teams are busier. While <code>add-search</code> was being built, someone also added a contact page to <code>main</code>. Now both lines have commits the other lacks.</p>
-<p><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/01_two_parents.webp"><img alt="A fork. 15b7505 is the parent of bb23581 on main and of 5d904fe, then b9964cd, on add-search. After the merge, a new commit 5430c9d on main has two arrows: one to bb23581 and one to b9964cd." src="../../images/stage4/merge_three_way/01_two_parents.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>main</code> cannot slide forward: it has its own commit. So Git makes a new commit whose job is to join the two lines. This is a <strong>merge commit</strong>. It has <strong>two parents</strong>: the tip of <code>main</code> and the tip of <code>add-search</code>.</p>
 <h2>Run the merge</h2>
 <p>Stand on <code>main</code>, then merge:</p>
@@ -65,7 +78,7 @@ git merge add-search
 <li><strong>Exit:</strong> press <strong>Ctrl + X</strong>.</li>
 </ul>
 <p>This works the same on Mac and WSL. If your editor is VS Code (<code>code --wait</code>), save the tab and close it.</p>
-<p><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/03_editor_screen.webp"><img alt="The nano editor showing the merge message, with notes: keep or change the first line, Ctrl+O then Enter to save, Ctrl+X to exit, or skip the editor with git merge add-search --no-edit." src="../../images/stage4/merge_three_way/03_editor_screen.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>To skip the editor and accept the ready message, add <code>--no-edit</code>:</p>
 <pre><code class="language-bash">git merge add-search --no-edit
 </code></pre>
@@ -98,7 +111,7 @@ git merge add-search
 <li>The left column is <code>main</code>. The right column is <code>add-search</code>.</li>
 <li><code>|/</code> is where the two lines <strong>start from</strong> the same commit.</li>
 </ul>
-<p><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/02_log_graph_map.webp"><img alt="The git log graph with the merge commit on top, a fork opening at the backslash and closing at the slash, and labels for main work and add-search work." src="../../images/stage4/merge_three_way/02_log_graph_map.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>Check the parents yourself:</p>
 <pre><code class="language-bash">git log -1 --format=%p
 </code></pre>
@@ -110,7 +123,7 @@ git merge add-search
 </code></pre>
 <pre><code>about.html  contact.html  index.html  search.css  search.html
 </code></pre>
-<p><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/merge_three_way/04_both_in_main.webp"><img alt="The files of main before the merge (index, about, contact), the files of add-search (search.html, search.css), and main after the merge holding all five." src="../../images/stage4/merge_three_way/04_both_in_main.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Closing the editor with an empty message.</strong> Git aborts the commit. The merge is half done. Run <code>git merge --continue</code>, or give up with <code>git merge --abort</code>.</li>
@@ -130,36 +143,41 @@ git merge add-search
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_08">
       <legend>1. How many parents does a merge commit have?</legend>
-      <button type="button" class="choice"><b>a</b> None</button>
-      <button type="button" class="choice"><b>b</b> One</button>
-      <button type="button" class="choice" data-correct><b>c</b> Two</button>
-      <button type="button" class="choice"><b>d</b> As many as there are files</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> As many as there are files</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> One</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> Two</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> None</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A merge commit points at the tip of each branch it joins. In <code>git log --graph</code> that is the fork you see below it. <code>git log -1 --format=%p</code> prints both parent hashes.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_09">
       <legend>2. <code>git merge add-search</code> opens your editor with the text <code>Merge branch 'add-search'</code>. What should you do to finish?</legend>
-      <button type="button" class="choice"><b>a</b> Delete all the text, then exit</button>
-      <button type="button" class="choice"><b>b</b> Type a long essay about every file that changed</button>
-      <button type="button" class="choice"><b>c</b> Run <code>git reset</code> in another tab</button>
-      <button type="button" class="choice" data-correct><b>d</b> Save the message and exit</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Run <code>git reset</code> in another tab</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Delete all the text, then exit</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Type a long essay about every file that changed</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> Save the message and exit</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The first line is the commit message, and it is fine as it is. An empty message aborts the commit. To skip the editor next time, use <code>git merge add-search --no-edit</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="merge_fast_forward.html"><span>&larr; Previous</span> Fast-forward merge</a><a rel="next" href="tidy_branches.html"><span>Next &rarr;</span> Cleaning up branches</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/what_is_a_branch.html"></i><i data-page="stage4/branch_switch.html"></i><i data-page="stage4/merge_fast_forward.html"></i><i data-page="stage4/merge_three_way.html" class="here"></i><i data-page="stage4/tidy_branches.html"></i></span> <span>Stage 4 — Branches<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="merge_fast_forward.html">&larr; previous<span class="sr">: Fast-forward merge</span></a>
+    <a class="btn hand" rel="next" href="tidy_branches.html"><span>next:</span> Cleaning up branches</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -180,7 +198,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

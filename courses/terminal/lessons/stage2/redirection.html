@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirection: &gt; and &gt;&gt; | Learn Data</title>
+<meta name="description" content="Every command prints its answer to the screen. That is called its output. Redirection means “send the output to a file instead”. First a command to practise...">
+<meta property="og:title" content="Redirection: &gt; and &gt;&gt; | Learn Data">
+<meta property="og:description" content="Every command prints its answer to the screen. That is called its output. Redirection means “send the output to a file instead”. First a command to practise...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage2/redirection.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage2/redirection.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 12 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 12 of 36</nav>
   <article>
 <h1>Redirection: <code>&gt;</code> and <code>&gt;&gt;</code></h1>
 <h2>Where does output go?</h2>
@@ -55,7 +68,7 @@ hello
 <pre><code class="language-bash">$ cat greeting.txt
 hello
 </code></pre>
-<p><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/redirection/01_where_output_goes.webp"><img alt="The command echo hello can send hello to the screen, or with &gt; greeting.txt put hello into the file greeting.txt and leave the screen empty." src="../../images/stage2/redirection/01_where_output_goes.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Warning:</strong> <code>&gt;</code> <strong>replaces</strong> everything in the file. If <code>greeting.txt</code> already had 100 lines, they are all gone. If the file does not exist, <code>&gt;</code> creates it.</p>
 <pre><code class="language-bash">$ echo first &gt; a.txt
 $ echo second &gt; a.txt
@@ -92,20 +105,20 @@ second
 </tr>
 </tbody>
 </table>
-<p><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/redirection/02_replace_vs_append.webp"><img alt="Top: a.txt holds first. echo second &gt; a.txt replaces it, so a.txt holds only second. Bottom: echo second &gt;&gt; a.txt adds to the end, so a.txt holds first and second." src="../../images/stage2/redirection/02_replace_vs_append.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Other commands work too</h2>
 <p>Any command with output can be redirected:</p>
 <pre><code class="language-bash">$ ls &gt; listing.txt
 $ cat part1.txt part2.txt &gt; combined.txt
 </code></pre>
 <p>The second one is where <code>cat</code> gets its name: it <strong>concatenates</strong> (joins) files. The result is <code>part1.txt</code> followed by <code>part2.txt</code>.</p>
-<p><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/redirection/03_cat_join.webp"><img alt="part1.txt holds apple and part2.txt holds banana. cat part1.txt part2.txt &gt; combined.txt makes combined.txt with apple then banana." src="../../images/stage2/redirection/03_cat_join.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Quotes</h2>
 <p>Put your text in quotes, especially with spaces or special characters:</p>
 <pre><code class="language-bash">$ echo "Tuesday: learned about redirection" &gt;&gt; diary.txt
 </code></pre>
 <p>Use <strong>single quotes</strong> <code>'like this'</code> if your text contains <code>!</code>. In both zsh and bash, <code>!</code> followed by a letter inside double quotes can make the shell look for an old command (<code>event not found</code>).</p>
-<p><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.png" width="2000" height="850" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/redirection/05_quotes.webp"><img alt="Left: echo with double quotes around text containing ! gives event not found. Right: the same text in single quotes is added to the end of diary.txt." src="../../images/stage2/redirection/05_quotes.webp" width="2000" height="850" loading="lazy"></a></p>
 <h2>Mac vs WSL</h2>
 <p><code>&gt;</code> and <code>&gt;&gt;</code> behave the same in zsh (Mac) and bash (WSL).</p>
 <h2>Common mistakes</h2>
@@ -115,7 +128,7 @@ $ cat part1.txt part2.txt &gt; combined.txt
 <li><strong><code>zsh: event not found</code> or <code>bash: !: event not found</code>.</strong> The text has a <code>!</code> in double quotes. Use single quotes.</li>
 <li><strong>Nothing appears on screen.</strong> That is expected. The output went into the file. Check it with <code>cat</code>.</li>
 </ul>
-<p><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/redirection/04_self_redirect.webp"><img alt="A worried stick figure beside three steps. The file has text, then the &gt; empties it first, then cat reads nothing, so the data is lost." src="../../images/stage2/redirection/04_self_redirect.webp" width="2000" height="900" loading="lazy"></a></p>
   </article>
   <section>
     <h2>Exercise for this lesson</h2>
@@ -127,28 +140,33 @@ $ cat part1.txt part2.txt &gt; combined.txt
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_05">
       <legend>1. <code>diary.txt</code> has two lines. You run <code>echo &quot;Wednesday&quot; &gt; diary.txt</code>. What does the file contain now?</legend>
-      <button type="button" class="choice"><b>a</b> The two old lines and then <code>Wednesday</code> on a new line</button>
-      <button type="button" class="choice"><b>b</b> The two old lines only, because nothing was changed</button>
-      <button type="button" class="choice" data-correct><b>c</b> Only <code>Wednesday</code>: <code>&gt;</code> replaces the whole file</button>
-      <button type="button" class="choice"><b>d</b> An error, because the file already exists</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Only <code>Wednesday</code>: <code>&gt;</code> replaces the whole file</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> The two old lines only, because nothing was changed</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> An error, because the file already exists</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The two old lines and then <code>Wednesday</code> on a new line</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>&gt;</code> replaces everything in the file. To keep the old lines and add a new one, use <code>&gt;&gt;</code> (append).</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="read_files.html"><span>&larr; Previous</span> Read files: cat, less, head and tail</a><a rel="next" href="../stage3/grep.html"><span>Next &rarr;</span> Search inside files: grep</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/mkdir_touch.html"></i><i data-page="stage2/cp_mv_rm.html"></i><i data-page="stage2/read_files.html"></i><i data-page="stage2/redirection.html" class="here"></i></span> <span>Stage 2 — Files<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="read_files.html">&larr; previous<span class="sr">: Read files: cat, less, head and tail</span></a>
+    <a class="btn hand" rel="next" href="../stage3/grep.html"><span>next:</span> Search inside files: grep</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -169,7 +187,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

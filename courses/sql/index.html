@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL lessons | Learn Data</title>
+<meta name="description" content="From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.">
+<meta property="og:title" content="SQL lessons | Learn Data">
+<meta property="og:description" content="From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/sql/">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/sql/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,29 +41,205 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">SQL</span></h1>
-  <p class="lede">From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">SQL</span></h1>
+      <p class="lede">From your first SELECT to joins, CTEs, window functions and query plans, on DuckDB.</p>
+    </div>
+    <img src="../covers/sql.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 20 lessons · 36 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../python/index.html" data-next-title="Python for data">start: Welcome to SQL&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/sql/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/sql/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_sql">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>Welcome to SQL</span></a>
+        <ul>
+          <li>exercise: Your first query</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/homestay_data.html"><span>The homestay data and your two tabs</span></a>
+        <ul>
+          <li>exercise: Build the database</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — SELECT, WHERE and ORDER BY</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/select_from.html"><span>SELECT, ORDER BY and LIMIT</span></a>
+        <ul>
+          <li>exercise: Pick and compute columns</li>
+          <li>exercise: The five most expensive listings</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/where_filters.html"><span>WHERE: keep the rows you need</span></a>
+        <ul>
+          <li>exercise: Combine AND and OR</li>
+          <li>exercise: Search text in any case</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — NULL and CASE</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/null_logic.html"><span>NULL means unknown</span></a>
+        <ul>
+          <li>exercise: Users outside Hanoi</li>
+          <li>exercise: A contact for every user</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/case_when.html"><span>CASE: turn values into labels</span></a>
+        <ul>
+          <li>exercise: Label the ratings</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Aggregates and GROUP BY</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/aggregates.html"><span>COUNT, SUM and AVG</span></a>
+        <ul>
+          <li>exercise: Four numbers about bookings</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/group_by.html"><span>GROUP BY and HAVING</span></a>
+        <ul>
+          <li>exercise: Bookings per status</li>
+          <li>exercise: Guests with many stays</li>
+          <li>exercise: Cancel rate per listing</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Joins</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/inner_join.html"><span>INNER JOIN: follow the keys</span></a>
+        <ul>
+          <li>exercise: Add the city name</li>
+          <li>exercise: Join four tables</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/left_join.html"><span>LEFT JOIN: keep the rows without a match</span></a>
+        <ul>
+          <li>exercise: Listings nobody booked</li>
+          <li>exercise: Completed bookings per city, zeros included</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Subqueries and CTEs</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/subqueries.html"><span>Subqueries</span></a>
+        <ul>
+          <li>exercise: Above the average price</li>
+          <li>exercise: Users who never referred anybody</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/ctes.html"><span>CTEs: name each step</span></a>
+        <ul>
+          <li>exercise: Bookings per guest, on average</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Joins that fan out</h2> <span class="meta">1 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/grain.html"><span>Grain: what is one row?</span></a>
+        <ul>
+          <li>exercise: Find the bookings that repeat</li>
+          <li>exercise: Repair a double count</li>
+          <li>exercise: One word, two revenues</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Dates and time</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/date_ranges.html"><span>Dates, timestamps and safe ranges</span></a>
+        <ul>
+          <li>exercise: All of January</li>
+          <li>exercise: Nights and lead time</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/months_calendar.html"><span>Months and missing days</span></a>
+        <ul>
+          <li>exercise: Bookings per month</li>
+          <li>exercise: Every day of January, zeros included</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Window functions</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/window_basics.html"><span>OVER and PARTITION BY</span></a>
+        <ul>
+          <li>exercise: Price against the city average</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/ranking.html"><span>ROW_NUMBER, RANK and top N per group</span></a>
+        <ul>
+          <li>exercise: The two most expensive listings per city</li>
+          <li>exercise: Each guest's latest booking</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/running_lag.html"><span>Running totals and LAG</span></a>
+        <ul>
+          <li>exercise: Running revenue in January</li>
+          <li>exercise: Month over month</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Query plans and a final report</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/query_plans.html"><span>Reading a query plan</span></a>
+        <ul>
+          <li>exercise: Read a plan</li>
+          <li>exercise: Find the missing join</li>
+          <li>exercise: Give the scan a range</li>
+          <li>exercise: The founder's report</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/next_steps.html"><span>Where to go next</span></a></li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Python 3.11 or newer (uv can install it)</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
@@ -62,116 +250,10 @@ cd learn_sql
 uv sync
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">Welcome to SQL</a></li>
-      <li><a href="lessons/stage0/homestay_data.html">The homestay data and your two tabs</a></li>
-      <li>Build the database <span class="tag">exercise: in the terminal</span></li>
-      <li>Your first query <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — SELECT, WHERE and ORDER BY</h2>
-    <ol>
-      <li><a href="lessons/stage1/select_from.html">SELECT, ORDER BY and LIMIT</a></li>
-      <li>Pick and compute columns <span class="tag">exercise: in the terminal</span></li>
-      <li>The five most expensive listings <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/where_filters.html">WHERE: keep the rows you need</a></li>
-      <li>Combine AND and OR <span class="tag">exercise: in the terminal</span></li>
-      <li>Search text in any case <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — NULL and CASE</h2>
-    <ol>
-      <li><a href="lessons/stage2/null_logic.html">NULL means unknown</a></li>
-      <li>Users outside Hanoi <span class="tag">exercise: in the terminal</span></li>
-      <li>A contact for every user <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/case_when.html">CASE: turn values into labels</a></li>
-      <li>Label the ratings <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Aggregates and GROUP BY</h2>
-    <ol>
-      <li><a href="lessons/stage3/aggregates.html">COUNT, SUM and AVG</a></li>
-      <li>Four numbers about bookings <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/group_by.html">GROUP BY and HAVING</a></li>
-      <li>Bookings per status <span class="tag">exercise: in the terminal</span></li>
-      <li>Guests with many stays <span class="tag">exercise: in the terminal</span></li>
-      <li>Cancel rate per listing <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Joins</h2>
-    <ol>
-      <li><a href="lessons/stage4/inner_join.html">INNER JOIN: follow the keys</a></li>
-      <li>Add the city name <span class="tag">exercise: in the terminal</span></li>
-      <li>Join four tables <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/left_join.html">LEFT JOIN: keep the rows without a match</a></li>
-      <li>Listings nobody booked <span class="tag">exercise: in the terminal</span></li>
-      <li>Completed bookings per city, zeros included <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Subqueries and CTEs</h2>
-    <ol>
-      <li><a href="lessons/stage5/subqueries.html">Subqueries</a></li>
-      <li>Above the average price <span class="tag">exercise: in the terminal</span></li>
-      <li>Users who never referred anybody <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/ctes.html">CTEs: name each step</a></li>
-      <li>Bookings per guest, on average <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Joins that fan out</h2>
-    <ol>
-      <li><a href="lessons/stage6/grain.html">Grain: what is one row?</a></li>
-      <li>Find the bookings that repeat <span class="tag">exercise: in the terminal</span></li>
-      <li>Repair a double count <span class="tag">exercise: in the terminal</span></li>
-      <li>One word, two revenues <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Dates and time</h2>
-    <ol>
-      <li><a href="lessons/stage7/date_ranges.html">Dates, timestamps and safe ranges</a></li>
-      <li>All of January <span class="tag">exercise: in the terminal</span></li>
-      <li>Nights and lead time <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/months_calendar.html">Months and missing days</a></li>
-      <li>Bookings per month <span class="tag">exercise: in the terminal</span></li>
-      <li>Every day of January, zeros included <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Window functions</h2>
-    <ol>
-      <li><a href="lessons/stage8/window_basics.html">OVER and PARTITION BY</a></li>
-      <li>Price against the city average <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/ranking.html">ROW_NUMBER, RANK and top N per group</a></li>
-      <li>The two most expensive listings per city <span class="tag">exercise: in the terminal</span></li>
-      <li>Each guest's latest booking <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/running_lag.html">Running totals and LAG</a></li>
-      <li>Running revenue in January <span class="tag">exercise: in the terminal</span></li>
-      <li>Month over month <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Query plans and a final report</h2>
-    <ol>
-      <li><a href="lessons/stage9/query_plans.html">Reading a query plan</a></li>
-      <li>Read a plan <span class="tag">exercise: in the terminal</span></li>
-      <li>Find the missing join <span class="tag">exercise: in the terminal</span></li>
-      <li>Give the scan a range <span class="tag">exercise: in the terminal</span></li>
-      <li>The founder's report <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/next_steps.html">Where to go next</a></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -192,7 +274,7 @@ uv run sql-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

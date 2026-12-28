@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python for data lessons | Learn Data</title>
+<meta name="description" content="Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.">
+<meta property="og:title" content="Python for data lessons | Learn Data">
+<meta property="og:description" content="Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,30 +41,206 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Python for data</span></h1>
-  <p class="lede">Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Python for data</span></h1>
+      <p class="lede">Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.</p>
+    </div>
+    <img src="../covers/python.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">9 stages · 21 lessons · 37 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../docker/index.html" data-next-title="Docker">start: Welcome to Python for data&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/python/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/python/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_python">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>Welcome to Python for data</span></a></li>
+      <li><a href="lessons/stage0/python_and_uv.html"><span>Python, uv and the virtual environment</span></a>
+        <ul>
+          <li>exercise: Check your Python</li>
+          <li>exercise: Your first script</li>
+          <li>exercise: Read the error, fix the line</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Values and text</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/names_and_numbers.html"><span>Variables and numbers</span></a>
+        <ul>
+          <li>exercise: What does the stay cost?</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/strings.html"><span>Text and f-strings</span></a>
+        <ul>
+          <li>exercise: Clean a city name</li>
+          <li>exercise: Build a line for a report</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Collections and loops</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/lists_and_dicts.html"><span>Lists and dictionaries</span></a>
+        <ul>
+          <li>exercise: The newest bookings</li>
+          <li>exercise: Complete a booking</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/if_and_for.html"><span>Decisions and loops</span></a>
+        <ul>
+          <li>exercise: Short, standard or long?</li>
+          <li>exercise: Totals with a loop</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Functions and modules</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/functions.html"><span>Functions</span></a>
+        <ul>
+          <li>exercise: Price a stay</li>
+          <li>exercise: Text to amount</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/comprehensions_and_sorting.html"><span>Comprehensions and sorting</span></a>
+        <ul>
+          <li>exercise: Three comprehensions</li>
+          <li>exercise: The most expensive listings</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/modules_and_main.html"><span>Modules and the main guard</span></a>
+        <ul>
+          <li>exercise: Use another file</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Files and errors</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/files_csv_json.html"><span>Text, CSV and JSON files</span></a>
+        <ul>
+          <li>exercise: Read the app's log</li>
+          <li>exercise: CSV to typed rows</li>
+          <li>exercise: Nested JSON to a flat table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/errors.html"><span>Errors: catch and raise</span></a>
+        <ul>
+          <li>exercise: Keep the good rows, collect the bad ones</li>
+          <li>exercise: Refuse a bad file</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — pandas</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/dataframes.html"><span>DataFrames</span></a>
+        <ul>
+          <li>exercise: Load the bookings</li>
+          <li>exercise: The biggest stays</li>
+          <li>exercise: The change that does nothing</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/joins_and_groups.html"><span>Join and group</span></a>
+        <ul>
+          <li>exercise: Revenue per city</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/cleaning.html"><span>Clean a raw table</span></a>
+        <ul>
+          <li>exercise: Clean the raw bookings</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — DuckDB from Python</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/duckdb_in_python.html"><span>SQL inside Python</span></a>
+        <ul>
+          <li>exercise: SQL on CSV files</li>
+          <li>exercise: SQL on a DataFrame</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/database_files.html"><span>Database files and Parquet</span></a>
+        <ul>
+          <li>exercise: Load a table you can load again</li>
+          <li>exercise: Export one month to Parquet</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — HTTP APIs</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/http_requests.html"><span>Requests and answers</span></a>
+        <ul>
+          <li>exercise: Ask the API for one listing</li>
+          <li>exercise: A request with a token</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/pages_and_retries.html"><span>Pages and retries</span></a>
+        <ul>
+          <li>exercise: Collect every page</li>
+          <li>exercise: Try again, but not for ever</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — A tested script</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/testing.html"><span>Tests with pytest</span></a>
+        <ul>
+          <li>exercise: Write the tests</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/uv_projects.html"><span>A project of your own with uv</span></a>
+        <ul>
+          <li>exercise: Start your own project</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/command_line_scripts.html"><span>Scripts for the command line</span></a>
+        <ul>
+          <li>exercise: A script for the terminal</li>
+          <li>exercise: The nightly load</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>a text editor</li>
       <li>Python 3.13 (uv can install it)</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
@@ -63,113 +251,10 @@ cd learn_python
 uv sync
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">Welcome to Python for data</a></li>
-      <li><a href="lessons/stage0/python_and_uv.html">Python, uv and the virtual environment</a></li>
-      <li>Check your Python <span class="tag">exercise: in the terminal</span></li>
-      <li>Your first script <span class="tag">exercise: in the terminal</span></li>
-      <li>Read the error, fix the line <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Values and text</h2>
-    <ol>
-      <li><a href="lessons/stage1/names_and_numbers.html">Variables and numbers</a></li>
-      <li>What does the stay cost? <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/strings.html">Text and f-strings</a></li>
-      <li>Clean a city name <span class="tag">exercise: in the terminal</span></li>
-      <li>Build a line for a report <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Collections and loops</h2>
-    <ol>
-      <li><a href="lessons/stage2/lists_and_dicts.html">Lists and dictionaries</a></li>
-      <li>The newest bookings <span class="tag">exercise: in the terminal</span></li>
-      <li>Complete a booking <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/if_and_for.html">Decisions and loops</a></li>
-      <li>Short, standard or long? <span class="tag">exercise: in the terminal</span></li>
-      <li>Totals with a loop <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Functions and modules</h2>
-    <ol>
-      <li><a href="lessons/stage3/functions.html">Functions</a></li>
-      <li>Price a stay <span class="tag">exercise: in the terminal</span></li>
-      <li>Text to amount <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/comprehensions_and_sorting.html">Comprehensions and sorting</a></li>
-      <li>Three comprehensions <span class="tag">exercise: in the terminal</span></li>
-      <li>The most expensive listings <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/modules_and_main.html">Modules and the main guard</a></li>
-      <li>Use another file <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Files and errors</h2>
-    <ol>
-      <li><a href="lessons/stage4/files_csv_json.html">Text, CSV and JSON files</a></li>
-      <li>Read the app's log <span class="tag">exercise: in the terminal</span></li>
-      <li>CSV to typed rows <span class="tag">exercise: in the terminal</span></li>
-      <li>Nested JSON to a flat table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/errors.html">Errors: catch and raise</a></li>
-      <li>Keep the good rows, collect the bad ones <span class="tag">exercise: in the terminal</span></li>
-      <li>Refuse a bad file <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — pandas</h2>
-    <ol>
-      <li><a href="lessons/stage5/dataframes.html">DataFrames</a></li>
-      <li>Load the bookings <span class="tag">exercise: in the terminal</span></li>
-      <li>The biggest stays <span class="tag">exercise: in the terminal</span></li>
-      <li>The change that does nothing <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/joins_and_groups.html">Join and group</a></li>
-      <li>Revenue per city <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/cleaning.html">Clean a raw table</a></li>
-      <li>Clean the raw bookings <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — DuckDB from Python</h2>
-    <ol>
-      <li><a href="lessons/stage6/duckdb_in_python.html">SQL inside Python</a></li>
-      <li>SQL on CSV files <span class="tag">exercise: in the terminal</span></li>
-      <li>SQL on a DataFrame <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/database_files.html">Database files and Parquet</a></li>
-      <li>Load a table you can load again <span class="tag">exercise: in the terminal</span></li>
-      <li>Export one month to Parquet <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — HTTP APIs</h2>
-    <ol>
-      <li><a href="lessons/stage7/http_requests.html">Requests and answers</a></li>
-      <li>Ask the API for one listing <span class="tag">exercise: in the terminal</span></li>
-      <li>A request with a token <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/pages_and_retries.html">Pages and retries</a></li>
-      <li>Collect every page <span class="tag">exercise: in the terminal</span></li>
-      <li>Try again, but not for ever <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — A tested script</h2>
-    <ol>
-      <li><a href="lessons/stage8/testing.html">Tests with pytest</a></li>
-      <li>Write the tests <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/uv_projects.html">A project of your own with uv</a></li>
-      <li>Start your own project <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/command_line_scripts.html">Scripts for the command line</a></li>
-      <li>A script for the terminal <span class="tag">exercise: in the terminal</span></li>
-      <li>The nightly load <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -190,7 +275,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

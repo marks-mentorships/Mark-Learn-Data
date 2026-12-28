@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terminal lessons | Learn Data</title>
+<meta name="description" content="Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.">
+<meta property="og:title" content="Terminal lessons | Learn Data">
+<meta property="og:description" content="Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,29 +41,118 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Terminal</span></h1>
-  <p class="lede">Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Terminal</span></h1>
+      <p class="lede">Move around your computer, work with files, search, use pipes, set up your shell, and connect Git to GitHub with an SSH key.</p>
+    </div>
+    <img src="../covers/terminal.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">8 stages · 36 pages · 24 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../git-github/index.html" data-next-title="Git and GitHub">start: Welcome to the terminal&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/terminal/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/terminal/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_terminal">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>Welcome to the terminal</span></a></li>
+      <li><a href="lessons/stage0/mac_terminal.html"><span>Your Mac terminal</span> <span class="tag">Mac</span></a></li>
+      <li><a href="lessons/stage0/wsl_install.html"><span>Install WSL on Windows</span> <span class="tag">Windows (WSL)</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Navigate</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/pwd_ls_cd.html"><span>pwd, ls and cd</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage1/paths.html"><span>Absolute and relative paths</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage1/hidden_files.html"><span>Hidden files</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage1/shortcuts.html"><span>Command line shortcuts</span></a></li>
+      <li><a href="lessons/stage1/find_the_secret.html"><span>Find the secret</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Files</h2> <span class="meta">4 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/mkdir_touch.html"><span>mkdir and touch</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/cp_mv_rm.html"><span>cp, mv and rm</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/read_files.html"><span>Read files: cat, less, head, tail</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage2/redirection.html"><span>Redirection: &gt; and &gt;&gt;</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Search &amp; Pipes</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/grep.html"><span>Search text with grep</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/find.html"><span>Find files with find</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage3/pipes.html"><span>Pipes: wc, sort, uniq</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Permissions &amp; Processes</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/chmod_run_script.html"><span>chmod and running scripts</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage4/which_path.html"><span>which and PATH</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage4/processes.html"><span>Processes: ps, kill, Ctrl-C</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Shell Config</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/rc_file.html"><span>Your shell rc file</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage5/alias.html"><span>Aliases</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage5/export_env.html"><span>Environment variables</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage5/path_add.html"><span>Add a folder to PATH</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage5/source.html"><span>source: reload your config</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — Tools</h2> <span class="meta">8 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/homebrew.html"><span>Homebrew</span> <span class="tag">Mac</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/apt.html"><span>apt on Ubuntu</span> <span class="tag">Windows (WSL)</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/oh_my_zsh.html"><span>Oh My Zsh</span> <span class="tag">Mac</span></a></li>
+      <li><a href="lessons/stage6/cli_tools.html"><span>CLI tools: zoxide, eza, lazygit, lzop</span></a></li>
+      <li><a href="lessons/stage6/terminal_apps.html"><span>Terminal apps</span></a></li>
+      <li><a href="lessons/stage6/vscode_code_cmd.html"><span>The VS Code code command</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage6/wsl_filesystem.html"><span>WSL files: ~ vs /mnt/c</span> <span class="tag">Windows (WSL)</span></a></li>
+      <li><a href="lessons/stage6/uv_python.html"><span>uv and Python</span> <span class="tag">with exercise</span></a></li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Git &amp; SSH</h2> <span class="meta">5 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/git_config.html"><span>git config</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/ssh_keygen.html"><span>Make an SSH key</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/github_ssh.html"><span>Connect GitHub over SSH</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/gh_auth.html"><span>GitHub CLI login</span> <span class="tag">with exercise</span></a></li>
+      <li><a href="lessons/stage7/gh_daily.html"><span>Daily gh commands</span></a></li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p>Nothing, start here.</p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Python 3.11 or newer (uv can install it)</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
@@ -62,86 +163,10 @@ cd learn_terminal
 uv sync
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">Welcome to the terminal</a></li>
-      <li><a href="lessons/stage0/mac_terminal.html">Your Mac terminal</a> <span class="tag">Mac</span></li>
-      <li><a href="lessons/stage0/wsl_install.html">Install WSL on Windows</a> <span class="tag">Windows (WSL)</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Navigate</h2>
-    <ol>
-      <li><a href="lessons/stage1/pwd_ls_cd.html">pwd, ls and cd</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage1/paths.html">Absolute and relative paths</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage1/hidden_files.html">Hidden files</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage1/shortcuts.html">Command line shortcuts</a></li>
-      <li><a href="lessons/stage1/find_the_secret.html">Find the secret</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Files</h2>
-    <ol>
-      <li><a href="lessons/stage2/mkdir_touch.html">mkdir and touch</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/cp_mv_rm.html">cp, mv and rm</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/read_files.html">Read files: cat, less, head, tail</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage2/redirection.html">Redirection: &gt; and &gt;&gt;</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Search &amp; Pipes</h2>
-    <ol>
-      <li><a href="lessons/stage3/grep.html">Search text with grep</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/find.html">Find files with find</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage3/pipes.html">Pipes: wc, sort, uniq</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Permissions &amp; Processes</h2>
-    <ol>
-      <li><a href="lessons/stage4/chmod_run_script.html">chmod and running scripts</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage4/which_path.html">which and PATH</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage4/processes.html">Processes: ps, kill, Ctrl-C</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Shell Config</h2>
-    <ol>
-      <li><a href="lessons/stage5/rc_file.html">Your shell rc file</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage5/alias.html">Aliases</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage5/export_env.html">Environment variables</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage5/path_add.html">Add a folder to PATH</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage5/source.html">source: reload your config</a></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — Tools</h2>
-    <ol>
-      <li><a href="lessons/stage6/homebrew.html">Homebrew</a> <span class="tag">Mac</span> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/apt.html">apt on Ubuntu</a> <span class="tag">Windows (WSL)</span> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/oh_my_zsh.html">Oh My Zsh</a> <span class="tag">Mac</span></li>
-      <li><a href="lessons/stage6/cli_tools.html">CLI tools: zoxide, eza, lazygit, lzop</a></li>
-      <li><a href="lessons/stage6/terminal_apps.html">Terminal apps</a></li>
-      <li><a href="lessons/stage6/vscode_code_cmd.html">The VS Code code command</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage6/wsl_filesystem.html">WSL files: ~ vs /mnt/c</a> <span class="tag">Windows (WSL)</span></li>
-      <li><a href="lessons/stage6/uv_python.html">uv and Python</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Git &amp; SSH</h2>
-    <ol>
-      <li><a href="lessons/stage7/git_config.html">git config</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/ssh_keygen.html">Make an SSH key</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/github_ssh.html">Connect GitHub over SSH</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/gh_auth.html">GitHub CLI login</a> <span class="tag">lesson, then exercise in the terminal</span></li>
-      <li><a href="lessons/stage7/gh_daily.html">Daily gh commands</a></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -162,7 +187,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

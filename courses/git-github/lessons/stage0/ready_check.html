@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ready check | Learn Data</title>
+<meta name="description" content="Before the first repo, your machine needs a few settings. You will set three of them now. learn_terminal already set the others. All three commands use...">
+<meta property="og:title" content="Ready check | Learn Data">
+<meta property="og:description" content="Before the first repo, your machine needs a few settings. You will set three of them now. learn_terminal already set the others. All three commands use...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage0/ready_check.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage0/ready_check.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,27 +41,28 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 4 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 4 of 53</nav>
   <article>
 <h1>Ready check</h1>
 <p>Before the first repo, your machine needs a few settings. You will set three of them now. learn_terminal already set the others.</p>
-<p><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/ready_check/01_three_settings.webp"><img alt="Three git config commands, for core.editor, init.defaultBranch and pull.rebase, each writing one line into the file ~/.gitconfig on the right, with editor = nano highlighted." src="../../images/stage0/ready_check/01_three_settings.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>All three commands use <code>--global</code>, so they save to <code>~/.gitconfig</code> and apply to every repo on your computer. Your name and email from learn_terminal are in the same file.</p>
 <h2>1. The editor</h2>
 <pre><code class="language-bash">git config --global core.editor nano
 </code></pre>
 <p>Git opens an <strong>editor</strong> when you need to type a message: a <code>git commit</code> without <code>-m</code>, or a merge. <code>nano</code> is a simple editor that runs inside the terminal. Save with <strong>Ctrl + O</strong> then <strong>Enter</strong>, and exit with <strong>Ctrl + X</strong>.</p>
-<p><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/ready_check/02_editor_opens.webp"><img alt="The command git commit pointing at a nano window that shows the message Add todo list on the first line, then grey comment lines starting with #, and the keys ^O save and ^X exit at the bottom. Saving and exiting makes the commit." src="../../images/stage0/ready_check/02_editor_opens.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>If you set up VS Code’s <code>code</code> command in learn_terminal, you can use it instead. Test it first:</p>
 <pre><code class="language-bash">code --version
 </code></pre>
@@ -67,7 +80,7 @@
 <pre><code class="language-bash">git config --global pull.rebase false
 </code></pre>
 <p><code>git pull</code> fetches new commits and joins them to yours. When both you and GitHub added commits, the two histories have <strong>diverged</strong>. With <code>pull.rebase false</code>, a plain <code>git pull</code> joins them with a <strong>merge</strong>, which makes one new commit that has both as parents.</p>
-<p><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/ready_check/03_pull_merges.webp"><img alt="A commit graph. After 7b2d4e8 Add todo, one branch has 2d9a6b3 My todo edit on your computer and another has c81e0f5 Edit on GitHub on origin/main. Both join in the merge commit e4417a0, labelled git pull equals fetch plus merge." src="../../images/stage0/ready_check/03_pull_merges.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>If you leave it unset, Git stops and asks you to choose. That is a good question, but not one to answer on day one. Stage 8 shows the other choice, <code>git pull --rebase</code>.</p>
 <h2>Check your tools</h2>
 <p>These two are already done if you finished learn_terminal. Look at them anyway:</p>
@@ -85,7 +98,7 @@ gh auth status
 <pre><code class="language-bash">git config --global --list
 </code></pre>
 <h2>What the check looks at</h2>
-<p><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/ready_check/04_checklist.webp"><img alt="A list of seven items, each with a blue tick: git --version 2.34 or newer, user.name, user.email, core.editor, init.defaultBranch main, pull.rebase false, and gh auth status Logged in to github.com. A highlighted press v sits at the bottom right." src="../../images/stage0/ready_check/04_checklist.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Forgot <code>--global</code>.</strong> The setting then only applies inside one repo. Without a repo, Git prints an error. Run the command again with <code>--global</code>.</li>
@@ -104,52 +117,59 @@ gh auth status
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_07">
       <legend>1. What does <code>core.editor</code> set?</legend>
-      <button type="button" class="choice"><b>a</b> The language that Git prints its messages in</button>
-      <button type="button" class="choice"><b>b</b> The tool that formats your code before a commit</button>
-      <button type="button" class="choice"><b>c</b> The browser that opens when you visit GitHub</button>
-      <button type="button" class="choice" data-correct><b>d</b> The program Git opens when it needs a message</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The tool that formats your code before a commit</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> The program Git opens when it needs a message</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The language that Git prints its messages in</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> The browser that opens when you visit GitHub</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>git commit</code> without <code>-m</code> opens the editor so you can write the message. <code>nano</code> runs inside the terminal. With <code>code --wait</code>, Git waits for you to close the file in VS Code.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_08">
       <legend>2. With <code>pull.rebase false</code>, what does a plain <code>git pull</code> do when your branch and GitHub both have new commits?</legend>
-      <button type="button" class="choice"><b>a</b> Throws away your own local commits</button>
-      <button type="button" class="choice" data-correct><b>b</b> Joins the two histories with a merge commit</button>
-      <button type="button" class="choice"><b>c</b> Replays your commits on top of GitHub's commits</button>
-      <button type="button" class="choice"><b>d</b> Does nothing and just prints an error message</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Does nothing and just prints an error message</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> Joins the two histories with a merge commit</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Replays your commits on top of GitHub's commits</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Throws away your own local commits</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>pull.rebase false</code> means pull is fetch plus merge. Stage 8 shows <code>git pull --rebase</code>, which replays your commits instead.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_09">
       <legend>3. Which Git version fails the ready check?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> 2.25.1</button>
-      <button type="button" class="choice"><b>b</b> 2.34.1</button>
-      <button type="button" class="choice"><b>c</b> 2.43.0</button>
-      <button type="button" class="choice"><b>d</b> 3.0.0</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> 2.25.1</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> 2.43.0</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> 2.34.1</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> 3.0.0</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The course needs Git 2.34 or newer for <code>git switch</code>, <code>git restore</code> and <code>git init -b</code>. Ubuntu 20.04 ships 2.25.1, so add the git-core PPA to get a newer one.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_10">
       <legend>4. Why set <code>init.defaultBranch main</code>?</legend>
-      <button type="button" class="choice"><b>a</b> Git refuses to make a repo without that setting</button>
-      <button type="button" class="choice"><b>b</b> It makes every commit a bit faster on big repos</button>
-      <button type="button" class="choice" data-correct><b>c</b> New repos start on <code>main</code>, as on GitHub</button>
-      <button type="button" class="choice"><b>d</b> It logs you in to your GitHub account</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> It makes every commit a bit faster on big repos</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Git refuses to make a repo without that setting</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> New repos start on <code>main</code>, as on GitHub</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It logs you in to your GitHub account</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Git's old default branch name is <code>master</code>. GitHub uses <code>main</code>. Setting <code>main</code> makes your local repos match, so pushes and PRs need no renaming.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_on_wsl.html"><span>&larr; Previous</span> Git on Windows (WSL)</a><a rel="next" href="../stage1/git_init.html"><span>Next &rarr;</span> git init and git status</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html"></i><i data-page="stage0/git_on_mac.html"></i><i data-page="stage0/git_on_wsl.html"></i><i data-page="stage0/ready_check.html" class="here"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="git_on_wsl.html">&larr; previous<span class="sr">: Git on Windows (WSL)</span></a>
+    <a class="btn-quiet" rel="prev" href="git_on_mac.html" hidden>&larr; previous<span class="sr">: Git on your Mac</span></a>
+    <a class="btn-quiet" rel="prev" href="welcome.html" hidden>&larr; previous<span class="sr">: Welcome to Git and GitHub</span></a>
+    <a class="btn hand" rel="next" href="../stage1/git_init.html"><span>next:</span> git init and git status</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -170,7 +190,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

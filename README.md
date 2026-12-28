@@ -12,7 +12,7 @@ loads anything from the other domain.
 
 `tools/nav.mjs` writes the shared markup of every page: canonical address, ecosystem bar, header,
 mentor call, footer and cookie banner. In pages made by hand it sits between `<!-- chrome:* -->`
-marks: do not edit inside them. The builders import the same functions. The deck viewer gets only the
+marks (also in `404.html`): do not edit inside them. The builders import the same functions. The deck viewer gets only the
 ecosystem bar and the font (`eco.css`).
 
 `consent.js` asks before counting visits. Nothing is requested from Google Tag Manager or Microsoft
@@ -28,7 +28,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 
 | Page | What it is | How it is made |
 | --- | --- | --- |
-| `index.html` | The home page | by hand; its video block by `tools/build-videos.mjs` |
+| `index.html` | The home page | by hand; its video block by `tools/build-videos.mjs`, its courses block and its counts by `tools/build-catalogue.mjs` |
 | `courses/` | The learning path: every course, in order | `tools/build-catalogue.mjs` |
 | `courses/<slug>/` | One page per course, with its lessons where they are on the site | `tools/sync-lessons.mjs` (the open repos also every night); `tools/build-catalogue.mjs` for dbt, Airflow and Spark |
 | `courses/covers/` | The small comic cover on each course card, on the home page and in the comics library | by hand, see below |
@@ -39,7 +39,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `cheatsheets/<slug>/` | One cheat sheet as text, with a copy button for every command | `tools/build-cheatsheets-index.mjs`, from `src/sheet.js`; the shared `cheatsheets/page.js` and `page.css` (on top of `courses/lessons.css`) by hand |
 | `decks/analytics-stack/` | The slide deck | by hand |
 | `glossary/` | Terms from this site and the courses | `tools/build-glossary.mjs` |
-| `search/` | Search over all of the above | page by hand, `index.json` by `tools/build-search.mjs` |
+| `search/` | Search over all of the above | page by hand, `index.json` and `index-more.json` by `tools/build-search.mjs` |
 
 ## Decks
 
@@ -69,7 +69,9 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
 | `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. `courses/quiz.js` runs the questions under a lesson. |
-| `site.css`, `eco.css` | The shared look (every page except the deck viewer), and the ecosystem bar and font (every page). |
+| `site.css` | The shared look (every page except the deck viewer). The block between `base:start` and `base:end` is byte-identical in `assets/style.css` of markmentorship.com. |
+| `eco.css` | The ecosystem bar and the font for the deck viewer, a copy of the rules in `site.css`. |
+| `404.html`, `decks/index.html` | The page GitHub Pages shows at an unknown address, and the redirect from `/decks/` to the deck. |
 | `consent.js`, `site.js`, `assets/` | Cookie choice and visit counting; the phone drawer, copy buttons and read lessons; fonts, logo and the home page video. |
 | `sitemap.xml` | Every `index.html` and lesson page. `tools/build-sitemap.mjs` writes it. |
 | `GLOSSARY.md` | The terms of this site, shown on the glossary page. |
@@ -113,13 +115,13 @@ earlier ones wrote:
 ```sh
 SRC=..                                    # the folder that holds up-to-date course checkouts
 node tools/nav.mjs                        # header, footer and banner in the pages made by hand
-node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json
+node tools/build-catalogue.mjs "$SRC"     # courses/index.html, courses/courses.json, the courses block and the counts in the home page
 node tools/build-comics-index.mjs         # comics/index.html, comics/*/social.png
 node tools/build-videos.mjs               # videos/index.html, the video blocks in the home page and the comics
 node tools/build-cheatsheets-index.mjs    # cheatsheets/index.html, cheatsheets/<slug>/index.html, cheatsheets/thumbs/ (Mac only: it calls sips, and cwebp: brew install webp)
 node tools/sync-lessons.mjs "$SRC"        # courses/<slug>/
 node tools/build-glossary.mjs "$SRC"      # glossary/index.html
-node tools/build-search.mjs               # search/index.json
+node tools/build-search.mjs               # search/index.json, search/index-more.json
 node tools/build-sitemap.mjs              # sitemap.xml
 ```
 
@@ -128,7 +130,7 @@ node tools/build-sitemap.mjs              # sitemap.xml
 | A course's status, text or order (`tools/courses.config.json`) | everything from `build-catalogue.mjs` on |
 | The header, footer or banner (`tools/nav.mjs`) | everything |
 | A page added or removed | `build-sitemap.mjs` |
-| A new YouTube video (a line in `tools/build-videos.mjs`, a poster in `videos/`) | `build-videos.mjs`, `build-search.mjs` |
+| A new YouTube video (a line in `tools/build-videos.mjs`, a poster in `videos/`) | `build-videos.mjs`, `build-comics-index.mjs`, `build-search.mjs` |
 | A comic page or a slide | `build-search.mjs`, after the image and PDF |
 | A cheat sheet (`cheatsheets/<slug>/src/sheet.js`) | `build-cheatsheets-index.mjs`, `build-search.mjs`, after the image and PDF |
 | A lesson (`sync-lessons.mjs`) | `build-search.mjs`, `build-sitemap.mjs` |
@@ -143,6 +145,9 @@ cover changes. The second line is the deck cover on the home page:
 cwebp -q 80 -resize 480 640 comics/<slug>/images/0-01-cover.png -o courses/covers/<slug>.webp
 cwebp -q 80 -resize 1480 0 decks/analytics-stack/images/01-cover.png -o decks/analytics-stack/cover.webp
 ```
+
+The three step drawings on the home page (`assets/drawings/path-*.webp`) are small on purpose: they load with the first screen.
+The line that makes each one is at the top of its script in `assets/drawings/src/`.
 
 A comic page is also stored as a lossless WebP beside its PNG: the same pixels at under half the bytes. `render.mjs`
 writes it (it needs `cwebp`: `brew install webp`), and the reader page loads it through `srcset`. The PNG stays
@@ -161,6 +166,10 @@ changed), then `build-search.mjs` and `build-sitemap.mjs`. Only the courses in `
 repo of one of them into a link to its course page, and stops if it finds another private link, a secret, a
 local path, HTML that is not plain lesson markup, or an image that is not a clean PNG (it
 also strips image metadata).
+
+A lesson picture is a PNG in the course repo and a lossless WebP here: the same pixels at under half the bytes.
+`sync-lessons.mjs` makes it with `cwebp` (`brew install webp`) when the PNG is new or changed. `courses/<slug>/images.json`
+holds the hash of each PNG for that: it is generated, do not edit it.
 
 For a course with an open repo, `sync-lessons.mjs` also reads the quiz files that `curriculum.yaml` names and
 puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
@@ -199,7 +208,7 @@ From `learn_sql` it also copies `data/load.sql` and the CSV files that file name
 3. Add the comic to `SERIES` in `comics/reader.js` and to `ABOUT` in `tools/build-comics-index.mjs`.
 4. Make its small cover (`courses/covers/<slug>.webp`, see above). To show it on the home page, add it to the root
    `index.html`. Add a row to the Comics table above.
-5. Run `nav.mjs`, `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
+5. Run `nav.mjs`, `build-catalogue.mjs "$SRC"` (the count on the home page), `build-comics-index.mjs`, `build-search.mjs` and `build-sitemap.mjs`.
 
 A short comic is 12 pages about one choice: which one, and when. The steps are the same, except:
 

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CI on a zero-copy clone | Learn Data</title>
+<meta name="description" content="Before a change to a dbt model reaches DBT_PROD, you want to see it build and pass its tests on real data. That is continuous integration (CI): every pull...">
+<meta property="og:title" content="CI on a zero-copy clone | Learn Data">
+<meta property="og:description" content="Before a change to a dbt model reaches DBT_PROD, you want to see it build and pass its tests on real data. That is continuous integration (CI): every pull...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage7/dbt_ci_clone.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage7/dbt_ci_clone.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 26 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 26 of 62</nav>
   <article>
 <h1>CI on a zero-copy clone</h1>
 <p>Before a change to a dbt model reaches <code>DBT_PROD</code>, you want to see it build and pass its tests on real data. That is continuous integration (CI): every pull request builds the changed models somewhere safe. Building the whole project from scratch for each pull request is slow and costs warehouse time. Snowflake’s zero-copy clone, from Stage 5, gives a faster start: a full copy of the existing models in seconds, with no data copied.</p>
@@ -74,7 +87,7 @@
 <pre><code class="language-bash">dbt build --select orders --target ci --project-dir exercises/stage7/learn_dbt --profiles-dir exercises/stage7/learn_dbt
 </code></pre>
 <p><code>ORDERS</code> already exists in <code>DBT_CI</code>, cloned from <code>DBT_DEV</code>, so the incremental model takes its merge path: it selects orders from the latest date on and merges them in. The table keeps its 99 rows, and query history shows <code>merge into ... dbt_ci.orders</code> by <code>LEARN_DBT</code>. Without the clone, the first CI build would create every table from scratch.</p>
-<p><img alt="CREATE OR REPLACE SCHEMA DBT_CI CLONE DBT_DEV copies all six models without copying data, and dbt build --select orders --target ci merges into the cloned orders, which keeps 99 rows." src="../../images/stage7/ci_clone/ci_clone.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ci_clone/ci_clone.webp"><img alt="CREATE OR REPLACE SCHEMA DBT_CI CLONE DBT_DEV copies all six models without copying data, and dbt build --select orders --target ci merges into the cloned orders, which keeps 99 rows." src="../../images/stage7/ci_clone/ci_clone.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Building only what changed: state and defer</h2>
 <p>The exercise builds one model by name. A real CI job picks the models from the change itself, with two dbt features that both read a <strong>manifest</strong>, the <code>target/manifest.json</code> that every dbt run writes:</p>
 <ul>
@@ -83,7 +96,7 @@
 </ul>
 <pre><code class="language-bash">dbt build --select state:modified+ --defer --state prod-artifacts/ --target ci
 </code></pre>
-<p><img alt="When stg_orders changes, state:modified+ selects it and the three marts that read it, and --defer points the unselected stg_customers at DBT_PROD." src="../../images/stage7/dbt_ci_clone/state_defer.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/dbt_ci_clone/state_defer.webp"><img alt="When stg_orders changes, state:modified+ selects it and the three marts that read it, and --defer points the unselected stg_customers at DBT_PROD." src="../../images/stage7/dbt_ci_clone/state_defer.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>Clone and defer solve the same problem in two ways. Defer reads unchanged models from production in place. A clone copies them next to the changed ones, which also suits incremental models: an incremental model needs its own existing table to merge into, and the clone gives it one with real history. Many teams use both: clone production into the CI schema, then build <code>state:modified+</code>.</p>
 <h2>Common pitfalls</h2>
 <ul>
@@ -116,14 +129,18 @@
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dbt_materializations.html"><span>&larr; Previous</span> Snowflake materializations in dbt</a><a rel="next" href="dbt_projects_on_snowflake.html"><span>Next &rarr;</span> dbt Projects on Snowflake</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dbt_snowflake_setup.html"></i><i data-page="stage7/dbt_materializations.html"></i><i data-page="stage7/dbt_ci_clone.html" class="here"></i><i data-page="stage7/dbt_projects_on_snowflake.html"></i></span> <span>Stage 7 — dbt on Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dbt_materializations.html">&larr; previous<span class="sr">: Snowflake materializations in dbt</span></a>
+    <a class="btn hand" rel="next" href="dbt_projects_on_snowflake.html"><span>next:</span> dbt Projects on Snowflake</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -144,7 +161,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

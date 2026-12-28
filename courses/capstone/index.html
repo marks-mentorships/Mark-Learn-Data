@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capstone lessons | Learn Data</title>
+<meta name="description" content="Build one stack from a booking API to a dashboard, and finish with a repo you can show.">
+<meta property="og:title" content="Capstone lessons | Learn Data">
+<meta property="og:description" content="Build one stack from a booking API to a dashboard, and finish with a repo you can show.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/capstone/">
+<meta property="og:image" content="https://marklearndata.com/comics/capstone/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Capstone.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/capstone/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,147 +41,217 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Capstone</span></h1>
-  <p class="lede">Build one stack from a booking API to a dashboard, and finish with a repo you can show.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Capstone</span></h1>
+      <p class="lede">Build one stack from a booking API to a dashboard, and finish with a repo you can show.</p>
+    </div>
+    <img src="../covers/capstone.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 20 lessons · 40 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../index.html" data-next-title="All courses">start: What you will build&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/capstone/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/capstone/">cheat sheet</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup and orientation</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>What you will build</span></a></li>
+      <li><a href="lessons/stage0/stack_tour.html"><span>A tour of the stack folder</span></a>
+        <ul>
+          <li>exercise: Configure the stack</li>
+          <li>exercise: Meet the booking API</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — Load the files</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/raw_layer.html"><span>The raw layer</span></a>
+        <ul>
+          <li>exercise: Load a CSV file into the raw layer</li>
+          <li>exercise: Stop when a file has changed shape</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/safe_reloads.html"><span>Loading again without breaking anything</span></a>
+        <ul>
+          <li>exercise: Load all three files, or none of them</li>
+          <li>exercise: Checkpoint 1: the files are in</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Ingest bookings from the API</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/api_windows.html"><span>Pages, windows and retries</span></a>
+        <ul>
+          <li>exercise: Get one page from the API</li>
+          <li>exercise: Retry what is worth retrying</li>
+          <li>exercise: Fetch every page of a day</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/upserts.html"><span>Rows that change: the upsert</span></a>
+        <ul>
+          <li>exercise: Upsert the bookings</li>
+          <li>exercise: Ingest one day of bookings</li>
+          <li>exercise: Checkpoint 2: the first week is in</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Staging models with dbt</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/dbt_minimum.html"><span>The dbt you need for this project</span></a>
+        <ul>
+          <li>exercise: Connect dbt to the warehouse</li>
+          <li>exercise: Declare the raw tables as sources</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/staging_rules.html"><span>What a staging model does</span></a>
+        <ul>
+          <li>exercise: stg_listings: text to types</li>
+          <li>exercise: stg_cities: clean a hand-made sheet</li>
+          <li>exercise: stg_bookings: money and time</li>
+          <li>exercise: Checkpoint 3: staging is built</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — The star schema</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/grain_and_star.html"><span>Grain, facts and dimensions</span></a>
+        <ul>
+          <li>exercise: dim_listings</li>
+          <li>exercise: dim_dates</li>
+          <li>exercise: fct_bookings</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/join_traps.html"><span>Joins that change the total</span></a>
+        <ul>
+          <li>exercise: Checkpoint 4: the star is built</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — Tests and one revenue number</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/data_tests.html"><span>Data tests</span></a>
+        <ul>
+          <li>exercise: Test the star schema</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/one_revenue_number.html"><span>One revenue number</span></a>
+        <ul>
+          <li>exercise: mart_daily_revenue</li>
+          <li>exercise: Prove the revenue number</li>
+          <li>exercise: Checkpoint 5: marketing and sales agree</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — The daily run</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/what_a_runner_does.html"><span>What a runner does</span></a>
+        <ul>
+          <li>exercise: Write down every run</li>
+          <li>exercise: Run the day in order</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage6/reruns_and_backfills.html"><span>Reruns and backfills</span></a>
+        <ul>
+          <li>exercise: Backfill a range of days</li>
+          <li>exercise: Checkpoint 6: the whole quarter</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Schedule it with Airflow</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/airflow_minimum.html"><span>The Airflow you need for this project</span></a>
+        <ul>
+          <li>exercise: Test the DAG without running Airflow</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/which_day.html"><span>Which day does a run load?</span></a>
+        <ul>
+          <li>exercise: The daily DAG</li>
+          <li>exercise: Checkpoint 7: the DAG runs your pipeline</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — The dashboard</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/dashboard_minimum.html"><span>The Streamlit you need for this project</span></a>
+        <ul>
+          <li>exercise: Read the numbers for the dashboard</li>
+          <li>exercise: Build the dashboard</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage8/trust_the_number.html"><span>A number people can trust</span></a>
+        <ul>
+          <li>exercise: Say how fresh the number is</li>
+          <li>exercise: Checkpoint 8: the agreed number on a page</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — CI and ship</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/ci_minimum.html"><span>Tests on every push</span></a>
+        <ul>
+          <li>exercise: Test the pipeline from end to end</li>
+          <li>exercise: Run the tests on every push</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/ship_it.html"><span>Make it your own repo</span></a>
+        <ul>
+          <li>exercise: Final checkpoint: a fresh clone works</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../terminal/">Terminal</a>, <a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv (uv installs Python 3.12)</li>
       <li>about 1 GB of free disk; ports 8765 and 8501 free</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <p><strong>The repo of this course is private.</strong> <a href="https://markmentorship.com/#note">Ask Mark for access</a>. Then clone it, and in its folder run:</p>
     <pre><code>uv sync
 uv run capstone-learn</code></pre>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup and orientation</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">What you will build</a></li>
-      <li><a href="lessons/stage0/stack_tour.html">A tour of the stack folder</a></li>
-      <li>Configure the stack <span class="tag">exercise: in the terminal</span></li>
-      <li>Meet the booking API <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — Load the files</h2>
-    <ol>
-      <li><a href="lessons/stage1/raw_layer.html">The raw layer</a></li>
-      <li>Load a CSV file into the raw layer <span class="tag">exercise: in the terminal</span></li>
-      <li>Stop when a file has changed shape <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/safe_reloads.html">Loading again without breaking anything</a></li>
-      <li>Load all three files, or none of them <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 1: the files are in <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Ingest bookings from the API</h2>
-    <ol>
-      <li><a href="lessons/stage2/api_windows.html">Pages, windows and retries</a></li>
-      <li>Get one page from the API <span class="tag">exercise: in the terminal</span></li>
-      <li>Retry what is worth retrying <span class="tag">exercise: in the terminal</span></li>
-      <li>Fetch every page of a day <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/upserts.html">Rows that change: the upsert</a></li>
-      <li>Upsert the bookings <span class="tag">exercise: in the terminal</span></li>
-      <li>Ingest one day of bookings <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 2: the first week is in <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Staging models with dbt</h2>
-    <ol>
-      <li><a href="lessons/stage3/dbt_minimum.html">The dbt you need for this project</a></li>
-      <li>Connect dbt to the warehouse <span class="tag">exercise: in the terminal</span></li>
-      <li>Declare the raw tables as sources <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/staging_rules.html">What a staging model does</a></li>
-      <li>stg_listings: text to types <span class="tag">exercise: in the terminal</span></li>
-      <li>stg_cities: clean a hand-made sheet <span class="tag">exercise: in the terminal</span></li>
-      <li>stg_bookings: money and time <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 3: staging is built <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — The star schema</h2>
-    <ol>
-      <li><a href="lessons/stage4/grain_and_star.html">Grain, facts and dimensions</a></li>
-      <li>dim_listings <span class="tag">exercise: in the terminal</span></li>
-      <li>dim_dates <span class="tag">exercise: in the terminal</span></li>
-      <li>fct_bookings <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/join_traps.html">Joins that change the total</a></li>
-      <li>Checkpoint 4: the star is built <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — Tests and one revenue number</h2>
-    <ol>
-      <li><a href="lessons/stage5/data_tests.html">Data tests</a></li>
-      <li>Test the star schema <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/one_revenue_number.html">One revenue number</a></li>
-      <li>mart_daily_revenue <span class="tag">exercise: in the terminal</span></li>
-      <li>Prove the revenue number <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 5: marketing and sales agree <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — The daily run</h2>
-    <ol>
-      <li><a href="lessons/stage6/what_a_runner_does.html">What a runner does</a></li>
-      <li>Write down every run <span class="tag">exercise: in the terminal</span></li>
-      <li>Run the day in order <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage6/reruns_and_backfills.html">Reruns and backfills</a></li>
-      <li>Backfill a range of days <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 6: the whole quarter <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Schedule it with Airflow</h2>
-    <ol>
-      <li><a href="lessons/stage7/airflow_minimum.html">The Airflow you need for this project</a></li>
-      <li><a href="lessons/stage7/which_day.html">Which day does a run load?</a></li>
-      <li>The daily DAG <span class="tag">exercise: in the terminal</span></li>
-      <li>Test the DAG without running Airflow <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 7: the DAG runs your pipeline <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — The dashboard</h2>
-    <ol>
-      <li><a href="lessons/stage8/dashboard_minimum.html">The Streamlit you need for this project</a></li>
-      <li>Read the numbers for the dashboard <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage8/trust_the_number.html">A number people can trust</a></li>
-      <li>Say how fresh the number is <span class="tag">exercise: in the terminal</span></li>
-      <li>Build the dashboard <span class="tag">exercise: in the terminal</span></li>
-      <li>Checkpoint 8: the agreed number on a page <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — CI and ship</h2>
-    <ol>
-      <li><a href="lessons/stage9/ci_minimum.html">Tests on every push</a></li>
-      <li>Test the pipeline from end to end <span class="tag">exercise: in the terminal</span></li>
-      <li>Run the tests on every push <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/ship_it.html">Make it your own repo</a></li>
-      <li>Final checkpoint: a fresh clone works <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -190,7 +272,7 @@ uv run capstone-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listings and the Snowflake Marketplace | Learn Data</title>
+<meta name="description" content="A direct share goes to named accounts in your region. A listing is the larger package: a share plus a description, usage examples and terms, which can reach...">
+<meta property="og:title" content="Listings and the Snowflake Marketplace | Learn Data">
+<meta property="og:description" content="A direct share goes to named accounts in your region. A listing is the larger package: a share plus a description, usage examples and terms, which can reach...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage12/marketplace.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage12/marketplace.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 43 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 43 of 62</nav>
   <article>
 <h1>Listings and the Snowflake Marketplace</h1>
 <p>A direct share goes to named accounts in your region. A <strong>listing</strong> is the larger package: a share plus a description, usage examples and terms, which can reach accounts in other regions and clouds. A listing can be free or paid, and it can be private (offered to named accounts) or public on the <strong>Snowflake Marketplace</strong>, the catalog of datasets, apps and services that Snowflake accounts can browse and install.</p>
@@ -98,7 +111,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="a direct share reaches named accounts in the same region, a listing adds a description, examples and terms and reaches other regions, other clouds and the Marketplace, and a trial account can share but cannot publish on the Marketplace." src="../../images/stage12/marketplace/share_vs_listing.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage12/marketplace/share_vs_listing.webp"><img alt="a direct share reaches named accounts in the same region, a listing adds a description, examples and terms and reaches other regions, other clouds and the Marketplace, and a trial account can share but cannot publish on the Marketplace." src="../../images/stage12/marketplace/share_vs_listing.webp" width="2000" height="1250" loading="lazy"></a></p>
 <p>Pick a direct share for a few accounts in your own region. Pick a listing when the consumer is elsewhere, when you want to describe and document the data, or when you want to sell it.</p>
 <h2>Common mistakes</h2>
 <ul>
@@ -114,14 +127,18 @@
 <li>Reorganized UI for listings, 2026-01-07: https://docs.snowflake.com/en/release-notes/2026/other/2026-01-07-listings-ui-reorganization</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="secure_sharing.html"><span>&larr; Previous</span> Secure data sharing</a><a rel="next" href="iceberg_tables.html"><span>Next &rarr;</span> Apache Iceberg tables</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage12/secure_sharing.html"></i><i data-page="stage12/marketplace.html" class="here"></i><i data-page="stage12/iceberg_tables.html"></i><i data-page="stage12/horizon_catalog.html"></i></span> <span>Stage 12 — Sharing and open formats<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="secure_sharing.html">&larr; previous<span class="sr">: Secure data sharing</span></a>
+    <a class="btn hand" rel="next" href="iceberg_tables.html"><span>next:</span> Apache Iceberg tables</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -142,7 +159,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

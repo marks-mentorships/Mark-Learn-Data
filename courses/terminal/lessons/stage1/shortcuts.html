@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Command line shortcuts | Learn Data</title>
+<meta name="description" content="Option keys on a Mac. In Terminal.app, Option + B types a symbol until you turn on Settings, then Profiles, then Keyboard, then Use Option as Meta key. In...">
+<meta property="og:title" content="Command line shortcuts | Learn Data">
+<meta property="og:description" content="Option keys on a Mac. In Terminal.app, Option + B types a symbol until you turn on Settings, then Profiles, then Keyboard, then Use Option as Meta key. In...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage1/shortcuts.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage1/shortcuts.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,22 +41,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 7 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 7 of 36</nav>
   <article>
 <h1>Command line shortcuts</h1>
 <p><strong>There is no exercise.</strong> Read this once, then practice in your second tab. These keys work on the line where you type commands, in every folder and every project.</p>
 <p>You already know two of them: <strong>Tab</strong> completes a name, and the <strong>Up arrow</strong> brings back the last command. The rest let you fix a long command without the mouse and without retyping it.</p>
-<p><img alt="The command dbt run -s fct_orders --defer with the cursor after fct_orders. Ctrl+W deletes the word fct_orders. Ctrl+U clears everything before the cursor. Ctrl+A jumps to the start and Ctrl+E jumps to the end." src="../../images/stage1/shortcuts/01_cursor_keys.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/shortcuts/01_cursor_keys.webp"><img alt="The command dbt run -s fct_orders --defer with the cursor after fct_orders. Ctrl+W deletes the word fct_orders. Ctrl+U clears everything before the cursor. Ctrl+A jumps to the start and Ctrl+E jumps to the end." src="../../images/stage1/shortcuts/01_cursor_keys.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Move the cursor</h2>
 <table>
 <thead>
@@ -157,28 +170,33 @@
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_06">
       <legend>1. You ran a long <code>ssh</code> command yesterday. What is the fastest way to run it again?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Press Ctrl + R, type <code>ssh</code>, then press Enter</button>
-      <button type="button" class="choice"><b>b</b> Type the whole command again from memory</button>
-      <button type="button" class="choice"><b>c</b> Press Ctrl + L, type <code>ssh</code>, then press Enter</button>
-      <button type="button" class="choice"><b>d</b> Press Ctrl + A, then type the old command again from memory</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Press Ctrl + A, then type the old command again from memory</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> Type the whole command again from memory</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Press Ctrl + L, type <code>ssh</code>, then press Enter</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> Press Ctrl + R, type <code>ssh</code>, then press Enter</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + A only moves the cursor to the start of the line.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="hidden_files.html"><span>&larr; Previous</span> Hidden files: ls -la and dotfiles</a><a rel="next" href="find_the_secret.html"><span>Next &rarr;</span> Capstone: find the secret</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/pwd_ls_cd.html"></i><i data-page="stage1/paths.html"></i><i data-page="stage1/hidden_files.html"></i><i data-page="stage1/shortcuts.html" class="here"></i><i data-page="stage1/find_the_secret.html"></i></span> <span>Stage 1 — Navigate<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="hidden_files.html">&larr; previous<span class="sr">: Hidden files: ls -la and dotfiles</span></a>
+    <a class="btn hand" rel="next" href="find_the_secret.html"><span>next:</span> Capstone: find the secret</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -199,7 +217,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

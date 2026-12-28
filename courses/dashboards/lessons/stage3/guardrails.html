@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Input metrics, output metrics and guardrails | Learn Data</title>
+<meta name="description" content="An output metric shows the result. Paid revenue is one. It moves late: when revenue falls, the cause happened before. An input metric is something a team can...">
+<meta property="og:title" content="Input metrics, output metrics and guardrails | Learn Data">
+<meta property="og:description" content="An output metric shows the result. Paid revenue is one. It moves late: when revenue falls, the cause happened before. An input metric is something a team can...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/lessons/stage3/guardrails.html">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/lessons/stage3/guardrails.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 8 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Dashboards and metrics</a> / lesson 8 of 19</nav>
   <article>
 <h1>Input metrics, output metrics and guardrails</h1>
 <h2>Output metrics</h2>
@@ -49,7 +62,7 @@
 <h2>Guardrails</h2>
 <p>A <strong>guardrail</strong> is a metric that must not get worse while you push another one.</p>
 <p>Say Bao’s team pushes paid bookings up with an offer that people book and then cancel. Bookings go up, and so does the <strong>cancellation rate</strong>. That is not a win.</p>
-<p><img alt="A blue arrow pushes paid bookings up. Beside it, a rail marks the 8 percent limit for the cancellation rate. January 2026 at 7.8 percent and March at 7.2 percent are under the rail. February at 8.7 percent is above it and highlighted." src="../../images/stage3/guardrails/01_guardrail_rail.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/guardrails/01_guardrail_rail.webp"><img alt="A blue arrow pushes paid bookings up. Beside it, a rail marks the 8 percent limit for the cancellation rate. January 2026 at 7.8 percent and March at 7.2 percent are under the rail. February at 8.7 percent is above it and highlighted." src="../../images/stage3/guardrails/01_guardrail_rail.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Choose a small set</h2>
 <ul>
 <li><strong>One output metric</strong>: paid revenue</li>
@@ -125,44 +138,49 @@ ORDER BY status;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_05">
       <legend>1. Which of these is an input metric that a team can change soon?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Visits to the site this week</button>
-      <button type="button" class="choice"><b>b</b> Paid revenue for the whole year</button>
-      <button type="button" class="choice"><b>c</b> Total revenue since the company began</button>
-      <button type="button" class="choice"><b>d</b> Last year's average booking value</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Paid revenue for the whole year</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Total revenue since the company began</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> Visits to the site this week</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Last year's average booking value</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A campaign can change this week's visits. Revenue totals are output metrics, and past values cannot change.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_06">
       <legend>2. The team pushes bookings up. What is a guardrail here?</legend>
-      <button type="button" class="choice"><b>a</b> The target number of bookings for the team</button>
-      <button type="button" class="choice" data-correct><b>b</b> A metric that must not get worse meanwhile</button>
-      <button type="button" class="choice"><b>c</b> A rule that stops people from editing queries</button>
-      <button type="button" class="choice"><b>d</b> The first input metric that the team improves</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> A metric that must not get worse meanwhile</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The target number of bookings for the team</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A rule that stops people from editing queries</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The first input metric that the team improves</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A guardrail catches harm from the push, for example a rising cancellation rate.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_07">
       <legend>3. This course's cancellation rate divides the cancelled bookings by what?</legend>
-      <button type="button" class="choice"><b>a</b> The paid bookings in that month</button>
-      <button type="button" class="choice"><b>b</b> The pending bookings in that month</button>
-      <button type="button" class="choice" data-correct><b>c</b> All bookings made in that month</button>
-      <button type="button" class="choice"><b>d</b> All visits to the site that month</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The pending bookings in that month</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> All bookings made in that month</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> All visits to the site that month</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The paid bookings in that month</button>
       <p class="why" tabindex="-1" hidden><strong></strong> All bookings means paid, pending and cancelled. In March 2026 that is 248 of 3,437, or 7.2%. Dividing by paid bookings gives 8.9%.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="metric_trees.html"><span>&larr; Previous</span> Break a metric into branches</a><a rel="next" href="../stage4/question_to_chart.html"><span>Next &rarr;</span> From question to chart</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/metric_trees.html"></i><i data-page="stage3/guardrails.html" class="here"></i></span> <span>Stage 3 — Metric trees<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="metric_trees.html">&larr; previous<span class="sr">: Break a metric into branches</span></a>
+    <a class="btn hand" rel="next" href="../stage4/question_to_chart.html"><span>next:</span> From question to chart</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -183,7 +201,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

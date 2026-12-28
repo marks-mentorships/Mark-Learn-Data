@@ -7,6 +7,7 @@
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/cheatsheets/terraform/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -28,34 +29,45 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
-    <a href="../../courses/" aria-current="true">courses</a>
+    <a href="../../courses/">courses</a>
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/" aria-current="true">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Cheat sheets</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Terraform cheat sheet</span></h1>
   <p class="lede">Terraform 1.11 or newer (below 2). practice on your computer: files, Docker, LocalStack.</p>
-  <p class="links"><a href="../../pdfs/terraform-cheatsheet.pdf" download>PDF<span class="sr"> of the Terraform cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Terraform cheat sheet</span></a> · <a href="../../courses/terraform/">the course<span class="sr">: Terraform</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/terraform-cheatsheet.pdf" download>PDF<span class="sr"> of the Terraform cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Terraform cheat sheet</span></a> · <a class="hit" href="../../courses/terraform/">the course<span class="sr">: Terraform</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. write, plan, apply</a>
+    <a href="#box-2">2. state and renaming</a>
+    <a href="#box-3">3. values and copies</a>
+    <a href="#box-4">4. protect and reuse</a>
+    <a href="#box-5">5. data lake on S3</a>
+    <a href="#box-6">6. import, drift, shared state</a>
+    <a href="#box-7">7. put it together</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. write, plan, apply</h2>
     <dl>
       <div class="entry" id="e1"><dt><pre><code>terraform init</code></pre></dt><dd>prepare the folder, fetch providers</dd></div>
@@ -67,7 +79,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. state and renaming</h2>
     <dl>
       <div class="entry" id="e7"><dt><pre><code>terraform state list</code></pre></dt><dd>every address Terraform remembers</dd></div>
@@ -84,7 +96,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. values and copies</h2>
     <dl>
       <div class="entry" id="e11"><dt><pre><code>variable &quot;city&quot; {
@@ -97,7 +109,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. protect and reuse</h2>
     <dl>
       <div class="entry" id="e15"><dt><pre><code>lifecycle {
@@ -112,7 +124,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. data lake on S3 (LocalStack)</h2>
     <dl>
       <div class="entry" id="e17"><dt><pre><code>resource &quot;aws_s3_object&quot; &quot;fees&quot; {
@@ -126,7 +138,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. import, drift, shared state</h2>
     <dl>
       <div class="entry" id="e19"><dt><pre><code>import {
@@ -145,7 +157,7 @@
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. put it together: check, save the plan, review it, apply it</h2>
     <dl>
       <div class="entry apart" id="e24"><dt><pre><code>terraform fmt -check -recursive &amp;&amp; terraform validate &amp;&amp; terraform test</code></pre>
@@ -156,7 +168,7 @@
 
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -180,7 +192,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Text, CSV and JSON files | Learn Data</title>
+<meta name="description" content="Data work starts with a file: an export, a log, an answer from another system. Python reads and writes the three common kinds with its standard library, so...">
+<meta property="og:title" content="Text, CSV and JSON files | Learn Data">
+<meta property="og:description" content="Data work starts with a file: an export, a log, an answer from another system. Python reads and writes the three common kinds with its standard library, so...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage4/files_csv_json.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage4/files_csv_json.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 10 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 10 of 21</nav>
   <article>
 <h1>Text, CSV and JSON files</h1>
 <p>Data work starts with a file: an export, a log, an answer from another system. Python reads and writes the three common kinds with its standard library, so you install nothing.</p>
@@ -217,7 +230,7 @@ print(Path("workspace/one.json").read_text(encoding="utf-8"))
 }
 </code></pre>
 <p><code>ensure_ascii=False</code> keeps <code>Trần</code> readable. <code>indent=2</code> puts each value on its own line.</p>
-<p><img alt="The same booking in three forms. A CSV line gives a Python dictionary whose nights value is the text '3'. A JSON object gives a dictionary whose nights value is the number 3." src="../../images/stage4/files_csv_json/01_three_forms.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/files_csv_json/01_three_forms.webp"><img alt="The same booking in three forms. A CSV line gives a Python dictionary whose nights value is the text '3'. A JSON object gives a dictionary whose nights value is the number 3." src="../../images/stage4/files_csv_json/01_three_forms.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>A CSV file cannot say that <code>3</code> is a number. A JSON file can: <code>3</code> is a number and <code>"3"</code> is text.</p>
 <h2>Worked example</h2>
 <p>Read both kinds of file and look at the types.</p>
@@ -269,60 +282,65 @@ print(next(csv.reader([line])))
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_01">
       <legend>1. What does <code>with open(path, encoding=&quot;utf-8&quot;) as f:</code> promise?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> The file is closed after the block, also when an error happens</button>
-      <button type="button" class="choice"><b>b</b> An error inside the block is caught and the script goes on as before</button>
-      <button type="button" class="choice"><b>c</b> The file is created first if there is no file at that path</button>
-      <button type="button" class="choice"><b>d</b> The whole file is loaded into memory before the block starts</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> An error inside the block is caught and the script goes on as before</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The file is created first if there is no file at that path</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> The file is closed after the block, also when an error happens</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The whole file is loaded into memory before the block starts</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>with</code> closes the file when the block ends, however it ends. It does not catch the error: the script still stops unless you use <code>try</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_02">
       <legend>2. <code>notes.txt</code> holds 10 lines. You run <code>open(&quot;notes.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;)</code>. What happens to the 10 lines?</legend>
-      <button type="button" class="choice"><b>a</b> They stay, and new text goes after the last line</button>
-      <button type="button" class="choice" data-correct><b>b</b> They are removed as soon as the file is opened</button>
-      <button type="button" class="choice"><b>c</b> They stay until the first call to <code>f.write()</code></button>
-      <button type="button" class="choice"><b>d</b> Python raises an error because the file exists</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> They stay, and new text goes after the last line</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> They stay until the first call to <code>f.write()</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> They are removed as soon as the file is opened</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Python raises an error because the file exists</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Mode <code>&quot;w&quot;</code> empties an existing file when it opens it, even if you never write. Mode <code>&quot;a&quot;</code> adds to the end.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_03">
       <legend>3. Why do you pass <code>encoding=&quot;utf-8&quot;</code> when you open a text file?</legend>
-      <button type="button" class="choice"><b>a</b> It makes Python read a large file faster</button>
-      <button type="button" class="choice"><b>b</b> It closes the file when an error happens</button>
-      <button type="button" class="choice" data-correct><b>c</b> Names like Nguyễn read correctly</button>
-      <button type="button" class="choice"><b>d</b> It turns the numbers in the file into Python numbers</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Names like Nguyễn read correctly</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> It closes the file when an error happens</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> It makes Python read a large file faster</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It turns the numbers in the file into Python numbers</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The encoding says how letters are stored as bytes. Without it, Python uses the system's setting, and on some systems that is not UTF-8.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_04">
       <legend>4. A CSV file has the line <code>B0001,3</code> under the header <code>booking_id,nights</code>. With <code>csv.DictReader</code>, what is <code>row[&quot;nights&quot;]</code>?</legend>
-      <button type="button" class="choice"><b>a</b> The whole number <code>3</code></button>
-      <button type="button" class="choice"><b>b</b> The decimal number <code>3.0</code></button>
-      <button type="button" class="choice"><b>c</b> A list that holds <code>3</code></button>
-      <button type="button" class="choice" data-correct><b>d</b> The text <code>'3'</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The decimal number <code>3.0</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The whole number <code>3</code></button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> The text <code>'3'</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> A list that holds <code>3</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Every value from <code>csv.DictReader</code> is text. Use <code>int(row[&quot;nights&quot;])</code> before you add or compare it.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_05">
       <legend>5. A file holds <code>[{&quot;rating&quot;: 5}, {&quot;rating&quot;: 4}]</code>. What does <code>json.load(f)</code> return?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> A list of dictionaries</button>
-      <button type="button" class="choice"><b>b</b> A dictionary of lists</button>
-      <button type="button" class="choice"><b>c</b> A list of texts, one per object</button>
-      <button type="button" class="choice"><b>d</b> One text with the whole file</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> A list of dictionaries</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> One text with the whole file</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A list of texts, one per object</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> A dictionary of lists</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>json.load</code> turns an array <code>[...]</code> into a list and an object <code>{...}</code> into a dictionary, at any depth. Numbers stay numbers.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/modules_and_main.html"><span>&larr; Previous</span> Modules and the main guard</a><a rel="next" href="errors.html"><span>Next &rarr;</span> Errors: catch and raise</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/files_csv_json.html" class="here"></i><i data-page="stage4/errors.html"></i></span> <span>Stage 4 — Files and errors<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/modules_and_main.html">&larr; previous<span class="sr">: Modules and the main guard</span></a>
+    <a class="btn hand" rel="next" href="errors.html"><span>next:</span> Errors: catch and raise</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -343,7 +361,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

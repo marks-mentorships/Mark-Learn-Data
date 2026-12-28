@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The tool use cycle | Learn Data</title>
+<meta name="description" content="Before you start. Like the rest of this stage, this lesson needs LEARN_SNOWFLAKE.RAW.RAW_ORDERS and the [learn] connection. If you did the Snowflake course...">
+<meta property="og:title" content="The tool use cycle | Learn Data">
+<meta property="og:description" content="Before you start. Like the rest of this stage, this lesson needs LEARN_SNOWFLAKE.RAW.RAW_ORDERS and the [learn] connection. If you did the Snowflake course...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ai-agents/lessons/stage2/tool_use_cycle.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ai-agents/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic AI agents.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ai-agents/lessons/stage2/tool_use_cycle.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">AI agents</a> / lesson 11 of 23</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">AI agents</a> / lesson 11 of 23</nav>
   <article>
 <h1>The tool use cycle</h1>
 <blockquote>
@@ -121,7 +134,7 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
 </tr>
 </tbody>
 </table>
-<p><img alt="The assistant reply holds a tool_use block with id toolu_01A, the next user message holds a tool_result with the same tool_use_id and the rows [[99]], and Claude then answers that there are 99 rows with stop_reason end_turn." src="../../images/stage2/tool_use_cycle/message_cycle.png" width="2000" height="1350" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/tool_use_cycle/message_cycle.webp"><img alt="The assistant reply holds a tool_use block with id toolu_01A, the next user message holds a tool_result with the same tool_use_id and the rows [[99]], and Claude then answers that there are 99 rows with stop_reason end_turn." src="../../images/stage2/tool_use_cycle/message_cycle.webp" width="2000" height="1350" loading="lazy"></a></p>
 <p>The API is strict about this shape (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">handling tool calls</a>). The results must come straight after the assistant message that asked for them, with nothing in between. Every <code>tool_use</code> block needs its <code>tool_result</code>, even when the tool failed. In the user message, the <code>tool_result</code> blocks come first; any text you add goes after them.</p>
 <p>Send the same <code>tools</code> and <code>system</code> on the second call. Claude may want to call another tool after seeing the results. In this exercise you stop after one round trip anyway and return whatever text came back. Stage 3 turns the round trip into a loop that keeps going until Claude is done.</p>
 <h2>What the check costs</h2>
@@ -135,7 +148,7 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
 <li><strong>Forcing a tool here.</strong> With <code>tool_choice={"type": "any"}</code> on the second call, Claude must call a tool again and never answers in text. Leave it out.</li>
 </ul>
 <h2>Walkthrough</h2>
-<p><img alt="In answer, call 1 asks for a tool, your code runs run_sql on Snowflake and gets the rows [[99]], call 2 sends the question, the first reply and the results back, and Claude answers with 99, with no third call; if call 1 has no tool_use you return its text." src="../../images/stage2/tool_round_trip/two_calls.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/tool_round_trip/two_calls.webp"><img alt="In answer, call 1 asks for a tool, your code runs run_sql on Snowflake and gets the rows [[99]], call 2 sends the question, the first reply and the results back, and Claude answers with 99, with no third call; if call 1 has no tool_use you return its text." src="../../images/stage2/tool_round_trip/two_calls.webp" width="2000" height="1150" loading="lazy"></a></p>
 <ol>
 <li>Open <code>exercises/stage2/tool_round_trip.py</code>. <code>SYSTEM</code>, <code>TOOLS</code>, <code>run_sql</code> and <code>describe_table</code> are ready-made.</li>
 <li>Write <code>answer</code>: the first call, run the tools, the second call, return the text. Press <code>v</code>.</li>
@@ -150,14 +163,18 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="tool_schemas.html"><span>&larr; Previous</span> Tools Claude can call</a><a rel="next" href="../stage3/agent_loop.html"><span>Next &rarr;</span> The agent loop</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/tool_schemas.html"></i><i data-page="stage2/tool_use_cycle.html" class="here"></i></span> <span>Stage 2 — Tools<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="tool_schemas.html">&larr; previous<span class="sr">: Tools Claude can call</span></a>
+    <a class="btn hand" rel="next" href="../stage3/agent_loop.html"><span>next:</span> The agent loop</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -178,7 +195,7 @@ return "".join(b.text for b in final.content if b.type == "text").strip()
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

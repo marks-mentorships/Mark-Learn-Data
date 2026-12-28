@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The poll loop | Learn Data</title>
+<meta name="description" content="A consumer is a program that reads messages from a topic. Almost every consumer is one loop: ask for a message, handle what comes back, ask again. Stage 5 is...">
+<meta property="og:title" content="The poll loop | Learn Data">
+<meta property="og:description" content="A consumer is a program that reads messages from a topic. Almost every consumer is one loop: ask for a message, handle what comes back, ask again. Stage 5 is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/streaming/lessons/stage4/poll_loop.html">
+<meta property="og:image" content="https://marklearndata.com/comics/streaming/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Streaming.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/streaming/lessons/stage4/poll_loop.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,21 +41,22 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 9 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Streaming</a> / lesson 9 of 20</nav>
   <article>
 <h1>The poll loop</h1>
 <p>A <strong>consumer</strong> is a program that reads messages from a topic. Almost every consumer is one loop: ask for a message, handle what comes back, ask again.</p>
-<p><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/poll_loop/poll_loop.webp"><img alt="The poll loop. poll() leads to three results. None goes straight back to poll. A message with an error is checked and raised. A real message is decoded and worked on, then the loop goes back to poll. A message that cannot be decoded leaves to a dead letter queue." src="../../images/stage4/poll_loop/poll_loop.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>The config</h2>
 <pre><code class="language-python">consumer = Consumer({
     "bootstrap.servers": BOOTSTRAP,
@@ -220,14 +233,18 @@ rm demo_poll.py
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/partitioners.html"><span>&larr; Previous</span> How a key finds its partition</a><a rel="next" href="offsets_and_time.html"><span>Next &rarr;</span> Read from any place or time</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/poll_loop.html" class="here"></i><i data-page="stage4/offsets_and_time.html"></i></span> <span>Stage 4 — Consumers<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/partitioners.html">&larr; previous<span class="sr">: How a key finds its partition</span></a>
+    <a class="btn hand" rel="next" href="offsets_and_time.html"><span>next:</span> Read from any place or time</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -248,7 +265,7 @@ rm demo_poll.py
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

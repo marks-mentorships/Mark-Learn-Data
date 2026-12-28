@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your practice repo on GitHub | Learn Data</title>
+<meta name="description" content="You will make one repo on your own GitHub account and use it for Stages 6, 7 and 11. Each exercise builds on the one before. The repo is called...">
+<meta property="og:title" content="Your practice repo on GitHub | Learn Data">
+<meta property="og:description" content="You will make one repo on your own GitHub account and use it for Stages 6, 7 and 11. Each exercise builds on the one before. The repo is called...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage6/practice_repo.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage6/practice_repo.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 29 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 29 of 53</nav>
   <article>
 <h1>Your practice repo on GitHub</h1>
 <h2>One repo for the next three stages</h2>
@@ -60,7 +73,7 @@ gh repo create git-learn-practice --private --clone
 ✓ Added remote https://github.com/sam/git-learn-practice.git
 </code></pre>
 <p>The repo has no commits yet, so there is nothing to download. <code>gh</code> sets up the folder and <code>origin</code> for you.</p>
-<p><img alt="A command gh repo create git-learn-practice --private --clone with two arrows. Arrow 1 creates a private empty repo on github.com. Arrow 2 clones it to ~/git-learn-practice. A blue arrow marks origin as the link from the clone back to GitHub." src="../../images/stage6/practice_repo/01_create_clone.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/practice_repo/01_create_clone.webp"><img alt="A command gh repo create git-learn-practice --private --clone with two arrows. Arrow 1 creates a private empty repo on github.com. Arrow 2 clones it to ~/git-learn-practice. A blue arrow marks origin as the link from the clone back to GitHub." src="../../images/stage6/practice_repo/01_create_clone.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p>The clone already has <code>origin</code> set. Check it:</p>
 <pre><code class="language-bash">cd ~/git-learn-practice
 git remote -v
@@ -80,10 +93,10 @@ git push -u origin main
 branch 'main' set up to track 'origin/main'.
 </code></pre>
 <p><code>* [new branch]</code> means GitHub had no <code>main</code> and now has one. Your hashes will differ from the ones in the pictures.</p>
-<p><img alt="Left, your laptop with README.md and commit c7e9a02 Add README on main. Right, GitHub after the push with README.md and the same commit. A blue arrow labelled git push -u origin main joins them." src="../../images/stage6/practice_repo/02_first_push.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/practice_repo/02_first_push.webp"><img alt="Left, your laptop with README.md and commit c7e9a02 Add README on main. Right, GitHub after the push with README.md and the same commit. A blue arrow labelled git push -u origin main joins them." src="../../images/stage6/practice_repo/02_first_push.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>What -u does</h2>
 <p><code>-u</code> links your local <code>main</code> to <code>origin/main</code> (its upstream). You only need it on the first push of a branch. After that, <code>git push</code>, <code>git pull</code> and <code>git status</code> need no extra words.</p>
-<p><img alt="Left, first time: git push -u origin main, where origin is the remote, main is the branch, and -u remembers the pair, linking main and origin/main with two blue arrows. Right, every time after: git push, git pull and git status need no names." src="../../images/stage6/practice_repo/03_upstream.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/practice_repo/03_upstream.webp"><img alt="Left, first time: git push -u origin main, where origin is the remote, main is the branch, and -u remembers the pair, linking main and origin/main with two blue arrows. Right, every time after: git push, git pull and git status need no names." src="../../images/stage6/practice_repo/03_upstream.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>See it on GitHub</h2>
 <p>Open the repo in your browser:</p>
 <pre><code class="language-bash">gh browse
@@ -105,18 +118,22 @@ branch 'main' set up to track 'origin/main'.
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="local_remote.html"><span>&larr; Previous</span> Push and pull with a local remote</a><a rel="next" href="push_pull.html"><span>Next &rarr;</span> git push and git pull</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/remotes_explained.html"></i><i data-page="stage6/local_remote.html"></i><i data-page="stage6/practice_repo.html" class="here"></i><i data-page="stage6/push_pull.html"></i><i data-page="stage6/rejected_push.html"></i></span> <span>Stage 6 — Remotes and GitHub<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="local_remote.html">&larr; previous<span class="sr">: Push and pull with a local remote</span></a>
+    <a class="btn hand" rel="next" href="push_pull.html"><span>next:</span> git push and git pull</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -137,7 +154,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Streamlit you need for this project | Learn Data</title>
+<meta name="description" content="Hoa (marketing) and Bao (sales) will not write SQL. They need a page. Streamlit is a Python library that turns a Python file into a web page. This lesson...">
+<meta property="og:title" content="The Streamlit you need for this project | Learn Data">
+<meta property="og:description" content="Hoa (marketing) and Bao (sales) will not write SQL. They need a page. Streamlit is a Python library that turns a Python file into a web page. This lesson...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/capstone/lessons/stage8/dashboard_minimum.html">
+<meta property="og:image" content="https://marklearndata.com/comics/capstone/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Capstone.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/capstone/lessons/stage8/dashboard_minimum.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,24 +41,25 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 17 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Capstone</a> / lesson 17 of 20</nav>
   <article>
 <h1>The Streamlit you need for this project</h1>
 <p>Hoa (marketing) and Bao (sales) will not write SQL. They need a page. <strong>Streamlit</strong> is a Python library that turns a Python file into a web page. This lesson covers only what your dashboard uses.</p>
 <h2>A page is a script</h2>
 <p>A Streamlit page is a normal Python file. Streamlit runs it from the top to the bottom and draws what it meets.</p>
 <p>When somebody changes a filter, Streamlit <strong>runs the whole script again from the top</strong>. It does not call one small function for the filter. The filter simply returns the new choice on this run.</p>
-<p><img alt="On the left a browser page with a City filter set to Hanoi and the number 46 listings. On the right the script. A blue arrow goes from the filter back to line 1 of the script, with the words runs again from the top highlighted." src="../../images/stage8/dashboard_minimum/01_rerun.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/dashboard_minimum/01_rerun.webp"><img alt="On the left a browser page with a City filter set to Hanoi and the number 46 listings. On the right the script. A blue arrow goes from the filter back to line 1 of the script, with the words runs again from the top highlighted." src="../../images/stage8/dashboard_minimum/01_rerun.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>So a normal variable does not remember anything between two runs. Every run reads the data again.</p>
 <h2>A page with one filter</h2>
 <p>This example counts listings in one city. It is not one of your exercises. Make the file <code>dashboard/try_it.py</code> inside the <code>stack</code> folder:</p>
@@ -179,14 +192,18 @@ f"${total:,.0f}"    # '$1,234,568'
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/which_day.html"><span>&larr; Previous</span> Which day does a run load?</a><a rel="next" href="trust_the_number.html"><span>Next &rarr;</span> A number people can trust</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/dashboard_minimum.html" class="here"></i><i data-page="stage8/trust_the_number.html"></i></span> <span>Stage 8 — The dashboard<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage7/which_day.html">&larr; previous<span class="sr">: Which day does a run load?</span></a>
+    <a class="btn hand" rel="next" href="trust_the_number.html"><span>next:</span> A number people can trust</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -207,7 +224,7 @@ f"${total:,.0f}"    # '$1,234,568'
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

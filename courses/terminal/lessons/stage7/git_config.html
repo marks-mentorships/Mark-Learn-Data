@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git: tell it who you are | Learn Data</title>
+<meta name="description" content="Git records the history of your project. Every time you save a snapshot (a commit), Git stamps it with a name and an email, so a team knows who changed what...">
+<meta property="og:title" content="Git: tell it who you are | Learn Data">
+<meta property="og:description" content="Git records the history of your project. Every time you save a snapshot (a commit), Git stamps it with a name and an email, so a team knows who changed what...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage7/git_config.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage7/git_config.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 32 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 32 of 36</nav>
   <article>
 <h1>Git: tell it who you are</h1>
 <h2>What is Git?</h2>
 <p><strong>Git</strong> records the history of your project. Every time you save a snapshot (a <strong>commit</strong>), Git stamps it with a name and an email, so a team knows who changed what.</p>
 <p>Git does not guess your name. You set it once, and it stays.</p>
-<p><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/01_commit_stamp.webp"><img alt="A commit card with the author stamp &quot;Sam Lee, sam@example.com&quot; attached, showing that Git stamps every snapshot with the name and email you set." src="../../images/stage7/git_config/01_commit_stamp.webp" width="2000" height="800" loading="lazy"></a></p>
 <h2>Is Git installed?</h2>
 <pre><code class="language-bash">git --version
 </code></pre>
@@ -62,15 +75,15 @@ git config --global user.email "sam@example.com"
 <li><code>--global</code> means “for every project on this computer”. It saves to the file <code>~/.gitconfig</code> in your home folder.</li>
 <li>Use quotes around the name because it has a space.</li>
 </ul>
-<p><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/02_gitconfig_file.webp"><img alt="Three git config commands on the left, each writing a line into the file ~/.gitconfig on the right: name and email under [user], defaultBranch under [init]." src="../../images/stage7/git_config/02_gitconfig_file.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Which email?</strong> Use the one on your GitHub account. If you want to keep it private, GitHub gives you a no-reply address. Find it at github.com/settings/emails, it looks like <code>12345+yourname@users.noreply.github.com</code>.</p>
-<p><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/05_which_email.webp"><img alt="A person wondering which email to use, next to the GitHub emails page listing sam@example.com and the private no-reply address; the chosen one goes into user.email." src="../../images/stage7/git_config/05_which_email.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Read a setting back</h2>
 <pre><code class="language-bash">git config --global user.name
 git config --global user.email
 git config --global --list
 </code></pre>
-<p><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/04_global_scope.webp"><img alt="The file ~/.gitconfig at the top with arrows to three project folders (blog, notes, my-app), each using the same name and email." src="../../images/stage7/git_config/04_global_scope.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>One more setting worth having</h2>
 <p>New repos should start on a branch named <code>main</code>, which is what GitHub uses:</p>
 <pre><code class="language-bash">git config --global init.defaultBranch main
@@ -81,7 +94,7 @@ git config --global --list
 <li><strong>Typos in the email.</strong> Fix by running the same command again. It overwrites.</li>
 <li><strong>Left out <code>--global</code>.</strong> The setting then only applies inside one project, and only if you run it inside one. Run it with <code>--global</code>.</li>
 </ul>
-<p><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/git_config/03_quotes.webp"><img alt="Two columns: without quotes the name Sam Lee splits into two words, with quotes it stays one value." src="../../images/stage7/git_config/03_quotes.webp" width="2000" height="800" loading="lazy"></a></p>
 <p>Press <code>n</code> and do the exercise.</p>
   </article>
   <section>
@@ -94,28 +107,33 @@ git config --global --list
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>1. Which command sets your Git name for every project on this computer?</legend>
-      <button type="button" class="choice"><b>a</b> <code>git name --global &quot;Sam&quot;</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git config user.name &quot;Sam&quot;</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
-      <button type="button" class="choice"><b>d</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>git config user.name &quot;Sam&quot;</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>git name --global &quot;Sam&quot;</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>--global</code> writes to <code>~/.gitconfig</code>, so the setting applies everywhere. Without it, Git only changes the current project. Check with <code>git config --global user.name</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/uv_python.html"><span>&larr; Previous</span> uv: Python without the pain</a><a rel="next" href="ssh_keygen.html"><span>Next &rarr;</span> SSH keys: a lock and a key for GitHub</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/git_config.html" class="here"></i><i data-page="stage7/ssh_keygen.html"></i><i data-page="stage7/github_ssh.html"></i><i data-page="stage7/gh_auth.html"></i><i data-page="stage7/gh_daily.html"></i></span> <span>Stage 7 — Git &amp; SSH<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage6/uv_python.html">&larr; previous<span class="sr">: uv: Python without the pain</span></a>
+    <a class="btn hand" rel="next" href="ssh_keygen.html"><span>next:</span> SSH keys: a lock and a key for GitHub</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -136,7 +154,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

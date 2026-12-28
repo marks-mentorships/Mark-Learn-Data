@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Describe the API, control the shape | Learn Data</title>
+<meta name="description" content="dlt can also read a description of an API and send the requests. It can also refuse data that does not fit. This example reads the old page-number path...">
+<meta property="og:title" content="Describe the API, control the shape | Learn Data">
+<meta property="og:description" content="dlt can also read a description of an API and send the requests. It can also refuse data that does not fit. This example reads the old page-number path...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_sources_and_contracts.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/lessons/stage7/dlt_sources_and_contracts.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 17 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Ingestion</a> / lesson 17 of 19</nav>
   <article>
 <h1>Describe the API, control the shape</h1>
 <p>So far An has written the requests herself. dlt can also read a description of an API and send the requests. It can also refuse data that does not fit.</p>
@@ -111,7 +124,7 @@ print(pipeline.last_trace.last_normalize_info.row_counts["bookings"])
 </tbody>
 </table>
 <p>dlt uses the name <code>cursor_path</code> twice. In <code>paginator</code> it leads to the page cursor. In <code>incremental</code> it names the cursor field, as in <code>dlt.sources.incremental("updated_at")</code>.</p>
-<p><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.webp"><img alt="Four parts of the config, auth, paginator, data_selector and incremental, each pointing at the part of the request or the answer that it describes." src="../../images/stage7/dlt_sources_and_contracts/01_config_to_api.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>This replaces your page loop, your retries and your state. dlt’s HTTP client retries <code>429</code> and every <code>5xx</code> status, up to 5 attempts in total, and it waits as long as <code>Retry-After</code> says (at most 5 minutes).</p>
 <p>dlt can often guess the paginator and the data field. Write them down anyway. A guess can change when the answer changes.</p>
 <h2>What happens to a surprising value</h2>
@@ -218,36 +231,41 @@ Done. Packages aborted, local state and schemas restored to the point before the
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_07">
       <legend>1. An's REST source loads the first 100 bookings and then needs the next 100. What is the paginator for?</legend>
-      <button type="button" class="choice"><b>a</b> Turning the rows into typed columns in DuckDB</button>
-      <button type="button" class="choice"><b>b</b> Saving the watermark between two separate runs</button>
-      <button type="button" class="choice"><b>c</b> Adding the API key to each request header</button>
-      <button type="button" class="choice" data-correct><b>d</b> Telling dlt how to ask for the next page</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Adding the API key to each request header</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> Telling dlt how to ask for the next page</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Saving the watermark between two separate runs</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Turning the rows into typed columns in DuckDB</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A paginator says where the next page cursor or page number is and how to send it. Types, state and the key are other parts of the setup.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_08">
       <legend>2. The schema contract has <code>&quot;data_type&quot;: &quot;freeze&quot;</code>. A new booking has <code>amount</code> set to <code>&quot;n/a&quot;</code> in a number column. What happens?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> The load stops, and nothing from it is loaded</button>
-      <button type="button" class="choice"><b>b</b> The value lands in a new column called <code>amount__v_text</code></button>
-      <button type="button" class="choice"><b>c</b> Only that one row is skipped, and the others are loaded</button>
-      <button type="button" class="choice"><b>d</b> The value is stored as zero, and a warning is printed</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The value lands in a new column called <code>amount__v_text</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> The load stops, and nothing from it is loaded</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> Only that one row is skipped, and the others are loaded</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The value is stored as zero, and a warning is printed</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>freeze</code> stops the whole load. The default <code>evolve</code> would create <code>amount__v_text</code>, and <code>discard_row</code> would skip only that row.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="dlt_cursors.html"><span>&larr; Previous</span> dlt remembers the cursor</a><a rel="next" href="../stage8/running_in_production.html"><span>Next &rarr;</span> A pipeline that runs without you</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/dlt_basics.html"></i><i data-page="stage7/dlt_cursors.html"></i><i data-page="stage7/dlt_sources_and_contracts.html" class="here"></i></span> <span>Stage 7 — The same pipeline with dlt<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="dlt_cursors.html">&larr; previous<span class="sr">: dlt remembers the cursor</span></a>
+    <a class="btn hand" rel="next" href="../stage8/running_in_production.html"><span>next:</span> A pipeline that runs without you</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -268,7 +286,7 @@ uv run ingestion-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

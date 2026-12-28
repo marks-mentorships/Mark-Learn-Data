@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A pipeline that survives | Learn Data</title>
+<meta name="description" content="You have built each part. Now put them in an order that survives a crash at any line. flush() returning does not prove that the broker stored the DLQ...">
+<meta property="og:title" content="A pipeline that survives | Learn Data">
+<meta property="og:description" content="You have built each part. Now put them in an order that survives a crash at any line. flush() returning does not prove that the broker stored the DLQ...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/streaming/lessons/stage9/pipeline_design.html">
+<meta property="og:image" content="https://marklearndata.com/comics/streaming/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Streaming.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/streaming/lessons/stage9/pipeline_design.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 20 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Streaming</a> / lesson 20 of 20</nav>
   <article>
 <h1>A pipeline that survives</h1>
 <p>You have built each part. Now put them in an order that survives a crash at any line.</p>
@@ -81,7 +94,7 @@
 <li>In one transaction, write the events and the windows.</li>
 <li>Commit the offsets.</li>
 </ol>
-<p><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/pipeline_design/whole_pipeline.webp"><img alt="The pipeline: a topic with 3 partitions, decode, a branch down to the DLQ, a DuckDB file holding events and window_revenue, and last the committed offsets. Three lightning marks show places where a crash leads to a repeat that does no harm." src="../../images/stage9/pipeline_design/whole_pipeline.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p><code>flush()</code> returning does not prove that the broker stored the DLQ message. In a real job, pass <code>on_delivery</code> and do not commit offsets if a DLQ message failed.</p>
 <p>DuckDB has one trap here. <code>executemany</code> with an empty list raises <code>InvalidInputException</code>. A batch of only bad messages has no rows, so guard the call:</p>
 <pre><code class="language-python">if rows:
@@ -184,14 +197,18 @@ demo-pipeline  0          10            0               INVALID_OPERATION: seeki
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="batch_or_stream.html"><span>&larr; Previous</span> When batch is the better answer</a><a rel="next" href="../../../terraform/index.html"><span>Next course &rarr;</span> Terraform</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/batch_or_stream.html"></i><i data-page="stage9/pipeline_design.html" class="here"></i></span> <span>Stage 9 — Batch or stream<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="batch_or_stream.html">&larr; previous<span class="sr">: When batch is the better answer</span></a>
+    <a class="btn hand" rel="next" href="../../../terraform/index.html"><span>next course:</span> Terraform</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -212,7 +229,7 @@ demo-pipeline  0          10            0               INVALID_OPERATION: seeki
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

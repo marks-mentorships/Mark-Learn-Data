@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Processes: ps, kill, Ctrl-C and top | Learn Data</title>
+<meta name="description" content="When you open a program, your computer starts a process: one running copy of that program. Your browser is a process. So is every command you type, while it...">
+<meta property="og:title" content="Processes: ps, kill, Ctrl-C and top | Learn Data">
+<meta property="og:description" content="When you open a program, your computer starts a process: one running copy of that program. Your browser is a process. So is every command you type, while it...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage4/processes.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage4/processes.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 18 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 18 of 36</nav>
   <article>
 <h1>Processes: <code>ps</code>, <code>kill</code>, Ctrl-C and <code>top</code></h1>
 <h2>What is a process?</h2>
@@ -53,14 +66,14 @@
 </code></pre>
 <p><code>sleep 300</code> just waits for 300 seconds. The prompt disappears. Press <strong>Ctrl + C</strong>. The prompt returns.</p>
 <p>On a Mac this is the <strong>Control</strong> key, not <strong>Cmd</strong>. (Cmd + C copies text, as normal.)</p>
-<p><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/02_ctrl_c.webp"><img alt="A stuck sleep 300 with no prompt, the Ctrl plus C keys, and the same window with ^C and the prompt back." src="../../images/stage4/processes/02_ctrl_c.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>See processes: <code>ps</code></h2>
 <pre><code class="language-bash">$ ps
   PID TTY           TIME CMD
  4210 ttys001    0:00.05 -zsh
  4488 ttys001    0:00.00 ps
 </code></pre>
-<p><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/01_pid.webp"><img alt="Output of ps with the PID column highlighted, and labels showing that the rows are the shell and the ps command itself." src="../../images/stage4/processes/01_pid.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>By itself <code>ps</code> only shows the processes in your current window. To see everything running on the computer:</p>
 <pre><code class="language-bash">$ ps aux
 </code></pre>
@@ -74,7 +87,7 @@ sam  5133  0.0  0.0  ... grep sleep
 <pre><code class="language-bash">$ pgrep sleep
 5120
 </code></pre>
-<p><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/03_ps_grep.webp"><img alt="The lines of ps aux flow through grep sleep, leaving the sleep 300 line with PID 5120 and the grep line itself, then pgrep sleep prints just 5120." src="../../images/stage4/processes/03_ps_grep.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>Stop a process by PID: <code>kill</code></h2>
 <p>Open a <strong>second</strong> terminal window. In the first one run <code>sleep 300</code> again. In the second:</p>
 <pre><code class="language-bash">$ pgrep sleep
@@ -82,7 +95,7 @@ sam  5133  0.0  0.0  ... grep sleep
 $ kill 5120
 </code></pre>
 <p>Back in the first window: it prints <code>Terminated</code> and the prompt returns.</p>
-<p><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/04_kill.webp"><img alt="Window 2 runs pgrep sleep and kill 5120, and window 1 shows Terminated. Below, kill asks nicely and kill -9 forces it as a last resort." src="../../images/stage4/processes/04_kill.webp" width="2000" height="1000" loading="lazy"></a></p>
 <p><code>kill</code> sends a polite “please stop” (signal <strong>TERM</strong>). A stuck program may ignore it. The forceful version cannot be ignored:</p>
 <pre><code class="language-bash">$ kill -9 5120
 </code></pre>
@@ -96,7 +109,7 @@ $ kill 5120
 [1] 5201
 </code></pre>
 <p><code>5201</code> is the PID. You can now keep typing. <code>jobs</code> lists background jobs in this window. <code>kill %1</code> stops job number 1.</p>
-<p><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/05_background.webp"><img alt="A foreground sleep 300 with no prompt next to sleep 300 &amp; which prints [1] 5201 and gives the prompt back, with a waving stick figure." src="../../images/stage4/processes/05_background.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Watch live: <code>top</code></h2>
 <pre><code class="language-bash">$ top
 </code></pre>
@@ -132,7 +145,7 @@ $ kill 5120
 </tr>
 </tbody>
 </table>
-<p><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/processes/06_top.webp"><img alt="A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory." src="../../images/stage4/processes/06_top.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>On WSL, <code>top</code> only shows Linux processes. Windows programs are not in the list. Use Task Manager (Ctrl + Shift + Esc) for those.</p>
 <h2>Cheat sheet</h2>
 <table>
@@ -182,28 +195,33 @@ $ kill 5120
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_05">
       <legend>1. A command is stuck and your prompt will not come back. What do you try first?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Ctrl + C</button>
-      <button type="button" class="choice"><b>b</b> Esc</button>
-      <button type="button" class="choice"><b>c</b> <code>clear</code>, then Enter</button>
-      <button type="button" class="choice"><b>d</b> Restart the computer</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> Ctrl + C</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Restart the computer</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> <code>clear</code>, then Enter</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Esc</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with <code>pgrep NAME</code> or <code>ps aux | grep NAME</code>, and <code>kill PID</code>. Use <code>kill -9</code> only when a plain <code>kill</code> fails.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="which_path.html"><span>&larr; Previous</span> which, $PATH and “command not found”</a><a rel="next" href="../stage5/rc_file.html"><span>Next &rarr;</span> Your shell’s settings file</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/chmod_run_script.html"></i><i data-page="stage4/which_path.html"></i><i data-page="stage4/processes.html" class="here"></i></span> <span>Stage 4 — Permissions &amp; Processes<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="which_path.html">&larr; previous<span class="sr">: which, $PATH and “command not found”</span></a>
+    <a class="btn hand" rel="next" href="../stage5/rc_file.html"><span>next:</span> Your shell’s settings file</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -224,7 +242,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

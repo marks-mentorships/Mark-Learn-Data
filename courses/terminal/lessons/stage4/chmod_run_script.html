@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Permissions: chmod and running scripts | Learn Data</title>
+<meta name="description" content="A script is a text file full of terminal commands. Instead of typing five commands every day, you save them in one file and run the file. Script files...">
+<meta property="og:title" content="Permissions: chmod and running scripts | Learn Data">
+<meta property="og:description" content="A script is a text file full of terminal commands. Instead of typing five commands every day, you save them in one file and run the file. Script files...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage4/chmod_run_script.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage4/chmod_run_script.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 16 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 16 of 36</nav>
   <article>
 <h1>Permissions: <code>chmod</code> and running scripts</h1>
 <h2>What is a script?</h2>
@@ -85,7 +98,7 @@
   owner (you): read and write
 </code></pre>
 <p>A dash <code>-</code> means “not allowed”. Here nobody has an <code>x</code>, so nobody can run the file.</p>
-<p><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/chmod_run_script/01_rwx_split.webp"><img alt="Ten boxes show -rw-r--r-- split into the ignored first dash, then owner (read and write), group (read only) and others (read only), with a circle on the missing x." src="../../images/stage4/chmod_run_script/01_rwx_split.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Turn on <code>x</code>: <code>chmod</code></h2>
 <p><code>chmod</code> means “change mode”.</p>
 <pre><code class="language-bash">$ chmod +x script.sh
@@ -93,7 +106,7 @@ $ ls -l script.sh
 -rwxr-xr-x  1 sam  staff  170 Dec  1 10:00 script.sh
 </code></pre>
 <p>Now there are <code>x</code> letters. The file can run.</p>
-<p><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/chmod_run_script/02_chmod_before_after.webp"><img alt="A row of permission boxes before chmod +x reads -rw-r--r--, an arrow labeled chmod +x script.sh leads to a highlighted row reading -rwxr-xr-x." src="../../images/stage4/chmod_run_script/02_chmod_before_after.webp" width="2000" height="900" loading="lazy"></a></p>
 <h3>The number version</h3>
 <p>You will also see <code>chmod 755 script.sh</code>. Each digit is one group (owner, group, others). Add up: read = 4, write = 2, execute = 1.</p>
 <table>
@@ -128,12 +141,12 @@ $ ls -l script.sh
 </tbody>
 </table>
 <p>So <code>755</code> means: owner can do everything, everyone else can read and run. <code>644</code> is a normal text file. For this course, <code>chmod +x</code> and <code>chmod 755</code> give the same result.</p>
-<p><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/chmod_run_script/03_numbers.webp"><img alt="Permission 755 split into owner 7 = rwx (4+2+1), group 5 = r-x and others 5 = r-x, with 644 shown below as rw- r-- r--." src="../../images/stage4/chmod_run_script/03_numbers.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Run a script: <code>./</code></h2>
 <pre><code class="language-bash">$ ./script.sh
 </code></pre>
 <p>Why the <code>./</code>? The <code>.</code> means “this folder”. Typing just <code>script.sh</code> would make the terminal search its list of known programs (you will learn about it in the next lesson) and it will not find your file. <code>./script.sh</code> says “the file called script.sh, in this exact folder”.</p>
-<p><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/chmod_run_script/04_dot_slash.webp"><img alt="Left: typing script.sh makes the terminal search PATH folders and find nothing. Right: typing ./script.sh looks in this folder and runs the script." src="../../images/stage4/chmod_run_script/04_dot_slash.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Error messages: Mac vs Windows (WSL)</h2>
 <p>If you forget <code>chmod</code>, the error differs on each system. Both mean the same thing:</p>
 <table>
@@ -173,7 +186,7 @@ $ ls -l script.sh
 </tr>
 </tbody>
 </table>
-<p><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage4/chmod_run_script/05_errors_mac_wsl.webp"><img alt="Mac and WSL error messages side by side for forgetting chmod and for forgetting the ./, with the fix for each." src="../../images/stage4/chmod_run_script/05_errors_mac_wsl.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Check the mode with a number</h2>
 <p>The number form is handy for checking. The command differs:</p>
 <pre><code class="language-bash"># Mac
@@ -205,36 +218,41 @@ $ stat -c "%a" script.sh
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_01">
       <legend>1. You run <code>./deploy.sh</code> and see <code>permission denied</code>. What is the most likely fix?</legend>
-      <button type="button" class="choice"><b>a</b> Run it again with <code>sudo ./deploy.sh</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>chmod +x deploy.sh</code></button>
-      <button type="button" class="choice"><b>c</b> <code>chmod 644 deploy.sh</code></button>
-      <button type="button" class="choice"><b>d</b> Rename it to <code>deploy.command</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>chmod +x deploy.sh</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>chmod 644 deploy.sh</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Run it again with <code>sudo ./deploy.sh</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Rename it to <code>deploy.command</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> A new file is not allowed to run. <code>chmod +x</code> switches on the execute permission (the <code>x</code> you see in <code>ls -l</code>). On Mac you see <code>zsh: permission denied: ./deploy.sh</code>, on WSL <code>bash: ./deploy.sh: Permission denied</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage4_02">
       <legend>2. What does the mode <code>755</code> mean?</legend>
-      <button type="button" class="choice"><b>a</b> Everyone can read, write and run the file, including other users</button>
-      <button type="button" class="choice"><b>b</b> Owner can read and run. Everyone else can read, write and run</button>
-      <button type="button" class="choice" data-correct><b>c</b> Owner can read, write and run. Everyone else can read and run</button>
-      <button type="button" class="choice"><b>d</b> The file is 755 bytes large</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Everyone can read, write and run the file, including other users</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Owner can read, write and run. Everyone else can read and run</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Owner can read and run. Everyone else can read, write and run</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> The file is 755 bytes large</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). <code>chmod 777</code> lets everyone read, write and run, which is almost never a good idea.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage3/pipes.html"><span>&larr; Previous</span> Pipes: chain commands with |</a><a rel="next" href="which_path.html"><span>Next &rarr;</span> which, $PATH and “command not found”</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage4/chmod_run_script.html" class="here"></i><i data-page="stage4/which_path.html"></i><i data-page="stage4/processes.html"></i></span> <span>Stage 4 — Permissions &amp; Processes<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage3/pipes.html">&larr; previous<span class="sr">: Pipes: chain commands with |</span></a>
+    <a class="btn hand" rel="next" href="which_path.html"><span>next:</span> which, $PATH and “command not found”</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -255,7 +273,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reruns and backfills | Learn Data</title>
+<meta name="description" content="A run failed last night. Or Linh wants the whole quarter loaded today. Both mean: run days again, or run many days. Booking 44 shows the upsert. On 4 January...">
+<meta property="og:title" content="Reruns and backfills | Learn Data">
+<meta property="og:description" content="A run failed last night. Or Linh wants the whole quarter loaded today. Both mean: run days again, or run many days. Booking 44 shows the upsert. On 4 January...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/capstone/lessons/stage6/reruns_and_backfills.html">
+<meta property="og:image" content="https://marklearndata.com/comics/capstone/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Capstone.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/capstone/lessons/stage6/reruns_and_backfills.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 14 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Capstone</a> / lesson 14 of 20</nav>
   <article>
 <h1>Reruns and backfills</h1>
 <p>A run failed last night. Or Linh wants the whole quarter loaded today. Both mean: run days again, or run many days.</p>
@@ -76,7 +89,7 @@ requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8
 <p>Days 1 to 5 are in. Day 6 is logged as <code>failed</code>. Days 7 to 10 were not tried, and no models were built. Start the API, then start again from the day that failed:</p>
 <pre><code class="language-bash">uv run python -m pipeline.backfill --from 2020-01-06 --to 2020-01-10
 </code></pre>
-<p><img alt="A calendar of 1 to 10 January. Days 1 to 5 succeeded, day 6 failed, days 7 to 10 were not tried. The next command starts again at 6 January." src="../../images/stage6/reruns_and_backfills/01_start_again.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage6/reruns_and_backfills/01_start_again.webp"><img alt="A calendar of 1 to 10 January. Days 1 to 5 succeeded, day 6 failed, days 7 to 10 were not tried. The next command starts again at 6 January." src="../../images/stage6/reruns_and_backfills/01_start_again.webp" width="2000" height="900" loading="lazy"></a></p>
 <p>Starting again from 1 January also works. It only takes longer.</p>
 <h2>Three queries for the morning</h2>
 <p>To run a query, save it in a file in <code>stack/</code>, for example <code>runs.sql</code>, and run:</p>
@@ -145,14 +158,18 @@ order by d.date_day
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="what_a_runner_does.html"><span>&larr; Previous</span> What a runner does</a><a rel="next" href="../stage7/airflow_minimum.html"><span>Next &rarr;</span> The Airflow you need for this project</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage6/what_a_runner_does.html"></i><i data-page="stage6/reruns_and_backfills.html" class="here"></i></span> <span>Stage 6 — The daily run<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="what_a_runner_does.html">&larr; previous<span class="sr">: What a runner does</span></a>
+    <a class="btn hand" rel="next" href="../stage7/airflow_minimum.html"><span>next:</span> The Airflow you need for this project</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -173,7 +190,7 @@ order by d.date_day
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

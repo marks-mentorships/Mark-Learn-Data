@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tests with pytest | Learn Data</title>
+<meta name="description" content="You ran code and looked at the output. That works once. A test is code that checks your code, so you can check it again after every change. A test is a...">
+<meta property="og:title" content="Tests with pytest | Learn Data">
+<meta property="og:description" content="You ran code and looked at the output. That works once. A test is code that checks your code, so you can check it again after every change. A test is a...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/python/lessons/stage8/testing.html">
+<meta property="og:image" content="https://marklearndata.com/comics/python/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Python for data.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/python/lessons/stage8/testing.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Python for data</a> / lesson 19 of 21</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Python for data</a> / lesson 19 of 21</nav>
   <article>
 <h1>Tests with pytest</h1>
 <p>You ran code and looked at the output. That works once. A <strong>test</strong> is code that checks your code, so you can check it again after every change.</p>
@@ -111,7 +124,7 @@ FAILED workspace/test_nights.py::test_a_week_gets_the_discount - assert 0 == 10
 </ul>
 <p>A test with 30 nights would still pass with <code>&gt; 7</code>. It cannot see the mistake.</p>
 <p>The refund rule in your exercise has two edges. Each one needs a value on both sides.</p>
-<p><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/testing/01_refund_edges.webp"><img alt="A number line of days before check-in. Below 7 days the refund is 0%, from 7 to 13 days it is 50%, from 14 days it is 100%. Test points sit on 6, 7, 13 and 14." src="../../images/stage8/testing/01_refund_edges.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Expect an error</h2>
 <p>Sometimes the right behaviour is an error. <code>pytest.raises</code> passes only when the code inside the block raises that error. Save this as <code>workspace/test_more.py</code>:</p>
 <pre><code class="language-python">import pytest
@@ -169,52 +182,57 @@ def test_file_has_two_bookings(tmp_path):
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_01">
       <legend>1. You run <code>pytest</code> in a folder. Which file and function does it collect by default?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>test_price.py</code> with <code>def test_total():</code></button>
-      <button type="button" class="choice"><b>b</b> <code>price_test_cases.py</code> with <code>def test_total():</code></button>
-      <button type="button" class="choice"><b>c</b> <code>test_price.py</code> with <code>def check_total():</code></button>
-      <button type="button" class="choice"><b>d</b> <code>price.py</code> with <code>def test_total():</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> <code>test_price.py</code> with <code>def check_total():</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> <code>test_price.py</code> with <code>def test_total():</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>price.py</code> with <code>def test_total():</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>price_test_cases.py</code> with <code>def test_total():</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> By default pytest reads files named <code>test_*.py</code> or <code>*_test.py</code>, and runs the functions whose names start with <code>test</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_02">
       <legend>2. <code>discount_percent(7)</code> returns <code>0</code>. What does pytest show for <code>assert discount_percent(7) == 10</code>?</legend>
-      <button type="button" class="choice"><b>a</b> Nothing, and the test counts as passed</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>E assert 0 == 10</code>, and the test fails</button>
-      <button type="button" class="choice"><b>c</b> A warning, and the test is skipped</button>
-      <button type="button" class="choice"><b>d</b> <code>0</code>, and pytest stops all other tests</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>E assert 0 == 10</code>, and the test fails</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Nothing, and the test counts as passed</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>0</code>, and pytest stops all other tests</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> A warning, and the test is skipped</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A false <code>assert</code> fails the test. pytest shows both values on lines that start with <code>E</code>, then goes on with the other tests.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_03">
       <legend>3. A guest gets everything back from 14 days before check-in. Why test 13 and 14 days, not only 30?</legend>
-      <button type="button" class="choice"><b>a</b> pytest needs two or more values per function</button>
-      <button type="button" class="choice"><b>b</b> Small numbers make the tests run much faster</button>
-      <button type="button" class="choice" data-correct><b>c</b> A wrong <code>&gt;</code> or <code>&gt;=</code> shows only at the edge</button>
-      <button type="button" class="choice"><b>d</b> 30 days is not a valid input for the rule</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> 30 days is not a valid input for the rule</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> A wrong <code>&gt;</code> or <code>&gt;=</code> shows only at the edge</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Small numbers make the tests run much faster</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> pytest needs two or more values per function</button>
       <p class="why" tabindex="-1" hidden><strong></strong> With 30 days, <code>&gt; 14</code> and <code>&gt;= 14</code> give the same answer. Only day 14 tells them apart.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_04">
       <legend>4. When does a test with <code>with pytest.raises(ValueError):</code> pass?</legend>
-      <button type="button" class="choice"><b>a</b> When the block finishes without any error</button>
-      <button type="button" class="choice"><b>b</b> When the block raises any error at all</button>
-      <button type="button" class="choice"><b>c</b> When the block returns the text <code>ValueError</code></button>
-      <button type="button" class="choice" data-correct><b>d</b> When the block raises a <code>ValueError</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> When the block returns the text <code>ValueError</code></button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> When the block raises a <code>ValueError</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> When the block finishes without any error</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> When the block raises any error at all</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The test expects that error. No error fails the test, and a different kind of error fails it too.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage7/pages_and_retries.html"><span>&larr; Previous</span> Pages and retries</a><a rel="next" href="uv_projects.html"><span>Next &rarr;</span> A project of your own with uv</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/testing.html" class="here"></i><i data-page="stage8/uv_projects.html"></i><i data-page="stage8/command_line_scripts.html"></i></span> <span>Stage 8 — A tested script<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage7/pages_and_retries.html">&larr; previous<span class="sr">: Pages and retries</span></a>
+    <a class="btn hand" rel="next" href="uv_projects.html"><span>next:</span> A project of your own with uv</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_python
 cd learn_python
 uv run python-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_python">learn_python on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -235,7 +253,7 @@ uv run python-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

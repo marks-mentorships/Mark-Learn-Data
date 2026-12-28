@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Break a metric into branches | Learn Data</title>
+<meta name="description" content="Linh asks: “Revenue was 1,333,160 in January and 1,200,000 in March. Why?” A total cannot answer that. It tells you that revenue fell 10%. It does not tell...">
+<meta property="og:title" content="Break a metric into branches | Learn Data">
+<meta property="og:description" content="Linh asks: “Revenue was 1,333,160 in January and 1,200,000 in March. Why?” A total cannot answer that. It tells you that revenue fell 10%. It does not tell...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/lessons/stage3/metric_trees.html">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/lessons/stage3/metric_trees.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 7 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Dashboards and metrics</a> / lesson 7 of 19</nav>
   <article>
 <h1>Break a metric into branches</h1>
 <h2>Why did it move?</h2>
@@ -54,7 +67,7 @@
 <li><strong>conversion</strong>: paid bookings divided by visits</li>
 <li><strong>average booking value</strong>: paid revenue divided by paid bookings</li>
 </ul>
-<p><img alt="A metric tree for January to March 2026. Paid revenue fell 10.0 percent. Under it, visits rose 4.9 percent, conversion fell 10.1 percent and is highlighted, and average booking value fell 4.5 percent. Conversion splits into four channels: social fell 11.6 percent, direct 11.0, search 9.9 and partner 8.7." src="../../images/stage3/metric_trees/01_revenue_tree.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/metric_trees/01_revenue_tree.webp"><img alt="A metric tree for January to March 2026. Paid revenue fell 10.0 percent. Under it, visits rose 4.9 percent, conversion fell 10.1 percent and is highlighted, and average booking value fell 4.5 percent. Conversion splits into four channels: social fell 11.6 percent, direct 11.0, search 9.9 and partner 8.7." src="../../images/stage3/metric_trees/01_revenue_tree.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>The parts must multiply back exactly</h2>
 <p>Write the tree out as divisions:</p>
 <pre><code>visits × (bookings / visits) × (revenue / bookings)
@@ -232,60 +245,65 @@ ORDER BY month, status;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_01">
       <legend>1. Visits times conversion times average booking value gives a number that is not the revenue. What is the likely cause?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Two branches use different filters for their bookings</button>
-      <button type="button" class="choice"><b>b</b> The three branches have three different units of measure</button>
-      <button type="button" class="choice"><b>c</b> A metric tree is only ever a rough estimate of the total</button>
-      <button type="button" class="choice"><b>d</b> Visits went up while conversion went down in that month</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> A metric tree is only ever a rough estimate of the total</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Visits went up while conversion went down in that month</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The three branches have three different units of measure</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> Two branches use different filters for their bookings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>visits × (bookings / visits) × (revenue / bookings)</code> cancels to <code>revenue</code>. Apart from rounding, it can only fail when the parts are not built from the same rows. A tree that multiplies back can still be wrong, so also check the top number.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_02">
       <legend>2. Conversion goes from 5% to 4%. What is the relative change?</legend>
-      <button type="button" class="choice"><b>a</b> A fall of 1 percent</button>
-      <button type="button" class="choice" data-correct><b>b</b> A fall of 20 percent</button>
-      <button type="button" class="choice"><b>c</b> A fall of 25 percent</button>
-      <button type="button" class="choice"><b>d</b> A fall of 80 percent</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> A fall of 80 percent</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> A fall of 1 percent</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> A fall of 25 percent</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> A fall of 20 percent</button>
       <p class="why" tabindex="-1" hidden><strong></strong> (4 - 5) / 5 is a fall of 20 percent. In absolute terms it is 1 percentage point.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_03">
       <legend>3. Visits changed by +2%, conversion by -15% and average booking value by -3%. Which branch do you split next?</legend>
-      <button type="button" class="choice"><b>a</b> Visits, the largest count</button>
-      <button type="button" class="choice"><b>b</b> Booking value, it is money</button>
-      <button type="button" class="choice" data-correct><b>c</b> Conversion, it moved most</button>
-      <button type="button" class="choice"><b>d</b> Revenue, at the top again</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Visits, the largest count</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Revenue, at the top again</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Booking value, it is money</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> Conversion, it moved most</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Follow the branch with the largest relative change. Then split it by a dimension.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_04">
       <legend>4. The tree shows that social conversion fell. What does this tell you?</legend>
-      <button type="button" class="choice"><b>a</b> The reason social visitors stopped booking</button>
-      <button type="button" class="choice"><b>b</b> That the social campaign should be stopped</button>
-      <button type="button" class="choice"><b>c</b> That other channels caused the social fall</button>
-      <button type="button" class="choice" data-correct><b>d</b> Where to look, but not why it happened</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> Where to look, but not why it happened</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> That other channels caused the social fall</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The reason social visitors stopped booking</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> That the social campaign should be stopped</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A tree shows where a number moved. To learn why, you need more data or you need to ask people.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_08">
       <legend>5. Why split conversion by channel after the tree points to conversion?</legend>
-      <button type="button" class="choice"><b>a</b> To make the three branches add up to the revenue</button>
-      <button type="button" class="choice"><b>b</b> To replace the total with an average of channels</button>
-      <button type="button" class="choice"><b>c</b> To turn conversion into an additive metric again</button>
-      <button type="button" class="choice" data-correct><b>d</b> To see if one channel or all of them moved</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> To replace the total with an average of channels</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> To make the three branches add up to the revenue</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> To turn conversion into an additive metric again</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> To see if one channel or all of them moved</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The split can show one channel behind the change, or a change spread across all of them. Both answers are useful.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/compare_periods.html"><span>&larr; Previous</span> Compare periods fairly</a><a rel="next" href="guardrails.html"><span>Next &rarr;</span> Input metrics, output metrics and guardrails</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/metric_trees.html" class="here"></i><i data-page="stage3/guardrails.html"></i></span> <span>Stage 3 — Metric trees<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage2/compare_periods.html">&larr; previous<span class="sr">: Compare periods fairly</span></a>
+    <a class="btn hand" rel="next" href="guardrails.html"><span>next:</span> Input metrics, output metrics and guardrails</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -306,7 +324,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

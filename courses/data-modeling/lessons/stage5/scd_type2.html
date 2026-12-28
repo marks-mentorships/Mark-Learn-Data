@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Type 2: rows with a lifetime | Learn Data</title>
+<meta name="description" content="A type 2 dimension has one row per listing and version. Here are the three versions of listing 8. You build this table in the next exercise. A version is...">
+<meta property="og:title" content="Type 2: rows with a lifetime | Learn Data">
+<meta property="og:description" content="A type 2 dimension has one row per listing and version. Here are the three versions of listing 8. You build this table in the next exercise. A version is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage5/scd_type2.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage5/scd_type2.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 12 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 12 of 20</nav>
   <article>
 <h1>Type 2: rows with a lifetime</h1>
 <h2>New columns</h2>
@@ -65,7 +78,7 @@ ORDER BY valid_from;
 │          15 │          8 │ entire home  │            900000 │ 2020-05-20 │ 9999-12-31 │ true       │
 └─────────────┴────────────┴──────────────┴───────────────────┴────────────┴────────────┴────────────┘
 </code></pre>
-<p><img alt="A timeline for listing 8 with three bars: 600,000 private room from 2019-10-26, 700,000 entire home from 2020-02-01, and 900,000 entire home from 2020-05-20 with an arrow to 9999-12-31. Each bar has a filled dot at its start. The first two bars have an open dot at their end, and the last one ends in an arrow." src="../../images/stage5/scd_type2/01_listing_8_timeline.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/scd_type2/01_listing_8_timeline.webp"><img alt="A timeline for listing 8 with three bars: 600,000 private room from 2019-10-26, 700,000 entire home from 2020-02-01, and 900,000 entire home from 2020-05-20 with an arrow to 9999-12-31. Each bar has a filled dot at its start. The first two bars have an open dot at their end, and the last one ends in an arrow." src="../../images/stage5/scd_type2/01_listing_8_timeline.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Half-open ranges</h2>
 <p>A version is valid from <code>valid_from</code> up to, but not including, <code>valid_to</code>. This is a <strong>half-open range</strong>. The next version starts on exactly that day, so there is no gap and no overlap.</p>
 <p>The test for one day <code>d</code> is:</p>
@@ -158,68 +171,73 @@ ORDER BY changed_on;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_04">
       <legend>1. Why does a type 2 dimension need a key of its own, such as <code>listing_key</code>?</legend>
-      <button type="button" class="choice"><b>a</b> The app deletes <code>listing_id</code> when a listing changes</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>listing_id</code> repeats, one time for each version</button>
-      <button type="button" class="choice"><b>c</b> DuckDB cannot join two tables on a column named <code>id</code></button>
-      <button type="button" class="choice"><b>d</b> A surrogate key stores the date of each change</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> A surrogate key stores the date of each change</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> DuckDB cannot join two tables on a column named <code>id</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>listing_id</code> repeats, one time for each version</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The app deletes <code>listing_id</code> when a listing changes</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A type 2 dimension has one row per listing and version. <code>listing_id</code> alone cannot tell two versions apart.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_05">
       <legend>2. Ranges are half-open. Which price is valid on 2020-03-01?</legend>
       <pre><code>| price | valid_from | valid_to   |
 | ----- | ---------- | ---------- |
 | 100   | 2020-01-01 | 2020-03-01 |
 | 150   | 2020-03-01 | 9999-12-31 |</code></pre>
-      <button type="button" class="choice"><b>a</b> 100 only</button>
-      <button type="button" class="choice" data-correct><b>b</b> 150 only</button>
-      <button type="button" class="choice"><b>c</b> Both 100 and 150</button>
-      <button type="button" class="choice"><b>d</b> No price at all</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> 100 only</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Both 100 and 150</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> No price at all</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> 150 only</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>valid_to</code> is not included, so the row with 100 ends before 2020-03-01. The row with 150 starts that day.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_06">
       <legend>3. How many rows does <code>WHERE DATE '2020-03-01' BETWEEN valid_from AND valid_to</code> return here?</legend>
       <pre><code>| price | valid_from | valid_to   |
 | ----- | ---------- | ---------- |
 | 100   | 2020-01-01 | 2020-03-01 |
 | 150   | 2020-03-01 | 9999-12-31 |</code></pre>
-      <button type="button" class="choice"><b>a</b> None</button>
-      <button type="button" class="choice"><b>b</b> One</button>
-      <button type="button" class="choice" data-correct><b>c</b> Two</button>
-      <button type="button" class="choice"><b>d</b> An error</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> None</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> An error</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> Two</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> One</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>BETWEEN</code> includes both ends. 2020-03-01 is the end of one version and the start of the next, so both match.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_07">
       <legend>4. The current version has NULL in <code>valid_to</code>. What does <code>WHERE valid_to &gt; DATE '2020-03-01'</code> do with that row?</legend>
-      <button type="button" class="choice"><b>a</b> Keeps it, as NULL counts as a late date</button>
-      <button type="button" class="choice"><b>b</b> Stops the query with a type error</button>
-      <button type="button" class="choice"><b>c</b> Keeps it, as NULL is not a real value</button>
-      <button type="button" class="choice" data-correct><b>d</b> Drops it, as the test gives NULL</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Keeps it, as NULL is not a real value</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Keeps it, as NULL counts as a late date</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Stops the query with a type error</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> Drops it, as the test gives NULL</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A comparison with NULL gives NULL, and <code>WHERE</code> keeps only true rows. Add <code>OR valid_to IS NULL</code>, or use <code>coalesce</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_08">
       <legend>5. A listing has changes on 2020-01-01 and 2020-03-01. What does <code>lead(changed_on) OVER (PARTITION BY listing_id ORDER BY changed_on)</code> return on the 2020-03-01 row, and what with <code>lead(changed_on, 1, DATE '9999-12-31')</code>?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> NULL, then 9999-12-31</button>
-      <button type="button" class="choice"><b>b</b> 2020-01-01, then 9999-12-31</button>
-      <button type="button" class="choice"><b>c</b> 9999-12-31, then NULL</button>
-      <button type="button" class="choice"><b>d</b> 2020-03-01, then 2020-03-01</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> 9999-12-31, then NULL</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> NULL, then 9999-12-31</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> 2020-03-01, then 2020-03-01</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> 2020-01-01, then 9999-12-31</button>
       <p class="why" tabindex="-1" hidden><strong></strong> There is no next row. <code>lead</code> returns NULL, unless its third argument gives a value to use instead.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="scd_types.html"><span>&larr; Previous</span> When a dimension changes</a><a rel="next" href="../stage6/as_of_joins.html"><span>Next &rarr;</span> Join a fact to the right version</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/scd_types.html"></i><i data-page="stage5/scd_type2.html" class="here"></i></span> <span>Stage 5 — Changing dimensions<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="scd_types.html">&larr; previous<span class="sr">: When a dimension changes</span></a>
+    <a class="btn hand" rel="next" href="../stage6/as_of_joins.html"><span>next:</span> Join a fact to the right version</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -240,7 +258,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

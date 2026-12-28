@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rows that change: the upsert | Learn Data</title>
+<meta name="description" content="User 5 books listing 2. That is booking 44. raw.bookings must hold one row per booking: its latest version. Append adds every row you receive. 4 January...">
+<meta property="og:title" content="Rows that change: the upsert | Learn Data">
+<meta property="og:description" content="User 5 books listing 2. That is booking 44. raw.bookings must hold one row per booking: its latest version. Append adds every row you receive. 4 January...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/capstone/lessons/stage2/upserts.html">
+<meta property="og:image" content="https://marklearndata.com/comics/capstone/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Capstone.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/capstone/lessons/stage2/upserts.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Capstone</a> / lesson 6 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Capstone</a> / lesson 6 of 20</nav>
   <article>
 <h1>Rows that change: the upsert</h1>
 <h2>Bookings change</h2>
@@ -80,7 +93,7 @@
 <p><strong>Replace all</strong> deletes the table and loads it again. Then you need the whole history every day, and it grows every day.</p>
 <h2>Upsert: insert or update by key</h2>
 <p>An <strong>upsert</strong> inserts a row when its key is new, and updates the row when the key exists. The key here is <code>booking_id</code>.</p>
-<p><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/upserts/01_upsert.webp"><img alt="raw.bookings before and after loading 5 January. Booking 44 changes from pending to paid and new bookings appear. The old pending version arriving again is crossed out, because it is older." src="../../images/stage2/upserts/01_upsert.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>The picture starts from an empty table and loads only these two days. 4 January gives 17 rows. 5 January sends 23 bookings: 3 are already in the table and 20 are new to it.</p>
 <h2>on conflict, line by line</h2>
 <pre><code class="language-sql">insert into b values (?, ?, ?)
@@ -180,14 +193,18 @@ with duckdb.connect("tx.duckdb") as con:
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="api_windows.html"><span>&larr; Previous</span> Pages, windows and retries</a><a rel="next" href="../stage3/dbt_minimum.html"><span>Next &rarr;</span> The dbt you need for this project</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/api_windows.html"></i><i data-page="stage2/upserts.html" class="here"></i></span> <span>Stage 2 — Ingest bookings from the API<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="api_windows.html">&larr; previous<span class="sr">: Pages, windows and retries</span></a>
+    <a class="btn hand" rel="next" href="../stage3/dbt_minimum.html"><span>next:</span> The dbt you need for this project</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -208,7 +225,7 @@ with duckdb.connect("tx.duckdb") as con:
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

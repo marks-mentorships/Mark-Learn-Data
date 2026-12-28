@@ -1,0 +1,21 @@
+{
+ "images/stage0/what_is_ingestion/01_extract_and_load.webp": "caa17957f799a31ae66f7e530c5289d92c811edcb693805ab1d684b9b0cdc9ea",
+ "images/stage0/the_booking_source/01_three_terminals.webp": "81392aee9e583731677dc3450d0e5481c431e4eb180b56eadd1def6f67c2d226",
+ "images/stage1/files_as_text/01_raw_then_staging.webp": "19e2b01daba28d32a13c78c4d1a52f0d19c30078cf3c13e82f8c519b18dcb5a8",
+ "images/stage1/json_files/01_many_files.webp": "9a2f07498074666ef1439dc09c4ea99cae5b847c8bd60475339987c8b4361b1d",
+ "images/stage2/http_requests/01_request_and_answer.webp": "2f4a7e71d1e7714caf628c56f97f53ceef89738fc341644050b4bd7a44580bd8",
+ "images/stage2/pagination/01_shift_and_cursor.webp": "623f9cd3a4d19c1bedc70439e3ba7d9be07e56ae740b2923c16a21419fe98630",
+ "images/stage3/when_requests_fail/01_growing_waits.webp": "f390faa3befdd3fbf5a914742a952b7bd597fd8993ecaa5a9f0c084099016c99",
+ "images/stage3/polite_clients/01_retry_loop.webp": "b8fbf05b3e2abcd9bd494e534e825a109309adf51c7439d2d9510d83e09f3859",
+ "images/stage4/full_or_incremental/01_two_trucks.webp": "cf2c932aa3be67acaf2d5d05fa47e46f42ae9dd5ba66676f40e670896048b7f3",
+ "images/stage4/cursors_and_state/01_tie_on_watermark.webp": "22f3a11d08d768410196909c5498defb5b633003cf3487717b6b9f54d3b43e6c",
+ "images/stage5/idempotent_loads/01_append_or_merge.webp": "173cb8621ed837d42300c8fca22b8f9df239dbe03f44e0aaf8cc40fa07753473",
+ "images/stage5/late_and_deleted_rows/01_lookback.webp": "9b0a37834cca2f9c55e25a8f920ebb1676b68057007caee2c1dc0e72f2a7b1f3",
+ "images/stage6/schema_drift/01_two_shapes.webp": "162e4266b3a3c40ac34241b325fd9bb6b7eb21ccf5e91caff8b434f2df130dc4",
+ "images/stage6/contracts_and_quarantine/01_the_gate.webp": "4c4dac4ceb83b016ddb9a2d83dc887444c4194f261c334e7b7ce588a5e99e48d",
+ "images/stage7/dlt_basics/01_one_booking_two_tables.webp": "ed3403df32bf3bf610ebc3d2aebec28436658a3de9029ddf5ea15a48ec386bab",
+ "images/stage7/dlt_cursors/01_the_loop.webp": "d94a8d1ded2ea565ae8cf0baef737616feef0a52e08d4086851333fd2c516658",
+ "images/stage7/dlt_sources_and_contracts/01_config_to_api.webp": "2f6c696b63a9ce6ec1ed8e34e3301e77921d75f928763207ac7a01511decac64",
+ "images/stage8/running_in_production/01_missed_day.webp": "8c00ba1c5b79505149f0da4f4cd38158921d547e71705cebd86caacf1339f463",
+ "images/stage8/choosing_a_tool/01_control_and_cost.webp": "95da90708e530629834ea146a2a04ae502fd77bacd2c070835c5e3efb922406d"
+}

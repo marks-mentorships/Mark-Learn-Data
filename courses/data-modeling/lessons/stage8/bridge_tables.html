@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bridge tables | Learn Data</title>
+<meta name="description" content="A listing has several amenities. An amenity belongs to many listings. This is a many-to-many relationship. One column in the listing dimension cannot hold...">
+<meta property="og:title" content="Bridge tables | Learn Data">
+<meta property="og:description" content="A listing has several amenities. An amenity belongs to many listings. This is a many-to-many relationship. One column in the listing dimension cannot hold...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage8/bridge_tables.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage8/bridge_tables.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 18 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 18 of 20</nav>
   <article>
 <h1>Bridge tables</h1>
 <p>So far each booking points at exactly one row of each dimension. Some relationships are not like that.</p>
@@ -106,7 +119,7 @@ WHERE EXISTS (
 <p><code>count(DISTINCT ...)</code> rescues a count. It does not rescue a sum of money. <code>EXISTS</code> works for both.</p>
 <h2>Weights</h2>
 <p>Sometimes the money must be shared. Then give each bridge row a <strong>weight</strong>: the part that belongs to that row. The weights of one listing must add up to 1. <code>sum(amount_vnd * weight)</code> then adds up to the total.</p>
-<p><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage8/bridge_tables/01_shared_listing.webp"><img alt="Listing 14 on the left, connected to three hosts on the right. An example amount of 1,000,000 VND is split: Quang Bui weight 0.5 gets 500,000, Nga Ho 0.3 gets 300,000, Duc Mai 0.2 gets 200,000." src="../../images/stage8/bridge_tables/01_shared_listing.webp" width="2000" height="1100" loading="lazy"></a></p>
 <p>Here are the hosts of listing 14. <code>share_pct</code> is a percentage.</p>
 <pre><code class="language-sql">SELECT * FROM app.listing_hosts WHERE listing_id = 14 ORDER BY share_pct DESC;
 </code></pre>
@@ -183,52 +196,57 @@ ORDER BY x.weight DESC;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_05">
       <legend>1. Which relationship needs a bridge?</legend>
-      <button type="button" class="choice"><b>a</b> Each booking has one guest, and a guest has many bookings</button>
-      <button type="button" class="choice" data-correct><b>b</b> A listing has many amenities, and each is in many listings</button>
-      <button type="button" class="choice"><b>c</b> Each listing is in exactly one city, and a city has many listings in it</button>
-      <button type="button" class="choice"><b>d</b> Each booking has one booking date</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Each booking has one booking date</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Each listing is in exactly one city, and a city has many listings in it</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Each booking has one guest, and a guest has many bookings</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> A listing has many amenities, and each is in many listings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> That relationship is many-to-many. A bridge holds one row per pair.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_06">
       <legend>2. Revenue by amenity adds up to more than the total revenue. Why?</legend>
-      <button type="button" class="choice"><b>a</b> Cancelled bookings are counted again, once for every amenity row</button>
-      <button type="button" class="choice"><b>b</b> The amenity names are not unique</button>
-      <button type="button" class="choice" data-correct><b>c</b> A booking appears once for each amenity of its listing</button>
-      <button type="button" class="choice"><b>d</b> The weights add up to more than 1</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The weights add up to more than 1</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> Cancelled bookings are counted again, once for every amenity row</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> The amenity names are not unique</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> A booking appears once for each amenity of its listing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The join to the bridge repeats a booking once per amenity. Each line is right, but the lines overlap.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_07">
       <legend>3. Three hosts share a listing with <code>share_pct</code> 50, 30 and 20. What must their weights add up to?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> 1</button>
-      <button type="button" class="choice"><b>b</b> 100</button>
-      <button type="button" class="choice"><b>c</b> 3</button>
-      <button type="button" class="choice"><b>d</b> It depends on the amount</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> 100</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> 3</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> 1</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> It depends on the amount</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A weight is a fraction of the whole: 0.5, 0.3 and 0.2. Together they make 1, so weighted amounts add up to the real total.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage8_08">
       <legend>4. A listing has wifi and a pool. It has 3 bookings. A query joins them to the amenity bridge, keeps <code>wifi</code> and <code>pool</code>, and runs <code>count(*)</code>. What does it return, and what would <code>EXISTS</code> count?</legend>
-      <button type="button" class="choice"><b>a</b> 3, and <code>EXISTS</code> counts 3</button>
-      <button type="button" class="choice"><b>b</b> 3, and <code>EXISTS</code> counts 6</button>
-      <button type="button" class="choice"><b>c</b> 6, and <code>EXISTS</code> counts 6</button>
-      <button type="button" class="choice" data-correct><b>d</b> 6, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> 3, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> 6, and <code>EXISTS</code> counts 3</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> 3, and <code>EXISTS</code> counts 6</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> 6, and <code>EXISTS</code> counts 6</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The join gives one row per booking and amenity: 3 times 2 is 6. <code>EXISTS</code> adds no rows, so it counts each booking once.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="conformed_dimensions.html"><span>&larr; Previous</span> Conformed dimensions</a><a rel="next" href="../stage9/one_big_table.html"><span>Next &rarr;</span> When one big table is fine</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage8/conformed_dimensions.html"></i><i data-page="stage8/bridge_tables.html" class="here"></i></span> <span>Stage 8 — Conformed dimensions and bridges<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="conformed_dimensions.html">&larr; previous<span class="sr">: Conformed dimensions</span></a>
+    <a class="btn hand" rel="next" href="../stage9/one_big_table.html"><span>next:</span> When one big table is fine</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -249,7 +267,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

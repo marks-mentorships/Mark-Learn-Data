@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>docker inspect and –format | Learn Data</title>
+<meta name="description" content="Docker stores many facts about each container: its state, its settings, its network. docker inspect shows all of them. --format picks out one. The answer is...">
+<meta property="og:title" content="docker inspect and –format | Learn Data">
+<meta property="og:description" content="Docker stores many facts about each container: its state, its settings, its network. docker inspect shows all of them. --format picks out one. The answer is...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/docker/lessons/stage2/inspect_format.html">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/docker/lessons/stage2/inspect_format.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,21 +41,22 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 6 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Docker</a> / lesson 6 of 20</nav>
   <article>
 <h1>docker inspect and –format</h1>
 <p>Docker stores many facts about each container: its state, its settings, its network. <code>docker inspect</code> shows all of them. <code>--format</code> picks out one.</p>
-<p><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/inspect_format/01_path_to_memory.webp"><img alt="A tree of the docker inspect output. The top splits into State, Config and HostConfig. A highlighted path goes from the top through HostConfig to Memory, and is written below as .HostConfig.Memory." src="../../images/stage2/inspect_format/01_path_to_memory.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Everything, as JSON</h2>
 <p>Start a web server with a memory limit:</p>
 <pre><code class="language-bash">docker run -d --name dlearn-web --memory 256m nginx:1.30.9-alpine
@@ -163,44 +176,49 @@ rm nginx.conf hello.html index.html
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_06">
       <legend>1. A container was started with <code>--memory 128m</code>. In which block of <code>docker inspect</code> is that limit?</legend>
-      <button type="button" class="choice"><b>a</b> <code>Config</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>HostConfig</code></button>
-      <button type="button" class="choice"><b>c</b> <code>State</code></button>
-      <button type="button" class="choice"><b>d</b> <code>NetworkSettings</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>NetworkSettings</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>State</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>HostConfig</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>Config</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>HostConfig</code> holds how your computer runs the container, limits included. The path is <code>.HostConfig.Memory</code>, in bytes.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_07">
       <legend>2. A container wrote a report and then stopped. What can <code>docker cp</code> do here that <code>docker exec</code> cannot?</legend>
-      <button type="button" class="choice"><b>a</b> Start the container again and keep it running</button>
-      <button type="button" class="choice"><b>b</b> Print the log that the main process wrote</button>
-      <button type="button" class="choice" data-correct><b>c</b> Copy the report out without starting it</button>
-      <button type="button" class="choice"><b>d</b> Turn the report file into a new image</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Copy the report out without starting it</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Turn the report file into a new image</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Start the container again and keep it running</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Print the log that the main process wrote</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>docker cp</code> works on running and stopped containers. <code>docker exec</code> only works on running ones.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_08">
       <legend>3. <code>docker inspect --format '{{.State.status}}' dlearn-web</code> fails. What is wrong?</legend>
-      <button type="button" class="choice"><b>a</b> The template needs double quotes around it</button>
-      <button type="button" class="choice"><b>b</b> <code>--format</code> only works on stopped containers</button>
-      <button type="button" class="choice"><b>c</b> The path must not start with a dot</button>
-      <button type="button" class="choice" data-correct><b>d</b> Names are case-sensitive: it is <code>Status</code></button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> Names are case-sensitive: it is <code>Status</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The template needs double quotes around it</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> The path must not start with a dot</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>--format</code> only works on stopped containers</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The names in the path must match the JSON exactly, capitals included: <code>{{.State.Status}}</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="logs_and_exec.html"><span>&larr; Previous</span> docker logs and docker exec</a><a rel="next" href="../stage3/ports_and_env.html"><span>Next &rarr;</span> Ports and environment variables</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/logs_and_exec.html"></i><i data-page="stage2/inspect_format.html" class="here"></i></span> <span>Stage 2 — Look inside: logs, exec, inspect<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="logs_and_exec.html">&larr; previous<span class="sr">: docker logs and docker exec</span></a>
+    <a class="btn hand" rel="next" href="../stage3/ports_and_env.html"><span>next:</span> Ports and environment variables</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -221,7 +239,7 @@ uv run docker-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

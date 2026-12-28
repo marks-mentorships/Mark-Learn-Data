@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test an app without a browser | Learn Data</title>
+<meta name="description" content="You can test a query with assert. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped. AppTest...">
+<meta property="og:title" content="Test an app without a browser | Learn Data">
+<meta property="og:description" content="You can test a query with assert. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped. AppTest...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/lessons/stage7/test_an_app.html">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/lessons/stage7/test_an_app.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,23 +41,24 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 16 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Dashboards and metrics</a> / lesson 16 of 19</nav>
   <article>
 <h1>Test an app without a browser</h1>
 <h2>AppTest</h2>
 <p>You can test a query with <code>assert</code>. A dashboard also has a title, numbers and filters. Clicking through them by hand after every change gets skipped.</p>
 <p><strong>AppTest</strong> is a part of Streamlit that runs an app in memory. No server starts and no browser opens. Your code reads the page and changes the widgets.</p>
-<p><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/test_an_app/01_script_and_app.webp"><img alt="A test script on the left sends three arrows to an app running in memory: 1 run, 2 select Da Nang in the city filter, 3 read the paid revenue, 316,520 dollars." src="../../images/stage7/test_an_app/01_script_and_app.webp" width="2000" height="1000" loading="lazy"></a></p>
 <pre><code class="language-python">from streamlit.testing.v1 import AppTest
 
 at = AppTest.from_file("app.py", default_timeout=30).run()
@@ -172,44 +185,49 @@ def test_with_the_check():
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_06">
       <legend>1. Which of these can AppTest NOT tell you?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Whether two chart labels overlap</button>
-      <button type="button" class="choice"><b>b</b> Which value the first metric shows</button>
-      <button type="button" class="choice"><b>c</b> Whether the app raised an exception</button>
-      <button type="button" class="choice"><b>d</b> Which choices a select box offers</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> Which choices a select box offers</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> Whether two chart labels overlap</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Which value the first metric shows</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> Whether the app raised an exception</button>
       <p class="why" tabindex="-1" hidden><strong></strong> AppTest runs the app in memory and does not draw the page. You have to look at the chart yourself.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_07">
       <legend>2. Why do you write <code>assert not at.exception</code> after a run?</legend>
-      <button type="button" class="choice"><b>a</b> Without it, AppTest does not run the app at all</button>
-      <button type="button" class="choice"><b>b</b> It clears the earlier error before the next run of the app</button>
-      <button type="button" class="choice" data-correct><b>c</b> An app error does not raise in your test by itself</button>
-      <button type="button" class="choice"><b>d</b> It makes the app stop at the first warning</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> An app error does not raise in your test by itself</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> It makes the app stop at the first warning</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> It clears the earlier error before the next run of the app</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Without it, AppTest does not run the app at all</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The error is stored in <code>at.exception</code>. Elements drawn before the crash are still there, so checks on them can pass on a broken app.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_08">
       <legend>3. You call <code>at.selectbox(key=&quot;city&quot;).select(&quot;Hue&quot;)</code> and nothing else. What does <code>at.metric[0].value</code> show?</legend>
-      <button type="button" class="choice"><b>a</b> The revenue for Hue</button>
-      <button type="button" class="choice"><b>b</b> An empty piece of text</button>
-      <button type="button" class="choice"><b>c</b> An error from AppTest</button>
-      <button type="button" class="choice" data-correct><b>d</b> The value from before</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> An empty piece of text</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The revenue for Hue</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> An error from AppTest</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> The value from before</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>.select()</code> only sets the value of the widget. The app runs again when you call <code>.run()</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="how_dashboards_break.html"><span>&larr; Previous</span> How dashboards break</a><a rel="next" href="../stage8/trust_signals.html"><span>Next &rarr;</span> What readers need to see</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/how_dashboards_break.html"></i><i data-page="stage7/test_an_app.html" class="here"></i></span> <span>Stage 7 — Test the numbers<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="how_dashboards_break.html">&larr; previous<span class="sr">: How dashboards break</span></a>
+    <a class="btn hand" rel="next" href="../stage8/trust_signals.html"><span>next:</span> What readers need to see</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -230,7 +248,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partitions, keys and order | Learn Data</title>
+<meta name="description" content="A topic is split into partitions. Each partition is a log of its own, with its own offsets. This page is about which message goes to which partition. One...">
+<meta property="og:title" content="Partitions, keys and order | Learn Data">
+<meta property="og:description" content="A topic is split into partitions. Each partition is a log of its own, with its own offsets. This page is about which message goes to which partition. One...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/streaming/lessons/stage3/partitions_and_keys.html">
+<meta property="og:image" content="https://marklearndata.com/comics/streaming/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Streaming.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/streaming/lessons/stage3/partitions_and_keys.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Streaming</a> / lesson 7 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Streaming</a> / lesson 7 of 20</nav>
   <article>
 <h1>Partitions, keys and order</h1>
 <p>A topic is split into <strong>partitions</strong>. Each partition is a log of its own, with its own offsets. This page is about which message goes to which partition.</p>
@@ -52,7 +65,7 @@
 <h2>The key decides the partition</h2>
 <p>A message can have a <strong>key</strong>. The producer turns the key into a partition number. The same key always gives the same partition, as long as the number of partitions and the producer’s settings stay the same.</p>
 <p>So if the key is the booking id, all events of one booking are in one partition, in the order they were sent.</p>
-<p><img alt="Six events of bookings 1006, 1005 and 1007 go into three partitions. Booking 1006 is in partition 0, 1007 in partition 1 and 1005 in partition 2, each in the order sent. A second panel shows key = city: partition 0 holds 88 messages, partition 1 none, partition 2 holds 285." src="../../images/stage3/partitions_and_keys/keys_and_partitions.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/partitions_and_keys/keys_and_partitions.webp"><img alt="Six events of bookings 1006, 1005 and 1007 go into three partitions. Booking 1006 is in partition 0, 1007 in partition 1 and 1005 in partition 2, each in the order sent. A second panel shows key = city: partition 0 holds 88 messages, partition 1 none, partition 2 holds 285." src="../../images/stage3/partitions_and_keys/keys_and_partitions.webp" width="2000" height="1150" loading="lazy"></a></p>
 <p>In Python the key is an argument of <code>produce()</code>, next to the value:</p>
 <pre><code class="language-python">producer.produce(topic, key=event["city"].encode(), value=json.dumps(event).encode())
 </code></pre>
@@ -154,14 +167,18 @@ EOF
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/event_design.html"><span>&larr; Previous</span> What goes in an event</a><a rel="next" href="partitioners.html"><span>Next &rarr;</span> How a key finds its partition</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/partitions_and_keys.html" class="here"></i><i data-page="stage3/partitioners.html"></i></span> <span>Stage 3 — Partitions and keys<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage2/event_design.html">&larr; previous<span class="sr">: What goes in an event</span></a>
+    <a class="btn hand" rel="next" href="partitioners.html"><span>next:</span> How a key finds its partition</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -182,7 +199,7 @@ EOF
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

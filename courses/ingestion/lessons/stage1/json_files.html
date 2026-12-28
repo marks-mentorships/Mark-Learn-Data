@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JSON, JSON Lines and folders of files | Learn Data</title>
+<meta name="description" content="The payment tool that Linh pays for drops one file per day into data/files. An has three of them, from 2020-01-10 to 2020-01-12. A JSON array is one big...">
+<meta property="og:title" content="JSON, JSON Lines and folders of files | Learn Data">
+<meta property="og:description" content="The payment tool that Linh pays for drops one file per day into data/files. An has three of them, from 2020-01-10 to 2020-01-12. A JSON array is one big...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/ingestion/lessons/stage1/json_files.html">
+<meta property="og:image" content="https://marklearndata.com/comics/ingestion/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Ingestion.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/ingestion/lessons/stage1/json_files.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Ingestion</a> / lesson 4 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Ingestion</a> / lesson 4 of 19</nav>
   <article>
 <h1>JSON, JSON Lines and folders of files</h1>
 <p>The payment tool that Linh pays for drops one file per day into <code>data/files</code>. An has three of them, from 2020-01-10 to 2020-01-12.</p>
@@ -113,7 +126,7 @@
 </code></pre>
 <p><code>now()</code> is the current time, so yours will be different. It is a <code>TIMESTAMP WITH TIME ZONE</code>, and the exercise accepts it as it is.</p>
 <h2>Two columns for every load</h2>
-<p><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.png" width="2000" height="1050" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/json_files/01_many_files.webp"><img alt="Three daily payment files with 39, 44 and 36 rows go into one raw_payments table. Each row keeps the file it came from in source_file and the time of the load in loaded_at." src="../../images/stage1/json_files/01_many_files.webp" width="2000" height="1050" loading="lazy"></a></p>
 <p>Add these two to every table you load:</p>
 <ul>
 <li><strong>source file</strong>: which file the row came from. When a number looks wrong, you know which file to open.</li>
@@ -146,52 +159,57 @@
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_05">
       <legend>1. A program adds one payment at a time to the end of a file. Why is JSON Lines easier for that than a JSON array?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Each line is a whole object, with no closing bracket to move</button>
-      <button type="button" class="choice"><b>b</b> JSON Lines stores every value on a line with its own fixed type</button>
-      <button type="button" class="choice"><b>c</b> A JSON array cannot hold an object nested inside another</button>
-      <button type="button" class="choice"><b>d</b> JSON Lines files are always compressed, so they stay small</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> JSON Lines stores every value on a line with its own fixed type</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> A JSON array cannot hold an object nested inside another</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> JSON Lines files are always compressed, so they stay small</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> Each line is a whole object, with no closing bracket to move</button>
       <p class="why" tabindex="-1" hidden><strong></strong> In JSON Lines you just write one more line. A JSON array ends with <code>]</code>, so a new object has to go before it. Both can hold nested objects.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_06">
       <legend>2. <code>method</code> is a STRUCT. A cash payment has no <code>last4</code> key. What does <code>method.last4</code> give for that row?</legend>
-      <button type="button" class="choice"><b>a</b> An error, because the key is missing on that line</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, and the row is still in the result</button>
-      <button type="button" class="choice"><b>c</b> An empty string, as for any missing text value</button>
-      <button type="button" class="choice"><b>d</b> The <code>last4</code> of the card payment on the line above</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The <code>last4</code> of the card payment on the line above</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> <code>NULL</code>, and the row is still in the result</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> An empty string, as for any missing text value</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> An error, because the key is missing on that line</button>
       <p class="why" tabindex="-1" hidden><strong></strong> DuckDB builds one STRUCT shape for the column. A key that a line does not have is <code>NULL</code> in that row.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_07">
       <legend>3. An's computer is in Hanoi (UTC+7). <code>read_json</code> gave <code>paid_at</code> the type <code>TIMESTAMP WITH TIME ZONE</code>, and one value is <code>2020-01-10T23:59:30Z</code>. What does <code>CAST(paid_at AS TIMESTAMP)</code> give?</legend>
-      <button type="button" class="choice"><b>a</b> <code>2020-01-10 23:59:30</code>, the UTC time</button>
-      <button type="button" class="choice"><b>b</b> <code>2020-01-10 16:59:30</code>, seven hours back</button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>2020-01-11 06:59:30</code>, the next day</button>
-      <button type="button" class="choice"><b>d</b> An error, because of the letter <code>Z</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> <code>2020-01-10 16:59:30</code>, seven hours back</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>2020-01-10 23:59:30</code>, the UTC time</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>2020-01-11 06:59:30</code>, the next day</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> An error, because of the letter <code>Z</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> A plain cast gives the local time of the computer, here seven hours ahead of UTC, so the payment lands on the wrong day. <code>paid_at AT TIME ZONE 'UTC'</code> gives <code>2020-01-10 23:59:30</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_08">
       <legend>4. Linh says one payment amount in the warehouse looks wrong. Three daily files were loaded. What tells An which file to open?</legend>
-      <button type="button" class="choice"><b>a</b> The <code>loaded_at</code> value, which is the same for all three</button>
-      <button type="button" class="choice"><b>b</b> The <code>payment_id</code>, which holds the date of the file</button>
-      <button type="button" class="choice"><b>c</b> The order of the rows, which always follows the files</button>
-      <button type="button" class="choice" data-correct><b>d</b> The <code>source_file</code> column, filled from <code>filename</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The <code>payment_id</code>, which holds the date of the file</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The <code>loaded_at</code> value, which is the same for all three</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>c</b> The <code>source_file</code> column, filled from <code>filename</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> The order of the rows, which always follows the files</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>filename = true</code> records the file for each row. <code>loaded_at</code> says when the load ran, not which file a row came from, and a table has no guaranteed row order.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="files_as_text.html"><span>&larr; Previous</span> CSV files are only text</a><a rel="next" href="../stage2/http_requests.html"><span>Next &rarr;</span> Requests, answers and status codes</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/files_as_text.html"></i><i data-page="stage1/json_files.html" class="here"></i></span> <span>Stage 1 — Load files<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="files_as_text.html">&larr; previous<span class="sr">: CSV files are only text</span></a>
+    <a class="btn hand" rel="next" href="../stage2/http_requests.html"><span>next:</span> Requests, answers and status codes</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_ingestion
 cd learn_ingestion
 uv run ingestion-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -212,7 +230,7 @@ uv run ingestion-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review, test, apply | Learn Data</title>
+<meta name="description" content="Alone, you read the plan and type yes. In a team, someone else must see the change before it happens. This page shows the way from an idea to production. CI...">
+<meta property="og:title" content="Review, test, apply | Learn Data">
+<meta property="og:description" content="Alone, you read the plan and type yes. In a team, someone else must see the change before it happens. This page shows the way from an idea to production. CI...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terraform/lessons/stage9/team_workflow.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terraform/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terraform.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terraform/lessons/stage9/team_workflow.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terraform</a> / lesson 18 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terraform</a> / lesson 18 of 19</nav>
   <article>
 <h1>Review, test, apply</h1>
 <p>Alone, you read the plan and type <code>yes</code>. In a team, someone else must see the change before it happens. This page shows the way from an idea to production.</p>
@@ -51,7 +64,7 @@
 <li>A colleague <strong>reviews</strong> the code and the plan.</li>
 <li>Someone, or a program, <strong>applies</strong> that plan.</li>
 </ol>
-<p><img alt="A conveyor belt with five stations: pull request, checks, plan posted as a comment, a person with a stamp, and apply. A file named tfplan rides the belt from the plan, past the review, to apply." src="../../images/stage9/team_workflow/01_the_belt.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/team_workflow/01_the_belt.webp"><img alt="A conveyor belt with five stations: pull request, checks, plan posted as a comment, a person with a stamp, and apply. A file named tfplan rides the belt from the plan, past the review, to apply." src="../../images/stage9/team_workflow/01_the_belt.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>The checks in CI</h2>
 <p><strong>CI</strong> is a server that runs commands on every pull request. For Terraform it usually runs these, after <code>terraform init</code>:</p>
 <table>
@@ -259,14 +272,18 @@ Success! 2 passed, 0 failed.
     </ul>
     <p>You do them in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/import_and_drift.html"><span>&larr; Previous</span> When reality and code disagree</a><a rel="next" href="whats_next.html"><span>Next &rarr;</span> What to learn next</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/team_workflow.html" class="here"></i><i data-page="stage9/whats_next.html"></i></span> <span>Stage 9 — Working in a team<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage8/import_and_drift.html">&larr; previous<span class="sr">: When reality and code disagree</span></a>
+    <a class="btn hand" rel="next" href="whats_next.html"><span>next:</span> What to learn next</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -287,7 +304,7 @@ Success! 2 passed, 0 failed.
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

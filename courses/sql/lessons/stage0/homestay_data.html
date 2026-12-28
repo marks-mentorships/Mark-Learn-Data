@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The homestay data and your two tabs | Learn Data</title>
+<meta name="description" content="You build the database in the next item, Build the database. The queries on this page work after that. Each query below shows three rows of one table. *...">
+<meta property="og:title" content="The homestay data and your two tabs | Learn Data">
+<meta property="og:description" content="You build the database in the next item, Build the database. The queries on this page work after that. Each query below shows three rows of one table. *...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/sql/lessons/stage0/homestay_data.html">
+<meta property="og:image" content="https://marklearndata.com/comics/sql/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic SQL.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/sql/lessons/stage0/homestay_data.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -18,11 +29,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -30,22 +42,23 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">SQL</a> / lesson 2 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">SQL</a> / lesson 2 of 20</nav>
   <article>
 <h1>The homestay data and your two tabs</h1>
 <p>You build the database in the next item, <strong>Build the database</strong>. The queries on this page work after that.</p>
 <h2>The five tables</h2>
-<p><img alt="Five tables with their columns. bookings.user_id points to users.id, bookings.listing_id to listings.id, listings.city_id to cities.id, and payments.booking_id to bookings.id." src="../../images/stage0/homestay_data/01_five_tables.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage0/homestay_data/01_five_tables.webp"><img alt="Five tables with their columns. bookings.user_id points to users.id, bookings.listing_id to listings.id, listings.city_id to cities.id, and payments.booking_id to bookings.id." src="../../images/stage0/homestay_data/01_five_tables.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>Each query below shows three rows of one table. <code>*</code> means every column. <code>LIMIT 3</code> means at most three rows; Stage 1 teaches it. <code>NULL</code> means there is no value; Stage 2 teaches it.</p>
 <p><code>cities</code>: one row is one city.</p>
 <pre><code class="language-sql">SELECT * FROM cities LIMIT 3;
@@ -171,68 +184,73 @@ duckdb --version
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_03">
       <legend>1. What does the column <code>bookings.user_id</code> hold?</legend>
-      <button type="button" class="choice"><b>a</b> The number of bookings that the user has made so far</button>
-      <button type="button" class="choice" data-correct><b>b</b> The id of a row in the users table</button>
-      <button type="button" class="choice"><b>c</b> The id that names this booking</button>
-      <button type="button" class="choice"><b>d</b> The name of the guest who booked</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> The id of a row in the users table</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> The name of the guest who booked</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> The id that names this booking</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The number of bookings that the user has made so far</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>bookings.user_id</code> is a foreign key: it holds a <code>users.id</code>. The id that names the booking itself is <code>bookings.id</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_04">
       <legend>2. Linh asks what one night costs at each place to stay. Which table has the answer?</legend>
-      <button type="button" class="choice"><b>a</b> bookings</button>
-      <button type="button" class="choice"><b>b</b> payments</button>
-      <button type="button" class="choice"><b>c</b> cities</button>
-      <button type="button" class="choice" data-correct><b>d</b> listings</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> payments</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> listings</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> cities</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> bookings</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>listings</code> has one row per place to stay, with <code>price_per_night</code>. <code>payments</code> holds payment tries for bookings.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_05">
       <legend>3. What does <code>-readonly</code> do in <code>duckdb -readonly homestay.duckdb</code>?</legend>
-      <button type="button" class="choice"><b>a</b> It hides the tables that you are not allowed to read</button>
-      <button type="button" class="choice" data-correct><b>b</b> It stops your queries from changing the data</button>
-      <button type="button" class="choice"><b>c</b> It stops you from editing your .sql files</button>
-      <button type="button" class="choice"><b>d</b> It prints results without running the query</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> It hides the tables that you are not allowed to read</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> It stops you from editing your .sql files</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> It prints results without running the query</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> It stops your queries from changing the data</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The database is opened for reading only. A statement such as <code>DELETE</code> fails with an error. You can still edit your <code>.sql</code> files.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_06">
       <legend>4. In the DuckDB shell you press Enter and get a new line with no <code>homestay D</code> prompt. Why?</legend>
-      <button type="button" class="choice"><b>a</b> The query is still running on a very large table</button>
-      <button type="button" class="choice"><b>b</b> The shell has stopped and you must open a new tab</button>
-      <button type="button" class="choice" data-correct><b>c</b> The query has no <code>;</code> yet, so the shell waits for more</button>
-      <button type="button" class="choice"><b>d</b> The database is read-only, so the shell ignores your query</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The database is read-only, so the shell ignores your query</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> The query has no <code>;</code> yet, so the shell waits for more</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The query is still running on a very large table</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> The shell has stopped and you must open a new tab</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The shell runs a query only when it sees <code>;</code>. Type <code>;</code> and press Enter.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_07">
       <legend>5. What does <code>-f exercises/stage0/first_query.sql</code> do in a <code>duckdb</code> command?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Runs the SQL in that file and prints the result</button>
-      <button type="button" class="choice"><b>b</b> Saves the result of your last query into that file</button>
-      <button type="button" class="choice"><b>c</b> Creates a new database with that file name</button>
-      <button type="button" class="choice"><b>d</b> Checks your answer and marks the exercise as done</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Saves the result of your last query into that file</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Checks your answer and marks the exercise as done</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> Runs the SQL in that file and prints the result</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> Creates a new database with that file name</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>-f</code> runs a file. To check an exercise, press <code>v</code> in <code>sql-learn</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage0_08">
       <legend>6. Why do you run <code>source .venv/bin/activate</code> before <code>duckdb</code>?</legend>
-      <button type="button" class="choice"><b>a</b> It builds <code>homestay.duckdb</code> again from the CSV files</button>
-      <button type="button" class="choice"><b>b</b> It opens the database so that no query can change it</button>
-      <button type="button" class="choice"><b>c</b> It starts a database server that <code>duckdb</code> connects to</button>
-      <button type="button" class="choice" data-correct><b>d</b> It makes <code>duckdb</code> the version the course installed</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> It makes <code>duckdb</code> the version the course installed</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> It opens the database so that no query can change it</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> It starts a database server that <code>duckdb</code> connects to</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> It builds <code>homestay.duckdb</code> again from the CSV files</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The virtual environment holds DuckDB 2.0.1. Without it you may get another version, or <code>command not found</code>.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="welcome.html"><span>&larr; Previous</span> Welcome to SQL</a><a rel="next" href="../stage1/select_from.html"><span>Next &rarr;</span> SELECT, ORDER BY and LIMIT</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage0/welcome.html"></i><i data-page="stage0/homestay_data.html" class="here"></i></span> <span>Stage 0 — Setup<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="welcome.html">&larr; previous<span class="sr">: Welcome to SQL</span></a>
+    <a class="btn hand" rel="next" href="../stage1/select_from.html"><span>next:</span> SELECT, ORDER BY and LIMIT</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_sql
 cd learn_sql
 uv run sql-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_sql">learn_sql on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -253,7 +271,7 @@ uv run sql-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

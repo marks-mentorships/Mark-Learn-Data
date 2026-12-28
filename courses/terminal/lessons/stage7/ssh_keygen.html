@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSH keys: a lock and a key for GitHub | Learn Data</title>
+<meta name="description" content="When you push code to GitHub, GitHub must know it is really you. GitHub no longer accepts passwords for Git. The usual replacement is an SSH key. Security...">
+<meta property="og:title" content="SSH keys: a lock and a key for GitHub | Learn Data">
+<meta property="og:description" content="When you push code to GitHub, GitHub must know it is really you. GitHub no longer accepts passwords for Git. The usual replacement is an SSH key. Security...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/terminal/lessons/stage7/ssh_keygen.html">
+<meta property="og:image" content="https://marklearndata.com/comics/terminal/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Terminal.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/terminal/lessons/stage7/ssh_keygen.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Terminal</a> / page 33 of 36</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Terminal</a> / page 33 of 36</nav>
   <article>
 <h1>SSH keys: a lock and a key for GitHub</h1>
 <h2>Why not a password?</h2>
@@ -69,7 +82,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Your computer holds the private key id_ed25519 and the public key id_ed25519.pub. A copy of the public key goes to GitHub, while the private key must never leave the computer." src="../../images/stage7/ssh_keygen/01_key_pair.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/01_key_pair.webp"><img alt="Your computer holds the private key id_ed25519 and the public key id_ed25519.pub. A copy of the public key goes to GitHub, while the private key must never leave the computer." src="../../images/stage7/ssh_keygen/01_key_pair.webp" width="2000" height="950" loading="lazy"></a></p>
 <blockquote>
 <p><strong>Security: never share the private key.</strong> Not in chat, not in an email, not in a GitHub repo, not in a screenshot. Anyone who has it can act as you on GitHub. The file that ends in <code>.pub</code> is the safe one. If you ever leak the private one, delete the key on GitHub (Settings, SSH and GPG keys) and make a new pair.</p>
 </blockquote>
@@ -81,14 +94,14 @@
 <li><code>-t ed25519</code> picks the key type.</li>
 <li><code>-C "..."</code> adds a comment (a label) inside the public key. Use your email.</li>
 </ul>
-<p><img alt="The command ssh-keygen -t ed25519 -C &quot;you@example.com&quot; split into parts: the program, the key type, and the comment, producing id_ed25519 and id_ed25519.pub." src="../../images/stage7/ssh_keygen/02_keygen_command.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/02_keygen_command.webp"><img alt="The command ssh-keygen -t ed25519 -C &quot;you@example.com&quot; split into parts: the program, the key type, and the comment, producing id_ed25519 and id_ed25519.pub." src="../../images/stage7/ssh_keygen/02_keygen_command.webp" width="2000" height="800" loading="lazy"></a></p>
 <p>It asks three questions:</p>
 <ol>
 <li><strong><code>Enter file in which to save the key</code>.</strong> Press <strong>Enter</strong> to accept the default <code>~/.ssh/id_ed25519</code>.</li>
 <li><strong><code>Enter passphrase</code>.</strong> A passphrase locks the private key, like a password on the key itself. It is safer, but you type it (or let your Mac’s keychain remember it). Press Enter twice to leave it empty.</li>
 <li>The key is made, and a small drawing (the <em>randomart</em>) is printed.</li>
 </ol>
-<p><img alt="Three boxes for the three steps of ssh-keygen: press Enter for the default file, type a passphrase or leave it empty, then the key is saved and randomart is printed." src="../../images/stage7/ssh_keygen/03_prompts.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/03_prompts.webp"><img alt="Three boxes for the three steps of ssh-keygen: press Enter for the default file, type a passphrase or leave it empty, then the key is saved and randomart is printed." src="../../images/stage7/ssh_keygen/03_prompts.webp" width="2000" height="1000" loading="lazy"></a></p>
 <blockquote>
 <p><strong>Careful:</strong> if it says <code>/home/you/.ssh/id_ed25519 already exists. Overwrite (y/n)?</code>, answer <strong><code>n</code></strong>. You already have a key, and overwriting destroys it. Use the one you have.</p>
 </blockquote>
@@ -97,10 +110,10 @@
 cat ~/.ssh/id_ed25519.pub
 </code></pre>
 <p>The <code>.pub</code> file is one long line that starts with <code>ssh-ed25519</code>. This is safe to show. <strong>Do not <code>cat</code> the file without <code>.pub</code>.</strong></p>
-<p><img alt="A terminal showing ls ~/.ssh and cat of the .pub file (one safe line), next to the private key file id_ed25519 crossed out with the note never cat this one." src="../../images/stage7/ssh_keygen/04_ls_ssh.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/04_ls_ssh.webp"><img alt="A terminal showing ls ~/.ssh and cat of the .pub file (one safe line), next to the private key file id_ed25519 crossed out with the note never cat this one." src="../../images/stage7/ssh_keygen/04_ls_ssh.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>Let the system remember the key (agent)</h2>
 <p>The <strong>ssh-agent</strong> is a small helper that holds your unlocked key so you do not retype the passphrase. It matters only if you set a passphrase.</p>
-<p><img alt="A person types the passphrase once into ssh-agent, which holds the unlocked key id_ed25519 and uses it for every git push and pull to GitHub." src="../../images/stage7/ssh_keygen/05_agent_flow.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/05_agent_flow.webp"><img alt="A person types the passphrase once into ssh-agent, which holds the unlocked key id_ed25519 and uses it for every git push and pull to GitHub." src="../../images/stage7/ssh_keygen/05_agent_flow.webp" width="2000" height="900" loading="lazy"></a></p>
 <p><strong>Mac</strong> (keeps the passphrase in your Keychain):</p>
 <pre><code class="language-bash">ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 </code></pre>
@@ -114,7 +127,7 @@ cat ~/.ssh/id_ed25519.pub
 <pre><code class="language-bash">eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 </code></pre>
-<p><img alt="Side by side: on Mac, ssh-add with the keychain flag plus a ~/.ssh/config block; on WSL, eval ssh-agent then ssh-add." src="../../images/stage7/ssh_keygen/06_mac_vs_wsl.png" width="2000" height="1000" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/ssh_keygen/06_mac_vs_wsl.webp"><img alt="Side by side: on Mac, ssh-add with the keychain flag plus a ~/.ssh/config block; on WSL, eval ssh-agent then ssh-add." src="../../images/stage7/ssh_keygen/06_mac_vs_wsl.webp" width="2000" height="1000" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Sharing the wrong file.</strong> Only <code>id_ed25519.pub</code> is ever copied or pasted.</li>
@@ -133,36 +146,41 @@ ssh-add ~/.ssh/id_ed25519
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>2 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_01">
       <legend>1. Which file is your SSH public key?</legend>
-      <button type="button" class="choice"><b>a</b> <code>~/.ssh/id_ed25519</code></button>
-      <button type="button" class="choice"><b>b</b> <code>~/.ssh/known_hosts</code></button>
-      <button type="button" class="choice"><b>c</b> <code>~/.ssh/authorized_keys</code></button>
-      <button type="button" class="choice" data-correct><b>d</b> <code>~/.ssh/id_ed25519.pub</code></button>
+      <button type="button" class="choice" data-key="b"><b>a</b> <code>~/.ssh/known_hosts</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>~/.ssh/authorized_keys</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>~/.ssh/id_ed25519</code></button>
+      <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>~/.ssh/id_ed25519.pub</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>ssh-keygen</code> makes a pair. The <code>.pub</code> file is the public key (the padlock) and is the one you give to GitHub. The file without <code>.pub</code> is the private key and must never be shared.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_02">
       <legend>2. You want help with SSH in a GitHub issue. Which key file is safe to paste there?</legend>
-      <button type="button" class="choice"><b>a</b> The private key, <code>id_ed25519</code>, so that helpers can test your setup</button>
-      <button type="button" class="choice" data-correct><b>b</b> Only the public key, <code>id_ed25519.pub</code></button>
-      <button type="button" class="choice"><b>c</b> Both files, <code>id_ed25519</code> and <code>id_ed25519.pub</code>, so nothing is missing</button>
-      <button type="button" class="choice"><b>d</b> Neither file needs care, because GitHub hides keys that you paste</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Both files, <code>id_ed25519</code> and <code>id_ed25519.pub</code>, so nothing is missing</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> The private key, <code>id_ed25519</code>, so that helpers can test your setup</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> Only the public key, <code>id_ed25519.pub</code></button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Neither file needs care, because GitHub hides keys that you paste</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Anyone with your private key can act as you on GitHub. Only the <code>.pub</code> file is safe to share. If a private key leaks, remove the matching key on GitHub and make a new pair.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="git_config.html"><span>&larr; Previous</span> Git: tell it who you are</a><a rel="next" href="github_ssh.html"><span>Next &rarr;</span> Give GitHub your public key</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/mac_terminal.html stage6/homebrew.html stage6/oh_my_zsh.html" data-wsl="stage0/wsl_install.html stage6/apt.html stage6/wsl_filesystem.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/git_config.html"></i><i data-page="stage7/ssh_keygen.html" class="here"></i><i data-page="stage7/github_ssh.html"></i><i data-page="stage7/gh_auth.html"></i><i data-page="stage7/gh_daily.html"></i></span> <span>Stage 7 — Git &amp; SSH<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="git_config.html">&larr; previous<span class="sr">: Git: tell it who you are</span></a>
+    <a class="btn hand" rel="next" href="github_ssh.html"><span>next:</span> Give GitHub your public key</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_terminal
 cd learn_terminal
 uv run terminal-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_terminal">learn_terminal on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -183,7 +201,7 @@ uv run terminal-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

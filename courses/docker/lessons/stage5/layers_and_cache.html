@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layers and the build cache | Learn Data</title>
+<meta name="description" content="An changes one line in report.py and builds again. Some builds take seconds. Others install every package again. The order of the Dockerfile decides which. A...">
+<meta property="og:title" content="Layers and the build cache | Learn Data">
+<meta property="og:description" content="An changes one line in report.py and builds again. Some builds take seconds. Others install every package again. The order of the Dockerfile decides which. A...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/docker/lessons/stage5/layers_and_cache.html">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/docker/lessons/stage5/layers_and_cache.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 11 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Docker</a> / lesson 11 of 20</nav>
   <article>
 <h1>Layers and the build cache</h1>
 <p>An changes one line in <code>report.py</code> and builds again. Some builds take seconds. Others install every package again. The order of the Dockerfile decides which.</p>
@@ -91,7 +104,7 @@ CMD ["python", "report.py"]
 <li>Your code and data. They change every day.</li>
 </ol>
 <p>To follow this order, use two <code>COPY</code> lines. The first copies only what the install step reads. The second comes after the install.</p>
-<p><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.png" width="2000" height="1100" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage5/layers_and_cache/01_order.webp"><img alt="Two stacks of build steps after an edit to report.py. When the code is copied before pip install, the copy and pip are built again. When the package list is copied first, only the last copy is built again." src="../../images/stage5/layers_and_cache/01_order.webp" width="2000" height="1100" loading="lazy"></a></p>
 <h2>Keep files out with .dockerignore</h2>
 <p><code>docker build .</code> sends the folder to Docker as the build context. <code>COPY . .</code> then copies all of it: <code>.env</code>, <code>.git</code>, <code>.venv</code> and every export.</p>
 <p>A file named <code>.dockerignore</code>, next to the Dockerfile, lists what to leave out:</p>
@@ -131,60 +144,65 @@ exports
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_01">
       <legend>1. A Dockerfile has <code>FROM</code>, then step A, step B and step C. You change only a file that step B copies. What is built again?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Step B and step C</button>
-      <button type="button" class="choice"><b>b</b> Only step B, because C did not change</button>
-      <button type="button" class="choice"><b>c</b> Step A, step B and step C</button>
-      <button type="button" class="choice"><b>d</b> Nothing, because the text is the same</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Step A, step B and step C</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> Step B and step C</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Only step B, because C did not change</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Nothing, because the text is the same</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Docker reuses layers only up to the first change. Step B has new input, so it and every step below it are built again.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_02">
       <legend>2. You edit your Python code every day. Where should <code>RUN pip install</code> go so that builds stay fast?</legend>
-      <button type="button" class="choice"><b>a</b> After the line that copies all your code</button>
-      <button type="button" class="choice" data-correct><b>b</b> After the package list, before your code</button>
-      <button type="button" class="choice"><b>c</b> In the <code>CMD</code> line, so it runs at start</button>
-      <button type="button" class="choice"><b>d</b> Before the line that copies the package list</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> After the line that copies all your code</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>b</b> After the package list, before your code</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> In the <code>CMD</code> line, so it runs at start</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Before the line that copies the package list</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Option b works because a code edit is below the pip step, so that layer stays cached. pip cannot read the list before it is copied.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_03">
       <legend>3. A build prints <code>CACHED [3/4] RUN pip install ...</code>. What does it mean?</legend>
-      <button type="button" class="choice"><b>a</b> pip ran and took packages from its own cache</button>
-      <button type="button" class="choice"><b>b</b> The step failed and Docker skipped over it</button>
-      <button type="button" class="choice" data-correct><b>c</b> Docker reused a layer from before</button>
-      <button type="button" class="choice"><b>d</b> The packages will install when you run it</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> The step failed and Docker skipped over it</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Docker reused a layer from before</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> The packages will install when you run it</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> pip ran and took packages from its own cache</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>CACHED</code> means the instruction and its inputs did not change, so Docker did not run the step again.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_04">
       <legend>4. Your Dockerfile has <code>COPY . .</code> and your folder has a <code>.env</code> file with a password. You list <code>.env</code> in <code>.dockerignore</code>. What happens?</legend>
-      <button type="button" class="choice"><b>a</b> <code>.env</code> is copied but nobody can open it</button>
-      <button type="button" class="choice"><b>b</b> <code>.env</code> is deleted from your folder</button>
-      <button type="button" class="choice"><b>c</b> The build stops with a warning</button>
-      <button type="button" class="choice" data-correct><b>d</b> <code>.env</code> is left out of the image</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> <code>.env</code> is left out of the image</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The build stops with a warning</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>.env</code> is deleted from your folder</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>.env</code> is copied but nobody can open it</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Ignored files are not part of the build context, so <code>COPY</code> cannot see them. The file stays on your computer.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage5_05">
       <legend>5. One step copies <code>db.secret</code> into the image. A later step runs <code>rm db.secret</code>. Can someone with the image still get the file?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Yes, the earlier layer still holds it</button>
-      <button type="button" class="choice"><b>b</b> No, <code>rm</code> removes it from every layer</button>
-      <button type="button" class="choice"><b>c</b> No, Docker removes secrets by itself</button>
-      <button type="button" class="choice"><b>d</b> Only while the build cache still exists</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> Yes, the earlier layer still holds it</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> No, Docker removes secrets by itself</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Only while the build cache still exists</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> No, <code>rm</code> removes it from every layer</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Each layer is kept as it was made. The later step only hides the file. The earlier layer ships with the image.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage4/cmd_and_entrypoint.html"><span>&larr; Previous</span> CMD and ENTRYPOINT</a><a rel="next" href="smaller_images.html"><span>Next &rarr;</span> Small images and multi-stage builds</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage5/layers_and_cache.html" class="here"></i><i data-page="stage5/smaller_images.html"></i></span> <span>Stage 5 — Layers, cache and small images<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage4/cmd_and_entrypoint.html">&larr; previous<span class="sr">: CMD and ENTRYPOINT</span></a>
+    <a class="btn hand" rel="next" href="smaller_images.html"><span>next:</span> Small images and multi-stage builds</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -205,7 +223,7 @@ uv run docker-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

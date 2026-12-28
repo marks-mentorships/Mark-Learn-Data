@@ -7,6 +7,7 @@
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/cheatsheets/airflow/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -28,34 +29,45 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
-    <a href="../../courses/" aria-current="true">courses</a>
+    <a href="../../courses/">courses</a>
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/" aria-current="true">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">&larr; Cheat sheets</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../">&larr; Cheat sheets</a></nav>
   <h1><span class="hi">Airflow cheat sheet</span></h1>
   <p class="lede">Airflow 3. UI: port 8090, or 8091 (Docker). airflow commands: export (box 7), then uv run.</p>
-  <p class="links"><a href="../../pdfs/airflow-cheatsheet.pdf" download>PDF<span class="sr"> of the Airflow cheat sheet</span></a> · <a href="sheet.png">picture<span class="sr"> of the Airflow cheat sheet</span></a> · <a href="../../courses/airflow/">the course<span class="sr">: Airflow</span></a></p>
+  <p class="links"><a class="hit" href="../../pdfs/airflow-cheatsheet.pdf" download>PDF<span class="sr"> of the Airflow cheat sheet</span></a> · <a class="hit" href="sheet.png">picture<span class="sr"> of the Airflow cheat sheet</span></a> · <a class="hit" href="../../courses/airflow/">the course<span class="sr">: Airflow</span></a></p>
+  <nav class="chips" aria-label="Boxes of this sheet">
+    <a href="#box-1">1. start and check</a>
+    <a href="#box-2">2. write a DAG</a>
+    <a href="#box-3">3. config, operators, data</a>
+    <a href="#box-4">4. schedule and trigger</a>
+    <a href="#box-5">5. wait, connect, branch</a>
+    <a href="#box-6">6. failures and limits</a>
+    <a href="#box-7">7. backfill past dates with the course CLI</a>
+  </nav>
 
-  <section>
+  <section id="box-1">
     <h2>1. start and check</h2>
     <dl>
       <div class="entry apart" id="e1"><dt><pre><code>./start.sh</code></pre>
@@ -64,7 +76,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="box-2">
     <h2>2. write a DAG</h2>
     <dl>
       <div class="entry" id="e3"><dt><pre><code>from airflow.sdk import dag, task</code></pre></dt><dd>the two decorators you always need</dd></div>
@@ -80,7 +92,7 @@ def extract():
     </dl>
   </section>
 
-  <section>
+  <section id="box-3">
     <h2>3. config, operators, data</h2>
     <dl>
       <div class="entry" id="e9"><dt><pre><code>airflow variables set course_env learning</code></pre></dt><dd>save a Variable</dd></div>
@@ -97,7 +109,7 @@ def extract():
     </dl>
   </section>
 
-  <section>
+  <section id="box-4">
     <h2>4. schedule and trigger</h2>
     <dl>
       <div class="entry" id="e15"><dt><pre><code>schedule=&quot;0 6 * * *&quot;</code></pre></dt><dd>cron: minute hour day month weekday</dd></div>
@@ -110,7 +122,7 @@ def extract():
     </dl>
   </section>
 
-  <section>
+  <section id="box-5">
     <h2>5. wait, connect, branch</h2>
     <dl>
       <div class="entry" id="e20"><dt><pre><code>FileSensor(task_id=&quot;wait_for_file&quot;,
@@ -126,7 +138,7 @@ def extract():
     </dl>
   </section>
 
-  <section>
+  <section id="box-6">
     <h2>6. failures and limits</h2>
     <dl>
       <div class="entry" id="e25"><dt><pre><code>@task(trigger_rule=&quot;all_done&quot;)</code></pre></dt><dd>run even if an upstream task failed</dd></div>
@@ -138,7 +150,7 @@ def extract():
     </dl>
   </section>
 
-  <section class="wide">
+  <section id="box-7" class="wide">
     <h2>7. backfill past dates with the course CLI (unpause the DAG first)</h2>
     <dl>
       <div class="entry" id="e30"><dt><pre><code>export AIRFLOW_HOME=$PWD/.airflow AIRFLOW__CORE__DAGS_FOLDER=$PWD/exercises
@@ -149,7 +161,7 @@ uv run airflow backfill create --dag-id backfill \
 
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -173,7 +185,7 @@ uv run airflow backfill create --dag-id backfill \
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

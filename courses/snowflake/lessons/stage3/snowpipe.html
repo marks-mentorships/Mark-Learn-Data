@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowpipe | Learn Data</title>
+<meta name="description" content="COPY INTO loads when you run it. Snowpipe loads files as they arrive. This lesson has no exercise: the setup it needs is outside a trial account’s reach, and...">
+<meta property="og:title" content="Snowpipe | Learn Data">
+<meta property="og:description" content="COPY INTO loads when you run it. Snowpipe loads files as they arrive. This lesson has no exercise: the setup it needs is outside a trial account’s reach, and...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage3/snowpipe.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage3/snowpipe.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 14 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 14 of 62</nav>
   <article>
 <h1>Snowpipe</h1>
 <p><code>COPY INTO</code> loads when you run it. Snowpipe loads files as they arrive. This lesson has no exercise: the setup it needs is outside a trial account’s reach, and the course data is already loaded.</p>
@@ -54,7 +67,7 @@
     MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
 </code></pre>
 <p>You cannot edit a pipe’s definition. To change it, you recreate the pipe.</p>
-<p><img alt="COPY INTO loads a batch of files when you run it on the warehouse LEARN_WH_LOAD, while a pipe loads each file as it lands on serverless compute billed per GB loaded." src="../../images/stage3/snowpipe/pipe_vs_copy.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/snowpipe/pipe_vs_copy.webp"><img alt="COPY INTO loads a batch of files when you run it on the warehouse LEARN_WH_LOAD, while a pipe loads each file as it lands on serverless compute billed per GB loaded." src="../../images/stage3/snowpipe/pipe_vs_copy.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>How Snowpipe hears about a file</h2>
 <p>A pipe loads a file only after it learns the file is there. There are two ways:</p>
 <table>
@@ -120,14 +133,18 @@
 <li><strong>Fixing a file and staging it again under the same name.</strong> The pipe has already recorded that name and skips it.</li>
 </ul>
   </article>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="copy_into.html"><span>&larr; Previous</span> COPY INTO</a><a rel="next" href="../stage4/variant_json.html"><span>Next &rarr;</span> VARIANT and JSON</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/stages_formats.html"></i><i data-page="stage3/copy_into.html"></i><i data-page="stage3/snowpipe.html" class="here"></i></span> <span>Stage 3 — Loading data<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="copy_into.html">&larr; previous<span class="sr">: COPY INTO</span></a>
+    <a class="btn hand" rel="next" href="../stage4/variant_json.html"><span>next:</span> VARIANT and JSON</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -148,7 +165,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

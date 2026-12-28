@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboards and metrics lessons | Learn Data</title>
+<meta name="description" content="Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.">
+<meta property="og:title" content="Dashboards and metrics lessons | Learn Data">
+<meta property="og:description" content="Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../site.css">
 <script src="../../consent.js"></script>
 <script src="../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,30 +41,203 @@
     <a href="../../comics/">comics</a>
     <a href="../../videos/">videos</a>
     <a href="../../decks/analytics-stack/">deck</a>
+    <a href="../../cheatsheets/">cheat sheets</a>
     <a href="../../glossary/">glossary</a>
     <a href="../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">&larr; Courses</a></nav>
-  <h1><span class="hi">Dashboards and metrics</span></h1>
-  <p class="lede">Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.</p>
-  <aside class="run">
-    <h2>Before this</h2>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../index.html">&larr; Courses</a></nav>
+  <div class="hero">
+    <div>
+      <h1><span class="hi">Dashboards and metrics</span></h1>
+      <p class="lede">Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.</p>
+    </div>
+    <img src="../covers/dashboards.webp" width="480" height="640" alt="">
+    <div class="actions">
+      <p class="meta">10 stages · 19 lessons · 34 exercises</p>
+      <a class="btn hand start" href="lessons/stage0/welcome.html" data-next="../airflow/index.html" data-next-title="Airflow">start: Welcome: from a table to a dashboard people trust&nbsp;&rarr;</a>
+      <span><a class="btn-quiet" href="../../comics/dashboards/">read the comic</a><a class="btn-quiet" href="../../cheatsheets/dashboards/">cheat sheet</a><a class="btn-quiet" href="https://github.com/marks-mentorships/learn_dashboards">GitHub</a></span>
+    </div>
+  </div>
+  <p class="meta phone-only">exercises need a laptop: read here, run later</p>
+  <details class="stage" open>
+    <summary><h2>Stage 0 — Setup</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage0/welcome.html"><span>Welcome: from a table to a dashboard people trust</span></a>
+        <ul>
+          <li>exercise: Build the practice database</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage0/meet_the_tables.html"><span>Meet the tables</span></a>
+        <ul>
+          <li>exercise: Your first Streamlit page</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 1 — One metric, one definition</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage1/metrics_drift.html"><span>Two dashboards, two revenues</span></a>
+        <ul>
+          <li>exercise: Reproduce both numbers</li>
+          <li>exercise: Explain the gap</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage1/metric_anatomy.html"><span>The parts of a metric definition</span></a>
+        <ul>
+          <li>exercise: Write the definition card</li>
+          <li>exercise: Put the definition in one view</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 2 — Queries that stay right</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage2/additive_or_not.html"><span>Three kinds of metric</span></a>
+        <ul>
+          <li>exercise: Average booking value</li>
+          <li>exercise: Conversion without a fan-out</li>
+          <li>exercise: Active guests</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage2/compare_periods.html"><span>Compare periods fairly</span></a>
+        <ul>
+          <li>exercise: Month over month</li>
+          <li>exercise: Show the days with nothing</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 3 — Metric trees</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage3/metric_trees.html"><span>Break a metric into branches</span></a>
+        <ul>
+          <li>exercise: Query the tree</li>
+          <li>exercise: Find what moved in February</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage3/guardrails.html"><span>Input metrics, output metrics and guardrails</span></a>
+        <ul>
+          <li>exercise: A guardrail metric</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 4 — Choose the chart</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage4/question_to_chart.html"><span>From question to chart</span></a>
+        <ul>
+          <li>exercise: Match questions to charts</li>
+          <li>exercise: Draw a trend</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage4/honest_axes.html"><span>Honest axes and quiet colors</span></a>
+        <ul>
+          <li>exercise: Fix a misleading bar chart</li>
+          <li>exercise: Make one line stand out</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 5 — A Streamlit app on DuckDB</h2> <span class="meta">3 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage5/how_streamlit_runs.html"><span>How Streamlit runs your script</span></a>
+        <ul>
+          <li>exercise: A title, a number and a table</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/filters_and_parameters.html"><span>Filters that reach the query</span></a>
+        <ul>
+          <li>exercise: Filter by city</li>
+          <li>exercise: A date range that never breaks</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage5/caching.html"><span>Cache the queries</span></a>
+        <ul>
+          <li>exercise: Stop asking twice</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 6 — KPI row and layout</h2> <span class="meta">1 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage6/page_order.html"><span>Lay out the page</span></a>
+        <ul>
+          <li>exercise: Build a KPI row</li>
+          <li>exercise: Better or worse than last month?</li>
+          <li>exercise: A page that agrees with itself</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 7 — Test the numbers</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage7/how_dashboards_break.html"><span>How dashboards break</span></a>
+        <ul>
+          <li>exercise: Write tests that catch mistakes</li>
+          <li>exercise: Find the days that do not match</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage7/test_an_app.html"><span>Test an app without a browser</span></a>
+        <ul>
+          <li>exercise: Test the revenue app</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 8 — Keep it trusted</h2> <span class="meta">1 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage8/trust_signals.html"><span>What readers need to see</span></a>
+        <ul>
+          <li>exercise: Say how fresh the data is</li>
+          <li>exercise: Definitions on the page</li>
+          <li>exercise: Which dashboards should go?</li>
+          <li>exercise: Ship the dashboard</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="stage" open>
+    <summary><h2>Stage 9 — Judge a BI tool</h2> <span class="meta">2 to read</span></summary>
+    <ol>
+      <li><a href="lessons/stage9/five_questions.html"><span>Five questions for any BI tool</span></a>
+        <ul>
+          <li>exercise: Which question does this answer?</li>
+        </ul>
+      </li>
+      <li><a href="lessons/stage9/fair_trial.html"><span>Run a fair trial</span></a>
+        <ul>
+          <li>exercise: Score the tools</li>
+        </ul>
+      </li>
+    </ol>
+  </details>
+  <details class="run" id="start" open>
+    <summary><h2>How to run the exercises</h2></summary>
+    <h3>Before this</h3>
     <p><a href="../git-github/">Git and GitHub</a>, <a href="../sql/">SQL</a>, <a href="../python/">Python for data</a></p>
-    <h2>What you need</h2>
+    <h3>What you need</h3>
     <ul>
       <li>Mac, or Windows with WSL (Ubuntu)</li>
       <li>git and uv</li>
       <li>Python 3.11 or newer</li>
       <li>a web browser; port 8501 free</li>
     </ul>
-    <h2>Start</h2>
+    <h3>Start</h3>
     <p>The exercises run and are checked on your own computer.</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
@@ -63,113 +248,10 @@ cd learn_dashboards
 uv sync
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
-  <section>
-    <h2>Stage 0 — Setup</h2>
-    <ol>
-      <li><a href="lessons/stage0/welcome.html">Welcome: from a table to a dashboard people trust</a></li>
-      <li>Build the practice database <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage0/meet_the_tables.html">Meet the tables</a></li>
-      <li>Your first Streamlit page <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 1 — One metric, one definition</h2>
-    <ol>
-      <li><a href="lessons/stage1/metrics_drift.html">Two dashboards, two revenues</a></li>
-      <li>Reproduce both numbers <span class="tag">exercise: in the terminal</span></li>
-      <li>Explain the gap <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage1/metric_anatomy.html">The parts of a metric definition</a></li>
-      <li>Write the definition card <span class="tag">exercise: in the terminal</span></li>
-      <li>Put the definition in one view <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 2 — Queries that stay right</h2>
-    <ol>
-      <li><a href="lessons/stage2/additive_or_not.html">Three kinds of metric</a></li>
-      <li>Average booking value <span class="tag">exercise: in the terminal</span></li>
-      <li>Conversion without a fan-out <span class="tag">exercise: in the terminal</span></li>
-      <li>Active guests <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage2/compare_periods.html">Compare periods fairly</a></li>
-      <li>Month over month <span class="tag">exercise: in the terminal</span></li>
-      <li>Show the days with nothing <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 3 — Metric trees</h2>
-    <ol>
-      <li><a href="lessons/stage3/metric_trees.html">Break a metric into branches</a></li>
-      <li>Query the tree <span class="tag">exercise: in the terminal</span></li>
-      <li>Find what moved in February <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage3/guardrails.html">Input metrics, output metrics and guardrails</a></li>
-      <li>A guardrail metric <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 4 — Choose the chart</h2>
-    <ol>
-      <li><a href="lessons/stage4/question_to_chart.html">From question to chart</a></li>
-      <li>Match questions to charts <span class="tag">exercise: in the terminal</span></li>
-      <li>Draw a trend <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage4/honest_axes.html">Honest axes and quiet colors</a></li>
-      <li>Fix a misleading bar chart <span class="tag">exercise: in the terminal</span></li>
-      <li>Make one line stand out <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 5 — A Streamlit app on DuckDB</h2>
-    <ol>
-      <li><a href="lessons/stage5/how_streamlit_runs.html">How Streamlit runs your script</a></li>
-      <li>A title, a number and a table <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/filters_and_parameters.html">Filters that reach the query</a></li>
-      <li>Filter by city <span class="tag">exercise: in the terminal</span></li>
-      <li>A date range that never breaks <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage5/caching.html">Cache the queries</a></li>
-      <li>Stop asking twice <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 6 — KPI row and layout</h2>
-    <ol>
-      <li><a href="lessons/stage6/page_order.html">Lay out the page</a></li>
-      <li>Build a KPI row <span class="tag">exercise: in the terminal</span></li>
-      <li>Better or worse than last month? <span class="tag">exercise: in the terminal</span></li>
-      <li>A page that agrees with itself <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 7 — Test the numbers</h2>
-    <ol>
-      <li><a href="lessons/stage7/how_dashboards_break.html">How dashboards break</a></li>
-      <li>Write tests that catch mistakes <span class="tag">exercise: in the terminal</span></li>
-      <li>Find the days that do not match <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage7/test_an_app.html">Test an app without a browser</a></li>
-      <li>Test the revenue app <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 8 — Keep it trusted</h2>
-    <ol>
-      <li><a href="lessons/stage8/trust_signals.html">What readers need to see</a></li>
-      <li>Say how fresh the data is <span class="tag">exercise: in the terminal</span></li>
-      <li>Definitions on the page <span class="tag">exercise: in the terminal</span></li>
-      <li>Which dashboards should go? <span class="tag">exercise: in the terminal</span></li>
-      <li>Ship the dashboard <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
-  <section>
-    <h2>Stage 9 — Judge a BI tool</h2>
-    <ol>
-      <li><a href="lessons/stage9/five_questions.html">Five questions for any BI tool</a></li>
-      <li>Which question does this answer? <span class="tag">exercise: in the terminal</span></li>
-      <li><a href="lessons/stage9/fair_trial.html">Run a fair trial</a></li>
-      <li>Score the tools <span class="tag">exercise: in the terminal</span></li>
-    </ol>
-  </section>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -190,7 +272,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

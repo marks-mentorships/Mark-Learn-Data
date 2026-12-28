@@ -10,17 +10,20 @@
 // Only the lesson pages named by curriculum.yaml and the images they show are read, and for a course
 // with an open repo the quiz files it names: their questions go under the lessons (courses/quiz.js).
 // Exercises, solutions, originals/, answers/ and hints are never opened: a lesson and the course page name
-// an exercise by its title in curriculum.yaml, and that is all. Everything is built and checked in memory
+// an exercise by its title in curriculum.yaml, and that is all. A picture is a PNG in the course and a lossless WebP here:
+// a new or changed one needs cwebp on the PATH (brew install webp). Everything is built and checked in memory
 // first: if one check fails, nothing is written.
 import assert from 'node:assert/strict';
-import { lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { defaultTreeAdapter as tree, parse as parseHtml, serialize } from 'parse5';
 import { parse } from 'yaml';
-import { ASK, GITHUB, INSTALL, PRIVATE, blocks, courses, esc, webLessons } from './course-blocks.mjs';
+import { ASK, GITHUB, INSTALL, PRIVATE, blocks, courses, esc, hero, onlyFor, share, tally, webLessons } from './course-blocks.mjs';
 import { footer, head, mentorCall, nav } from './nav.mjs';
 
 const ALLOWED = new Map([
@@ -149,10 +152,18 @@ function rewrite(page, source, pages, readImage) {
       const target = posix.join(posix.dirname(source), src.value);
       assert.ok(!src.value.startsWith('/') && /^images\/[\w./-]+$/.test(target), `${source}: image outside images/: ${src.value}`);
       const png = readImage(target);
-      src.value = relative(source, target);
+      src.value = webpName(relative(source, target));
       // with its size, the browser keeps the room free and the text does not jump when the picture arrives
       node.attrs.push({ name: 'width', value: String(png.readUInt32BE(16)) }, { name: 'height', value: String(png.readUInt32BE(20)) },
         { name: 'loading', value: 'lazy' });
+      let around = parent;
+      while (around && around.tagName !== 'a') around = around.parentNode;
+      if (!around) { // a link to the picture alone; site.js opens it on top of the lesson
+        const zoom = tree.createElement('a', node.namespaceURI, [{ name: 'class', value: 'zoom' }, { name: 'href', value: src.value }]);
+        tree.insertBefore(parent, zoom, node);
+        tree.detachNode(node);
+        tree.appendChild(zoom, node);
+      }
     }
     const href = node.attrs.find(a => a.name === 'href');
     if (!href) return;
@@ -196,7 +207,7 @@ function reader(dir) {
 const CHUNKS = { __proto__: null, IHDR: 13, PLTE: 768, tRNS: 256, sRGB: 1, IDAT: Infinity, IEND: 0 }; // name: most bytes
 function cleanPng(path, bytes) {
   const need = (ok, why) => assert.ok(ok, `${path}: not a clean PNG: ${why}`);
-  need(/\.png$/i.test(path), 'file name');
+  need(/\.png$/.test(path), 'file name');
   need(bytes.toString('latin1', 0, 8) === '\x89PNG\r\n\x1a\n', 'first bytes');
   const kept = [bytes.subarray(0, 8)], data = [];
   let header;
@@ -223,6 +234,15 @@ function cleanPng(path, bytes) {
   return Buffer.concat(kept);
 }
 
+// The site shows each picture as a lossless WebP: the same pixels at under half the bytes. Another version of cwebp writes
+// other bytes for the same picture, so the nightly job would rewrite what was made on a Mac. That is why the WebP on the
+// site stays as long as its PNG has the hash in courses/<slug>/images.json.
+const webpName = path => path.replace(/\.png$/, '.webp');
+const hashOf = bytes => createHash('sha256').update(bytes).digest('hex');
+// -z 7: a file is 1 or 2 percent smaller with -z 9, but that takes over ten times as long
+const toWebp = png => execFileSync('cwebp', ['-quiet', '-lossless', '-exact', '-z', '7', '-o', '-', '--', '-'], { input: png, maxBuffer: 2 ** 28 });
+const webpOf = (png, file, hash, encode = toWebp) => hash === hashOf(png) && existsSync(file) ? readFileSync(file) : encode(png);
+
 // self-check: the nightly job publishes without review, so prove that every check still bites
 {
   const size = Buffer.from([0, 0, 4, 0, 0, 0, 2, 0]); // 1024 by 512, where a PNG has them
@@ -234,8 +254,9 @@ function cleanPng(path, bytes) {
     + '<p><a href="b.md#q">b</a> <a href="/etc/x">c <em>d</em></a> <img alt="&gt;&quot;" src="../../images/a.png"></p>'), {
     title: 'T',
     html: '<h1>T</h1><p>a &lt;b&gt; &amp; "c" x (private: ask Mark for access)</p>'
-      + '<p><a href="b.html#q">b</a> c <em>d</em> <img alt="&gt;&quot;" src="../../images/a.png" width="1024" height="512" loading="lazy"></p>',
+      + '<p><a href="b.html#q">b</a> c <em>d</em> <a class="zoom" href="../../images/a.webp"><img alt="&gt;&quot;" src="../../images/a.webp" width="1024" height="512" loading="lazy"></a></p>',
   });
+  assert.ok(!page('<p><a href="b.md"><em><img alt="" src="../../images/a.png"></em></a></p>').html.includes('zoom'), 'no link inside a link');
   for (const tag of ['script', 'iframe', 'style', 'svg', 'math', 'object', 'form', 'template', 'noscript', 'div']) fails(`<${tag}></${tag}>`, new RegExp(`unexpected <${tag}>`));
   for (const tag of ['embed', 'base', 'link', 'meta', 'input']) fails(`<${tag}>`, new RegExp(`unexpected <${tag}>`));
   fails('<!-- x -->', /unexpected <#comment>/);
@@ -266,11 +287,9 @@ function cleanPng(path, bytes) {
   };
   const png = (extra = [], pixels = deflateSync(Buffer.alloc(2))) => Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
     chunk('IHDR', [0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0, 0, 0]), ...extra, chunk('IDAT', pixels), chunk('IEND')]);
-  for (const name of ['a.png', 'a.PNG']) {
-    assert.deepEqual(cleanPng(name, png()), png());
-    assert.throws(() => cleanPng(name, Buffer.from('<script>x</script>')), /first bytes/);
-  }
-  for (const name of ['a.svg', 'a.SVG', 'a.jpg', 'a.gif', 'a.webp', 'a.html', 'a']) assert.throws(() => cleanPng(name, png()), /file name/);
+  assert.deepEqual(cleanPng('a.png', png()), png());
+  assert.throws(() => cleanPng('a.png', Buffer.from('<script>x</script>')), /first bytes/);
+  for (const name of ['a.PNG', 'a.svg', 'a.SVG', 'a.jpg', 'a.gif', 'a.webp', 'a.html', 'a']) assert.throws(() => cleanPng(name, png()), /file name/);
   for (const name of ['tEXt', 'zTXt', 'iTXt', 'eXIf', 'iCCP', 'tIME', 'quIz']) assert.deepEqual(cleanPng('a.png', png([chunk(name, '/Users/alice')])), png());
   assert.deepEqual(cleanPng('a.png', Buffer.concat([png(), Buffer.from('<script>x</script>')])), png());
   assert.throws(() => cleanPng('a.png', png().subarray(0, 40)), /cut off/);
@@ -289,6 +308,9 @@ function cleanPng(path, bytes) {
     mkdirSync(join(tmp, 'repo/lessons'), { recursive: true });
     mkdirSync(join(tmp, 'outside'));
     for (const f of ['repo/lessons/ok.html', 'outside/x.html']) writeFileSync(join(tmp, f), 'x');
+    const made = (file, hash) => webpOf(Buffer.from('png'), join(tmp, file), hash, () => 'new').toString();
+    assert.deepEqual([made('outside/x.html', hashOf('png')), made('outside/x.html', hashOf('old')), made('outside/x.html'), made('gone', hashOf('png'))],
+      ['x', 'new', 'new', 'new'], 'a WebP stays only while its PNG is the same');
     symlinkSync(join(tmp, 'outside'), join(tmp, 'repo/images')); // a folder
     symlinkSync(join(tmp, 'outside/x.html'), join(tmp, 'repo/lessons/x.html')); // a file
     const read = reader(join(tmp, 'repo'));
@@ -299,7 +321,7 @@ function cleanPng(path, bytes) {
   }
 }
 
-const shell = (slug, file, title, crumbs, main) => { // title is escaped HTML text
+const shell = ({ slug, comic }, file, title, description, crumbs, main) => { // title and description are escaped HTML text
   const up = relative(file, 'x').replace(/x$/, ''); // from this page to courses/<slug>/
   return `<!doctype html>
 <!-- generated by tools/sync-lessons.mjs: do not edit by hand -->
@@ -308,13 +330,14 @@ const shell = (slug, file, title, crumbs, main) => { // title is escaped HTML te
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Learn Data</title>
+${share(title, description, `courses/${slug}/${file === 'index.html' ? '' : file}`, comic)}
 ${head(up + '../../', `courses/${slug}/${file === 'index.html' ? '' : file}`)}
 <link rel="stylesheet" href="${up}../lessons.css">
 </head>
 <body>
 ${nav(up + '../../', 'courses/')}
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="${up}../index.html">&larr; Courses</a>${crumbs}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="${up}../index.html">&larr; Courses</a>${crumbs}</nav>
 ${main}
 ${mentorCall}
 </main>
@@ -324,9 +347,31 @@ ${footer()}
 `;
 };
 
+// How a lesson begins, for its share card: about 160 letters, cut after a word. A sentence that ends in ":" announces a list or code, which is not there.
+// It starts at the first sentence that stands alone: not "It does not run your query", "So far you ran ..." or "There is no exercise".
+const LEANS = /^(It|They|These|So far|Now|Here|There is no|This lesson is optional|Read|Next|Look|The rest|You already know two)\b|(?<!in )\bhere\b|\b(like that|these already|no exercise)\b|name for each\.$/;
+const summary = html => {
+  const lines = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].flatMap(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.?!]) /))
+    .filter(line => line && !line.endsWith(':'));
+  const text = lines.slice(Math.max(0, lines.findIndex(line => !LEANS.test(line)))).join(' ').replaceAll('"', '&quot;');
+  return text.length > 160 ? text.slice(0, text.lastIndexOf(' ', 157)).replace(/[,:.]$/, '') + '...' : text;
+};
+assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>see:</p><p>D</p>'), 'A &quot;b&quot; &lt;c&gt; D');
+assert.equal(summary('<p>It runs. So far so good. Items cost 1.5 each. It is a lot. See:</p>'), 'Items cost 1.5 each. It is a lot.');
+assert.equal(summary('<p>Use find when you think “a file is somewhere in here.” Type the place.</p>'), 'Use find when you think “a file is somewhere in here.” Type the place.');
+assert.equal(summary('<p>You already know two of them: Tab and Up. The rest save time. pandas has its own name for each. Tab completes a name.</p>'), 'Tab completes a name.');
+assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word &amp;\.\.\.$/, 'the cut keeps an entity whole');
+
 // "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`
 // and **bold**. What follows the first paragraph of a prompt (code, a table) is shown as typed, like in
-// the terminal. The options keep their letters: some explanations say "option b".
+// the terminal. The options are shuffled, always in the same way for the same question, and get the letters a, b, c ...
+// in their new order. An explanation that says "option b" means the letters of the quiz file: there the order stays.
+// data-key is the letter in the quiz file: quiz.js remembers a pick by it.
+const order = (id, options, explanation) => {
+  const letters = Object.keys(options), rank = letter => createHash('sha256').update(`${id} ${letter}`).digest('hex');
+  return /\b(options?|answers?|choices?) [a-z]\b/i.test(explanation) ? letters : letters.sort((a, b) => rank(a) < rank(b) ? -1 : 1);
+};
+assert.deepEqual([order('q2', { a: 1, b: 1, c: 1, d: 1 }, 'Option b is right.').join(''), order('q2', { a: 1, b: 1, c: 1, d: 1 }, 'Why.').join('')], ['abcd', 'cbad']);
 const inline = s => String(s).trim().split(/(`[^`]+`)/).map((part, i) => i % 2
   ? `<code>${esc(part.slice(1, -1))}</code>`
   : esc(part).replace(/\*\*(\S(?:.*?\S)?)\*\*/g, '<strong>$1</strong>')).join('');
@@ -337,9 +382,9 @@ function quizBlock(questions, script) {
     const lines = rest.join('\n\n').split('\n');
     const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.search(/\S/)));
     const typed = rest.length ? `\n      <pre><code>${esc(lines.map(l => l.slice(indent)).join('\n'))}</code></pre>` : '';
-    const choices = Object.entries(q.options).map(([letter, text]) =>
-      `      <button type="button" class="choice"${letter === String(q.answer) ? ' data-correct' : ''}><b>${esc(letter)}</b> ${inline(text)}</button>`);
-    return `    <fieldset class="q">
+    const choices = order(q.id, q.options, q.explanation).map((key, i) =>
+      `      <button type="button" class="choice" data-key="${esc(key)}"${key === String(q.answer) ? ' data-correct' : ''}><b>${String.fromCharCode(97 + i)}</b> ${inline(q.options[key])}</button>`);
+    return `    <fieldset class="q" data-id="${esc(q.id)}">
       <legend>${i + 1}. ${inline(ask)}</legend>${typed}
 ${choices.join('\n')}
       <p class="why" tabindex="-1" hidden><strong></strong> ${inline(q.explanation ?? '')}</p>
@@ -350,6 +395,7 @@ ${choices.join('\n')}
     <h2>Check yourself</h2>
     <p>${sets.length} question${sets.length === 1 ? '' : 's'} on this lesson. Pick an answer to see why.</p>
 ${sets.join('\n')}
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="${script}" defer></script>
   </section>
 `;
@@ -385,34 +431,47 @@ function build(sources, repo, config) {
   for (const p of pages) assert.match(p, /^lessons\/[\w/-]+\.html$/, `${repo}: unexpected lesson path ${p}`);
 
   const files = new Map();
-  const readImage = path => files.set(path, files.get(path) ?? cleanPng(`${repo}/${path}`, read(path))).get(path);
+  const out = join(ROOT, 'courses', slug), pngs = new Map(), hashes = {};
+  const before = existsSync(join(out, 'images.json')) ? JSON.parse(readFileSync(join(out, 'images.json'), 'utf8')) : {};
+  const readImage = path => {
+    if (!pngs.has(path)) {
+      const png = cleanPng(`${repo}/${path}`, read(path)), webp = webpName(path);
+      files.set(webp, webpOf(png, join(out, webp), before[webp]));
+      hashes[webp] = hashOf(png);
+      pngs.set(path, png);
+    }
+    return pngs.get(path);
+  };
   const lessons = [...pages].map(path => {
     return { path, ...rewrite(read(path).toString(), path, pages, readImage) }; // title is escaped HTML text
   });
 
   const home = (from) => relative(from, 'index.html');
   // under every lesson: where the exercises are
-  const install = course.public ? `  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  const install = course.public ? `  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>${esc(INSTALL + repo)}
 cd ${repo}
 uv run ${esc(course.command)}</code></pre>
     <p>The code is in <a href="${GITHUB}${repo}">${repo} on GitHub</a>.</p>
-  </aside>` : `  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  </details>` : `  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="${ASK}">ask Mark for access</a>.</p>
-  </aside>`;
+  </details>`;
 
   // An open repo shows its quiz answers to everybody already, so its questions go on the site, each
   // under the lesson that its related_item names. A private course keeps its quiz in the repo.
   const quiz = new Map(); // lesson page -> its questions
+  const ids = new Set();
   let asked = 0, placed = 0;
   const items = stages.flatMap(s => s.items ?? []);
   for (const file of course.public ? new Set(items.map(item => item.quiz).filter(Boolean)) : []) {
     assert.match(file, /^quiz\/[\w-]+\.ya?ml$/, `${repo}: unexpected quiz path ${file}`);
     for (const q of parse(read(file).toString()).questions ?? []) {
       assert.ok(Object.keys(q.options ?? {}).includes(String(q.answer)), `${repo}/${file}: ${q.id}: the answer is not one of the options`);
+      assert.ok(q.id && !ids.has(q.id), `${repo}/${file}: ${q.id}: a question needs an id of its own, quiz.js remembers the pick by it`);
+      ids.add(q.id);
       asked++;
       const item = items.find(item => item.id === q.related_item);
       const page = item && pageOf(item);
@@ -424,46 +483,58 @@ uv run ${esc(course.command)}</code></pre>
 
   // after the last lesson: the next course of the catalogue, and after the last course the catalogue
   const after = config[config.indexOf(course) + 1];
-  const end = after ? { path: `../${after.slug}/index.html`, title: esc(after.title), label: 'Next course &rarr;' } : { path: '../index.html', title: 'All courses' };
+  const end = after ? { path: `../${after.slug}/index.html`, title: esc(after.title), label: 'next course:' } : { path: '../index.html', title: 'All courses' };
   // The place in the course: "lesson 9 of 20", as the course card counts. In Terminal and Git the exercises have lesson
   // pages of their own, which the card does not count: there it is "page 9 of 36".
   const unit = items.filter(item => item.type === 'lesson').length === lessons.length ? 'lesson' : 'page';
+  // The card at the end of a lesson. site.js ticks the marks and reads the title of the next page from the end of its link.
+  // A page for one system (Mac or Windows) is followed by the links to go on without it, hidden: site.js shows the right one.
+  const systems = onlyFor(stages), short = path => path.replace(/^lessons\//, '');
+  const first = new Map(items.toReversed().map(item => [pageOf(item), item]));
+  const pager = (lesson, i) => {
+    const links = (others, rel, cls, text) => others.slice(0, others.findIndex(other => !system(first.get(other.path) ?? {})) + 1 || undefined)
+      .map((other, n) => `\n    <a class="${cls}" rel="${rel}" href="${relative(lesson.path, other.path)}"${n ? ' hidden' : ''}>${text(other)}</a>`).join('');
+    const next = [...lessons.slice(i + 1), end];
+    const stage = stages.find(stage => (stage.items ?? []).some(item => pageOf(item) === lesson.path));
+    const marks = [...new Set(stage.items.map(pageOf))].map(path => `<i data-page="${short(path)}"${path === lesson.path ? ' class="here"' : ''}></i>`);
+    return `  <nav class="pager" aria-label="Lessons"${systems}>
+    <p class="marks"><span aria-hidden="true">${marks.join('')}</span> <span>${titleHtml(stage.title)}<span class="count"></span></span></p>${
+      links(lessons.slice(0, i).reverse(), 'prev', 'btn-quiet', other => `&larr; previous<span class="sr">: ${other.title}</span>`)}${
+      links(next, 'next', 'btn hand', other => `<span>${other.label ?? 'next:'}</span> ${other.title}`)}
+  </nav>`;
+  };
   lessons.forEach((lesson, i) => {
-    const link = (other, rel, label) => other ? `<a rel="${rel}" href="${relative(lesson.path, other.path)}"><span>${other.label ?? label}</span> ${other.title}</a>` : '';
-    const crumbs = ` / <a href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
-    files.set(lesson.path, shell(slug, lesson.path, lesson.title, crumbs, `  <article>
+    const crumbs = ` / <a class="hit" href="${home(lesson.path)}">${esc(course.title)}</a> / ${unit} ${i + 1} of ${lessons.length}`;
+    files.set(lesson.path, shell(course, lesson.path, lesson.title, summary(lesson.html) || esc(course.description), crumbs, `  <article>
 ${lesson.html}
   </article>
-${exerciseBlock(items.filter(item => item.type !== 'lesson' && pageOf(item) === lesson.path))}${quizBlock(quiz.get(lesson.path), relative(lesson.path, '../quiz.js'))}  <nav class="pager" aria-label="Lessons">${link(lessons[i - 1], 'prev', '&larr; Previous')}${link(lessons[i + 1] ?? end, 'next', 'Next &rarr;')}</nav>
+${exerciseBlock(items.filter(item => item.type !== 'lesson' && pageOf(item) === lesson.path))}${quizBlock(quiz.get(lesson.path), relative(lesson.path, '../quiz.js'))}${pager(lesson, i)}
 ${install}`));
   });
 
+  // One row per lesson page, in the order of the lessons, with its exercises under it. site.js reads this markup.
   const listed = new Set();
   const sections = stages.map(stage => {
-    const items = (stage.items ?? []).map(item => {
-      const path = pageOf(item);
-      const title = titleHtml(item.title);
-      const linked = path && !listed.has(path);
-      const name = linked ? `<a href="${path}">${title}</a>` : title;
-      if (path) listed.add(path);
-      const tags = [
-        system(item),
-        item.type !== 'lesson' && (linked ? 'lesson, then exercise in the terminal' : 'exercise: in the terminal'),
-      ].filter(Boolean);
-      return `      <li>${name}${tags.map(t => ` <span class="tag">${t}</span>`).join('')}</li>`;
+    const rows = Map.groupBy(stage.items ?? [], pageOf);
+    const tag = text => text ? ` <span class="tag">${text}</span>` : '';
+    const list = [...rows].map(([path, [first, ...rest]]) => {
+      assert.ok(path && !listed.has(path), `${repo}: ${first.id}: no lesson page, or one of an earlier stage`);
+      listed.add(path);
+      const under = rest.map(item => `          <li>${item.type === 'lesson' ? '' : 'exercise: '}${titleHtml(item.title)}${tag(system(item))}</li>`);
+      return `      <li><a href="${path}"><span>${titleHtml(first.title)}</span>${tag(system(first))}${tag(first.type !== 'lesson' && 'with exercise')}</a>${under.length ? `\n        <ul>\n${under.join('\n')}\n        </ul>\n      ` : ''}</li>`;
     });
-    return `  <section>\n    <h2>${titleHtml(stage.title)}</h2>\n    <ol>\n${items.join('\n')}\n    </ol>\n  </section>`;
+    return `  <details class="stage" open>
+    <summary><h2>${titleHtml(stage.title)}</h2> <span class="meta">${rows.size} to read</span></summary>
+    <ol>\n${list.join('\n')}\n    </ol>\n  </details>`;
   });
-  files.set('index.html', shell(slug, 'index.html', `${esc(course.title)} lessons`, '', `  <h1><span class="hi">${esc(course.title)}</span></h1>
-  <p class="lede">${esc(course.description)}</p>
-${blocks(course)}
-${sections.join('\n')}`));
+  files.set('index.html', shell(course, 'index.html', `${esc(course.title)} lessons`, esc(course.description), '', `${hero(course, tally(stages), lessons[0], end)}${sections.join('\n')}
+${blocks(course)}`));
 
   for (const [path, content] of files) {
     scan(path, repo);
     if (typeof content === 'string') scanPage(content, `${repo}/${path}`);
   }
-  return { slug, files, lessons: lessons.length, images: files.size - lessons.length - 1, asked, placed };
+  return { slug, files, lessons: lessons.length, images: pngs.size, hashes, asked, placed };
 }
 
 // self-check of a whole course
@@ -471,7 +542,7 @@ ${sections.join('\n')}`));
   const tmp = mkdtempSync(join(tmpdir(), 'sync-lessons-'));
   try {
     const repo = 'learn_terminal', curriculum = join(tmp, repo, 'curriculum.yaml');
-    const config = [{ repo, public: true, title: 'T', command: 'x', description: 'D' }];
+    const config = [{ repo, slug: 'terminal', public: true, title: 'T', command: 'x', description: 'D' }];
     const item = extra => `stages: [{title: S, items: [{type: lesson, title: L, file: lessons/a.html${extra}}]}]`;
     mkdirSync(join(tmp, repo, 'lessons'), { recursive: true });
     writeFileSync(join(tmp, repo, 'lessons/a.html'), '<!doctype html><html><head><title>x</title></head><body><h1>A</h1></body></html>');
@@ -486,7 +557,7 @@ ${sections.join('\n')}`));
     mkdirSync(join(tmp, repo, 'quiz'));
     writeFileSync(curriculum, item(', id: l, quiz: quiz/s.yaml'));
     quizFile([
-      { id: 'q1', prompt: 'Is `a<b **c` **so**, 2 ** 3 ** 4?\n\n    x = "1"\n\n      y\n', options: { a: '<i>no</i>', b: '`**k` or `**v`' }, answer: 'b', explanation: 'Why.\n', related_item: 'l' },
+      { id: 'q3', prompt: 'Is `a<b **c` **so**, 2 ** 3 ** 4?\n\n    x = "1"\n\n      y\n', options: { a: '<i>no</i>', b: '`**k` or `**v`' }, answer: 'b', explanation: 'Why.\n', related_item: 'l' },
       { id: 'q2', prompt: 'Lost?', options: { a: 'x', b: 'y' }, answer: 'a', related_item: 'gone' },
     ]);
     const open = build(tmp, repo, config);
@@ -495,15 +566,16 @@ ${sections.join('\n')}`));
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>1 question on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="q3">
       <legend>1. Is <code>a&lt;b **c</code> <strong>so</strong>, 2 ** 3 ** 4?</legend>
       <pre><code>x = &quot;1&quot;
 
   y</code></pre>
-      <button type="button" class="choice"><b>a</b> &lt;i&gt;no&lt;/i&gt;</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>**k</code> or <code>**v</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>**k</code> or <code>**v</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> &lt;i&gt;no&lt;/i&gt;</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Why.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../quiz.js" defer></script>
   </section>
   <nav class="pager"`), 'the quiz block changed: courses/quiz.js and lessons.css read this markup');
@@ -517,13 +589,21 @@ ${sections.join('\n')}`));
     writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: [{ type: 'lesson', title: 'L', file: 'lessons/a.html' },
       { type: 'exercise', title: 'Use `a<b`', platform: 'mac', lesson: 'lessons/a.html', exercise: 'exercises/not_here.sql' }] }] }));
     const course = { ...config[0], public: false }, end = next => build(tmp, repo, [course, ...next]).files.get('lessons/a.html');
-    for (const part of [' / lesson 1 of 1</nav>', '<h2>Exercise for this lesson</h2>', '<li>Use <code>a&lt;b</code> <span class="tag">Mac</span></li>', '<aside class="run" id="start">',
-      '<a rel="next" href="../../dbt/index.html"><span>Next course &rarr;</span> A &amp; B</a>']) {
+    for (const part of [' / lesson 1 of 1</nav>', '<h2>Exercise for this lesson</h2>', '<li>Use <code>a&lt;b</code> <span class="tag">Mac</span></li>', '<details class="run" id="start">',
+      '<i data-page="a.html" class="here"></i></span> <span>S<span', '<a class="btn hand" rel="next" href="../../dbt/index.html"><span>next course:</span> A &amp; B</a>']) {
       assert.ok(end([{ slug: 'dbt', title: 'A & B' }]).includes(part), 'not on the lesson page: ' + part);
     }
-    assert.ok(end([]).includes('<a rel="next" href="../../index.html"><span>Next &rarr;</span> All courses</a>'), 'the last course ends at the catalogue');
+    assert.ok(end([]).includes('<a class="btn hand" rel="next" href="../../index.html"><span>next:</span> All courses</a>'), 'the last course ends at the catalogue');
     writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: [{ type: 'exercise', title: 'E', lesson: 'lessons/a.html' }] }] }));
     assert.ok(end([]).includes(' / page 1 of 1</nav>'), 'the page of an exercise is not a lesson on the course card');
+    // a page for one system: the link past it is there too, hidden
+    const abc = [['a'], ['b', 'mac'], ['c', 'wsl'], ['d']].map(([name, platform]) => ({ type: 'lesson', title: name, file: `lessons/${name}.html`, platform }));
+    for (const { title, file } of abc) writeFileSync(join(tmp, repo, file), `<!doctype html><html><head><title>x</title></head><body><h1>${title}</h1></body></html>`);
+    writeFileSync(curriculum, JSON.stringify({ stages: [{ title: 'S', items: abc }] }));
+    const { files } = build(tmp, repo, [course]), ways = name => files.get(`lessons/${name}.html`).match(/ rel="(next|prev)".*?>/g).join('');
+    assert.equal(ways('a'), ' rel="next" href="b.html"> rel="next" href="c.html" hidden> rel="next" href="d.html" hidden>');
+    assert.equal(ways('d'), ' rel="prev" href="c.html"> rel="prev" href="b.html" hidden> rel="prev" href="a.html" hidden> rel="next" href="../../index.html">');
+    assert.ok(files.get('lessons/a.html').includes('<nav class="pager" aria-label="Lessons" data-mac="b.html" data-wsl="c.html">'));
     symlinkSync(join(tmp, repo), join(tmp, 'learn_snowflake'));
     assert.throws(() => build(tmp, 'learn_snowflake', [{ ...config[0], repo: 'learn_snowflake' }]), /is a symlink/);
     writeFileSync(curriculum, 'stages: []');
@@ -558,12 +638,13 @@ for (const { files } of built.filter(b => b.slug === 'sql')) {
   }
 }
 
-for (const { slug, files, lessons, images, asked, placed } of built) {
+for (const { slug, files, lessons, images, hashes, asked, placed } of built) {
   const out = join(ROOT, 'courses', slug);
   rmSync(out, { recursive: true, force: true }); // removed lessons must disappear
   for (const [path, content] of files) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), content);
   }
+  writeFileSync(join(out, 'images.json'), JSON.stringify(hashes, null, 1) + '\n');
   console.log(`courses/${slug}: ${lessons} lessons, ${images} images${asked ? `, ${placed} of ${asked} quiz questions under their lesson` : ''}`);
 }

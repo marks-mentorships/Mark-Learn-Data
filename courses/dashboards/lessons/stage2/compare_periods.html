@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare periods fairly | Learn Data</title>
+<meta name="description" content="Linh reads “paid revenue: 1,200,000 dollars in March 2026”. Is that good? A number alone cannot say. It needs something to compare with. The change is the...">
+<meta property="og:title" content="Compare periods fairly | Learn Data">
+<meta property="og:description" content="Linh reads “paid revenue: 1,200,000 dollars in March 2026”. Is that good? A number alone cannot say. It needs something to compare with. The change is the...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/dashboards/lessons/stage2/compare_periods.html">
+<meta property="og:image" content="https://marklearndata.com/comics/dashboards/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Dashboards and metrics.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/dashboards/lessons/stage2/compare_periods.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Dashboards and metrics</a> / lesson 6 of 19</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Dashboards and metrics</a> / lesson 6 of 19</nav>
   <article>
 <h1>Compare periods fairly</h1>
 <p>Linh reads “paid revenue: 1,200,000 dollars in March 2026”. Is that good? A number alone cannot say. It needs something to compare with.</p>
@@ -140,7 +153,7 @@ ORDER BY day;
 └────────────┴───────────────┘
 </code></pre>
 <p>January 5 is missing. A line chart then draws straight from the 4th to the 6th, and the reader never sees the empty day. Hue, the smallest city, has many such days:</p>
-<p><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage2/compare_periods/01_gap_or_zero.webp"><img alt="Two line charts of paid revenue in Hue in March 2026. The first has only the 23 days with bookings and its line passes over the other 8. The second has all 31 days and drops to zero 8 times." src="../../images/stage2/compare_periods/01_gap_or_zero.webp" width="2000" height="1200" loading="lazy"></a></p>
 <p>The fix has two parts. First, make a list of all days. <code>generate_series</code> builds the list and <code>unnest</code> turns it into rows. Then <code>LEFT JOIN</code> the data to that list.</p>
 <pre><code class="language-sql">WITH days AS (
     SELECT unnest(generate_series(DATE '2026-01-04', DATE '2026-01-06', INTERVAL 1 DAY))::DATE AS day
@@ -188,44 +201,49 @@ ORDER BY days.day;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_06">
       <legend>1. What does <code>lag(revenue) OVER (ORDER BY month)</code> return on the first month?</legend>
-      <button type="button" class="choice"><b>a</b> <code>0</code>, as no revenue came before it</button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>NULL</code>, as there is no row before it</button>
-      <button type="button" class="choice"><b>c</b> The revenue of that same first month</button>
-      <button type="button" class="choice"><b>d</b> The revenue of the very last month</button>
+      <button type="button" class="choice" data-key="d"><b>a</b> The revenue of the very last month</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The revenue of that same first month</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>NULL</code>, as there is no row before it</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> <code>0</code>, as no revenue came before it</button>
       <p class="why" tabindex="-1" hidden><strong></strong> There is no earlier row, so <code>lag</code> returns <code>NULL</code>. The change is then <code>NULL</code> too. A 0 would claim that nothing changed.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_07">
       <legend>2. March revenue is 17.6% above February. What should you check before you call March a much better month?</legend>
-      <button type="button" class="choice"><b>a</b> Whether February was sorted before March</button>
-      <button type="button" class="choice"><b>b</b> Whether both months start on a Monday</button>
-      <button type="button" class="choice" data-correct><b>c</b> Revenue per day, as March has more days</button>
-      <button type="button" class="choice"><b>d</b> Whether the change was rounded up or down</button>
+      <button type="button" class="choice" data-key="c" data-correct><b>a</b> Revenue per day, as March has more days</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Whether the change was rounded up or down</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Whether February was sorted before March</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Whether both months start on a Monday</button>
       <p class="why" tabindex="-1" hidden><strong></strong> March has 31 days and February 2026 has 28. Per day, March is up about 6%.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage2_08">
       <legend>3. A query uses <code>GROUP BY created_at</code>. A day with no bookings is not in the result. Why?</legend>
-      <button type="button" class="choice"><b>a</b> <code>sum</code> of nothing is 0, and 0 rows are hidden</button>
-      <button type="button" class="choice"><b>b</b> <code>ORDER BY</code> drops the rows that hold <code>NULL</code></button>
-      <button type="button" class="choice"><b>c</b> DuckDB removes days that are on a weekend</button>
-      <button type="button" class="choice" data-correct><b>d</b> Groups are made only from rows that exist</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> Groups are made only from rows that exist</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>sum</code> of nothing is 0, and 0 rows are hidden</button>
+      <button type="button" class="choice" data-key="c"><b>c</b> DuckDB removes days that are on a weekend</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>ORDER BY</code> drops the rows that hold <code>NULL</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> There is no row for that day, so there is no group. Make a list of all days with <code>generate_series</code> and <code>LEFT JOIN</code> the data to it.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="additive_or_not.html"><span>&larr; Previous</span> Three kinds of metric</a><a rel="next" href="../stage3/metric_trees.html"><span>Next &rarr;</span> Break a metric into branches</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage2/additive_or_not.html"></i><i data-page="stage2/compare_periods.html" class="here"></i></span> <span>Stage 2 — Queries that stay right<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="additive_or_not.html">&larr; previous<span class="sr">: Three kinds of metric</span></a>
+    <a class="btn hand" rel="next" href="../stage3/metric_trees.html"><span>next:</span> Break a metric into branches</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_dashboards
 cd learn_dashboards
 uv run dashboards-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_dashboards">learn_dashboards on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -246,7 +264,7 @@ uv run dashboards-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

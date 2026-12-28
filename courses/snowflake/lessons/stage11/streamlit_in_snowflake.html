@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streamlit in Snowflake | Learn Data</title>
+<meta name="description" content="A dashboard shows what you decided to show. A Streamlit app is Python: a script that draws a page with st.title, st.metric and st.bar_chart, and reruns top...">
+<meta property="og:title" content="Streamlit in Snowflake | Learn Data">
+<meta property="og:description" content="A dashboard shows what you decided to show. A Streamlit app is Python: a script that draws a page with st.title, st.metric and st.bar_chart, and reruns top...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage11/streamlit_in_snowflake.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage11/streamlit_in_snowflake.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 40 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 40 of 62</nav>
   <article>
 <h1>Streamlit in Snowflake</h1>
 <p>A dashboard shows what you decided to show. A <strong>Streamlit</strong> app is Python: a script that draws a page with <code>st.title</code>, <code>st.metric</code> and <code>st.bar_chart</code>, and reruns top to bottom each time a viewer changes something. <strong>Streamlit in Snowflake</strong> hosts that script next to the data, so the app queries tables with no connection details and no server of yours to run. It is a <code>STREAMLIT</code> object in a schema, like a table or a function.</p>
@@ -83,7 +96,7 @@
 </table>
 <p>The release 2026_06 behavior change bundle changed the default. Before it, a <code>CREATE STREAMLIT</code> without <code>RUNTIME_NAME</code> made a warehouse-runtime app. With the bundle enabled, the same statement makes a container-runtime app, which needs a compute pool. Both runtimes stay supported, existing apps are not touched, and Snowflake’s own advice for keeping the old behavior is to set <code>RUNTIME_NAME</code> yourself. The <code>CREATE STREAMLIT</code> reference page still says the runtime defaults to the warehouse runtime, so read the bundle page for what your account does. The course never relies on the default: every <code>CREATE STREAMLIT</code> in it sets <code>RUNTIME_NAME = 'SYSTEM$WAREHOUSE_RUNTIME'</code>.</p>
 <p>Why the warehouse runtime: a container-runtime app needs a compute pool, and Snowpark Container Services, which runs compute pools, does not support trial accounts. The Stage 10 notebook has the same limit. The warehouse runtime needs only a warehouse, and <code>LEARN_WH</code> exists.</p>
-<p><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.png" width="2000" height="1250" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage11/streamlit_in_snowflake/two_runtimes.webp"><img alt="a Streamlit app runs on the warehouse runtime (LEARN_WH, environment.yml) or the container runtime (a compute pool a trial lacks), and since the 2026_06 bundle a CREATE STREAMLIT without RUNTIME_NAME makes the container one, so the course always sets SYSTEM$WAREHOUSE_RUNTIME." src="../../images/stage11/streamlit_in_snowflake/two_runtimes.webp" width="2000" height="1250" loading="lazy"></a></p>
 <h2>The app folder</h2>
 <p><code>exercises/stage11/orders_app/</code> holds two finished files.</p>
 <p><code>streamlit_app.py</code> is the main file:</p>
@@ -189,14 +202,18 @@ $$;
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="snowflake_dashboards.html"><span>&larr; Previous</span> Snowflake Dashboards</a><a rel="next" href="choosing_a_dashboard.html"><span>Next &rarr;</span> Dashboard, Streamlit app or BI tool</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage11/snowflake_dashboards.html"></i><i data-page="stage11/streamlit_in_snowflake.html" class="here"></i><i data-page="stage11/choosing_a_dashboard.html"></i></span> <span>Stage 11 — Dashboards<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="snowflake_dashboards.html">&larr; previous<span class="sr">: Snowflake Dashboards</span></a>
+    <a class="btn hand" rel="next" href="choosing_a_dashboard.html"><span>next:</span> Dashboard, Streamlit app or BI tool</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -217,7 +234,7 @@ $$;
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

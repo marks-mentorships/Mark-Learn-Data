@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>git restore: throw away edits, unstage files | Learn Data</title>
+<meta name="description" content="You edited a file and the edit is wrong. Or you ran git add on a file and you did not mean to. Git has one command for both: git restore. It copies a file...">
+<meta property="og:title" content="git restore: throw away edits, unstage files | Learn Data">
+<meta property="og:description" content="You edited a file and the edit is wrong. Or you ran git add on a file and you did not mean to. Git has one command for both: git restore. It copies a file...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/git-github/lessons/stage3/restore_files.html">
+<meta property="og:image" content="https://marklearndata.com/comics/git-github/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Git and GitHub.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/git-github/lessons/stage3/restore_files.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Git and GitHub</a> / page 14 of 53</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Git and GitHub</a> / page 14 of 53</nav>
   <article>
 <h1>git restore: throw away edits, unstage files</h1>
 <h2>Two kinds of “oops”</h2>
@@ -58,7 +71,7 @@ Changes not staged for commit:
     modified:   plan.txt
 </code></pre>
 <p>Git prints the right command in the hint line under each heading. Read those hints.</p>
-<p><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/01_three_places.webp"><img alt="Three boxes: working tree, staging area and last commit. git restore plan.txt copies the staged version back into the working tree. git restore --staged todo.txt copies the last commit into the staging area." src="../../images/stage3/restore_files/01_three_places.webp" width="2000" height="950" loading="lazy"></a></p>
 <h2>Throw away edits: <code>git restore &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore plan.txt
 </code></pre>
@@ -67,7 +80,7 @@ Changes not staged for commit:
 <li><code>plan.txt</code> is the file to fix.</li>
 </ul>
 <p>Your bad edits are replaced by the saved version.</p>
-<p><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.png" width="2000" height="950" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/02_discard.webp"><img alt="A plan.txt with the bad lines &quot;delete everything&quot; and &quot;cancel the launch&quot; on the left, an arrow labelled git restore plan.txt, and the original plan with three good lines on the right. The edits are gone for good." src="../../images/stage3/restore_files/02_discard.webp" width="2000" height="950" loading="lazy"></a></p>
 <p><strong>This cannot be undone.</strong> You never committed those edits, so Git has no copy of them. Use <code>git diff plan.txt</code> first if you are not sure.</p>
 <h2>Unstage a file: <code>git restore --staged &lt;file&gt;</code></h2>
 <pre><code class="language-bash">git restore --staged todo.txt
@@ -81,7 +94,7 @@ Changes not staged for commit:
  M todo.txt        after: modified, not staged
 </code></pre>
 <p>The first column is the staging area. The second column is the working tree. A letter in the first column means “staged”.</p>
-<p><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.png" width="2000" height="820" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/03_unstage.webp"><img alt="Two panels. Before: porcelain shows M in the first column, todo.txt is staged. After git restore --staged todo.txt: M in the second column, and todo.txt still contains coffee and bread." src="../../images/stage3/restore_files/03_unstage.webp" width="2000" height="820" loading="lazy"></a></p>
 <h2>Older guides</h2>
 <p>You will see two older commands in blog posts and answers online:</p>
 <table>
@@ -103,7 +116,7 @@ Changes not staged for commit:
 </tbody>
 </table>
 <p>They still work. <code>restore</code> is newer and does only one job, so it is harder to misuse.</p>
-<p><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.png" width="2000" height="800" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage3/restore_files/04_old_names.webp"><img alt="Two columns. Old guides say git checkout -- plan.txt and git reset HEAD todo.txt. Today you use git restore plan.txt and git restore --staged todo.txt." src="../../images/stage3/restore_files/04_old_names.webp" width="2000" height="800" loading="lazy"></a></p>
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Running <code>git restore &lt;file&gt;</code> to “undo my last commit”.</strong> It only touches uncommitted edits. Stage 3 has other tools for commits.</li>
@@ -123,44 +136,49 @@ Changes not staged for commit:
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>3 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_01">
       <legend>1. You edited <code>notes.txt</code>, did not run <code>git add</code>, and the edits are wrong. Which command throws them away?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>git restore notes.txt</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git restore --staged notes.txt</code></button>
-      <button type="button" class="choice"><b>c</b> <code>git revert notes.txt</code></button>
-      <button type="button" class="choice"><b>d</b> <code>git commit --amend notes.txt</code></button>
+      <button type="button" class="choice" data-key="c"><b>a</b> <code>git revert notes.txt</code></button>
+      <button type="button" class="choice" data-key="d"><b>b</b> <code>git commit --amend notes.txt</code></button>
+      <button type="button" class="choice" data-key="b"><b>c</b> <code>git restore --staged notes.txt</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>git restore notes.txt</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>git restore &lt;file&gt;</code> copies the saved version back over your edits. <code>--staged</code> only touches the staging area. The edits are gone for good, because they were never committed.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_02">
       <legend>2. You ran <code>git add todo.txt</code> by mistake and want it out of the staging area, but you want to keep your edits. Which command?</legend>
-      <button type="button" class="choice"><b>a</b> <code>git restore --worktree todo.txt</code></button>
-      <button type="button" class="choice"><b>b</b> <code>git reset --hard HEAD</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>git restore --staged todo.txt</code></button>
-      <button type="button" class="choice"><b>d</b> <code>git revert --staged todo.txt</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>git revert --staged todo.txt</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>git restore --worktree todo.txt</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>git restore --staged todo.txt</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>git reset --hard HEAD</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>--staged</code> unstages the file and leaves the edits in your folder. Plain <code>git restore todo.txt</code> would throw the edits away. The old name for this command was <code>git reset HEAD todo.txt</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage3_03">
       <legend>3. <code>git status --porcelain</code> prints <code> M todo.txt</code> (a space, then M). What does it mean?</legend>
-      <button type="button" class="choice"><b>a</b> Modified and already staged</button>
-      <button type="button" class="choice" data-correct><b>b</b> Modified but not staged</button>
-      <button type="button" class="choice"><b>c</b> A new untracked file</button>
-      <button type="button" class="choice"><b>d</b> Deleted and staged</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> Modified and already staged</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> Deleted and staged</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> Modified but not staged</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> A new untracked file</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The first column is the staging area and the second column is the working tree. A space in the first column and <code>M</code> in the second means the file changed but is not staged. <code>M </code> (M in the first column) means staged.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage2/read_the_graph.html"><span>&larr; Previous</span> Reading the history graph</a><a rel="next" href="amend_commit.html"><span>Next &rarr;</span> git commit –amend: fix the last commit</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons" data-mac="stage0/git_on_mac.html" data-wsl="stage0/git_on_wsl.html">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage3/restore_files.html" class="here"></i><i data-page="stage3/amend_commit.html"></i><i data-page="stage3/reset_commits.html"></i><i data-page="stage3/revert_commit.html"></i><i data-page="stage3/which_undo.html"></i></span> <span>Stage 3 — Undo<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage2/read_the_graph.html">&larr; previous<span class="sr">: Reading the history graph</span></a>
+    <a class="btn hand" rel="next" href="amend_commit.html"><span>next:</span> git commit –amend: fix the last commit</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_git_github
 cd learn_git_github
 uv run git-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_git_github">learn_git_github on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -181,7 +199,7 @@ uv run git-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

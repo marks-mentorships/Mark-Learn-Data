@@ -108,8 +108,8 @@ in the comic's `index.html` is written by hand, with alt text taken from each pa
 
 A short comic is 12 pages about one choice (which one, and when), with no cast page and no chapters.
 `comics/BRIEF.md` holds the rules all short comics share. `data-course` on the `<body>` names the course it links to,
-its line goes in `CONCEPTS` in `comics/reader.js`, not in `SERIES`, and its card on `/comics/` shows the description
-of its own page.
+its line goes in `CONCEPTS` in `comics/reader.js`, not in `SERIES`, and its card on `/comics/` shows the first sentence
+of the description of its own page.
 
 Both PDFs live in `pdfs/` and are committed through the `.gitignore` exception `!pdfs/*.pdf`. Every
 other `*.pdf` stays ignored, so the book PDF at the root can never be committed by accident. Rebuild

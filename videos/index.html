@@ -7,6 +7,7 @@
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/videos/">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <script src="../consent.js"></script>
 <script src="../site.js" defer></script>
@@ -22,15 +23,36 @@
 <meta property="og:image:height" content="1125">
 <meta property="og:image:alt" content="Cover of the deck The analytics stack, drawn.">
 <meta name="twitter:card" content="summary_large_image">
+<style>
+.videos { margin-bottom:32px; }
+.videos .hi { font-size:1.2rem; }
+.videos .yt img, .videos iframe.yt { background:var(--bg); box-shadow:var(--paper); }
+/* the newest video, on a band: the poster on the left, its title on the right */
+.new { margin-top:0; }
+.new .videos { margin:0; }
+@media (min-width:900px) {
+  .new .videos > div { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 44px; }
+  .new .yt { grid-row:1 / span 2; }
+  .new h2 { align-self:end; font-size:2rem; line-height:1.2; }
+  .new p { align-self:start; font-size:1.1rem; }
+}
+@media (min-width:561px) {
+  .videos { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .videos > * { grid-column:span 3; }
+  .older .videos > :first-child:nth-last-child(odd), .older .videos > :first-child:nth-last-child(odd) + *, .older .videos > :first-child:nth-last-child(odd) + * + * { grid-column:span 2; }
+  .older .videos > :is(:first-child:nth-last-child(odd), :first-child:nth-last-child(odd) + *, :first-child:nth-last-child(odd) + * + *) a.yt::after { width:52px; line-height:36px; font-size:18px; }
+}
+</style>
 </head>
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -38,59 +60,66 @@
     <a href="../comics/">comics</a>
     <a href="../videos/" aria-current="true">videos</a>
     <a href="../decks/analytics-stack/">deck</a>
+    <a href="../cheatsheets/">cheat sheets</a>
     <a href="../glossary/">glossary</a>
     <a href="../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
-<main>
+<main class="wide">
   <h1><span class="hi">Videos</span></h1>
   <p class="lede">One concept each, about 2 minutes. They play here, from YouTube. Nothing is loaded from YouTube until you press play. New ones come out on <a href="https://www.youtube.com/@MarkLearnData">the YouTube channel</a>.</p>
+<div class="new band">
 <div class="videos">
-  <div id="etl-vs-elt">
-    <a class="yt" href="https://www.youtube.com/watch?v=WusooO0yE-I" data-video="WusooO0yE-I" aria-label="play the video: ETL vs ELT: where do you put the T?"><img src="../videos/etl-vs-elt.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>ETL vs ELT: where do you put the T?</h2>
-    <p>Clean the rows before the warehouse, or load them raw and clean them inside. <a href="../comics/etl-vs-elt/">Read the comic<span class="sr"> ETL vs ELT: where do you put the T?</span></a></p>
+  <div id="prompt-rag-fine-tuning">
+    <a class="yt" href="https://www.youtube.com/watch?v=4Q8jdhGpcEw" data-video="4Q8jdhGpcEw" aria-label="play the video: Prompt, RAG or fine-tuning: which one first?"><img src="../videos/prompt-rag-fine-tuning.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2><span class="hi">new</span> Prompt, RAG or fine-tuning: which one first?</h2>
+    <p>Start with the prompt, and add the others only when it is not enough. <a class="hit" href="../comics/prompt-rag-fine-tuning/">Read the comic<span class="sr"> Prompt, RAG or fine-tuning: which one first?</span></a></p>
+  </div>
+</div>
+</div>
+<div class="older">
+<div class="videos">
+  <div id="vm-container-serverless">
+    <a class="yt" href="https://www.youtube.com/watch?v=-DaXVR2i0io" data-video="-DaXVR2i0io" aria-label="play the video: VM, container, serverless: three ways to run your code"><img src="../videos/vm-container-serverless.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>VM, container, serverless: three ways to run your code</h2>
+    <p>Take the one with the fewest chores that still fits. <a class="hit" href="../comics/vm-container-serverless/">Read the comic<span class="sr"> VM, container, serverless: three ways to run your code</span></a></p>
+  </div>
+  <div id="acid-vs-eventual">
+    <a class="yt" href="https://www.youtube.com/watch?v=Ct09jTtBV2A" data-video="Ct09jTtBV2A" aria-label="play the video: ACID vs eventual consistency: is a stale screen a bug?"><img src="../videos/acid-vs-eventual.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>ACID vs eventual consistency: is a stale screen a bug?</h2>
+    <p>Ask what a wrong answer costs. <a class="hit" href="../comics/acid-vs-eventual/">Read the comic<span class="sr"> ACID vs eventual consistency: is a stale screen a bug?</span></a></p>
+  </div>
+  <div id="app-db-vs-warehouse">
+    <a class="yt" href="https://www.youtube.com/watch?v=AbmjyfIRz3Q" data-video="AbmjyfIRz3Q" aria-label="play the video: OLTP vs OLAP: why the same booking lives twice"><img src="../videos/app-db-vs-warehouse.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>OLTP vs OLAP: why the same booking lives twice</h2>
+    <p>Whole rows for the app, columns for the reports. <a class="hit" href="../comics/app-db-vs-warehouse/">Read the comic<span class="sr"> OLTP vs OLAP: why the same booking lives twice</span></a></p>
+  </div>
+  <div id="lake-warehouse-lakehouse">
+    <a class="yt" href="https://www.youtube.com/watch?v=qa-BQGDI9Lc" data-video="qa-BQGDI9Lc" aria-label="play the video: Data lake, warehouse, lakehouse: where does your data go?"><img src="../videos/lake-warehouse-lakehouse.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>Data lake, warehouse, lakehouse: where does your data go?</h2>
+    <p>Any file, managed tables, or files that act like tables. <a class="hit" href="../comics/lake-warehouse-lakehouse/">Read the comic<span class="sr"> Data lake, warehouse, lakehouse: where does your data go?</span></a></p>
+  </div>
+  <div id="batch-vs-streaming">
+    <a class="yt" href="https://www.youtube.com/watch?v=KLmUks9ys2g" data-video="KLmUks9ys2g" aria-label="play the video: Batch vs streaming: how long can an event wait?"><img src="../videos/batch-vs-streaming.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>Batch vs streaming: how long can an event wait?</h2>
+    <p>Until somebody has to act on the number. <a class="hit" href="../comics/batch-vs-streaming/">Read the comic<span class="sr"> Batch vs streaming: how long can an event wait?</span></a></p>
   </div>
   <div id="what-is-a-dag">
     <a class="yt" href="https://www.youtube.com/watch?v=IbEgBSqZFQE" data-video="IbEgBSqZFQE" aria-label="play the video: What is a DAG?"><img src="../videos/what-is-a-dag.webp" width="960" height="540" loading="lazy" alt=""></a>
     <h2>What is a DAG?</h2>
     <p>Tasks joined by arrows that never loop back, so a tool knows what must finish first.</p>
   </div>
-  <div id="batch-vs-streaming">
-    <a class="yt" href="https://www.youtube.com/watch?v=KLmUks9ys2g" data-video="KLmUks9ys2g" aria-label="play the video: Batch vs streaming: how long can an event wait?"><img src="../videos/batch-vs-streaming.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>Batch vs streaming: how long can an event wait?</h2>
-    <p>Until somebody has to act on the number. <a href="../comics/batch-vs-streaming/">Read the comic<span class="sr"> Batch vs streaming: how long can an event wait?</span></a></p>
+  <div id="etl-vs-elt">
+    <a class="yt" href="https://www.youtube.com/watch?v=WusooO0yE-I" data-video="WusooO0yE-I" aria-label="play the video: ETL vs ELT: where do you put the T?"><img src="../videos/etl-vs-elt.webp" width="960" height="540" loading="lazy" alt=""></a>
+    <h2>ETL vs ELT: where do you put the T?</h2>
+    <p>Clean the rows before the warehouse, or load them raw and clean them inside. <a class="hit" href="../comics/etl-vs-elt/">Read the comic<span class="sr"> ETL vs ELT: where do you put the T?</span></a></p>
   </div>
-  <div id="lake-warehouse-lakehouse">
-    <a class="yt" href="https://www.youtube.com/watch?v=qa-BQGDI9Lc" data-video="qa-BQGDI9Lc" aria-label="play the video: Data lake, warehouse, lakehouse: where does your data go?"><img src="../videos/lake-warehouse-lakehouse.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>Data lake, warehouse, lakehouse: where does your data go?</h2>
-    <p>Any file, managed tables, or files that act like tables. <a href="../comics/lake-warehouse-lakehouse/">Read the comic<span class="sr"> Data lake, warehouse, lakehouse: where does your data go?</span></a></p>
-  </div>
-  <div id="app-db-vs-warehouse">
-    <a class="yt" href="https://www.youtube.com/watch?v=AbmjyfIRz3Q" data-video="AbmjyfIRz3Q" aria-label="play the video: OLTP vs OLAP: why the same booking lives twice"><img src="../videos/app-db-vs-warehouse.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>OLTP vs OLAP: why the same booking lives twice</h2>
-    <p>Whole rows for the app, columns for the reports. <a href="../comics/app-db-vs-warehouse/">Read the comic<span class="sr"> OLTP vs OLAP: why the same booking lives twice</span></a></p>
-  </div>
-  <div id="acid-vs-eventual">
-    <a class="yt" href="https://www.youtube.com/watch?v=Ct09jTtBV2A" data-video="Ct09jTtBV2A" aria-label="play the video: ACID vs eventual consistency: is a stale screen a bug?"><img src="../videos/acid-vs-eventual.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>ACID vs eventual consistency: is a stale screen a bug?</h2>
-    <p>Ask what a wrong answer costs. <a href="../comics/acid-vs-eventual/">Read the comic<span class="sr"> ACID vs eventual consistency: is a stale screen a bug?</span></a></p>
-  </div>
-  <div id="vm-container-serverless">
-    <a class="yt" href="https://www.youtube.com/watch?v=-DaXVR2i0io" data-video="-DaXVR2i0io" aria-label="play the video: VM, container, serverless: three ways to run your code"><img src="../videos/vm-container-serverless.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>VM, container, serverless: three ways to run your code</h2>
-    <p>Take the one with the fewest chores that still fits. <a href="../comics/vm-container-serverless/">Read the comic<span class="sr"> VM, container, serverless: three ways to run your code</span></a></p>
-  </div>
-  <div id="prompt-rag-fine-tuning">
-    <a class="yt" href="https://www.youtube.com/watch?v=4Q8jdhGpcEw" data-video="4Q8jdhGpcEw" aria-label="play the video: Prompt, RAG or fine-tuning: which one first?"><img src="../videos/prompt-rag-fine-tuning.webp" width="960" height="540" loading="lazy" alt=""></a>
-    <h2>Prompt, RAG or fine-tuning: which one first?</h2>
-    <p>Start with the prompt, and add the others only when it is not enough. <a href="../comics/prompt-rag-fine-tuning/">Read the comic<span class="sr"> Prompt, RAG or fine-tuning: which one first?</span></a></p>
-  </div>
+</div>
 </div>
   <footer>
     <p>By <a href="https://github.com/MarkPhamm">Mark Pham</a>.</p>
@@ -112,7 +141,7 @@
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

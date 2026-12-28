@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transactions and periodic snapshots | Learn Data</title>
+<meta name="description" content="A fact table can have three different shapes. This lesson shows two of them. The next lesson shows the third. A transaction fact has one row per event. The...">
+<meta property="og:title" content="Transactions and periodic snapshots | Learn Data">
+<meta property="og:description" content="A fact table can have three different shapes. This lesson shows two of them. The next lesson shows the third. A transaction fact has one row per event. The...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage7/snapshots.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage7/snapshots.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 15 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 15 of 20</nav>
   <article>
 <h1>Transactions and periodic snapshots</h1>
 <p>A <strong>fact table</strong> can have three different shapes. This lesson shows two of them. The next lesson shows the third.</p>
@@ -57,7 +70,7 @@
 <h2>Periodic snapshot</h2>
 <p>A <strong>periodic snapshot</strong> has one row per thing per period. Here that is one row per listing and month.</p>
 <p>The row exists <strong>also when nothing happened</strong>. A listing with no booked nights in March still has a row, with 0.</p>
-<p><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.png" width="2000" height="1200" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage7/snapshots/01_dense_grid.webp"><img alt="A grid with listings 8, 12 and 23 down and January to March across. Each cell holds nights booked and reviews to date. Listing 12 has 0 nights in March but still 3 reviews to date. For listing 8, nights add up across the months to 41. Adding reviews across to 18 is crossed out, because March alone already says 11." src="../../images/stage7/snapshots/01_dense_grid.webp" width="2000" height="1200" loading="lazy"></a></p>
 <h2>Build it dense</h2>
 <p>A snapshot with a row for every pair is called <strong>dense</strong>. A plain <code>GROUP BY</code> does not give you that. <code>booking_nights</code> has one row per booked night, so a month without nights has nothing to group:</p>
 <pre><code class="language-sql">SELECT date_trunc('month', night)::DATE AS month_start, listing_id, count(*) AS nights_booked
@@ -173,60 +186,65 @@ WHERE listing_id = 8 AND month_start &lt; DATE '2020-04-01';
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>5 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_01">
       <legend>1. Three questions: (1) How much money came in on May 3? (2) How full was each listing in May? (3) How long from booking to check-in? Which kind of fact table fits each, in order?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Transaction, periodic snapshot, accumulating snapshot</button>
-      <button type="button" class="choice"><b>b</b> Periodic snapshot, transaction fact, accumulating snapshot</button>
-      <button type="button" class="choice"><b>c</b> Transaction, accumulating snapshot, periodic snapshot</button>
-      <button type="button" class="choice"><b>d</b> Accumulating snapshot, periodic snapshot, transaction</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> Periodic snapshot, transaction fact, accumulating snapshot</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Transaction, accumulating snapshot, periodic snapshot</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>c</b> Transaction, periodic snapshot, accumulating snapshot</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Accumulating snapshot, periodic snapshot, transaction</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Money coming in is a set of events, so use a transaction fact. How full a listing was in a month needs one row per listing and month. Time between steps needs one row per booking with a date per step.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_02">
       <legend>2. What is the grain of <code>fct_listing_month</code>?</legend>
-      <button type="button" class="choice"><b>a</b> One row per booked night</button>
-      <button type="button" class="choice" data-correct><b>b</b> One row per listing and month</button>
-      <button type="button" class="choice"><b>c</b> One row per booking in each month</button>
-      <button type="button" class="choice"><b>d</b> One row per listing</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> One row per booking in each month</button>
+      <button type="button" class="choice" data-key="a"><b>b</b> One row per booked night</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>c</b> One row per listing and month</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> One row per listing</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A periodic snapshot has one row per thing per period. Here the thing is a listing and the period is a month.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_03">
       <legend>3. A listing has these nights booked: January 0, February 6, March 0. The snapshot has no rows for months with nothing. What does <code>avg(nights_booked)</code> return for this listing?</legend>
-      <button type="button" class="choice"><b>a</b> <code>2.0</code></button>
-      <button type="button" class="choice"><b>b</b> <code>0.0</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>6.0</code></button>
-      <button type="button" class="choice"><b>d</b> <code>3.0</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>3.0</code></button>
+      <button type="button" class="choice" data-key="a"><b>b</b> <code>2.0</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>6.0</code></button>
+      <button type="button" class="choice" data-key="b"><b>d</b> <code>0.0</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Only the February row exists, so the average is 6. With a row of 0 for January and March, the average is 2, which is right. That is why the snapshot keeps months with nothing.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_04">
       <legend>4. Which statement is true for <code>nights_booked</code> and <code>reviews_to_date</code> in the monthly snapshot?</legend>
-      <button type="button" class="choice"><b>a</b> Both can be summed over listings and over months</button>
-      <button type="button" class="choice"><b>b</b> Neither can be summed over listings</button>
-      <button type="button" class="choice"><b>c</b> <code>nights_booked</code> can be summed over listings only</button>
-      <button type="button" class="choice" data-correct><b>d</b> <code>reviews_to_date</code> cannot be summed over months</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> <code>nights_booked</code> can be summed over listings only</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>reviews_to_date</code> cannot be summed over months</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Neither can be summed over listings</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> Both can be summed over listings and over months</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>reviews_to_date</code> is semi-additive: earlier reviews are still inside later months. <code>nights_booked</code> is additive, because each night is in one month only.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage7_05">
       <legend>5. A listing has <code>reviews_to_date</code> of 2 in January, 5 in February and 11 in March. What is the value for quarter 1?</legend>
-      <button type="button" class="choice"><b>a</b> <code>18</code></button>
-      <button type="button" class="choice" data-correct><b>b</b> <code>11</code></button>
-      <button type="button" class="choice"><b>c</b> <code>6</code></button>
-      <button type="button" class="choice"><b>d</b> <code>2</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>2</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> <code>6</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>18</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>d</b> <code>11</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Take the last value of the period, which is March. Adding the months gives 18, which counts January's reviews three times.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage6/loading_history.html"><span>&larr; Previous</span> Load new versions every day</a><a rel="next" href="accumulating_snapshots.html"><span>Next &rarr;</span> Accumulating snapshots</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage7/snapshots.html" class="here"></i><i data-page="stage7/accumulating_snapshots.html"></i></span> <span>Stage 7 — Three kinds of fact table<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage6/loading_history.html">&larr; previous<span class="sr">: Load new versions every day</span></a>
+    <a class="btn hand" rel="next" href="accumulating_snapshots.html"><span>next:</span> Accumulating snapshots</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -247,7 +265,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

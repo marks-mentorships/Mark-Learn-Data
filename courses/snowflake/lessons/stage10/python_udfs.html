@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python UDFs | Learn Data</title>
+<meta name="description" content="SQL covers most of what the course has done so far. Some logic reads better in Python: a chain of rules, a parser, a call into a library such as numpy. A...">
+<meta property="og:title" content="Python UDFs | Learn Data">
+<meta property="og:description" content="SQL covers most of what the course has done so far. Some logic reads better in Python: a chain of rules, a parser, a call into a library such as numpy. A...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/snowflake/lessons/stage10/python_udfs.html">
+<meta property="og:image" content="https://marklearndata.com/comics/snowflake/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Snowflake.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/snowflake/lessons/stage10/python_udfs.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Snowflake</a> / lesson 36 of 62</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Snowflake</a> / lesson 36 of 62</nav>
   <article>
 <h1>Python UDFs</h1>
 <p>SQL covers most of what the course has done so far. Some logic reads better in Python: a chain of rules, a parser, a call into a library such as <code>numpy</code>. A <strong>user-defined function</strong> (UDF) lets you write that logic in Python and call it from SQL like a built-in function. The Python runs inside the warehouse, next to the data, so no rows leave Snowflake.</p>
@@ -70,7 +83,7 @@ SELECT AMOUNT, LEARN_SNOWFLAKE.WORK.ORDER_SIZE(AMOUNT) FROM LEARN_SNOWFLAKE.RAW.
 <li>A UDF is a schema object, like a table. Calling it needs <code>USAGE</code> on it; creating it needs <code>CREATE FUNCTION</code> on the schema.</li>
 </ul>
 <p><code>RAW_PAYMENTS.AMOUNT</code> holds cents, so 1000 is $10.00: under $10 is small, under $30 medium, the rest large. Of the 113 payments, 39 are small, 71 medium and 3 large, and the three large ones are exactly 3000. A rule written <code>amount &lt;= 3000</code> for medium would find no large payment at all: check the boundary against the data.</p>
-<p><img alt="ORDER_SIZE runs the Python handler for each AMOUNT in cents: 39 small payments under 1000, 71 medium under 3000, and 3 large, all exactly 3000." src="../../images/stage10/python_udfs/order_size.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage10/python_udfs/order_size.webp"><img alt="ORDER_SIZE runs the Python handler for each AMOUNT in cents: 39 small payments under 1000, 71 medium under 3000, and 3 large, all exactly 3000." src="../../images/stage10/python_udfs/order_size.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h3>What a UDF cannot do</h3>
 <p>A UDF computes a value inside a query. It cannot run SQL, create a table or change data; that is the job of a stored procedure, in the next lesson. Its code runs in a restricted sandbox inside the warehouse, with no access to the network unless an administrator attaches an external access integration.</p>
 <p>The first call after the warehouse resumes is slower, by up to about half a minute: Snowflake installs the handler’s packages on the warehouse on first use and keeps them until the warehouse suspends.</p>
@@ -160,14 +173,18 @@ FROM LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS p,
     </ul>
     <p>You do it in your terminal. <a href="#start">How to start</a></p>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage9/search_and_acceleration.html"><span>&larr; Previous</span> Search optimization and query acceleration</a><a rel="next" href="snowpark.html"><span>Next &rarr;</span> Snowpark DataFrames and stored procedures</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage10/python_udfs.html" class="here"></i><i data-page="stage10/snowpark.html"></i><i data-page="stage10/notebooks.html"></i></span> <span>Stage 10 — Python in Snowflake<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage9/search_and_acceleration.html">&larr; previous<span class="sr">: Search optimization and query acceleration</span></a>
+    <a class="btn hand" rel="next" href="snowpark.html"><span>next:</span> Snowpark DataFrames and stored procedures</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. They are in the repo of this course, which is private: <a href="https://markmentorship.com/#note">ask Mark for access</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -188,7 +205,7 @@ FROM LEARN_SNOWFLAKE.RAW.RAW_PAYMENTS p,
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

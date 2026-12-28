@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What one row means | Learn Data</title>
+<meta name="description" content="Before you use a table, ask one question: what does one row stand for? The grain of a table is what one row stands for. Always say it as “one row per …”. The...">
+<meta property="og:title" content="What one row means | Learn Data">
+<meta property="og:description" content="Before you use a table, ask one question: what does one row stand for? The grain of a table is what one row stands for. Always say it as “one row per …”. The...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/data-modeling/lessons/stage1/grain.html">
+<meta property="og:image" content="https://marklearndata.com/comics/data-modeling/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Data modeling.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/data-modeling/lessons/stage1/grain.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Data modeling</a> / lesson 3 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Data modeling</a> / lesson 3 of 20</nav>
   <article>
 <h1>What one row means</h1>
 <p>Before you use a table, ask one question: what does one row stand for?</p>
@@ -50,7 +63,7 @@
 <li><code>app.listing_hosts</code>: one row per listing and host.</li>
 <li><code>app.listing_changes</code>: one row per change to a listing.</li>
 </ul>
-<p><img alt="Three tables with one row circled in each. In bookings the circled row is one booking. In listing_hosts it is one listing plus one host. In listing_changes it is one change to one listing." src="../../images/stage1/grain/01_one_row_means.png" width="2000" height="900" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage1/grain/01_one_row_means.webp"><img alt="Three tables with one row circled in each. In bookings the circled row is one booking. In listing_hosts it is one listing plus one host. In listing_changes it is one change to one listing." src="../../images/stage1/grain/01_one_row_means.webp" width="2000" height="900" loading="lazy"></a></p>
 <h2>Grain and key</h2>
 <p>The columns that make a row unique are the grain written as columns. That set of columns is the <strong>key</strong>.</p>
 <p>Sometimes it is one column. <code>app.users</code> has one row per account, and <code>email</code> is its key.</p>
@@ -162,52 +175,57 @@ LIMIT 3;
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_01">
       <legend>1. What is the grain of a table?</legend>
-      <button type="button" class="choice"><b>a</b> The number of rows the table holds today</button>
-      <button type="button" class="choice" data-correct><b>b</b> What one row of the table stands for</button>
-      <button type="button" class="choice"><b>c</b> The column that the table is sorted by</button>
-      <button type="button" class="choice"><b>d</b> The list of all the columns and their types</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> What one row of the table stands for</button>
+      <button type="button" class="choice" data-key="d"><b>b</b> The list of all the columns and their types</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> The number of rows the table holds today</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> The column that the table is sorted by</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Grain is the meaning of one row. Say it as &quot;one row per ...&quot;. The row count can change while the grain stays the same.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_02">
       <legend>2. <code>listing_hosts</code> has the columns <code>listing_id, host_id, share_pct</code>. Four of its rows are <code>(2, 2, 100)</code>, <code>(3, 3, 100)</code>, <code>(4, 2, 60)</code> and <code>(4, 5, 40)</code>. What is its grain?</legend>
-      <button type="button" class="choice"><b>a</b> One row per listing</button>
-      <button type="button" class="choice"><b>b</b> One row per host</button>
-      <button type="button" class="choice"><b>c</b> One row per host share percentage</button>
-      <button type="button" class="choice" data-correct><b>d</b> One row per listing and host</button>
+      <button type="button" class="choice" data-key="b"><b>a</b> One row per host</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>b</b> One row per listing and host</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> One row per listing</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> One row per host share percentage</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Listing 4 has two rows, one for each host, and host 2 has two listings. So neither column is enough alone. The pair says what a row is.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_03">
       <legend>3. You claim that <code>app.reviews</code> has one row per <code>booking_id</code>. Which query returns the rows that break the claim?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) &gt; 1</code></button>
-      <button type="button" class="choice"><b>b</b> <code>SELECT DISTINCT booking_id FROM app.reviews WHERE booking_id IS NOT NULL</code></button>
-      <button type="button" class="choice"><b>c</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) = 1 ORDER BY booking_id</code></button>
-      <button type="button" class="choice"><b>d</b> <code>SELECT count(DISTINCT booking_id) AS different_bookings FROM app.reviews</code></button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) &gt; 1</code></button>
+      <button type="button" class="choice" data-key="b"><b>b</b> <code>SELECT DISTINCT booking_id FROM app.reviews WHERE booking_id IS NOT NULL</code></button>
+      <button type="button" class="choice" data-key="d"><b>c</b> <code>SELECT count(DISTINCT booking_id) AS different_bookings FROM app.reviews</code></button>
+      <button type="button" class="choice" data-key="c"><b>d</b> <code>SELECT booking_id FROM app.reviews GROUP BY booking_id HAVING count(*) = 1 ORDER BY booking_id</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> Group by the claimed key and keep the groups with more than one row. No rows back means the claim holds in this data.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage1_04">
       <legend>4. A column has no repeated values in the table today. Why may it still not be the key?</legend>
-      <button type="button" class="choice"><b>a</b> A key must always be the one column that is named <code>id</code></button>
-      <button type="button" class="choice"><b>b</b> A key must always be made of two or more columns</button>
-      <button type="button" class="choice" data-correct><b>c</b> Its meaning may allow the same value on a later row</button>
-      <button type="button" class="choice"><b>d</b> Text columns can never be used to identify a row</button>
+      <button type="button" class="choice" data-key="a"><b>a</b> A key must always be the one column that is named <code>id</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>b</b> Its meaning may allow the same value on a later row</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Text columns can never be used to identify a row</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> A key must always be made of two or more columns</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Unique today is evidence, not proof. Two people can have the same full name, even if no two have it yet.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage0/meet_the_data.html"><span>&larr; Previous</span> The app tables and how checks work</a><a rel="next" href="choosing_grain.html"><span>Next &rarr;</span> Choosing and changing a grain</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage1/grain.html" class="here"></i><i data-page="stage1/choosing_grain.html"></i></span> <span>Stage 1 — Grain<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage0/meet_the_data.html">&larr; previous<span class="sr">: The app tables and how checks work</span></a>
+    <a class="btn hand" rel="next" href="choosing_grain.html"><span>next:</span> Choosing and changing a grain</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_data_modeling
 cd learn_data_modeling
 uv run modeling-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_data_modeling">learn_data_modeling on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -228,7 +246,7 @@ uv run modeling-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>

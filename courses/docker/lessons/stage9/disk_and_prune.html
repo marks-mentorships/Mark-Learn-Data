@@ -5,9 +5,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Disk space and safe cleanup | Learn Data</title>
+<meta name="description" content="An’s laptop says the disk is almost full. Docker keeps a lot, and some of it belongs to other projects. This page shows how to remove what is yours and...">
+<meta property="og:title" content="Disk space and safe cleanup | Learn Data">
+<meta property="og:description" content="An’s laptop says the disk is almost full. Docker keeps a lot, and some of it belongs to other projects. This page shows how to remove what is yours and...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marklearndata.com/courses/docker/lessons/stage9/disk_and_prune.html">
+<meta property="og:image" content="https://marklearndata.com/comics/docker/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the comic Docker.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- chrome:head -->
 <link rel="canonical" href="https://marklearndata.com/courses/docker/lessons/stage9/disk_and_prune.html">
 <link rel="icon" type="image/png" href="../../../../assets/img/favicon.png">
+<link rel="preload" href="../../../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../../site.css">
 <script src="../../../../consent.js"></script>
 <script src="../../../../site.js" defer></script>
@@ -17,11 +28,12 @@
 <body>
 <!-- chrome:top -->
 <a class="skip-link" href="#content">skip to content</a>
-<div class="eco-bar hand"><a href="https://markmentorship.com/">Mark Mentorship</a><a href="https://marklearndata.com/" aria-current="true">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/" aria-current="true">Learn Data<span class="eco-what"> · free courses</span></a></div>
 <header class="site-header">
   <a class="brand" href="../../../../">
     <img src="../../../../assets/img/logo.png" alt="" width="44" height="44">
     <span class="hand">Mark Learn Data</span>
+    <span class="brand-short hand" aria-hidden="true">Learn Data</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -29,17 +41,18 @@
     <a href="../../../../comics/">comics</a>
     <a href="../../../../videos/">videos</a>
     <a href="../../../../decks/analytics-stack/">deck</a>
+    <a href="../../../../cheatsheets/">cheat sheets</a>
     <a href="../../../../glossary/">glossary</a>
     <a href="../../../../search/">search</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" href="https://markmentorship.com/#note">find a mentor</a>
+    <a class="btn hand" href="https://markmentorship.com/">find a mentor</a>
   </div>
 </header>
 <span id="content"></span>
 <!-- /chrome:top -->
 <main>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">&larr; Courses</a> / <a href="../../index.html">Docker</a> / lesson 19 of 20</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="hit" href="../../../index.html">&larr; Courses</a> / <a class="hit" href="../../index.html">Docker</a> / lesson 19 of 20</nav>
   <article>
 <h1>Disk space and safe cleanup</h1>
 <p>An’s laptop says the disk is almost full. Docker keeps a lot, and some of it belongs to other projects. This page shows how to remove what is yours and nothing else.</p>
@@ -64,7 +77,7 @@ Build Cache     24        0         1.1GB     1.1GB
 <li><strong>Build cache.</strong> Saved build steps that make the next build fast.</li>
 <li><strong>Volumes nobody uses.</strong> They stay after their containers are gone.</li>
 </ul>
-<p><img alt="A disk with four shelves: images, containers, volumes and build cache. The volumes shelf has a lock and the words your data. Each shelf shows a command that removes one thing and a prune command that removes all unused things." src="../../images/stage9/disk_and_prune/01_four_shelves.png" width="2000" height="1150" loading="lazy"></p>
+<p><a class="zoom" href="../../images/stage9/disk_and_prune/01_four_shelves.webp"><img alt="A disk with four shelves: images, containers, volumes and build cache. The volumes shelf has a lock and the words your data. Each shelf shows a command that removes one thing and a prune command that removes all unused things." src="../../images/stage9/disk_and_prune/01_four_shelves.webp" width="2000" height="1150" loading="lazy"></a></p>
 <h2>Remove by name first</h2>
 <table>
 <thead>
@@ -173,68 +186,73 @@ Build Cache     24        0         1.1GB     1.1GB
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
     <p>6 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_01">
       <legend>1. <code>docker system df</code> shows <code>RECLAIMABLE</code> 140MB for Local Volumes. What would getting that space back mean?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Deleting data in volumes</button>
-      <button type="button" class="choice"><b>b</b> Compressing the volumes, with all files kept</button>
-      <button type="button" class="choice"><b>c</b> Moving the volumes into the build cache</button>
-      <button type="button" class="choice"><b>d</b> Restarting the containers that use them</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>a</b> Deleting data in volumes</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> Moving the volumes into the build cache</button>
+      <button type="button" class="choice" data-key="b"><b>c</b> Compressing the volumes, with all files kept</button>
+      <button type="button" class="choice" data-key="d"><b>d</b> Restarting the containers that use them</button>
       <p class="why" tabindex="-1" hidden><strong></strong> Space in a volume comes back only when the volume is deleted, and its files go with it.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_02">
       <legend>2. What is a dangling image?</legend>
-      <button type="button" class="choice"><b>a</b> An image that no container has used this week</button>
-      <button type="button" class="choice" data-correct><b>b</b> An image with no name, shown as <code>&lt;none&gt;</code></button>
-      <button type="button" class="choice"><b>c</b> An image whose download stopped halfway</button>
-      <button type="button" class="choice"><b>d</b> An image with the tag <code>latest</code></button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> An image with no name, shown as <code>&lt;none&gt;</code></button>
+      <button type="button" class="choice" data-key="c"><b>b</b> An image whose download stopped halfway</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> An image with the tag <code>latest</code></button>
+      <button type="button" class="choice" data-key="a"><b>d</b> An image that no container has used this week</button>
       <p class="why" tabindex="-1" hidden><strong></strong> It often appears when you build the same tag again and the old image loses its name.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_03">
       <legend>3. A stopped project keeps its database in a named volume, and its containers are removed. Which command deletes that data?</legend>
-      <button type="button" class="choice"><b>a</b> <code>docker container prune</code></button>
-      <button type="button" class="choice"><b>b</b> <code>docker builder prune</code></button>
-      <button type="button" class="choice" data-correct><b>c</b> <code>docker volume prune -a</code></button>
-      <button type="button" class="choice"><b>d</b> <code>docker system prune -a -f</code></button>
+      <button type="button" class="choice" data-key="d"><b>a</b> <code>docker system prune -a -f</code></button>
+      <button type="button" class="choice" data-key="b"><b>b</b> <code>docker builder prune</code></button>
+      <button type="button" class="choice" data-key="a"><b>c</b> <code>docker container prune</code></button>
+      <button type="button" class="choice" data-key="c" data-correct><b>d</b> <code>docker volume prune -a</code></button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>-a</code> on <code>volume prune</code> includes named volumes. <code>system prune -a</code> removes images, not volumes, unless you also ask for volumes, and even then only unnamed ones.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_04">
       <legend>4. An wants to remove the containers that match a filter. What should she do first?</legend>
-      <button type="button" class="choice"><b>a</b> Run a prune and read what it removed</button>
-      <button type="button" class="choice"><b>b</b> Stop Docker and start it again</button>
-      <button type="button" class="choice"><b>c</b> Run <code>docker system df</code> and compare all of the totals</button>
-      <button type="button" class="choice" data-correct><b>d</b> List them with <code>docker ps -a</code> and that filter</button>
+      <button type="button" class="choice" data-key="d" data-correct><b>a</b> List them with <code>docker ps -a</code> and that filter</button>
+      <button type="button" class="choice" data-key="b"><b>b</b> Stop Docker and start it again</button>
+      <button type="button" class="choice" data-key="a"><b>c</b> Run a prune and read what it removed</button>
+      <button type="button" class="choice" data-key="c"><b>d</b> Run <code>docker system df</code> and compare all of the totals</button>
       <p class="why" tabindex="-1" hidden><strong></strong> The list shows exactly what the same filter will hand to <code>docker rm</code>.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_05">
       <legend>5. Containers have the label <code>team=finance</code> or <code>team=ops</code>. What does <code>docker ps -a --filter label=team</code> list?</legend>
-      <button type="button" class="choice" data-correct><b>a</b> Both groups</button>
-      <button type="button" class="choice"><b>b</b> Only the finance containers</button>
-      <button type="button" class="choice"><b>c</b> Only containers with an empty value</button>
-      <button type="button" class="choice"><b>d</b> Nothing, because a value is needed</button>
+      <button type="button" class="choice" data-key="c"><b>a</b> Only containers with an empty value</button>
+      <button type="button" class="choice" data-key="a" data-correct><b>b</b> Both groups</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Nothing, because a value is needed</button>
+      <button type="button" class="choice" data-key="b"><b>d</b> Only the finance containers</button>
       <p class="why" tabindex="-1" hidden><strong></strong> A filter on the key alone matches every value. Use <code>label=team=finance</code> for one group.</p>
     </fieldset>
-    <fieldset class="q">
+    <fieldset class="q" data-id="stage9_06">
       <legend>6. You run <code>docker compose -p dlearn-shop down</code>. What is left?</legend>
-      <button type="button" class="choice"><b>a</b> The containers, stopped</button>
-      <button type="button" class="choice" data-correct><b>b</b> The named volumes</button>
-      <button type="button" class="choice"><b>c</b> The project's network</button>
-      <button type="button" class="choice"><b>d</b> Nothing from the project</button>
+      <button type="button" class="choice" data-key="b" data-correct><b>a</b> The named volumes</button>
+      <button type="button" class="choice" data-key="c"><b>b</b> The project's network</button>
+      <button type="button" class="choice" data-key="d"><b>c</b> Nothing from the project</button>
+      <button type="button" class="choice" data-key="a"><b>d</b> The containers, stopped</button>
       <p class="why" tabindex="-1" hidden><strong></strong> <code>down</code> removes containers and the network. Only <code>down -v</code> also removes the volumes.</p>
     </fieldset>
+    <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
   </section>
-  <nav class="pager" aria-label="Lessons"><a rel="prev" href="../stage8/debug_method.html"><span>&larr; Previous</span> A method for broken containers</a><a rel="next" href="read_a_big_compose.html"><span>Next &rarr;</span> Read a big compose file</a></nav>
-  <aside class="run" id="start">
-    <h2>Do the exercises in your terminal</h2>
+  <nav class="pager" aria-label="Lessons">
+    <p class="marks"><span aria-hidden="true"><i data-page="stage9/disk_and_prune.html" class="here"></i><i data-page="stage9/read_a_big_compose.html"></i></span> <span>Stage 9 — Clean up and read bigger stacks<span class="count"></span></span></p>
+    <a class="btn-quiet" rel="prev" href="../stage8/debug_method.html">&larr; previous<span class="sr">: A method for broken containers</span></a>
+    <a class="btn hand" rel="next" href="read_a_big_compose.html"><span>next:</span> Read a big compose file</a>
+  </nav>
+  <details class="run" id="start">
+    <summary><h2>Do the exercises in your terminal</h2></summary>
     <p>These pages are for reading. The exercises run and are checked on your own computer. Install the course and start it:</p>
     <pre><code>uvx --from git+https://github.com/marks-mentorships/learn_engine@v0.1.2 learn install learn_docker
 cd learn_docker
 uv run docker-learn</code></pre>
     <p>The code is in <a href="https://github.com/marks-mentorships/learn_docker">learn_docker on GitHub</a>.</p>
-  </aside>
+  </details>
 <!-- chrome:mentor -->
 <aside class="mentor-call card hand">
-  <p>stuck? work on it with Mark</p>
+  <p>stuck? work on it with Mark <small>1:1 mentorship to land your first data job: reviews of your profile, resume, portfolio and projects.</small></p>
   <a class="btn" href="https://markmentorship.com/#note">write your note</a>
 </aside>
 <!-- /chrome:mentor -->
@@ -255,7 +273,7 @@ uv run docker-learn</code></pre>
     <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, only if you say yes.</span>
     <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
     <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
-    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+    <button type="button" id="consent-open" class="linklike hand hit">cookie choice</button>
   </p>
 </footer>
 <div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
