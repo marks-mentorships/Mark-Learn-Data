@@ -15,6 +15,7 @@ The content in this repository is licensed under CC BY 4.0. That covers:
 - the drawings in the home page video and its poster (`assets/video/`). Its music is not ours: "Happy Beats /
   Business Moves Vol. 9" by Sascha Ende (https://ende.app/en), CC BY 4.0, shortened and mixed
 - the video posters in `videos/`, and the text of the videos page
+- the YouTube banner and thumbnails (`videos/channel-banner.png`, `videos/thumbs/`) and their scene scripts in `videos/src/`
 - the prose in `README.md` and `GLOSSARY.md`, and the text of the home page,
   the comics library and the course catalogue (`tools/courses.config.json`)
 
@@ -27,7 +28,7 @@ https://github.com/marks-mentorships/learn-data, CC BY 4.0"
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 All code is licensed under the MIT License in ../LICENSE: the tools in
-`tools/` (including `comic-kit.js`), the deck and comic pages (`decks/*/index.html`,
+`tools/` (including `comic-kit.js` and `thumb-kit.js`), the deck and comic pages (`decks/*/index.html`,
 `comics/*/index.html`), the home page
 (`index.html`), the page builders, `comics/reader.js`, the search page, the CSS files,
 and anything else not listed here.
