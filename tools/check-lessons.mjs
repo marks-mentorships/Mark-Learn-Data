@@ -26,6 +26,9 @@
 //      The quiz counts the answers, then the right ones, keeps them for the next visit, and starts again on request.
 //      A picture opens on top of the page, large enough to read, and the course map as a whole. Two fingers make it smaller and
 //      larger; Esc, a tap and the button close it. Without scripts it is a link. The card is not printed.
+//   6. The tutor box (courses/tutor.js) copies a prompt that names the course, its stages, the lesson, the lessons read and the
+//      questions missed on the page, and ends with the state block the reader pasted, which is kept for each course.
+//      Without a clipboard the prompt shows, selected. Without scripts and in print there is no box.
 // Exit code 1 when a check fails.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -317,7 +320,7 @@ for (const width of [1280, 390]) {
   await page.goto(site + paths + '#start');
   assert.equal(await page.locator('details#start').evaluate(run => run.open), true);
   await page.emulateMedia({ media: 'print' });
-  assert.equal(await page.locator('.pager a:visible, .score button:visible').count(), 0, 'buttons in print');
+  assert.equal(await page.locator('.pager a:visible, .score button:visible, .tutor:visible').count(), 0, 'buttons in print');
   await context.close();
   console.log(`${width} px: the card, the quiz and the enlarged pictures work`);
 }
@@ -328,7 +331,52 @@ assert.equal(await plain.locator('.stage li > a:visible').count(), lessons.lengt
 await plain.goto(site + paths);
 assert.equal(await plain.locator('.pager a:visible').count(), 2, 'without scripts the card has a way back and a way on');
 assert.match(await plain.locator('article a.zoom').first().getAttribute('href'), /\.webp$/);
+assert.deepEqual([await plain.locator('.tutor').count(), await plain.locator('.tutor:visible').count()], [1, 0], 'without scripts the tutor box would do nothing');
 await plain.close();
+
+const tutor = await reader(1280), card = tutor.page.locator('.tutor');
+await tutor.page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+const prompt = async () => {
+  await card.getByRole('button').click();
+  await card.getByRole('status').getByText('copied').waitFor({ state: 'attached' });
+  return tutor.page.evaluate(() => navigator.clipboard.readText());
+};
+await tutor.open('/courses/sql/');
+const stages = await tutor.page.locator('.stage h2').allTextContents();
+await tutor.open(lessons[0]);
+const readTitle = await tutor.page.locator('article h1').textContent();
+await readToEnd(tutor.page);
+await tutor.open(lessons[1]);
+const title = await tutor.page.locator('article h1').textContent(), question = tutor.page.locator('.q').first();
+assert.deepEqual([await card.isVisible(), await card.locator('details').evaluate(more => more.open)], [true, false]);
+await question.locator('.choice:not([data-correct])').first().click();
+const first = await prompt();
+assert.ok(first.startsWith(`Be my tutor for the lesson "${title}" of the course SQL on marklearndata.com.`), first.slice(0, 200));
+for (const part of [...stages.map(stage => `\n- ${stage}\n`), `\nLesson I am on: "${title}", in ${stages[0]}\n`, `\nLessons I have read:\n- ${readTitle}\n`,
+  `\nQuestions I missed on this lesson:\n- ${(await question.locator('legend').textContent()).replace(/^1\. /, '')}\n`, '\n  I picked: ', '- "save state" — emit a compact block']) {
+  assert.ok(first.includes(part), 'not in the tutor prompt: ' + part);
+}
+assert.ok(!first.includes('resume from:\n'), 'nothing to resume from yet');
+await card.locator('summary').click();
+await card.getByRole('textbox').fill('  STATE 1\nline 2 ');
+assert.ok((await prompt()).endsWith('\n\nresume from:\nSTATE 1\nline 2'));
+await card.getByRole('textbox').press('n'); // typed into the box: the reader stays on the page
+await tutor.page.waitForTimeout(300);
+assert.equal(new URL(tutor.page.url()).pathname, lessons[1]);
+await tutor.open('/courses/sql/');
+assert.deepEqual([await card.getByRole('textbox').inputValue(), await card.locator('details').evaluate(more => more.open)], ['  STATE 1\nline 2 n', true], 'the state block is kept for the course');
+const whole = await prompt();
+assert.ok(whole.startsWith('Be my tutor for the course SQL on marklearndata.com.') && !whole.includes('Lesson I am on') && whole.endsWith('\nline 2 n'), 'the prompt of a course page');
+await tutor.open(terminal[0]);
+assert.equal(await card.locator('textarea').inputValue(), '', 'another course has another state block');
+await tutor.page.context().close();
+const bare = await reader(390, () => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+await bare.open(lessons[1]);
+await bare.page.locator('.tutor button').click();
+await bare.page.locator('.tutor').getByRole('status').getByText('selected').waitFor({ state: 'attached' });
+assert.match(await bare.page.evaluate(() => [document.querySelector('.tutor pre').hidden, String(getSelection())].join()), /^false,Be my tutor for the lesson [^]*\n- "resume from:" — followed by/, 'without a clipboard the prompt shows, selected');
+await bare.page.context().close();
+console.log('the tutor box copies a prompt with the lesson, the lessons read, the questions missed and the pasted state');
 
 const pwd = await reader(1280);
 await pwd.page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
