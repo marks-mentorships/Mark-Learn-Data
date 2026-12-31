@@ -424,13 +424,13 @@ function tutorBlock(course, stages, script, lesson) {
   // hidden until tutor.js runs: without it the button would do nothing
   return `  <section class="tutor card" hidden data-course="${esc(course.title)}" data-stages="${esc(JSON.stringify(stages.map(stage => stage.title)))}"${lesson ? ` data-stage="${esc(lesson.stage.title)}" data-lesson="${lesson.title}"` : ''}>
     <h2>Study this with an AI tutor</h2>
-    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names ${names}. Copy it, then paste it into Claude or ChatGPT.</p>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names ${names}. Paste it into Claude or ChatGPT.</p>
     <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
     <pre hidden></pre>
     <details>
       <summary>Go on from your last session</summary>
-      <label>Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.
-        <textarea rows="5" spellcheck="false"></textarea></label>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
     </details>
     <script src="${script}" defer></script>
   </section>
@@ -604,13 +604,13 @@ ${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
   </section>
   <section class="tutor card" hidden data-course="T" data-stages="[&quot;S&quot;]" data-stage="S" data-lesson="A">
     <h2>Study this with an AI tutor</h2>
-    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson, the lessons you have read and the questions you missed above. Copy it, then paste it into Claude or ChatGPT.</p>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson, the lessons you have read and the questions you missed above. Paste it into Claude or ChatGPT.</p>
     <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
     <pre hidden></pre>
     <details>
       <summary>Go on from your last session</summary>
-      <label>Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.
-        <textarea rows="5" spellcheck="false"></textarea></label>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
     </details>
     <script src="../../tutor.js" defer></script>
   </section>
@@ -618,10 +618,10 @@ ${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
     assert.ok(open.files.get('index.html').includes(`  </details>
   <section class="tutor card" hidden data-course="T" data-stages="[&quot;S&quot;]">
     <h2>Study this with an AI tutor</h2>
-    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this course and the lessons you have read. Copy it, then paste it into Claude or ChatGPT.</p>`), 'the course page has the tutor box too, after how to run the exercises');
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this course and the lessons you have read. Paste it into Claude or ChatGPT.</p>`), 'the course page has the tutor box too, after how to run the exercises');
     const closed = build(tmp, repo, [{ ...config[0], public: false }]);
     assert.ok(!closed.asked && !closed.files.get('lessons/a.html').includes('quiz'), 'a private course keeps its quiz');
-    assert.ok(closed.files.get('lessons/a.html').includes('The prompt names this lesson and the lessons you have read. Copy it'), 'a lesson without questions has the tutor box, and it names no questions');
+    assert.ok(closed.files.get('lessons/a.html').includes('The prompt names this lesson and the lessons you have read. Paste it'), 'a lesson without questions has the tutor box, and it names no questions');
     for (const answer of ['c', 'constructor']) {
       quizFile([{ id: 'q1', prompt: 'P', options: { a: 'x', b: 'y' }, answer, related_item: 'l' }]);
       assert.throws(() => build(tmp, repo, config), /not one of the options/);

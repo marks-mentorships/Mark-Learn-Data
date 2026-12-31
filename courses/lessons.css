@@ -86,9 +86,10 @@ details.run { padding-block:4px; }
 .tutor .go > span:first-of-type { display:flex; gap:4px; }
 .tutor details { border-top:2px solid var(--line); }
 .tutor summary { justify-content:space-between; font-family:var(--hand); font-size:var(--fs-ui); }
-.tutor label { display:block; max-width:62ch; padding-bottom:14px; }
-.tutor textarea, .tutor pre { display:block; width:100%; margin:8px 0 0; padding:10px 12px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); color:var(--ink); font:.9rem/1.6 monospace; resize:vertical; }
-.tutor pre { max-height:14em; margin-bottom:16px; white-space:pre-wrap; } /* the prompt, when the browser gives no clipboard */
+.tutor :is(p, label) { text-wrap:pretty; }
+.tutor label { display:block; max-width:62ch; }
+.tutor textarea, .tutor pre { display:block; width:100%; margin:8px 0 16px; padding:10px 12px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); color:var(--ink); font:.9rem/1.6 monospace; resize:vertical; }
+.tutor pre { max-height:14em; white-space:pre-wrap; } /* the prompt, when the browser gives no clipboard */
 .tutor textarea:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 @media (pointer:coarse) { .tutor textarea { font-size:16px; } } /* a phone zooms the page into a box with smaller letters */
 /* the card at the end of a lesson: a box per page of the stage, ticked when read, then the way back and the way on */
