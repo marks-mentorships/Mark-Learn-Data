@@ -155,14 +155,14 @@ conn.execute("COMMIT")
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_01">
       <legend>1. An loads the <code>listings</code> table. It has 12 rows, and Tuan sometimes deletes one. What fits best?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> A full load that replaces the table each time</button>
       <button type="button" class="choice" data-key="c"><b>b</b> An incremental load that only appends new rows</button>
       <button type="button" class="choice" data-key="a"><b>c</b> An incremental load on <code>listing_id</code>, run every hour</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Loading it once and never touching it again</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The table is tiny, so fetching all of it costs almost nothing. A full load also sees deletes and updates, which an incremental load can miss.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The table is tiny, so fetching all of it costs almost nothing. A full load also sees deletes and updates, which an incremental load can miss.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_07">
       <legend>2. A full load must keep the old table if it fails halfway. Why?</legend>
@@ -170,7 +170,7 @@ conn.execute("COMMIT")
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Readers would otherwise see an empty or partial table</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The next load can only add the rows that are still missing</button>
       <button type="button" class="choice" data-key="a"><b>d</b> DuckDB cannot delete a table that a program has open</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Fill a new table first and swap it in inside a transaction. If anything fails before that, yesterday's data is still there.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Fill a new table first and swap it in inside a transaction. If anything fails before that, yesterday's data is still there.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

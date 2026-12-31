@@ -184,14 +184,14 @@ def test_with_the_check():
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_06">
       <legend>1. Which of these can AppTest NOT tell you?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Which choices a select box offers</button>
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Whether two chart labels overlap</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Which value the first metric shows</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Whether the app raised an exception</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> AppTest runs the app in memory and does not draw the page. You have to look at the chart yourself.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>AppTest runs the app in memory and does not draw the page. You have to look at the chart yourself.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_07">
       <legend>2. Why do you write <code>assert not at.exception</code> after a run?</legend>
@@ -199,7 +199,7 @@ def test_with_the_check():
       <button type="button" class="choice" data-key="d"><b>b</b> It makes the app stop at the first warning</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It clears the earlier error before the next run of the app</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Without it, AppTest does not run the app at all</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The error is stored in <code>at.exception</code>. Elements drawn before the crash are still there, so checks on them can pass on a broken app.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The error is stored in <code>at.exception</code>. Elements drawn before the crash are still there, so checks on them can pass on a broken app.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_08">
       <legend>3. You call <code>at.selectbox(key=&quot;city&quot;).select(&quot;Hue&quot;)</code> and nothing else. What does <code>at.metric[0].value</code> show?</legend>
@@ -207,7 +207,7 @@ def test_with_the_check():
       <button type="button" class="choice" data-key="a"><b>b</b> The revenue for Hue</button>
       <button type="button" class="choice" data-key="c"><b>c</b> An error from AppTest</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> The value from before</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>.select()</code> only sets the value of the widget. The app runs again when you call <code>.run()</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>.select()</code> only sets the value of the widget. The app runs again when you call <code>.run()</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

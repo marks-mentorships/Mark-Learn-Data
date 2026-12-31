@@ -148,14 +148,14 @@
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_01">
       <legend>1. In the <code>cities</code> table, what is one row?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> One single value, such as the text Hanoi</button>
       <button type="button" class="choice" data-key="d"><b>b</b> The list of column names and the type of each one</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> One city, with its id, name and region</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The name of every city in the table</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A row is one record, here one city. The names of all cities together are a column.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A row is one record, here one city. The names of all cities together are a column.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_02">
       <legend>2. What does <code>SELECT id, name region FROM cities;</code> return in DuckDB?</legend>
@@ -163,7 +163,7 @@
       <button type="button" class="choice" data-key="d"><b>b</b> Two columns: id, and the real values of the region column</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Three columns: id, name and region</button>
       <button type="button" class="choice" data-key="a"><b>d</b> A syntax error, because a comma is missing between name and region</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Without the comma, <code>name region</code> means &quot;the column name, shown under the heading region&quot;. The query runs and the heading is wrong.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Without the comma, <code>name region</code> means &quot;the column name, shown under the heading region&quot;. The query runs and the heading is wrong.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -239,14 +239,14 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_01">
       <legend>1. An passes 500 bookings to <code>pipeline.run</code>. Each has a <code>contact</code> object. What does dlt do that she did by hand before?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> It creates typed columns such as <code>contact__country</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> It starts a new database server to hold the data</button>
       <button type="button" class="choice" data-key="a"><b>c</b> It cleans the wrong values so that every row is correct</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It writes a dashboard that shows the new bookings</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> dlt works out the columns and types from the rows, and turns the fields of an object into columns. It does not know which values are correct, and it does not build dashboards.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>dlt works out the columns and types from the rows, and turns the fields of an object into columns. It does not know which values are correct, and it does not build dashboards.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_02">
       <legend>2. A table holds the 500 bookings of day 1. An runs the day 3 snapshot of 567 bookings with no <code>write_disposition</code>. How many rows are there now?</legend>
@@ -254,7 +254,7 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
       <button type="button" class="choice" data-key="a"><b>b</b> 567, because the old rows are gone</button>
       <button type="button" class="choice" data-key="b"><b>c</b> 500, because nothing new is kept</button>
       <button type="button" class="choice" data-key="d"><b>d</b> 570, one row for each booking id</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The default is <code>append</code>, so dlt adds 567 rows below the 500 and you get 1067. <code>replace</code> would give 567.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The default is <code>append</code>, so dlt adds 567 rows below the 500 and you get 1067. <code>replace</code> would give 567.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_03">
       <legend>3. Booking 401 changed to cancelled. An loads it with <code>write_disposition=&quot;merge&quot;</code>. What does <code>primary_key=&quot;id&quot;</code> let dlt do?</legend>
@@ -262,7 +262,7 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Find the old row for 401 and replace it</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Reject any booking that has no status value</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Sort the table by id so queries run in order</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The primary key says which rows are the same booking. Without it, <code>merge</code> adds the rows again like <code>append</code>. It does not find deleted bookings.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The primary key says which rows are the same booking. Without it, <code>merge</code> adds the rows again like <code>append</code>. It does not find deleted bookings.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_06">
       <legend>4. Linh asks why there is a second table named <code>bookings__extras</code>. What is the right answer?</legend>
@@ -270,7 +270,7 @@ python -m source.warehouse --db work/dlt_first.duckdb "SHOW ALL TABLES"
       <button type="button" class="choice" data-key="a"><b>b</b> A backup copy of <code>bookings</code> that dlt keeps</button>
       <button type="button" class="choice" data-key="b"><b>c</b> A list of rows that failed to load last time</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The state of the pipeline, stored as rows</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>extras</code> is a list inside each booking. dlt puts the entries in a child table and links each one to its booking with <code>_dlt_parent_id</code> and <code>_dlt_id</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>extras</code> is a list inside each booking. dlt puts the entries in a child table and links each one to its booking with <code>_dlt_parent_id</code> and <code>_dlt_id</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

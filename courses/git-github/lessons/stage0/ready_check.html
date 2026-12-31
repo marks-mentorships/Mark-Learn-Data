@@ -116,14 +116,14 @@ gh auth status
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_07">
       <legend>1. What does <code>core.editor</code> set?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> The tool that formats your code before a commit</button>
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> The program Git opens when it needs a message</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The language that Git prints its messages in</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The browser that opens when you visit GitHub</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git commit</code> without <code>-m</code> opens the editor so you can write the message. <code>nano</code> runs inside the terminal. With <code>code --wait</code>, Git waits for you to close the file in VS Code.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git commit</code> without <code>-m</code> opens the editor so you can write the message. <code>nano</code> runs inside the terminal. With <code>code --wait</code>, Git waits for you to close the file in VS Code.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_08">
       <legend>2. With <code>pull.rebase false</code>, what does a plain <code>git pull</code> do when your branch and GitHub both have new commits?</legend>
@@ -131,7 +131,7 @@ gh auth status
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> Joins the two histories with a merge commit</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Replays your commits on top of GitHub's commits</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Throws away your own local commits</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>pull.rebase false</code> means pull is fetch plus merge. Stage 8 shows <code>git pull --rebase</code>, which replays your commits instead.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>pull.rebase false</code> means pull is fetch plus merge. Stage 8 shows <code>git pull --rebase</code>, which replays your commits instead.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_09">
       <legend>3. Which Git version fails the ready check?</legend>
@@ -139,7 +139,7 @@ gh auth status
       <button type="button" class="choice" data-key="c"><b>b</b> 2.43.0</button>
       <button type="button" class="choice" data-key="b"><b>c</b> 2.34.1</button>
       <button type="button" class="choice" data-key="d"><b>d</b> 3.0.0</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The course needs Git 2.34 or newer for <code>git switch</code>, <code>git restore</code> and <code>git init -b</code>. Ubuntu 20.04 ships 2.25.1, so add the git-core PPA to get a newer one.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The course needs Git 2.34 or newer for <code>git switch</code>, <code>git restore</code> and <code>git init -b</code>. Ubuntu 20.04 ships 2.25.1, so add the git-core PPA to get a newer one.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_10">
       <legend>4. Why set <code>init.defaultBranch main</code>?</legend>
@@ -147,7 +147,7 @@ gh auth status
       <button type="button" class="choice" data-key="a"><b>b</b> Git refuses to make a repo without that setting</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> New repos start on <code>main</code>, as on GitHub</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It logs you in to your GitHub account</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Git's old default branch name is <code>master</code>. GitHub uses <code>main</code>. Setting <code>main</code> makes your local repos match, so pushes and PRs need no renaming.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Git's old default branch name is <code>master</code>. GitHub uses <code>main</code>. Setting <code>main</code> makes your local repos match, so pushes and PRs need no renaming.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

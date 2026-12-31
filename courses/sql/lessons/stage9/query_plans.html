@@ -237,14 +237,14 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <p>8 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage9_01">
       <legend>1. In which direction do you read a DuckDB query plan to follow the data?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> From the bottom boxes up to the top</button>
       <button type="button" class="choice" data-key="c"><b>b</b> From the left box across to the right</button>
       <button type="button" class="choice" data-key="b"><b>c</b> From the top box down to the bottom ones</button>
       <button type="button" class="choice" data-key="d"><b>d</b> From the largest box to the smallest one</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The bottom boxes scan the tables. Their rows flow up through joins and groups to the top step.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The bottom boxes scan the tables. Their rows flow up through joins and groups to the top step.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_02">
       <legend>2. What does <code>EXPLAIN ANALYZE</code> do that plain <code>EXPLAIN</code> does not?</legend>
@@ -252,7 +252,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="c"><b>b</b> It checks the spelling of the query without planning it</button>
       <button type="button" class="choice" data-key="d"><b>c</b> It adds indexes to the tables that the query reads</button>
       <button type="button" class="choice" data-key="a"><b>d</b> It rewrites your query into a faster form and saves it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>EXPLAIN</code> shows the plan with estimates, marked with <code>~</code>. <code>EXPLAIN ANALYZE</code> runs the query and reports what really happened.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>EXPLAIN</code> shows the plan with estimates, marked with <code>~</code>. <code>EXPLAIN ANALYZE</code> runs the query and reports what really happened.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_03">
       <legend>3. A plan shows a <code>Cross Product</code> that you did not expect. What is the most likely cause?</legend>
@@ -260,7 +260,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="b"><b>b</b> A column in <code>SELECT</code> has the same name in two tables</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The tables are too small for the database to sort</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> A join condition is missing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A Cross Product puts every row next to every row. It almost always means that two tables have no condition that connects them.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A Cross Product puts every row next to every row. It almost always means that two tables have no condition that connects them.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_04">
       <legend>4. Table <code>a</code> has 24 rows and table <code>b</code> has 8 rows. How many rows does <code>SELECT * FROM a, b;</code> return?</legend>
@@ -268,7 +268,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="b"><b>b</b> 240</button>
       <button type="button" class="choice" data-key="a"><b>c</b> 320</button>
       <button type="button" class="choice" data-key="c"><b>d</b> 128</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With no condition, each of the 24 rows meets each of the 8 rows: 24 times 8 is 192.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With no condition, each of the 24 rows meets each of the 8 rows: 24 times 8 is 192.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_05">
       <legend>5. A scan box says <code>Projections: id, listing_id</code> and <code>Filters: status = 'confirmed'</code>. What does it tell you?</legend>
@@ -276,7 +276,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="a"><b>b</b> It reads all columns, then sorts them by <code>status</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> It joins <code>id</code> to <code>listing_id</code> where the two rows both have the <code>status</code> value confirmed</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> It returns the columns <code>id</code> and <code>listing_id</code>, and tests <code>status</code> while reading</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Projections are the columns the scan hands on. Filters are conditions tested while the table is read.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Projections are the columns the scan hands on. Filters are conditions tested while the table is read.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_06">
       <legend>6. Why is a range on <code>created_at</code> better than <code>strftime(created_at, '%Y-%m') = '2020-04'</code>?</legend>
@@ -284,7 +284,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="c"><b>b</b> <code>strftime</code> changes the stored dates into text for good</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The range sorts the table before it reads it</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> The range can skip blocks of rows using their smallest and largest values</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Both return the same rows. With <code>strftime</code>, the database must turn every value into text before it can test it, so it cannot skip blocks by their dates.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Both return the same rows. With <code>strftime</code>, the database must turn every value into text before it can test it, so it cannot skip blocks by their dates.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_07">
       <legend>7. On <code>bookings</code>, with 240 rows, query A takes 0.002s and query B takes 0.004s. What can you conclude?</legend>
@@ -292,7 +292,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="a"><b>b</b> B will be twice as slow on any table of any size</button>
       <button type="button" class="choice" data-key="c"><b>c</b> A reads exactly half as much data as B does</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Very little: compare the steps and row counts</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> On a tiny table, times are almost noise and they change from run to run. The plan steps and row counts tell you more.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>On a tiny table, times are almost noise and they change from run to run. The plan steps and row counts tell you more.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_08">
       <legend>8. A report needs every city with its number of bookings, its paid money (0 for cities without any) and a rank. A booking can have several payments. Which plan is right?</legend>
@@ -300,7 +300,7 @@ AND (created_at &lt; '2020-04-01 00:00:00'::TIMESTAMP)
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Sum payments per booking in a CTE, <code>LEFT JOIN</code> from <code>cities</code>, then <code>RANK()</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> Join all tables with <code>JOIN</code>, then <code>SUM</code> and sort by the total</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Use <code>RANK()</code> on <code>payments</code> and keep rank 1</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The CTE stops the fan-out that would count bookings twice, the <code>LEFT JOIN</code>s keep cities with nothing, and the window function ranks the totals without removing rows.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The CTE stops the fan-out that would count bookings twice, the <code>LEFT JOIN</code>s keep cities with nothing, and the window function ranks the totals without removing rows.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

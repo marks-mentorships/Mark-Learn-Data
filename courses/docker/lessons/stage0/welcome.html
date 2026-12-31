@@ -117,14 +117,14 @@
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_01">
       <legend>1. You downloaded the python image yesterday. Nothing has been started since. What is running?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> The image itself, waiting in the background for a script</button>
       <button type="button" class="choice" data-key="d"><b>b</b> A Python server that Docker keeps ready for your next command</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Nothing, because an image only runs as a container</button>
       <button type="button" class="choice" data-key="b"><b>d</b> One container, which Docker made during the download</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An image is a package of files plus a start command. It does not run. A container is one run of an image, and <code>docker run</code> makes one.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An image is a package of files plus a start command. It does not run. A container is one run of an image, and <code>docker run</code> makes one.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_02">
       <legend>2. You run <code>docker run</code> with an image that is not on your computer, and you name no registry. Where does Docker look?</legend>
@@ -132,7 +132,7 @@
       <button type="button" class="choice" data-key="d"><b>b</b> Nowhere, so the command stops until you have built that image</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> On Docker Hub, the registry it uses by default</button>
       <button type="button" class="choice" data-key="a"><b>d</b> In the course folder, for a file that has the image name</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A registry is the place images are downloaded from. Docker Hub is the one Docker uses when you name no other.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A registry is the place images are downloaded from. Docker Hub is the one Docker uses when you name no other.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

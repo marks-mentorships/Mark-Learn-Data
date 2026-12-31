@@ -122,14 +122,14 @@ cp ~/projects/report.txt /mnt/c/Users/sam/Desktop/      # Ubuntu to Windows
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_03">
       <legend>1. In WSL, where should you keep your projects for the best speed?</legend>
       <button type="button" class="choice" data-key="d" data-correct><b>a</b> <code>~/projects</code> inside Ubuntu</button>
       <button type="button" class="choice" data-key="c"><b>b</b> It makes no difference</button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>/mnt/c/Users/you/Documents</code>, so Windows apps can open them</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>/mnt/c/Users/you/Desktop</code>, where they are easy to find</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Files under <code>/mnt/c</code> live on the Windows file system. Reading them from Ubuntu is much slower, which hurts Git and Python tools that touch thousands of small files. Your Ubuntu home folder (<code>~</code>) is fast.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Files under <code>/mnt/c</code> live on the Windows file system. Reading them from Ubuntu is much slower, which hurts Git and Python tools that touch thousands of small files. Your Ubuntu home folder (<code>~</code>) is fast.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

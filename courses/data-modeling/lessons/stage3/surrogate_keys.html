@@ -152,14 +152,14 @@ JOIN dim_guest g USING (guest_key);
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_01">
       <legend>1. Which column is a surrogate key?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>dim_guest.guest_key</code>, made by your model</button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>bookings.user_id</code>, copied over from the app</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>users.email</code>, typed in by the user</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>users.id</code>, which the app assigns</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A surrogate key is a number your model makes up. The other columns come from the app.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A surrogate key is a number your model makes up. The other columns come from the app.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_02">
       <legend>2. You want several rows for listing 8 in <code>dim_listing</code>, one per version. Why is <code>listing_id</code> not enough as the key?</legend>
@@ -167,7 +167,7 @@ JOIN dim_guest g USING (guest_key);
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> It repeats, so it no longer points at one row</button>
       <button type="button" class="choice" data-key="c"><b>c</b> DuckDB cannot join on a column from the app</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It is a number, and a dimension key must be text</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With one row per version, <code>listing_id</code> is the same on several rows. A surrogate key gives each row its own number.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With one row per version, <code>listing_id</code> is the same on several rows. A surrogate key gives each row its own number.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_03">
       <legend>3. What is the <code>dim_guest</code> row with <code>guest_key = -1</code> for?</legend>
@@ -175,7 +175,7 @@ JOIN dim_guest g USING (guest_key);
       <button type="button" class="choice" data-key="d"><b>b</b> It counts how many guests are stored in the whole table</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It marks cancelled bookings so reports skip them</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> It gives facts with no matching guest a row to join</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A booking with no user, or with a deleted user, gets <code>guest_key = -1</code> and still finds a row.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A booking with no user, or with a deleted user, gets <code>guest_key = -1</code> and still finds a row.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_04">
       <legend>4. A fact has 10 rows and 2 of them have a NULL <code>guest_key</code>. The other 8 all match. How many rows does an inner join to <code>dim_guest</code> on <code>guest_key</code> return?</legend>
@@ -183,7 +183,7 @@ JOIN dim_guest g USING (guest_key);
       <button type="button" class="choice" data-key="c"><b>b</b> 0, because one NULL fails the join</button>
       <button type="button" class="choice" data-key="a"><b>c</b> 10, with NULL names on 2 rows</button>
       <button type="button" class="choice" data-key="b"><b>d</b> 12, with the 2 rows repeated</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> NULL is equal to nothing, so an inner join drops those 2 rows. Their amounts vanish from the total.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>NULL is equal to nothing, so an inner join drops those 2 rows. Their amounts vanish from the total.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

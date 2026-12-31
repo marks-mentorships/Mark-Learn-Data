@@ -249,14 +249,14 @@ gh pr view 12 --web     # PR 12, in the browser
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_06">
       <legend>1. You pushed the branch <code>add-list</code> and want GitHub to show a pull request for it. You are on that branch in your repo folder. Which command does it?</legend>
       <button type="button" class="choice" data-key="d" data-correct><b>a</b> <code>gh pr create</code></button>
       <button type="button" class="choice" data-key="a"><b>b</b> <code>gh repo create</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>gh pr list --head add-list</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>gh browse --settings</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh pr create</code> opens a pull request from the branch you are on. Add <code>--fill</code> to take the title and body from your commits. <code>gh pr list</code> only shows PRs that already exist.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>gh pr create</code> opens a pull request from the branch you are on. Add <code>--fill</code> to take the title and body from your commits. <code>gh pr list</code> only shows PRs that already exist.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_07">
       <legend>2. <code>gh pr list</code> prints <code>failed to run git: fatal: not a git repository</code>. What is the usual fix?</legend>
@@ -264,7 +264,7 @@ gh pr view 12 --web     # PR 12, in the browser
       <button type="button" class="choice" data-key="d"><b>b</b> Delete <code>~/.ssh</code> and make a new key, because GitHub rejected the old one</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Run <code>gh auth login</code> again, because your login to GitHub has expired</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>cd</code> into a repo folder, or add <code>--repo OWNER/REPO</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh pr list</code> needs to know which repo to ask about. Inside a repo folder it finds out by itself. Elsewhere, name it with <code>--repo OWNER/REPO</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>gh pr list</code> needs to know which repo to ask about. Inside a repo folder it finds out by itself. Elsewhere, name it with <code>--repo OWNER/REPO</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

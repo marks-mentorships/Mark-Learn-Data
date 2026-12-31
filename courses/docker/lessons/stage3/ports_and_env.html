@@ -146,14 +146,14 @@ $ docker inspect --format '{{json .Config.Env}}' dlearn-env
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_01">
       <legend>1. You run <code>docker run -d -p 127.0.0.1:18089:8000 ...</code>. Which address opens the program?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> <code>http://localhost:80</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> None until you add EXPOSE</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>http://localhost:18089</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>http://localhost:8000</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>-p</code> reads address, port on your computer, port in the container. Your browser uses 18089, and Docker passes it to 8000.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>-p</code> reads address, port on your computer, port in the container. Your browser uses 18089, and Docker passes it to 8000.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_02">
       <legend>2. An starts a database with <code>-p 127.0.0.1:15432:5432</code> on cafe Wi-Fi. What does <code>127.0.0.1</code> do?</legend>
@@ -161,7 +161,7 @@ $ docker inspect --format '{{json .Config.Env}}' dlearn-env
       <button type="button" class="choice" data-key="a"><b>b</b> It encrypts the traffic to the database</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> It lets only her own computer connect</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It asks for a password on every login</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>127.0.0.1</code> accepts connections from your own computer only. Without it, Docker listens on every network interface.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>127.0.0.1</code> accepts connections from your own computer only. Without it, Docker listens on every network interface.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_03">
       <legend>3. An image says <code>EXPOSE 80</code>. You run it without <code>-p</code>. Can your browser reach it on <code>localhost</code>?</legend>
@@ -169,7 +169,7 @@ $ docker inspect --format '{{json .Config.Env}}' dlearn-env
       <button type="button" class="choice" data-key="d"><b>b</b> Only on Linux, on port 8080</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Yes, on port 80</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Yes, on a random free port</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>EXPOSE</code> documents the port and publishes nothing. Use <code>-p</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>EXPOSE</code> documents the port and publishes nothing. Use <code>-p</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_04">
       <legend>4. A volume already holds a Postgres database. You start postgres on it with a new <code>POSTGRES_PASSWORD</code>. What is the result?</legend>
@@ -177,7 +177,7 @@ $ docker inspect --format '{{json .Config.Env}}' dlearn-env
       <button type="button" class="choice" data-key="c"><b>b</b> The container stops with an error at once</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The new password replaces the old one</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Postgres deletes the data and starts over</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The image reads these variables only when its data folder is empty. Its log says it is skipping initialization.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The image reads these variables only when its data folder is empty. Its log says it is skipping initialization.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

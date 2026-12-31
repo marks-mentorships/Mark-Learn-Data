@@ -217,14 +217,14 @@ $ stat -c "%a" script.sh
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_01">
       <legend>1. You run <code>./deploy.sh</code> and see <code>permission denied</code>. What is the most likely fix?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>chmod +x deploy.sh</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>chmod 644 deploy.sh</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> Run it again with <code>sudo ./deploy.sh</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> Rename it to <code>deploy.command</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A new file is not allowed to run. <code>chmod +x</code> switches on the execute permission (the <code>x</code> you see in <code>ls -l</code>). On Mac you see <code>zsh: permission denied: ./deploy.sh</code>, on WSL <code>bash: ./deploy.sh: Permission denied</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A new file is not allowed to run. <code>chmod +x</code> switches on the execute permission (the <code>x</code> you see in <code>ls -l</code>). On Mac you see <code>zsh: permission denied: ./deploy.sh</code>, on WSL <code>bash: ./deploy.sh: Permission denied</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_02">
       <legend>2. What does the mode <code>755</code> mean?</legend>
@@ -232,7 +232,7 @@ $ stat -c "%a" script.sh
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Owner can read, write and run. Everyone else can read and run</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Owner can read and run. Everyone else can read, write and run</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The file is 755 bytes large</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). <code>chmod 777</code> lets everyone read, write and run, which is almost never a good idea.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). <code>chmod 777</code> lets everyone read, write and run, which is almost never a good idea.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

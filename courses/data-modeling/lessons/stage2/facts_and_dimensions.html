@@ -193,14 +193,14 @@ ORDER BY id;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_01">
       <legend>1. A homestay model has four tables. Which one is a fact table?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> One row per guest account</button>
       <button type="button" class="choice" data-key="d"><b>b</b> One row per calendar day</button>
       <button type="button" class="choice" data-key="c"><b>c</b> One row per listing</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> One row per payment</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A payment is something that happened, with an amount. Guests, listings and days describe who, what and when, so they are dimensions.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A payment is something that happened, with an amount. Guests, listings and days describe who, what and when, so they are dimensions.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_02">
       <legend>2. In a star with one row per booking, what is <code>adults</code>?</legend>
@@ -208,7 +208,7 @@ ORDER BY id;
       <button type="button" class="choice" data-key="d"><b>b</b> A degenerate dimension</button>
       <button type="button" class="choice" data-key="c"><b>c</b> A key to a table of adults</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> A measure of the booking</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>adults</code> is a number about this booking, and you can add it up over many bookings. It can differ between two bookings of the same guest, so it does not describe the account.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>adults</code> is a number about this booking, and you can add it up over many bookings. It can differ between two bookings of the same guest, so it does not describe the account.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>3. <code>nightly_price_vnd</code> of a listing is a number. Why is it an attribute and not a measure?</legend>
@@ -216,7 +216,7 @@ ORDER BY id;
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> It describes the listing</button>
       <button type="button" class="choice" data-key="d"><b>c</b> It is in dong, and money is not a measure</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It changes from time to time</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A price is part of the description of a listing. You filter or group by it, and a sum of prices over listings means nothing. <code>amount_vnd</code>, the money of one booking, is money and is a measure. A column can change over time and be either.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A price is part of the description of a listing. You filter or group by it, and a sum of prices over listings means nothing. <code>amount_vnd</code>, the money of one booking, is money and is a measure. A column can change over time and be either.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_08">
       <legend>4. What is a degenerate dimension?</legend>
@@ -224,7 +224,7 @@ ORDER BY id;
       <button type="button" class="choice" data-key="a"><b>b</b> A dimension table that has no rows</button>
       <button type="button" class="choice" data-key="c"><b>c</b> A measure that you cannot add up</button>
       <button type="button" class="choice" data-key="b"><b>d</b> A dimension that lost its history</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>booking_id</code> is the example. It identifies the event, but there is nothing else to say about it, so no dimension table is built for it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>booking_id</code> is the example. It identifies the event, but there is nothing else to say about it, so no dimension table is built for it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

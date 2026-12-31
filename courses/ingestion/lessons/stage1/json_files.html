@@ -158,14 +158,14 @@
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_05">
       <legend>1. A program adds one payment at a time to the end of a file. Why is JSON Lines easier for that than a JSON array?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> JSON Lines stores every value on a line with its own fixed type</button>
       <button type="button" class="choice" data-key="c"><b>b</b> A JSON array cannot hold an object nested inside another</button>
       <button type="button" class="choice" data-key="d"><b>c</b> JSON Lines files are always compressed, so they stay small</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Each line is a whole object, with no closing bracket to move</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> In JSON Lines you just write one more line. A JSON array ends with <code>]</code>, so a new object has to go before it. Both can hold nested objects.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>In JSON Lines you just write one more line. A JSON array ends with <code>]</code>, so a new object has to go before it. Both can hold nested objects.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_06">
       <legend>2. <code>method</code> is a STRUCT. A cash payment has no <code>last4</code> key. What does <code>method.last4</code> give for that row?</legend>
@@ -173,7 +173,7 @@
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> <code>NULL</code>, and the row is still in the result</button>
       <button type="button" class="choice" data-key="c"><b>c</b> An empty string, as for any missing text value</button>
       <button type="button" class="choice" data-key="a"><b>d</b> An error, because the key is missing on that line</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB builds one STRUCT shape for the column. A key that a line does not have is <code>NULL</code> in that row.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>DuckDB builds one STRUCT shape for the column. A key that a line does not have is <code>NULL</code> in that row.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_07">
       <legend>3. An's computer is in Hanoi (UTC+7). <code>read_json</code> gave <code>paid_at</code> the type <code>TIMESTAMP WITH TIME ZONE</code>, and one value is <code>2020-01-10T23:59:30Z</code>. What does <code>CAST(paid_at AS TIMESTAMP)</code> give?</legend>
@@ -181,7 +181,7 @@
       <button type="button" class="choice" data-key="a"><b>b</b> <code>2020-01-10 23:59:30</code>, the UTC time</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>2020-01-11 06:59:30</code>, the next day</button>
       <button type="button" class="choice" data-key="d"><b>d</b> An error, because of the letter <code>Z</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A plain cast gives the local time of the computer, here seven hours ahead of UTC, so the payment lands on the wrong day. <code>paid_at AT TIME ZONE 'UTC'</code> gives <code>2020-01-10 23:59:30</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A plain cast gives the local time of the computer, here seven hours ahead of UTC, so the payment lands on the wrong day. <code>paid_at AT TIME ZONE 'UTC'</code> gives <code>2020-01-10 23:59:30</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_08">
       <legend>4. Linh says one payment amount in the warehouse looks wrong. Three daily files were loaded. What tells An which file to open?</legend>
@@ -189,7 +189,7 @@
       <button type="button" class="choice" data-key="a"><b>b</b> The <code>loaded_at</code> value, which is the same for all three</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> The <code>source_file</code> column, filled from <code>filename</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> The order of the rows, which always follows the files</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>filename = true</code> records the file for each row. <code>loaded_at</code> says when the load ran, not which file a row came from, and a table has no guaranteed row order.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>filename = true</code> records the file for each row. <code>loaded_at</code> says when the load ran, not which file a row came from, and a table has no guaranteed row order.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

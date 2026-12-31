@@ -125,14 +125,14 @@
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_04">
       <legend>1. Is it safe to paste a short <code>curl ... | sh</code> install command from a blog or chat message?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> No, only use one from the tool's official website</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Yes, if the URL starts with <code>https</code>, because that means the script was checked</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Yes, if the command is short, because short commands cannot do much damage</button>
       <button type="button" class="choice" data-key="d"><b>d</b> No, <code>curl ... | sh</code> is never safe, even from the tool's official website</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>curl ... | sh</code> runs a script from the internet with your permissions without you reading it. Only use it with the URL on the tool's official website, such as brew.sh or docs.astral.sh/uv.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>curl ... | sh</code> runs a script from the internet with your permissions without you reading it. Only use it with the URL on the tool's official website, such as brew.sh or docs.astral.sh/uv.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_05">
       <legend>2. Which command shows that uv is installed?</legend>
@@ -140,7 +140,7 @@
       <button type="button" class="choice" data-key="c"><b>b</b> <code>ls uv</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>uv --version</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>echo uv</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>uv --version</code> prints something like <code>uv 0.9.5</code>. If you get <code>command not found</code>, open a new tab so your PATH is reloaded.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>uv --version</code> prints something like <code>uv 0.9.5</code>. If you get <code>command not found</code>, open a new tab so your PATH is reloaded.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

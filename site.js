@@ -98,7 +98,8 @@
 // Lessons remember the reader, in this browser only. localStorage 'lessons' holds
 //   last: each lesson opened, and the one after each lesson read, the newest first: [{ path, title, course }]
 //   read: the lessons read to the end: { path: 1 }
-//   picks: the answers under a lesson, by the letter in the quiz file: { path: { question id: letter } }, see courses/quiz.js
+//   picks: the answers under a lesson, by the letter in the quiz file: { path: { question id: [letters, in the order picked] } },
+//     or a letter alone from before the second try, see courses/quiz.js
 //   tutor: what an AI tutor said to save, pasted back by the reader, for each course: { '/courses/sql/': text }, see courses/tutor.js
 // The first of `last` that was not read is where to continue.
 (function () {

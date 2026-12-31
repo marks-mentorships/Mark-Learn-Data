@@ -170,14 +170,14 @@ ORDER BY changed_on;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_04">
       <legend>1. Why does a type 2 dimension need a key of its own, such as <code>listing_key</code>?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> A surrogate key stores the date of each change</button>
       <button type="button" class="choice" data-key="c"><b>b</b> DuckDB cannot join two tables on a column named <code>id</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>listing_id</code> repeats, one time for each version</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The app deletes <code>listing_id</code> when a listing changes</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A type 2 dimension has one row per listing and version. <code>listing_id</code> alone cannot tell two versions apart.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A type 2 dimension has one row per listing and version. <code>listing_id</code> alone cannot tell two versions apart.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_05">
       <legend>2. Ranges are half-open. Which price is valid on 2020-03-01?</legend>
@@ -189,7 +189,7 @@ ORDER BY changed_on;
       <button type="button" class="choice" data-key="c"><b>b</b> Both 100 and 150</button>
       <button type="button" class="choice" data-key="d"><b>c</b> No price at all</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> 150 only</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>valid_to</code> is not included, so the row with 100 ends before 2020-03-01. The row with 150 starts that day.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>valid_to</code> is not included, so the row with 100 ends before 2020-03-01. The row with 150 starts that day.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_06">
       <legend>3. How many rows does <code>WHERE DATE '2020-03-01' BETWEEN valid_from AND valid_to</code> return here?</legend>
@@ -201,7 +201,7 @@ ORDER BY changed_on;
       <button type="button" class="choice" data-key="d"><b>b</b> An error</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Two</button>
       <button type="button" class="choice" data-key="b"><b>d</b> One</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>BETWEEN</code> includes both ends. 2020-03-01 is the end of one version and the start of the next, so both match.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>BETWEEN</code> includes both ends. 2020-03-01 is the end of one version and the start of the next, so both match.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_07">
       <legend>4. The current version has NULL in <code>valid_to</code>. What does <code>WHERE valid_to &gt; DATE '2020-03-01'</code> do with that row?</legend>
@@ -209,7 +209,7 @@ ORDER BY changed_on;
       <button type="button" class="choice" data-key="a"><b>b</b> Keeps it, as NULL counts as a late date</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Stops the query with a type error</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> Drops it, as the test gives NULL</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A comparison with NULL gives NULL, and <code>WHERE</code> keeps only true rows. Add <code>OR valid_to IS NULL</code>, or use <code>coalesce</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A comparison with NULL gives NULL, and <code>WHERE</code> keeps only true rows. Add <code>OR valid_to IS NULL</code>, or use <code>coalesce</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_08">
       <legend>5. A listing has changes on 2020-01-01 and 2020-03-01. What does <code>lead(changed_on) OVER (PARTITION BY listing_id ORDER BY changed_on)</code> return on the 2020-03-01 row, and what with <code>lead(changed_on, 1, DATE '9999-12-31')</code>?</legend>
@@ -217,7 +217,7 @@ ORDER BY changed_on;
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> NULL, then 9999-12-31</button>
       <button type="button" class="choice" data-key="d"><b>c</b> 2020-03-01, then 2020-03-01</button>
       <button type="button" class="choice" data-key="b"><b>d</b> 2020-01-01, then 9999-12-31</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> There is no next row. <code>lead</code> returns NULL, unless its third argument gives a value to use instead.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>There is no next row. <code>lead</code> returns NULL, unless its third argument gives a value to use instead.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

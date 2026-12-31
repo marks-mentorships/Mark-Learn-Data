@@ -134,14 +134,14 @@ asking DuckDB for Da Nang
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_06">
       <legend>1. <code>query(sql, params)</code> has <code>@st.cache_data</code>. When does a call return the stored result?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> When any earlier call came from the same user</button>
       <button type="button" class="choice" data-key="d"><b>b</b> When the SQL matches, whatever <code>params</code> holds</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> When the arguments match an earlier call</button>
       <button type="button" class="choice" data-key="b"><b>d</b> When the database file has not changed since</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The cache looks up the result by the arguments (and the function's code). Other <code>params</code> mean another result. It does not watch the database file.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The cache looks up the result by the arguments (and the function's code). Other <code>params</code> mean another result. It does not watch the database file.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_07">
       <legend>2. What does <code>ttl=600</code> do in <code>@st.cache_data(ttl=600)</code>?</legend>
@@ -149,7 +149,7 @@ asking DuckDB for Da Nang
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> A stored result stays valid for 600 seconds</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The cache stores at most 600 results at once</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The page reloads by itself every 600 seconds</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>ttl</code> means time to live. After 600 seconds, the next call runs the query again. It does not reload the page.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>ttl</code> means time to live. After 600 seconds, the next call runs the query again. It does not reload the page.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_08">
       <legend>3. Linh opens the app and fills the <code>st.cache_data</code> cache. Hoa then asks for the same data. What happens?</legend>
@@ -157,7 +157,7 @@ asking DuckDB for Da Nang
       <button type="button" class="choice" data-key="a"><b>b</b> Hoa's session runs the query again for her</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> Hoa gets the result that Linh's visit stored</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Hoa sees an error until Linh closes the app</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> By default, all users of the app share the cache. A result that only one user may see needs the user in the function's arguments.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>By default, all users of the app share the cache. A result that only one user may see needs the user in the function's arguments.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

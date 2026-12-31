@@ -161,14 +161,14 @@ FROM fct_bookings;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage9_05">
       <legend>1. What is the order of the four design steps?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> Process, measures, grain, dimensions</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Grain, process, measures, dimensions</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Dimensions, process, grain, measures</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Process, grain, dimensions, measures</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Pick the process, declare the grain, choose the dimensions, then the measures.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Pick the process, declare the grain, choose the dimensions, then the measures.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_06">
       <legend>2. Booking 2 has a deposit and a balance payment. What is the right grain for <code>fct_payments</code>?</legend>
@@ -176,7 +176,7 @@ FROM fct_bookings;
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> One row per payment</button>
       <button type="button" class="choice" data-key="d"><b>c</b> One row per kind of payment</button>
       <button type="button" class="choice" data-key="a"><b>d</b> One row per booking</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The process is a guest paying, and each payment has its own date and kind. Booking 2 gets two rows.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The process is a guest paying, and each payment has its own date and kind. Booking 2 gets two rows.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_07">
       <legend>3. Your new fact table has a unique grain. Which further checks matter most?</legend>
@@ -184,7 +184,7 @@ FROM fct_bookings;
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Keys find their dimensions, and count and total match the source</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The query runs without an error, and finishes in under a second</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The table is sorted by date, and the columns are in alphabetical order</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A unique grain can still hide lost rows and keys that point nowhere. Check the keys and reconcile with the source.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A unique grain can still hide lost rows and keys that point nowhere. Check the keys and reconcile with the source.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_08">
       <legend>4. A review belongs to a booking. Where should <code>fct_reviews</code> get its <code>guest_key</code> and <code>listing_key</code>?</legend>
@@ -192,7 +192,7 @@ FROM fct_bookings;
       <button type="button" class="choice" data-key="c"><b>b</b> From the current row of each dimension</button>
       <button type="button" class="choice" data-key="a"><b>c</b> From the listing version that was current on the day of the review</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> From <code>fct_bookings</code>, joined on <code>booking_id</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>fct_bookings</code> already holds the guest and the listing version that was booked.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>fct_bookings</code> already holds the guest and the listing version that was booked.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

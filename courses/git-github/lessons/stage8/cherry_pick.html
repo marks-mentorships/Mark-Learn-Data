@@ -125,14 +125,14 @@ git cherry-pick --continue
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_09">
       <legend>1. <code>release-1.0</code> has a bug fix that <code>main</code> needs, and two other commits it does not. Which command gets only the fix onto <code>main</code>?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> <code>git merge release-1.0 --no-ff</code>, while on <code>main</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>git stash pop stash@{0}</code>, while on <code>main</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>git rebase release-1.0</code>, while on <code>main</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> <code>git cherry-pick &lt;fix hash&gt;</code>, while on <code>main</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Cherry-pick copies one commit onto the branch you are on and makes a new commit with a new hash. Merge and rebase would bring the other release commits too.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Cherry-pick copies one commit onto the branch you are on and makes a new commit with a new hash. Merge and rebase would bring the other release commits too.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_10">
       <legend>2. What does the <code>-x</code> option of <code>git cherry-pick</code> add?</legend>
@@ -140,7 +140,7 @@ git cherry-pick --continue
       <button type="button" class="choice" data-key="b"><b>b</b> A second copy on another branch</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> A line naming the source commit</button>
       <button type="button" class="choice" data-key="d"><b>d</b> A check that the commit has no tests missing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>-x</code> appends <code>(cherry picked from commit &lt;hash&gt;)</code> to the message. It is a trail, so people can find the original later.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>-x</code> appends <code>(cherry picked from commit &lt;hash&gt;)</code> to the message. It is a trail, so people can find the original later.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -112,14 +112,14 @@ Fast-forward
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_06">
       <legend>1. You are on <code>fix-typo</code> and run <code>git merge main</code>. Git says <code>Already up to date.</code> Why?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> You must be on main to merge anything</button>
       <button type="button" class="choice" data-key="d"><b>b</b> fix-typo was already merged and deleted</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The merge failed and nothing was changed</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> main has no commits that fix-typo lacks</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> You merge into the branch you stand on. Here <code>fix-typo</code> is the receiver, and <code>main</code> has nothing new for it. To bring <code>fix-typo</code> into <code>main</code>, switch to <code>main</code> first.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>You merge into the branch you stand on. Here <code>fix-typo</code> is the receiver, and <code>main</code> has nothing new for it. To bring <code>fix-typo</code> into <code>main</code>, switch to <code>main</code> first.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_07">
       <legend>2. When can Git do a fast-forward merge?</legend>
@@ -127,7 +127,7 @@ Fast-forward
       <button type="button" class="choice" data-key="c"><b>b</b> Whenever you pass <code>--no-edit</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> Never, it needs a merge commit</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> When main has no new commits of its own</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> If the branch you are on is simply behind the other one, Git slides its label forward. No new commit is made. If both branches have new commits, Git builds a merge commit.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>If the branch you are on is simply behind the other one, Git slides its label forward. No new commit is made. If both branches have new commits, Git builds a merge commit.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

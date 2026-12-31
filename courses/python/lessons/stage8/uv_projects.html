@@ -223,14 +223,14 @@ Installed 6 packages in 17ms
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_05">
       <legend>1. Where does <code>uv add --dev pytest</code> write pytest in <code>pyproject.toml</code>?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Nowhere, it only installs it into <code>.venv/</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> Under <code>requires-python</code>, as a version rule</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Under <code>dependencies</code>, with the other packages</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> In the <code>dev</code> group under <code>[dependency-groups]</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>dependencies</code> holds what the script needs to run. The <code>dev</code> group holds tools for the people who work on the code.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>dependencies</code> holds what the script needs to run. The <code>dev</code> group holds tools for the people who work on the code.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_06">
       <legend>2. What is <code>uv.lock</code> for?</legend>
@@ -238,7 +238,7 @@ Installed 6 packages in 17ms
       <button type="button" class="choice" data-key="a"><b>b</b> It stops two people from editing the project</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It holds the packages, ready to be copied</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> It records the exact package versions</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Anyone who runs <code>uv sync</code> with the same lock file gets the same versions. The packages themselves are in <code>.venv/</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Anyone who runs <code>uv sync</code> with the same lock file gets the same versions. The packages themselves are in <code>.venv/</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_07">
       <legend>3. You deleted <code>.venv/</code>. What happens when you run <code>uv run main.py</code>?</legend>
@@ -246,7 +246,7 @@ Installed 6 packages in 17ms
       <button type="button" class="choice" data-key="c"><b>b</b> It asks you to run <code>uv add</code> for each package</button>
       <button type="button" class="choice" data-key="a"><b>c</b> It fails until you activate a new environment</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> It makes <code>.venv/</code> again, then runs the script</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Before it starts your script, <code>uv run</code> makes sure the environment has what the lock file lists.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Before it starts your script, <code>uv run</code> makes sure the environment has what the lock file lists.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

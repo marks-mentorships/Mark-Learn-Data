@@ -234,14 +234,14 @@ ORDER BY valid_from;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_05">
       <legend>1. A type 2 load closes changed rows, then inserts rows for listings with no current row. Why does closing come first?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> Until closed, a changed listing has a current row</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Closing creates the new keys that the insert needs</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>INSERT</code> cannot run before <code>UPDATE</code> in the same file</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The new rows would otherwise start on an earlier day</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Before the close, a changed listing still has a current row, so the insert skips it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Before the close, a changed listing still has a current row, so the insert skips it.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_06">
       <legend>2. The stored <code>room_type</code> is NULL and the export says <code>entire home</code>. What do <code>&lt;&gt;</code> and <code>IS DISTINCT FROM</code> return?</legend>
@@ -249,7 +249,7 @@ ORDER BY valid_from;
       <button type="button" class="choice" data-key="b"><b>b</b> false and true</button>
       <button type="button" class="choice" data-key="c"><b>c</b> NULL and NULL</button>
       <button type="button" class="choice" data-key="a"><b>d</b> true and true</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>&lt;&gt;</code> gives NULL when a side is NULL, so <code>WHERE</code> drops the row. <code>IS DISTINCT FROM</code> answers true and the change is noticed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>&lt;&gt;</code> gives NULL when a side is NULL, so <code>WHERE</code> drops the row. <code>IS DISTINCT FROM</code> answers true and the change is noticed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_07">
       <legend>3. Which load is idempotent for one export?</legend>
@@ -257,7 +257,7 @@ ORDER BY valid_from;
       <button type="button" class="choice" data-key="a"><b>b</b> Each run adds one more version for every listing</button>
       <button type="button" class="choice" data-key="d"><b>c</b> A second run closes the rows the first one added</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> A second run changes nothing in the table</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Idempotent means that running it again gives the same result as running it once.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Idempotent means that running it again gives the same result as running it once.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_08">
       <legend>4. Why must a load never renumber the old rows of a history table?</legend>
@@ -265,7 +265,7 @@ ORDER BY valid_from;
       <button type="button" class="choice" data-key="d"><b>b</b> Keys must be in the same order as listing ids</button>
       <button type="button" class="choice" data-key="b"><b>c</b> DuckDB cannot change a number once it is stored</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> Facts hold those keys and would point elsewhere</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A fact holds <code>listing_key</code>. If the key moves to another row, the fact reads another version, or none.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A fact holds <code>listing_key</code>. If the key moves to another row, the fact reads another version, or none.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

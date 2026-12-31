@@ -191,14 +191,14 @@ $ lzop -dc export.csv.lzo | head     # read it without unpacking
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_06">
       <legend>1. You set up zoxide with <code>--cmd cd</code>. You are in <code>~/work/dbt</code> and type <code>cd airflow</code>. There is no <code>airflow</code> folder here, but you often work in <code>~/work/airflow</code>. What happens?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> zoxide searches the whole disk for <code>airflow</code>, which is slow</button>
       <button type="button" class="choice" data-key="b"><b>b</b> zoxide creates a new <code>airflow</code> folder inside <code>~/work/dbt</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> zoxide jumps to <code>~/work/airflow</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> It prints <code>cd: no such file or directory</code> and stays put</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

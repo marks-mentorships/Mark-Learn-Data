@@ -151,14 +151,14 @@ os.replace(tmp, path)                              # rename in one step
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_05">
       <legend>1. You have 500 bookings and ask for 50 per page. When should a page-number loop stop?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> After page 1, because <code>total</code> already shows the count</button>
       <button type="button" class="choice" data-key="b"><b>b</b> As soon as you hold as many rows as <code>per_page</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> When the API answers with 401 for the next page</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> After the page where <code>page</code> reaches <code>total_pages</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>total_pages</code> says how many pages exist. Here that is page 10. If you stop earlier, you lose the rows of the later pages.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>total_pages</code> says how many pages exist. Here that is page 10. If you stop earlier, you lose the rows of the later pages.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_06">
       <legend>2. Pages are newest first. You read page 1, then one new booking arrives, then you read page 2. What do you get?</legend>
@@ -166,7 +166,7 @@ os.replace(tmp, path)                              # rename in one step
       <button type="button" class="choice" data-key="c"><b>b</b> An error, because the total changed</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> The last booking of page 1 a second time</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The new booking, at the very top of page 2</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The new row pushes every row back one place, so the last row of page 1 becomes the first row of page 2. The new booking sits on page 1, which you already read.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The new row pushes every row back one place, so the last row of page 1 becomes the first row of page 2. The new booking sits on page 1, which you already read.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_07">
       <legend>3. An answer holds <code>next_cursor</code>. What should your code do with it?</legend>
@@ -174,7 +174,7 @@ os.replace(tmp, path)                              # rename in one step
       <button type="button" class="choice" data-key="d"><b>b</b> Save it as the API key for the next request</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Add 1 to it and send it as the next page number</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Decode it and build your own cursor from the last id</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A page cursor is a bookmark the API made. Send it back as it is. When it is <code>None</code>, you are on the last page.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A page cursor is a bookmark the API made. Send it back as it is. When it is <code>None</code>, you are on the last page.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_08">
       <legend>4. <code>land_rows</code> writes to <code>bookings.jsonl.tmp</code> and renames at the end. The API fails after 10 rows. What is in <code>bookings.jsonl</code>?</legend>
@@ -182,7 +182,7 @@ os.replace(tmp, path)                              # rename in one step
       <button type="button" class="choice" data-key="a"><b>b</b> The 10 rows that arrived before the API failed</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The old rows with the 10 new rows added after them</button>
       <button type="button" class="choice" data-key="b"><b>d</b> An empty file, because the run did not finish</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The final file is touched only by the rename, and the run never got there. The half-written rows are in the <code>.tmp</code> file.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The final file is touched only by the rename, and the run never got there. The half-written rows are in the <code>.tmp</code> file.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -23,11 +23,14 @@
 //      hand does not get the word on the button.
 //   5. The card at the end of a lesson: a mark per page of the stage, how many are read, and a next button for a finger.
 //      Pages for the other system are not in it: the next button goes past them, and without them the stage is done.
-//      The quiz counts the answers, then the right ones, keeps them for the next visit, and starts again on request.
+//      The quiz strikes a wrong first pick and gives one more try: the answer shows after the second pick, at once for a
+//      question with two choices, and for an answer kept before there was a second try. It counts the answers, then the
+//      right ones and those right at the first try, keeps the picks for the next visit, and starts again on request, in a
+//      new order where the explanation names no letter.
 //      A picture opens on top of the page, large enough to read, and the course map as a whole. Two fingers make it smaller and
 //      larger; Esc, a tap and the button close it. Without scripts it is a link. The card is not printed.
 //   6. The tutor box (courses/tutor.js) copies a prompt that names the course, its stages, the lesson, the lessons read and the
-//      questions missed on the page, and ends with the state block the reader pasted, which is kept for each course.
+//      questions missed on the page (right at the second try is missed too), and ends with the state block the reader pasted, which is kept for each course.
 //      Without a clipboard the prompt shows, selected. Without scripts and in print there is no box.
 // Exit code 1 when a check fails.
 import assert from 'node:assert/strict';
@@ -168,12 +171,20 @@ for (const width of [1280, 390]) {
   assert.equal((await box.inputValue()).length, sql.length + 2);
   const questions = await page.locator('.q').all();
   assert.ok(questions.length > 1, 'this check needs a lesson with a quiz');
+  let again = 0;
   for (const question of questions) {
     await question.locator('.choice').first().focus();
     await stays('n', 'in the middle of the quiz');
     await page.keyboard.press('Enter');
+    if (await question.locator('.choice:enabled').count()) { // a wrong first pick: the focus is on "Try once more."
+      again++;
+      await stays('n', 'after a wrong first pick');
+      await page.keyboard.press('Shift+Tab'); // back to the choices that are still open
+      await page.keyboard.press('Enter');
+    }
     if (question !== questions.at(-1)) await stays('n', 'in the middle of the quiz');
   }
+  assert.ok(again, 'this check needs a question whose first choice is wrong');
   await goes('n', lessons[2]);
   await goes('p', lessons[1]);
   await page.getByRole('button', { name: 'try again' }).click(); // the answers were kept
@@ -265,19 +276,50 @@ for (const width of [1280, 390]) {
   const next = await page.locator('.pager [rel=next]').boundingBox(), card = await page.locator('.pager').boundingBox();
   assert.ok(next.height >= 48 && (width > 560 || next.width > card.width - 40), 'the next button is too small');
 
-  const score = page.locator('.score'), questions = await page.locator('.q').all();
+  // Question 1: wrong twice. Question 2: wrong, then right. The others: right at once.
+  const score = page.locator('.score'), questions = await page.locator('.q').all(), all = questions.length;
+  const wrong = question => question.locator('.choice:enabled:not([data-correct])').first();
+  // what the reader sees of a question: the verdict, the explanation, the struck choices, the choices still open, the answer
+  const state = question => question.evaluate(q => {
+    const why = q.querySelector('.why'), shows = part => part.getClientRects().length > 0;
+    return [shows(why) && why.firstElementChild.textContent, shows(why.lastElementChild), ...['.wrong', '.choice:enabled', '.right'].map(part => q.querySelectorAll(part).length)];
+  });
+  const choices = await questions[0].locator('.choice').count(), answer = await questions[0].locator('[data-correct] b').textContent();
+  assert.ok(all > 2 && choices > 2, 'this check needs three questions, the first with three choices');
   assert.equal(await score.isVisible(), false);
-  for (const [i, question] of questions.entries()) {
-    await question.locator(i ? '[data-correct]' : '.choice:not([data-correct])').first().click();
-    if (i < questions.length - 1) assert.equal(await score.innerText(), `${i + 1} of ${questions.length} answered`);
-  }
-  const result = `${questions.length - 1} of ${questions.length} right`;
+  await wrong(questions[0]).click();
+  const once = ['Not quite. Try once more.', false, 1, choices - 1, 0];
+  assert.deepEqual(await state(questions[0]), once, 'a wrong first pick is struck, the others stay open, and the answer does not show');
+  assert.equal(await score.isVisible(), false, 'a question with a try left is not answered');
+  await page.reload();
+  assert.deepEqual(await state(questions[0]), once, 'the wrong first pick is gone after a reload');
+  await wrong(questions[0]).click();
+  assert.deepEqual(await state(questions[0]), [`Not quite. The answer is ${answer}.`, true, 2, 0, 1], 'the second wrong pick shows the answer');
+  assert.equal(await score.innerText(), `1 of ${all} answered`);
+  await wrong(questions[1]).click();
+  await questions[1].locator('[data-correct]').click();
+  assert.deepEqual(await state(questions[1]), ['Right.', true, 1, 0, 1], 'right at the second try');
+  for (const question of questions.slice(2)) await question.locator('[data-correct]').click();
+  const result = `${all - 1} of ${all} right, ${all - 2} at the first try`;
   const picked = () => page.locator('.right, .wrong').allTextContents(), before = await picked();
-  assert.ok((await score.innerText()).startsWith(result));
+  assert.ok((await score.innerText()).startsWith(result), await score.innerText());
   await page.reload();
   assert.ok((await score.innerText()).startsWith(result), 'the answers are gone after a reload');
   assert.deepEqual(await picked(), before);
+  // answers kept before there was a second try, one letter for each question: the answer shows, as it did then
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.lessons);
+    saved.picks = { [location.pathname]: Object.fromEntries(Array.from(document.querySelectorAll('.q'), (q, i) => [q.dataset.id, q.querySelector(i ? '[data-correct]' : '.choice:not([data-correct])').dataset.key])) };
+    localStorage.lessons = JSON.stringify(saved);
+  });
+  await page.reload();
+  assert.deepEqual(await state(questions[0]), [`Not quite. The answer is ${answer}.`, true, 1, 0, 1], 'an answer of an earlier visit got a second try');
+  assert.match(await score.innerText(), new RegExp(`^${all - 1} of ${all} right\\s+try again$`), 'the count of an earlier visit changed');
+  const order = part => page.locator('.q').evaluateAll((all, part) => all.map(q => Array.from(q.querySelectorAll('.choice'), choice => part ? choice.firstElementChild.textContent : choice.dataset.key).join('')), part);
+  const keys = await order(), letters = await order('b');
   await score.getByRole('button', { name: 'try again' }).click();
+  assert.ok((await order()).every((mixed, i) => mixed !== keys[i] && [...mixed].sort().join('') === [...keys[i]].sort().join('')), 'try again gives each question a new order of its choices');
+  assert.deepEqual(await order('b'), letters, 'the choices are lettered a, b, c from the top');
   await page.reload();
   assert.deepEqual([await score.isVisible(), await page.locator('.choice:disabled').count()], [false, 0], 'try again starts again');
 
@@ -325,6 +367,22 @@ for (const width of [1280, 390]) {
   console.log(`${width} px: the card, the quiz and the enlarged pictures work`);
 }
 
+// Two choices leave no second try. A question whose explanation names a letter keeps its order.
+const few = await reader(390);
+await few.open('/courses/sql/lessons/stage1/select_from.html');
+const pair = few.page.locator('.q:not(:has(.choice:nth-of-type(3)))').first();
+await pair.locator('.choice:not([data-correct])').click();
+assert.match(await pair.locator('.why').innerText(), /^Not quite\. The answer is [ab]\./, 'two choices: the first pick shows the answer');
+await few.open('/courses/sql/lessons/stage4/inner_join.html');
+const keys = () => few.page.locator('.q').evaluateAll(all => all.map(q => [q.hasAttribute('data-fixed'), Array.from(q.querySelectorAll('.choice'), choice => choice.dataset.key).join('')]));
+const set = await keys();
+for (const question of await few.page.locator('.q').all()) await question.locator('[data-correct]').click();
+await few.page.getByRole('button', { name: 'try again' }).click();
+assert.ok(set.some(([fixed]) => fixed) && set.some(([fixed]) => !fixed), 'this check needs a question with a fixed order and one without');
+assert.ok((await keys()).every(([fixed, order], i) => fixed === (order === set[i][1])), 'try again gives a new order, but not where the explanation names a letter');
+await few.page.context().close();
+console.log('the quiz: two choices show the answer at once, and a fixed order stays');
+
 const plain = await browser.newPage({ javaScriptEnabled: false });
 await plain.goto(site + '/courses/sql/');
 assert.equal(await plain.locator('.stage li > a:visible').count(), lessons.length, 'without scripts every lesson shows');
@@ -349,11 +407,16 @@ await readToEnd(tutor.page);
 await tutor.open(lessons[1]);
 const title = await tutor.page.locator('article h1').textContent(), question = tutor.page.locator('.q').first();
 assert.deepEqual([await card.isVisible(), await card.locator('details').evaluate(more => more.open)], [true, false]);
+const said = async pick => (await pick.textContent()).replace(/\s+/g, ' ').trim().replace(/^\w /, '');
 await question.locator('.choice:not([data-correct])').first().click();
+await question.locator('[data-correct]').click(); // right at the second try: missed all the same
+const both = tutor.page.locator('.q').nth(1).locator('.choice:not([data-correct])');
+await both.nth(0).click();
+await both.nth(1).click();
 const first = await prompt();
 assert.ok(first.startsWith(`Be my tutor for the lesson "${title}" of the course SQL on marklearndata.com.`), first.slice(0, 200));
 for (const part of [...stages.map(stage => `\n- ${stage}\n`), `\nLesson I am on: "${title}", in ${stages[0]}\n`, `\nLessons I have read:\n- ${readTitle}\n`,
-  `\nQuestions I missed on this lesson:\n- ${(await question.locator('legend').textContent()).replace(/^1\. /, '')}\n`, '\n  I picked: ', '- "save state" — emit a compact block']) {
+  `\nQuestions I missed on this lesson:\n- ${(await question.locator('legend').textContent()).replace(/^1\. /, '')}\n`, `\n  I picked: ${await said(question.locator('.wrong'))}\n`, `\n  I picked: ${await said(both.nth(0))} and ${await said(both.nth(1))}`, '- "save state" — emit a compact block']) {
   assert.ok(first.includes(part), 'not in the tutor prompt: ' + part);
 }
 assert.ok(!first.includes('resume from:\n'), 'nothing to resume from yet');

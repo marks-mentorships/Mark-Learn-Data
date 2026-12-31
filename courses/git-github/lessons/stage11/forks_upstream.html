@@ -163,14 +163,14 @@ gh pr create --fill
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage11_10">
       <legend>1. After <code>gh repo fork owner/repo --clone</code>, which remote is your own fork?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> <code>upstream</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> <code>origin</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>main</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>fork</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh</code> names your fork <code>origin</code> and the original project <code>upstream</code>. You push to <code>origin</code> and fetch from <code>upstream</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>gh</code> names your fork <code>origin</code> and the original project <code>upstream</code>. You push to <code>origin</code> and fetch from <code>upstream</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_11">
       <legend>2. Your fork's <code>main</code> is behind the original project. Which commands bring it up to date?</legend>
@@ -178,7 +178,7 @@ gh pr create --fill
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> <code>git fetch upstream</code>, then <code>git merge upstream/main</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>git remote remove origin</code>, then <code>git clone</code> again</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>git push upstream main</code>, then <code>git pull origin main</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch upstream</code> downloads the new commits and <code>git merge upstream/main</code> brings them into your <code>main</code>. Then <code>git push origin main</code> updates your fork. <code>git pull origin main</code> only pulls from your own fork, which is just as old.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git fetch upstream</code> downloads the new commits and <code>git merge upstream/main</code> brings them into your <code>main</code>. Then <code>git push origin main</code> updates your fork. <code>git pull origin main</code> only pulls from your own fork, which is just as old.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_12">
       <legend>3. You want to add a big new feature to an open-source project. What is the polite first step?</legend>
@@ -186,7 +186,7 @@ gh pr create --fill
       <button type="button" class="choice" data-key="d"><b>b</b> Fork the project and keep the feature private</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Send a pull request with the whole feature at once</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Push the feature to the project's <code>main</code> branch</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A big change may not fit the project. Open an issue first and agree on it. Then send small pull requests, and read <code>CONTRIBUTING.md</code> before you start.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A big change may not fit the project. Open an issue first and agree on it. Then send small pull requests, and read <code>CONTRIBUTING.md</code> before you start.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

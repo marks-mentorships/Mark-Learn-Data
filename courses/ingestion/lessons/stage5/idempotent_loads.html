@@ -230,14 +230,14 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <p>6 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_01">
       <legend>1. An's daily load is idempotent. The job runs, then someone runs it again on the same input. What do the tables hold?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> The same as after the first run</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Every row two times, one per run</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Nothing, since run two empties them</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Only the rows that the second run added</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Idempotent means that the second run changes nothing. It does not skip, empty or double the data.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Idempotent means that the second run changes nothing. It does not skip, empty or double the data.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_02">
       <legend>2. An appends the 500 bookings of day 1, and a retry appends them again. The table has no primary key. What happens to <code>sum(amount)</code>?</legend>
@@ -245,7 +245,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
       <button type="button" class="choice" data-key="c"><b>b</b> The second insert fails on the <code>id</code></button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> It doubles, and no error is raised</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It doubles, and DuckDB prints a warning</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The table has no key constraint, so both copies are stored and both are summed. Nothing warns you.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The table has no key constraint, so both copies are stored and both are summed. Nothing warns you.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_03">
       <legend>3. An merges a batch into <code>bookings</code> with <code>ON t.status = s.status</code> instead of <code>ON t.id = s.id</code>. What is wrong?</legend>
@@ -253,7 +253,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
       <button type="button" class="choice" data-key="c"><b>b</b> The merge can no longer insert new rows at all</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Nothing, a merge works on any column</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>ON</code> accepts only number columns</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The merge needs a key, a column that identifies one row. Many bookings share a status, so the wrong rows are matched.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The merge needs a key, a column that identifies one row. Many bookings share a status, so the wrong rows are matched.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_04">
       <legend>4. A raw log holds several versions of many bookings. Which query step keeps the latest version of each booking?</legend>
@@ -261,7 +261,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
       <button type="button" class="choice" data-key="c"><b>b</b> <code>ORDER BY updated_at DESC LIMIT 1</code> on the log</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>SELECT DISTINCT id</code> over the whole log table</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>GROUP BY id</code> with <code>max()</code> on each column</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>row_number()</code> per id with the newest first, filtered with <code>QUALIFY</code>, keeps one whole row. <code>max()</code> per column can mix versions, and <code>LIMIT 1</code> keeps one row for the whole table.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>row_number()</code> per id with the newest first, filtered with <code>QUALIFY</code>, keeps one whole row. <code>max()</code> per column can mix versions, and <code>LIMIT 1</code> keeps one row for the whole table.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_05">
       <legend>5. Tuan sends a corrected payment file for one day, with one wrong payment taken out. Which load removes it from the warehouse?</legend>
@@ -269,7 +269,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Delete that day, then insert the file</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Insert only the ids not seen before</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Merge the file on <code>payment_id</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The file is the whole day. A merge or an append never removes a row that is missing from the batch.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The file is the whole day. A merge or an append never removes a row that is missing from the batch.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_06">
       <legend>6. A load saves the watermark, then crashes before the rows are saved. There is no transaction. What happens on the next run?</legend>
@@ -277,7 +277,7 @@ TransactionContext Error: Current transaction is aborted (please ROLLBACK)
       <button type="button" class="choice" data-key="d"><b>b</b> It runs a full load to repair the gap</button>
       <button type="button" class="choice" data-key="c"><b>c</b> It fails until you reset the state by hand</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It fetches the same rows one more time</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The next run trusts the watermark, so those rows are skipped. One transaction saves both or neither.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The next run trusts the watermark, so those rows are skipped. One transaction saves both or neither.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

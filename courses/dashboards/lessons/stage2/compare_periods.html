@@ -200,14 +200,14 @@ ORDER BY days.day;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_06">
       <legend>1. What does <code>lag(revenue) OVER (ORDER BY month)</code> return on the first month?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> The revenue of the very last month</button>
       <button type="button" class="choice" data-key="c"><b>b</b> The revenue of that same first month</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>NULL</code>, as there is no row before it</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>0</code>, as no revenue came before it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> There is no earlier row, so <code>lag</code> returns <code>NULL</code>. The change is then <code>NULL</code> too. A 0 would claim that nothing changed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>There is no earlier row, so <code>lag</code> returns <code>NULL</code>. The change is then <code>NULL</code> too. A 0 would claim that nothing changed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_07">
       <legend>2. March revenue is 17.6% above February. What should you check before you call March a much better month?</legend>
@@ -215,7 +215,7 @@ ORDER BY days.day;
       <button type="button" class="choice" data-key="d"><b>b</b> Whether the change was rounded up or down</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Whether February was sorted before March</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Whether both months start on a Monday</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> March has 31 days and February 2026 has 28. Per day, March is up about 6%.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>March has 31 days and February 2026 has 28. Per day, March is up about 6%.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_08">
       <legend>3. A query uses <code>GROUP BY created_at</code>. A day with no bookings is not in the result. Why?</legend>
@@ -223,7 +223,7 @@ ORDER BY days.day;
       <button type="button" class="choice" data-key="a"><b>b</b> <code>sum</code> of nothing is 0, and 0 rows are hidden</button>
       <button type="button" class="choice" data-key="c"><b>c</b> DuckDB removes days that are on a weekend</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>ORDER BY</code> drops the rows that hold <code>NULL</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> There is no row for that day, so there is no group. Make a list of all days with <code>generate_series</code> and <code>LEFT JOIN</code> the data to it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>There is no row for that day, so there is no group. Make a list of all days with <code>generate_series</code> and <code>LEFT JOIN</code> the data to it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

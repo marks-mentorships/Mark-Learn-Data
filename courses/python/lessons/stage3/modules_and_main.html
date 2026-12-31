@@ -163,14 +163,14 @@ print(hello("Linh"))
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_08">
       <legend>1. What does <code>if __name__ == &quot;__main__&quot;:</code> protect?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> The file, so that nobody can edit it by accident</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Functions, so other files cannot import them</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Code that should not run on import</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Variables, so that their values cannot change</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The condition is true only for the file you started. When another file imports this one, the block under it is skipped. Functions outside the block can still be imported.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The condition is true only for the file you started. When another file imports this one, the block under it is skipped. Functions outside the block can still be imported.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

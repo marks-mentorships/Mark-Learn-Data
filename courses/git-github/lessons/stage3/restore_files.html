@@ -135,14 +135,14 @@ Changes not staged for commit:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_01">
       <legend>1. You edited <code>notes.txt</code>, did not run <code>git add</code>, and the edits are wrong. Which command throws them away?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> <code>git revert notes.txt</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>git commit --amend notes.txt</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>git restore --staged notes.txt</code></button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>git restore notes.txt</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git restore &lt;file&gt;</code> copies the saved version back over your edits. <code>--staged</code> only touches the staging area. The edits are gone for good, because they were never committed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git restore &lt;file&gt;</code> copies the saved version back over your edits. <code>--staged</code> only touches the staging area. The edits are gone for good, because they were never committed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_02">
       <legend>2. You ran <code>git add todo.txt</code> by mistake and want it out of the staging area, but you want to keep your edits. Which command?</legend>
@@ -150,7 +150,7 @@ Changes not staged for commit:
       <button type="button" class="choice" data-key="a"><b>b</b> <code>git restore --worktree todo.txt</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>git restore --staged todo.txt</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>git reset --hard HEAD</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--staged</code> unstages the file and leaves the edits in your folder. Plain <code>git restore todo.txt</code> would throw the edits away. The old name for this command was <code>git reset HEAD todo.txt</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--staged</code> unstages the file and leaves the edits in your folder. Plain <code>git restore todo.txt</code> would throw the edits away. The old name for this command was <code>git reset HEAD todo.txt</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_03">
       <legend>3. <code>git status --porcelain</code> prints <code> M todo.txt</code> (a space, then M). What does it mean?</legend>
@@ -158,7 +158,7 @@ Changes not staged for commit:
       <button type="button" class="choice" data-key="d"><b>b</b> Deleted and staged</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Modified but not staged</button>
       <button type="button" class="choice" data-key="c"><b>d</b> A new untracked file</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The first column is the staging area and the second column is the working tree. A space in the first column and <code>M</code> in the second means the file changed but is not staged. <code>M </code> (M in the first column) means staged.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The first column is the staging area and the second column is the working tree. A space in the first column and <code>M</code> in the second means the file changed but is not staged. <code>M </code> (M in the first column) means staged.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

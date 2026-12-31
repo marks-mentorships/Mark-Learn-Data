@@ -183,20 +183,20 @@ LIMIT 3;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_04">
       <legend>1. Two listings cost 75.00. Why add <code>id</code> in <code>ORDER BY price_per_night DESC, id LIMIT 5</code>?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> <code>LIMIT</code> does not work with a single sort column</button>
       <button type="button" class="choice" data-key="c"><b>b</b> It removes one of the two listings as a repeat</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> It fixes which of the two comes first</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>id</code> makes <code>DESC</code> apply to the price as well</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Without a tie-breaker, equal rows can come in any order. If the limit falls between them, the result can change from run to run.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Without a tie-breaker, equal rows can come in any order. If the limit falls between them, the result can change from run to run.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_05">
       <legend>2. A query without <code>ORDER BY</code> always returns rows in the order they were loaded.</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> False</button>
       <button type="button" class="choice" data-key="a"><b>b</b> True</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A table has no order you can rely on. If the order matters, ask for it with <code>ORDER BY</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A table has no order you can rely on. If the order matters, ask for it with <code>ORDER BY</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_07">
       <legend>3. What does <code>SELECT DISTINCT method, status FROM payments</code> remove?</legend>
@@ -204,7 +204,7 @@ LIMIT 3;
       <button type="button" class="choice" data-key="a"><b>b</b> Every row whose method appears more than once</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Rows from the payments table itself, for good</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Repeats of a method, whatever their status is</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>DISTINCT</code> compares the whole selected row. It changes only the result, never the table.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>DISTINCT</code> compares the whole selected row. It changes only the result, never the table.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_08">
       <legend>4. What does <code>SELECT 7 / 2</code> give in DuckDB, and in Postgres?</legend>
@@ -212,7 +212,7 @@ LIMIT 3;
       <button type="button" class="choice" data-key="a"><b>b</b> 3 in DuckDB and 3 in Postgres</button>
       <button type="button" class="choice" data-key="d"><b>c</b> 3 in DuckDB and 3.5 in Postgres</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> 3.5 in DuckDB and 3 in Postgres</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB <code>/</code> always gives a decimal number. Postgres divides two whole numbers into a whole number. DuckDB uses <code>//</code> for that.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>DuckDB <code>/</code> always gives a decimal number. Postgres divides two whole numbers into a whole number. DuckDB uses <code>//</code> for that.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

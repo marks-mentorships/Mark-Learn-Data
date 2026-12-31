@@ -154,14 +154,14 @@ hello
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_01">
       <legend>1. What is the difference between a terminal and a shell?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> The shell is the window you open; the terminal is the program inside it that reads and runs your commands</button>
       <button type="button" class="choice" data-key="d"><b>b</b> The terminal is the program that Mac computers use; the shell is the one that Windows computers use instead</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> The terminal is the window; the shell is the program inside it that reads and runs your commands</button>
       <button type="button" class="choice" data-key="b"><b>d</b> They are two names for the same thing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The terminal is the app that gives you a text window. The shell (zsh on Mac, bash in Ubuntu on WSL) is the program inside that window that understands your commands.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The terminal is the app that gives you a text window. The shell (zsh on Mac, bash in Ubuntu on WSL) is the program inside that window that understands your commands.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_02">
       <legend>2. Which shell does a current Mac use by default, and which does Ubuntu on WSL use?</legend>
@@ -169,7 +169,7 @@ hello
       <button type="button" class="choice" data-key="d"><b>b</b> Mac: zsh. WSL: PowerShell, as on Windows</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Both use zsh</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Mac: bash. WSL: zsh, the newer shell</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Macs have used zsh as the default since 2019. Ubuntu (the Linux you install with <code>wsl --install</code>) uses bash. They are close cousins, and almost every command in this course works in both.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Macs have used zsh as the default since 2019. Ubuntu (the Linux you install with <code>wsl --install</code>) uses bash. They are close cousins, and almost every command in this course works in both.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_03">
       <legend>3. In a lesson you see <code>$ ls -la</code>. What do you type?</legend>
@@ -177,7 +177,7 @@ hello
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>ls -la</code>, without the <code>$</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>ls</code> only</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>$ ls -la</code>, with the <code>$</code> and the space</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The <code>$</code> (or <code>%</code> in zsh) is the prompt. The terminal shows it for you. Only type what comes after it, then press Enter.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The <code>$</code> (or <code>%</code> in zsh) is the prompt. The terminal shows it for you. Only type what comes after it, then press Enter.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_04">
       <legend>4. A command is running and you want to stop it. What do you press?</legend>
@@ -185,7 +185,7 @@ hello
       <button type="button" class="choice" data-key="d"><b>b</b> Esc on both Mac and Windows Terminal</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Cmd + Q on Mac, Ctrl + V on Windows Terminal</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Cmd + C on Mac, Ctrl + Shift + C on Windows Terminal</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C means &quot;stop&quot; on both platforms. On a Mac, copying text uses Cmd + C, so there is no clash. In Windows Terminal, copying uses Ctrl + Shift + C so that Ctrl + C can still stop programs.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Ctrl + C means &quot;stop&quot; on both platforms. On a Mac, copying text uses Cmd + C, so there is no clash. In Windows Terminal, copying uses Ctrl + Shift + C so that Ctrl + C can still stop programs.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

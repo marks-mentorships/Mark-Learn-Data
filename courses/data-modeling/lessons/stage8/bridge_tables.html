@@ -195,14 +195,14 @@ ORDER BY x.weight DESC;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_05">
       <legend>1. Which relationship needs a bridge?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Each booking has one booking date</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Each listing is in exactly one city, and a city has many listings in it</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Each booking has one guest, and a guest has many bookings</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> A listing has many amenities, and each is in many listings</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> That relationship is many-to-many. A bridge holds one row per pair.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>That relationship is many-to-many. A bridge holds one row per pair.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_06">
       <legend>2. Revenue by amenity adds up to more than the total revenue. Why?</legend>
@@ -210,7 +210,7 @@ ORDER BY x.weight DESC;
       <button type="button" class="choice" data-key="a"><b>b</b> Cancelled bookings are counted again, once for every amenity row</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The amenity names are not unique</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> A booking appears once for each amenity of its listing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The join to the bridge repeats a booking once per amenity. Each line is right, but the lines overlap.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The join to the bridge repeats a booking once per amenity. Each line is right, but the lines overlap.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_07">
       <legend>3. Three hosts share a listing with <code>share_pct</code> 50, 30 and 20. What must their weights add up to?</legend>
@@ -218,7 +218,7 @@ ORDER BY x.weight DESC;
       <button type="button" class="choice" data-key="c"><b>b</b> 3</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> 1</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It depends on the amount</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A weight is a fraction of the whole: 0.5, 0.3 and 0.2. Together they make 1, so weighted amounts add up to the real total.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A weight is a fraction of the whole: 0.5, 0.3 and 0.2. Together they make 1, so weighted amounts add up to the real total.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_08">
       <legend>4. A listing has wifi and a pool. It has 3 bookings. A query joins them to the amenity bridge, keeps <code>wifi</code> and <code>pool</code>, and runs <code>count(*)</code>. What does it return, and what would <code>EXISTS</code> count?</legend>
@@ -226,7 +226,7 @@ ORDER BY x.weight DESC;
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> 6, and <code>EXISTS</code> counts 3</button>
       <button type="button" class="choice" data-key="b"><b>c</b> 3, and <code>EXISTS</code> counts 6</button>
       <button type="button" class="choice" data-key="c"><b>d</b> 6, and <code>EXISTS</code> counts 6</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The join gives one row per booking and amenity: 3 times 2 is 6. <code>EXISTS</code> adds no rows, so it counts each booking once.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The join gives one row per booking and amenity: 3 times 2 is 6. <code>EXISTS</code> adds no rows, so it counts each booking once.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -188,14 +188,14 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_04">
       <legend>1. Tuan deletes the folder in <code>pipelines_dir</code> by mistake. The DuckDB file is fine. What happens on the next run of the incremental pipeline?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> dlt reads the state back from the warehouse</button>
       <button type="button" class="choice" data-key="d"><b>b</b> dlt drops the tables and creates them again</button>
       <button type="button" class="choice" data-key="b"><b>c</b> dlt loads every booking again from the start</button>
       <button type="button" class="choice" data-key="a"><b>d</b> dlt stops and asks you to type the watermark in</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The state is in the pipeline folder and also in <code>_dlt_pipeline_state</code> in the warehouse. If the folder is lost, dlt restores the state from the table.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The state is in the pipeline folder and also in <code>_dlt_pipeline_state</code> in the warehouse. If the folder is lost, dlt restores the state from the table.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_05">
       <legend>2. A resource uses <code>dlt.sources.incremental(&quot;updated_at&quot;)</code> with no <code>initial_value</code>. It has never run. What is <code>updated_at.last_value</code>?</legend>
@@ -203,7 +203,7 @@ def changes(updated_at=dlt.sources.incremental("updated_at")):
       <button type="button" class="choice" data-key="c"><b>b</b> An empty list</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The current time</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> <code>None</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Nothing has been loaded, so there is no watermark yet. Your fetch function must accept <code>None</code> and ask for everything.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Nothing has been loaded, so there is no watermark yet. Your fetch function must accept <code>None</code> and ask for everything.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

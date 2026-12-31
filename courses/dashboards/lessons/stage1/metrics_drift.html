@@ -189,14 +189,14 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_01">
       <legend>1. What is metric drift?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> A metric that falls a little more every single month</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Two metrics with two names that share one table</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> One name for a metric, computed in different ways</button>
       <button type="button" class="choice" data-key="c"><b>d</b> A dashboard that shows data from the wrong day</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Metric drift is when teams use one name but different rules, so their numbers differ. A falling metric or stale data is a different problem.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Metric drift is when teams use one name but different rules, so their numbers differ. A falling metric or stale data is a different problem.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_02">
       <legend>2. Hoa reports 1.20M and Bao reports 1.35M for March 2026. Why can both queries be correct?</legend>
@@ -204,7 +204,7 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
       <button type="button" class="choice" data-key="d"><b>b</b> One query reads a copy of the table with more bookings</button>
       <button type="button" class="choice" data-key="a"><b>c</b> One query rounds each amount up before it adds the rows</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The data changed between the run of one and the other</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Hoa counts paid bookings. Bao counts paid and pending bookings. Each sum is right for its own rule, so the teams must agree on one rule.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Hoa counts paid bookings. Bao counts paid and pending bookings. Each sum is right for its own rule, so the teams must agree on one rule.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_06">
       <legend>3. Two teams show different totals. What do you do first?</legend>
@@ -212,7 +212,7 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> List the rows that explain the gap between them</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Take the average of the two totals, just for now</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Pick the larger total so no booking is missed</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Reconcile first. When you can name the rows behind the gap, the discussion is about a rule and not about a number.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Reconcile first. When you can name the rows behind the gap, the discussion is about a rule and not about a number.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_07">
       <legend>4. What does <code>FILTER (WHERE status = 'paid')</code> after <code>sum(amount)</code> do?</legend>
@@ -220,7 +220,7 @@ WHERE created_at BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
       <button type="button" class="choice" data-key="a"><b>b</b> Removes unpaid rows from every column of the query</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Limits the rows that this one <code>sum</code> adds up</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Keeps only the groups whose <code>sum</code> is above zero</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>FILTER</code> applies to one aggregate. Other columns still see all the rows that <code>WHERE</code> kept, and the table does not change.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>FILTER</code> applies to one aggregate. Other columns still see all the rows that <code>WHERE</code> kept, and the table does not change.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

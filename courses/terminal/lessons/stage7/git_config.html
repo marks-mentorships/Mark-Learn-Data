@@ -106,14 +106,14 @@ git config --global --list
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_04">
       <legend>1. Which command sets your Git name for every project on this computer?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>git config --global user.name &quot;Sam&quot;</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>git set --global --all user.name &quot;Sam&quot;</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>git config user.name &quot;Sam&quot;</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>git name --global &quot;Sam&quot;</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--global</code> writes to <code>~/.gitconfig</code>, so the setting applies everywhere. Without it, Git only changes the current project. Check with <code>git config --global user.name</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--global</code> writes to <code>~/.gitconfig</code>, so the setting applies everywhere. Without it, Git only changes the current project. Check with <code>git config --global user.name</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

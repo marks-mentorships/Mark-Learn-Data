@@ -150,14 +150,14 @@ st.metric("Paid bookings", f"{result['bookings'][0]:,.0f}")
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_03">
       <legend>1. Why pass a widget value to the query with <code>?</code> and not with an f-string?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> The query result is stored for the next rerun</button>
       <button type="button" class="choice" data-key="c"><b>b</b> An f-string cannot hold text that has any spaces</button>
       <button type="button" class="choice" data-key="d"><b>c</b> DuckDB runs faster when a query has a <code>?</code> in it</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> It is used as data and never read as SQL</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With an f-string, a quote in a city name breaks the query, and an attacker can change what it reads. A parameter is never read as SQL.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With an f-string, a quote in a city name breaks the query, and an attacker can change what it reads. A parameter is never read as SQL.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_04">
       <legend>2. <code>st.date_input</code> started with two dates. The reader has clicked a new start date only. What does the call return?</legend>
@@ -165,7 +165,7 @@ st.metric("Paid bookings", f"{result['bookings'][0]:,.0f}")
       <button type="button" class="choice" data-key="c"><b>b</b> The same date twice, as two values</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>None</code> until the end date is chosen</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The new start and the old end date</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Between the two clicks the app reruns with a tuple of one date. <code>start, end = dates</code> raises <code>ValueError</code> then, so check the length first.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Between the two clicks the app reruns with a tuple of one date. <code>start, end = dates</code> raises <code>ValueError</code> then, so check the length first.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_05">
       <legend>3. A <code>sum(amount)</code> matches no rows. What does the DataFrame from <code>.df()</code> hold in that column?</legend>
@@ -173,7 +173,7 @@ st.metric("Paid bookings", f"{result['bookings'][0]:,.0f}")
       <button type="button" class="choice" data-key="c"><b>b</b> An empty string</button>
       <button type="button" class="choice" data-key="d"><b>c</b> No row at all</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> The value <code>nan</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The sum of no rows is <code>NULL</code>, which arrives as <code>nan</code> in the DataFrame. There is still one row. <code>pd.isna</code> finds it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The sum of no rows is <code>NULL</code>, which arrives as <code>nan</code> in the DataFrame. There is still one row. <code>pd.isna</code> finds it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

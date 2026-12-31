@@ -144,14 +144,14 @@ print(gone)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_07">
       <legend>1. The watermark is 22:20. A booking changed at 20:15, but the API first showed it after that run. What catches it?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> Running the same request twice in a row</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Asking for <code>updated_at</code> after 22:20</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Asking from 3 hours before 22:20</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Merging on <code>id</code> instead of appending</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A lookback starts the window before the watermark, so the late row is inside it. The merge makes the repeated rows harmless.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A lookback starts the window before the watermark, so the late row is inside it. The merge makes the repeated rows harmless.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_08">
       <legend>2. Booking 77 was deleted in the source. Why does an incremental load on <code>updated_at</code> not notice?</legend>
@@ -159,7 +159,7 @@ print(gone)
       <button type="button" class="choice" data-key="a"><b>b</b> The API hides old rows after one day</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> No row is left to carry a new <code>updated_at</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> A merge deletes it without telling you</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A hard delete leaves nothing to fetch. Compare the ids you hold with the ids the source has now, then mark the missing ones.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A hard delete leaves nothing to fetch. Compare the ids you hold with the ids the source has now, then mark the missing ones.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

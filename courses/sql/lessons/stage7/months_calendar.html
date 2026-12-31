@@ -162,14 +162,14 @@ ORDER BY t.day;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_05">
       <legend>1. The bookings run from December 2019 to May 2020. You group by <code>month(created_at)</code> and sort by it. What happens?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Every booking lands in one group, because the day is ignored</button>
       <button type="button" class="choice" data-key="c"><b>b</b> You get an error, because <code>month</code> returns text that cannot be sorted</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> December comes last, after May, and the year is lost</button>
       <button type="button" class="choice" data-key="b"><b>d</b> December comes first, because DuckDB remembers that its year is 2019</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>month</code> returns only a number from 1 to 12, so December is 12. <code>date_trunc('month', created_at)</code> keeps the year and sorts by time.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>month</code> returns only a number from 1 to 12, so December is 12. <code>date_trunc('month', created_at)</code> keeps the year and sorts by time.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_06">
       <legend>2. No booking was made on January 2. You group the bookings by their date. What does the result show for January 2?</legend>
@@ -177,7 +177,7 @@ ORDER BY t.day;
       <button type="button" class="choice" data-key="a"><b>b</b> A row where the count is NULL</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> No row at all for that day</button>
       <button type="button" class="choice" data-key="c"><b>d</b> A row with a count of 0</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>GROUP BY</code> builds groups only from rows that exist. To show the day with 0, start from a calendar and <code>LEFT JOIN</code> the bookings.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>GROUP BY</code> builds groups only from rows that exist. To show the day with 0, start from a calendar and <code>LEFT JOIN</code> the bookings.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_07">
       <legend>3. A calendar is <code>LEFT JOIN</code>ed to <code>bookings</code>. For a day with no bookings, what do <code>COUNT(*)</code> and <code>COUNT(b.id)</code> return?</legend>
@@ -185,7 +185,7 @@ ORDER BY t.day;
       <button type="button" class="choice" data-key="d"><b>b</b> Both return 1</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>COUNT(*)</code> gives 0, but <code>COUNT(b.id)</code> gives 1</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Both return 0</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The <code>LEFT JOIN</code> keeps one row for the empty day, with NULL in the booking columns. <code>COUNT(*)</code> counts that row. <code>COUNT(b.id)</code> skips the NULL.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The <code>LEFT JOIN</code> keeps one row for the empty day, with NULL in the booking columns. <code>COUNT(*)</code> counts that row. <code>COUNT(b.id)</code> skips the NULL.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

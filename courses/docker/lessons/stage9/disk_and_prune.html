@@ -185,14 +185,14 @@ Build Cache     24        0         1.1GB     1.1GB
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <p>6 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage9_01">
       <legend>1. <code>docker system df</code> shows <code>RECLAIMABLE</code> 140MB for Local Volumes. What would getting that space back mean?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> Deleting data in volumes</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Moving the volumes into the build cache</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Compressing the volumes, with all files kept</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Restarting the containers that use them</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Space in a volume comes back only when the volume is deleted, and its files go with it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Space in a volume comes back only when the volume is deleted, and its files go with it.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_02">
       <legend>2. What is a dangling image?</legend>
@@ -200,7 +200,7 @@ Build Cache     24        0         1.1GB     1.1GB
       <button type="button" class="choice" data-key="c"><b>b</b> An image whose download stopped halfway</button>
       <button type="button" class="choice" data-key="d"><b>c</b> An image with the tag <code>latest</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> An image that no container has used this week</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> It often appears when you build the same tag again and the old image loses its name.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>It often appears when you build the same tag again and the old image loses its name.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_03">
       <legend>3. A stopped project keeps its database in a named volume, and its containers are removed. Which command deletes that data?</legend>
@@ -208,7 +208,7 @@ Build Cache     24        0         1.1GB     1.1GB
       <button type="button" class="choice" data-key="b"><b>b</b> <code>docker builder prune</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>docker container prune</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> <code>docker volume prune -a</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>-a</code> on <code>volume prune</code> includes named volumes. <code>system prune -a</code> removes images, not volumes, unless you also ask for volumes, and even then only unnamed ones.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>-a</code> on <code>volume prune</code> includes named volumes. <code>system prune -a</code> removes images, not volumes, unless you also ask for volumes, and even then only unnamed ones.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_04">
       <legend>4. An wants to remove the containers that match a filter. What should she do first?</legend>
@@ -216,7 +216,7 @@ Build Cache     24        0         1.1GB     1.1GB
       <button type="button" class="choice" data-key="b"><b>b</b> Stop Docker and start it again</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Run a prune and read what it removed</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Run <code>docker system df</code> and compare all of the totals</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The list shows exactly what the same filter will hand to <code>docker rm</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The list shows exactly what the same filter will hand to <code>docker rm</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_05">
       <legend>5. Containers have the label <code>team=finance</code> or <code>team=ops</code>. What does <code>docker ps -a --filter label=team</code> list?</legend>
@@ -224,7 +224,7 @@ Build Cache     24        0         1.1GB     1.1GB
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Both groups</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Nothing, because a value is needed</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Only the finance containers</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A filter on the key alone matches every value. Use <code>label=team=finance</code> for one group.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A filter on the key alone matches every value. Use <code>label=team=finance</code> for one group.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_06">
       <legend>6. You run <code>docker compose -p dlearn-shop down</code>. What is left?</legend>
@@ -232,7 +232,7 @@ Build Cache     24        0         1.1GB     1.1GB
       <button type="button" class="choice" data-key="c"><b>b</b> The project's network</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Nothing from the project</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The containers, stopped</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>down</code> removes containers and the network. Only <code>down -v</code> also removes the volumes.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>down</code> removes containers and the network. Only <code>down -v</code> also removes the volumes.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

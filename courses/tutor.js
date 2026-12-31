@@ -85,10 +85,10 @@ The course is mastered when every stage is at 4 of 5 (5 of 5 if the learner aske
     // shortcut: a title is known only for a lesson opened in this browser (`last`), enough while site.js files every lesson there
     var read = saved.last.filter(function (at) { return at && at.title && at.path in saved.read && String(at.path).indexOf(course) === 0; })
       .map(function (at) { return at.title; }).reverse();
-    // a wrong pick has .wrong (quiz.js), from this visit or an earlier one
+    // a wrong pick has .wrong (quiz.js), from this visit or an earlier one: two when the second try was wrong too, in the order of the page
     var missed = Array.from(document.querySelectorAll('.q'), function (q) {
       var picks = Array.from(q.querySelectorAll('.choice.wrong'), function (pick) { return text(pick).replace(/^\w /, ''); }), typed = q.querySelector('pre');
-      return picks.length ? text(q.querySelector('legend')).replace(/^\d+\. /, '') + (typed ? '\n' + typed.textContent : '') + '\n  I picked: ' + picks.join(', then ') : '';
+      return picks.length ? text(q.querySelector('legend')).replace(/^\d+\. /, '') + (typed ? '\n' + typed.textContent : '') + '\n  I picked: ' + picks.join(' and ') : '';
     }).filter(Boolean);
     var sections = Array.from(document.querySelectorAll('article h2'), text);
     return [].concat(

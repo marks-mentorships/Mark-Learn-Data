@@ -220,14 +220,14 @@ page 10 200
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_07">
       <legend>1. A request to book a room is a POST. The connection drops before the answer arrives. Why does your retry rule allow only GET?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> A POST cannot carry a <code>Retry-After</code> header</button>
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> The booking may exist, and a repeat makes two</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The <code>Session</code> object cannot send a POST</button>
       <button type="button" class="choice" data-key="a"><b>d</b> A POST is always much slower to send than a GET is</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> You do not know whether the server received the request. Repeating a GET only reads again. Repeating a POST can create a second booking.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>You do not know whether the server received the request. Repeating a GET only reads again. Repeating a POST can create a second booking.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_08">
       <legend>2. <code>get_json</code> has <code>max_attempts=4</code> and every request gets 503. What should happen after the fourth answer?</legend>
@@ -235,7 +235,7 @@ page 10 200
       <button type="button" class="choice" data-key="a"><b>b</b> Return an empty dict so the run goes on</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Return the 503 body as if it were the data</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> Raise the error at once, without waiting</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Give up loudly. An error stops the run and someone looks at it. Empty data would look like a day with no bookings. A wait after the last try helps nobody.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Give up loudly. An error stops the run and someone looks at it. Empty data would look like a day with no bookings. A wait after the last try helps nobody.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

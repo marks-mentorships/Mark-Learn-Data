@@ -131,14 +131,14 @@ git log --oneline --graph --all
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_11">
       <legend>1. In <code>git log --oneline --graph --all</code>, what does <code>(HEAD -&gt; main)</code> mean?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> You are on the branch main, at this commit</button>
       <button type="button" class="choice" data-key="a"><b>b</b> The newest commit that exists on GitHub</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The commit was copied here from the main branch</button>
       <button type="button" class="choice" data-key="d"><b>d</b> A merge that has been started but not finished</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>HEAD</code> marks where you are now. <code>HEAD -&gt; main</code> says you are on the branch <code>main</code>, and the label sits on its newest commit.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>HEAD</code> marks where you are now. <code>HEAD -&gt; main</code> says you are on the branch <code>main</code>, and the label sits on its newest commit.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_12">
       <legend>2. How many parents does a merge commit have?</legend>
@@ -146,7 +146,7 @@ git log --oneline --graph --all
       <button type="button" class="choice" data-key="c"><b>b</b> Three or more, one for each branch in the repo</button>
       <button type="button" class="choice" data-key="b"><b>c</b> One, the same as every other commit</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> Two, one for each line of work it joined</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An ordinary commit has one parent. A merge commit joins two lines of work, so it has two: the branch you were on and the branch you merged in.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An ordinary commit has one parent. A merge commit joins two lines of work, so it has two: the branch you were on and the branch you merged in.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -170,14 +170,14 @@ ORDER BY bookings DESC;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_01">
       <legend>1. Cities 5 and 6 have 3 listings each. How many rows does <code>SELECT city_id, COUNT(*) OVER (PARTITION BY city_id) FROM listings WHERE city_id IN (5, 6);</code> return?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> 6 rows, one for each listing</button>
       <button type="button" class="choice" data-key="a"><b>b</b> 2 rows, one for each city</button>
       <button type="button" class="choice" data-key="d"><b>c</b> 3 rows, one for each listing of the first city</button>
       <button type="button" class="choice" data-key="b"><b>d</b> 1 row with the total count</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A window function keeps every row. <code>GROUP BY city_id</code> would give 2 rows. Here all 6 listings stay, and each shows the count of its city, 3.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A window function keeps every row. <code>GROUP BY city_id</code> would give 2 rows. Here all 6 listings stay, and each shows the count of its city, 3.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_02">
       <legend>2. City 5 has prices 33, 58 and 95. City 6 has 47, 64 and 31. What does <code>MAX(price_per_night) OVER (PARTITION BY city_id)</code> show on the row priced 33?</legend>
@@ -185,7 +185,7 @@ ORDER BY bookings DESC;
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> 95, the highest price in city 5</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Nothing, because that row is removed from the result</button>
       <button type="button" class="choice" data-key="c"><b>d</b> 64, the highest price in city 6</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>PARTITION BY city_id</code> starts the calculation again in each city. The row priced 33 is in city 5, so it gets the highest price of city 5.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>PARTITION BY city_id</code> starts the calculation again in each city. The row priced 33 is in city 5, so it gets the highest price of city 5.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

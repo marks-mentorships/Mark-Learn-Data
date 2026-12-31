@@ -123,14 +123,14 @@ git push
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_11">
       <legend>1. Which of these commands rewrites history, so you should use it only on commits you have not pushed?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> <code>git restore &lt;file&gt;</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> <code>git commit --amend</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>git restore --staged &lt;file&gt;</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>git revert &lt;hash&gt;</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--amend</code> and <code>reset</code> replace commits. <code>restore</code> only changes files and the staging area, and <code>revert</code> only adds a commit. The first two are for local commits. Use revert once a commit is shared.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--amend</code> and <code>reset</code> replace commits. <code>restore</code> only changes files and the staging area, and <code>revert</code> only adds a commit. The first two are for local commits. Use revert once a commit is shared.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_12">
       <legend>2. You ran <code>git reset --hard</code> and then realised you needed one of the commits you removed. Where do you look first?</legend>
@@ -138,7 +138,7 @@ git push
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>git reflog</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>git log --all</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>git diff HEAD</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The reflog is Git's diary of where <code>HEAD</code> has been. It still lists commits that no branch points to. Stage 9 shows how to get one back.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The reflog is Git's diary of where <code>HEAD</code> has been. It still lists commits that no branch points to. Stage 9 shows how to get one back.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

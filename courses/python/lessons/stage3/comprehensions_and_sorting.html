@@ -188,7 +188,7 @@ print([b["booking_id"] for b in sorted(bookings, key=lambda b: (-b["amount_vnd"]
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_05">
       <legend>1. What does this code print?</legend>
       <pre><code>nights = [2, 7, 10, 3]
@@ -197,7 +197,7 @@ print([n * 10 for n in nights if n &gt;= 7])</code></pre>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>[7, 10]</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>[20, 70, 100, 30]</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>[100]</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The <code>if</code> keeps <code>7</code> and <code>10</code>. The value part, <code>n * 10</code>, is then applied to each kept number. It works like <code>SELECT n * 10 ... WHERE n &gt;= 7</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The <code>if</code> keeps <code>7</code> and <code>10</code>. The value part, <code>n * 10</code>, is then applied to each kept number. It works like <code>SELECT n * 10 ... WHERE n &gt;= 7</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_06">
       <legend>2. What does this code print?</legend>
@@ -207,7 +207,7 @@ print(sorted(set(cities)))</code></pre>
       <button type="button" class="choice" data-key="a"><b>b</b> <code>['Hue', 'Hanoi', 'Hue']</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>['Hanoi', 'Hue']</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>['Hue']</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A set keeps each value once, so the second <code>Hue</code> goes. <code>sorted</code> gives back a list in alphabetical order.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A set keeps each value once, so the second <code>Hue</code> goes. <code>sorted</code> gives back a list in alphabetical order.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_07">
       <legend>3. In <code>sorted(rows, key=lambda row: row[&quot;price_vnd&quot;])</code>, what does <code>key=</code> do?</legend>
@@ -215,7 +215,7 @@ print(sorted(set(cities)))</code></pre>
       <button type="button" class="choice" data-key="c"><b>b</b> It returns the prices instead of the rows</button>
       <button type="button" class="choice" data-key="d"><b>c</b> It changes the order of <code>rows</code> itself</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> It says what value to compare for each row</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>key</code> is a function that runs for each row and gives the value to sort by. The result is a new list of the same rows, and <code>rows</code> stays as it was.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>key</code> is a function that runs for each row and gives the value to sort by. The result is a new list of the same rows, and <code>rows</code> stays as it was.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -200,14 +200,14 @@ JOIN app.users u ON u.id = b.user_id;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_04">
       <legend>1. What is different in a snowflake schema, compared with a star schema?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> It has several facts and no dimensions</button>
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> Dimensions stay split into chains</button>
       <button type="button" class="choice" data-key="a"><b>c</b> It has no fact table, only dimension tables</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It can run only on the Snowflake product</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A snowflake keeps chains such as listing, city, country as separate tables. A star flattens them into one dimension, so there are fewer joins. The name is about the shape, not the product.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A snowflake keeps chains such as listing, city, country as separate tables. A star flattens them into one dimension, so there are fewer joins. The name is about the shape, not the product.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_05">
       <legend>2. <code>fct_bookings</code> has 400 rows. You join <code>dim_listing</code> on <code>listing_id</code>. Every booking has its listing, and <code>dim_listing</code> has one row per listing. How many rows come back?</legend>
@@ -215,7 +215,7 @@ JOIN app.users u ON u.id = b.user_id;
       <button type="button" class="choice" data-key="b"><b>b</b> 24, one for each listing</button>
       <button type="button" class="choice" data-key="d"><b>c</b> 9,600, every row times every listing</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> 400</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Each booking matches exactly one listing, so the join keeps the number of rows and the total amount. A different count means the dimension repeats a key or misses one.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Each booking matches exactly one listing, so the join keeps the number of rows and the total amount. A different count means the dimension repeats a key or misses one.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_06">
       <legend>3. A booking has a <code>user_id</code> whose account was deleted. What does an inner join from bookings to users do with it?</legend>
@@ -223,7 +223,7 @@ JOIN app.users u ON u.id = b.user_id;
       <button type="button" class="choice" data-key="c"><b>b</b> It stops with an error</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> It drops the booking from the result</button>
       <button type="button" class="choice" data-key="a"><b>d</b> It keeps the row, with NULL for the name</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An inner join keeps only rows with a match on both sides. The booking disappears without an error, and its money leaves the total. A left join would keep it with a NULL name.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An inner join keeps only rows with a match on both sides. The booking disappears without an error, and its money leaves the total. A left join would keep it with a NULL name.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_07">
       <legend>4. Why does <code>dim_guest</code> include people who never booked?</legend>
@@ -231,7 +231,7 @@ JOIN app.users u ON u.id = b.user_id;
       <button type="button" class="choice" data-key="d"><b>b</b> Because every guest must have a revenue</button>
       <button type="button" class="choice" data-key="a"><b>c</b> So the fact table gets more rows</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Because DuckDB requires it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A dimension describes all its members, whether or not anything happened to them. If you build it from bookings, the people who never booked are gone and no report can find them.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A dimension describes all its members, whether or not anything happened to them. If you build it from bookings, the people who never booked are gone and no report can find them.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

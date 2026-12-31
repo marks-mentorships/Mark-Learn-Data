@@ -196,14 +196,14 @@ if token is None:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_01">
       <legend>1. You call <code>requests.get(url, params={&quot;page&quot;: 3, &quot;per_page&quot;: 10}, timeout=10)</code>. Where do <code>page</code> and <code>per_page</code> go?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> In the headers of the request, one header for each value</button>
       <button type="button" class="choice" data-key="d"><b>b</b> In environment variables that the server reads later</button>
       <button type="button" class="choice" data-key="c"><b>c</b> In the body of the answer, next to the data list</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> In the address, after a <code>?</code>, joined with <code>&amp;</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>params=</code> builds the query part of the address: <code>?page=3&amp;per_page=10</code>. Headers are set with <code>headers=</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>params=</code> builds the query part of the address: <code>?page=3&amp;per_page=10</code>. Headers are set with <code>headers=</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_02">
       <legend>2. The API accepts your connection and then never answers. Your <code>requests.get</code> call has no <code>timeout=</code>. What happens?</legend>
@@ -211,7 +211,7 @@ if token is None:
       <button type="button" class="choice" data-key="d"><b>b</b> The call is sent again until the server replies</button>
       <button type="button" class="choice" data-key="c"><b>c</b> requests returns an empty answer with status 200</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> The call can wait forever, and the run hangs</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> requests has no timeout of its own. With <code>timeout=10</code> the call raises an error after 10 silent seconds.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>requests has no timeout of its own. With <code>timeout=10</code> the call raises an error after 10 silent seconds.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>3. The API answers 500. Your code calls <code>response.raise_for_status()</code>. What happens?</legend>
@@ -219,7 +219,7 @@ if token is None:
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> It raises <code>requests.HTTPError</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> It replaces the body with an empty list</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It returns <code>False</code>, and your code continues on the next line</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>raise_for_status()</code> raises for 4xx and 5xx codes and does nothing for 200. It never retries.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>raise_for_status()</code> raises for 4xx and 5xx codes and does nothing for 200. It never retries.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_04">
       <legend>4. An gets a real API key from Tuan. Where should it go?</legend>
@@ -227,7 +227,7 @@ if token is None:
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> In an environment variable that the code reads</button>
       <button type="button" class="choice" data-key="a"><b>c</b> In a variable at the top of the pipeline file, so it is easy to find</button>
       <button type="button" class="choice" data-key="b"><b>d</b> In a comment in the code, so the next person can use it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A key in code goes into git and stays in its history. Read it from the environment and send it in the <code>Authorization</code> header.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A key in code goes into git and stays in its history. Read it from the environment and send it in the <code>Authorization</code> header.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

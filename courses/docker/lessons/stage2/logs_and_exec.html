@@ -142,14 +142,14 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_01">
       <legend>1. A program in a container writes all its messages to <code>/var/log/job.log</code>. It prints nothing. What does <code>docker logs</code> show?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> The last lines of that file, read from inside</button>
       <button type="button" class="choice" data-key="d"><b>b</b> An error that says the container has no logs</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Every log file under <code>/var/log</code> in the container</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Nothing: it shows only stdout and stderr</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker logs</code> shows what the main process wrote to stdout and stderr. It does not read files in the container.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker logs</code> shows what the main process wrote to stdout and stderr. It does not read files in the container.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_02">
       <legend>2. A loader container stopped with exit code 1 an hour ago. You have not removed it. How do you see what it printed?</legend>
@@ -157,7 +157,7 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
       <button type="button" class="choice" data-key="d"><b>b</b> You cannot: the log is deleted when it stops</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Run <code>docker exec</code> with its name and <code>cat</code> the log</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Run <code>docker logs</code>, the same as for a running one</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker logs</code> works on stopped containers. The log goes away when the container is removed. <code>docker exec</code> needs a running container.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker logs</code> works on stopped containers. The log goes away when the container is removed. <code>docker exec</code> needs a running container.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>3. You run <code>docker exec dlearn-web ls</code> and <code>dlearn-web</code> is stopped. What happens?</legend>
@@ -165,7 +165,7 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Docker says that the container is not running</button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>ls</code> runs on your computer in the current folder</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>ls</code> lists the files of the image instead</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker exec</code> starts a second process next to the main process, so the container must be running.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker exec</code> starts a second process next to the main process, so the container must be running.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_04">
       <legend>4. What does <code>docker exec dlearn-web echo ok &gt; ok.txt</code> do?</legend>
@@ -173,7 +173,7 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> Makes <code>ok.txt</code> on your computer, in your current folder</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Makes <code>ok.txt</code> inside the container, in its working folder</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Makes <code>ok.txt</code> both in the container and on your computer</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Your own shell handles <code>&gt;</code> before Docker sees the command. To write inside the container, use <code>sh -c 'echo ok &gt; ok.txt'</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Your own shell handles <code>&gt;</code> before Docker sees the command. To write inside the container, use <code>sh -c 'echo ok &gt; ok.txt'</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_05">
       <legend>5. You fixed a config file with <code>docker exec</code>. Then you run <code>docker rm</code> on the container and start a new one from the same image. What is in the file?</legend>
@@ -181,7 +181,7 @@ docker exec dlearn-web cat /usr/share/nginx/html/note.txt
       <button type="button" class="choice" data-key="b"><b>b</b> Your fix, because Docker saves it to the image</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Nothing, because the file is now empty</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> The old content that comes from the image</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A change made with <code>docker exec</code> lives in that one container. A new container starts from the unchanged image.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A change made with <code>docker exec</code> lives in that one container. A new container starts from the unchanged image.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

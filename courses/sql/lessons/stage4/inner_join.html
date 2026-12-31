@@ -164,22 +164,22 @@ LIMIT 3;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q" data-id="stage4_01">
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
+    <fieldset class="q" data-id="stage4_01" data-fixed>
       <legend>1. <code>listings JOIN cities ON cities.id = listings.city_id</code>: what happens to a city that has no listings?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> It is not in the result at all</button>
       <button type="button" class="choice" data-key="b"><b>b</b> It appears once, with NULL for the listing columns</button>
       <button type="button" class="choice" data-key="c"><b>c</b> It appears once for every listing in the table</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The query stops with an error that names the city</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>JOIN</code> alone is an inner join. It keeps only rows with a match on both sides. Option b describes a left join that starts from <code>cities</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>JOIN</code> alone is an inner join. It keeps only rows with a match on both sides. Option b describes a left join that starts from <code>cities</code>.</span></p>
     </fieldset>
-    <fieldset class="q" data-id="stage4_03">
+    <fieldset class="q" data-id="stage4_03" data-fixed>
       <legend>2. Which condition joins each booking to the guest who made it?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> <code>users.id = bookings.id</code></button>
       <button type="button" class="choice" data-key="b"><b>b</b> <code>users.id = bookings.listing_id</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>users.id = bookings.user_id</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>users.name = bookings.user_id</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>bookings.user_id</code> is a foreign key that holds a <code>users.id</code>. Option a compares two unrelated ids. It runs without an error and returns the wrong guests.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>bookings.user_id</code> is a foreign key that holds a <code>users.id</code>. Option a compares two unrelated ids. It runs without an error and returns the wrong guests.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_04">
       <legend>3. A query joins <code>users AS u</code> and <code>cities AS c</code>. Why does <code>SELECT name</code> fail, while <code>SELECT u.name</code> works?</legend>
@@ -187,7 +187,7 @@ LIMIT 3;
       <button type="button" class="choice" data-key="a"><b>b</b> <code>name</code> is a reserved word and needs a prefix</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> Both tables have <code>name</code>, so it is ambiguous</button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>name</code> can only be read from the first table</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB cannot tell which <code>name</code> you mean. A prefix is required only when more than one table has the column, but writing it on every column makes a join easier to read.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>DuckDB cannot tell which <code>name</code> you mean. A prefix is required only when more than one table has the column, but writing it on every column makes a join easier to read.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_08">
       <legend>4. <code>listings</code> has 24 rows and <code>cities</code> has 8. <code>listings AS l JOIN cities AS c ON c.id = l.id</code> compares the wrong columns. What do you get?</legend>
@@ -195,7 +195,7 @@ LIMIT 3;
       <button type="button" class="choice" data-key="b"><b>b</b> 24 rows, each with the right city name</button>
       <button type="button" class="choice" data-key="c"><b>c</b> 192 rows, one for every possible pair</button>
       <button type="button" class="choice" data-key="a"><b>d</b> An error, because the keys do not match</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The query is valid SQL, so there is no error. Only listing ids 1 to 8 find a city with the same number. Join the foreign key <code>l.city_id</code> to <code>c.id</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The query is valid SQL, so there is no error. Only listing ids 1 to 8 find a city with the same number. Join the foreign key <code>l.city_id</code> to <code>c.id</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -170,14 +170,14 @@ Sam
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_05">
       <legend>1. You set a variable with <code>NAME=Sam</code> (no <code>export</code>). Can a program you start from that shell read it?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> Yes, every program that you start from that shell can read it</button>
       <button type="button" class="choice" data-key="c"><b>b</b> No, and no window can read it until you restart the computer</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> No, only the shell itself can read it</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Yes, but only programs that are started from your home folder</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>export</code>, the variable is private to the shell. <code>export NAME=Sam</code> makes it an environment variable, which child programs inherit.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Without <code>export</code>, the variable is private to the shell. <code>export NAME=Sam</code> makes it an environment variable, which child programs inherit.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

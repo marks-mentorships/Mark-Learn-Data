@@ -173,8 +173,8 @@ holds the hash of each PNG for that: it is generated, do not edit it.
 
 For a course with an open repo, `sync-lessons.mjs` also reads the quiz files that `curriculum.yaml` names and
 puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
-questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a
-course with a private repo stays in the repo.
+questions found a lesson. `courses/quiz.js` gives a wrong first pick one more try, then marks the answer and shows the
+explanation. The quiz of a course with a private repo stays in the repo.
 
 Every lesson and every course page with lessons ends with the box "Study this with an AI tutor". `courses/tutor.js`
 copies a prompt for a chat AI (Claude, ChatGPT): the tutor text, which is in that file once, then the course, its

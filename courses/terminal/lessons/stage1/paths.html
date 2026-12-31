@@ -153,14 +153,14 @@ $ pwd
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_01">
       <legend>1. Which of these is an absolute path?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> <code>../../../documents/notes.txt</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>./home/sam/documents/notes.txt</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>documents/notes.txt</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> <code>/home/sam/documents/notes.txt</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An absolute path starts at the root <code>/</code> (or at <code>~</code>, your home folder). It works from anywhere. The others are relative: they depend on the folder you are in.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An absolute path starts at the root <code>/</code> (or at <code>~</code>, your home folder). It works from anywhere. The others are relative: they depend on the folder you are in.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_02">
       <legend>2. You are in <code>/home/sam/projects/docs</code>. You run <code>cd ../..</code>. Where are you now?</legend>
@@ -168,7 +168,7 @@ $ pwd
       <button type="button" class="choice" data-key="d"><b>b</b> <code>/home</code></button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> <code>/home/sam</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>/home/sam/projects</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Each <code>..</code> means &quot;one folder up&quot;. Two of them take you from <code>docs</code> up to <code>projects</code>, then up to <code>sam</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Each <code>..</code> means &quot;one folder up&quot;. Two of them take you from <code>docs</code> up to <code>projects</code>, then up to <code>sam</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_03">
       <legend>3. What does <code>~</code> mean in a path?</legend>
@@ -176,7 +176,7 @@ $ pwd
       <button type="button" class="choice" data-key="b"><b>b</b> The folder one level above</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> Your home folder</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The top folder of the computer</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>~</code> (tilde) is your home folder: <code>/Users/yourname</code> on a Mac, <code>/home/yourname</code> on WSL. <code>cd ~</code> or just <code>cd</code> takes you home. The current folder is <code>.</code> and the parent is <code>..</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>~</code> (tilde) is your home folder: <code>/Users/yourname</code> on a Mac, <code>/home/yourname</code> on WSL. <code>cd ~</code> or just <code>cd</code> takes you home. The current folder is <code>.</code> and the parent is <code>..</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
