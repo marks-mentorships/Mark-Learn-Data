@@ -153,14 +153,14 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage11_01">
       <legend>1. Where must a GitHub Actions workflow file live?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> In the <code>.git</code> folder next to <code>config</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> In the repo's Settings page on github.com</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> In <code>.github/workflows/</code>, as a <code>.yml</code> file</button>
       <button type="button" class="choice" data-key="a"><b>d</b> In a file called <code>actions.yml</code> at the top of the repo</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> GitHub reads every <code>.yml</code> file in <code>.github/workflows/</code> at the top of the repo. The file name is up to you. Files anywhere else are ignored.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>GitHub reads every <code>.yml</code> file in <code>.github/workflows/</code> at the top of the repo. The file name is up to you. Files anywhere else are ignored.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_02">
       <legend>2. What does <code>on: [push, pull_request]</code> do in a workflow?</legend>
@@ -168,7 +168,7 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
       <button type="button" class="choice" data-key="b"><b>b</b> It makes GitHub open a pull request for you</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> It starts a run on each push and each pull request</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It stops anyone from pushing straight to the main branch</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>on:</code> lists the events that start the workflow. A push to any branch starts a run, and so does opening or updating a pull request.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>on:</code> lists the events that start the workflow. A push to any branch starts a run, and so does opening or updating a pull request.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_03">
       <legend>3. A run shows <code>X</code>. Which command prints only the log of the steps that failed?</legend>
@@ -176,7 +176,7 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
       <button type="button" class="choice" data-key="d"><b>b</b> <code>gh run watch --errors-only</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>git log --failed-steps</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>gh run list --log-failed</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>gh run view --log-failed</code> prints the log of the failed steps only. Read it from the bottom: the <code>##[error]</code> line says what failed, and the lines above show the command.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>gh run view --log-failed</code> prints the log of the failed steps only. Read it from the bottom: the <code>##[error]</code> line says what failed, and the lines above show the command.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_04">
       <legend>4. A workflow has no <code>actions/checkout</code> step, and its <code>run:</code> step does <code>test -f README.md</code>. What happens?</legend>
@@ -184,7 +184,7 @@ check   Check files 2026-12-17T09:12:03.4781204Z ##[error]Process completed with
       <button type="button" class="choice" data-key="a"><b>b</b> It passes, because the runner already has your files</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> It fails, because the runner starts empty</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It passes, because <code>test</code> prints nothing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A runner is a fresh machine with none of your files. <code>actions/checkout</code> copies your repo onto it. Without it, <code>test -f README.md</code> exits with a non-zero code and the run fails.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A runner is a fresh machine with none of your files. <code>actions/checkout</code> copies your repo onto it. Without it, <code>test -f README.md</code> exits with a non-zero code and the run fails.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

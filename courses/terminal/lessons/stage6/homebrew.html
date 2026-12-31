@@ -139,14 +139,14 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_01">
       <legend>1. You just installed Homebrew, but <code>brew</code> says <code>command not found</code>. What most likely went wrong?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>/opt/homebrew/bin</code> is not on your PATH yet. Add the <code>brew shellenv</code> line to <code>~/.zprofile</code> and open a new tab</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Homebrew only works inside Terminal.app, so other terminal apps, such as iTerm2 or VS Code, cannot find the <code>brew</code> command</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Homebrew does not work until you restart your Mac at least once after installing</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Homebrew only works as admin, so every command has to start with <code>sudo brew</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> On Apple chip Macs Homebrew installs into <code>/opt/homebrew</code>, which is not on the default PATH. The installer prints a <code>brew shellenv</code> line that adds it. Homebrew refuses to run with <code>sudo</code> on purpose.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>On Apple chip Macs Homebrew installs into <code>/opt/homebrew</code>, which is not on the default PATH. The installer prints a <code>brew shellenv</code> line that adds it. Homebrew refuses to run with <code>sudo</code> on purpose.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

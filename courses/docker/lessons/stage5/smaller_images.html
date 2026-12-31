@@ -161,14 +161,14 @@ size.txt
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_06">
       <legend>1. You package a pandas script and want a small image that builds without trouble. Which base do you try first?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> The full <code>python</code> image, it is the smallest</button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>alpine:3.25.1</code>, then compile Python</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The <code>-alpine</code> image, every wheel works there</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> The <code>-slim-bookworm</code> python image</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Slim is much smaller than the full image and uses the same C library. Some packages have no ready-made wheel for Alpine and must be compiled.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Slim is much smaller than the full image and uses the same C library. Some packages have no ready-made wheel for Alpine and must be compiled.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_07">
       <legend>2. A Dockerfile has two <code>FROM</code> lines. Which stage becomes your image?</legend>
@@ -176,7 +176,7 @@ size.txt
       <button type="button" class="choice" data-key="a"><b>b</b> The first stage, because it runs first</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Both stages, stacked into one image</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The stage with the most <code>RUN</code> lines</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Only the last stage becomes the image. Earlier stages are there to produce files that you copy from them.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Only the last stage becomes the image. Earlier stages are there to produce files that you copy from them.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_08">
       <legend>3. What does <code>COPY --from=build /app/summary.csv .</code> do?</legend>
@@ -184,7 +184,7 @@ size.txt
       <button type="button" class="choice" data-key="a"><b>b</b> Copies <code>summary.csv</code> from your folder into <code>build</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> Copies that one file from the stage named <code>build</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> Copies everything in the <code>/app</code> folder of the first stage</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--from=build</code> reads from the stage that <code>AS build</code> named. Only the path you give is copied.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--from=build</code> reads from the stage that <code>AS build</code> named. Only the path you give is copied.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

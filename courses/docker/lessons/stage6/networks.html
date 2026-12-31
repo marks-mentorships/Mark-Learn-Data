@@ -148,14 +148,14 @@ docker network rm dlearn-lab
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_01">
       <legend>1. A Python script in a container connects to <code>localhost:5432</code>. Postgres runs in another container on the same network. What happens?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> It reaches the Postgres that runs on your computer, if there is one</button>
       <button type="button" class="choice" data-key="d"><b>b</b> It works only if Postgres was started with <code>-p 5432:5432</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> It works, because both containers are on the same network</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> It fails, because <code>localhost</code> is the script's own container</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Inside a container, <code>localhost</code> means that container. No Postgres runs there. Use the other container's name as the host.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Inside a container, <code>localhost</code> means that container. No Postgres runs there. Use the other container's name as the host.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_02">
       <legend>2. Two containers run without <code>--network</code>. One runs <code>ping dlearn-db</code> to find the other and gets <code>bad address</code>. Why?</legend>
@@ -163,7 +163,7 @@ docker network rm dlearn-lab
       <button type="button" class="choice" data-key="d"><b>b</b> Containers on the default network are cut off from each other completely</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> The default <code>bridge</code> network does not look up container names</button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>ping</code> needs an IP address and can never use a name</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Name lookup works on networks that you create, not on the default <code>bridge</code> network. The containers can still reach each other by IP address, but addresses change.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Name lookup works on networks that you create, not on the default <code>bridge</code> network. The containers can still reach each other by IP address, but addresses change.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_03">
       <legend>3. <code>dlearn-db</code> runs with <code>-p 127.0.0.1:15432:5432</code>. Which address does a client container on the same network use?</legend>
@@ -171,7 +171,7 @@ docker network rm dlearn-lab
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>dlearn-db:5432</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>localhost:15432</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>dlearn-db:15432</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Between containers you use the name and the port inside the container. The port 15432 exists only on your computer.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Between containers you use the name and the port inside the container. The port 15432 exists only on your computer.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

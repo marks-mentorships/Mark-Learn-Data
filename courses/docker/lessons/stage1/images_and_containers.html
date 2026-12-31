@@ -146,14 +146,14 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
-    <fieldset class="q" data-id="stage1_01">
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
+    <fieldset class="q" data-id="stage1_01" data-fixed>
       <legend>1. An starts a container from the <code>nginx:1.30.9-alpine</code> image. Tuan wants two more from the same image on the same computer. What happens?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> Docker refuses until the first container is removed</button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> Both start, if each gets a name that is not taken</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Docker downloads one more copy of the image for each</button>
       <button type="button" class="choice" data-key="d"><b>d</b> All three containers share one set of changed files</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> One image can start many containers. Each has its own name and its own files, so option b is right. The image is stored once.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>One image can start many containers. Each has its own name and its own files, so option b is right. The image is stored once.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_02">
       <legend>2. A script runs <code>docker run python python --version</code>, with no tag. Why is that a risk?</legend>
@@ -161,7 +161,7 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
       <button type="button" class="choice" data-key="d"><b>b</b> The container is removed before Python prints anything</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Docker stops with an error because the tag is missing</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> It means <code>latest</code>, which can change later</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> No tag means <code>latest</code>. The publisher can move that name to a newer image, so write the full tag.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>No tag means <code>latest</code>. The publisher can move that name to a newer image, so write the full tag.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_03">
       <legend>3. What does <code>docker run --name dlearn-q alpine:3.25.1 echo --rm</code> do?</legend>
@@ -169,7 +169,7 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
       <button type="button" class="choice" data-key="b"><b>b</b> Prints nothing and removes the container at once</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Fails because <code>--rm</code> is in the wrong place</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Prints <code>--rm</code> and then removes the container</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Words after the image go to the container. <code>echo</code> only prints <code>--rm</code>, and Docker never reads it as its own flag.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Words after the image go to the container. <code>echo</code> only prints <code>--rm</code>, and Docker never reads it as its own flag.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_04">
       <legend>4. You want nginx to keep running while you type other commands in the same terminal. Which flag of <code>docker run</code> does that?</legend>
@@ -177,7 +177,7 @@ docker: Error response from daemon: Conflict. The container name "/dlearn-a" is 
       <button type="button" class="choice" data-key="c"><b>b</b> <code>--name</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> <code>-d</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>-it</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>-d</code> runs the container in the background and prints its id. <code>--rm</code> only removes the container after it ends.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>-d</code> runs the container in the background and prints its id. <code>--rm</code> only removes the container after it ends.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

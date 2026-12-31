@@ -250,14 +250,14 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_01">
       <legend>1. Which of these metrics can you safely sum over three months?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> Average booking value</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Distinct active guests</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Conversion from visits</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Paid revenue</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Revenue is additive. Average booking value and conversion are ratios, and active guests is a distinct count. None of those three can be summed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Revenue is additive. Average booking value and conversion are ratios, and active guests is a distinct count. None of those three can be summed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_02">
       <legend>2. You have revenue and bookings for each month. How do you get the average booking value for the quarter?</legend>
@@ -265,7 +265,7 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
       <button type="button" class="choice" data-key="d"><b>b</b> Add the three monthly averages and then divide by 90</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Take the median of the three monthly average values</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Divide the sum of revenue by the sum of bookings</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Sum the top and the bottom of the ratio, then divide. Averaging the monthly averages gives a quiet month the same weight as a busy one.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Sum the top and the bottom of the ratio, then divide. Averaging the monthly averages gives a quiet month the same weight as a busy one.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>3. A visits row (one per day and channel) is joined to 10 bookings of that day and channel. What does <code>sum(visits)</code> return?</legend>
@@ -273,7 +273,7 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Ten times the real number of visits</button>
       <button type="button" class="choice" data-key="d"><b>c</b> An error, because the grains do not match</button>
       <button type="button" class="choice" data-key="b"><b>d</b> 10, which is one for each joined booking</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The join repeats the visits row once for each booking, so the sum counts it ten times. Group the bookings by day and channel first, then join.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The join repeats the visits row once for each booking, so the sum counts it ten times. Group the bookings by day and channel first, then join.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_04">
       <legend>4. In DuckDB 2.0, what does <code>SELECT 1 / 0</code> return?</legend>
@@ -281,7 +281,7 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>inf</code>, and no error at all</button>
       <button type="button" class="choice" data-key="a"><b>c</b> An error about division by zero</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>NULL</code>, the same as with <code>nullif</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> DuckDB returns <code>inf</code> for <code>1/0</code> and <code>nan</code> for <code>0/0</code>. Write <code>x / nullif(y, 0)</code> when you want <code>NULL</code> instead.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>DuckDB returns <code>inf</code> for <code>1/0</code> and <code>nan</code> for <code>0/0</code>. Write <code>x / nullif(y, 0)</code> when you want <code>NULL</code> instead.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_05">
       <legend>5. Why is the sum of monthly active guests larger than the guests of the quarter?</legend>
@@ -289,7 +289,7 @@ WHERE v.visit_date = DATE '2025-12-12' AND v.channel = 'partner';
       <button type="button" class="choice" data-key="b"><b>b</b> Cancelled bookings are added back into the sum</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The quarter query skips the last day of March</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Guests who book in two months count twice</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Each monthly count is distinct only inside its own month. The quarter needs its own <code>count(DISTINCT user_id)</code> over all the bookings.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Each monthly count is distinct only inside its own month. The quarter needs its own <code>count(DISTINCT user_id)</code> over all the bookings.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

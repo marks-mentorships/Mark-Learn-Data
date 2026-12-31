@@ -134,14 +134,14 @@ PS1='\W$(__git_ps1 " (%s)") \$ '
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage10_09">
       <legend>1. Your zsh prompt shows <code>app (add-hours*) %</code>. What does the <code>*</code> mean?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> You have staged files that are ready to commit</button>
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> Edited files are not staged yet</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The branch has not been pushed to GitHub yet</button>
       <button type="button" class="choice" data-key="b"><b>d</b> You are in the middle of a merge</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With the <code>vcs_info</code> setup from the lesson, <code>*</code> marks unstaged changes and <code>+</code> marks staged changes. No sign means the working tree is clean.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With the <code>vcs_info</code> setup from the lesson, <code>*</code> marks unstaged changes and <code>+</code> marks staged changes. No sign means the working tree is clean.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage10_10">
       <legend>2. You put <code>PS1=&quot;\W$(__git_ps1 ' (%s)') \$ &quot;</code> in <code>~/.bashrc</code>, with double quotes. The branch shows once and never changes when you switch branches. Why?</legend>
@@ -149,7 +149,7 @@ PS1='\W$(__git_ps1 " (%s)") \$ '
       <button type="button" class="choice" data-key="c"><b>b</b> bash only reads <code>PS1</code> again after you restart the computer</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Double quotes run <code>__git_ps1</code> once. Use single quotes</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Git caches the branch name until the next <code>git fetch</code> runs</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Double quotes expand <code>$(...)</code> immediately, so the branch name is baked into the prompt text. Single quotes keep <code>$(__git_ps1 ...)</code> as text, and bash runs it before every prompt.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Double quotes expand <code>$(...)</code> immediately, so the branch name is baked into the prompt text. Single quotes keep <code>$(__git_ps1 ...)</code> as text, and bash runs it before every prompt.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -186,14 +186,14 @@ a90277a Sam Lee: Add tea to price list
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_01">
       <legend>1. What does <code>git log --oneline -n 3</code> print?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> The 3 newest commits, one line each</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Three lines about the current branch</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The 3 oldest commits, one line each</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Every commit, with three lines each</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--oneline</code> gives one line per commit (short hash and subject). <code>-n 3</code> stops after 3 commits. <code>git log</code> lists the newest first, so these are the 3 newest.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--oneline</code> gives one line per commit (short hash and subject). <code>-n 3</code> stops after 3 commits. <code>git log</code> lists the newest first, so these are the 3 newest.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_02">
       <legend>2. Which command lists only the commits that changed <code>prices.csv</code>?</legend>
@@ -201,7 +201,7 @@ a90277a Sam Lee: Add tea to price list
       <button type="button" class="choice" data-key="d"><b>b</b> <code>git log --only prices.csv</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>git log -- prices.csv</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>git log --grep=prices.csv</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Two dashes end the flags, and the path after them limits the log to commits that touched that file. <code>--grep</code> searches commit messages, not file names. The other two flags do not exist.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Two dashes end the flags, and the path after them limits the log to commits that touched that file. <code>--grep</code> searches commit messages, not file names. The other two flags do not exist.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>3. A commit message says &quot;Round tax to two decimals&quot;, but <code>git log --grep=Tax</code> prints nothing. Why?</legend>
@@ -209,7 +209,7 @@ a90277a Sam Lee: Add tea to price list
       <button type="button" class="choice" data-key="c"><b>b</b> Git hides commits that are older than one week by default</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> The search is case-sensitive: <code>Tax</code> does not match <code>tax</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>--grep</code> needs <code>--author</code> before it will search anything</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The match is case-sensitive by default. Use <code>--grep=tax</code> or add <code>-i</code> to ignore case.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The match is case-sensitive by default. Use <code>--grep=tax</code> or add <code>-i</code> to ignore case.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_04">
       <legend>4. In <code>git log --format=&quot;%h %an: %s&quot;</code>, what does <code>%s</code> print?</legend>
@@ -217,7 +217,7 @@ a90277a Sam Lee: Add tea to price list
       <button type="button" class="choice" data-key="d"><b>b</b> The commit date in a short format</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The abbreviated hash of every commit</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The author name of each commit</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>%h</code> is the short hash, <code>%an</code> is the author name and <code>%s</code> is the subject. <code>git log --format=%s</code> alone prints just the subjects.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>%h</code> is the short hash, <code>%an</code> is the author name and <code>%s</code> is the subject. <code>git log --format=%s</code> alone prints just the subjects.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

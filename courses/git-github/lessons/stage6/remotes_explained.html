@@ -130,14 +130,14 @@ origin  https://github.com/sam/git-learn-practice.git (push)
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <p>6 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_01">
       <legend>1. What is a remote?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> A backup that Git deletes after each push</button>
       <button type="button" class="choice" data-key="d"><b>b</b> A setting that hides your commits from others</button>
       <button type="button" class="choice" data-key="b"><b>c</b> A special branch that only exists on GitHub</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Another copy of the repo kept elsewhere</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A remote is another copy of the same repo, on GitHub, a server or even another folder. You send commits to it with <code>git push</code> and get commits from it with <code>git fetch</code> or <code>git pull</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A remote is another copy of the same repo, on GitHub, a server or even another folder. You send commits to it with <code>git push</code> and get commits from it with <code>git fetch</code> or <code>git pull</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_02">
       <legend>2. What does <code>origin</code> mean in <code>git push origin main</code>?</legend>
@@ -145,7 +145,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
       <button type="button" class="choice" data-key="d"><b>b</b> The folder where Git keeps all of the history</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> The nickname for the remote you cloned from</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The oldest branch that the project has</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin</code> is the default nickname Git gives to the remote you cloned from. It stands for a URL. <code>git remote -v</code> shows which URL.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>origin</code> is the default nickname Git gives to the remote you cloned from. It stands for a URL. <code>git remote -v</code> shows which URL.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_03">
       <legend>3. What is <code>origin/main</code>?</legend>
@@ -153,7 +153,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Your last-known copy of <code>main</code> on GitHub</button>
       <button type="button" class="choice" data-key="a"><b>c</b> A branch on GitHub that you edit directly</button>
       <button type="button" class="choice" data-key="b"><b>d</b> A second copy of your whole working tree</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>origin/main</code> is a remote-tracking branch. Git moves it when you fetch, pull or push, so it is a snapshot of the remote, not a live view. You never commit on it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>origin/main</code> is a remote-tracking branch. Git moves it when you fetch, pull or push, so it is a snapshot of the remote, not a live view. You never commit on it.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_04">
       <legend>4. <code>git fetch</code> finishes. Which of these changed?</legend>
@@ -161,7 +161,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
       <button type="button" class="choice" data-key="c"><b>b</b> Nothing at all, the commits stay on GitHub</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Only <code>origin/main</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> The remote's <code>main</code> branch</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git fetch</code> downloads commits and moves <code>origin/main</code>. It leaves your <code>main</code> and your working files alone, so it is always safe. <code>git pull</code> adds a merge on top of a fetch.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git fetch</code> downloads commits and moves <code>origin/main</code>. It leaves your <code>main</code> and your working files alone, so it is always safe. <code>git pull</code> adds a merge on top of a fetch.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_05">
       <legend>5. <code>git pull</code> is the same as which pair of commands?</legend>
@@ -169,7 +169,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
       <button type="button" class="choice" data-key="c"><b>b</b> <code>git add</code> then <code>git commit</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>git clone</code> then <code>git checkout</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>git fetch</code> then <code>git merge</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git pull</code> fetches the remote's new commits and merges <code>origin/main</code> into your current branch. That merge can be a fast-forward, a merge commit, or a conflict.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git pull</code> fetches the remote's new commits and merges <code>origin/main</code> into your current branch. That merge can be a fast-forward, a merge commit, or a conflict.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_06">
       <legend>6. <code>git status -sb</code> prints <code>## main...origin/main [ahead 1, behind 2]</code>. What does it mean?</legend>
@@ -177,7 +177,7 @@ origin  https://github.com/sam/git-learn-practice.git (push)
       <button type="button" class="choice" data-key="b"><b>b</b> 2 commits only you have, 1 commit only GitHub has</button>
       <button type="button" class="choice" data-key="c"><b>c</b> You have 3 commits that are not pushed to GitHub yet</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> 1 commit only you have, 2 commits only GitHub has</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Ahead counts your commits that the remote does not have. Behind counts the remote's commits that you do not have. The numbers come from your last fetch.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Ahead counts your commits that the remote does not have. Behind counts the remote's commits that you do not have. The numbers come from your last fetch.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

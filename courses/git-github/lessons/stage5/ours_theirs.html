@@ -145,14 +145,14 @@ nothing to commit, working tree clean
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_05">
       <legend>1. A merge is half done and you want to go back to how things were before. Which command?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> <code>git merge --abort</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>git branch -d</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>git restore --staged .</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>git reset --soft</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git merge --abort</code> cancels the merge in progress and restores every file. It only works before the merge is committed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git merge --abort</code> cancels the merge in progress and restores every file. It only works before the merge is committed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_06">
       <legend>2. You are on <code>main</code> and run <code>git merge redesign</code>. Which branch does <code>--theirs</code> mean?</legend>
@@ -160,7 +160,7 @@ nothing to commit, working tree clean
       <button type="button" class="choice" data-key="d"><b>b</b> Whichever branch has more commits</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> <code>redesign</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> The remote <code>origin/main</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Ours is the branch you stand on (<code>main</code>, also <code>HEAD</code>). Theirs is the branch you merge in (<code>redesign</code>).</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Ours is the branch you stand on (<code>main</code>, also <code>HEAD</code>). Theirs is the branch you merge in (<code>redesign</code>).</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_07">
       <legend>3. What does <code>git checkout --ours config.json</code> do during a conflicted merge?</legend>
@@ -168,7 +168,7 @@ nothing to commit, working tree clean
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Keeps your branch's whole version of it</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Replaces the file with the other branch's version</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Aborts the merge</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> It overwrites the file with the version from your side. It takes the whole file, not one block. You still need <code>git add config.json</code> afterwards.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>It overwrites the file with the version from your side. It takes the whole file, not one block. You still need <code>git add config.json</code> afterwards.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

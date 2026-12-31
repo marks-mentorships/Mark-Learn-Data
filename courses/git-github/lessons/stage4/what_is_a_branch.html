@@ -117,14 +117,14 @@ git switch add-footer
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_01">
       <legend>1. What is a branch in Git?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> A separate repository on GitHub, linked to this one</button>
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> A movable label that points at one commit</button>
       <button type="button" class="choice" data-key="a"><b>c</b> A full copy of your whole project folder</button>
       <button type="button" class="choice" data-key="d"><b>d</b> A list of files you plan to change</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A branch is only a name attached to one commit. Making a branch copies nothing, so it is instant and costs no extra space.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A branch is only a name attached to one commit. Making a branch copies nothing, so it is instant and costs no extra space.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_02">
       <legend>2. You are on <code>main</code> and run <code>git commit</code>. Which label moves forward to the new commit?</legend>
@@ -132,7 +132,7 @@ git switch add-footer
       <button type="button" class="choice" data-key="c"><b>b</b> Only the oldest branch, the first one made</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Only <code>main</code>, the branch you are on</button>
       <button type="button" class="choice" data-key="d"><b>d</b> None, because labels never move</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Git slides the label of the current branch to the new commit. Other branches stay where they were. HEAD still points at <code>main</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Git slides the label of the current branch to the new commit. Other branches stay where they were. HEAD still points at <code>main</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_03">
       <legend>3. What does <code>HEAD -&gt; add-footer</code> mean in <code>git log</code> output?</legend>
@@ -140,7 +140,7 @@ git switch add-footer
       <button type="button" class="choice" data-key="b"><b>b</b> add-footer is the newest branch ever made in this repo</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> You are on the branch add-footer right now</button>
       <button type="button" class="choice" data-key="d"><b>d</b> add-footer is a remote branch on GitHub</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> HEAD says which branch you are on. The next commit you make goes on that branch.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>HEAD says which branch you are on. The next commit you make goes on that branch.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

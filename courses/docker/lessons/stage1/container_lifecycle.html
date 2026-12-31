@@ -168,14 +168,14 @@ created 127
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_05">
       <legend>1. A container crashed a minute ago. <code>docker ps</code> does not list it. Why?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> Docker removes each container that crashes</button>
       <button type="button" class="choice" data-key="c"><b>b</b> The crash also removed the image it came from</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Its name went back to Docker for reuse</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>docker ps</code> lists only running containers</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The stopped container still exists with its name and logs. <code>docker ps -a</code> lists it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The stopped container still exists with its name and logs. <code>docker ps -a</code> lists it.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_06">
       <legend>2. <code>docker inspect</code> shows exit code 127 for a container. What is the most likely cause?</legend>
@@ -183,7 +183,7 @@ created 127
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> The command was not found inside the image</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The program finished all its work with success</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Somebody ran <code>docker kill</code> on the container</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> 127 means that the command was not found. A killed process gives 137, and success gives 0.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>127 means that the command was not found. A killed process gives 137, and success gives 0.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_07">
       <legend>3. You run <code>docker stop</code> on a container whose main process ignores SIGTERM. What happens?</legend>
@@ -191,7 +191,7 @@ created 127
       <button type="button" class="choice" data-key="a"><b>b</b> The command fails and the container keeps running</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Docker kills it after 10 seconds, code 137</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Docker waits until the program ends by itself</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker stop</code> sends SIGTERM, waits 10 seconds, then sends SIGKILL. 137 is 128 + 9.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker stop</code> sends SIGTERM, waits 10 seconds, then sends SIGKILL. 137 is 128 + 9.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_08">
       <legend>4. <code>dlearn-db</code> is stopped. You need that same container, with its files, to run again. What do you type?</legend>
@@ -199,7 +199,7 @@ created 127
       <button type="button" class="choice" data-key="a"><b>b</b> <code>docker run dlearn-db</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> <code>docker start dlearn-db</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>docker restore dlearn-db</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker start</code> runs an existing container again. <code>docker run</code> and <code>docker create</code> make a new container from an image.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker start</code> runs an existing container again. <code>docker run</code> and <code>docker create</code> make a new container from an image.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

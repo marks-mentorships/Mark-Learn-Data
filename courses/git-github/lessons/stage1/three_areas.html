@@ -116,14 +116,14 @@ Untracked files:
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_03">
       <legend>1. Which command makes Git save what is in the staging area as a new commit?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> <code>git add</code></button>
       <button type="button" class="choice" data-key="b"><b>b</b> <code>git status</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> <code>git commit</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>git push</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git add</code> copies changes into the staging area. <code>git commit</code> turns the staged changes into a commit in the repository.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git add</code> copies changes into the staging area. <code>git commit</code> turns the staged changes into a commit in the repository.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_04">
       <legend>2. In <code>git status</code>, a file under <code>Changes not staged for commit</code> is in which state?</legend>
@@ -131,7 +131,7 @@ Untracked files:
       <button type="button" class="choice" data-key="c"><b>b</b> Untracked, so Git has never seen the file</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Saved in the last commit with no new edits</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Staged, and it will go in the next commit</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> That section lists tracked files whose working-tree content differs from the staging area. Run <code>git add &lt;file&gt;</code> to stage the edit.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>That section lists tracked files whose working-tree content differs from the staging area. Run <code>git add &lt;file&gt;</code> to stage the edit.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_05">
       <legend>3. You run <code>git add notes.txt</code>, then edit <code>notes.txt</code> again, then run <code>git commit</code>. What does the commit contain?</legend>
@@ -139,7 +139,7 @@ Untracked files:
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> The file as it was when you ran <code>git add</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> Both versions of the file</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The file as it is now, with the second edit</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A commit holds what is in the staging area. The second edit is still only in the working tree. Run <code>git add notes.txt</code> again to include it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A commit holds what is in the staging area. The second edit is still only in the working tree. Run <code>git add notes.txt</code> again to include it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

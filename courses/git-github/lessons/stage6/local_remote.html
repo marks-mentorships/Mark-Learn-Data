@@ -116,14 +116,14 @@ git status -sb
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_07">
       <legend>1. What does <code>-u</code> do in <code>git push -u origin main</code>?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> It links <code>main</code> to <code>origin/main</code> for later pushes</button>
       <button type="button" class="choice" data-key="a"><b>b</b> It pushes every branch in the repo to GitHub</button>
       <button type="button" class="choice" data-key="d"><b>c</b> It undoes your last commit before pushing</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It forces the push over the remote's whole history</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>-u</code> is short for <code>--set-upstream</code>. It remembers that <code>main</code> goes with <code>origin/main</code>, so plain <code>git push</code>, <code>git pull</code> and <code>git status</code> know where to look. You need it once per branch.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>-u</code> is short for <code>--set-upstream</code>. It remembers that <code>main</code> goes with <code>origin/main</code>, so plain <code>git push</code>, <code>git pull</code> and <code>git status</code> know where to look. You need it once per branch.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_08">
       <legend>2. <code>server.git</code> is a bare repo. What is true about it?</legend>
@@ -131,7 +131,7 @@ git status -sb
       <button type="button" class="choice" data-key="d"><b>b</b> It can only be used with GitHub, not folders</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> It has the history but no working files</button>
       <button type="button" class="choice" data-key="c"><b>d</b> It is read only for everyone who uses it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A bare repo stores the history and has no working tree, which is how servers keep shared repos. You push to it and pull from it, but you do not edit files inside it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A bare repo stores the history and has no working tree, which is how servers keep shared repos. You push to it and pull from it, but you do not edit files inside it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

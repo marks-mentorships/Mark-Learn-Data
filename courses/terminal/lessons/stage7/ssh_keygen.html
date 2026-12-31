@@ -145,14 +145,14 @@ ssh-add ~/.ssh/id_ed25519
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_01">
       <legend>1. Which file is your SSH public key?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> <code>~/.ssh/known_hosts</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>~/.ssh/authorized_keys</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>~/.ssh/id_ed25519</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>~/.ssh/id_ed25519.pub</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>ssh-keygen</code> makes a pair. The <code>.pub</code> file is the public key (the padlock) and is the one you give to GitHub. The file without <code>.pub</code> is the private key and must never be shared.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>ssh-keygen</code> makes a pair. The <code>.pub</code> file is the public key (the padlock) and is the one you give to GitHub. The file without <code>.pub</code> is the private key and must never be shared.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_02">
       <legend>2. You want help with SSH in a GitHub issue. Which key file is safe to paste there?</legend>
@@ -160,7 +160,7 @@ ssh-add ~/.ssh/id_ed25519
       <button type="button" class="choice" data-key="a"><b>b</b> The private key, <code>id_ed25519</code>, so that helpers can test your setup</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Only the public key, <code>id_ed25519.pub</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> Neither file needs care, because GitHub hides keys that you paste</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Anyone with your private key can act as you on GitHub. Only the <code>.pub</code> file is safe to share. If a private key leaks, remove the matching key on GitHub and make a new pair.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Anyone with your private key can act as you on GitHub. Only the <code>.pub</code> file is safe to share. If a private key leaks, remove the matching key on GitHub and make a new pair.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

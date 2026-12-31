@@ -147,14 +147,14 @@ ORDER BY month;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_06">
       <legend>1. A table has two months: 22 signups in October and 18 in November. What does <code>SUM(signups) OVER (ORDER BY month)</code> show for the two rows?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> A single row holding 40</button>
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> 22, then 40</button>
       <button type="button" class="choice" data-key="b"><b>c</b> 40, then 40</button>
       <button type="button" class="choice" data-key="c"><b>d</b> 22, then 18</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>ORDER BY</code> inside <code>OVER</code> makes the total run: each row adds everything up to itself. Without it, both rows show 40.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>ORDER BY</code> inside <code>OVER</code> makes the total run: each row adds everything up to itself. Without it, both rows show 40.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_07">
       <legend>2. What does <code>LAG(bookings) OVER (ORDER BY month)</code> return on the first month?</legend>
@@ -162,7 +162,7 @@ ORDER BY month;
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>NULL</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> 0</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The value of that same month</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The first row has no row before it, so there is no value to read. That is why the change in percent is <code>NULL</code> there too.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The first row has no row before it, so there is no value to read. That is why the change in percent is <code>NULL</code> there too.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -243,14 +243,14 @@ $22,970
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <p>8 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_01">
       <legend>1. What should a reader see first on a dashboard page?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> A long note on how each query was written</button>
       <button type="button" class="choice" data-key="d"><b>b</b> The smallest breakdown, such as one city by day</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The table of every booking behind the numbers</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> The few key numbers the team watches</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A page reads from top to bottom: KPI row, trend, breakdown, then detail rows. The key numbers answer the main question at once.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A page reads from top to bottom: KPI row, trend, breakdown, then detail rows. The key numbers answer the main question at once.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_02">
       <legend>2. An has twelve numbers that someone might like. How many belong in the KPI row?</legend>
@@ -258,7 +258,7 @@ $22,970
       <button type="button" class="choice" data-key="d"><b>b</b> As many as fit on the screen without scrolling</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Three to five of the most important</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Only one, because a row cannot hold more</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With more than five numbers nothing stands out. Other numbers can go lower on the page.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With more than five numbers nothing stands out. Other numbers can go lower on the page.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_03">
       <legend>3. A KPI shows <code>2,268</code> paid bookings for February 2026 with the delta <code>-23.0%</code>, compared with January. What does it say?</legend>
@@ -266,7 +266,7 @@ $22,970
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> February had 23.0% fewer bookings than January</button>
       <button type="button" class="choice" data-key="a"><b>c</b> February had 23.0% of the bookings that January had</button>
       <button type="button" class="choice" data-key="b"><b>d</b> February had 23 bookings fewer than January had</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A percent delta is the change relative to the earlier period: 2,268 / 2,947 - 1 is about -23.0%. It says nothing about the next month.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A percent delta is the change relative to the earlier period: 2,268 / 2,947 - 1 is about -23.0%. It says nothing about the next month.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_04">
       <legend>4. For which metric should you pass <code>delta_color=&quot;inverse&quot;</code> to <code>st.metric</code>?</legend>
@@ -274,7 +274,7 @@ $22,970
       <button type="button" class="choice" data-key="c"><b>b</b> Paid bookings, because it is a count, not money</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Any metric that happens to be down this month</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> Cancellation rate, because a rise is bad news</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>inverse</code> makes a rise red and a fall green. That fits metrics where up is bad. It depends on the meaning of the metric, not on which way it moved this month.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>inverse</code> makes a rise red and a fall green. That fits metrics where up is bad. It depends on the meaning of the metric, not on which way it moved this month.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_05">
       <legend>5. The cancellation rate goes from 8.75% to 7.22%. Which sentence is correct?</legend>
@@ -282,7 +282,7 @@ $22,970
       <button type="button" class="choice" data-key="c"><b>b</b> It fell by about 17.5 percentage points</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It fell by about 1.5 percent of its old value</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It fell to about 1.5 percent of all bookings</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> 8.75 - 7.22 = 1.53 percentage points. Relative to the old rate that is 1.53 / 8.75, about 17.5 percent.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>8.75 - 7.22 = 1.53 percentage points. Relative to the old rate that is 1.53 / 8.75, about 17.5 percent.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_06">
       <legend>6. The city bars add up to more than the paid revenue KPI above them. What is the most likely cause?</legend>
@@ -290,7 +290,7 @@ $22,970
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> The city query uses another status or date filter</button>
       <button type="button" class="choice" data-key="c"><b>c</b> A bar chart cannot show sums that match a metric</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Streamlit rounds each bar up before drawing it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The parts and the total must use the same definition and the same period. Compare the <code>WHERE</code> clauses of the two queries.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The parts and the total must use the same definition and the same period. Compare the <code>WHERE</code> clauses of the two queries.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_07">
       <legend>7. A script calls <code>st.altair_chart(...)</code> and then, further down, <code>st.metric(...)</code>. Neither uses a column or container. Where does the metric appear?</legend>
@@ -298,7 +298,7 @@ $22,970
       <button type="button" class="choice" data-key="a"><b>b</b> Above the chart, as metrics always go first</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Wherever the reader last dragged it to</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Beside the chart, in a second column</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Streamlit adds elements to the page in the order the script calls them. To move the metric up, move its code up.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Streamlit adds elements to the page in the order the script calls them. To move the metric up, move its code up.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_08">
       <legend>8. The average booking value is <code>431.8100036</code>. Which is the best way to show it in a KPI?</legend>
@@ -306,7 +306,7 @@ $22,970
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>$432</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>431.810 USD</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>0.00043M</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Round to what the reader can use. Whole dollars are enough to compare months, and <code>$</code> says it is money.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Round to what the reader can use. Whole dollars are enough to compare months, and <code>$</code> says it is money.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

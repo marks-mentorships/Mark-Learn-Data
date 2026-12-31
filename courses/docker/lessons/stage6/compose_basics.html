@@ -185,14 +185,14 @@ volumes:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_04">
       <legend>1. A compose file has the services <code>db</code> and <code>load</code>. What should <code>load</code> use as the database host?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> The project name from the <code>name:</code> line</button>
       <button type="button" class="choice" data-key="c"><b>b</b> The IP address that <code>docker inspect</code> shows</button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>localhost</code>, since both are in one file</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>db</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Compose makes one network per project, and each service name is a host name on it. An IP address can change.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Compose makes one network per project, and each service name is a host name on it. An IP address can change.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_05">
       <legend>2. A service lists <code>pgdata:/var/lib/postgresql/data</code> under its <code>volumes:</code>. What else does the file need?</legend>
@@ -200,7 +200,7 @@ volumes:
       <button type="button" class="choice" data-key="c"><b>b</b> A <code>docker volume create pgdata</code> before <code>up</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> A folder called <code>pgdata</code> next to compose.yaml</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Nothing else: Compose creates the volume on its own</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A named volume appears twice: in the service that mounts it, and in the top <code>volumes:</code> block. Without the second one Compose says the service refers to an undefined volume.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A named volume appears twice: in the service that mounts it, and in the top <code>volumes:</code> block. Without the second one Compose says the service refers to an undefined volume.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

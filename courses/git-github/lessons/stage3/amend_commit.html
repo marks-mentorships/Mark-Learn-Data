@@ -116,20 +116,20 @@ git commit --amend --no-edit
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_04">
       <legend>1. You committed, then noticed <code>hours.md</code> is missing from that commit. You have not pushed. Which commands fix it?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> <code>git reset --hard</code> then <code>git add hours.md</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>git commit --amend</code> alone, which picks up hours.md too</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> <code>git add hours.md</code> then <code>git commit --amend --no-edit</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>git add hours.md</code> then <code>git revert HEAD</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Amend only includes what is staged, so stage the file first. <code>--no-edit</code> keeps the old message. Without <code>git add</code>, the untracked file is left out.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Amend only includes what is staged, so stage the file first. <code>--no-edit</code> keeps the old message. Without <code>git add</code>, the untracked file is left out.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_05">
       <legend>2. <code>git commit --amend</code> edits the old commit in place, so its hash stays the same.</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> False</button>
       <button type="button" class="choice" data-key="a"><b>b</b> True</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Amend makes a new commit and moves the branch to it, so the hash changes. That is why you must not amend a commit that you already pushed: your copy and the shared copy become two different commits.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Amend makes a new commit and moves the branch to it, so the hash changes. That is why you must not amend a commit that you already pushed: your copy and the shared copy become two different commits.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

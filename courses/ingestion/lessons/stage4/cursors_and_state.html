@@ -172,14 +172,14 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>6 questions on this lesson. Pick an answer to see why.</p>
+    <p>6 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_02">
       <legend>1. A column is used as the cursor field. What must be true about it?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> Its value grows whenever a row is added or changed</button>
       <button type="button" class="choice" data-key="c"><b>b</b> It is a whole number and not a time stored as text</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It is unique for every row and it is never changed after the row is created</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It is the primary key of the table in the source</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The load asks for rows from the saved value on. A change that does not raise the value can be missed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The load asks for rows from the saved value on. A change that does not raise the value can be missed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_03">
       <legend>2. Booking 401 was paid on day 1 and cancelled on day 2. An's load uses <code>created_at</code> as the cursor field. What does her table show?</legend>
@@ -187,7 +187,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
       <button type="button" class="choice" data-key="b"><b>b</b> No row, because a cancelled booking is deleted</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Cancelled, because the API sends every change</button>
       <button type="button" class="choice" data-key="d"><b>d</b> An error, because the two times are different</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>created_at</code> stays the same when a booking changes, so the cancellation is never fetched. <code>updated_at</code> moves on every change.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>created_at</code> stays the same when a booking changes, so the cancellation is never fetched. <code>updated_at</code> moves on every change.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_04">
       <legend>3. The watermark is <code>23:59:30</code>. Why does the load ask for <code>updated_at &gt;= 23:59:30</code> and not <code>&gt;</code>?</legend>
@@ -195,7 +195,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
       <button type="button" class="choice" data-key="a"><b>b</b> <code>&gt;</code> is slower for the API to compute than <code>&gt;=</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> A row saved in that same second would be lost</button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>&gt;=</code> never returns a row that was loaded before</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Booking 501 has the same <code>updated_at</code> as the watermark but shows up after the run. With <code>&gt;</code> it is never fetched. With <code>&gt;=</code> a few rows come twice, which is the price.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Booking 501 has the same <code>updated_at</code> as the watermark but shows up after the run. With <code>&gt;</code> it is never fetched. With <code>&gt;=</code> a few rows come twice, which is the price.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_05">
       <legend>4. <code>incremental_load</code> runs for the first time on an empty warehouse. What happens?</legend>
@@ -203,7 +203,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
       <button type="button" class="choice" data-key="d"><b>b</b> It saves today's date as the state and fetches nothing</button>
       <button type="button" class="choice" data-key="c"><b>c</b> It fetches only the bookings changed today</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> There is no watermark, so it fetches every booking</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>read_state</code> returns <code>None</code>, and <code>fetch_bookings</code> with <code>since=None</code> sets no filter. No special case is needed.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>read_state</code> returns <code>None</code>, and <code>fetch_bookings</code> with <code>since=None</code> sets no filter. No special case is needed.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_06">
       <legend>5. A pipeline saves the new watermark first and loads the rows second. The load fails. What happens on the next run?</legend>
@@ -211,7 +211,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
       <button type="button" class="choice" data-key="d"><b>b</b> The old watermark comes back on its own</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Those rows are skipped and stay missing</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Those rows are fetched and loaded again, with no harm done to the table</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The state says those rows are done. Save the state after the load, so that a failure only means fetching them again.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The state says those rows are done. Save the state after the load, so that a failure only means fetching them again.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_08">
       <legend>6. An runs an incremental load every day. Tuan deletes booking 77. What happens in her warehouse?</legend>
@@ -219,7 +219,7 @@ row = conn.execute("SELECT cursor_value FROM _ingest_state WHERE stream = ?", [s
       <button type="button" class="choice" data-key="b"><b>b</b> The next load fails with a missing id error</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The next load marks booking 77 as cancelled</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The next load removes booking 77 from the log</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A deleted row never appears as a change. A full load sees deletes, and stage 5 shows another way: compare the ids.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A deleted row never appears as a change. A full load sees deletes, and stage 5 shows another way: compare the ids.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -149,14 +149,14 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_06">
       <legend>1. You want to undo your last 2 commits but keep all their changes staged, ready to commit again. Which command?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> <code>git reset --mixed HEAD~2</code></button>
       <button type="button" class="choice" data-key="a"><b>b</b> <code>git reset --hard HEAD~2</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>git revert HEAD~2</code></button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>git reset --soft HEAD~2</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--soft</code> moves the branch back and leaves the changes staged. <code>--mixed</code> (the default) leaves them unstaged. <code>--hard</code> throws them away. It is the usual way to squash a few commits into one.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--soft</code> moves the branch back and leaves the changes staged. <code>--mixed</code> (the default) leaves them unstaged. <code>--hard</code> throws them away. It is the usual way to squash a few commits into one.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_07">
       <legend>2. What does <code>HEAD~2</code> mean?</legend>
@@ -164,7 +164,7 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
       <button type="button" class="choice" data-key="c"><b>b</b> Two files changed in HEAD</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The commit two commits after HEAD</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> The commit two commits before HEAD</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>HEAD</code> is the commit you are on. <code>HEAD~1</code> is its parent and <code>HEAD~2</code> is the parent of the parent. You can also give a hash from <code>git log --oneline</code> instead.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>HEAD</code> is the commit you are on. <code>HEAD~1</code> is its parent and <code>HEAD~2</code> is the parent of the parent. You can also give a hash from <code>git log --oneline</code> instead.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_08">
       <legend>3. You have an uncommitted edit to a tracked file and run <code>git reset --hard HEAD~1</code>. What happens to the edit?</legend>
@@ -172,7 +172,7 @@ f7dafb4 HEAD@{1}: commit: Experiment: rewrite totals
       <button type="button" class="choice" data-key="a"><b>b</b> It stays as an unstaged change</button>
       <button type="button" class="choice" data-key="c"><b>c</b> It can be found with git reflog</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> It is gone and cannot be recovered</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--hard</code> overwrites your files to match the target commit. Git never saved an uncommitted edit, so the reflog has nothing for it. The reflog only lists commits.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--hard</code> overwrites your files to match the target commit. Git never saved an uncommitted edit, so the reflog has nothing for it. The reflog only lists commits.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

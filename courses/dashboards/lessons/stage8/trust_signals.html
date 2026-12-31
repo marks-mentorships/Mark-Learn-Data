@@ -148,14 +148,14 @@
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>8 questions on this lesson. Pick an answer to see why.</p>
+    <p>8 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_01">
       <legend>1. A page says <code>Updated at 05:10</code>. What does that tell the reader for certain?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> The numbers were tested and passed at 05:10</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Bookings up to 05:10 today are all on the page</button>
       <button type="button" class="choice" data-key="d"><b>c</b> The last booking was made at 05:10 today</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Only that a job ran at that time of day</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A job can run and load nothing new. <code>Data through 2026-03-31</code> comes from the data itself, so it says how far the data really reaches.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A job can run and load nothing new. <code>Data through 2026-03-31</code> comes from the data itself, so it says how far the data really reaches.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_02">
       <legend>2. How should you choose the age at which a page warns that its data is old?</legend>
@@ -163,7 +163,7 @@
       <button type="button" class="choice" data-key="a"><b>b</b> Use 2 days for every dashboard in every company</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Warn on each visit, so that nobody is surprised</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> Base it on how often the data is loaded</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A limit fits the loading schedule: a delay that is normal for a weekly load is a fault for a daily one. This course uses more than 2 days. A warning that always shows gets ignored.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A limit fits the loading schedule: a delay that is normal for a weekly load is a fault for a daily one. This course uses more than 2 days. A warning that always shows gets ignored.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_03">
       <legend>3. Where should the text of a metric definition live?</legend>
@@ -171,7 +171,7 @@
       <button type="button" class="choice" data-key="c"><b>b</b> In a chat message that is pinned for the team</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Typed into each page next to the number</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> In one shared file that the pages read</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With one file, <code>metrics/metrics.yml</code> in this course, one edit changes every page that reads it. Typed copies drift apart.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With one file, <code>metrics/metrics.yml</code> in this course, one edit changes every page that reads it. Typed copies drift apart.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_04">
       <legend>4. What does <code>help=</code> do in <code>st.metric</code>?</legend>
@@ -179,7 +179,7 @@
       <button type="button" class="choice" data-key="d"><b>b</b> Replaces the label when the value is missing</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Prints the text in large letters under the value</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Adds a tooltip beside the label of the metric</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>help=</code> adds a small question mark. The reader points at it to read the text, so the page stays short.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>help=</code> adds a small question mark. The reader points at it to read the text, so the page stays short.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_05">
       <legend>5. Why does each dashboard need one named owner?</legend>
@@ -187,7 +187,7 @@
       <button type="button" class="choice" data-key="c"><b>b</b> So that the database can run its queries faster</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Streamlit will not start an app that has no owner</button>
       <button type="button" class="choice" data-key="b"><b>d</b> So that nobody else is able to open the page</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A named owner answers questions and repairs the page. When a whole team owns it, each person assumes another one will.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A named owner answers questions and repairs the page. When a whole team owns it, each person assumes another one will.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_06">
       <legend>6. A dashboard has an owner, but nobody has opened it in 90 days. What should happen to it under this course's rule?</legend>
@@ -195,7 +195,7 @@
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> Retire it, because nobody is using it</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Keep it, because somebody still owns it</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Give it a second owner to promote it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An unused page still gets found, believed and maintained. Views decide this, so the rule applies with or without an owner.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An unused page still gets found, believed and maintained. Views decide this, so the rule applies with or without an owner.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_07">
       <legend>7. In SQL, what does <code>WHERE owner = NULL</code> return from <code>dashboard_catalog</code>?</legend>
@@ -203,7 +203,7 @@
       <button type="button" class="choice" data-key="c"><b>b</b> Every row in the table</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Every row that has no owner</button>
       <button type="button" class="choice" data-key="d"><b>d</b> An error about the syntax</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A comparison with <code>NULL</code> is never true, so the filter drops every row without any error. Write <code>owner IS NULL</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A comparison with <code>NULL</code> is never true, so the filter drops every row without any error. Write <code>owner IS NULL</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_08">
       <legend>8. Paid revenue stops including pending bookings. What should readers be told?</legend>
@@ -211,7 +211,7 @@
       <button type="button" class="choice" data-key="d"><b>b</b> The full SQL of every query on the whole page</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Only that the dashboard was improved this week</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> The date, the old rule and the new rule</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A number that moves without a reason looks like a bug. With the date and both rules, a reader can explain an old report that shows the old figure.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A number that moves without a reason looks like a bug. With the date and both rules, a reader can explain an old report that shows the old figure.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

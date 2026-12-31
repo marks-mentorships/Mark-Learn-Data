@@ -211,14 +211,14 @@ FROM fct_booking_lifecycle;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_06">
       <legend>1. In which kind of fact table is an existing row updated as time passes?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> None of the three kinds of fact</button>
       <button type="button" class="choice" data-key="a"><b>b</b> Transaction fact</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Periodic snapshot</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> Accumulating snapshot</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An accumulating snapshot has one row per thing in a process. The row gets a new date each time a step happens.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An accumulating snapshot has one row per thing in a process. The row gets a new date each time a step happens.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_07">
       <legend>2. In <code>fct_booking_lifecycle</code>, a booking has NULL in <code>checked_in_on</code>. What does it mean?</legend>
@@ -226,7 +226,7 @@ FROM fct_booking_lifecycle;
       <button type="button" class="choice" data-key="d"><b>b</b> The app lost the date of the check-in</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The booking was certainly cancelled</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> The check-in has not happened, yet or ever</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> NULL means the step has not happened. A confirmed booking may still get the date. A cancelled booking never does.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>NULL means the step has not happened. A confirmed booking may still get the date. A cancelled booking never does.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_08">
       <legend>3. A booking was made on November 21. It has two <code>confirmed</code> events, on November 22 and November 23. Why take <code>min(happened_at)</code>?</legend>
@@ -234,7 +234,7 @@ FROM fct_booking_lifecycle;
       <button type="button" class="choice" data-key="a"><b>b</b> <code>min</code> removes the booking from the result</button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>min</code> keeps one row for each of the events</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> The first event is when it happened</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The second event is a repeat that the app saved. <code>min</code> gives November 22, so the lag is 1 day. <code>max</code> gives November 23 and a lag of 2 days.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The second event is a repeat that the app saved. <code>min</code> gives November 22, so the lag is 1 day. <code>max</code> gives November 23 and a lag of 2 days.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

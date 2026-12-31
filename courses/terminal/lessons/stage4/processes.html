@@ -194,14 +194,14 @@ $ kill 5120
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_05">
       <legend>1. A command is stuck and your prompt will not come back. What do you try first?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> Ctrl + C</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Restart the computer</button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>clear</code>, then Enter</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Esc</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with <code>pgrep NAME</code> or <code>ps aux | grep NAME</code>, and <code>kill PID</code>. Use <code>kill -9</code> only when a plain <code>kill</code> fails.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with <code>pgrep NAME</code> or <code>ps aux | grep NAME</code>, and <code>kill PID</code>. Use <code>kill -9</code> only when a plain <code>kill</code> fails.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

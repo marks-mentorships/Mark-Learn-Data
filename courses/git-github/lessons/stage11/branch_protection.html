@@ -96,14 +96,14 @@
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage11_08">
       <legend>1. What does a ruleset that requires a pull request and status checks do to <code>git push origin main</code>?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Nothing. Rules only apply to the web page</button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> It rejects the push: changes must arrive in a pull request</button>
       <button type="button" class="choice" data-key="a"><b>c</b> It runs the checks first, then pushes your commits to main</button>
       <button type="button" class="choice" data-key="c"><b>d</b> It asks one of your teammates for an approval in the terminal</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> With &quot;require a pull request&quot; on, GitHub refuses direct pushes to <code>main</code>. The change must arrive through a pull request, and the required checks must be green before it can merge.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>With &quot;require a pull request&quot; on, GitHub refuses direct pushes to <code>main</code>. The change must arrive through a pull request, and the required checks must be green before it can merge.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_09">
       <legend>2. Your <code>git-learn-practice</code> repo is private and you are on the Free plan. According to GitHub's docs, can you use rulesets on it?</legend>
@@ -111,7 +111,7 @@
       <button type="button" class="choice" data-key="c"><b>b</b> Yes, but only for tags, not for branches</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Only if you first move the repo into a GitHub organization</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> No: Free covers public repos only. Private needs a paid plan</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The docs say rulesets are available in public repos with GitHub Free, and in public and private repos with Pro, Team and Enterprise Cloud. That is why this course teaches branch rules as a lesson, not an exercise.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The docs say rulesets are available in public repos with GitHub Free, and in public and private repos with Pro, Team and Enterprise Cloud. That is why this course teaches branch rules as a lesson, not an exercise.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

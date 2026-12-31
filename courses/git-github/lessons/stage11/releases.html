@@ -124,12 +124,12 @@
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage11_05">
       <legend>1. A tag and a release are the same thing.</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> True</button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> False</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A tag is a name on one commit and is part of the Git history. A release is a page on GitHub, built on a tag, with notes and downloads. A tag can exist with no release.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A tag is a name on one commit and is part of the Git history. A release is a page on GitHub, built on a tag, with notes and downloads. A tag can exist with no release.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_06">
       <legend>2. You ran <code>git tag -a v1.0.0 -m &quot;First release&quot;</code> and then <code>git push</code>. Why is there no tag on GitHub?</legend>
@@ -137,7 +137,7 @@
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> <code>git push</code> skips tags. Send it: <code>git push origin v1.0.0</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> GitHub removes tags that do not start with a number</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Annotated tags cannot be pushed, only lightweight tags can</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git push</code> sends branches. Tags go only when you name them (<code>git push origin v1.0.0</code>) or send them all with <code>--tags</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git push</code> sends branches. Tags go only when you name them (<code>git push origin v1.0.0</code>) or send them all with <code>--tags</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage11_07">
       <legend>3. Your project is at <code>2.3.1</code>. You fix a bug and change nothing else. Which version comes next under semantic versioning?</legend>
@@ -145,7 +145,7 @@
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> <code>2.3.2</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>2.4.0</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>3.0.0</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A bug fix raises the PATCH number: <code>2.3.1</code> becomes <code>2.3.2</code>. A new feature that breaks nothing raises MINOR (<code>2.4.0</code>). A change that can break users raises MAJOR (<code>3.0.0</code>).</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A bug fix raises the PATCH number: <code>2.3.1</code> becomes <code>2.3.2</code>. A new feature that breaks nothing raises MINOR (<code>2.4.0</code>). A change that can break users raises MAJOR (<code>3.0.0</code>).</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

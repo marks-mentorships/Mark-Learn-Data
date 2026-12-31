@@ -157,14 +157,14 @@ PASS  `curl` is on your PATH
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_01">
       <legend>1. An's script has fetched all bookings from the API into a Python list, then stops. Which step is still missing?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> Charting: draw the number of bookings per day for Linh</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Deleting: remove the rows from Tuan's app database</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Loading: put the rows into the warehouse</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Extracting: get a copy of the rows out of the source</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Fetching the rows is the extract step. The load step puts the copy into the warehouse. A list in memory is gone when the script ends.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Fetching the rows is the extract step. The load step puts the copy into the warehouse. A list in memory is gone when the script ends.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_02">
       <legend>2. A pipeline copies bookings into <code>raw_bookings</code> as the API sent them. SQL in the warehouse then builds <code>stg_bookings</code>. What is this order called?</legend>
@@ -172,7 +172,7 @@ PASS  `curl` is on your PATH
       <button type="button" class="choice" data-key="d"><b>b</b> Upsert, update or insert by key</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> ELT, load first and then transform</button>
       <button type="button" class="choice" data-key="a"><b>d</b> ETL, transform before the load</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The rows are loaded first and transformed inside the warehouse. That is ELT. In ETL, the data is changed before it reaches the warehouse.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The rows are loaded first and transformed inside the warehouse. That is ELT. In ETL, the data is changed before it reaches the warehouse.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_03">
       <legend>3. You find a mistake in the SQL that builds <code>stg_bookings</code>. You kept <code>raw_bookings</code>. What can you do?</legend>
@@ -180,7 +180,7 @@ PASS  `curl` is on your PATH
       <button type="button" class="choice" data-key="d"><b>b</b> Nothing, because a transformation cannot run twice</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Fix the SQL and run it again on the raw rows</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Ask Tuan to change the app so that it matches your SQL</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The raw table holds the data as the source sent it. You redo the transformation from it, without asking the source again. The source may no longer hold the old values.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The raw table holds the data as the source sent it. You redo the transformation from it, without asking the source again. The source may no longer hold the old values.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_04">
       <legend>4. Linh wants a query that reads every booking ever made. Why run it in the warehouse and not in the app database?</legend>
@@ -188,7 +188,7 @@ PASS  `curl` is on your PATH
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> A heavy query there can slow the app</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The warehouse stores every value as text, which is faster to read</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The app database cannot run a query that uses <code>GROUP BY</code> or a join</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The app database serves the guests. The warehouse is a separate database for questions, so a heavy query does not slow the app. The warehouse holds a copy, so it is not newer than the source.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The app database serves the guests. The warehouse is a separate database for questions, so a heavy query does not slow the app. The warehouse holds a copy, so it is not newer than the source.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_07">
       <legend>5. A load script starts with a plain <code>CREATE TABLE raw_bookings (...)</code>. It worked yesterday. What happens when it runs again on the same database file?</legend>
@@ -196,7 +196,7 @@ PASS  `curl` is on your PATH
       <button type="button" class="choice" data-key="d"><b>b</b> DuckDB makes a second table with a number after its name</button>
       <button type="button" class="choice" data-key="a"><b>c</b> DuckDB empties the table and then fills it with the new rows</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> It fails: the table already exists</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A plain <code>CREATE TABLE</code> raises an error when the table is there. With <code>IF NOT EXISTS</code>, DuckDB keeps the table and its rows and goes on.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A plain <code>CREATE TABLE</code> raises an error when the table is there. With <code>IF NOT EXISTS</code>, DuckDB keeps the table and its rows and goes on.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

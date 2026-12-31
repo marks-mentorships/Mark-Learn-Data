@@ -159,14 +159,14 @@ WHERE f.booking_id = 44;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_05">
       <legend>1. Why does <code>dim_date</code> keep days on which nothing was booked?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> So the date keys have no gaps to slow the joins down</button>
       <button type="button" class="choice" data-key="c"><b>b</b> So the fact table has one row for each day</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> So a report can still show those days, with zero</button>
       <button type="button" class="choice" data-key="d"><b>d</b> So <code>generate_series</code> has an end date to stop at</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The dimension lists all days, whether or not something happened. A left join from it to the fact keeps the empty days.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The dimension lists all days, whether or not something happened. A left join from it to the fact keeps the empty days.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_06">
       <legend>2. How many rows does <code>range(DATE '2020-01-01', DATE '2020-01-03', INTERVAL 1 DAY)</code> return?</legend>
@@ -174,7 +174,7 @@ WHERE f.booking_id = 44;
       <button type="button" class="choice" data-key="a"><b>b</b> 3</button>
       <button type="button" class="choice" data-key="c"><b>c</b> 4</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> 2</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>range</code> leaves out its end, so you get January 1 and 2. <code>generate_series</code> includes the end and returns 3 rows.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>range</code> leaves out its end, so you get January 1 and 2. <code>generate_series</code> includes the end and returns 3 rows.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_07">
       <legend>3. What does <code>isodow</code> return for Saturday and Sunday?</legend>
@@ -182,7 +182,7 @@ WHERE f.booking_id = 44;
       <button type="button" class="choice" data-key="c"><b>b</b> 5 and 6</button>
       <button type="button" class="choice" data-key="d"><b>c</b> 7 and 1</button>
       <button type="button" class="choice" data-key="a"><b>d</b> 6 and 0</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>isodow</code> runs from Monday 1 to Sunday 7. <code>dayofweek</code> is the one that gives Sunday 0.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>isodow</code> runs from Monday 1 to Sunday 7. <code>dayofweek</code> is the one that gives Sunday 0.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_08">
       <legend>4. <code>dim_date</code> plays two roles in <code>fct_bookings</code>. What does that mean?</legend>
@@ -190,7 +190,7 @@ WHERE f.booking_id = 44;
       <button type="button" class="choice" data-key="a"><b>b</b> It is copied into two tables with different names</button>
       <button type="button" class="choice" data-key="c"><b>c</b> It holds dates and also holds booking amounts</button>
       <button type="button" class="choice" data-key="d"><b>d</b> It has two rows for every day of the year</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> One table is joined under two aliases: once on <code>booked_date_key</code> and once on <code>check_in_date_key</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>One table is joined under two aliases: once on <code>booked_date_key</code> and once on <code>check_in_date_key</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

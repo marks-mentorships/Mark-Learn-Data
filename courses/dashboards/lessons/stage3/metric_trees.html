@@ -244,14 +244,14 @@ ORDER BY month, status;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage3_01">
       <legend>1. Visits times conversion times average booking value gives a number that is not the revenue. What is the likely cause?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> A metric tree is only ever a rough estimate of the total</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Visits went up while conversion went down in that month</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The three branches have three different units of measure</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> Two branches use different filters for their bookings</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>visits × (bookings / visits) × (revenue / bookings)</code> cancels to <code>revenue</code>. Apart from rounding, it can only fail when the parts are not built from the same rows. A tree that multiplies back can still be wrong, so also check the top number.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>visits × (bookings / visits) × (revenue / bookings)</code> cancels to <code>revenue</code>. Apart from rounding, it can only fail when the parts are not built from the same rows. A tree that multiplies back can still be wrong, so also check the top number.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_02">
       <legend>2. Conversion goes from 5% to 4%. What is the relative change?</legend>
@@ -259,7 +259,7 @@ ORDER BY month, status;
       <button type="button" class="choice" data-key="a"><b>b</b> A fall of 1 percent</button>
       <button type="button" class="choice" data-key="c"><b>c</b> A fall of 25 percent</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> A fall of 20 percent</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> (4 - 5) / 5 is a fall of 20 percent. In absolute terms it is 1 percentage point.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>(4 - 5) / 5 is a fall of 20 percent. In absolute terms it is 1 percentage point.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_03">
       <legend>3. Visits changed by +2%, conversion by -15% and average booking value by -3%. Which branch do you split next?</legend>
@@ -267,7 +267,7 @@ ORDER BY month, status;
       <button type="button" class="choice" data-key="d"><b>b</b> Revenue, at the top again</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Booking value, it is money</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> Conversion, it moved most</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Follow the branch with the largest relative change. Then split it by a dimension.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Follow the branch with the largest relative change. Then split it by a dimension.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_04">
       <legend>4. The tree shows that social conversion fell. What does this tell you?</legend>
@@ -275,7 +275,7 @@ ORDER BY month, status;
       <button type="button" class="choice" data-key="c"><b>b</b> That other channels caused the social fall</button>
       <button type="button" class="choice" data-key="a"><b>c</b> The reason social visitors stopped booking</button>
       <button type="button" class="choice" data-key="b"><b>d</b> That the social campaign should be stopped</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A tree shows where a number moved. To learn why, you need more data or you need to ask people.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A tree shows where a number moved. To learn why, you need more data or you need to ask people.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage3_08">
       <legend>5. Why split conversion by channel after the tree points to conversion?</legend>
@@ -283,7 +283,7 @@ ORDER BY month, status;
       <button type="button" class="choice" data-key="a"><b>b</b> To make the three branches add up to the revenue</button>
       <button type="button" class="choice" data-key="c"><b>c</b> To turn conversion into an additive metric again</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> To see if one channel or all of them moved</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The split can show one channel behind the change, or a change spread across all of them. Both answers are useful.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The split can show one channel behind the change, or a change spread across all of them. Both answers are useful.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

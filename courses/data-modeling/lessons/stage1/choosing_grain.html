@@ -174,14 +174,14 @@ ORDER BY b.id;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_05">
       <legend>1. What happens to the number of rows when you change the grain?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> Coarser gives fewer rows, finer gives more</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Both keep the row count and change the columns</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Both give fewer rows, because rows are grouped</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Coarser gives more rows, finer gives fewer</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A coarser grain groups rows together, such as payments into one row per booking. A finer grain splits a row, such as a booking into nights.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A coarser grain groups rows together, such as payments into one row per booking. A finer grain splits a row, such as a booking into nights.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_06">
       <legend>2. A booking of 3,000,000 dong for 5 nights becomes one row per night, split equally. What is the amount on each row?</legend>
@@ -189,7 +189,7 @@ ORDER BY b.id;
       <button type="button" class="choice" data-key="b"><b>b</b> 1,000,000</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> 600,000</button>
       <button type="button" class="choice" data-key="a"><b>d</b> 3,000,000</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> 3,000,000 / 5 = 600,000. The five rows still add up to 3,000,000. Copying the full amount to every row would give a total of 15,000,000.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>3,000,000 / 5 = 600,000. The five rows still add up to 3,000,000. Copying the full amount to every row would give a total of 15,000,000.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_07">
       <legend>3. A booking has no payment. After <code>bookings LEFT JOIN payments p</code>, grouped by booking, what do <code>count(*)</code> and <code>count(p.id)</code> return for it?</legend>
@@ -197,7 +197,7 @@ ORDER BY b.id;
       <button type="button" class="choice" data-key="a" data-correct><b>b</b> <code>count(*)</code> is 1 and <code>count(p.id)</code> is 0</button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>count(*)</code> is 1 and <code>count(p.id)</code> is 1</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The booking is not in the result at all</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The <code>LEFT JOIN</code> keeps one row for the booking, with NULL in the payment columns. <code>count(*)</code> counts that row. <code>count(p.id)</code> skips the NULL.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The <code>LEFT JOIN</code> keeps one row for the booking, with NULL in the payment columns. <code>count(*)</code> counts that row. <code>count(p.id)</code> skips the NULL.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_08">
       <legend>4. The app records every payment. Why keep a table with one row per payment, not only monthly totals?</legend>
@@ -205,7 +205,7 @@ ORDER BY b.id;
       <button type="button" class="choice" data-key="a"><b>b</b> A table with more rows is always faster to query</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> You can sum payments later but cannot split a sum</button>
       <button type="button" class="choice" data-key="c"><b>d</b> Finer tables never need a <code>GROUP BY</code> when queried</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> From single payments you can build any total. From a monthly total you cannot get the payments back.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>From single payments you can build any total. From a monthly total you cannot get the payments back.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

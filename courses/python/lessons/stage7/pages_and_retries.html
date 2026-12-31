@@ -140,14 +140,14 @@ print([pause * 2 ** attempt for attempt in range(4)])
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_05">
       <legend>1. Why use <code>params={&quot;month&quot;: &quot;2026-03&quot;}</code> and not write <code>?month=2026-03</code> into the URL yourself?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> It makes the server answer with all pages at once</button>
       <button type="button" class="choice" data-key="c"><b>b</b> It hides the values from the server's log</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> <code>requests</code> encodes special characters for you</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The server rejects a URL that you typed yourself</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>requests</code> builds the part after <code>?</code> and encodes spaces, <code>&amp;</code> and other characters. A parameter with the value <code>None</code> is left out. The server still sees the values.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>requests</code> builds the part after <code>?</code> and encodes spaces, <code>&amp;</code> and other characters. A parameter with the value <code>None</code> is left out. The server still sees the values.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_07">
       <legend>2. The practice API answers a <code>/bookings</code> request. How do you know there is another page?</legend>
@@ -155,7 +155,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> <code>next_page</code> is not <code>None</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> The status code is 200</button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>total</code> is larger than 0</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>next_page</code> holds the number of the next page, and <code>None</code> on the last page. The last page also has status 200 and rows in <code>bookings</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>next_page</code> holds the number of the next page, and <code>None</code> on the last page. The last page also has status 200 and rows in <code>bookings</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_08">
       <legend>3. Which answer is worth a retry after a short wait?</legend>
@@ -163,7 +163,7 @@ print([pause * 2 ** attempt for attempt in range(4)])
       <button type="button" class="choice" data-key="a"><b>b</b> 404: there is no such listing</button>
       <button type="button" class="choice" data-key="c"><b>c</b> 401: missing or wrong token</button>
       <button type="button" class="choice" data-key="d"><b>d</b> 400: page and per_page must be numbers</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A 503 is a problem on the server that may pass. These 4xx answers say your request is wrong, so the same request gets the same answer.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A 503 is a problem on the server that may pass. These 4xx answers say your request is wrong, so the same request gets the same answer.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

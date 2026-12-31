@@ -158,14 +158,14 @@ city: Hue
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_05">
       <legend>1. What is the difference between <code>CMD [&quot;python&quot;, &quot;report.py&quot;]</code> and <code>CMD python report.py</code>?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> The list form runs at build time, the plain form at every start</button>
       <button type="button" class="choice" data-key="d"><b>b</b> The list form can be replaced at run time, the plain form cannot</button>
       <button type="button" class="choice" data-key="c"><b>c</b> The list form accepts single quotes, the plain form does not</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> The list form runs python directly, the plain form uses a shell</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The plain form runs the command through <code>/bin/sh -c</code>. The list form starts the program itself.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The plain form runs the command through <code>/bin/sh -c</code>. The list form starts the program itself.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_06">
       <legend>2. An image has <code>CMD [&quot;echo&quot;, &quot;hello&quot;]</code> and no ENTRYPOINT. You run <code>docker run --rm IMAGE date</code>. What runs?</legend>
@@ -173,7 +173,7 @@ city: Hue
       <button type="button" class="choice" data-key="d"><b>b</b> <code>echo date</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>echo hello date</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>echo hello</code>, then <code>date</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Words after the image name replace all of <code>CMD</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Words after the image name replace all of <code>CMD</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_07">
       <legend>3. An image has <code>ENTRYPOINT [&quot;echo&quot;, &quot;city:&quot;]</code> and <code>CMD [&quot;Hanoi&quot;]</code>. You run <code>docker run --rm IMAGE Hue</code>. What is printed?</legend>
@@ -181,7 +181,7 @@ city: Hue
       <button type="button" class="choice" data-key="c"><b>b</b> <code>Hue</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>city: Hanoi</code></button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>city: Hue</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>Hue</code> takes the place of <code>CMD</code>, and is added to <code>ENTRYPOINT</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>Hue</code> takes the place of <code>CMD</code>, and is added to <code>ENTRYPOINT</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_08">
       <legend>4. An image has a list-form ENTRYPOINT that runs a report. How do you open a shell in it?</legend>
@@ -189,7 +189,7 @@ city: Hue
       <button type="button" class="choice" data-key="b"><b>b</b> <code>docker run --rm -it IMAGE --entrypoint /bin/sh</code></button>
       <button type="button" class="choice" data-key="c"><b>c</b> <code>docker build --entrypoint sh IMAGE</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>docker run --rm -it IMAGE sh</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--entrypoint</code> is an option of <code>docker run</code>, so it goes before the image name. After the image name, words such as <code>sh</code> are only added to the entrypoint.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--entrypoint</code> is an option of <code>docker run</code>, so it goes before the image name. After the image name, words such as <code>sh</code> are only added to the entrypoint.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

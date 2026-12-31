@@ -153,14 +153,14 @@ dlearn-demo
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>5 questions on this lesson. Pick an answer to see why.</p>
+    <p>5 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_03">
       <legend>1. <code>docker version</code> prints a Client section, no Server section, and an error. What do you check first?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> Whether your course folder has a compose.yaml file in it</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Whether some container is running</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Whether Docker is started and your terminal can reach it</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Whether you have downloaded at least one image from Docker Hub</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The client is the command you type. It answers on its own. The server section is missing when the client cannot reach the server, most often because Docker is not started.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The client is the command you type. It answers on its own. The server section is missing when the client cannot reach the server, most often because Docker is not started.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_04">
       <legend>2. On a Mac, <code>docker version</code> shows that the server's operating system is <code>linux</code>. Why?</legend>
@@ -168,7 +168,7 @@ dlearn-demo
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> The server runs in a small Linux virtual machine</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Docker Hub runs on Linux, and the value describes Docker Hub</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The download was the wrong version of Docker for a Mac</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Containers run Linux programs. On a Mac or Windows, Docker runs the server inside a small Linux virtual machine.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Containers run Linux programs. On a Mac or Windows, Docker runs the server inside a small Linux virtual machine.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_05">
       <legend>3. An old guide says to type <code>docker-compose up</code>. What do you type in this course?</legend>
@@ -176,7 +176,7 @@ dlearn-demo
       <button type="button" class="choice" data-key="c"><b>b</b> <code>compose docker up</code>, with the words swapped</button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>docker run compose up</code>, to start it in a container</button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>docker-compose up</code>, exactly as the guide says</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker compose</code> with a space is the current command. The dash spelling comes from version 1, which is no longer supported.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker compose</code> with a space is the current command. The dash spelling comes from version 1, which is no longer supported.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_06">
       <legend>4. An uses WSL. Where should she keep the course folder?</legend>
@@ -184,7 +184,7 @@ dlearn-demo
       <button type="button" class="choice" data-key="c"><b>b</b> Inside a container, so that Windows cannot change the files</button>
       <button type="button" class="choice" data-key="a"><b>c</b> On the Windows disk under /mnt/c, so that file access is fastest</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> In her Linux home folder, because file access there is faster</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>/mnt/c</code> is the Windows disk seen from Linux, and file access to it is much slower. Keep the folder in the Linux home folder.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>/mnt/c</code> is the Windows disk seen from Linux, and file access to it is much slower. Keep the folder in the Linux home folder.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_07">
       <legend>5. You run <code>docker pull nginx:1.30.9-alpine</code>. What is true afterwards?</legend>
@@ -192,7 +192,7 @@ dlearn-demo
       <button type="button" class="choice" data-key="d"><b>b</b> The image ran once and was then removed</button>
       <button type="button" class="choice" data-key="a"><b>c</b> A web server from that image is now running in the background</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> The image is on your computer and nothing was started</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>docker pull</code> only downloads. <code>docker run</code> is what makes a container and starts it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>docker pull</code> only downloads. <code>docker run</code> is what makes a container and starts it.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

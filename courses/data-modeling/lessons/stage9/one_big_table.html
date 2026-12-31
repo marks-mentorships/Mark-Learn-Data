@@ -198,14 +198,14 @@ WHERE g.guest_id = 5;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage9_01">
       <legend>1. What is one big table, compared with a star?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> The fact table with its dimension columns already joined</button>
       <button type="button" class="choice" data-key="c"><b>b</b> A dimension that holds every measure of every fact</button>
       <button type="button" class="choice" data-key="b"><b>c</b> All the app tables stacked on top of each other with <code>UNION ALL</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> A fact table with more rows than the source</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> One big table keeps the grain of its fact and adds the dimension columns, so the reader writes no joins.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>One big table keeps the grain of its fact and adds the dimension columns, so the reader writes no joins.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_02">
       <legend>2. In which case is one big table a good choice?</legend>
@@ -213,7 +213,7 @@ WHERE g.guest_id = 5;
       <button type="button" class="choice" data-key="c"><b>b</b> Each team wants to keep its own definition of revenue in its own copy</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Guest details are corrected by hand in the table</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Five facts with different grains must share one table</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> One fact, one audience and a rebuild from the star: the logic stays in one place.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>One fact, one audience and a rebuild from the star: the logic stays in one place.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_03">
       <legend>3. <code>obt_bookings</code> has one row per booking. Which question can it <strong>not</strong> answer?</legend>
@@ -221,7 +221,7 @@ WHERE g.guest_id = 5;
       <button type="button" class="choice" data-key="b"><b>b</b> How many bookings came from guests in Singapore?</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Which city has the most booking revenue?</button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> Which listings were never booked?</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A listing with no booking has no row in the table. Start from the listing dimension for that question.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A listing with no booking has no row in the table. Start from the listing dimension for that question.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage9_04">
       <legend>4. Why should one big table be built from the star, not straight from the app tables?</legend>
@@ -229,7 +229,7 @@ WHERE g.guest_id = 5;
       <button type="button" class="choice" data-key="b"><b>b</b> DuckDB cannot join app tables into a wide table</button>
       <button type="button" class="choice" data-key="a"><b>c</b> A view cannot read more than one app table</button>
       <button type="button" class="choice" data-key="c"><b>d</b> A star makes the big table hold fewer columns</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The star holds the logic. Every big table built on it gets the same answer.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The star holds the logic. Every big table built on it gets the same answer.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

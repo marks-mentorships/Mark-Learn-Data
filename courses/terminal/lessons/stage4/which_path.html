@@ -181,14 +181,14 @@ hello-tl: command not found             (WSL)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_03">
       <legend>1. Your script is in the current folder. Why does <code>script.sh</code> give <code>command not found</code>, while <code>./script.sh</code> works?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> The <code>./</code> tells the shell to ask for admin rights, which every script needs before it runs</button>
       <button type="button" class="choice" data-key="b"><b>b</b> <code>script.sh</code> does not have permission to run until you put <code>./</code> in front of its name</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Without <code>./</code>, the shell only searches the folders in <code>$PATH</code>, and the current folder is not one of them</button>
       <button type="button" class="choice" data-key="d"><b>d</b> The <code>./</code> tells the shell which language the script is written in, so that it can pick the right program to run it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The shell looks for a bare command name in the folders listed in <code>$PATH</code>. <code>./script.sh</code> gives an exact location: &quot;this folder, this file&quot;.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The shell looks for a bare command name in the folders listed in <code>$PATH</code>. <code>./script.sh</code> gives an exact location: &quot;this folder, this file&quot;.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_04">
       <legend>2. <code>command not found</code> for a program you know you installed most likely means...</legend>
@@ -196,7 +196,7 @@ hello-tl: command not found             (WSL)
       <button type="button" class="choice" data-key="a"><b>b</b> The program is broken</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> The program is in a folder that is not listed in <code>$PATH</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> The program is installed, but your user is not allowed to run it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The shell searched every folder in <code>$PATH</code> and found nothing with that name. <code>which NAME</code> or <code>echo $PATH</code> helps you find out where it lives and whether that folder is on the list.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The shell searched every folder in <code>$PATH</code> and found nothing with that name. <code>which NAME</code> or <code>echo $PATH</code> helps you find out where it lives and whether that folder is on the list.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -129,20 +129,20 @@ hint: Disable this message with "git config set advice.forceDeleteBranch false"
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_10">
       <legend>1. <code>git branch -d experiment</code> prints <code>error: the branch 'experiment' is not fully merged</code>. What should you do?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Switch to experiment and run <code>git branch -d</code> again</button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> Check the work first, use -D only if you are sure</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Reinstall Git</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Run <code>git branch -D experiment</code> straight away, it is only a warning</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The error means <code>experiment</code> has commits that no other branch has. <code>-D</code> would leave them on no branch. Merge the branch first if you want to keep the work, or use <code>-D</code> when you are sure.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The error means <code>experiment</code> has commits that no other branch has. <code>-D</code> would leave them on no branch. Merge the branch first if you want to keep the work, or use <code>-D</code> when you are sure.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_11">
       <legend>2. Deleting the branch <code>add-footer</code> with <code>git branch -d</code> removes the commit <code>Add footer</code> from <code>main</code>'s history.</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> True</button>
       <button type="button" class="choice" data-key="b" data-correct><b>b</b> False</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Deleting a branch deletes only its label. The commit stays in <code>main</code>'s history because <code>main</code> already contains it. That is why <code>-d</code> only works on merged branches.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Deleting a branch deletes only its label. The commit stays in <code>main</code>'s history because <code>main</code> already contains it. That is why <code>-d</code> only works on merged branches.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

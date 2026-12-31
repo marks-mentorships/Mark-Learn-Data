@@ -165,14 +165,14 @@ WHERE id = 1;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage0_01">
       <legend>1. What is an app database built to do well?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> Keep a copy of each name next to each row that uses it</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Draw dashboards for the people who run the company</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> Add and change one record at a time, many times a day</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Read every row of history to answer one broad question about the business</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> An app makes many small writes, such as one insert for one booking. It stores each fact once.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>An app makes many small writes, such as one insert for one booking. It stores each fact once.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_02">
       <legend>2. What is a dimensional model built to do well?</legend>
@@ -180,7 +180,7 @@ WHERE id = 1;
       <button type="button" class="choice" data-key="d"><b>b</b> Store the data in the smallest space</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Read many rows to answer a business question, with short SQL</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Save a new booking faster than the app database does it today</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> It is a copy of the data, arranged so that questions are short to write and hard to get wrong. The app keeps its own tables.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>It is a copy of the data, arranged so that questions are short to write and hard to get wrong. The app keeps its own tables.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage0_03">
       <legend>3. Which of these belongs in a fact table?</legend>
@@ -188,7 +188,7 @@ WHERE id = 1;
       <button type="button" class="choice" data-key="d"><b>b</b> Each calendar day and its weekday name</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Each booking, with its nights and amount</button>
       <button type="button" class="choice" data-key="a"><b>d</b> The name of each city where the company has homes</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A fact says what happened, with numbers. Cities, countries and days describe where, who and when. Those are dimensions.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A fact says what happened, with numbers. Cities, countries and days describe where, who and when. Those are dimensions.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

@@ -118,14 +118,14 @@ Fast-forward
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage7_05">
       <legend>1. What does <code>gh pr merge add-about --squash --delete-branch</code> do?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> Rebases the commits and deletes only the remote branch</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Closes the PR without merging and keeps the commits</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> One squashed commit on <code>main</code>, branch deleted everywhere</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Squashes the commits into one but keeps the branch on GitHub</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>--squash</code> merges all the branch commits as one commit. <code>--delete-branch</code> removes the branch both remotely and locally. If you were on the branch, <code>gh</code> first switches you to <code>main</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>--squash</code> merges all the branch commits as one commit. <code>--delete-branch</code> removes the branch both remotely and locally. If you were on the branch, <code>gh</code> first switches you to <code>main</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage7_06">
       <legend>2. A PR on GitHub shows <code>Merged</code>. You run <code>ls</code> in your clone and <code>about.md</code> is not there. What is the likely reason?</legend>
@@ -133,7 +133,7 @@ Fast-forward
       <button type="button" class="choice" data-key="a"><b>b</b> The squash lost the file on the way to <code>main</code> on GitHub</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> GitHub merged it on its server; your <code>main</code> is behind</button>
       <button type="button" class="choice" data-key="c"><b>d</b> You must run <code>git push</code> before the file shows up locally</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A merge on GitHub changes the remote repo only. Run <code>git switch main</code> and <code>git pull</code> to bring the new commit to your computer.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A merge on GitHub changes the remote repo only. Run <code>git switch main</code> and <code>git pull</code> to bring the new commit to your computer.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

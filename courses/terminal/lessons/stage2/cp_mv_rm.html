@@ -143,14 +143,14 @@ $ rm *.tmp
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_02">
       <legend>1. What does <code>mv notes.txt old_notes.txt</code> do when <code>old_notes.txt</code> does not exist?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> Copies the file</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Deletes <code>notes.txt</code> and leaves an empty new file</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Renames <code>notes.txt</code> to <code>old_notes.txt</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> Stops with an error because the new file is missing</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>mv</code> moves a file. Moving it to a new name in the same folder is how you rename. The original name is gone afterwards.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>mv</code> moves a file. Moving it to a new name in the same folder is how you rename. The original name is gone afterwards.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_03">
       <legend>2. Which is true about <code>rm file.txt</code>?</legend>
@@ -158,7 +158,7 @@ $ rm *.tmp
       <button type="button" class="choice" data-key="c"><b>b</b> It only deletes empty files</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> The file is deleted for good, there is no undo</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The terminal always asks you to confirm before it deletes</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The terminal has no Trash. <code>rm</code> deletes immediately. Use <code>ls</code> first to check, and <code>rm -i</code> to be asked before each delete.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The terminal has no Trash. <code>rm</code> deletes immediately. Use <code>ls</code> first to check, and <code>rm -i</code> to be asked before each delete.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

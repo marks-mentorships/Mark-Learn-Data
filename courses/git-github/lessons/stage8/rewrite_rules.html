@@ -136,14 +136,14 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
   </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_11">
       <legend>1. You rebased <code>add-search</code>, which only you use, after pushing it. A plain <code>git push</code> is rejected. What is the safe fix?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> <code>git pull</code>, then merge the old commits back</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Delete the branch on GitHub and rename it</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>git push --force-with-lease</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>git push --force</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Your rewritten branch no longer continues what GitHub has, so a forced push is needed. <code>--force-with-lease</code> refuses if somebody pushed to the branch since you last fetched. Plain <code>--force</code> would erase their work.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Your rewritten branch no longer continues what GitHub has, so a forced push is needed. <code>--force-with-lease</code> refuses if somebody pushed to the branch since you last fetched. Plain <code>--force</code> would erase their work.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage8_12">
       <legend>2. Which commits are safe to rewrite with amend or rebase?</legend>
@@ -151,7 +151,7 @@ error: failed to push some refs to 'github.com:you/git-learn-practice.git'
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Commits only you have, such as unpushed ones</button>
       <button type="button" class="choice" data-key="a"><b>c</b> Any commit on <code>main</code>, once all the tests pass</button>
       <button type="button" class="choice" data-key="b"><b>d</b> Commits that your teammates have already pulled</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Rewriting makes new commits with new hashes. If nobody else has the old ones, nothing breaks. Once teammates build on them, rewriting forces everyone to untangle two histories.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Rewriting makes new commits with new hashes. If nobody else has the old ones, nothing breaks. Once teammates build on them, rewriting forces everyone to untangle two histories.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

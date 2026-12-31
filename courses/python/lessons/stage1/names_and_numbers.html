@@ -159,14 +159,14 @@ print(0.1 + 0.2)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage1_02">
       <legend>1. What do <code>print(6 / 2)</code> and <code>print(6 // 2)</code> show, in that order?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>3.0</code> and then <code>3</code></button>
       <button type="button" class="choice" data-key="d"><b>b</b> <code>3.0</code> and then <code>3.0</code></button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>3</code> and then <code>3</code></button>
       <button type="button" class="choice" data-key="c"><b>d</b> <code>3</code> and then <code>3.0</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>/</code> always gives a float, so <code>6 / 2</code> is <code>3.0</code>. <code>//</code> between two whole numbers gives a whole number.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>/</code> always gives a float, so <code>6 / 2</code> is <code>3.0</code>. <code>//</code> between two whole numbers gives a whole number.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage1_03">
       <legend>2. What is <code>17 % 7</code>?</legend>
@@ -174,7 +174,7 @@ print(0.1 + 0.2)
       <button type="button" class="choice" data-key="b"><b>b</b> <code>10</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> <code>2.43</code></button>
       <button type="button" class="choice" data-key="c" data-correct><b>d</b> <code>3</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>%</code> gives the remainder. 7 fits into 17 two times, and 3 is left over. <code>17 // 7</code> is the <code>2</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>%</code> gives the remainder. 7 fits into 17 two times, and 3 is left over. <code>17 // 7</code> is the <code>2</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

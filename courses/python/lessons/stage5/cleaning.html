@@ -187,14 +187,14 @@ print(len(df), df["nights"].dtype)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_08">
       <legend>1. What does <code>pd.to_numeric(pd.Series([&quot;830000&quot;, &quot;6,500,000&quot;]), errors=&quot;coerce&quot;)</code> do with <code>&quot;6,500,000&quot;</code>?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> It keeps the text as it is</button>
       <button type="button" class="choice" data-key="a"><b>b</b> It removes the commas and returns 6500000</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> It puts a missing value (<code>NaN</code>) there</button>
       <button type="button" class="choice" data-key="b"><b>d</b> It raises <code>ValueError</code> and stops</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>errors=&quot;coerce&quot;</code> turns a value that is not a number into <code>NaN</code>, with no warning. A comma makes the text not a number, so remove the commas first and count the missing values after.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>errors=&quot;coerce&quot;</code> turns a value that is not a number into <code>NaN</code>, with no warning. A comma makes the text not a number, so remove the commas first and count the missing values after.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

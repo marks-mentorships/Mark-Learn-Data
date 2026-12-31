@@ -167,14 +167,14 @@ CMD ["echo", "hello from my image"]
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_01">
       <legend>1. A Dockerfile has <code>RUN echo build</code> and <code>CMD [&quot;echo&quot;, &quot;start&quot;]</code>. You build once and run the image three times. What happens?</legend>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>build</code> runs during the build, and <code>start</code> is printed on each run</button>
       <button type="button" class="choice" data-key="c"><b>b</b> Both lines run during the build, and the three runs print nothing</button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>build</code> is printed on each run, and <code>start</code> only during the one build</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Both lines run again every time a container starts from the image</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>RUN</code> happens once, at build time, and its result is saved in the image. <code>CMD</code> happens at every start.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>RUN</code> happens once, at build time, and its result is saved in the image. <code>CMD</code> happens at every start.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_02">
       <legend>2. In <code>docker build -t dlearn-report .</code>, what is the dot?</legend>
@@ -182,7 +182,7 @@ CMD ["echo", "hello from my image"]
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> The folder that COPY can read files from</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The version tag that the new image will get</button>
       <button type="button" class="choice" data-key="d"><b>d</b> A sign that Docker should build without any cache</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The dot is the build context. <code>COPY</code> can only take files from that folder.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The dot is the build context. <code>COPY</code> can only take files from that folder.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_03">
       <legend>3. A Dockerfile has <code>WORKDIR /app</code> and then <code>COPY report.py ./</code>. Where does report.py end up?</legend>
@@ -190,7 +190,7 @@ CMD ["echo", "hello from my image"]
       <button type="button" class="choice" data-key="b"><b>b</b> At <code>/report.py</code>, at the top of the image</button>
       <button type="button" class="choice" data-key="a" data-correct><b>c</b> At <code>/app/report.py</code> inside the image</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Nowhere, until <code>RUN mkdir /app</code> is added</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>WORKDIR</code> makes the folder and works in it, so <code>./</code> means <code>/app</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>WORKDIR</code> makes the folder and works in it, so <code>./</code> means <code>/app</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_04">
       <legend>4. Your folder has a Dockerfile with <code>COPY ../prices.csv ./</code>, and prices.csv is only in the folder above. What does <code>docker build .</code> do?</legend>
@@ -198,7 +198,7 @@ CMD ["echo", "hello from my image"]
       <button type="button" class="choice" data-key="a"><b>b</b> It copies the file from the folder above into the image</button>
       <button type="button" class="choice" data-key="d" data-correct><b>c</b> It fails, because COPY cannot read outside the context</button>
       <button type="button" class="choice" data-key="c"><b>d</b> It asks you to allow reading outside the folder first</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>COPY</code> reads only from the build context. Docker looks for <code>prices.csv</code> inside it, does not find it and stops with <code>not found</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>COPY</code> reads only from the build context. Docker looks for <code>prices.csv</code> inside it, does not find it and stops with <code>not found</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

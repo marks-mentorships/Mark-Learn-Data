@@ -200,14 +200,14 @@ ORDER BY id;
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>3 questions on this lesson. Pick an answer to see why.</p>
+    <p>3 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage2_05">
       <legend>1. A CASE has no <code>ELSE</code>, and a row passes none of its <code>WHEN</code> tests. What value does the row get?</legend>
       <button type="button" class="choice" data-key="c"><b>a</b> The value of the last <code>THEN</code></button>
       <button type="button" class="choice" data-key="b"><b>b</b> An empty string, <code>''</code></button>
       <button type="button" class="choice" data-key="d"><b>c</b> No value: the row is dropped</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>NULL</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Without <code>ELSE</code>, a row that passes no test gets NULL. CASE never removes rows. Only a filter such as <code>WHERE</code> does that.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Without <code>ELSE</code>, a row that passes no test gets NULL. CASE never removes rows. Only a filter such as <code>WHERE</code> does that.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_06">
       <legend>2. <code>CASE WHEN price_per_night &lt; 80 THEN 'standard' WHEN price_per_night &lt; 40 THEN 'budget' ELSE 'premium' END</code>. What does a price of 24 get?</legend>
@@ -215,7 +215,7 @@ ORDER BY id;
       <button type="button" class="choice" data-key="c"><b>b</b> <code>'premium'</code></button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> <code>'standard'</code></button>
       <button type="button" class="choice" data-key="a"><b>d</b> <code>'budget'</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The tests run from top to bottom and the first true one wins. 24 is under 80, so the second test is never tried. Put the narrow test first.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The tests run from top to bottom and the first true one wins. 24 is under 80, so the second test is never tried. Put the narrow test first.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage2_07">
       <legend>3. A rating is NULL. What does <code>CASE WHEN rating &gt;= 4 THEN 'happy' ELSE 'unhappy' END</code> return?</legend>
@@ -223,7 +223,7 @@ ORDER BY id;
       <button type="button" class="choice" data-key="d"><b>b</b> A type error</button>
       <button type="button" class="choice" data-key="a"><b>c</b> <code>NULL</code></button>
       <button type="button" class="choice" data-key="b"><b>d</b> <code>'happy'</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>NULL &gt;= 4</code> is unknown, not true, so the row moves on to <code>ELSE</code>. Test <code>rating IS NULL</code> first when a missing rating needs its own label.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>NULL &gt;= 4</code> is unknown, not true, so the row moves on to <code>ELSE</code>. Test <code>rating IS NULL</code> first when a missing rating needs its own label.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

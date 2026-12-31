@@ -184,14 +184,14 @@ with duckdb.connect() as con:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage6_05">
       <legend>1. A script creates a table with <code>duckdb.sql(&quot;CREATE TABLE t AS SELECT 1&quot;)</code> and ends. You run a second script. Where is <code>t</code>?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> In a file in the course folder</button>
       <button type="button" class="choice" data-key="c"><b>b</b> In a hidden file in your home folder</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Gone, it lived only in memory</button>
       <button type="button" class="choice" data-key="d"><b>d</b> In memory, until you restart the computer</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>duckdb.sql</code> works in memory, and everything is gone when the script ends. Use <code>duckdb.connect(&quot;workspace/homestay.duckdb&quot;)</code> to keep tables in a file.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>duckdb.sql</code> works in memory, and everything is gone when the script ends. Use <code>duckdb.connect(&quot;workspace/homestay.duckdb&quot;)</code> to keep tables in a file.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_06">
       <legend>2. A CSV has 600 rows. A script runs <code>CREATE OR REPLACE TABLE bookings AS SELECT * FROM 'data/bookings.csv'</code>. You run the script twice. How many rows does the table have?</legend>
@@ -199,7 +199,7 @@ with duckdb.connect() as con:
       <button type="button" class="choice" data-key="b"><b>b</b> 1200</button>
       <button type="button" class="choice" data-key="c"><b>c</b> 0</button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> 600</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The second run replaces the table with a new one, so it holds 600 rows again. <code>INSERT</code> would have added the rows a second time.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The second run replaces the table with a new one, so it holds 600 rows again. <code>INSERT</code> would have added the rows a second time.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_07">
       <legend>3. What does <code>with duckdb.connect(path) as con:</code> close when the block ends?</legend>
@@ -207,7 +207,7 @@ with duckdb.connect() as con:
       <button type="button" class="choice" data-key="a"><b>b</b> The Python script</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Every CSV file in the <code>data/</code> folder</button>
       <button type="button" class="choice" data-key="b"><b>d</b> The terminal window</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The block closes the connection <code>con</code>, also when an error stops it. The script goes on with the next line, and the database file stays on disk.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The block closes the connection <code>con</code>, also when an error stops it. The script goes on with the next line, and the database file stays on disk.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage6_08">
       <legend>4. Why export a table to Parquet and not to CSV?</legend>
@@ -215,7 +215,7 @@ with duckdb.connect() as con:
       <button type="button" class="choice" data-key="d" data-correct><b>b</b> It stores the type of each column</button>
       <button type="button" class="choice" data-key="b"><b>c</b> It runs the query again each time you read it</button>
       <button type="button" class="choice" data-key="c"><b>d</b> It needs DuckDB, so no other tool can read it</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Parquet stores columns together with their types, so a date stays a date. A CSV holds only text. pandas, Spark and cloud warehouses also read Parquet.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Parquet stores columns together with their types, so a date stays a date. A CSV holds only text. pandas, Spark and cloud warehouses also read Parquet.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

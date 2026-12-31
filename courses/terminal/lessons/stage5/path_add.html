@@ -142,14 +142,14 @@ $ some-script
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_04">
       <legend>1. Which line adds <code>$HOME/tl-bin</code> to the front of PATH without breaking anything?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> <code>export $PATH=&quot;$HOME/tl-bin:$PATH&quot;</code></button>
       <button type="button" class="choice" data-key="c"><b>b</b> <code>PATH = &quot;$HOME/tl-bin:$PATH&quot;</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>export PATH=&quot;$HOME/tl-bin&quot;</code></button>
       <button type="button" class="choice" data-key="a" data-correct><b>d</b> <code>export PATH=&quot;$HOME/tl-bin:$PATH&quot;</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Keep the old value with <code>:$PATH</code> at the end. Setting PATH to only <code>$HOME/tl-bin</code> throws away the whole old list, so even <code>ls</code> stops working. Spaces around <code>=</code> break the command, and so does a <code>$</code> in front of the name being set.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Keep the old value with <code>:$PATH</code> at the end. Setting PATH to only <code>$HOME/tl-bin</code> throws away the whole old list, so even <code>ls</code> stops working. Spaces around <code>=</code> break the command, and so does a <code>$</code> in front of the name being set.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

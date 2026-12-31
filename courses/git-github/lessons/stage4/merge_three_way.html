@@ -142,14 +142,14 @@ git merge add-search
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage4_08">
       <legend>1. How many parents does a merge commit have?</legend>
       <button type="button" class="choice" data-key="d"><b>a</b> As many as there are files</button>
       <button type="button" class="choice" data-key="b"><b>b</b> One</button>
       <button type="button" class="choice" data-key="c" data-correct><b>c</b> Two</button>
       <button type="button" class="choice" data-key="a"><b>d</b> None</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A merge commit points at the tip of each branch it joins. In <code>git log --graph</code> that is the fork you see below it. <code>git log -1 --format=%p</code> prints both parent hashes.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A merge commit points at the tip of each branch it joins. In <code>git log --graph</code> that is the fork you see below it. <code>git log -1 --format=%p</code> prints both parent hashes.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage4_09">
       <legend>2. <code>git merge add-search</code> opens your editor with the text <code>Merge branch 'add-search'</code>. What should you do to finish?</legend>
@@ -157,7 +157,7 @@ git merge add-search
       <button type="button" class="choice" data-key="a"><b>b</b> Delete all the text, then exit</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Type a long essay about every file that changed</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> Save the message and exit</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The first line is the commit message, and it is fine as it is. An empty message aborts the commit. To skip the editor next time, use <code>git merge add-search --no-edit</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The first line is the commit message, and it is fine as it is. An empty message aborts the commit. To skip the editor next time, use <code>git merge add-search --no-edit</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

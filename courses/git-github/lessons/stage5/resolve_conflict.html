@@ -152,14 +152,14 @@ Changes to be committed:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>4 questions on this lesson. Pick an answer to see why.</p>
+    <p>4 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_03">
       <legend>1. After you edit a conflicted file and remove every marker, what must you do before <code>git commit</code>?</legend>
       <button type="button" class="choice" data-key="b"><b>a</b> Delete the other branch first</button>
       <button type="button" class="choice" data-key="c" data-correct><b>b</b> Run <code>git add</code> on the file</button>
       <button type="button" class="choice" data-key="d"><b>c</b> Run <code>git push</code> to send the file</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Run <code>git merge --abort</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>git add &lt;file&gt;</code> tells Git the conflict in that file is resolved. Then <code>git commit</code> (or <code>git merge --continue</code>) finishes the merge.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>git add &lt;file&gt;</code> tells Git the conflict in that file is resolved. Then <code>git commit</code> (or <code>git merge --continue</code>) finishes the merge.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_04">
       <legend>2. You committed a file that still contains <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>. What happened?</legend>
@@ -167,7 +167,7 @@ Changes to be committed:
       <button type="button" class="choice" data-key="c"><b>b</b> Git kept only your side of the conflict</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Git removed the markers for you</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Git refused the commit with an error</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> The markers are ordinary text. <code>git add</code> does not check them, so a file with markers can be committed. Search for <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> before you add.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>The markers are ordinary text. <code>git add</code> does not check them, so a file with markers can be committed. Search for <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> before you add.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_09">
       <legend>3. A VS Code conflict shows buttons above it. Which one keeps the branch you are merging in?</legend>
@@ -175,7 +175,7 @@ Changes to be committed:
       <button type="button" class="choice" data-key="d"><b>b</b> Compare Changes in a side-by-side view</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Accept Both Changes</button>
       <button type="button" class="choice" data-key="a"><b>d</b> Accept Current Change, then save</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Current is your side (<code>HEAD</code>). Incoming is the branch you merge. Compare only shows the two sides. After you click, save the file and run <code>git add</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Current is your side (<code>HEAD</code>). Incoming is the branch you merge. Compare only shows the two sides. After you click, save the file and run <code>git add</code>.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_10">
       <legend>4. How many parents does the commit made by finishing a conflicted merge have?</legend>
@@ -183,7 +183,7 @@ Changes to be committed:
       <button type="button" class="choice" data-key="c"><b>b</b> Zero, because it is a fresh start</button>
       <button type="button" class="choice" data-key="b" data-correct><b>c</b> Two, one for each side merged</button>
       <button type="button" class="choice" data-key="a"><b>d</b> One, because you resolved it by hand</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> A merge commit always has two parents, whether Git merged cleanly or you fixed a conflict. <code>git log --graph</code> shows the two lines joining.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>A merge commit always has two parents, whether Git merged cleanly or you fixed a conflict. <code>git log --graph</code> shows the two lines joining.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

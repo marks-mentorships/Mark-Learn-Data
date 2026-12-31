@@ -154,14 +154,14 @@ print(totals)
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_06">
       <legend>1. What does <code>bookings.merge(listings, on=&quot;listing_id&quot;, how=&quot;left&quot;)</code> keep?</legend>
       <button type="button" class="choice" data-key="a"><b>a</b> Only the bookings that have a listing</button>
       <button type="button" class="choice" data-key="d"><b>b</b> Only the bookings without a listing</button>
       <button type="button" class="choice" data-key="c"><b>c</b> Every listing, even one without bookings</button>
       <button type="button" class="choice" data-key="b" data-correct><b>d</b> Every booking, matched or not</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> <code>how=&quot;left&quot;</code> keeps every row of the left table. A booking without a match gets no value in the listing columns. The default, <code>how=&quot;inner&quot;</code>, drops it.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span><code>how=&quot;left&quot;</code> keeps every row of the left table. A booking without a match gets no value in the listing columns. The default, <code>how=&quot;inner&quot;</code>, drops it.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_07">
       <legend>2. What does <code>validate=&quot;many_to_one&quot;</code> in <code>merge</code> protect you from?</legend>
@@ -169,7 +169,7 @@ print(totals)
       <button type="button" class="choice" data-key="a"><b>b</b> Bookings that have no matching listing in the table</button>
       <button type="button" class="choice" data-key="b"><b>c</b> Two bookings that point at the same listing</button>
       <button type="button" class="choice" data-key="d"><b>d</b> Amounts that are stored as text</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Each <code>listing_id</code> must be only once in the right table. If one is repeated, pandas raises <code>MergeError</code> instead of doubling rows. Many bookings for one listing are fine.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Each <code>listing_id</code> must be only once in the right table. If one is repeated, pandas raises <code>MergeError</code> instead of doubling rows. Many bookings for one listing are fine.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

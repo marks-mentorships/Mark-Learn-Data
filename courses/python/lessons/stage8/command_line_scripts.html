@@ -224,14 +224,14 @@ with duckdb.connect() as con:
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage8_08">
       <legend>1. A nightly script ends with exit code 0. What does the scheduler take that to mean?</legend>
       <button type="button" class="choice" data-key="a" data-correct><b>a</b> The run worked</button>
       <button type="button" class="choice" data-key="d"><b>b</b> The script is still running</button>
       <button type="button" class="choice" data-key="b"><b>c</b> The run failed and must start again</button>
       <button type="button" class="choice" data-key="c"><b>d</b> The script loaded zero rows</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> 0 means success and any other number means failure. It says nothing about the number of rows, so a script must return 1 itself when something is wrong.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>0 means success and any other number means failure. It says nothing about the number of rows, so a script must return 1 itself when something is wrong.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>

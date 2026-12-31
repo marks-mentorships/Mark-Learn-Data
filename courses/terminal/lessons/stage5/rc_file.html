@@ -187,14 +187,14 @@ $ sed -i '/hello from me/d' ~/.bashrc
   </section>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>2 questions on this lesson. Pick an answer to see why.</p>
+    <p>2 questions on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="stage5_01">
       <legend>1. <code>echo $SHELL</code> prints <code>/bin/zsh</code>. Which file holds your personal shell settings?</legend>
       <button type="button" class="choice" data-key="c" data-correct><b>a</b> <code>~/.zshrc</code></button>
       <button type="button" class="choice" data-key="a"><b>b</b> <code>~/.bashrc</code></button>
       <button type="button" class="choice" data-key="b"><b>c</b> <code>~/.gitconfig</code></button>
       <button type="button" class="choice" data-key="d"><b>d</b> <code>/etc/shells</code></button>
-      <p class="why" tabindex="-1" hidden><strong></strong> zsh (Mac) reads <code>~/.zshrc</code> and bash (WSL) reads <code>~/.bashrc</code>. A shell does not read the other one's file, so editing the wrong file does nothing.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>zsh (Mac) reads <code>~/.zshrc</code> and bash (WSL) reads <code>~/.bashrc</code>. A shell does not read the other one's file, so editing the wrong file does nothing.</span></p>
     </fieldset>
     <fieldset class="q" data-id="stage5_02">
       <legend>2. What is the difference between <code>&gt;</code> and <code>&gt;&gt;</code> when you run <code>echo 'line' &gt; ~/.zshrc</code>?</legend>
@@ -202,7 +202,7 @@ $ sed -i '/hello from me/d' ~/.bashrc
       <button type="button" class="choice" data-key="c"><b>b</b> <code>&gt;</code> adds the line to the start of the file. <code>&gt;&gt;</code> adds it to the end</button>
       <button type="button" class="choice" data-key="a"><b>c</b> No difference</button>
       <button type="button" class="choice" data-key="d" data-correct><b>d</b> <code>&gt;</code> replaces the whole file. <code>&gt;&gt;</code> adds to the end</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> One arrow overwrites, two arrows append. Using <code>&gt;</code> on your rc file erases it. That is why the first step is always <code>cp ~/.zshrc ~/.zshrc.bak</code>.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>One arrow overwrites, two arrows append. Using <code>&gt;</code> on your rc file erases it. That is why the first step is always <code>cp ~/.zshrc ~/.zshrc.bak</code>.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../../quiz.js" defer></script>
