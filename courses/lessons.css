@@ -90,6 +90,7 @@ details.run { padding-block:4px; }
 .tutor label { display:block; max-width:62ch; }
 .tutor textarea, .tutor pre { display:block; width:100%; margin:8px 0 16px; padding:10px 12px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); color:var(--ink); font:.9rem/1.6 monospace; resize:vertical; }
 .tutor pre { max-height:14em; white-space:pre-wrap; } /* the prompt, when the browser gives no clipboard */
+.tutor textarea { field-sizing:content; min-height:7.6em; max-height:24em; } /* as tall as what was pasted: no line cut in half */
 .tutor textarea:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 @media (pointer:coarse) { .tutor textarea { font-size:16px; } } /* a phone zooms the page into a box with smaller letters */
 /* the card at the end of a lesson: a box per page of the stage, ticked when read, then the way back and the way on */
