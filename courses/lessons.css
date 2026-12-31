@@ -76,7 +76,8 @@ details.run { padding-block:4px; }
 .choice.right { border-color:var(--violet); background:#f5f3ff; box-shadow:inset 4px 0 0 var(--violet); }
 .choice.wrong { color:var(--grey); border-style:dashed; border-color:var(--grey); text-decoration:line-through; }
 .why { margin:4px 0 0; }
-.score { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin:16px 0 0; font-size:var(--fs-lead); }
+.score { display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; margin:16px 0 0; font-size:var(--fs-lead); }
+.score button { margin-left:-8px; } /* under a count as wide as a phone, its words start on the edge of the count */
 .quiz h2 { scroll-margin-top:90px; }
 .why:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
 /* "study this with an AI tutor" under a lesson and on a course page (tutor.js): a sheet of paper like .run, with the one ink button */
