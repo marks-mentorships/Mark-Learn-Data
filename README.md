@@ -68,7 +68,7 @@ reader's browser (`localStorage`). After a change to it, serve the site (see "Vi
 | `index.html` | The home page. |
 | `decks/<slug>/` | A slide deck: `index.html` (the viewer), `slides.js`, `src/` (one scene script per slide), `images/`. |
 | `comics/<slug>/` | A comic: `index.html` (the reader), `src/` (one scene script per page), `images/`, `BRIEF.md`. |
-| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. `courses/quiz.js` runs the questions under a lesson. |
+| `courses/`, `glossary/`, `search/` | See the site map. `courses/lessons.css` also styles the glossary, search and cheat sheet pages. `courses/quiz.js` runs the questions under a lesson, `courses/tutor.js` the tutor box. |
 | `site.css` | The shared look (every page except the deck viewer). The block between `base:start` and `base:end` is byte-identical in `assets/style.css` of markmentorship.com. |
 | `eco.css` | The ecosystem bar and the font for the deck viewer, a copy of the rules in `site.css`. |
 | `404.html`, `decks/index.html` | The page GitHub Pages shows at an unknown address, and the redirect from `/decks/` to the deck. |
@@ -175,6 +175,12 @@ For a course with an open repo, `sync-lessons.mjs` also reads the quiz files tha
 puts each question under the lesson its `related_item` names, as a "Check yourself" block. It prints how many
 questions found a lesson. `courses/quiz.js` marks the picked answer and shows the explanation. The quiz of a
 course with a private repo stays in the repo.
+
+Every lesson and every course page with lessons ends with the box "Study this with an AI tutor". `courses/tutor.js`
+copies a prompt for a chat AI (Claude, ChatGPT): the tutor text, which is in that file once, then the course, its
+stages, the lesson, the lessons the reader has read and the questions missed on the page. Nothing is sent anywhere:
+the reader pastes the prompt. What the tutor says to save can be pasted back into the box; it stays in the reader's
+browser, for each course. After a change to it, run `check-lessons.mjs` as for `site.js`.
 
 From `learn_sql` it also copies `data/load.sql` and the CSV files that file names into `courses/sql/data/`.
 `courses/sql/run.js`, which runs the queries, is written by hand: the script reads it back before it empties the folder.

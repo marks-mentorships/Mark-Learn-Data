@@ -99,6 +99,7 @@
 //   last: each lesson opened, and the one after each lesson read, the newest first: [{ path, title, course }]
 //   read: the lessons read to the end: { path: 1 }
 //   picks: the answers under a lesson, by the letter in the quiz file: { path: { question id: letter } }, see courses/quiz.js
+//   tutor: what an AI tutor said to save, pasted back by the reader, for each course: { '/courses/sql/': text }, see courses/tutor.js
 // The first of `last` that was not read is where to continue.
 (function () {
   function load() {
@@ -114,7 +115,7 @@
     try { localStorage.setItem('lessons', JSON.stringify(saved)); } catch (e) { /* blocked or full: nothing is kept */ }
   }
 
-  window.lessonStore = { load: load, save: save }; // for courses/quiz.js
+  window.lessonStore = { load: load, save: save }; // for courses/quiz.js and courses/tutor.js
 
   // The unread pages of a course that are for the other system: nobody has to read those. The reader has the system of
   // which more pages were read; when that is a draw, the one of this device, and on a phone no page is left out.

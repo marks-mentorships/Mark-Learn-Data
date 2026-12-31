@@ -416,6 +416,27 @@ ${exercises.map(item => `      <li>${titleHtml(item.title)}${system(item) ? ` <s
 `;
 }
 
+// "Study this with an AI tutor", under a lesson and on the course page: courses/tutor.js copies a prompt for a chat AI
+// and reads the names from data-*. Every name is on the page already: a private course is named by its title only.
+// lesson: { title (escaped HTML text), stage, quiz } of a lesson page, nothing on the course page.
+function tutorBlock(course, stages, script, lesson) {
+  const names = !lesson ? 'this course and the lessons you have read' : lesson.quiz ? 'this lesson, the lessons you have read and the questions you missed above' : 'this lesson and the lessons you have read';
+  // hidden until tutor.js runs: without it the button would do nothing
+  return `  <section class="tutor card" hidden data-course="${esc(course.title)}" data-stages="${esc(JSON.stringify(stages.map(stage => stage.title)))}"${lesson ? ` data-stage="${esc(lesson.stage.title)}" data-lesson="${lesson.title}"` : ''}>
+    <h2>Study this with an AI tutor</h2>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names ${names}. Paste it into Claude or ChatGPT.</p>
+    <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
+    <pre hidden></pre>
+    <details>
+      <summary>Go on from your last session</summary>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
+    </details>
+    <script src="${script}" defer></script>
+  </section>
+`;
+}
+
 function build(sources, repo, config) {
   const slug = ALLOWED.get(repo);
   const course = config.find(c => c.repo === repo);
@@ -491,11 +512,12 @@ uv run ${esc(course.command)}</code></pre>
   // A page for one system (Mac or Windows) is followed by the links to go on without it, hidden: site.js shows the right one.
   const systems = onlyFor(stages), short = path => path.replace(/^lessons\//, '');
   const first = new Map(items.toReversed().map(item => [pageOf(item), item]));
+  const stageOf = lesson => stages.find(stage => (stage.items ?? []).some(item => pageOf(item) === lesson.path));
   const pager = (lesson, i) => {
     const links = (others, rel, cls, text) => others.slice(0, others.findIndex(other => !system(first.get(other.path) ?? {})) + 1 || undefined)
       .map((other, n) => `\n    <a class="${cls}" rel="${rel}" href="${relative(lesson.path, other.path)}"${n ? ' hidden' : ''}>${text(other)}</a>`).join('');
     const next = [...lessons.slice(i + 1), end];
-    const stage = stages.find(stage => (stage.items ?? []).some(item => pageOf(item) === lesson.path));
+    const stage = stageOf(lesson);
     const marks = [...new Set(stage.items.map(pageOf))].map(path => `<i data-page="${short(path)}"${path === lesson.path ? ' class="here"' : ''}></i>`);
     return `  <nav class="pager" aria-label="Lessons"${systems}>
     <p class="marks"><span aria-hidden="true">${marks.join('')}</span> <span>${titleHtml(stage.title)}<span class="count"></span></span></p>${
@@ -508,7 +530,8 @@ uv run ${esc(course.command)}</code></pre>
     files.set(lesson.path, shell(course, lesson.path, lesson.title, summary(lesson.html) || esc(course.description), crumbs, `  <article>
 ${lesson.html}
   </article>
-${exerciseBlock(items.filter(item => item.type !== 'lesson' && pageOf(item) === lesson.path))}${quizBlock(quiz.get(lesson.path), relative(lesson.path, '../quiz.js'))}${pager(lesson, i)}
+${exerciseBlock(items.filter(item => item.type !== 'lesson' && pageOf(item) === lesson.path))}${quizBlock(quiz.get(lesson.path), relative(lesson.path, '../quiz.js'))}${
+  tutorBlock(course, stages, relative(lesson.path, '../tutor.js'), { title: lesson.title, stage: stageOf(lesson), quiz: quiz.has(lesson.path) })}${pager(lesson, i)}
 ${install}`));
   });
 
@@ -528,7 +551,8 @@ ${install}`));
     <ol>\n${list.join('\n')}\n    </ol>\n  </details>`;
   });
   files.set('index.html', shell(course, 'index.html', `${esc(course.title)} lessons`, esc(course.description), '', `${hero(course, tally(stages), lessons[0], end)}${sections.join('\n')}
-${blocks(course)}`));
+${blocks(course)}
+${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
 
   for (const [path, content] of files) {
     scan(path, repo);
@@ -578,9 +602,26 @@ ${blocks(course)}`));
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../quiz.js" defer></script>
   </section>
-  <nav class="pager"`), 'the quiz block changed: courses/quiz.js and lessons.css read this markup');
+  <section class="tutor card" hidden data-course="T" data-stages="[&quot;S&quot;]" data-stage="S" data-lesson="A">
+    <h2>Study this with an AI tutor</h2>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson, the lessons you have read and the questions you missed above. Paste it into Claude or ChatGPT.</p>
+    <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
+    <pre hidden></pre>
+    <details>
+      <summary>Go on from your last session</summary>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
+    </details>
+    <script src="../../tutor.js" defer></script>
+  </section>
+  <nav class="pager"`), 'the quiz or the tutor block changed: courses/quiz.js, courses/tutor.js and lessons.css read this markup');
+    assert.ok(open.files.get('index.html').includes(`  </details>
+  <section class="tutor card" hidden data-course="T" data-stages="[&quot;S&quot;]">
+    <h2>Study this with an AI tutor</h2>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this course and the lessons you have read. Paste it into Claude or ChatGPT.</p>`), 'the course page has the tutor box too, after how to run the exercises');
     const closed = build(tmp, repo, [{ ...config[0], public: false }]);
     assert.ok(!closed.asked && !closed.files.get('lessons/a.html').includes('quiz'), 'a private course keeps its quiz');
+    assert.ok(closed.files.get('lessons/a.html').includes('The prompt names this lesson and the lessons you have read. Paste it'), 'a lesson without questions has the tutor box, and it names no questions');
     for (const answer of ['c', 'constructor']) {
       quizFile([{ id: 'q1', prompt: 'P', options: { a: 'x', b: 'y' }, answer, related_item: 'l' }]);
       assert.throws(() => build(tmp, repo, config), /not one of the options/);
