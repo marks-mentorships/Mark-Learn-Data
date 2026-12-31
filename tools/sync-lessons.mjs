@@ -366,10 +366,13 @@ assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word
 // and **bold**. What follows the first paragraph of a prompt (code, a table) is shown as typed, like in
 // the terminal. The options are shuffled, always in the same way for the same question, and get the letters a, b, c ...
 // in their new order. An explanation that says "option b" means the letters of the quiz file: there the order stays.
-// data-key is the letter in the quiz file: quiz.js remembers a pick by it.
+// data-key is the letter in the quiz file: quiz.js remembers a pick by it. data-fixed is on a question whose order stays:
+// quiz.js gives the others a new order when the reader starts again. The explanation is in a span of its own: quiz.js
+// keeps it back while a wrong first pick has one more try.
+const fixed = explanation => /\b(options?|answers?|choices?) [a-z]\b/i.test(explanation);
 const order = (id, options, explanation) => {
   const letters = Object.keys(options), rank = letter => createHash('sha256').update(`${id} ${letter}`).digest('hex');
-  return /\b(options?|answers?|choices?) [a-z]\b/i.test(explanation) ? letters : letters.sort((a, b) => rank(a) < rank(b) ? -1 : 1);
+  return fixed(explanation) ? letters : letters.sort((a, b) => rank(a) < rank(b) ? -1 : 1);
 };
 assert.deepEqual([order('q2', { a: 1, b: 1, c: 1, d: 1 }, 'Option b is right.').join(''), order('q2', { a: 1, b: 1, c: 1, d: 1 }, 'Why.').join('')], ['abcd', 'cbad']);
 const inline = s => String(s).trim().split(/(`[^`]+`)/).map((part, i) => i % 2
@@ -384,16 +387,16 @@ function quizBlock(questions, script) {
     const typed = rest.length ? `\n      <pre><code>${esc(lines.map(l => l.slice(indent)).join('\n'))}</code></pre>` : '';
     const choices = order(q.id, q.options, q.explanation).map((key, i) =>
       `      <button type="button" class="choice" data-key="${esc(key)}"${key === String(q.answer) ? ' data-correct' : ''}><b>${String.fromCharCode(97 + i)}</b> ${inline(q.options[key])}</button>`);
-    return `    <fieldset class="q" data-id="${esc(q.id)}">
+    return `    <fieldset class="q" data-id="${esc(q.id)}"${fixed(q.explanation) ? ' data-fixed' : ''}>
       <legend>${i + 1}. ${inline(ask)}</legend>${typed}
 ${choices.join('\n')}
-      <p class="why" tabindex="-1" hidden><strong></strong> ${inline(q.explanation ?? '')}</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>${inline(q.explanation ?? '')}</span></p>
     </fieldset>`;
   });
   // hidden until quiz.js runs: without it the choices would do nothing
   return `  <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>${sets.length} question${sets.length === 1 ? '' : 's'} on this lesson. Pick an answer to see why.</p>
+    <p>${sets.length} question${sets.length === 1 ? '' : 's'} on this lesson. A wrong pick gets one more try before the answer shows.</p>
 ${sets.join('\n')}
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="${script}" defer></script>
@@ -589,7 +592,7 @@ ${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
     assert.ok(open.files.get('lessons/a.html').includes(`  </article>
   <section class="quiz" hidden>
     <h2>Check yourself</h2>
-    <p>1 question on this lesson. Pick an answer to see why.</p>
+    <p>1 question on this lesson. A wrong pick gets one more try before the answer shows.</p>
     <fieldset class="q" data-id="q3">
       <legend>1. Is <code>a&lt;b **c</code> <strong>so</strong>, 2 ** 3 ** 4?</legend>
       <pre><code>x = &quot;1&quot;
@@ -597,7 +600,7 @@ ${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
   y</code></pre>
       <button type="button" class="choice" data-key="b" data-correct><b>a</b> <code>**k</code> or <code>**v</code></button>
       <button type="button" class="choice" data-key="a"><b>b</b> &lt;i&gt;no&lt;/i&gt;</button>
-      <p class="why" tabindex="-1" hidden><strong></strong> Why.</p>
+      <p class="why" tabindex="-1" hidden><strong></strong> <span>Why.</span></p>
     </fieldset>
     <p class="score hand" hidden><span role="status"></span> <button type="button" class="btn-quiet">try again</button></p>
     <script src="../../quiz.js" defer></script>
@@ -619,6 +622,8 @@ ${tutorBlock(course, stages, '../tutor.js').trimEnd()}`));
   <section class="tutor card" hidden data-course="T" data-stages="[&quot;S&quot;]">
     <h2>Study this with an AI tutor</h2>
     <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this course and the lessons you have read. Paste it into Claude or ChatGPT.</p>`), 'the course page has the tutor box too, after how to run the exercises');
+    quizFile([{ id: 'q1', prompt: 'P', options: { a: 'x', b: 'y' }, answer: 'a', explanation: 'Not option b.', related_item: 'l' }]);
+    assert.ok(build(tmp, repo, config).files.get('lessons/a.html').includes('<fieldset class="q" data-id="q1" data-fixed>'), 'an explanation that names a letter: quiz.js must leave the order of that question');
     const closed = build(tmp, repo, [{ ...config[0], public: false }]);
     assert.ok(!closed.asked && !closed.files.get('lessons/a.html').includes('quiz'), 'a private course keeps its quiz');
     assert.ok(closed.files.get('lessons/a.html').includes('The prompt names this lesson and the lessons you have read. Paste it'), 'a lesson without questions has the tutor box, and it names no questions');
