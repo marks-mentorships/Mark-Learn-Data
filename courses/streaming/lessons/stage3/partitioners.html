@@ -168,13 +168,13 @@ echo "1006 created" | ./rpk topic produce demo-grow -f '%k %v\n'
   </section>
   <section class="tutor card" hidden data-course="Streaming" data-stages="[&quot;Stage 0 — Setup&quot;,&quot;Stage 1 — Topics are logs&quot;,&quot;Stage 2 — Producers&quot;,&quot;Stage 3 — Partitions and keys&quot;,&quot;Stage 4 — Consumers&quot;,&quot;Stage 5 — Consumer groups and offsets&quot;,&quot;Stage 6 — Sink to DuckDB&quot;,&quot;Stage 7 — Delivery guarantees&quot;,&quot;Stage 8 — Event time and windows&quot;,&quot;Stage 9 — Batch or stream&quot;]" data-stage="Stage 3 — Partitions and keys" data-lesson="How a key finds its partition">
     <h2>Study this with an AI tutor</h2>
-    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson and the lessons you have read. Copy it, then paste it into Claude or ChatGPT.</p>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson and the lessons you have read. Paste it into Claude or ChatGPT.</p>
     <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
     <pre hidden></pre>
     <details>
       <summary>Go on from your last session</summary>
-      <label>Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.
-        <textarea rows="5" spellcheck="false"></textarea></label>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
     </details>
     <script src="../../../tutor.js" defer></script>
   </section>

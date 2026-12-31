@@ -132,13 +132,13 @@
   </section>
   <section class="tutor card" hidden data-course="Capstone" data-stages="[&quot;Stage 0 — Setup and orientation&quot;,&quot;Stage 1 — Load the files&quot;,&quot;Stage 2 — Ingest bookings from the API&quot;,&quot;Stage 3 — Staging models with dbt&quot;,&quot;Stage 4 — The star schema&quot;,&quot;Stage 5 — Tests and one revenue number&quot;,&quot;Stage 6 — The daily run&quot;,&quot;Stage 7 — Schedule it with Airflow&quot;,&quot;Stage 8 — The dashboard&quot;,&quot;Stage 9 — CI and ship&quot;]" data-stage="Stage 7 — Schedule it with Airflow" data-lesson="Which day does a run load?">
     <h2>Study this with an AI tutor</h2>
-    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson and the lessons you have read. Copy it, then paste it into Claude or ChatGPT.</p>
+    <p>The tutor asks one question at a time and does not hand you the answer. The prompt names this lesson and the lessons you have read. Paste it into Claude or ChatGPT.</p>
     <p class="go"><button type="button" class="btn btn-fill hand">copy the tutor prompt</button> <span><a class="btn-quiet" href="https://claude.ai/new" target="_blank" rel="noopener">open Claude</a><a class="btn-quiet" href="https://chatgpt.com/" target="_blank" rel="noopener">open ChatGPT</a></span><span class="sr" role="status"></span></p>
     <pre hidden></pre>
     <details>
       <summary>Go on from your last session</summary>
-      <label>Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.
-        <textarea rows="5" spellcheck="false"></textarea></label>
+      <label for="tutor-state">Before you stop, tell the tutor &quot;save state&quot;. Paste its answer here. The next prompt you copy starts from it.</label>
+      <textarea id="tutor-state" rows="4" spellcheck="false"></textarea>
     </details>
     <script src="../../../tutor.js" defer></script>
   </section>
