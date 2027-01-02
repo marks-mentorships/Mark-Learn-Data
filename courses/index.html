@@ -13,9 +13,9 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Courses | Learn Data</title>
-<meta name="description" content="The learning path for data work: 17 hands-on courses that run in your terminal, 17 of them ready now. Read the lessons, comics and cheat sheets here.">
+<meta name="description" content="The learning path for data work: 18 hands-on courses that run in your terminal, 18 of them ready now. Read the lessons, comics and cheat sheets here.">
 <meta property="og:title" content="Courses | Learn Data">
-<meta property="og:description" content="The learning path for data work: 17 hands-on courses that run in your terminal, 17 of them ready now. Read the lessons, comics and cheat sheets here.">
+<meta property="og:description" content="The learning path for data work: 18 hands-on courses that run in your terminal, 18 of them ready now. Read the lessons, comics and cheat sheets here.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/courses/">
 <meta property="og:image" content="https://marklearndata.com/comics/analytics-stack/social.png">
@@ -37,8 +37,8 @@
 pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink); border-radius:var(--soft); padding:8px 12px; font-size:.85rem; margin:6px 0; }
 .key { max-width:none; margin:0; color:var(--grey); font-size:.95rem; }
 .key b { color:var(--ink); font-family:var(--hand); font-weight:400; font-size:1.05rem; }
-.grid { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:20px; grid-template-columns:repeat(4,1fr); }
-/* 4 columns or 1: each divides the 16 cards above the full-width one, so no row ends with a lone card */
+.grid { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:20px; grid-template-columns:repeat(3,1fr); }
+/* 3 columns or 1: each divides the 18 cards, so every row is full */
 /* li.card: the mentor box under the list is a .card too */
 li.card { display:flex; flex-direction:column; margin:0; padding:12px 14px 14px; }
 li.card:target { border-color:var(--violet); }
@@ -51,10 +51,6 @@ li.card h3 a { text-decoration:none; }
 li.card p { margin:6px 0 0; font-size:.95rem; }
 li.card .seen { margin-top:0; color:var(--violet); }
 .badge { margin-top:auto; font-family:var(--hand); border:2px solid var(--line); border-radius:var(--soft); padding:0 8px; font-size:.95rem; }
-li.feature { grid-column:1 / -1; flex-direction:row; align-items:center; gap:24px; }
-li.feature .cover { width:200px; }
-li.feature h3 { font-size:2rem; margin-top:0; }
-li.feature .badge { margin-top:10px; }
 @media (max-width:760px) {
   .intro { display:block; }
   .intro .lede { margin-bottom:12px; }
@@ -66,10 +62,10 @@ li.feature .badge { margin-top:10px; }
 @media (max-width:900px) { /* rows, not large covers */
   .key { margin-top:16px; }
   .grid { grid-template-columns:1fr; gap:6px; }
-  li.card, li.feature { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
-  .cover, li.feature .cover { width:96px; }
+  li.card { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
+  .cover { width:96px; }
   .cover img { aspect-ratio:1; object-fit:cover; object-position:top; }
-  li.card h3, li.feature h3 { font-size:1.25rem; margin:0; }
+  li.card h3 { font-size:1.25rem; margin:0; }
   li.card p { margin-top:2px; font-size:.85rem; line-height:1.35; }
   li.card .what { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
   /* the last line: the lessons, or how many were read, and the badge */
@@ -77,7 +73,7 @@ li.feature .badge { margin-top:10px; }
   li.card h3, li.card .what { flex:1 0 100%; max-width:none; }
   li.card .meta span, li.card .meta:has(+ .seen:not([hidden])) { display:none; }
   li.card .meta { margin-top:4px; }
-  .badge, li.feature .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
+  .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
   .first { left:-4px; top:-4px; padding:0 6px; font-size:.85rem; }
 }
 </style>
@@ -112,11 +108,11 @@ li.feature .badge { margin-top:10px; }
   <div class="intro">
   <div>
   <h1><span class="hi">Courses</span></h1>
-  <p class="lede">17 hands-on courses that run in your terminal, numbered in the order to take them.</p>
+  <p class="lede">18 hands-on courses that run in your terminal, numbered in the order to take them.</p>
   <a class="btn hand start" href="terminal/">start with 1. Terminal&nbsp;&rarr;</a>
   <a class="btn-quiet" href="../comics/analytics-stack/">new to data? read this comic first</a>
   </div>
-  <a class="zoom" href="../assets/drawings/course-map.webp"><img src="../assets/drawings/course-map.webp" width="1500" height="2000" alt="Map of the 17 courses: which course to do before which. The list under it says the same in words."><span>see the whole map</span></a>
+  <a class="zoom" href="../assets/drawings/course-map.webp"><img src="../assets/drawings/course-map.webp" width="1500" height="2000" alt="Map of the 18 courses: which course to do before which. The list under it says the same in words."><span>see the whole map</span></a>
   <div>
   <details>
     <summary>What each course needs first</summary>
@@ -124,6 +120,7 @@ li.feature .badge { margin-top:10px; }
       <li><strong>Terminal</strong>: nothing, start here</li>
       <li><strong>Git and GitHub</strong>: Terminal</li>
       <li><strong>SQL</strong>: Terminal</li>
+      <li><strong>APIs</strong>: Terminal</li>
       <li><strong>Python for data</strong>: Terminal, Git and GitHub, SQL</li>
       <li><strong>Docker</strong>: Terminal, Git and GitHub, SQL, Python for data</li>
       <li><strong>dbt</strong>: Git and GitHub, SQL</li>
@@ -189,10 +186,20 @@ li.feature .badge { margin-top:10px; }
         <span class="badge">open repo</span>
       </div>
     </li>
-    <li class="card lift" id="python">
-      <div class="cover"><img src="covers/python.webp" width="480" height="640" alt=""></div>
+    <li class="card lift" id="api">
+      <div class="cover"><img src="covers/api.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="python/">4. Python for data</a></h3>
+        <h3><a class="stretched" href="api/">4. APIs</a></h3>
+        <p class="what">Send requests with curl and Postman, read what comes back, then change sides and design an API of your own.</p>
+        <p class="meta">13 pages<span> · 24 exercises</span></p>
+        <p class="meta seen" data-of="13 pages" hidden></p>
+        <span class="badge">open repo</span>
+      </div>
+    </li>
+    <li class="card lift" id="python">
+      <div class="cover"><img src="covers/python.webp" width="480" height="640" loading="lazy" alt=""></div>
+      <div class="about">
+        <h3><a class="stretched" href="python/">5. Python for data</a></h3>
         <p class="what">Read errors, clean data, work with files, pandas, DuckDB and APIs, write tests and build a script that is safe to run every night.</p>
         <p class="meta">21 lessons<span> · 37 exercises</span></p>
         <p class="meta seen" data-of="21 lessons" hidden></p>
@@ -202,7 +209,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="docker">
       <div class="cover"><img src="covers/docker.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="docker/">5. Docker</a></h3>
+        <h3><a class="stretched" href="docker/">6. Docker</a></h3>
         <p class="what">Images, containers, volumes, Dockerfiles and Compose: run a database, a loader and an API together.</p>
         <p class="meta">20 lessons<span> · 38 exercises</span></p>
         <p class="meta seen" data-of="20 lessons" hidden></p>
@@ -212,7 +219,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="dbt">
       <div class="cover"><img src="covers/dbt.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="dbt/">6. dbt</a></h3>
+        <h3><a class="stretched" href="dbt/">7. dbt</a></h3>
         <p class="what">Models, sources, tests, materializations, snapshots and macros, against a local DuckDB warehouse.</p>
         <p class="meta">16 lessons<span> · 37 exercises</span></p>
         
@@ -222,7 +229,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="snowflake">
       <div class="cover"><img src="covers/snowflake.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="snowflake/">7. Snowflake</a></h3>
+        <h3><a class="stretched" href="snowflake/">8. Snowflake</a></h3>
         <p class="what">Warehouses, loading, roles, cost, performance, dbt and AI features, checked against your own trial account.</p>
         <p class="meta">62 lessons<span> · 59 exercises</span></p>
         <p class="meta seen" data-of="62 lessons" hidden></p>
@@ -232,7 +239,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="ingestion">
       <div class="cover"><img src="covers/ingestion.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="ingestion/">8. Ingestion</a></h3>
+        <h3><a class="stretched" href="ingestion/">9. Ingestion</a></h3>
         <p class="what">Load files and API data into DuckDB with retries, incremental loads, late and deleted rows, and schema changes.</p>
         <p class="meta">19 lessons<span> · 37 exercises</span></p>
         <p class="meta seen" data-of="19 lessons" hidden></p>
@@ -242,7 +249,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="data-modeling">
       <div class="cover"><img src="covers/data-modeling.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="data-modeling/">9. Data modeling</a></h3>
+        <h3><a class="stretched" href="data-modeling/">10. Data modeling</a></h3>
         <p class="what">Facts, dimensions, star schemas, keys, history and bridge tables, on DuckDB.</p>
         <p class="meta">20 lessons<span> · 36 exercises</span></p>
         <p class="meta seen" data-of="20 lessons" hidden></p>
@@ -252,7 +259,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="dashboards">
       <div class="cover"><img src="covers/dashboards.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="dashboards/">10. Dashboards and metrics</a></h3>
+        <h3><a class="stretched" href="dashboards/">11. Dashboards and metrics</a></h3>
         <p class="what">Define a metric once, choose the right chart, and build and test a Streamlit dashboard on DuckDB.</p>
         <p class="meta">19 lessons<span> · 34 exercises</span></p>
         <p class="meta seen" data-of="19 lessons" hidden></p>
@@ -262,7 +269,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="airflow">
       <div class="cover"><img src="covers/airflow.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="airflow/">11. Airflow</a></h3>
+        <h3><a class="stretched" href="airflow/">12. Airflow</a></h3>
         <p class="what">Apache Airflow from your first DAG to scheduling, control flow and production patterns.</p>
         <p class="meta">10 lessons<span> · 32 exercises</span></p>
         
@@ -272,7 +279,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="spark">
       <div class="cover"><img src="covers/spark.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="spark/">12. Spark</a></h3>
+        <h3><a class="stretched" href="spark/">13. Spark</a></h3>
         <p class="what">Partitions, the cluster, query plans, caching, joins, tuning, Spark SQL, window functions and UDFs.</p>
         <p class="meta">10 lessons<span> · 35 exercises</span></p>
         
@@ -282,7 +289,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="streaming">
       <div class="cover"><img src="covers/streaming.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="streaming/">13. Streaming</a></h3>
+        <h3><a class="stretched" href="streaming/">14. Streaming</a></h3>
         <p class="what">Events in Redpanda (Kafka protocol): producers, consumers, offsets, loading into tables, and late data.</p>
         <p class="meta">20 lessons<span> · 36 exercises</span></p>
         <p class="meta seen" data-of="20 lessons" hidden></p>
@@ -292,7 +299,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="terraform">
       <div class="cover"><img src="covers/terraform.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="terraform/">14. Terraform</a></h3>
+        <h3><a class="stretched" href="terraform/">15. Terraform</a></h3>
         <p class="what">Infrastructure as code: plans, state, variables and modules, up to a small data lake on LocalStack. No cloud bill.</p>
         <p class="meta">19 lessons<span> · 37 exercises</span></p>
         <p class="meta seen" data-of="19 lessons" hidden></p>
@@ -302,7 +309,7 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="cicd">
       <div class="cover"><img src="covers/cicd.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="cicd/">15. CI/CD</a></h3>
+        <h3><a class="stretched" href="cicd/">16. CI/CD</a></h3>
         <p class="what">Linting, pre-commit hooks, tests, GitHub Actions, dbt in CI, releases and safe deploys.</p>
         <p class="meta">20 lessons<span> · 37 exercises</span></p>
         <p class="meta seen" data-of="20 lessons" hidden></p>
@@ -312,17 +319,17 @@ li.feature .badge { margin-top:10px; }
     <li class="card lift" id="ai-agents">
       <div class="cover"><img src="covers/ai-agents.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="ai-agents/">16. AI agents</a></h3>
+        <h3><a class="stretched" href="ai-agents/">17. AI agents</a></h3>
         <p class="what">Work with coding agents on data, then build a small agent yourself, fence it in and measure how often it is right.</p>
         <p class="meta">23 lessons<span> · 21 exercises</span></p>
         <p class="meta seen" data-of="23 lessons" hidden></p>
         <span class="badge">private repo</span>
       </div>
     </li>
-    <li class="feature card lift" id="capstone">
+    <li class="card lift" id="capstone">
       <div class="cover"><img src="covers/capstone.webp" width="480" height="640" loading="lazy" alt=""></div>
       <div class="about">
-        <h3><a class="stretched" href="capstone/">17. Capstone</a></h3>
+        <h3><a class="stretched" href="capstone/">18. Capstone</a></h3>
         <p class="what">Build one stack from a booking API to a dashboard, and finish with a repo you can show.</p>
         <p class="meta">20 lessons<span> · 40 exercises</span></p>
         <p class="meta seen" data-of="20 lessons" hidden></p>

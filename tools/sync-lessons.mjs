@@ -32,6 +32,7 @@ const ALLOWED = new Map([
   ['learn_snowflake', 'snowflake'],
   ['learn_ai_agents', 'ai-agents'],
   ['learn_sql', 'sql'],
+  ['learn_api', 'api'],
   ['learn_python', 'python'],
   ['learn_docker', 'docker'],
   ['learn_ingestion', 'ingestion'],
@@ -124,7 +125,7 @@ const relative = (from, to) => posix.relative(posix.dirname(from), to);
 // The lesson HTML is Markdown output. Anything else (scripts, iframes, event handlers, comments,
 // malformed tags) fails. The checks run on the parsed tree and the page is written from that tree,
 // so what a browser reads is what was checked.
-const TAGS = new Set('h1 h2 h3 h4 h5 h6 p br hr strong em del code pre ul ol li table thead tbody tr th td a img blockquote sup sub'.split(' '));
+const TAGS = new Set('h1 h2 h3 h4 h5 h6 p br hr strong em del code pre ul ol li table thead tbody tr th td a img blockquote sup sub details summary'.split(' '));
 const ATTRS = new Set(['a href', 'a title', 'img src', 'img alt', 'img title', 'code class', 'ol start', 'th align', 'td align']);
 const textOf = node => node.value ?? node.childNodes.map(textOf).join('');
 const find = (node, name) => node.tagName === name ? node : node.childNodes?.map(n => find(n, name)).find(Boolean);
@@ -348,10 +349,11 @@ ${footer()}
 };
 
 // How a lesson begins, for its share card: about 160 letters, cut after a word. A sentence that ends in ":" announces a list or code, which is not there.
+// A fold holds the answer to a question, so its text stays out.
 // It starts at the first sentence that stands alone: not "It does not run your query", "So far you ran ..." or "There is no exercise".
 const LEANS = /^(It|They|These|So far|Now|Here|There is no|This lesson is optional|Read|Next|Look|The rest|You already know two)\b|(?<!in )\bhere\b|\b(like that|these already|no exercise)\b|name for each\.$/;
 const summary = html => {
-  const lines = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].flatMap(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.?!]) /))
+  const lines = [...html.replace(/<details>[\s\S]*?<\/details>/g, '').matchAll(/<p>([\s\S]*?)<\/p>/g)].flatMap(m => m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.?!]) /))
     .filter(line => line && !line.endsWith(':'));
   const text = lines.slice(Math.max(0, lines.findIndex(line => !LEANS.test(line)))).join(' ').replaceAll('"', '&quot;');
   return text.length > 160 ? text.slice(0, text.lastIndexOf(' ', 157)).replace(/[,:.]$/, '') + '...' : text;
@@ -360,6 +362,7 @@ assert.equal(summary('<h1>T</h1><p>A <b>"b"</b>\n&lt;c&gt;</p><p>see:</p><p>D</p
 assert.equal(summary('<p>It runs. So far so good. Items cost 1.5 each. It is a lot. See:</p>'), 'Items cost 1.5 each. It is a lot.');
 assert.equal(summary('<p>Use find when you think “a file is somewhere in here.” Type the place.</p>'), 'Use find when you think “a file is somewhere in here.” Type the place.');
 assert.equal(summary('<p>You already know two of them: Tab and Up. The rest save time. pandas has its own name for each. Tab completes a name.</p>'), 'Tab completes a name.');
+assert.equal(summary('<p>Is it down?</p><details><summary>Compare</summary><p>No.</p></details><p>Try it.</p>'), 'Is it down? Try it.');
 assert.match(summary(`<p>${'word &amp; '.repeat(30)}</p>`), /^(word &amp; )+word &amp;\.\.\.$/, 'the cut keeps an entity whole');
 
 // "Check yourself", under a lesson: the quiz questions that name it. Quiz text is plain text with `code`

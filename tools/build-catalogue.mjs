@@ -60,8 +60,8 @@ const data = courses.map(c => ({
 const access = c => c.status !== 'live' ? 'coming soon' : c.public ? 'open repo' : c.webLessons ? 'private repo' : 'lessons in the repo';
 const name = c => `${data.indexOf(c) + 1}. ${esc(c.title)}`;
 // the title link covers the whole card, so the cover needs no link or alt text of its own. site.js fills .seen and hides .first
-const card = c => `    <li class="${c === feature ? 'feature ' : ''}card lift" id="${c.slug}">
-      <div class="cover"><img src="covers/${c.slug}.webp" width="480" height="640"${data.indexOf(c) > 3 ? ' loading="lazy"' : ''} alt="">${c === data[0] ? '<span class="first">start here</span>' : ''}</div>
+const card = c => `    <li class="card lift" id="${c.slug}">
+      <div class="cover"><img src="covers/${c.slug}.webp" width="480" height="640"${data.indexOf(c) > 2 ? ' loading="lazy"' : ''} alt="">${c === data[0] ? '<span class="first">start here</span>' : ''}</div>
       <div class="about">
         <h3><a class="stretched" href="${c.slug}/">${name(c)}</a></h3>
         <p class="what">${esc(c.description)}</p>
@@ -70,9 +70,8 @@ const card = c => `    <li class="${c === feature ? 'feature ' : ''}card lift" i
         <span class="badge">${access(c)}</span>
       </div>
     </li>`;
-// 4, 2 or 1 cards in a row, so a list that leaves one over shows its last course as a full-width card
-const feature = data.length % 4 === 1 ? data.at(-1) : null;
-assert.equal((data.length - (feature ? 1 : 0)) % 4, 0, 'a row of the grid would not be full');
+// 3 cards in a row, or 1
+assert.equal(data.length % 3, 0, 'a row of the grid would not be full');
 const before = c => c.prerequisites.map(p => esc(seen.get(p).title)).join(', ');
 
 const live = data.filter(c => c.status === 'live').length;
@@ -103,8 +102,8 @@ ${share('Courses', description, 'courses/')}
 pre { white-space:pre-wrap; overflow-wrap:anywhere; border:2px solid var(--ink); border-radius:var(--soft); padding:8px 12px; font-size:.85rem; margin:6px 0; }
 .key { max-width:none; margin:0; color:var(--grey); font-size:.95rem; }
 .key b { color:var(--ink); font-family:var(--hand); font-weight:400; font-size:1.05rem; }
-.grid { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:20px; grid-template-columns:repeat(4,1fr); }
-/* 4 columns or 1: each divides the 16 cards above the full-width one, so no row ends with a lone card */
+.grid { list-style:none; padding:0; margin:20px 0 0; display:grid; gap:20px; grid-template-columns:repeat(3,1fr); }
+/* 3 columns or 1: each divides the 18 cards, so every row is full */
 /* li.card: the mentor box under the list is a .card too */
 li.card { display:flex; flex-direction:column; margin:0; padding:12px 14px 14px; }
 li.card:target { border-color:var(--violet); }
@@ -117,10 +116,6 @@ li.card h3 a { text-decoration:none; }
 li.card p { margin:6px 0 0; font-size:.95rem; }
 li.card .seen { margin-top:0; color:var(--violet); }
 .badge { margin-top:auto; font-family:var(--hand); border:2px solid var(--line); border-radius:var(--soft); padding:0 8px; font-size:.95rem; }
-li.feature { grid-column:1 / -1; flex-direction:row; align-items:center; gap:24px; }
-li.feature .cover { width:200px; }
-li.feature h3 { font-size:2rem; margin-top:0; }
-li.feature .badge { margin-top:10px; }
 @media (max-width:760px) {
   .intro { display:block; }
   .intro .lede { margin-bottom:12px; }
@@ -132,10 +127,10 @@ li.feature .badge { margin-top:10px; }
 @media (max-width:900px) { /* rows, not large covers */
   .key { margin-top:16px; }
   .grid { grid-template-columns:1fr; gap:6px; }
-  li.card, li.feature { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
-  .cover, li.feature .cover { width:96px; }
+  li.card { flex-direction:row; align-items:center; gap:12px; padding:6px 12px 6px 8px; }
+  .cover { width:96px; }
   .cover img { aspect-ratio:1; object-fit:cover; object-position:top; }
-  li.card h3, li.feature h3 { font-size:1.25rem; margin:0; }
+  li.card h3 { font-size:1.25rem; margin:0; }
   li.card p { margin-top:2px; font-size:.85rem; line-height:1.35; }
   li.card .what { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
   /* the last line: the lessons, or how many were read, and the badge */
@@ -143,7 +138,7 @@ li.feature .badge { margin-top:10px; }
   li.card h3, li.card .what { flex:1 0 100%; max-width:none; }
   li.card .meta span, li.card .meta:has(+ .seen:not([hidden])) { display:none; }
   li.card .meta { margin-top:4px; }
-  .badge, li.feature .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
+  .badge { margin-top:4px; font-size:.85rem; line-height:1.35; }
   .first { left:-4px; top:-4px; padding:0 6px; font-size:.85rem; }
 }
 </style>

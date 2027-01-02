@@ -13,7 +13,7 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Glossary | Learn Data</title>
-<meta name="description" content="440 data and tooling terms from the Learn Data comics and courses, in plain words.">
+<meta name="description" content="451 data and tooling terms from the Learn Data comics and courses, in plain words.">
 <link rel="stylesheet" href="../courses/lessons.css">
 <style>
 :root { --top:76px; --land:calc(var(--top) + 130px); } /* the height of the sticky header; where a linked term lands, below the bar */
@@ -80,7 +80,7 @@ dd { margin:2px 0 6px; max-width:72ch; }
 <!-- /chrome:top -->
 <main class="wide">
   <h1><span class="hi">Glossary</span></h1>
-  <p class="lede">440 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
+  <p class="lede">451 data and tooling terms from the Learn Data comics and courses, in plain words.</p>
   <div class="bar">
     <div class="find" hidden>
       <label for="q">Filter terms</label>
@@ -132,7 +132,9 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="address">
         <dt><a href="#address">Address</a></dt>
-        <dd>The name of a resource inside Terraform: its type and label, such as <code>local_file.readme</code>. With <code>for_each</code> a key follows, such as <code>local_file.layer[&quot;gold&quot;]</code>. <span class="from"><a href="../courses/terraform/">Terraform course</a></span></dd>
+        <dd>Protocol, host, port, path and query in one line. Also called a URL. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>1 more wording: Terraform</summary>
+          <dl><dt class="sr">wording 2</dt><dd>The name of a resource inside Terraform: its type and label, such as <code>local_file.readme</code>. With <code>for_each</code> a key follows, such as <code>local_file.layer[&quot;gold&quot;]</code>. <span class="from"><a href="../courses/terraform/">Terraform course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="aggregate-function">
         <dt><a href="#aggregate-function">Aggregate function</a></dt>
@@ -148,6 +150,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#altair">Altair</a></dt>
         <dd>The Python library this course uses for charts. You name the data, a mark and the encodings. <span class="from"><a href="../courses/dashboards/">Dashboards and metrics course</a></span></dd>
       </div>
+      <div class="term" id="answer">
+        <dt><a href="#answer">Answer</a></dt>
+        <dd>The message a server sends back. It has a status code, headers, and often a body. Documentation calls it the response. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="answer-file">
         <dt><a href="#answer-file">Answer file</a></dt>
         <dd><code>answers/&lt;id&gt;.txt</code>, where the learner writes a name or a commit subject for a detective exercise. <span class="from"><a href="../courses/git-github/">Git and GitHub course</a></span></dd>
@@ -158,10 +164,11 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="api">
         <dt><a href="#api">API</a></dt>
-        <dd>A program that answers requests from other programs. The practice API of this course runs on your own computer. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
-        <dd class="more"><details><summary>2 more wordings: Ingestion, Capstone</summary>
-          <dl><dt class="sr">wording 2</dt><dd>A way for one program to ask another for data. Here you send HTTP requests and get JSON back. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
-          <dt class="sr">wording 3</dt><dd>An address that a program calls to get data. The booking API answers with JSON. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
+        <dd>The set of requests that a server answers, for programs. It is not a program that you install. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>3 more wordings: Python for data, Ingestion, Capstone</summary>
+          <dl><dt class="sr">wording 2</dt><dd>A program that answers requests from other programs. The practice API of this course runs on your own computer. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
+          <dt class="sr">wording 3</dt><dd>A way for one program to ask another for data. Here you send HTTP requests and get JSON back. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
+          <dt class="sr">wording 4</dt><dd>An address that a program calls to get data. The booking API answers with JSON. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="api-key">
         <dt><a href="#api-key">API key</a></dt>
@@ -230,6 +237,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="bind-mount">
         <dt><a href="#bind-mount">Bind mount</a></dt>
         <dd>A folder or file on your computer that a container sees at a path of its own. Both sides use the same files. <span class="from"><a href="../courses/docker/">Docker course</a></span></dd>
+      </div>
+      <div class="term" id="body">
+        <dt><a href="#body">Body</a></dt>
+        <dd>The data in a request or in an answer. It comes after an empty line. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
       </div>
       <div class="term" id="bridge-table">
         <dt><a href="#bridge-table">Bridge table</a></dt>
@@ -310,6 +321,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#clause">Clause</a></dt>
         <dd>One part of a query, such as <code>WHERE</code> or <code>ORDER BY</code>. <span class="from"><a href="../courses/sql/">SQL course</a></span></dd>
       </div>
+      <div class="term" id="client">
+        <dt><a href="#client">Client</a></dt>
+        <dd>The program that asks: curl, Postman, a browser, an app, a script. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="cluster">
         <dt><a href="#cluster">Cluster</a></dt>
         <dd>The CeleryExecutor setup in Docker Compose on port 8091. Used in stage 3. <span class="from"><a href="../courses/airflow/">Airflow course</a></span></dd>
@@ -323,6 +338,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="coalesce">
         <dt><a href="#coalesce">COALESCE</a></dt>
         <dd>A function that returns its first argument that is not NULL. Use it to give a missing value a fallback. <span class="from"><a href="../courses/sql/">SQL course</a></span></dd>
+      </div>
+      <div class="term" id="collection">
+        <dt><a href="#collection">Collection</a></dt>
+        <dd>All things of one kind: <code>/bookings</code>. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
       </div>
       <div class="term" id="column">
         <dt><a href="#column">Column</a></dt>
@@ -612,6 +631,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#encoding">Encoding</a></dt>
         <dd>The link between a column and something you can see, such as the x position or the color. <span class="from"><a href="../courses/dashboards/">Dashboards and metrics course</a></span></dd>
       </div>
+      <div class="term" id="endpoint">
+        <dt><a href="#endpoint">Endpoint</a></dt>
+        <dd>A method and a path that a server answers: <code>GET /bookings/{id}</code>. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="engine">
         <dt><a href="#engine">Engine</a></dt>
         <dd>The program every course shares. It knows how to run a course and nothing about any subject. <span class="from"><a href="https://github.com/marks-mentorships/learn_engine">Course engine</a></span></dd>
@@ -821,6 +844,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#hcl">HCL</a></dt>
         <dd>The language of <code>.tf</code> files. It is made of blocks with arguments inside. <span class="from"><a href="../courses/terraform/">Terraform course</a></span></dd>
       </div>
+      <div class="term" id="header">
+        <dt><a href="#header">Header</a></dt>
+        <dd>One line with a name, a colon and a value. It says something about the message. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="healthcheck">
         <dt><a href="#healthcheck">Healthcheck</a></dt>
         <dd>A command that Docker runs again and again inside a container to see if the program is ready, not only started. <span class="from"><a href="../courses/docker/">Docker course</a></span></dd>
@@ -866,10 +893,11 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="idempotent">
         <dt><a href="#idempotent">Idempotent</a></dt>
-        <dd>Running it twice gives the same result as running it once. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
-        <dd class="more"><details><summary>2 more wordings: Streaming, Capstone</summary>
-          <dl><dt class="sr">wording 2</dt><dd>Doing it twice gives the same result as doing it once. <span class="from"><a href="../courses/streaming/">Streaming course</a></span></dd>
-          <dt class="sr">wording 3</dt><dd>Safe to run again. The second run leaves the same rows as the first. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
+        <dd>A call that leaves the server the same when it is sent once or twice. GET, PUT and DELETE are idempotent. POST is not. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>3 more wordings: Ingestion, Streaming, Capstone</summary>
+          <dl><dt class="sr">wording 2</dt><dd>Running it twice gives the same result as running it once. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
+          <dt class="sr">wording 3</dt><dd>Doing it twice gives the same result as doing it once. <span class="from"><a href="../courses/streaming/">Streaming course</a></span></dd>
+          <dt class="sr">wording 4</dt><dd>Safe to run again. The second run leaves the same rows as the first. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="image">
         <dt><a href="#image">Image</a></dt>
@@ -926,7 +954,9 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="json">
         <dt><a href="#json">JSON</a></dt>
-        <dd>A text format for lists and objects that can sit inside each other. Most web APIs answer in JSON. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
+        <dd>The usual format of a body: names and values, in braces. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>1 more wording: Python for data</summary>
+          <dl><dt class="sr">wording 2</dt><dd>A text format for lists and objects that can sit inside each other. Most web APIs answer in JSON. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="json-lines">
         <dt><a href="#json-lines">JSON Lines</a></dt>
@@ -947,9 +977,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="key">
         <dt><a href="#key">Key</a></dt>
-        <dd>The column, or columns, that identify one row. For a booking it is <code>id</code>. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
-        <dd class="more"><details><summary>1 more wording: Streaming</summary>
-          <dl><dt class="sr">wording 2</dt><dd>Bytes that travel with a message. Messages with the same key go to the same partition, as long as the partitioner and the number of partitions stay the same. <span class="from"><a href="../courses/streaming/">Streaming course</a></span></dd></dl></details></dd>
+        <dd>A secret text that shows who is asking. It travels in a header. A key that an app gets when a person signs in is also called a token. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>2 more wordings: Ingestion, Streaming</summary>
+          <dl><dt class="sr">wording 2</dt><dd>The column, or columns, that identify one row. For a booking it is <code>id</code>. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd>
+          <dt class="sr">wording 3</dt><dd>Bytes that travel with a message. Messages with the same key go to the same partition, as long as the partitioner and the number of partitions stay the same. <span class="from"><a href="../courses/streaming/">Streaming course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="kpi">
         <dt><a href="#kpi">KPI</a></dt>
@@ -1118,7 +1149,9 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="method">
         <dt><a href="#method">Method</a></dt>
-        <dd>A function that belongs to a value and is called with a dot: <code>city.strip()</code>. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
+        <dd>The word that says what a request wants: GET, POST, PUT or DELETE. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>1 more wording: Python for data</summary>
+          <dl><dt class="sr">wording 2</dt><dd>A function that belongs to a value and is called with a dot: <code>city.strip()</code>. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="metric">
         <dt><a href="#metric">Metric</a></dt>
@@ -1252,8 +1285,9 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="page">
         <dt><a href="#page">Page</a></dt>
         <dd>One drawing in a comic, holding a single panel. <span class="from">Learn Data</span></dd>
-        <dd class="more"><details><summary>1 more wording: Capstone</summary>
-          <dl><dt class="sr">wording 2</dt><dd>One part of a long API answer. The booking API sends 10 bookings per page, so you ask for page after page until there is no next one. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
+        <dd class="more"><details><summary>2 more wordings: APIs, Capstone</summary>
+          <dl><dt class="sr">wording 2</dt><dd>One piece of a long list. <code>next_page</code> says if there is another one. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+          <dt class="sr">wording 3</dt><dd>One part of a long API answer. The booking API sends 10 bookings per page, so you ask for page after page until there is no next one. <span class="from"><a href="../courses/capstone/">Capstone course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="page-cursor">
         <dt><a href="#page-cursor">Page cursor</a></dt>
@@ -1294,6 +1328,8 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="path">
         <dt><a href="#path">Path</a></dt>
         <dd>The address of a file or folder, with the folders separated by <code>/</code>. <span class="from"><a href="../courses/terminal/">Terminal course</a></span></dd>
+        <dd class="more"><details><summary>1 more wording: APIs</summary>
+          <dl><dt class="sr">wording 2</dt><dd>The part of the address that names a thing: <code>/bookings/12</code>. <span class="from"><a href="../courses/api/">APIs course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="path-2">
         <dt><a href="#path-2">PATH</a></dt>
@@ -1354,6 +1390,14 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="pool">
         <dt><a href="#pool">Pool</a></dt>
         <dd>A named limit on how many task slots can run at once. <span class="from"><a href="../courses/airflow/">Airflow course</a></span></dd>
+      </div>
+      <div class="term" id="port">
+        <dt><a href="#port">Port</a></dt>
+        <dd>The number of the door where a server waits. 80 for http and 443 for https, when nobody writes one. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
+      <div class="term" id="practice-api">
+        <dt><a href="#practice-api">Practice API</a></dt>
+        <dd>The server in this repo, <code>practice/server.py</code>. It reads a list of endpoints and answers like a real API. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
       </div>
       <div class="term" id="practice-repo">
         <dt><a href="#practice-repo">Practice repo</a></dt>
@@ -1443,6 +1487,8 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="query">
         <dt><a href="#query">Query</a></dt>
         <dd>One SQL statement that returns rows. It starts with <code>SELECT</code> or <code>WITH</code>. <span class="from"><a href="../courses/sql/">SQL course</a></span></dd>
+        <dd class="more"><details><summary>1 more wording: APIs</summary>
+          <dl><dt class="sr">wording 2</dt><dd>The part after the <code>?</code>. It filters a collection: <code>city=Hue</code>. <span class="from"><a href="../courses/api/">APIs course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="query-parameter">
         <dt><a href="#query-parameter">Query parameter</a></dt>
@@ -1553,6 +1599,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#repository-repo">Repository (repo)</a></dt>
         <dd>A project folder together with its Git history. <span class="from"><a href="../courses/terminal/">Terminal course</a></span></dd>
       </div>
+      <div class="term" id="request">
+        <dt><a href="#request">Request</a></dt>
+        <dd>The message a client sends. It has a method, an address, headers, and sometimes a body. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="required-check">
         <dt><a href="#required-check">Required check</a></dt>
         <dd>A check that must be green before GitHub allows the merge. <span class="from"><a href="../courses/cicd/">CI/CD course</a></span></dd>
@@ -1643,6 +1693,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
         <dt><a href="#s3">S3</a></dt>
         <dd>The storage service of AWS. It keeps objects in buckets. <span class="from"><a href="../courses/terraform/">Terraform course</a></span></dd>
       </div>
+      <div class="term" id="safe">
+        <dt><a href="#safe">Safe</a></dt>
+        <dd>A call that changes nothing on the server. GET is safe. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+      </div>
       <div class="term" id="safe-to-run-again">
         <dt><a href="#safe-to-run-again">Safe to run again</a></dt>
         <dd>Said of a load that leaves the same table after one run and after two. Also called idempotent. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
@@ -1714,6 +1768,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
       <div class="term" id="series">
         <dt><a href="#series">Series</a></dt>
         <dd>All the comics on this site, in their suggested reading order. <span class="from">Learn Data</span></dd>
+      </div>
+      <div class="term" id="server">
+        <dt><a href="#server">Server</a></dt>
+        <dd>The program that waits at a port for requests and answers them. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
       </div>
       <div class="term" id="service">
         <dt><a href="#service">Service</a></dt>
@@ -1832,9 +1890,10 @@ dd { margin:2px 0 6px; max-width:72ch; }
       </div>
       <div class="term" id="status-code">
         <dt><a href="#status-code">Status code</a></dt>
-        <dd>The number in every HTTP answer. 200 means success, 404 not found, 401 no valid token, 503 busy, try again. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
-        <dd class="more"><details><summary>1 more wording: Ingestion</summary>
-          <dl><dt class="sr">wording 2</dt><dd>The number in an HTTP answer that says how it went. 200 is success, 401 means no valid key, 429 means too many requests, and 5xx means the server failed. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd></dl></details></dd>
+        <dd>The number in the first line of an answer. Its first digit says whose turn it is. <span class="from"><a href="../courses/api/">APIs course</a></span></dd>
+        <dd class="more"><details><summary>2 more wordings: Python for data, Ingestion</summary>
+          <dl><dt class="sr">wording 2</dt><dd>The number in every HTTP answer. 200 means success, 404 not found, 401 no valid token, 503 busy, try again. <span class="from"><a href="../courses/python/">Python for data course</a></span></dd>
+          <dt class="sr">wording 3</dt><dd>The number in an HTTP answer that says how it went. 200 is success, 401 means no valid key, 429 means too many requests, and 5xx means the server failed. <span class="from"><a href="../courses/ingestion/">Ingestion course</a></span></dd></dl></details></dd>
       </div>
       <div class="term" id="step">
         <dt><a href="#step">Step</a></dt>

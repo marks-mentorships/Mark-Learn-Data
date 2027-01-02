@@ -132,7 +132,7 @@ for (const width of [1280, 390]) {
   const stored = (last, read) => JSON.stringify({ last: last.map(path => ({ path, title: 'T', course: 'C' })), read: Object.fromEntries(read.map(path => [path, 1])) });
   await back(stored(lessons, lessons));
   await shows(lessons.length);
-  await starts('next: Python for data', '/courses/python/index.html');
+  await starts('next: APIs', '/courses/api/index.html');
   await back(stored(terminal, [...terminal, '/courses/terminal/lessons/gone.html']));
   await open('/courses/');
   await starts('start with 2. Git and GitHub', '/courses/git-github/');

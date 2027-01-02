@@ -1,0 +1,12 @@
+{
+ "images/stage0/welcome/01_guess_try_compare.webp": "4f38609113fb1959eef6f56bc255575a83b19b4c86554a5519a7585ced4f28d8",
+ "images/stage0/request_and_answer/01_request_and_answer.webp": "3332214f98007d75c0a27502268a9d23afb6e9bfbd83fb4ad51a1e9e330fade3",
+ "images/stage0/status_codes/01_whose_turn.webp": "ef2371ead195d4ee491fdc3ae14f342e6a0e9edc401de740dfa62a18df8d331d",
+ "images/stage1/address_parts/01_five_parts.webp": "308867bb162d6b852b47b1e530786340674fec4f7b13e807b06b3ba1eefb96d0",
+ "images/stage2/headers_and_keys/01_key_in_a_header.webp": "1aaa0fe188a5d16588403a7c2e4fdb1814d5e606879f659ba961774188cc6330",
+ "images/stage3/json_body/01_request_with_a_body.webp": "c79f6fc4b0f858cae27769c56f83bbb26ad2e4322c23e5238a8cd2e832641059",
+ "images/stage4/postman_tour/01_postman_and_curl.webp": "481dbda901937e56544312bc42caa96d2b85c2801866883e3cbef8026d322c91",
+ "images/stage5/server_and_endpoints/01_request_meets_list.webp": "436eb523aae3df47e2b5ddabc9ff519601df89477c60fbaf157ef3c4154d1e77",
+ "images/stage6/four_calls/01_four_calls.webp": "0f3505a1edac0f3514de1ba4e42ff0e318b56c2ad4df83e4cb782d6aa20cb452",
+ "images/stage7/design_rules/01_guess_the_next_line.webp": "c14c0f5e57f392be4e2a29c58541578709ca1e20b010570fd341f2e6fb3a8b2e"
+}
