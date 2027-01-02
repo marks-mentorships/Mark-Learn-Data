@@ -4,6 +4,7 @@
   <url><loc>https://marklearndata.com/cheatsheets/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/ai-agents/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/airflow/</loc></url>
+  <url><loc>https://marklearndata.com/cheatsheets/api/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/capstone/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/cicd/</loc></url>
   <url><loc>https://marklearndata.com/cheatsheets/dashboards/</loc></url>
@@ -91,6 +92,20 @@
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage7/why_evals.html</loc></url>
   <url><loc>https://marklearndata.com/courses/ai-agents/lessons/stage8/capstone_brief.html</loc></url>
   <url><loc>https://marklearndata.com/courses/airflow/</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage0/request_and_answer.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage0/status_codes.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage0/welcome.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage1/address_parts.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage2/headers_and_keys.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage3/json_body.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage4/postman_tour.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage5/server_and_endpoints.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage6/four_calls.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage7/design_rules.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage8/cleaning_docs.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage8/pickup_brief.html</loc></url>
+  <url><loc>https://marklearndata.com/courses/api/lessons/stage8/where_next.html</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/lessons/stage0/stack_tour.html</loc></url>
   <url><loc>https://marklearndata.com/courses/capstone/lessons/stage0/welcome.html</loc></url>

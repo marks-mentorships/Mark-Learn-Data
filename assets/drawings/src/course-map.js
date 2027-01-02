@@ -17,7 +17,7 @@ const level=s=>1+Math.max(0,...direct(s).map(level));
 // one entry per level: top, height, font size, boxes from left to right [slug, words, left, width]
 const ROWS=[
   [150,120,62,[['terminal',['terminal: start here'],355,720]]],
-  [390,120,62,[['git-github',['git and GitHub'],110,580],['sql',['SQL'],840,480]]],
+  [390,120,62,[['git-github',['git and GitHub'],60,560],['sql',['SQL'],690,350],['api',['APIs'],1110,350]]],
   [710,250,58,[['data-modeling',['data','modeling'],40,325],['dbt',['dbt'],410,250],['python',['python','for data'],705,350],['snowflake',['snowflake'],1100,360]]],
   [1195,235,50,[['ingestion',['ingestion'],25,225],['dashboards',['dashboards','and metrics'],268,302],['docker',['docker'],588,205],['airflow',['airflow'],811,200],['capstone',['capstone'],1029,238],['ai-agents',['AI','agents'],1285,190]]],
   [1655,185,58,[['spark',['spark'],60,290],['streaming',['streaming'],395,350],['terraform',['terraform'],790,350],['cicd',['CI/CD'],1185,255]]],

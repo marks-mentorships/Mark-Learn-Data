@@ -13,9 +13,9 @@
 <script src="../site.js" defer></script>
 <!-- /chrome:head -->
 <title>Cheat sheets | Learn Data</title>
-<meta name="description" content="17 one-page cheat sheets, one per course: the commands and patterns you look up after the course.">
+<meta name="description" content="18 one-page cheat sheets, one per course: the commands and patterns you look up after the course.">
 <meta property="og:title" content="Cheat sheets | Learn Data">
-<meta property="og:description" content="17 one-page cheat sheets, one per course: the commands and patterns you look up after the course.">
+<meta property="og:description" content="18 one-page cheat sheets, one per course: the commands and patterns you look up after the course.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marklearndata.com/cheatsheets/">
 <meta property="og:image" content="https://marklearndata.com/comics/analytics-stack/social.png">
@@ -32,7 +32,7 @@ h1 { margin:0; }
 .find input { flex:1; min-width:0; min-height:44px; font:inherit; padding:4px 14px; border:2px solid var(--ink); border-radius:var(--soft); }
 /* a wall of sheets on a band: each one is its first page, pinned up. 2 in a row, 3 from 700px, 6 from 1100px.
    A sheet takes four rows of the wall's own grid (picture, title, what it covers, PDF), so along a row every title,
-   every text and every PDF button starts on the same line. The note is the last place, so no row ends short */
+   every text and every PDF button starts on the same line */
 .sheets { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 16px; }
 .sheets li { display:flex; flex-direction:column; align-items:flex-start; scroll-margin-top:90px; }
 @supports (grid-template-rows:subgrid) { .sheets li { display:grid; grid-template-rows:subgrid; grid-row:span 4; row-gap:0; justify-items:start; } }
@@ -45,7 +45,6 @@ h1 { margin:0; }
 .sheets p { max-width:none; margin:0 0 8px; color:var(--grey); font-size:var(--fs-small); line-height:1.35; }
 .pdf { margin-top:auto; padding:2px 12px; border:2px solid var(--ink); border-radius:var(--soft); background:var(--bg); font-size:1rem; text-decoration:none; }
 .pdf:hover { border-color:var(--violet); color:var(--violet); }
-.sheets > :last-child p { display:grid; place-content:center; width:100%; aspect-ratio:280 / 396; margin:0; padding:12px; border-radius:var(--soft); background:var(--hi); box-shadow:var(--paper); rotate:.8deg; color:var(--ink); font-size:1rem; line-height:1.3; text-align:center; text-wrap:balance; }
 .band { margin-top:32px; }
 @media (min-width:700px) { .sheets { grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 22px; } }
 @media (min-width:1100px) { .sheets { grid-template-columns:repeat(6,minmax(0,1fr)); gap:36px 22px; } }
@@ -88,7 +87,7 @@ h1 { margin:0; }
 <main class="wide">
   <div class="top">
     <h1><span class="hi">Cheat sheets</span></h1>
-    <p class="lede">17 one-page cheat sheets, one per course: the commands and patterns you look up after the course.</p>
+    <p class="lede">18 one-page cheat sheets, one per course: the commands and patterns you look up after the course. Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p>
     <noscript><style>.find { display:none; }</style></noscript><!-- the search needs JavaScript -->
     <form class="find" action="../search/" role="search">
       <label for="q">find a command in any sheet</label>
@@ -118,6 +117,12 @@ h1 { margin:0; }
       <p>run it and pick rows, NULL and CASE, count and group</p>
       <a class="pdf hit hand" href="../pdfs/sql-cheatsheet.pdf" download>PDF<span class="sr"> of the SQL cheat sheet</span></a>
     </li>
+    <li id="api">
+      <img src="thumbs/api.webp" width="280" height="396" alt="">
+      <h2><a class="stretched" href="api/">APIs<span class="sr"> cheat sheet</span></a></h2>
+      <p>send a request, filter a list and turn its pages</p>
+      <a class="pdf hit hand" href="../pdfs/api-cheatsheet.pdf" download>PDF<span class="sr"> of the APIs cheat sheet</span></a>
+    </li>
     <li id="python">
       <img src="thumbs/python.webp" width="280" height="396" alt="">
       <h2><a class="stretched" href="python/">Python for data<span class="sr"> cheat sheet</span></a></h2>
@@ -143,7 +148,7 @@ h1 { margin:0; }
       <a class="pdf hit hand" href="../pdfs/snowflake-cheatsheet.pdf" download>PDF<span class="sr"> of the Snowflake cheat sheet</span></a>
     </li>
     <li id="ingestion">
-      <img src="thumbs/ingestion.webp" width="280" height="396" alt="">
+      <img src="thumbs/ingestion.webp" width="280" height="396" loading="lazy" alt="">
       <h2><a class="stretched" href="ingestion/">Ingestion<span class="sr"> cheat sheet</span></a></h2>
       <p>look at the source, load files, call an API</p>
       <a class="pdf hit hand" href="../pdfs/ingestion-cheatsheet.pdf" download>PDF<span class="sr"> of the Ingestion cheat sheet</span></a>
@@ -202,7 +207,6 @@ h1 { margin:0; }
       <p>start and look around, load files into raw</p>
       <a class="pdf hit hand" href="../pdfs/capstone-cheatsheet.pdf" download>PDF<span class="sr"> of the Capstone cheat sheet</span></a>
     </li>
-    <li><p class="hand">Open one to copy from it. Its PDF prints on a single A4 page: choose "fit to page".</p></li>
   </ul>
   </section>
 

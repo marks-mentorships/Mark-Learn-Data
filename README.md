@@ -157,7 +157,7 @@ Counts, lessons and terms are only as fresh as the checkouts in `$SRC`: pull the
 that is missing there silently gives no glossary terms.
 
 `.github/workflows/sync-lessons.yml` runs `sync-lessons.mjs`, `build-search.mjs` and `build-sitemap.mjs`
-every night for the eight courses with an open repo, and commits what changed. The catalogue and the glossary are
+every night for the nine courses with an open repo, and commits what changed. The catalogue and the glossary are
 rebuilt by hand. So are the lessons of the six courses whose repo is private but whose lessons are on the site
 (Snowflake, Streaming, Terraform, CI/CD, AI agents, Capstone): the nightly job cannot read a private repo, so
 after changing one of their lessons run `node tools/sync-lessons.mjs "$SRC" learn_snowflake` (or the repo you
@@ -233,6 +233,7 @@ The hands-on courses live in their own repos:
 - [learn_terminal](https://github.com/marks-mentorships/learn_terminal)
 - [learn_git_github](https://github.com/marks-mentorships/learn_git_github)
 - [learn_sql](https://github.com/marks-mentorships/learn_sql)
+- [learn_api](https://github.com/marks-mentorships/learn_api)
 - [learn_python](https://github.com/marks-mentorships/learn_python)
 - [learn_docker](https://github.com/marks-mentorships/learn_docker)
 - [learn_ingestion](https://github.com/marks-mentorships/learn_ingestion)

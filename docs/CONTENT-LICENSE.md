@@ -46,6 +46,7 @@ of the repo they come from. Copyright (c) 2026 Mark Pham.
 | https://github.com/marks-mentorships/learn_terminal | MIT |
 | https://github.com/marks-mentorships/learn_git_github | MIT |
 | https://github.com/marks-mentorships/learn_sql | MIT |
+| https://github.com/marks-mentorships/learn_api | MIT |
 | https://github.com/marks-mentorships/learn_python | MIT |
 | https://github.com/marks-mentorships/learn_docker | MIT |
 | https://github.com/marks-mentorships/learn_ingestion | MIT |

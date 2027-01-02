@@ -91,6 +91,38 @@
       }
     },
     {
+      "slug": "api",
+      "title": "APIs",
+      "repo": "learn_api",
+      "public": true,
+      "status": "live",
+      "command": "api-learn",
+      "description": "Send requests with curl and Postman, read what comes back, then change sides and design an API of your own.",
+      "prerequisites": [
+        "terminal"
+      ],
+      "needs": [
+        "Mac, or Windows with WSL (Ubuntu)",
+        "git, curl and uv",
+        "a text editor",
+        "Python 3.11 or newer (uv can install it)",
+        "Postman for one stage (free, no account; you can skip it)"
+      ],
+      "url": "https://github.com/marks-mentorships/learn_api",
+      "webLessons": "api/",
+      "counts": {
+        "stages": 9,
+        "lessons": [
+          11
+        ],
+        "pages": 13,
+        "exercises": [
+          24
+        ],
+        "questions": 60
+      }
+    },
+    {
       "slug": "python",
       "title": "Python for data",
       "repo": "learn_python",

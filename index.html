@@ -92,7 +92,9 @@ main.home { max-width:1200px; padding:0 16px; } /* as wide as the header, so the
 .path .sheet > p:first-of-type { margin-bottom:auto; } /* the command and the counts sit on the bottom edge of every card */
 .path .meta { font-size:var(--fs-small); }
 .then { margin:28px 0 8px; color:#555; font-family:var(--hand); font-size:var(--fs-ui); }
-.home .rest { flex-wrap:wrap; margin:0 -5px; overflow:visible; }
+.home .rest { display:grid; grid-template-columns:repeat(5,1fr); margin:0 -5px; overflow:visible; } /* 15 courses: 5 or 3 in a row, so every row is full */
+.rest a { width:100%; }
+@media (max-width:1100px) { .home .rest { grid-template-columns:repeat(3,1fr); } }
 .rest .n { font-size:var(--fs-small); margin-left:-4px; }
 
 .videos video, .videos .yt img { box-shadow:var(--paper); }
@@ -119,7 +121,7 @@ main.home { max-width:1200px; padding:0 16px; } /* as wide as the header, so the
   .steps h3 { font-size:20px; }
   .deck { grid-template-columns:1fr; }
   .deck img { max-width:440px; }
-  .home .rest { flex-wrap:nowrap; overflow-x:auto; } /* one row that scrolls sideways */
+  .home .rest { display:flex; overflow-x:auto; } /* one row that scrolls sideways */
 }
 @media (max-width:640px) {
   .home > :is(section, article) { padding-block:40px; }
@@ -203,8 +205,8 @@ main.home { max-width:1200px; padding:0 16px; } /* as wide as the header, so the
       <p class="actions"><a class="btn hand start" href="comics/analytics-stack/">start with the first comic&nbsp;→</a> <a class="btn-quiet" href="#how-it-works">watch how it works, 23 s</a></p>
       <ul class="doors">
         <li><a href="comics/"><b><!-- count:comics -->45<!-- /count --></b> free comics</a></li>
-        <li><a href="courses/"><b><!-- count:courses -->17<!-- /count --></b> courses</a></li>
-        <li><a href="cheatsheets/"><b><!-- count:sheets -->17<!-- /count --></b> cheat sheets</a></li>
+        <li><a href="courses/"><b><!-- count:courses -->18<!-- /count --></b> courses</a></li>
+        <li><a href="cheatsheets/"><b><!-- count:sheets -->18<!-- /count --></b> cheat sheets</a></li>
       </ul>
     </div>
     <a class="hero-art" href="comics/analytics-stack/" tabindex="-1" aria-hidden="true">
@@ -265,22 +267,23 @@ main.home { max-width:1200px; padding:0 16px; } /* as wide as the header, so the
   </ol>
   <p class="then">then, in this order</p>
   <ol class="chips rest" start="4">
-    <li><a href="courses/python/"><span class="n">4</span>Python for data</a></li>
-    <li><a href="courses/docker/"><span class="n">5</span>Docker</a></li>
-    <li><a href="courses/dbt/"><span class="n">6</span>dbt</a></li>
-    <li><a href="courses/snowflake/"><span class="n">7</span>Snowflake</a></li>
-    <li><a href="courses/ingestion/"><span class="n">8</span>Ingestion</a></li>
-    <li><a href="courses/data-modeling/"><span class="n">9</span>Data modeling</a></li>
-    <li><a href="courses/dashboards/"><span class="n">10</span>Dashboards and metrics</a></li>
-    <li><a href="courses/airflow/"><span class="n">11</span>Airflow</a></li>
-    <li><a href="courses/spark/"><span class="n">12</span>Spark</a></li>
-    <li><a href="courses/streaming/"><span class="n">13</span>Streaming</a></li>
-    <li><a href="courses/terraform/"><span class="n">14</span>Terraform</a></li>
-    <li><a href="courses/cicd/"><span class="n">15</span>CI/CD</a></li>
-    <li><a href="courses/ai-agents/"><span class="n">16</span>AI agents</a></li>
-    <li><a href="courses/capstone/"><span class="n">17</span>Capstone</a></li>
+    <li><a href="courses/api/"><span class="n">4</span>APIs</a></li>
+    <li><a href="courses/python/"><span class="n">5</span>Python for data</a></li>
+    <li><a href="courses/docker/"><span class="n">6</span>Docker</a></li>
+    <li><a href="courses/dbt/"><span class="n">7</span>dbt</a></li>
+    <li><a href="courses/snowflake/"><span class="n">8</span>Snowflake</a></li>
+    <li><a href="courses/ingestion/"><span class="n">9</span>Ingestion</a></li>
+    <li><a href="courses/data-modeling/"><span class="n">10</span>Data modeling</a></li>
+    <li><a href="courses/dashboards/"><span class="n">11</span>Dashboards and metrics</a></li>
+    <li><a href="courses/airflow/"><span class="n">12</span>Airflow</a></li>
+    <li><a href="courses/spark/"><span class="n">13</span>Spark</a></li>
+    <li><a href="courses/streaming/"><span class="n">14</span>Streaming</a></li>
+    <li><a href="courses/terraform/"><span class="n">15</span>Terraform</a></li>
+    <li><a href="courses/cicd/"><span class="n">16</span>CI/CD</a></li>
+    <li><a href="courses/ai-agents/"><span class="n">17</span>AI agents</a></li>
+    <li><a href="courses/capstone/"><span class="n">18</span>Capstone</a></li>
   </ol>
-  <p class="more"><a class="btn hand" href="courses/">see the learning path: all 17</a></p>
+  <p class="more"><a class="btn hand" href="courses/">see the learning path: all 18</a></p>
 </section>
 <!-- /courses -->
 <!-- video -->
